@@ -1,0 +1,390 @@
+{
+ "slug": "bastille-pierres-vendues",
+ "title": "La Bastille a été vendue en souvenirs… et foulée aux pieds",
+ "caption": "Juillet 1789 : la Bastille tombe, un entrepreneur la démolit et vend ses pierres. Où sont-elles passées ? Sous vos pas, à Paris. #histoire #france #bastille #paris #revolution",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Pierre-Fran%C3%A7ois_Palloy",
+  "https://fr.wikipedia.org/wiki/Prise_de_la_Bastille",
+  "https://fr.wikipedia.org/wiki/Pont_de_la_Concorde",
+  "https://en.wikipedia.org/wiki/Pierre-Fran%C3%A7ois_Palloy"
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator with a dry, amused edge, like revealing a swindle with admiration. Steady pace, slight smile on the souvenir details; slow down and lower the voice on the last two sentences.",
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Le 14 juillet 1789, la Bastille ne contient que sept prisonniers.",
+   "pause": 0.45
+  },
+  {
+   "text": "Dès le 15, un entrepreneur, Pierre-François Palloy, envoie ses ouvriers la démolir.",
+   "pause": 0.35
+  },
+  {
+   "text": "Deux jours plus tard, il en est officiellement chargé.",
+   "pause": 0.35
+  },
+  {
+   "text": "Et Palloy a une idée : chaque pierre peut se vendre.",
+   "pause": 0.4
+  },
+  {
+   "text": "Il fait tailler des maquettes de la forteresse, dans ses propres pierres.",
+   "pause": 0.35
+  },
+  {
+   "text": "Dès février 1790, il en expédie dans les 83 départements, signées « Palloy Patriote ».",
+   "say": "Dès février mille sept cent quatre-vingt-dix, il en expédie dans les quatre-vingt-trois départements, signées « Palloy Patriote ».",
+   "pause": 0.35
+  },
+  {
+   "text": "Il fait aussi frapper des médailles, forger des bijoux, des tabatières.",
+   "pause": 0.8
+  },
+  {
+   "text": "Sauf que…",
+   "pause": 0.8,
+   "direction": "Almost whispered, a beat of suspense."
+  },
+  {
+   "text": "La plupart des pierres prennent une autre route.",
+   "pause": 0.4
+  },
+  {
+   "text": "Elles servent à bâtir le pont de la Concorde, achevé en 1791.",
+   "pause": 0.4
+  },
+  {
+   "text": "L'idée : que le peuple puisse fouler aux pieds l'ancienne forteresse.",
+   "pause": 0.8
+  },
+  {
+   "text": "Aujourd'hui encore, on traverse la Seine sur la Bastille.",
+   "pause": 0.7,
+   "direction": "Slow, quiet, final."
+  }
+ ],
+ "keywords": [
+  "bastille",
+  "sept",
+  "prisonniers",
+  "palloy",
+  "démolir",
+  "pierre",
+  "vendre",
+  "maquettes",
+  "départements",
+  "patriote",
+  "médailles",
+  "concorde",
+  "fouler",
+  "pieds",
+  "seine"
+ ],
+ "hook": [
+  "LA BASTILLE",
+  "A ÉTÉ VENDUE EN SOUVENIRS",
+  "FOULÉE AUX PIEDS"
+ ],
+ "header": "LA BASTILLE · 1789",
+ "end_title": "LES PIERRES DE LA BASTILLE",
+ "images": {
+  "hubert": "File:The Bastille in the first days of its demolition, by Hubert Robert.jpg",
+  "prise": "File:Prise de la Bastille clean.jpg",
+  "destr": "File:Destruction de la Bastille, le 17 juillet 1789 Evènement de la Révolution française., G.27874.jpg",
+  "portrait": "File:P.F. Palloy, né à Paris le 23 Janvier 1755.. . - estampe - Peint par Mlle Pantin ; Gravé par Ruotte Fils - btv1b84117284.jpg",
+  "maquette": "File:Carnavalet - Modèle réduit de la Bastille 02.jpg",
+  "pierre": "File:La Bastille (oeuvre exécutée dans un bloc de pierre provenant de la Bastille), S503(52).jpg",
+  "medaille": "File:Médaille de démolisseur de la Bastille, 1789, ND1525.jpg",
+  "pont": "File:Paris Vue prise sur le Pont de la Concorde, G.33177.jpg",
+  "plan": "File:Plan de l'emplacement du pont projeté, pour être construit au droit de la place de Louis XV, et de ses environs. G.23509.jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "prise",
+   "keys": [
+    [
+     0,
+     0.35,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.45,
+     0.75,
+     0.5
+    ]
+   ]
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "hubert",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.6,
+     0.6
+    ]
+   ]
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "destr",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.7
+    ],
+    [
+     1,
+     0.4,
+     0.4,
+     0.5
+    ]
+   ]
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "pierre",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     1.0
+    ],
+    [
+     1,
+     0.45,
+     0.35,
+     0.6
+    ]
+   ]
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "maquette",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.6,
+     0.5,
+     0.65
+    ]
+   ]
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "portrait",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.35,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.78,
+     0.4
+    ]
+   ]
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "medaille",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.7
+    ]
+   ]
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "type": "fog"
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "hubert",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.8,
+     0.5
+    ],
+    [
+     1,
+     0.35,
+     0.85,
+     0.45
+    ]
+   ],
+   "fx": {
+    "gray": 1
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L11",
+   "image": "plan",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.55,
+     0.5,
+     0.7
+    ],
+    [
+     1,
+     0.62,
+     0.49,
+     0.45
+    ]
+   ]
+  },
+  {
+   "from": "L11",
+   "to": "fin",
+   "image": "pont",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.55,
+     0.9
+    ],
+    [
+     1,
+     0.55,
+     0.6,
+     0.55
+    ]
+   ]
+  }
+ ],
+ "stamps": [
+  {
+   "text": "7 PRISONNIERS",
+   "at": "w:sept@L0",
+   "until": "L1",
+   "size": 110,
+   "y": 1000
+  }
+ ],
+ "labels": [
+  {
+   "text": "14 JUILLET 1789",
+   "from": 0,
+   "to": "L1"
+  },
+  {
+   "text": "PALLOY, DÉMOLISSEUR OFFICIEL",
+   "from": "L2",
+   "to": "L3-0.2"
+  },
+  {
+   "text": "MAQUETTE EN PIERRE DE LA BASTILLE",
+   "from": "L4",
+   "to": "L5-0.2"
+  },
+  {
+   "text": "PONT DE LA CONCORDE · 1791",
+   "from": "L9+0.3",
+   "to": "L11-0.2"
+  }
+ ],
+ "flash": [
+  "L8"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L8",
+    "Am",
+    4.5
+   ],
+   [
+    "L8",
+    "fin",
+    "Dm",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L3",
+    "L7",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L5",
+    "L8"
+   ]
+  ],
+  "drone": [
+   [
+    "L8",
+    "fin"
+   ]
+  ],
+  "hits": [
+   [
+    "L8-0.03",
+    0.9
+   ],
+   [
+    "w:fouler@L10",
+    0.6
+   ]
+  ]
+ }
+}
