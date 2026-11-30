@@ -1,0 +1,439 @@
+{
+ "slug": "trebuchon-dernier-poilu",
+ "title": "Il meurt 15 minutes avant la fin de la guerre… et on change sa date",
+ "caption": "11 novembre 1918, 10 h 45 : Augustin Trébuchon, estafette, tombe à Vrigne-Meuse avec un message sur le ravitaillement. Quinze minutes avant le cessez-le-feu. #histoire #france #armistice #1918 #ardennes",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Augustin_Tr%C3%A9buchon",
+  "https://en.wikipedia.org/wiki/Augustin_Tr%C3%A9buchon",
+  "https://fr.wikipedia.org/wiki/Armistice_du_11_novembre_1918",
+  "https://www.info.gouv.fr/actualite/qui-etait-augustin-trebuchon-dernier-poilu-mort-au-combat"
+ ],
+ "voice": {
+  "name": "Charon",
+  "style": "French documentary narrator, solemn and human. Calm, restrained emotion, no drama; slow down on the times and on the message; a long silence before 'Sauf que'; the last sentence almost murmured.",
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Le 11 novembre 1918, l'armistice est signé à 5 h 15 du matin.",
+   "say": "Le onze novembre mille neuf cent dix-huit, l'armistice est signé à cinq heures quinze du matin.",
+   "pause": 0.5
+  },
+  {
+   "text": "Mais la guerre continue encore près de six heures.",
+   "pause": 0.5
+  },
+  {
+   "text": "Augustin Trébuchon a 40 ans. Il était berger en Lozère et jouait de l'accordéon aux mariages.",
+   "say": "Augustin Trébuchon a quarante ans. Il était berger en Lozère et jouait de l'accordéon aux mariages.",
+   "pause": 0.4
+  },
+  {
+   "text": "Dans la 163e division, il est estafette : il porte les messages sous le feu.",
+   "say": "Dans la cent soixante-troisième division, il est estafette : il porte les messages sous le feu.",
+   "pause": 0.35
+  },
+  {
+   "text": "Ce matin-là, à Vrigne-Meuse, dans les Ardennes, il court vers son capitaine.",
+   "pause": 0.4
+  },
+  {
+   "text": "Dans sa main, un papier : « Rassemblement à 11 h 30 pour le ravitaillement. »",
+   "say": "Dans sa main, un papier : « Rassemblement à onze heures trente pour le ravitaillement. »",
+   "pause": 0.6,
+   "direction": "Slower, soft, like reading the note aloud."
+  },
+  {
+   "text": "À 10 h 45, une balle le fauche.",
+   "say": "À dix heures quarante-cinq, une balle le fauche.",
+   "pause": 0.7
+  },
+  {
+   "text": "Quinze minutes avant le cessez-le-feu.",
+   "pause": 0.9
+  },
+  {
+   "text": "Sauf que son nom s'efface.",
+   "pause": 0.6
+  },
+  {
+   "text": "L'armée date sa mort du 10 novembre, la veille.",
+   "pause": 0.4
+  },
+  {
+   "text": "Personne ne sait qui a changé la date.",
+   "pause": 0.5
+  },
+  {
+   "text": "En 1998, un éleveur retraité retrouve sa trace.",
+   "say": "En mille neuf cent quatre-vingt-dix-huit, un éleveur retraité retrouve sa trace.",
+   "pause": 0.4
+  },
+  {
+   "text": "Il repose à Vrigne-Meuse, tombe numéro 13.",
+   "say": "Il repose à Vrigne-Meuse, tombe numéro treize.",
+   "pause": 0.7
+  },
+  {
+   "text": "Il ne verra jamais 11 h 30.",
+   "say": "Il ne verra jamais onze heures trente.",
+   "pause": 0.5,
+   "direction": "Almost whispered, final."
+  }
+ ],
+ "keywords": [
+  "armistice",
+  "trébuchon",
+  "estafette",
+  "vrigne-meuse",
+  "ardennes",
+  "ravitaillement",
+  "balle",
+  "cessez-le-feu",
+  "sauf",
+  "efface",
+  "date",
+  "veille",
+  "éleveur",
+  "jamais",
+  "lozère",
+  "berger"
+ ],
+ "hook": [
+  "15 MINUTES AVANT",
+  "LA FIN DE LA GUERRE",
+  "ON CHANGE SA DATE"
+ ],
+ "header": "AUGUSTIN TRÉBUCHON · 1918",
+ "end_title": "AUGUSTIN TRÉBUCHON",
+ "images": {
+  "sign": "File:Signature de l'armistice à Rethondes, le 11 novembre 1918.jpg",
+  "carre": "File:Dom-le-Mesnil —Carré militaire de la Première Guerre Mondiale, 163e Division. Les ultimes combats.jpg",
+  "tre": "File:Augustin Trébuchon during WW1.jpg",
+  "crowd": "File:Les Grands boulevards le jour de l'armistice (la foule en liesse à l'occasion du 11 novembre 1918) - btv1b53005676s.jpg",
+  "opera": "File:L'Opéra le 11 novembre 1918, D.7649.jpg",
+  "tomb": "File:Sépulture d'Auguste Trébuchon.JPG",
+  "tombs": "File:Sépultures des derniers français tombés le 9, 10 et 11 novembre 1918..JPG"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "sign",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.6,
+     0.58
+    ],
+    [
+     1,
+     0.5,
+     0.58,
+     0.5
+    ]
+   ]
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "carre",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.25,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.25,
+     0.38
+    ]
+   ],
+   "fx": {
+    "gray": 1
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "tre",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.27,
+     0.66
+    ]
+   ]
+  },
+  {
+   "from": "L3",
+   "to": "L5",
+   "image": "carre",
+   "keys": [
+    [
+     0,
+     0.25,
+     0.27,
+     0.4
+    ],
+    [
+     1,
+     0.75,
+     0.27,
+     0.4
+    ]
+   ],
+   "fx": {
+    "gray": 0.5
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "type": "sign",
+   "lines": [
+    "« RASSEMBLEMENT À 11 H 30",
+    "POUR LE RAVITAILLEMENT »"
+   ]
+  },
+  {
+   "from": "L6",
+   "to": "L8",
+   "image": "tre",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.72
+    ],
+    [
+     1,
+     0.5,
+     0.27,
+     0.64
+    ]
+   ],
+   "fx": {
+    "dark": 0.3,
+    "shake": 0.5
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "crowd",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.7
+    ]
+   ]
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "carre",
+   "keys": [
+    [
+     0,
+     0.38,
+     0.75,
+     0.55
+    ],
+    [
+     1,
+     0.36,
+     0.72,
+     0.45
+    ]
+   ]
+  },
+  {
+   "from": "L10",
+   "to": "L11",
+   "image": "opera",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.75
+    ]
+   ],
+   "fx": {
+    "gray": 1
+   }
+  },
+  {
+   "from": "L11",
+   "to": "L12",
+   "image": "tre",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.27,
+     0.8
+    ]
+   ],
+   "fx": {
+    "gray": 1
+   }
+  },
+  {
+   "from": "L12",
+   "to": "L13",
+   "image": "tomb",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.55,
+     0.52,
+     0.6
+    ]
+   ]
+  },
+  {
+   "from": "L13",
+   "to": "fin",
+   "image": "tombs",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.7
+    ]
+   ],
+   "fx": {
+    "dark": 0.2
+   }
+  }
+ ],
+ "stamps": [
+  {
+   "text": "10 H 45",
+   "at": "L6@1.0",
+   "until": "L8",
+   "size": 130,
+   "y": 1000
+  },
+  {
+   "text": "DATE CHANGÉE",
+   "at": "w:novembre@L9",
+   "until": "L10",
+   "size": 110,
+   "y": 1000
+  }
+ ],
+ "labels": [
+  {
+   "text": "ARMISTICE · RETHONDES",
+   "from": "L0+0.3",
+   "to": "L1"
+  },
+  {
+   "text": "VRIGNE-MEUSE · ARDENNES",
+   "from": "L4",
+   "to": "L5-0.2"
+  },
+  {
+   "text": "VRIGNE-MEUSE · TOMBE 13",
+   "from": "L12+0.3",
+   "to": "L13-0.2"
+  }
+ ],
+ "flash": [
+  "L8"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L8",
+    "Dm",
+    4.0
+   ],
+   [
+    "L8",
+    "fin",
+    "Am",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L5",
+    "L7",
+    0.8,
+    30
+   ]
+  ],
+  "rise": [
+   [
+    "L5",
+    "L7"
+   ]
+  ],
+  "drone": [
+   [
+    "L7",
+    "L9"
+   ]
+  ],
+  "hits": [
+   [
+    "L7-0.03",
+    0.9
+   ],
+   [
+    "L8",
+    0.7
+   ]
+  ]
+ }
+}
