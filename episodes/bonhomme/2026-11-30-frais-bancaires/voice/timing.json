@@ -1,0 +1,86 @@
+{
+ "duration": 50.06,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 2.06,
+   "text": "Ta banque se paie dès que ton compte coince."
+  },
+  {
+   "t0": 2.66,
+   "t1": 4.8,
+   "text": "Ça s'appelle la commission d'intervention."
+  },
+  {
+   "t0": 5.1,
+   "t1": 8.21,
+   "text": "Chaque fois qu'une dépense passe en négatif, elle facture."
+  },
+  {
+   "t0": 8.61,
+   "t1": 10.52,
+   "text": "Jusqu'à 8 € par opération."
+  },
+  {
+   "t0": 10.82,
+   "t1": 12.71,
+   "text": "Et jusqu'à 80 € par mois."
+  },
+  {
+   "t0": 13.11,
+   "t1": 16.84,
+   "text": "80 € par mois, ça fait 960 € sur l'année."
+  },
+  {
+   "t0": 17.44,
+   "t1": 19.67,
+   "text": "Le problème, ce n'est pas le découvert."
+  },
+  {
+   "t0": 19.97,
+   "t1": 21.63,
+   "text": "C'est que personne ne lit le tarif."
+  },
+  {
+   "t0": 22.13,
+   "t1": 24.78,
+   "text": "Chaque banque fixe son prix, sous ce plafond."
+  },
+  {
+   "t0": 25.08,
+   "t1": 27.13,
+   "text": "Il est écrit dans sa brochure tarifaire."
+  },
+  {
+   "t0": 27.43,
+   "t1": 29.47,
+   "text": "Et ton cerveau préfère ne pas regarder."
+  },
+  {
+   "t0": 29.77,
+   "t1": 34.34,
+   "text": "Si t'es en situation fragile, c'est 4 € par opération et 20 € par mois."
+  },
+  {
+   "t0": 34.84,
+   "t1": 39.41,
+   "text": "Alors l'astuce : cherche la ligne « commission d'intervention » chez ta banque."
+  },
+  {
+   "t0": 39.71,
+   "t1": 43.06,
+   "text": "Active l'alerte de solde, si ton appli en propose une."
+  },
+  {
+   "t0": 43.36,
+   "t1": 45.82,
+   "text": "Tu vois le négatif arriver avant la facture."
+  },
+  {
+   "t0": 46.42,
+   "t1": 50.06,
+   "text": "La suite : le paiement en plusieurs fois, ce qu'il coûte vraiment."
+  }
+ ],
+ "source": "edge"
+}
