@@ -22,7 +22,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from . import commons, score, voice
+from . import commons, lint, score, voice
 from .frames import Renderer
 from .timeline import FPS, H, W, load
 
@@ -41,8 +41,20 @@ def _render_part(args):
     return path
 
 
+def check_plan(r: Renderer) -> None:
+    """Règles éditoriales (lint.py) : les avertissements s'affichent, les erreurs bloquent la planche."""
+    errors, warnings = lint.check(r.plan, r.shots)
+    for w in warnings:
+        print(f"   ⚠️ {w}")
+    if errors:
+        raise SystemExit("plan.json ne respecte pas les règles de la chaîne (docs/archive_shorts.md) :\n"
+                         + "\n".join(f"   ❌ {e}" for e in errors)
+                         + "\nCorrige plan.json et relance stills (exception justifiée : \"lint_ok\": {\"<règle>\": \"raison\"}).")
+
+
 def stills(episode: Path) -> Path:
     tl = load(episode); r = Renderer(episode, tl)
+    check_plan(r)
     ts = [1.5] + [(s["t0"] + min(s["t1"], tl.dur)) / 2 for s in r.shots] + [x[1] + 0.3 for x in r.stamps] + [tl.dur - 1]
     ts = sorted(min(tl.dur - 0.05, x) for x in ts)
     ims = [Image.fromarray(r.frame(int(t * FPS))).resize((270, 480)) for t in ts]

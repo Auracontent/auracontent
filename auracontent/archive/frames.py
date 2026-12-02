@@ -91,8 +91,10 @@ class Renderer:
         self.caps: dict[int, np.ndarray] = {}
         self.maps: dict[int, tuple] = {}
         yy, xx = np.mgrid[0:H, 0:W]
-        self.vig = (1 - 0.6 * (((xx - W / 2) / (W / 2)) ** 2 * 0.7 + ((yy - H / 2) / (H / 2)) ** 2) ** 1.4).clip(0.3, 1)[..., None].astype(np.float32)
-        g = np.ones((H, 1, 1), np.float32); g[:420, 0, 0] = np.linspace(0.5, 1, 420); g[H - 900:, 0, 0] = np.linspace(1, 0.62, 900)
+        bright = self.plan.get("grade", "clair") == "clair"   # vignette et dégradés plus légers : image moins sombre
+        vig_amt, vig_min, top, bottom = (0.38, 0.55, 0.62, 0.72) if bright else (0.6, 0.3, 0.5, 0.62)
+        self.vig = (1 - vig_amt * (((xx - W / 2) / (W / 2)) ** 2 * 0.7 + ((yy - H / 2) / (H / 2)) ** 2) ** 1.4).clip(vig_min, 1)[..., None].astype(np.float32)
+        g = np.ones((H, 1, 1), np.float32); g[:420, 0, 0] = np.linspace(top, 1, 420); g[H - 900:, 0, 0] = np.linspace(1, bottom, 900)
         self.grad = g
         self.grain = [cv2.GaussianBlur(self.rng.normal(0, 8, (H, W)).astype(np.float32), (0, 0), 0.8)[..., None] for _ in range(6)]
         fog = cv2.GaussianBlur(self.rng.normal(0, 1, (900, 2400)).astype(np.float32), (0, 0), 40)
@@ -120,9 +122,12 @@ class Renderer:
         if key not in self.images:
             a = cv2.imread(str(self.ep / "img" / f"{key}.jpg"), cv2.IMREAD_COLOR)[..., ::-1].astype(np.float32)
             g = a.mean(axis=2, keepdims=True)
-            grade = self.plan.get("grade", "sepia")
-            if grade == "sepia":
+            grade = self.plan.get("grade", "clair")
+            if grade == "sepia":     # ancien rendu : sépia marqué, sombre
                 a = 0.35 * a + 0.65 * np.concatenate([g * 1.07, g * 0.98, g * 0.84], axis=2)
+            elif grade == "clair":   # défaut (2/12/2026) : teinte chaude légère et image éclaircie, pour le flux Shorts
+                a = 0.6 * a + 0.4 * np.concatenate([g * 1.06, g * 1.0, g * 0.9], axis=2)
+                a = 255 * (np.clip(a, 0, 255) / 255) ** 0.82
             a = (a - a.mean()) * 1.18 + a.mean()
             self.images[key] = np.clip(a, 0, 255).astype(np.uint8)
         return self.images[key]

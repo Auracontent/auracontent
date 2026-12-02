@@ -29,6 +29,12 @@ Modèle complet : `episodes/archive/_exemple/plan.json`.
 
 ## 1. Choisir l'affaire
 
+- **Jour pour jour d'abord.** Le workflow te donne la date du jour. Cherche d'abord une affaire de la ligne de la chaîne
+  dont **l'anniversaire tombe aujourd'hui** (même jour, même mois, n'importe quelle année) : c'est le jour où les gens en
+  parlent et où YouTube pousse le sujet. Sinon, dans les 3 jours qui viennent. Sinon seulement, une affaire hors calendrier.
+  Écris-le dans `plan.json` : `"anniversaire": "MM-JJ"` (et l'année de l'événement dans `sources` comme d'habitude).
+  Le jour même, la légende peut commencer par « Il y a 108 ans jour pour jour… » ; jamais dans la 1re phrase de la voix
+  (pas de date en ouverture, section 3). Exemple raté : le dernier poilu mort le 11 novembre, publié le 30 novembre.
 - Ligne de la chaîne : un **lieu ou un objet du patrimoine français** réel, nommable et montrable (trésor perdu, monument à
   l'histoire cachée, édifice au destin improbable, loi absurde liée à un lieu, découverte archéologique, disparition,
   exploit oublié). Outre-mer compris. Pas de fait divers criminel, pas de science générale.
@@ -53,6 +59,9 @@ Modèle complet : `episodes/archive/_exemple/plan.json`.
 
 - **130 à 160 mots**, 45 à 60 s. Une entrée de `lines` = une phrase de 6 à 15 mots (une phrase très courte est permise :
   « Rien. », « Sauf que… »).
+- **La phrase 0 ne commence jamais par une date** (« Le 11 novembre 1918, … », « En 1420, … ») : mesuré sur la chaîne,
+  l'ouverture datée garde 60 % des gens, le paradoxe 73 %. Elle dit le paradoxe en 9 à 14 mots, au présent
+  (« Il meurt quinze minutes avant la fin de la guerre. Et l'armée change sa date. ») ; la date vient en phrase 1 ou 2.
 - Structure : **accroche** paradoxale (phrase 0) → 2 ou 3 détails qui montent → **retournement** sur sa propre ligne
   (« Sauf que… », « Mais… ») → conséquence → **chute** courte au dernier mot.
 - Dates et nombres en chiffres dans `text` (« le 10 mai 1927 ») : les sous-titres les montrent en jaune. Si la lecture peut
@@ -77,6 +86,10 @@ Modèle complet : `episodes/archive/_exemple/plan.json`.
 - `"images"` : `{"<clé>": "File:<nom exact sur Commons>"}`. Licences libres uniquement (le téléchargement vérifie).
 - Après `fetch`, **regarde chaque image** (Read sur `img/<clé>.jpg`) et note où sont les visages, l'objet, le détail utile :
   ces coordonnées (0 à 1) servent aux cadrages.
+- Une même archive sert **deux fois au plus** (variée par le cadrage) : cherche une archive de plus plutôt que de
+  reprendre le même portrait quatre fois. Le héros en gros plan (visage, objet) sert pour l'ouverture.
+- `"grade"` : `"clair"` par défaut (teinte chaude légère, image éclaircie, vignette douce) : dans le flux, une vidéo grise
+  et sombre passe pour terne. `"sepia"` (ancien rendu, sombre) seulement si l'histoire est vraiment nocturne ou funèbre.
 - Une archive par idée : chaque phrase montre ce qu'elle dit. Une étiquette ne nomme que ce qui est vraiment sur la photo
   (si la photo montre le fils, l'étiquette ne dit pas « sa mère »).
 
@@ -131,6 +144,12 @@ Règles :
 Le moteur ajoute un impact sur chaque tampon, un souffle à chaque coupe et un impact final, puis mixe à -14 LUFS.
 
 ## 9. Contrôle de la planche (obligatoire)
+
+`stills` vérifie d'abord les règles de la chaîne (`auracontent/archive/lint.py`) et **refuse de faire la planche** si
+la 1re phrase ouvre sur une date, si le 1er plan est trop large (`h` > 0,65), s'il n'y a pas de `map` avant 4 s, si une
+archive revient plus de 2 fois, ou si le titre contient une date en tête, « secret », un emoji ou un hashtag. Corrige
+`plan.json`. Une exception vraiment justifiée (pas de carte possible pour une affaire en mer, par exemple) s'écrit
+`"lint_ok": {"map": "raison"}`. Les avertissements (`bandeau`, `boucle`) sont à juger, pas à ignorer.
 
 Après `stills`, lis `stills.jpg` (temps des images dans `stills_times.json`) et corrige le plan puis recommence, tant qu'il reste :
 - un tampon, une étiquette ou un sous-titre sur un visage ;
