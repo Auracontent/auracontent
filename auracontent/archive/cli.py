@@ -45,6 +45,8 @@ def prepare_depth(r: Renderer) -> None:
     """Cartes de profondeur des archives qui ont du relief (1er plan, `fx.depth`), calculées une fois avant le rendu."""
     keys = sorted({s["image"] for s in r.shots if s.get("image") and r.depth_strength(s) > 0})
     depth.estimate([r.ep / "img" / f"{k}.jpg" for k in keys])
+    ok = [k for k in keys if depth.path_for(r.ep / "img" / f"{k}.jpg").exists()]
+    print(f"   relief : {len(ok)}/{len(keys)} archive(s) avec carte de profondeur ({', '.join(ok) or 'aucune'})")
 
 
 def check_plan(r: Renderer) -> None:
