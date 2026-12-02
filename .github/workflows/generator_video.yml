@@ -240,6 +240,25 @@ jobs:
           cache-dependency-glob: "uv.lock"
       - run: uv python install 3.12 && uv sync --locked --group default --group media
 
+      # IA des shorts d'archives : WhisperX (alignement mot à mot de la voix, archive/align.py) et Depth Anything small
+      # (relief des archives, archive/depth.py). PyTorch CPU, WhisperX sans sa partie transcription. Non bloquant :
+      # sans ces paquets, la voix est découpée aux silences et les plans restent plats, comme avant.
+      - name: Cache des modèles IA
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/torch
+            ~/.cache/huggingface
+            ~/nltk_data
+          key: ia-modeles-v1
+      - name: Dépendances IA (CPU)
+        continue-on-error: true
+        run: |
+          uv pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.8.*" "torchaudio==2.8.*" "torchvision==0.23.*"
+          uv pip install "transformers>=4.48,<5" "nltk>=3.9.1" "pandas>=2.2.3" "huggingface-hub<1.0"
+          uv pip install --no-deps "whisperx==3.8.6"
+          uv run --no-sync python -c "import torch, torchaudio, transformers, whisperx; print('IA prêtes : torch', torch.__version__)"
+
       - name: Dossier de l'épisode
         id: ep
         run: |

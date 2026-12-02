@@ -185,6 +185,24 @@ def cut_points(eng, path: Path, total: float, weights: list[float], inner: list[
     return cuts if dev <= MAX_RATE_DEVIATION else None
 
 
+def split_take(eng, full: Path, total: float, texts: list[str], out: Path) -> list[float] | None:
+    """Frontières des phrases dans la prise : d'abord l'alignement mot à mot (WhisperX, align.py), qui sait où chaque
+    mot est dit ; sinon le découpage par silences (`cut_points`). Les mots alignés sont gardés dans
+    voice/words_raw.json (temps dans la prise brute) pour contrôle."""
+    from . import align
+    weights = [len(t) for t in texts]
+    res = align.cuts(full, [align.clean_for_alignment(t) for t in texts])
+    if res is not None:
+        cuts, words = res
+        dev = rate_deviation(total, weights, cuts, [])
+        if dev <= 2 * MAX_RATE_DEVIATION:   # garde-fou large : l'alignement voit les mots, pas une moyenne
+            (out / "words_raw.json").write_text(json.dumps(words, ensure_ascii=False), encoding="utf-8")
+            print(f"   découpage : alignement WhisperX ({len(words)} mots, écart de débit {dev:.2f})")
+            return cuts
+        print(f"   alignement WhisperX invraisemblable (écart de débit {dev:.2f}) : découpage par silences")
+    return cut_points(eng, full, total, weights, [inner_pauses(t) for t in texts])
+
+
 def generate_lines(plan: dict, out: Path, attempts: int = 2) -> list[np.ndarray]:
     """Une requête Gemini pour toute la narration, découpée en phrases. Lève une erreur sans voix de secours."""
     from auracontent.services.audios.audio import AudioEngine, audio_duration
@@ -199,7 +217,7 @@ def generate_lines(plan: dict, out: Path, attempts: int = 2) -> list[np.ndarray]
         full = out / f"gemini_{k}.wav"
         eng._gemini_request(prompt, speech, full)
         total = audio_duration(str(full))
-        cuts = cut_points(eng, full, total, [len(t) for t in texts], [inner_pauses(t) for t in texts])
+        cuts = split_take(eng, full, total, texts, out)
         if cuts is not None:
             x = _read(full)
             bounds = [0.0] + cuts + [total]

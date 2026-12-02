@@ -22,7 +22,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from . import commons, lint, score, voice
+from . import commons, depth, lint, score, voice
 from .frames import Renderer
 from .timeline import FPS, H, W, load
 
@@ -41,6 +41,12 @@ def _render_part(args):
     return path
 
 
+def prepare_depth(r: Renderer) -> None:
+    """Cartes de profondeur des archives qui ont du relief (1er plan, `fx.depth`), calculées une fois avant le rendu."""
+    keys = sorted({s["image"] for s in r.shots if s.get("image") and r.depth_strength(s) > 0})
+    depth.estimate([r.ep / "img" / f"{k}.jpg" for k in keys])
+
+
 def check_plan(r: Renderer) -> None:
     """Règles éditoriales (lint.py) : les avertissements s'affichent, les erreurs bloquent la planche."""
     errors, warnings = lint.check(r.plan, r.shots)
@@ -55,6 +61,7 @@ def check_plan(r: Renderer) -> None:
 def stills(episode: Path) -> Path:
     tl = load(episode); r = Renderer(episode, tl)
     check_plan(r)
+    prepare_depth(r)
     ts = [1.5] + [(s["t0"] + min(s["t1"], tl.dur)) / 2 for s in r.shots] + [x[1] + 0.3 for x in r.stamps] + [tl.dur - 1]
     ts = sorted(min(tl.dur - 0.05, x) for x in ts)
     ims = [Image.fromarray(r.frame(int(t * FPS))).resize((270, 480)) for t in ts]
@@ -69,6 +76,7 @@ def stills(episode: Path) -> Path:
 
 def render(episode: Path, workers: int | None = None) -> Path:
     tl = load(episode); r = Renderer(episode, tl)
+    prepare_depth(r)          # déjà faites par `stills` en général : seules les cartes manquantes sont calculées
     work = episode / "build"; work.mkdir(exist_ok=True)
     mix = score.build(episode, tl, [s["t0"] for s in r.shots], [x[1] for x in r.stamps])
     workers = workers or max(1, min(4, (os.cpu_count() or 2)))

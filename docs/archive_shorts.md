@@ -101,7 +101,7 @@ Les plans se suivent sans trou, du `0` à `"fin"` (carton final compris).
 
 | Type | Usage |
 |---|---|
-| `image` | `keys: [[u, cx, cy, h], ...]` : la caméra va vers le sujet de la phrase. `h` 1,0 = image entière, 0,35 = détail. `fx`: `gray` (le faux, le passé), `dark`, `shake` (décollage, explosion) |
+| `image` | `keys: [[u, cx, cy, h], ...]` : la caméra va vers le sujet de la phrase. `h` 1,0 = image entière, 0,35 = détail. `fx`: `gray` (le faux, le passé), `dark`, `shake` (décollage, explosion), `depth` (relief 2.5D, 0 à 1,5 : voir plus bas) |
 | `split` | deux personnes ou avant/après : `top`, `bottom`, `labels` |
 | `map` | carte ancienne : `bbox`, `cam`, `pins` (apparaissent sur un mot), `route` (trajet, croix à l'arrivée), `names`, `fog` |
 | `fog` | brouillard : disparition, océan, ellipse |
@@ -118,6 +118,10 @@ Règles :
   - Dans les 4 premières secondes : un plan `map` de la France qui zoome sur le lieu, avec un `pin` posé sur le nom du lieu
     (le spectateur cherche si c'est près de chez lui : c'est la promesse de la chaîne).
   - L'accroche (`hook`) dit le paradoxe, pas le lieu : « UNE VICTOIRE / QUI N'A JAMAIS EU LIEU ».
+- **Relief (`fx.depth`)** : une carte de profondeur (Depth Anything) fait glisser le premier plan de la photo un peu plus
+  que le fond : l'archive prend du relief sans qu'on y invente rien. Le **premier plan l'a d'office** (1) ; ajoute
+  `"depth": 1` aux plans de personnes, de bâtiments, de paysages, jamais aux documents plats (journaux, lettres, plans,
+  cartes postales de texte) où le relief déforme l'écrit (`"depth": 0` pour l'enlever du premier plan si c'en est un).
 - Une image ne revient pas deux fois de suite. Une même image peut revenir plus tard avec un autre cadrage.
 - Les cadrages extrêmes (`h` < 0,35) floutent les petites images : vérifie sur la planche.
 
