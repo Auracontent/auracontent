@@ -1,0 +1,50 @@
+{
+ "napo": {
+  "title": "File:Ingres, Napoleon on his Imperial throne.jpg",
+  "author": "Jean-Auguste-Dominique Ingres",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Ingres,_Napoleon_on_his_Imperial_throne.jpg"
+ },
+ "aust": {
+  "title": "File:La bataille d'Austerlitz. 2 decembre 1805 (François Gérard).jpg",
+  "author": "François Gérard",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:La_bataille_d%27Austerlitz._2_decembre_1805_(Fran%C3%A7ois_G%C3%A9rard).jpg"
+ },
+ "col": {
+  "title": "File:Colonne Vendôme Paris 1.jpg",
+  "author": "Chabe01",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Colonne_Vend%C3%B4me_Paris_1.jpg"
+ },
+ "det": {
+  "title": "File:Colonne Vendôme Détails.jpg",
+  "author": "Nicolas Richoffer",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Colonne_Vend%C3%B4me_D%C3%A9tails.jpg"
+ },
+ "statue": {
+  "title": "File:Rétablissement de la statue de Napoléon Ier sur la colonne d'Austerlitz, 28 juillet 1833, ND70.jpg",
+  "author": "Brenet, Nicolas-Guy-Antoine (Paris, en 1773 - Paris, en 1846), graveur en médailles - Médailleur",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:R%C3%A9tablissement_de_la_statue_de_Napol%C3%A9on_Ier_sur_la_colonne_d%27Austerlitz,_28_juillet_1833,_ND70.jpg"
+ },
+ "fall": {
+  "title": "File:Destruction de la Colonne Vendôme en 1871.jpg",
+  "author": "Unknown author",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Destruction_de_la_Colonne_Vend%C3%B4me_en_1871.jpg"
+ },
+ "ground": {
+  "title": "File:La colonne Vendôme renversée pendant la commune de Paris, A. Disderi, 1871.jpg",
+  "author": "Franck",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:La_colonne_Vend%C3%B4me_renvers%C3%A9e_pendant_la_commune_de_Paris,_A._Disderi,_1871.jpg"
+ },
+ "courbet": {
+  "title": "File:Gustave Courbet, photograph Atelier Nadar, c. 1860s.jpg",
+  "author": "Nadar",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet,_photograph_Atelier_Nadar,_c._1860s.jpg"
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "duration": 47.94,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 3.95,
+   "text": "Cette colonne de Paris serait faite de 1 200 canons ennemis."
+  },
+  {
+   "t0": 4.35,
+   "t1": 9.93,
+   "text": "Elle célèbre Austerlitz, le 2 décembre 1805, la grande victoire de Napoléon."
+  },
+  {
+   "t0": 10.28,
+   "t1": 13.32,
+   "text": "Il promet de la couler dans le bronze des canons pris à l'ennemi."
+  },
+  {
+   "t0": 13.67,
+   "t1": 18.31,
+   "text": "Le chiffre officiel : 1 200 canons."
+  },
+  {
+   "t0": 19.11,
+   "t1": 19.42,
+   "text": "Sauf que…"
+  },
+  {
+   "t0": 20.02,
+   "t1": 22.02,
+   "text": "Les historiens n'en comptent pas deux cents."
+  },
+  {
+   "t0": 22.52,
+   "t1": 24.94,
+   "text": "La propagande impériale avait gonflé le chiffre."
+  },
+  {
+   "t0": 25.34,
+   "t1": 29.91,
+   "text": "Inaugurée en 1810, la colonne règne soixante ans sur la place Vendôme."
+  },
+  {
+   "t0": 30.26,
+   "t1": 34.4,
+   "text": "Le 16 mai 1871, la Commune de Paris la jette à terre."
+  },
+  {
+   "t0": 34.9,
+   "t1": 39.55,
+   "text": "Le peintre Gustave Courbet doit payer la reconstruction : 323 000 francs."
+  },
+  {
+   "t0": 40.0,
+   "t1": 42.94,
+   "text": "Il meurt en exil, la veille de la première échéance."
+  },
+  {
+   "t0": 43.64,
+   "t1": 47.94,
+   "text": "Le chiffre est faux. La légende, elle, tient encore."
+  }
+ ]
+}

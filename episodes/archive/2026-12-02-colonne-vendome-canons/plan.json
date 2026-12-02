@@ -1,0 +1,481 @@
+{
+ "slug": "colonne-vendome-canons",
+ "title": "La colonne de Napoléon : 1 200 canons promis, moins de 200 pris",
+ "caption": "Il y a 221 ans jour pour jour, Napoléon gagnait Austerlitz. La colonne Vendôme devait être faite de 1 200 canons ennemis : les historiens n'en comptent pas 200. Tu connaissais cette histoire ? #histoire #colonnevendome #napoleonicietla",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Colonne_Vend%C3%B4me",
+  "https://en.wikipedia.org/wiki/Vend%C3%B4me_Column",
+  "https://fr.wikipedia.org/wiki/Bataille_d%27Austerlitz",
+  "https://fr.wikipedia.org/wiki/Gustave_Courbet",
+  "https://www.napoleon.org/magazine/lieux/colonne-vendome-paris"
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator debunking a grand imperial boast. Firm, dry and a little amused at first; a real silence before 'Sauf que'; lower and graver on Courbet's exile; last line flat, final.",
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Cette colonne de Paris serait faite de 1 200 canons ennemis.",
+   "pause": 0.4,
+   "say": "Cette colonne de Paris serait faite de mille deux cents canons ennemis."
+  },
+  {
+   "text": "Elle célèbre Austerlitz, le 2 décembre 1805, la grande victoire de Napoléon.",
+   "pause": 0.35,
+   "say": "Elle célèbre Austerlitz, le deux décembre mille huit cent cinq, la grande victoire de Napoléon."
+  },
+  {
+   "text": "Il promet de la couler dans le bronze des canons pris à l'ennemi.",
+   "pause": 0.35
+  },
+  {
+   "text": "Le chiffre officiel : 1 200 canons.",
+   "pause": 0.8,
+   "say": "Le chiffre officiel : mille deux cents canons."
+  },
+  {
+   "text": "Sauf que…",
+   "pause": 0.6,
+   "direction": "Slow, a beat of silence, almost amused."
+  },
+  {
+   "text": "Les historiens n'en comptent pas deux cents.",
+   "pause": 0.5
+  },
+  {
+   "text": "La propagande impériale avait gonflé le chiffre.",
+   "pause": 0.4
+  },
+  {
+   "text": "Inaugurée en 1810, la colonne règne soixante ans sur la place Vendôme.",
+   "pause": 0.35,
+   "say": "Inaugurée en mille huit cent dix, la colonne règne soixante ans sur la place Vendôme."
+  },
+  {
+   "text": "Le 16 mai 1871, la Commune de Paris la jette à terre.",
+   "pause": 0.5,
+   "say": "Le seize mai mille huit cent soixante et onze, la Commune de Paris la jette à terre."
+  },
+  {
+   "text": "Le peintre Gustave Courbet doit payer la reconstruction : 323 000 francs.",
+   "pause": 0.45,
+   "say": "Le peintre Gustave Courbet doit payer la reconstruction : trois cent vingt-trois mille francs."
+  },
+  {
+   "text": "Il meurt en exil, la veille de la première échéance.",
+   "pause": 0.7,
+   "direction": "Quiet, grave."
+  },
+  {
+   "text": "Le chiffre est faux. La légende, elle, tient encore.",
+   "pause": 0.3
+  }
+ ],
+ "keywords": [
+  "colonne",
+  "paris",
+  "1 200",
+  "canons",
+  "austerlitz",
+  "napoléon",
+  "bronze",
+  "historiens",
+  "propagande",
+  "vendôme",
+  "commune",
+  "courbet",
+  "323 000",
+  "exil",
+  "légende"
+ ],
+ "hook": [
+  "1 200 CANONS FONDUS",
+  "POUR CETTE COLONNE",
+  "IL EN MANQUAIT"
+ ],
+ "header": "NAPOLÉON EST PASSÉ PAR LÀ · 1805",
+ "end_title": "LA COLONNE VENDÔME",
+ "images": {
+  "napo": "File:Ingres, Napoleon on his Imperial throne.jpg",
+  "aust": "File:La bataille d'Austerlitz. 2 decembre 1805 (François Gérard).jpg",
+  "col": "File:Colonne Vendôme Paris 1.jpg",
+  "det": "File:Colonne Vendôme Détails.jpg",
+  "statue": "File:Rétablissement de la statue de Napoléon Ier sur la colonne d'Austerlitz, 28 juillet 1833, ND70.jpg",
+  "fall": "File:Destruction de la Colonne Vendôme en 1871.jpg",
+  "ground": "File:La colonne Vendôme renversée pendant la commune de Paris, A. Disderi, 1871.jpg",
+  "courbet": "File:Gustave Courbet, photograph Atelier Nadar, c. 1860s.jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L0@0.55",
+   "image": "napo",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.2,
+     0.4
+    ]
+   ]
+  },
+  {
+   "bbox": [
+    -5.5,
+    8.5,
+    41.0,
+    51.5
+   ],
+   "names": [
+    {
+     "text": "FRANCE",
+     "lon": 1.8,
+     "lat": 46.2,
+     "size": 90
+    },
+    {
+     "text": "PARIS",
+     "lon": 2.35,
+     "lat": 48.5,
+     "size": 56
+    }
+   ],
+   "from": "L0@0.55",
+   "to": "L1",
+   "type": "map",
+   "cam": [
+    [
+     0,
+     0.56,
+     0.5,
+     1.0
+    ],
+    [
+     0.55,
+     0.561,
+     0.26,
+     0.3
+    ],
+    [
+     1,
+     0.561,
+     0.252,
+     0.22
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 2.35,
+     "lat": 48.85,
+     "label": "PLACE VENDÔME",
+     "at": "w:Paris@L0"
+    }
+   ]
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "aust",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.7,
+     0.3,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L4",
+   "image": "det",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.8,
+     0.6
+    ],
+    [
+     0.5,
+     0.5,
+     0.55,
+     0.45
+    ],
+    [
+     1,
+     0.5,
+     0.3,
+     0.4
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "type": "fog"
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "aust",
+   "keys": [
+    [
+     0,
+     0.2,
+     0.6,
+     0.6
+    ],
+    [
+     1,
+     0.15,
+     0.45,
+     0.45
+    ]
+   ],
+   "fx": {
+    "gray": 1
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "statue",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.7
+    ]
+   ],
+   "fx": {
+    "gray": 0.5
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "col",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.2,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.15,
+     0.4
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "fall",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.65,
+     0.9
+    ],
+    [
+     1,
+     0.58,
+     0.72,
+     0.65
+    ]
+   ]
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "courbet",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.7
+    ],
+    [
+     1,
+     0.5,
+     0.33,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L10",
+   "to": "L11",
+   "image": "ground",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.6,
+     0.5,
+     0.65
+    ]
+   ],
+   "fx": {
+    "gray": 0.6,
+    "dark": 0.2
+   }
+  },
+  {
+   "from": "L11",
+   "to": "fin",
+   "image": "col",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.18,
+     0.45
+    ]
+   ]
+  }
+ ],
+ "anniversaire": "12-02",
+ "grade": "clair",
+ "stamps": [
+  {
+   "text": "1 200 ?",
+   "at": "w:chiffre@L3",
+   "until": "L4",
+   "size": 130,
+   "y": 1150
+  },
+  {
+   "text": "FAUX",
+   "at": "w:faux@L11",
+   "until": "L11.end",
+   "size": 130,
+   "y": 1150
+  }
+ ],
+ "labels": [
+  {
+   "text": "AUSTERLITZ · 2 DÉCEMBRE 1805",
+   "from": "L1+0.2",
+   "to": "L2-0.2"
+  },
+  {
+   "text": "LES RELIEFS DE LA COLONNE",
+   "from": "L2+0.3",
+   "to": "L3-0.2"
+  },
+  {
+   "text": "MÉDAILLE DE LA COLONNE",
+   "from": "L6+0.2",
+   "to": "L7-0.2"
+  },
+  {
+   "text": "16 MAI 1871 · LA COMMUNE",
+   "from": "L8+0.2",
+   "to": "L9-0.2"
+  },
+  {
+   "text": "GUSTAVE COURBET",
+   "from": "L9+0.2",
+   "to": "L10-0.2"
+  }
+ ],
+ "flash": [
+  "L4"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L4",
+    "Am",
+    4.5
+   ],
+   [
+    "L5",
+    "fin",
+    "Dm",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L2",
+    "L4",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L2",
+    "L4"
+   ]
+  ],
+  "drone": [
+   [
+    "L4",
+    "L6"
+   ]
+  ],
+  "hits": [
+   [
+    "L4-0.03",
+    0.9
+   ],
+   [
+    "w:terre@L8",
+    0.6
+   ]
+  ]
+ }
+}
