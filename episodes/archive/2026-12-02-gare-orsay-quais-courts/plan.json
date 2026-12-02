@@ -1,0 +1,508 @@
+{
+ "slug": "gare-orsay-quais-courts",
+ "title": "Cette gare de 1900 a été condamnée… par ses quais trop courts",
+ "caption": "Inaugurée en 1900, la gare d'Orsay devient trop petite pour les trains, puis on veut la raser pour un hôtel. Sauf que… #histoire #france #paris #museedorsay #patrimoine",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Gare_d%27Orsay",
+  "https://www.musee-orsay.fr/fr/articles/histoire-du-musee-60",
+  "https://fr.wikipedia.org/wiki/Mus%C3%A9e_d%27Orsay"
+ ],
+ "voice": {
+  "name": "Charon",
+  "style": "French documentary narrator, amused and quietly admiring. Warm, measured; let the irony of 'trop courts' land; a real silence before 'Sauf que'; the last line almost a wink, slow.",
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Le 14 juillet 1900, Paris inaugure une gare toute neuve au bord de la Seine.",
+   "pause": 0.45,
+   "say": "Le quatorze juillet mille neuf cent, Paris inaugure une gare toute neuve au bord de la Seine."
+  },
+  {
+   "text": "Elle remplace un palais en ruines, incendié pendant la Commune.",
+   "pause": 0.4
+  },
+  {
+   "text": "Seuls les trains électriques y entrent.",
+   "pause": 0.4
+  },
+  {
+   "text": "Mais les trains grandissent.",
+   "pause": 0.5
+  },
+  {
+   "text": "En 1939, ses quais sont devenus trop courts pour les trains modernes.",
+   "pause": 0.6,
+   "say": "En mille neuf cent trente-neuf, ses quais sont devenus trop courts pour les trains modernes."
+  },
+  {
+   "text": "Les grandes lignes partent pour Austerlitz. Il ne reste que la banlieue.",
+   "pause": 0.4
+  },
+  {
+   "text": "En 1945, elle accueille les prisonniers de guerre revenus d'Allemagne.",
+   "pause": 0.4,
+   "say": "En mille neuf cent quarante-cinq, elle accueille les prisonniers de guerre revenus d'Allemagne."
+  },
+  {
+   "text": "En 1962, Orson Welles y tourne Le Procès.",
+   "pause": 0.35,
+   "say": "En mille neuf cent soixante-deux, Orson Welles y tourne Le Procès."
+  },
+  {
+   "text": "Puis, dans les années 1960, on veut la raser pour bâtir un hôtel.",
+   "pause": 0.8,
+   "say": "Puis, dans les années mille neuf cent soixante, on veut la raser pour bâtir un hôtel."
+  },
+  {
+   "text": "Sauf que…",
+   "pause": 0.8
+  },
+  {
+   "text": "Le 8 mars 1973, elle est inscrite aux monuments historiques.",
+   "pause": 0.4,
+   "say": "Le huit mars mille neuf cent soixante-treize, elle est inscrite aux monuments historiques."
+  },
+  {
+   "text": "En 1977, le président Giscard d'Estaing décide d'en faire un musée.",
+   "pause": 0.5,
+   "say": "En mille neuf cent soixante-dix-sept, le président Giscard d'Estaing décide d'en faire un musée."
+  },
+  {
+   "text": "En 1986, le musée d'Orsay ouvre.",
+   "pause": 0.35,
+   "say": "En mille neuf cent quatre-vingt-six, le musée d'Orsay ouvre."
+  },
+  {
+   "text": "Plus de 3 millions de visiteurs y entrent chaque année.",
+   "pause": 0.7,
+   "say": "Plus de trois millions de visiteurs y entrent chaque année."
+  },
+  {
+   "text": "Une gare trop courte pour les trains.",
+   "pause": 0.8
+  },
+  {
+   "text": "Mais pas pour l'art.",
+   "pause": 0.5,
+   "direction": "Slow, almost a smile, final."
+  }
+ ],
+ "images": {
+  "ruines": "File:Les ruines de la Cour des Comptes, Palais d'Orsay, quai Anatole-France (actuel Musée d'Orsay) 7ème arrondissement. D.455.jpg",
+  "chantier": "File:Inondations des chantiers de la gare d'Orléans, quai d'Orsay, 7ème arrondissement, Paris, PH82180.jpg",
+  "plan": "File:Gare d'Orléans - plan du sous-sol 1897.png",
+  "hall": "File:Gare d'Orsay vue générale du hall.jpg",
+  "carte08": "File:HL - PARIS - Gare d'Orléans (Quai d'Orsay).JPG",
+  "carte09": "File:La Gare d'Orleans et Quai d'Orsay.jpg",
+  "carte20": "File:LD - PARIS - La nouvelle gare d'Orléans.JPG",
+  "signac": "File:Paul Signac, Pont Royal and the Gare d'Orsay, ca. 1929–30.jpg",
+  "photo73": "File:Gare d'Orsay July 18, 1973.jpg",
+  "musee": "File:Gare d'Orsay (actuel Musee d'Orsay).jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "carte09",
+   "keys": [
+    [
+     0,
+     0.7,
+     0.45,
+     0.9
+    ],
+    [
+     1,
+     0.65,
+     0.4,
+     0.6
+    ]
+   ]
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "ruines",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.35,
+     0.7
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.5
+    ]
+   ],
+   "fx": {
+    "gray": 0.6
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "plan",
+   "keys": [
+    [
+     0,
+     0.4,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.6,
+     0.5,
+     0.75
+    ]
+   ]
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "hall",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.9
+    ],
+    [
+     1,
+     0.4,
+     0.4,
+     0.55
+    ]
+   ]
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "plan",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.78,
+     0.4,
+     0.65
+    ]
+   ]
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "carte20",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.85
+    ],
+    [
+     1,
+     0.3,
+     0.45,
+     0.55
+    ]
+   ],
+   "fx": {
+    "gray": 1
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "hall",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.62,
+     0.45
+    ],
+    [
+     1,
+     0.45,
+     0.6,
+     0.35
+    ]
+   ],
+   "fx": {
+    "gray": 0.5
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "type": "card",
+   "title": "1962",
+   "sub": "LE PROCÈS · ORSON WELLES"
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "carte08",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.9
+    ],
+    [
+     1,
+     0.55,
+     0.35,
+     0.55
+    ]
+   ],
+   "fx": {
+    "gray": 1,
+    "dark": 0.3
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "type": "fog"
+  },
+  {
+   "from": "L10",
+   "to": "L11",
+   "image": "photo73",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.62,
+     0.35,
+     0.55
+    ]
+   ]
+  },
+  {
+   "from": "L11",
+   "to": "L12",
+   "image": "carte09",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.3,
+     0.55
+    ],
+    [
+     1,
+     0.5,
+     0.6,
+     0.7
+    ]
+   ]
+  },
+  {
+   "from": "L12",
+   "to": "L14",
+   "image": "musee",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.35,
+     0.7
+    ],
+    [
+     0.5,
+     0.75,
+     0.6,
+     0.5
+    ],
+    [
+     1,
+     0.4,
+     0.55,
+     0.45
+    ]
+   ]
+  },
+  {
+   "from": "L14",
+   "to": "L15",
+   "image": "carte20",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.45,
+     0.45,
+     0.6
+    ]
+   ]
+  },
+  {
+   "from": "L15",
+   "to": "fin",
+   "image": "signac",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.3,
+     0.55,
+     0.55
+    ]
+   ]
+  }
+ ],
+ "keywords": [
+  "orsay",
+  "seine",
+  "commune",
+  "électriques",
+  "trop",
+  "courts",
+  "austerlitz",
+  "prisonniers",
+  "welles",
+  "procès",
+  "hôtel",
+  "sauf",
+  "giscard",
+  "musée",
+  "art",
+  "1900",
+  "1939",
+  "1973",
+  "1986"
+ ],
+ "hook": [
+  "UNE GARE DE 1900",
+  "CONDAMNÉE PAR",
+  "SES QUAIS TROP COURTS"
+ ],
+ "header": "LA GARE D'ORSAY · 1900",
+ "end_title": "LA GARE D'ORSAY",
+ "stamps": [
+  {
+   "text": "QUAIS TROP COURTS",
+   "at": "w:courts@L4",
+   "until": "L5",
+   "size": 100,
+   "y": 900
+  },
+  {
+   "text": "SAUVÉE",
+   "at": "w:inscrite@L10",
+   "until": "L11",
+   "size": 130,
+   "y": 900
+  }
+ ],
+ "labels": [
+  {
+   "text": "14 JUILLET 1900 · PARIS",
+   "from": "L0+0.3",
+   "to": "L1-0.2"
+  },
+  {
+   "text": "PALAIS D'ORSAY EN RUINES",
+   "from": "L1+0.2",
+   "to": "L2-0.2"
+  },
+  {
+   "text": "PLAN DE LA GARE · 1897",
+   "from": "L2+0.2",
+   "to": "L3-0.2"
+  },
+  {
+   "text": "1939 · BANLIEUE SEULE",
+   "from": "L5+0.2",
+   "to": "L6-0.2"
+  },
+  {
+   "text": "8 MARS 1973",
+   "from": "L10+0.2",
+   "to": "L11-0.2"
+  },
+  {
+   "text": "1986 · MUSÉE D'ORSAY",
+   "from": "L12+0.2",
+   "to": "L13-0.2"
+  }
+ ],
+ "flash": [
+  "L9"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L9",
+    "Dm",
+    4.0
+   ],
+   [
+    "L9",
+    "fin",
+    "Dmaj",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L4",
+    "L9",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L7",
+    "L9"
+   ]
+  ],
+  "drone": [
+   [
+    "L3",
+    "L5"
+   ]
+  ],
+  "hits": [
+   [
+    "L9-0.03",
+    0.9
+   ],
+   [
+    "w:art@L15",
+    0.6
+   ]
+  ]
+ }
+}

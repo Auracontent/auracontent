@@ -1,0 +1,85 @@
+{
+ "duration": 53.45,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 4.65,
+   "text": "Le 14 juillet 1900, Paris inaugure une gare toute neuve au bord de la Seine."
+  },
+  {
+   "t0": 5.1,
+   "t1": 8.34,
+   "text": "Elle remplace un palais en ruines, incendié pendant la Commune."
+  },
+  {
+   "t0": 8.74,
+   "t1": 10.55,
+   "text": "Seuls les trains électriques y entrent."
+  },
+  {
+   "t0": 10.95,
+   "t1": 12.2,
+   "text": "Mais les trains grandissent."
+  },
+  {
+   "t0": 12.7,
+   "t1": 16.62,
+   "text": "En 1939, ses quais sont devenus trop courts pour les trains modernes."
+  },
+  {
+   "t0": 17.22,
+   "t1": 20.56,
+   "text": "Les grandes lignes partent pour Austerlitz. Il ne reste que la banlieue."
+  },
+  {
+   "t0": 20.96,
+   "t1": 24.81,
+   "text": "En 1945, elle accueille les prisonniers de guerre revenus d'Allemagne."
+  },
+  {
+   "t0": 25.21,
+   "t1": 28.29,
+   "text": "En 1962, Orson Welles y tourne Le Procès."
+  },
+  {
+   "t0": 28.64,
+   "t1": 32.78,
+   "text": "Puis, dans les années 1960, on veut la raser pour bâtir un hôtel."
+  },
+  {
+   "t0": 33.58,
+   "t1": 34.18,
+   "text": "Sauf que…"
+  },
+  {
+   "t0": 34.98,
+   "t1": 38.68,
+   "text": "Le 8 mars 1973, elle est inscrite aux monuments historiques."
+  },
+  {
+   "t0": 39.08,
+   "t1": 43.22,
+   "text": "En 1977, le président Giscard d'Estaing décide d'en faire un musée."
+  },
+  {
+   "t0": 43.72,
+   "t1": 46.55,
+   "text": "En 1986, le musée d'Orsay ouvre."
+  },
+  {
+   "t0": 46.9,
+   "t1": 49.25,
+   "text": "Plus de 3 millions de visiteurs y entrent chaque année."
+  },
+  {
+   "t0": 49.95,
+   "t1": 51.57,
+   "text": "Une gare trop courte pour les trains."
+  },
+  {
+   "t0": 52.37,
+   "t1": 53.45,
+   "text": "Mais pas pour l'art."
+  }
+ ]
+}
