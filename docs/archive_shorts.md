@@ -96,14 +96,25 @@ Les plans se suivent sans trou, du `0` à `"fin"` (carton final compris).
 
 Règles :
 - Un plan par phrase en général, deux pour une phrase longue. Jamais plus de 4 s d'image sans mouvement.
-- Le premier plan est l'archive la plus forte, sous l'accroche.
+- Le premier plan est l'archive la plus forte, sous l'accroche. **Règle des chaînes d'histoire qui font des centaines de milliers
+  de vues** (relevé du 2/12/2026 sur « histoire de France ») : on comprend le sujet **sans le son, en moins d'une seconde**.
+  - Plan 0 : l'élément que tout le monde reconnaît (portrait du personnage célèbre, monument connu, une de journal) remplit
+    **au moins la moitié de l'écran** (`h` ≤ 0,6 sur le sujet) et **bouge dès la première image** (`keys` qui partent tout de suite).
+    Jamais un paysage large, un village vu de loin ou une façade inconnue en ouverture.
+  - Dans les 4 premières secondes : un plan `map` de la France qui zoome sur le lieu, avec un `pin` posé sur le nom du lieu
+    (le spectateur cherche si c'est près de chez lui : c'est la promesse de la chaîne).
+  - L'accroche (`hook`) dit le paradoxe, pas le lieu : « UNE VICTOIRE / QUI N'A JAMAIS EU LIEU ».
 - Une image ne revient pas deux fois de suite. Une même image peut revenir plus tard avec un autre cadrage.
 - Les cadrages extrêmes (`h` < 0,35) floutent les petites images : vérifie sur la planche.
 
 ## 7. L'habillage
 
 - `"hook"` : 2 ou 3 lignes de 22 caractères au plus, affichées 3,6 s ; la dernière (en jaune) est le retournement.
-- `"header"` : le sujet et l'année (« L'OISEAU BLANC · 1927 »), affiché ensuite en haut.
+- `"header"` : le sujet et l'année (« L'OISEAU BLANC · 1927 »), affiché ensuite en haut. Si l'affaire entre dans une
+  **série récurrente**, le header porte le nom de la série (« NAPOLÉON EST PASSÉ PAR LÀ · 1815 ») et la légende son hashtag :
+  c'est ce qui fait reconnaître la chaîne d'une vidéo à l'autre. Séries : « NAPOLÉON EST PASSÉ PAR LÀ » (#napoleonicietla),
+  « LA GRANDE GUERRE PRÈS DE CHEZ TOI » (#grandeguerreici), « LE PARIS QU'ON NE VOIT PLUS » (#parisdisparu),
+  « LES ROIS ONT DORMI ICI » (#roisici). Une affaire hors série garde le header simple. Vise une vidéo de série sur deux.
 - `"stamps"` : 1 à 3 tampons rouges au plus (`FAUX`, `DISPARUS`, `43 VICTOIRES`), posés sur le mot (`"at": "w:Rien@L6"`),
   jamais sur un visage : `"y"` (défaut 1060) se règle d'après la planche.
 - `"labels"` : noms, lieux, dates (30 caractères au plus), le temps du plan.
