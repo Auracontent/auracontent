@@ -279,8 +279,8 @@ class Renderer:
         k = self.depth_strength(s)
         dmap = self.depth_of(s["image"]) if k > 0 else None
         if dmap is not None:
-            dx, dy = depth.motion(u, k)
-            fr = depth.warp(fr, self.crop(s["image"], cx, cy, h, src=dmap), dx, dy)
+            dx, dy, dz = depth.motion(u, k)
+            fr = depth.warp(fr, self.crop(s["image"], cx, cy, h, src=dmap), dx, dy, dz)
         fr = fr.astype(np.float32)
         if fx.get("gray"):
             fr[:] = fr.mean(axis=2, keepdims=True)

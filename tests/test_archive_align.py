@@ -52,23 +52,54 @@ def test_clean_for_alignment_drops_signs_the_model_cannot_read():
     assert align.clean_for_alignment("En 1795, elle rouvre : « vitraux » brisés…") == "En 1795, elle rouvre vitraux brisés"
 
 
-def test_without_whisperx_the_silence_split_is_used(monkeypatch, tmp_path):
-    monkeypatch.setattr(align, "align_words", lambda wav, texts: None)
-    called = {}
+def _take_wav(path, lines_words=(9, 7, 8), word=0.25, inner=0.08, gap=1.0):
+    """Prise synthétique : chaque « mot » est un son de 0,25 s, 0,08 s entre deux mots, 1 s entre deux phrases.
+    Renvoie (durée, vraies frontières = milieux des pauses entre phrases)."""
+    import numpy as np
+    sr = voice.SR; parts, t, true = [], 0.0, []
+    for i, n in enumerate(lines_words):
+        for k in range(n):
+            tt = np.arange(int(word * sr)) / sr
+            parts.append(0.4 * np.sin(2 * np.pi * (180 + 20 * k) * tt) * np.minimum(1, tt / 0.02)); t += word
+            if k < n - 1:
+                parts.append(np.zeros(int(inner * sr))); t += inner
+        if i < len(lines_words) - 1:
+            parts.append(np.zeros(int(gap * sr))); true.append(t + gap / 2); t += gap
+    voice._write(path, np.concatenate(parts).astype(np.float32))
+    return t, true
 
-    def fake_cut_points(eng, full, total, weights, inner):
-        called["silences"] = True
-        return [3.0, 6.0]
-    monkeypatch.setattr(voice, "cut_points", fake_cut_points)
-    assert voice.split_take(None, Path("x.wav"), 9.0, TEXTS, tmp_path) == [3.0, 6.0]
-    assert called and not (tmp_path / "words_raw.json").exists()
+
+class _Eng:
+    """Moteur audio minimal : la vraie détection de silences (ffmpeg) sur le fichier synthétique."""
+    def detect_silences(self, path, noise_db=-35, min_silence=0.3):
+        from auracontent.services.audios.audio import AudioEngine
+        return AudioEngine.detect_silences(path, noise_db=noise_db, min_silence=min_silence)
+
+    def split_points(self, total, weights, silences):
+        from auracontent.services.audios.audio import AudioEngine
+        return AudioEngine.split_points(total, weights, silences)
 
 
-def test_with_whisperx_the_alignment_wins(monkeypatch, tmp_path):
-    al = _aligned([align.clean_for_alignment(t) for t in TEXTS])
-    total = al[-1]["end"] + 0.4
-    monkeypatch.setattr(align, "align_words",
-                        lambda wav, texts: align.map_words(texts, al))
-    monkeypatch.setattr(voice, "cut_points", lambda *a: pytest.fail("le découpage par silences ne doit pas servir"))
-    cuts = voice.split_take(None, Path("x.wav"), total, TEXTS, tmp_path)
-    assert len(cuts) == 2 and (tmp_path / "words_raw.json").exists()
+def test_a_wrong_alignment_is_snapped_to_the_real_silence(monkeypatch, tmp_path):
+    wav = tmp_path / "take.wav"; total, true = _take_wav(wav)
+    # WhisperX se trompe : la 1re frontière tombe 0,6 s trop tôt, AU MILIEU d'un mot de la phrase 1
+    monkeypatch.setattr(align, "cuts", lambda w, t: ([true[0] - 0.6, true[1] + 0.3], []))
+    cuts = voice.split_take(_Eng(), wav, total, TEXTS, tmp_path)
+    assert cuts == pytest.approx(true, abs=0.08)
+
+
+def test_cuts_on_words_are_refused(monkeypatch, tmp_path):
+    import numpy as np
+    wav = tmp_path / "take.wav"
+    tt = np.arange(int(9.0 * voice.SR)) / voice.SR
+    voice._write(wav, (0.4 * np.sin(2 * np.pi * 200 * tt)).astype(np.float32))      # aucun silence nulle part
+    monkeypatch.setattr(align, "cuts", lambda w, t: ([3.0, 6.0], []))
+    monkeypatch.setattr(voice, "cut_points", lambda *a: [3.0, 6.0])
+    assert voice.split_take(_Eng(), wav, 9.0, TEXTS, tmp_path) is None
+
+
+def test_without_whisperx_the_silence_split_is_snapped_too(monkeypatch, tmp_path):
+    wav = tmp_path / "take.wav"; total, true = _take_wav(wav)
+    monkeypatch.setattr(align, "cuts", lambda w, t: None)
+    monkeypatch.setattr(voice, "cut_points", lambda *a: [true[0] + 0.35, true[1] - 0.3])
+    assert voice.split_take(_Eng(), wav, total, TEXTS, tmp_path) == pytest.approx(true, abs=0.08)

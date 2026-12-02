@@ -185,22 +185,82 @@ def cut_points(eng, path: Path, total: float, weights: list[float], inner: list[
     return cuts if dev <= MAX_RATE_DEVIATION else None
 
 
+HOP = 0.01            # enveloppe d'énergie : fenêtres de 10 ms
+SNAP_SILENCE = 0.8    # une coupe va au vrai silence le plus proche dans cette fenêtre (s)
+SNAP_QUIET = 0.4      # sinon au creux d'énergie le plus proche dans cette fenêtre (s)
+LOUD_DB = 12          # une coupe à moins de 12 dB sous la parole tombe sur un mot
+
+
+def envelope(x: np.ndarray) -> np.ndarray:
+    """Énergie en dB par fenêtre de 10 ms."""
+    hop = int(HOP * SR); n = max(1, len(x) // hop)
+    return 20 * np.log10(np.sqrt((x[: n * hop].reshape(n, hop) ** 2).mean(axis=1)) + 1e-9)
+
+
+def speech_level(env: np.ndarray) -> float:
+    """Niveau typique de la parole : médiane des fenêtres actives (à moins de 40 dB du maximum)."""
+    act = env[env > env.max() - 40]
+    return float(np.median(act)) if len(act) else float(env.max())
+
+
+def snap(cut: float, env: np.ndarray, silences: list[tuple[float, float]]) -> float:
+    """Recolle une coupe approximative sur le vrai silence le plus proche (milieu), sinon sur le creux d'énergie le
+    plus bas à ±0,4 s : une coupe ne doit jamais tomber au milieu d'un mot."""
+    near = [((a + b) / 2, b - a) for a, b in silences if abs((a + b) / 2 - cut) <= SNAP_SILENCE]
+    if near:
+        return min(near, key=lambda m: abs(m[0] - cut) - 0.3 * m[1])[0]
+    i0 = max(0, int((cut - SNAP_QUIET) / HOP)); i1 = min(len(env), int((cut + SNAP_QUIET) / HOP) + 1)
+    if i1 <= i0:
+        return cut
+    w = env[i0:i1] + 3.0 * np.abs(np.arange(i0, i1) * HOP - cut)   # le plus bas, à distance égale le plus proche
+    return (i0 + int(np.argmin(w)) + 0.5) * HOP
+
+
+def loud_cuts(cuts: list[float], env: np.ndarray) -> list[int]:
+    """Indices des coupes qui tombent sur de la parole (énergie à ±20 ms proche du niveau de la parole)."""
+    level = speech_level(env)
+    bad = []
+    for k, c in enumerate(cuts):
+        i = int(c / HOP); seg = env[max(0, i - 2): i + 3]
+        if len(seg) and seg.max() > level - LOUD_DB:
+            bad.append(k)
+    return bad
+
+
 def split_take(eng, full: Path, total: float, texts: list[str], out: Path) -> list[float] | None:
-    """Frontières des phrases dans la prise : d'abord l'alignement mot à mot (WhisperX, align.py), qui sait où chaque
-    mot est dit ; sinon le découpage par silences (`cut_points`). Les mots alignés sont gardés dans
-    voice/words_raw.json (temps dans la prise brute) pour contrôle."""
+    """Frontières des phrases dans la prise. Deux estimations : l'alignement mot à mot (WhisperX, align.py) et le
+    découpage par silences (`cut_points`). Chaque coupe est ensuite RECOLLÉE au vrai silence le plus proche (`snap`) :
+    WhisperX dit à peu près où finit la phrase, le son dit où couper. On garde l'estimation dont aucune coupe ne tombe
+    sur un mot ; si les deux en coupent un, None (la voix est refusée plutôt que publiée coupée).
+    Malpasset (2/12) : l'alignement seul, sur 50 s d'un bloc, coupait « …une loi autorise à épouser » en plein mot."""
     from . import align
     weights = [len(t) for t in texts]
+    env = envelope(_read(full))
+    silences = eng.detect_silences(str(full), noise_db=-35, min_silence=0.12) if eng is not None else []
+    candidates = []
     res = align.cuts(full, [align.clean_for_alignment(t) for t in texts])
     if res is not None:
         cuts, words = res
-        dev = rate_deviation(total, weights, cuts, [])
-        if dev <= 2 * MAX_RATE_DEVIATION:   # garde-fou large : l'alignement voit les mots, pas une moyenne
-            (out / "words_raw.json").write_text(json.dumps(words, ensure_ascii=False), encoding="utf-8")
-            print(f"   découpage : alignement WhisperX ({len(words)} mots, écart de débit {dev:.2f})")
-            return cuts
-        print(f"   alignement WhisperX invraisemblable (écart de débit {dev:.2f}) : découpage par silences")
-    return cut_points(eng, full, total, weights, [inner_pauses(t) for t in texts])
+        (out / "words_raw.json").write_text(json.dumps(words, ensure_ascii=False), encoding="utf-8")
+        candidates.append(("alignement WhisperX", cuts))
+    sil = cut_points(eng, full, total, weights, [inner_pauses(t) for t in texts])
+    if sil is not None:
+        candidates.append(("silences", sil))
+    best = None
+    for name, cuts in candidates:
+        snapped = [snap(c, env, silences) for c in cuts]
+        if any(b <= a + 0.2 for a, b in zip([0.0] + snapped, snapped + [total])):
+            print(f"   découpage {name} : coupes trop proches après recollage, écarté"); continue
+        bad = loud_cuts(snapped, env)
+        moved = max((abs(a - b) for a, b in zip(cuts, snapped)), default=0.0)
+        print(f"   découpage {name} : {len(bad)} coupe(s) sur un mot, recollage maximal {moved:.2f} s")
+        if not bad:
+            return snapped
+        if best is None or len(bad) < best[0]:
+            best = (len(bad), name, [k + 1 for k in bad])
+    if best:
+        print(f"   ❌ toutes les découpes tombent sur un mot (meilleure : {best[1]}, après les phrases {best[2]})")
+    return None
 
 
 def generate_lines(plan: dict, out: Path, attempts: int = 2) -> list[np.ndarray]:

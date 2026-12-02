@@ -18,7 +18,9 @@ import numpy as np
 
 MODEL = "LiheYoung/depth-anything-small-hf"
 MAX_SIDE = 1024          # l'estimation n'a pas besoin de la pleine résolution
-DEFAULT_PX = 34          # glissement maximal du premier plan par rapport au fond, en pixels de sortie (1080 de large)
+DEFAULT_PX = 90          # glissement du premier plan par rapport au fond sur tout le plan, en pixels (1080 de large)
+DEFAULT_ZOOM = 0.07      # le premier plan grossit de 7 % de plus que le fond sur tout le plan (effet d'avancée)
+# Malpasset (2/12) : avec 34 px et sans avancée, le relief ne se voyait pas sous le zoom du cadrage.
 
 
 def path_for(img: Path) -> Path:
@@ -71,21 +73,24 @@ def estimate(images: list[Path]) -> int:
     return n
 
 
-def warp(frame: np.ndarray, depth: np.ndarray, shift_px: float, lift_px: float = 0.0) -> np.ndarray:
+def warp(frame: np.ndarray, depth: np.ndarray, shift_px: float, lift_px: float = 0.0, zoom: float = 0.0) -> np.ndarray:
     """Décale chaque pixel selon sa profondeur (proche = plus de décalage) : `shift_px` horizontal, `lift_px` vertical,
-    pour le premier plan ; le fond (profondeur 0) ne bouge pas. Échantillonnage inverse avec cv2.remap."""
-    if abs(shift_px) < 0.05 and abs(lift_px) < 0.05:
+    `zoom` (grossissement relatif, autour du centre) pour le premier plan ; le plan moyen ne bouge pas.
+    Échantillonnage inverse avec cv2.remap."""
+    if abs(shift_px) < 0.05 and abs(lift_px) < 0.05 and abs(zoom) < 1e-4:
         return frame
     h, w = frame.shape[:2]
     d = depth.astype(np.float32) - 0.5          # le plan moyen reste fixe : le relief se répartit devant et derrière
     xs, ys = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
-    mx = (xs - float(shift_px) * d).astype(np.float32)
-    my = (ys - float(lift_px) * d).astype(np.float32)
+    cx, cy = w / 2, h * 0.45
+    mx = (xs - float(shift_px) * d - (xs - cx) * float(zoom) * d).astype(np.float32)
+    my = (ys - float(lift_px) * d - (ys - cy) * float(zoom) * d).astype(np.float32)
     return cv2.remap(frame, mx, my, interpolation=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 
 
-def motion(u: float, strength: float = 1.0) -> tuple[float, float]:
-    """Glissement du premier plan au temps u (0 → 1 du plan) : de -A/2 à +A/2 en douceur, un peu de montée."""
+def motion(u: float, strength: float = 1.0) -> tuple[float, float, float]:
+    """Mouvement du premier plan au temps u (0 → 1 du plan), en douceur : glissement de -A/2 à +A/2, un peu de
+    montée, et avancée (grossissement relatif) de -Z/2 à +Z/2."""
     s = (0.5 - 0.5 * np.cos(np.pi * min(1.0, max(0.0, u)))) - 0.5
     a = DEFAULT_PX * float(strength)
-    return float(a * s), float(0.3 * a * s)
+    return float(a * s), float(0.3 * a * s), float(DEFAULT_ZOOM * float(strength) * s)
