@@ -62,12 +62,14 @@ def publish_channel(channel: str) -> bool:
     print(f"📝 Légende :\n{caption}")
 
     delay = cfg.get("delay_between_platforms", 15)
+    first_comment = cfg.get("first_comment")   # YouTube seulement (à épingler à la main : l'API ne sait pas épingler)
     all_ok = True
     for i, (platform, account_id) in enumerate(platforms):
         if i:
             print(f"⏳ Pause de {delay}s...")
             time.sleep(delay)
-        ok = publish_to_platform(platform, account_id, video.url, video.title, caption, api_key)
+        ok = publish_to_platform(platform, account_id, video.url, video.title, caption, api_key,
+                                 first_comment=first_comment)
         if not ok and platform == "tiktok":
             time.sleep(10)
             ok = publish_to_platform(platform, account_id, video.url, video.title, caption, api_key, draft=True)

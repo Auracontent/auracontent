@@ -10,9 +10,22 @@ import requests
 ZERNIO_POSTS_URL = "https://zernio.com/api/v1/posts"
 
 
+def _platform_data(platform: str, title: str, first_comment: str | None) -> dict:
+    """Champs propres à la plateforme, dans `platforms[].platformSpecificData` (format documenté par Zernio).
+
+    YouTube : sans `title` ici, Zernio prend la 1re ligne de la légende comme titre (d'où des titres qui
+    commençaient par les emojis de la légende). `firstComment` : publié par la chaîne juste après la vidéo."""
+    if platform != "youtube":
+        return {}
+    data = {"title": (title or "").strip()[:100]}
+    if first_comment and first_comment.strip():
+        data["firstComment"] = first_comment.strip()[:10000]
+    return {"platformSpecificData": data}
+
+
 def _platform_settings(platform: str, title: str, draft: bool) -> dict:
-    if platform == "youtube":
-        return {"youtubeSettings": {"title": title, "privacy_status": "PUBLIC"}}
+    if platform == "youtube":   # ancien champ, gardé en plus de platformSpecificData.title
+        return {"youtubeSettings": {"title": (title or "").strip()[:100], "privacy_status": "PUBLIC"}}
     if platform == "tiktok":
         return {
             "tiktokSettings": {
@@ -37,13 +50,14 @@ def publish_to_platform(
     caption: str,
     api_key: str,
     draft: bool = False,
+    first_comment: str | None = None,
 ) -> bool:
     """Publie une vidéo (par URL) sur une plateforme. True si publiée ou doublon."""
     print(f"\n🚀 Publication sur {platform.upper()}{' (brouillon)' if draft else ''}...")
     payload = {
         "content": caption,
         "mediaItems": [{"type": "video", "url": video_url}],
-        "platforms": [{"platform": platform, "accountId": account_id}],
+        "platforms": [{"platform": platform, "accountId": account_id, **_platform_data(platform, title, first_comment)}],
         "publishNow": True,
         **_platform_settings(platform, title, draft),
     }

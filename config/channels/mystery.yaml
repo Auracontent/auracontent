@@ -289,6 +289,9 @@ publish:
     - {platform: youtube, account_env: YOUTUBE_ACCOUNT_ID_MYSTERY}
     - {platform: tiktok,  account_env: TIKTOK_ACCOUNT_ID_MYSTERY}
   delay_between_platforms: 15
+  # 1er commentaire publié par la chaîne sous chaque vidéo YouTube (à épingler) : les demandes de villes
+  # donnent une raison de s'abonner (« la prochaine est peut-être chez moi ») et de futurs sujets.
+  first_comment: "📍 Dis-moi ta ville en commentaire : la prochaine histoire se passera peut-être chez toi."
   stats:                              # boucle de feedback Zernio (bandit des hooks)
     platform: null                    # tiktok | youtube | null = toutes
     account_env: null                 # ex : TIKTOK_ACCOUNT_ID_MYSTERY pour ne lire qu'un compte

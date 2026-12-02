@@ -142,3 +142,24 @@ def test_example_plan_is_complete():
         assert plan.get(key), key
     assert all(v.startswith("File:") for v in plan["images"].values())
     assert len(plan["hook"]) <= 3 and all(len(line) <= 24 for line in plan["hook"])
+
+
+def test_longest_gaps_recovers_drifting_narration():
+    # 6 phrases dont une très courte (« Sauf que… ») ; Gemini laisse ~1 s après chaque phrase, plus des micro-pauses
+    # dans les phrases : la position attendue au prorata des caractères dérive, mais les plus longs silences tiennent.
+    texts = ["x" * 70, "x" * 60, "x" * 9, "x" * 80, "x" * 55, "x" * 40]
+    durs = [4.4, 3.9, 0.8, 5.2, 3.6, 2.7]
+    silences, t, cuts_true = [], 0.0, []
+    for i, d in enumerate(durs):
+        silences.append((t + d * 0.45, t + d * 0.45 + 0.3))      # respiration dans la phrase
+        t += d
+        if i < len(durs) - 1:
+            silences.append((t, t + 1.1)); cuts_true.append(t + 0.55); t += 1.1
+    cuts = voice.longest_gaps(t, [len(x) for x in texts], silences)
+    assert cuts == pytest.approx(cuts_true)
+
+
+def test_longest_gaps_refuses_implausible_split():
+    # les silences tombent au début alors que la 1re phrase est la plus longue : morceaux sans rapport avec le texte
+    silences = [(2.0, 3.0), (3.4, 3.7)]
+    assert voice.longest_gaps(20.0, [200, 10, 10], silences) is None

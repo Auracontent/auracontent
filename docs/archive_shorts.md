@@ -29,9 +29,19 @@ Modèle complet : `episodes/archive/_exemple/plan.json`.
 
 ## 1. Choisir l'affaire
 
+- **Jour pour jour d'abord.** Lis la date du jour (`date +%F` ; si aucune affaire n'est imposée). Cherche d'abord une affaire de la ligne de la chaîne
+  dont **l'anniversaire tombe aujourd'hui** (même jour, même mois, n'importe quelle année) : c'est le jour où les gens en
+  parlent et où YouTube pousse le sujet. Sinon, dans les 3 jours qui viennent. Sinon seulement, une affaire hors calendrier.
+  Écris-le dans `plan.json` : `"anniversaire": "MM-JJ"` (et l'année de l'événement dans `sources` comme d'habitude).
+  Le jour même, la légende peut commencer par « Il y a 108 ans jour pour jour… » ; jamais dans la 1re phrase de la voix
+  (pas de date en ouverture, section 3). Exemple raté : le dernier poilu mort le 11 novembre, publié le 30 novembre.
 - Ligne de la chaîne : un **lieu ou un objet du patrimoine français** réel, nommable et montrable (trésor perdu, monument à
   l'histoire cachée, édifice au destin improbable, loi absurde liée à un lieu, découverte archéologique, disparition,
   exploit oublié). Outre-mer compris. Pas de fait divers criminel, pas de science générale.
+- **Priorité à ce que tout le monde connaît** : l'affaire s'accroche à un personnage célèbre (Napoléon, Jeanne d'Arc,
+  Louis XIV, Marie Curie…), un grand événement (Révolution, Grande Guerre…) ou un monument connu ; un lieu local est
+  le décor, pas l'accroche. Mesuré sur la chaîne : « 11 novembre 1918, 10 h 45 » (Grande Guerre + un village) part bien,
+  un village inconnu seul ne retient pas dans le flux.
 - Il faut une **vraie histoire** : un paradoxe ou un retournement qu'on peut dire en une phrase
   (« La France a fêté une victoire qui n'a jamais eu lieu »). Une simple curiosité ne suffit pas.
 - Il faut **au moins 6 archives libres** sur Wikimedia Commons : photos anciennes, cartes postales, gravures, unes de journaux,
@@ -49,6 +59,9 @@ Modèle complet : `episodes/archive/_exemple/plan.json`.
 
 - **130 à 160 mots**, 45 à 60 s. Une entrée de `lines` = une phrase de 6 à 15 mots (une phrase très courte est permise :
   « Rien. », « Sauf que… »).
+- **La phrase 0 ne commence jamais par une date** (« Le 11 novembre 1918, … », « En 1420, … ») : mesuré sur la chaîne,
+  l'ouverture datée garde 60 % des gens, le paradoxe 73 %. Elle dit le paradoxe en 9 à 14 mots, au présent
+  (« Il meurt quinze minutes avant la fin de la guerre. Et l'armée change sa date. ») ; la date vient en phrase 1 ou 2.
 - Structure : **accroche** paradoxale (phrase 0) → 2 ou 3 détails qui montent → **retournement** sur sa propre ligne
   (« Sauf que… », « Mais… ») → conséquence → **chute** courte au dernier mot.
 - Dates et nombres en chiffres dans `text` (« le 10 mai 1927 ») : les sous-titres les montrent en jaune. Si la lecture peut
@@ -73,6 +86,10 @@ Modèle complet : `episodes/archive/_exemple/plan.json`.
 - `"images"` : `{"<clé>": "File:<nom exact sur Commons>"}`. Licences libres uniquement (le téléchargement vérifie).
 - Après `fetch`, **regarde chaque image** (Read sur `img/<clé>.jpg`) et note où sont les visages, l'objet, le détail utile :
   ces coordonnées (0 à 1) servent aux cadrages.
+- Une même archive sert **deux fois au plus** (variée par le cadrage) : cherche une archive de plus plutôt que de
+  reprendre le même portrait quatre fois. Le héros en gros plan (visage, objet) sert pour l'ouverture.
+- `"grade"` : `"clair"` par défaut (teinte chaude légère, image éclaircie, vignette douce) : dans le flux, une vidéo grise
+  et sombre passe pour terne. `"sepia"` (ancien rendu, sombre) seulement si l'histoire est vraiment nocturne ou funèbre.
 - Une archive par idée : chaque phrase montre ce qu'elle dit. Une étiquette ne nomme que ce qui est vraiment sur la photo
   (si la photo montre le fils, l'étiquette ne dit pas « sa mère »).
 
@@ -92,20 +109,31 @@ Les plans se suivent sans trou, du `0` à `"fin"` (carton final compris).
 
 Règles :
 - Un plan par phrase en général, deux pour une phrase longue. Jamais plus de 4 s d'image sans mouvement.
-- Le premier plan est l'archive la plus forte, sous l'accroche.
+- Le premier plan est l'archive la plus forte, sous l'accroche. **Règle des chaînes d'histoire qui font des centaines de milliers
+  de vues** (relevé du 2/12/2026 sur « histoire de France ») : on comprend le sujet **sans le son, en moins d'une seconde**.
+  - Plan 0 : l'élément que tout le monde reconnaît (portrait du personnage célèbre, monument connu, une de journal) remplit
+    **au moins la moitié de l'écran** (`h` ≤ 0,6 sur le sujet) et **bouge dès la première image** (`keys` qui partent tout de suite).
+    Jamais un paysage large, un village vu de loin ou une façade inconnue en ouverture.
+  - Dans les 4 premières secondes : un plan `map` de la France qui zoome sur le lieu, avec un `pin` posé sur le nom du lieu
+    (le spectateur cherche si c'est près de chez lui : c'est la promesse de la chaîne).
+  - L'accroche (`hook`) dit le paradoxe, pas le lieu : « UNE VICTOIRE / QUI N'A JAMAIS EU LIEU ».
 - Une image ne revient pas deux fois de suite. Une même image peut revenir plus tard avec un autre cadrage.
 - Les cadrages extrêmes (`h` < 0,35) floutent les petites images : vérifie sur la planche.
 
 ## 7. L'habillage
 
 - `"hook"` : 2 ou 3 lignes de 22 caractères au plus, affichées 3,6 s ; la dernière (en jaune) est le retournement.
-- `"header"` : le sujet et l'année (« L'OISEAU BLANC · 1927 »), affiché ensuite en haut.
+- `"header"` : le sujet et l'année (« L'OISEAU BLANC · 1927 »), affiché ensuite en haut. Si l'affaire entre dans une
+  **série récurrente**, le header porte le nom de la série (« NAPOLÉON EST PASSÉ PAR LÀ · 1815 ») et la légende son hashtag :
+  c'est ce qui fait reconnaître la chaîne d'une vidéo à l'autre. Séries : « NAPOLÉON EST PASSÉ PAR LÀ » (#napoleonicietla),
+  « LA GRANDE GUERRE PRÈS DE CHEZ TOI » (#grandeguerreici), « LE PARIS QU'ON NE VOIT PLUS » (#parisdisparu),
+  « LES ROIS ONT DORMI ICI » (#roisici). Une affaire hors série garde le header simple. Vise une vidéo de série sur deux.
 - `"stamps"` : 1 à 3 tampons rouges au plus (`FAUX`, `DISPARUS`, `43 VICTOIRES`), posés sur le mot (`"at": "w:Rien@L6"`),
   jamais sur un visage : `"y"` (défaut 1060) se règle d'après la planche.
 - `"labels"` : noms, lieux, dates (30 caractères au plus), le temps du plan.
 - `"flash"` : flash blanc sur le retournement (`["L5"]`).
 - `"keywords"` : noms propres et mots forts, en jaune dans les sous-titres (les chiffres le sont d'office).
-- `"end_title"` : le nom de l'affaire sur le carton final (au-dessus de « abonne-toi pour la prochaine affaire »).
+- `"end_title"` : le nom de l'affaire sur le carton final (au-dessus de « abonne-toi : la prochaine est peut-être chez toi »).
 - Zones sûres de la chaîne : rien d'important au-dessus de y = 200, sous y = 1440 ni à droite de x = 930. Le moteur les respecte
   (filigrane en haut à gauche, sous-titres à y = 1344).
 
@@ -117,6 +145,12 @@ Le moteur ajoute un impact sur chaque tampon, un souffle à chaque coupe et un i
 
 ## 9. Contrôle de la planche (obligatoire)
 
+`stills` vérifie d'abord les règles de la chaîne (`auracontent/archive/lint.py`) et **refuse de faire la planche** si
+la 1re phrase ouvre sur une date, si le 1er plan est trop large (`h` > 0,65), s'il n'y a pas de `map` avant 4 s, si une
+archive revient plus de 2 fois, ou si le titre contient une date en tête, « secret », un emoji ou un hashtag. Corrige
+`plan.json`. Une exception vraiment justifiée (pas de carte possible pour une affaire en mer, par exemple) s'écrit
+`"lint_ok": {"map": "raison"}`. Les avertissements (`bandeau`, `boucle`) sont à juger, pas à ignorer.
+
 Après `stills`, lis `stills.jpg` (temps des images dans `stills_times.json`) et corrige le plan puis recommence, tant qu'il reste :
 - un tampon, une étiquette ou un sous-titre sur un visage ;
 - une étiquette qui ne correspond pas à la photo ;
@@ -126,6 +160,9 @@ Après `stills`, lis `stills.jpg` (temps des images dans `stills_times.json`) et
 
 ## 10. Légende et métadonnées
 
-- `"title"` : 70 caractères au plus, la promesse de l'accroche.
+- `"title"` : 70 caractères au plus, un **paradoxe affirmé** qui commence par l'élément connu de tous (personnage,
+  événement, monument) ; le lieu suit, avec son département s'il n'est pas célèbre. Modèle mesuré sur la chaîne :
+  « La France a fêté une victoire qui n'a jamais existé » (72,8 % ont continué de regarder). Jamais « Découvrez le
+  secret… », « mystère », « caché » seuls (36 % : nos pires), pas d'emoji, pas de majuscules d'emphase, pas de hashtag.
 - `"caption"` : 1 ou 2 phrases qui donnent envie, puis 4 à 6 hashtags (`#histoire #france` + le sujet). Le hashtag de marque
   `#cestarriveici` est ajouté à l'upload.

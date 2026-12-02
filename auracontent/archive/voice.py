@@ -67,6 +67,43 @@ def prompt_for(plan: dict, texts: list[str]) -> tuple[str, dict]:
     return "\n\n".join(header) + "\n\nTRANSCRIPT TO READ ALOUD (read only this):\n\n" + body, speech
 
 
+def longest_gaps(total: float, weights: list[float], silences: list[tuple[float, float]],
+                 ratio: float = 3.5) -> list[float] | None:
+    """Repli quand `split_points` échoue : Gemini marque une pause d'environ une seconde après chaque phrase, donc
+    les n-1 silences les plus longs sont les fins de phrases. On les prend, dans l'ordre, et on vérifie que chaque
+    morceau a une durée plausible pour la longueur de son texte (entre 1/ratio et ratio fois l'attendu)."""
+    n = len(weights)
+    if n < 2:
+        return []
+    inner = [(a, b) for a, b in silences if 0.3 < (a + b) / 2 < total - 0.3]
+    if len(inner) < n - 1:
+        return None
+    cuts = sorted((a + b) / 2 for a, b in sorted(inner, key=lambda s: s[1] - s[0], reverse=True)[: n - 1])
+    bounds = [0.0] + cuts + [total]
+    per_char = total / sum(weights)
+    for w, x0, x1 in zip(weights, bounds, bounds[1:]):
+        expected = max(0.4, w * per_char)
+        if not (expected / ratio <= x1 - x0 <= expected * ratio):
+            return None
+    return cuts
+
+
+def cut_points(eng, path: Path, total: float, weights: list[float]) -> list[float] | None:
+    """Frontières des phrases dans UNE prise Gemini, sans nouvelle requête (le quota TTS est le goulot) :
+    plusieurs seuils de silence, puis le repli sur les plus longs silences."""
+    for min_silence, noise_db in ((0.25, -35), (0.18, -35), (0.12, -32)):
+        silences = eng.detect_silences(str(path), noise_db=noise_db, min_silence=min_silence)
+        cuts = eng.split_points(total, weights, silences)
+        if cuts is not None:
+            return cuts
+    for min_silence in (0.25, 0.18):
+        cuts = longest_gaps(total, weights, eng.detect_silences(str(path), min_silence=min_silence))
+        if cuts is not None:
+            print("   découpage : repli sur les silences les plus longs")
+            return cuts
+    return None
+
+
 def generate_lines(plan: dict, out: Path, attempts: int = 2) -> list[np.ndarray]:
     """Une requête Gemini pour toute la narration, découpée en phrases. Lève une erreur sans voix de secours."""
     from auracontent.services.audios.audio import AudioEngine, audio_duration
@@ -81,7 +118,7 @@ def generate_lines(plan: dict, out: Path, attempts: int = 2) -> list[np.ndarray]
         full = out / f"gemini_{k}.wav"
         eng._gemini_request(prompt, speech, full)
         total = audio_duration(str(full))
-        cuts = eng.split_points(total, [len(t) for t in texts], eng.detect_silences(str(full), min_silence=0.25))
+        cuts = cut_points(eng, full, total, [len(t) for t in texts])
         if cuts is not None:
             x = _read(full)
             bounds = [0.0] + cuts + [total]
