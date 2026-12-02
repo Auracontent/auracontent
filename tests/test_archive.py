@@ -163,3 +163,51 @@ def test_longest_gaps_refuses_implausible_split():
     # les silences tombent au début alors que la 1re phrase est la plus longue : morceaux sans rapport avec le texte
     silences = [(2.0, 3.0), (3.4, 3.7)]
     assert voice.longest_gaps(20.0, [200, 10, 10], silences) is None
+
+
+def _take(texts, rates, gap=0.9, comma=0.4):
+    """Prise simulée : silences aux virgules (dans la phrase) et entre les phrases ; renvoie (durée, silences, vraies coupes)."""
+    t, sil, true = 0.0, [], []
+    for i, (tx, r) in enumerate(zip(texts, rates)):
+        d = len(tx) / r
+        for k, c in enumerate(tx.rstrip(".")):
+            if c in ",:":
+                x = t + d * k / len(tx); sil.append((x, x + comma)); d += comma
+        t += d
+        if i < len(texts) - 1:
+            sil.append((t, t + gap)); true.append(t + gap / 2); t += gap
+    return t, sorted(sil), true
+
+
+NOTRE_DAME = ["Napoléon se couronne empereur dans une cathédrale mise en vente pour être démolie.",
+              "Le 2 décembre 1804, tout Paris se presse à Notre-Dame.",
+              "Onze ans plus tôt, elle était un temple de la Raison.",
+              "Puis un entrepôt de vin, ses statues décapitées.",
+              "Fin 1793, on la met en vente pour la démolir.",
+              "Sauf qu'en juillet 1794, Robespierre tombe.",
+              "Et la vente de la cathédrale est annulée.",
+              "En 1795, elle rouvre : vitraux brisés, sol couvert de gravats."]
+
+
+def test_coherent_cuts_find_every_sentence_where_split_points_drifts():
+    from auracontent.services.audios.audio import AudioEngine
+    rates = [17, 13, 16.5, 13.5, 17, 13, 16, 13.5]          # débit qui varie d'une phrase à l'autre (± 15 %)
+    total, sil, true = _take(NOTRE_DAME, rates, gap=0.7, comma=0.45)
+    w, inner = [len(t) for t in NOTRE_DAME], [voice.inner_pauses(t) for t in NOTRE_DAME]
+    assert voice.coherent_cuts(total, w, sil, inner=inner) == pytest.approx(true)
+    old = AudioEngine.split_points(total, w, sil)
+    assert old is None or old != pytest.approx(true)       # l'ancien découpage se trompe sur cette prise
+
+
+def test_rate_deviation_flags_the_notre_dame_failure():
+    total, sil, true = _take(NOTRE_DAME, [15] * 8)
+    w = [len(t) for t in NOTRE_DAME]
+    assert voice.rate_deviation(total, w, true, sil) < 1.25      # les virgules allongent un peu certaines phrases
+    wrong = list(true); wrong[5] = true[6] - 1.6             # la phrase 6 ne garde que la fin de sa voix
+    assert voice.rate_deviation(total, w, wrong, sil) > voice.MAX_RATE_DEVIATION
+
+
+def test_inner_pauses_counts_punctuation_inside_a_sentence():
+    assert voice.inner_pauses("En 1795, elle rouvre : vitraux brisés, sol couvert de gravats.") == 3
+    assert voice.inner_pauses("Elle a failli disparaître. Elle a couronné un empire.") == 1
+    assert voice.inner_pauses("Et la vente de la cathédrale est annulée.") == 0
