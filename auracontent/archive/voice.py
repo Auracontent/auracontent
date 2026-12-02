@@ -13,6 +13,7 @@ Une voix enregistrée à la main peut remplacer Gemini : déposer voice/lines/00
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import wave
 from pathlib import Path
@@ -20,7 +21,7 @@ from pathlib import Path
 import numpy as np
 
 SR = 24000
-DEFAULT_VOICE = "Charon"
+DEFAULT_VOICE = "Orus"   # voix de la chaîne depuis le 2/12/2026 (ferme, un peu incrédule)
 DEFAULT_STYLE = ("French documentary narrator telling a true story. Deep, calm and intimate, never theatrical. "
                  "Unhurried pace with real silences; a short beat before each reveal.")
 
@@ -57,7 +58,8 @@ def prompt_for(plan: dict, texts: list[str]) -> tuple[str, dict]:
     v = plan.get("voice", {})
     header = [v.get("style") or DEFAULT_STYLE,
               "Read this French narration as one continuous documentary voice-over. "
-              "Each numbered line is one sentence: make a clear pause of about one second after every line. "
+              "Each numbered line is one sentence: leave a long, clear silence of about one and a half seconds after "
+              "every line, and only short breaths inside a line. "
               "Never read the numbers."]
     notes = [f"- Line {i + 1}: {ln['direction']}" for i, ln in enumerate(plan["lines"]) if ln.get("direction")]
     if notes:
@@ -88,20 +90,99 @@ def longest_gaps(total: float, weights: list[float], silences: list[tuple[float,
     return cuts
 
 
-def cut_points(eng, path: Path, total: float, weights: list[float]) -> list[float] | None:
-    """Frontières des phrases dans UNE prise Gemini, sans nouvelle requête (le quota TTS est le goulot) :
-    plusieurs seuils de silence, puis le repli sur les plus longs silences."""
+MAX_RATE_DEVIATION = 1.6   # débit d'une phrase : entre 1/1,6 et 1,6 fois le débit moyen de la prise
+
+
+def _speech(bounds: list[float], gaps: dict[float, float]) -> list[float]:
+    """Durée parlée de chaque morceau : la moitié de chaque silence de coupe n'est pas de la parole."""
+    return [max(0.05, b - a - gaps.get(a, 0) / 2 - gaps.get(b, 0) / 2) for a, b in zip(bounds, bounds[1:])]
+
+
+def rate_deviation(total: float, weights: list[float], cuts: list[float],
+                   silences: list[tuple[float, float]]) -> float:
+    """Écart du débit le plus anormal (1 = toutes les phrases au même débit). Une phrase de 41 caractères dite en
+    1,3 s (31 car./s, Notre-Dame le 2/12) alors que la prise est à 15 car./s donne ~2 : le découpage est faux."""
+    gaps = {(a + b) / 2: b - a for a, b in silences}
+    speech = _speech([0.0] + list(cuts) + [total], gaps)
+    rate = sum(speech) / sum(weights)
+    return max(max(d / max(0.6, w * rate), max(0.6, w * rate) / d) for w, d in zip(weights, speech))
+
+
+def inner_pauses(text: str) -> int:
+    """Respirations attendues DANS une phrase : virgules, deux-points, points-virgules, points de suspension et
+    points intérieurs (« Elle a failli disparaître. Elle a couronné un empire. »)."""
+    body = text.strip().rstrip(".!?…» ")
+    return len(re.findall(r"[,;:]|…|\.\s", body))
+
+
+def coherent_cuts(total: float, weights: list[float], silences: list[tuple[float, float]],
+                  pause_bonus: float = 0.35, inner: list[int] | None = None) -> list[float] | None:
+    """Toutes les frontières choisies ENSEMBLE (programmation dynamique) parmi les silences : chaque phrase doit avoir
+    un débit proche du débit moyen de la prise, et les vraies pauses (Gemini en marque ~1 s après chaque phrase)
+    sont préférées aux respirations dans une phrase. `split_points` plaçait chaque frontière seule, au prorata des
+    caractères : une erreur se propageait aux phrases suivantes. `inner` : respirations attendues dans chaque phrase
+    (ponctuation) ; un morceau qui contient plus de silences que sa phrase n'a de virgules est pénalisé."""
+    n = len(weights)
+    if n < 2:
+        return []
+    cand = sorted(((a + b) / 2, b - a) for a, b in silences if 0.3 < (a + b) / 2 < total - 0.3)
+    if len(cand) < n - 1:
+        return None
+    speech_total = total - sum(L for _, L in cand) * 0.5
+    rate = speech_total / sum(weights)
+    pos = [0.0] + [m for m, _ in cand] + [total]
+    gap = [0.0] + [L for _, L in cand] + [0.0]
+    K = len(pos)
+
+    def seg_cost(i: int, j: int, k: int) -> float:
+        d = max(0.05, pos[j] - pos[i] - gap[i] / 2 - gap[j] / 2)
+        c = float(np.log(d / max(0.6, weights[k] * rate)) ** 2)
+        if inner is not None:   # silences laissés DANS le morceau, comparés aux virgules de la phrase
+            extra = (j - i - 1) - inner[k]
+            c += 0.6 * extra if extra > 0 else 0.15 * -extra
+        return c
+
+    INF = float("inf")
+    best = [[INF] * K for _ in range(n + 1)]
+    back = [[-1] * K for _ in range(n + 1)]
+    best[0][0] = 0.0
+    for k in range(1, n + 1):
+        js = [K - 1] if k == n else range(k, K - 1 - (n - k) + 1)
+        for j in js:
+            bonus = 0.0 if j == K - 1 else -pause_bonus * float(np.log(max(gap[j], 0.05) / 0.3))
+            for i in range(k - 1, j):
+                if best[k - 1][i] == INF:
+                    continue
+                c = best[k - 1][i] + seg_cost(i, j, k - 1) + bonus
+                if c < best[k][j]:
+                    best[k][j], back[k][j] = c, i
+    if best[n][K - 1] == INF:
+        return None
+    cuts, j = [], K - 1
+    for k in range(n, 0, -1):
+        j = back[k][j]
+        if k > 1:
+            cuts.append(pos[j])
+    return sorted(cuts)
+
+
+def cut_points(eng, path: Path, total: float, weights: list[float], inner: list[int] | None = None) -> list[float] | None:
+    """Frontières des phrases dans UNE prise Gemini, sans nouvelle requête (le quota TTS est le goulot). Plusieurs
+    seuils de silence ; pour chacun, la répartition cohérente (`coherent_cuts`) et l'ancienne (`split_points`). On
+    garde la plus régulière, et seulement si aucune phrase n'a un débit invraisemblable : sinon None (la voix est
+    refusée plutôt que publiée avec des sous-titres décalés)."""
+    tried = []
     for min_silence, noise_db in ((0.25, -35), (0.18, -35), (0.12, -32)):
         silences = eng.detect_silences(str(path), noise_db=noise_db, min_silence=min_silence)
-        cuts = eng.split_points(total, weights, silences)
-        if cuts is not None:
-            return cuts
-    for min_silence in (0.25, 0.18):
-        cuts = longest_gaps(total, weights, eng.detect_silences(str(path), min_silence=min_silence))
-        if cuts is not None:
-            print("   découpage : repli sur les silences les plus longs")
-            return cuts
-    return None
+        for cuts in (coherent_cuts(total, weights, silences, inner=inner), eng.split_points(total, weights, silences),
+                     longest_gaps(total, weights, silences)):
+            if cuts is not None and len(cuts) == len(weights) - 1:
+                tried.append((rate_deviation(total, weights, cuts, silences), cuts))
+    if not tried:
+        return None
+    dev, cuts = min(tried, key=lambda x: x[0])
+    print(f"   découpage : écart de débit maximal {dev:.2f} (limite {MAX_RATE_DEVIATION})")
+    return cuts if dev <= MAX_RATE_DEVIATION else None
 
 
 def generate_lines(plan: dict, out: Path, attempts: int = 2) -> list[np.ndarray]:
@@ -118,7 +199,7 @@ def generate_lines(plan: dict, out: Path, attempts: int = 2) -> list[np.ndarray]
         full = out / f"gemini_{k}.wav"
         eng._gemini_request(prompt, speech, full)
         total = audio_duration(str(full))
-        cuts = cut_points(eng, full, total, [len(t) for t in texts])
+        cuts = cut_points(eng, full, total, [len(t) for t in texts], [inner_pauses(t) for t in texts])
         if cuts is not None:
             x = _read(full)
             bounds = [0.0] + cuts + [total]
