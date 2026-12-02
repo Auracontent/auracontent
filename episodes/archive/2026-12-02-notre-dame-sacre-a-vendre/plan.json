@@ -1,0 +1,474 @@
+{
+ "slug": "notre-dame-sacre-a-vendre",
+ "title": "Napoléon s'est fait sacrer dans une cathédrale mise en vente",
+ "caption": "Il y a 222 ans jour pour jour, Napoléon se couronnait à Notre-Dame… une cathédrale qu'on avait mise en vente pour la démolir onze ans plus tôt. #histoire #france #napoleon #notredame #napoleonicietla",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Sacre_de_Napol%C3%A9on_Ier",
+  "https://fr.wikipedia.org/wiki/Cath%C3%A9drale_Notre-Dame_de_Paris",
+  "https://www.pariszigzag.fr/insolite/histoire-insolite-paris/quand-notre-dame-de-paris-servait-dentrepot/"
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, firm and a little incredulous, like revealing a forgotten scandal. Steady pace; slow down on 'mise en vente' and 'Sauf que'; a proud, measured tone on the coronation.",
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Napoléon se couronne empereur dans une cathédrale mise en vente pour être démolie.",
+   "pause": 0.5
+  },
+  {
+   "text": "Le 2 décembre 1804, tout Paris se presse à Notre-Dame.",
+   "pause": 0.35
+  },
+  {
+   "text": "Onze ans plus tôt, elle était un temple de la Raison.",
+   "pause": 0.35
+  },
+  {
+   "text": "Puis un entrepôt de vin, ses statues décapitées.",
+   "pause": 0.35
+  },
+  {
+   "text": "Fin 1793, on la met en vente pour la démolir.",
+   "pause": 0.6
+  },
+  {
+   "text": "Sauf qu'en juillet 1794, Robespierre tombe.",
+   "pause": 0.8,
+   "direction": "Slow, low, a beat of suspense."
+  },
+  {
+   "text": "Et la vente de la cathédrale est annulée.",
+   "pause": 0.5
+  },
+  {
+   "text": "En 1795, elle rouvre : vitraux brisés, sol couvert de gravats.",
+   "pause": 0.35
+  },
+  {
+   "text": "En 1802, le Concordat la rend au culte.",
+   "pause": 0.35
+  },
+  {
+   "text": "Pour le sacre, Percier et Fontaine la cachent sous des tentures.",
+   "pause": 0.35
+  },
+  {
+   "text": "Le pape Pie VII est venu de Rome pour bénir l'empereur.",
+   "pause": 0.35
+  },
+  {
+   "text": "Mais c'est Napoléon qui prend la couronne, et se la pose lui-même.",
+   "pause": 0.7,
+   "direction": "Measured, then almost amused on 'lui-même'."
+  },
+  {
+   "text": "La cérémonie dure près de cinq heures.",
+   "pause": 0.35
+  },
+  {
+   "text": "Elle a failli disparaître. Elle a couronné un empire.",
+   "pause": 0.5,
+   "direction": "Quiet, final."
+  }
+ ],
+ "keywords": [
+  "napoléon",
+  "couronne",
+  "empereur",
+  "cathédrale",
+  "vente",
+  "démolie",
+  "notre-dame",
+  "raison",
+  "entrepôt",
+  "vin",
+  "décapitées",
+  "sauf",
+  "robespierre",
+  "annulée",
+  "concordat",
+  "percier",
+  "fontaine",
+  "pie",
+  "vii",
+  "lui-même",
+  "cinq",
+  "heures",
+  "disparaître",
+  "empire",
+  "sauf"
+ ],
+ "hook": [
+  "NAPOLÉON SE COURONNE",
+  "DANS UNE CATHÉDRALE",
+  "MISE EN VENTE"
+ ],
+ "header": "NAPOLÉON EST PASSÉ PAR LÀ · 1804",
+ "end_title": "LE SACRE DE NOTRE-DAME",
+ "images": {
+  "david": "File:Jacques-Louis David - Le Sacre de Napoléon.jpg",
+  "raison": "File:Charles-Louis Müller, La fête de la raison à Notre-Dame de Paris le 10 novembre 1793.jpg",
+  "raison2": "File:Rèv. de Paris. - Fête de la Raison - N º215 P.210. G.28910.jpg",
+  "projet": "File:Projet de décoration du chœur de Notre-Dame et du trône pontifical pour le sacre de Napoléon. D.2159.jpg",
+  "pie": "File:David - Portrait du pape Pie VII, 1805, Inv.3702.jpg",
+  "jos": "File:Joséphine Impératrice. (Reproduction du couronnement de l'Impératrice Joséphine) - btv1b53250940c.jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L0@0.5",
+   "image": "david",
+   "keys": [
+    [
+     0,
+     0.58,
+     0.62,
+     0.55
+    ],
+    [
+     1,
+     0.57,
+     0.6,
+     0.42
+    ]
+   ]
+  },
+  {
+   "bbox": [
+    -5.5,
+    8.5,
+    41.0,
+    51.5
+   ],
+   "names": [
+    {
+     "text": "FRANCE",
+     "lon": 1.8,
+     "lat": 46.2,
+     "size": 90
+    },
+    {
+     "text": "PARIS",
+     "lon": 2.35,
+     "lat": 48.5,
+     "size": 56
+    }
+   ],
+   "from": "L0@0.5",
+   "to": "L2",
+   "type": "map",
+   "cam": [
+    [
+     0,
+     0.56,
+     0.5,
+     1.0
+    ],
+    [
+     0.55,
+     0.561,
+     0.26,
+     0.3
+    ],
+    [
+     1,
+     0.561,
+     0.252,
+     0.22
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 2.35,
+     "lat": 48.85,
+     "label": "NOTRE-DAME",
+     "at": "L1"
+    }
+   ]
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "raison2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.4,
+     0.4,
+     0.7
+    ]
+   ]
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "raison",
+   "keys": [
+    [
+     0,
+     0.42,
+     0.78,
+     0.4
+    ],
+    [
+     1,
+     0.4,
+     0.72,
+     0.35
+    ]
+   ],
+   "fx": {
+    "dark": 0.15
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "type": "card",
+   "title": "FIN 1793",
+   "sub": "NOTRE-DAME MISE EN VENTE"
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "type": "fog"
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "type": "card",
+   "title": "9 THERMIDOR",
+   "sub": "LA VENTE EST ANNULÉE"
+  },
+  {
+   "from": "L7",
+   "to": "L9",
+   "image": "raison",
+   "keys": [
+    [
+     0,
+     0.78,
+     0.45,
+     0.4
+    ],
+    [
+     1,
+     0.2,
+     0.2,
+     0.5
+    ]
+   ],
+   "fx": {
+    "gray": 0.6
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "projet",
+   "keys": [
+    [
+     0,
+     0.3,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.6,
+     0.55,
+     0.5
+    ]
+   ]
+  },
+  {
+   "from": "L10",
+   "to": "L11",
+   "image": "pie",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.8
+    ],
+    [
+     1,
+     0.5,
+     0.32,
+     0.55
+    ]
+   ]
+  },
+  {
+   "from": "L11",
+   "to": "L12",
+   "image": "david",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.6,
+     0.8
+    ],
+    [
+     1,
+     0.57,
+     0.72,
+     0.45
+    ]
+   ]
+  },
+  {
+   "from": "L12",
+   "to": "L13",
+   "image": "jos",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.66,
+     0.3
+    ],
+    [
+     1,
+     0.5,
+     0.64,
+     0.22
+    ]
+   ]
+  },
+  {
+   "from": "L13",
+   "to": "fin",
+   "image": "projet",
+   "keys": [
+    [
+     0,
+     0.2,
+     0.5,
+     0.7
+    ],
+    [
+     1,
+     0.7,
+     0.5,
+     0.55
+    ]
+   ]
+  }
+ ],
+ "stamps": [
+  {
+   "text": "À DÉMOLIR",
+   "at": "w:démolir@L4",
+   "until": "L5",
+   "size": 130,
+   "y": 1150
+  },
+  {
+   "text": "LUI-MÊME",
+   "at": "w:lui-même@L11",
+   "until": "L12",
+   "size": 100,
+   "y": 1150
+  }
+ ],
+ "labels": [
+  {
+   "text": "PARIS · 2 DÉCEMBRE 1804",
+   "from": "L1+0.2",
+   "to": "L2-0.2"
+  },
+  {
+   "text": "1793 · TEMPLE DE LA RAISON",
+   "from": "L2+0.2",
+   "to": "L3-0.2"
+  },
+  {
+   "text": "ENTREPÔT DE VIN",
+   "from": "L3+0.2",
+   "to": "L4-0.2"
+  },
+  {
+   "text": "1795 · ROUVERTE",
+   "from": "L7+0.2",
+   "to": "L8-0.2"
+  },
+  {
+   "text": "1802 · LE CONCORDAT",
+   "from": "L8+0.2",
+   "to": "L9-0.2"
+  },
+  {
+   "text": "DÉCORS DE PERCIER ET FONTAINE",
+   "from": "L9+0.2",
+   "to": "L10-0.2"
+  },
+  {
+   "text": "PIE VII",
+   "from": "L10+0.2",
+   "to": "L11-0.2"
+  }
+ ],
+ "flash": [
+  "L5",
+  "L11"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L5",
+    "Am",
+    4.5
+   ],
+   [
+    "L6",
+    "fin",
+    "Dm",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L3",
+    "L5",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L3",
+    "L5"
+   ]
+  ],
+  "drone": [
+   [
+    "L5",
+    "L7"
+   ]
+  ],
+  "hits": [
+   [
+    "L5-0.03",
+    0.8
+   ],
+   [
+    "w:couronne@L11",
+    0.6
+   ]
+  ]
+ },
+ "anniversaire": "12-02",
+ "grade": "clair"
+}
