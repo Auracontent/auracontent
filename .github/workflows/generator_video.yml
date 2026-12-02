@@ -246,6 +246,7 @@ jobs:
           D=$(date -u +%Y-%m-%d)
           echo "dir=episodes/archive/$D-a-nommer" >> "$GITHUB_OUTPUT"
           echo "date=$D" >> "$GITHUB_OUTPUT"
+          ls -d episodes/archive/$D-*/ 2>/dev/null | sort > "$RUNNER_TEMP/episodes_avant.txt" || true   # épisodes du jour déjà là (2e lancement)
           if [ -z "$GEMINI_API_KEY" ]; then echo "::error::Secret GEMINI_API_KEY absent : pas de voix."; exit 1; fi
 
       - name: Claude réalise le short
@@ -276,7 +277,8 @@ jobs:
         id: done
         run: |
           git pull -q --rebase || git pull -q
-          E=$(ls -d episodes/archive/${{ steps.ep.outputs.date }}-*/ 2>/dev/null | sort | tail -n 1)
+          # seulement un dossier créé par CE lancement : un 2e essai le même jour ne doit pas reprendre l'épisode du 1er
+          E=$(comm -13 "$RUNNER_TEMP/episodes_avant.txt" <(ls -d episodes/archive/${{ steps.ep.outputs.date }}-*/ 2>/dev/null | sort) | tail -n 1)
           E=${E%/}
           [ -n "$E" ] || { echo "::error::Aucun épisode créé aujourd'hui."; exit 1; }
           if [ -f "$E/PROBLEME.md" ]; then echo "::error::Le réalisateur s'est arrêté :"; cat "$E/PROBLEME.md"; exit 1; fi
