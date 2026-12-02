@@ -38,6 +38,7 @@ __pycache__/
 
 # Shorts d'archives : seuls plan.json, stills.jpg, img/credits.json et voice/timing.json sont versionnés
 episodes/archive/*/img/*.jpg
+episodes/archive/*/img/*.depth.png
 episodes/archive/*/voice/*.wav
 episodes/archive/*/voice/lines/
 episodes/archive/*/build/

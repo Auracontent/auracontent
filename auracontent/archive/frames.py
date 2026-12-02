@@ -24,6 +24,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from config.settings import ASSETS_DIR
 
+from . import depth
 from .timeline import FPS, H, W, Timeline
 
 FONTS = ASSETS_DIR / "archive" / "fonts"
@@ -73,6 +74,7 @@ class Renderer:
         self.ep, self.tl, self.plan = episode, tl, tl.plan
         self.rng = np.random.default_rng(3)
         self.images: dict[str, np.ndarray] = {}
+        self.depths: dict[str, np.ndarray | None] = {}
         self.shots = []
         for s in self.plan["shots"]:
             d = dict(s); d["t0"], d["t1"] = tl.t(s["from"]), tl.t(s["to"]); self.shots.append(d)
@@ -132,14 +134,29 @@ class Renderer:
             self.images[key] = np.clip(a, 0, 255).astype(np.uint8)
         return self.images[key]
 
-    def crop(self, key, cx, cy, h, ow=W, oh=H) -> np.ndarray:
-        a = self.img(key); ih, iw = a.shape[:2]
+    def crop(self, key, cx, cy, h, ow=W, oh=H, src: np.ndarray | None = None) -> np.ndarray:
+        a = self.img(key) if src is None else src; ih, iw = a.shape[:2]
         ch = h * ih; cw = ch * ow / oh
         if cw > iw:
             cw = iw; ch = cw * oh / ow
         x0 = min(max(cx * iw - cw / 2, 0), iw - cw); y0 = min(max(cy * ih - ch / 2, 0), ih - ch); s = ow / cw
         return cv2.warpAffine(a, np.float32([[s, 0, -x0 * s], [0, s, -y0 * s]]), (ow, oh), flags=cv2.INTER_LINEAR,
                               borderMode=cv2.BORDER_REFLECT)
+
+    def depth_of(self, key: str) -> np.ndarray | None:
+        """Carte de profondeur de l'archive (depth.py), à la taille de l'image, ou None (plan plat)."""
+        if key not in self.depths:
+            d = depth.load(self.ep / "img" / f"{key}.jpg")
+            ih, iw = self.img(key).shape[:2]
+            self.depths[key] = None if d is None else cv2.resize(d, (iw, ih))
+        return self.depths[key]
+
+    def depth_strength(self, s: dict) -> float:
+        """Relief du plan : `fx.depth` (0 à 1,5) ; par défaut 1 pour le premier plan (il doit bouger dès l'image 0)."""
+        fx = s.get("fx", {})
+        if "depth" in fx:
+            return float(fx["depth"])
+        return 1.0 if self.shots and s is self.shots[0] else 0.0
 
     def fog(self, t: float) -> np.ndarray:
         x = int(80 + t * 60) % 1200
@@ -258,7 +275,13 @@ class Renderer:
         cx, cy, h = keyed(s["keys"], u); fx = s.get("fx", {})
         if fx.get("shake"):
             cx += 0.004 * math.sin(t * 37) + 0.003 * math.sin(t * 23); cy += 0.004 * math.sin(t * 29)
-        fr = self.crop(s["image"], cx, cy, h).astype(np.float32)
+        fr = self.crop(s["image"], cx, cy, h)
+        k = self.depth_strength(s)
+        dmap = self.depth_of(s["image"]) if k > 0 else None
+        if dmap is not None:
+            dx, dy = depth.motion(u, k)
+            fr = depth.warp(fr, self.crop(s["image"], cx, cy, h, src=dmap), dx, dy)
+        fr = fr.astype(np.float32)
         if fx.get("gray"):
             fr[:] = fr.mean(axis=2, keepdims=True)
         if fx.get("dark"):
