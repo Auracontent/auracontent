@@ -164,5 +164,7 @@ Après `stills`, lis `stills.jpg` (temps des images dans `stills_times.json`) et
   événement, monument) ; le lieu suit, avec son département s'il n'est pas célèbre. Modèle mesuré sur la chaîne :
   « La France a fêté une victoire qui n'a jamais existé » (72,8 % ont continué de regarder). Jamais « Découvrez le
   secret… », « mystère », « caché » seuls (36 % : nos pires), pas d'emoji, pas de majuscules d'emphase, pas de hashtag.
-- `"caption"` : 1 ou 2 phrases qui donnent envie, puis 4 à 6 hashtags (`#histoire #france` + le sujet). Le hashtag de marque
-  `#cestarriveici` est ajouté à l'upload.
+- `"caption"` : 1 ou 2 phrases qui donnent envie, puis **une question courte** qui appelle un commentaire (« Tu
+  connaissais cette histoire ? », « Il est passé par chez toi ? »), puis **2 ou 3 hashtags** au plus : `#histoire` + le
+  sujet + la série s'il y en a une (au-delà de 3, les hashtags n'aident plus). Le hashtag de marque `#cestarriveici` est
+  ajouté à l'upload.

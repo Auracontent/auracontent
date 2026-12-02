@@ -22,7 +22,7 @@ from pathlib import Path
 FPS = 30
 W, H = 1080, 1920
 LEAD_IN = 0.25          # silence avant la première phrase
-END_CARD = 3.2          # carton final après la voix
+END_CARD = 1.6          # carton final après la voix : un appel à s'abonner tient en 1 à 2 s (au-delà, on swipe)
 
 
 def syllables(word: str) -> float:
