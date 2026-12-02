@@ -122,6 +122,9 @@ Règles :
   que le fond : l'archive prend du relief sans qu'on y invente rien. Le **premier plan l'a d'office** (1) ; ajoute
   `"depth": 1` aux plans de personnes, de bâtiments, de paysages, jamais aux documents plats (journaux, lettres, plans,
   cartes postales de texte) où le relief déforme l'écrit (`"depth": 0` pour l'enlever du premier plan si c'en est un).
+  **Sur un plan en relief, cadrage presque fixe** : `h` varie de 0,1 au plus entre les clés (0,55 → 0,48), sans grand
+  déplacement de `cx`/`cy`. Un fort zoom de cadrage (0,6 → 0,4) écrase le relief : on ne voit plus qu'un zoom
+  (Colonne Vendôme, 2/12). C'est le glissement du premier plan devant le fond qui doit faire le mouvement.
 - Une image ne revient pas deux fois de suite. Une même image peut revenir plus tard avec un autre cadrage.
 - Les cadrages extrêmes (`h` < 0,35) floutent les petites images : vérifie sur la planche.
 
@@ -152,7 +155,8 @@ Le moteur ajoute un impact sur chaque tampon, un souffle à chaque coupe et un i
 
 `stills` vérifie d'abord les règles de la chaîne (`auracontent/archive/lint.py`) et **refuse de faire la planche** si
 la 1re phrase ouvre sur une date, si le 1er plan est trop large (`h` > 0,65), s'il n'y a pas de `map` avant 4 s, si une
-archive revient plus de 2 fois, ou si le titre contient une date en tête, « secret », un emoji ou un hashtag. Corrige
+archive revient plus de 2 fois, si un plan en relief zoome trop (écart de `h` > 0,12), ou si le titre contient une date
+en tête, « secret », un emoji ou un hashtag. Corrige
 `plan.json`. Une exception vraiment justifiée (pas de carte possible pour une affaire en mer, par exemple) s'écrit
 `"lint_ok": {"map": "raison"}`. Les avertissements (`bandeau`, `boucle`) sont à juger, pas à ignorer.
 

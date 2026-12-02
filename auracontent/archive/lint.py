@@ -7,7 +7,8 @@ centaines de milliers de vues (docs/archive_shorts.md, sections 3, 6 et 10) :
 - la première image doit se comprendre sans le son : un sujet en gros plan, pas un paysage lointain ;
 - une carte dans les 4 premières secondes : le spectateur cherche si c'est près de chez lui ;
 - une même archive pas plus de deux fois ;
-- titre sans « secret », sans emoji ni hashtag (YouTube : 36 % pour « Découvrez le secret… »).
+- titre sans « secret », sans emoji ni hashtag (YouTube : 36 % pour « Découvrez le secret… ») ;
+- un plan en relief garde un cadrage presque fixe : un fort zoom écrase le relief (Colonne Vendôme, 2/12).
 
 `errors` bloque la planche (le réalisateur corrige plan.json) ; `warnings` est affiché pour qu'il juge.
 Une exception justifiée s'écrit dans plan.json : `"lint_ok": {"map": "raison", ...}` (clé = règle).
@@ -88,6 +89,15 @@ def check(plan: dict, shots: list[dict]) -> tuple[list[str], list[str]]:
     if header and end and header.upper().startswith(end.upper()) and not plan.get("famous"):
         warnings.append(f"[bandeau] le bandeau « {header} » répète le nom de l'affaire : si ce nom n'est pas connu "
                         "de tous, mets plutôt l'accroche ou la série (« 15 MIN AVANT L'ARMISTICE · 1918 »)")
+
+    for k, s in enumerate(shots):
+        keys = s.get("keys") or []
+        relief = s.get("fx", {}).get("depth", 1.0 if k == 0 else 0.0)
+        if s.get("image") and relief and len(keys) > 1:
+            hs = [float(x[3]) for x in keys]
+            if max(hs) - min(hs) > 0.12:
+                err("relief", f"plan {k} ({s.get('image')}) en relief : le cadrage zoome de {max(hs):g} à {min(hs):g}, "
+                              "ce zoom écrase le relief ; garde h presque fixe (écart ≤ 0,1) ou mets \"depth\": 0")
 
     img_shots = [s for s in shots if s.get("image")]
     if len(img_shots) > 1 and img_shots[-1]["image"] != img_shots[0]["image"]:

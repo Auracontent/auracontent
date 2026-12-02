@@ -70,3 +70,15 @@ def test_wide_first_shot_and_bad_titles():
 def test_justified_exception_becomes_warning():
     errors, warnings = lint.check(_plan(lint_ok={"map": "affaire en pleine mer, aucune côte"}), _shots(map_at=99))
     assert errors == [] and any("exception" in w for w in warnings)
+
+
+def test_relief_shot_with_strong_zoom_is_refused():
+    shots = _shots()
+    shots[0]["keys"] = [[0, 0.5, 0.3, 0.6], [1, 0.5, 0.2, 0.4]]          # Napoléon, Colonne Vendôme (2/12)
+    errors, _ = lint.check(_plan(), shots)
+    assert any(e.startswith("[relief]") for e in errors)
+    shots[0]["keys"] = [[0, 0.5, 0.3, 0.55], [1, 0.5, 0.28, 0.48]]       # cadrage presque fixe : accepté
+    errors, _ = lint.check(_plan(), shots)
+    assert not any(e.startswith("[relief]") for e in errors)
+    shots[0]["keys"] = [[0, 0.5, 0.3, 0.6], [1, 0.5, 0.2, 0.4]]; shots[0]["fx"] = {"depth": 0}   # relief retiré
+    assert not any(e.startswith("[relief]") for e in lint.check(_plan(), shots)[0])

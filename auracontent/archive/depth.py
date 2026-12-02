@@ -18,9 +18,10 @@ import numpy as np
 
 MODEL = "LiheYoung/depth-anything-small-hf"
 MAX_SIDE = 1024          # l'estimation n'a pas besoin de la pleine résolution
-DEFAULT_PX = 90          # glissement du premier plan par rapport au fond sur tout le plan, en pixels (1080 de large)
-DEFAULT_ZOOM = 0.07      # le premier plan grossit de 7 % de plus que le fond sur tout le plan (effet d'avancée)
-# Malpasset (2/12) : avec 34 px et sans avancée, le relief ne se voyait pas sous le zoom du cadrage.
+DEFAULT_PX = 150         # glissement du premier plan par rapport au fond sur tout le plan, en pixels (1080 de large)
+DEFAULT_ZOOM = 0.12      # le premier plan grossit de 12 % de plus que le fond sur tout le plan (effet d'avancée)
+# Malpasset (2/12) : avec 34 px et sans avancée, le relief ne se voyait pas sous le zoom du cadrage ; Colonne Vendôme
+# (2/12) : à 90 px / 7 %, toujours peu visible sous un zoom de cadrage de 0,6 à 0,4 : 150 px / 12 %, cadrage presque fixe.
 
 
 def path_for(img: Path) -> Path:
