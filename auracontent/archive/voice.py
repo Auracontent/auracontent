@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 
 SR = 24000
-DEFAULT_VOICE = "Charon"
+DEFAULT_VOICE = "Orus"   # voix de la chaîne depuis le 2/12/2026 (ferme, un peu incrédule)
 DEFAULT_STYLE = ("French documentary narrator telling a true story. Deep, calm and intimate, never theatrical. "
                  "Unhurried pace with real silences; a short beat before each reveal.")
 

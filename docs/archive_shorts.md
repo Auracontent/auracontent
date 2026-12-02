@@ -74,8 +74,9 @@ Modèle complet : `episodes/archive/_exemple/plan.json`.
 
 ## 4. Diriger la voix (`"voice"`)
 
-- `"name"` : la voix maison est **Charon** (grave, posée). Autres voix Gemini possibles si l'histoire l'exige :
-  Orus (ferme), Iapetus (claire), Algenib (rauque), Kore (féminine, ferme), Gacrux (féminine, mûre), Sulafat (féminine, chaude).
+- `"name"` : la voix de la chaîne est **Orus** (ferme, un peu incrédule : le ton du paradoxe révélé), pour **toutes** les vidéos :
+  une voix toujours identique fait reconnaître la chaîne. Une histoire grave se joue avec la même voix, plus lente et plus
+  basse (`style`, `tempo`), jamais avec une autre voix (Charon, l'ancienne voix, n'est plus utilisée).
 - `"style"` : une consigne en anglais **propre à l'histoire** : ton (grave pour une disparition, amusé pour une loi absurde,
   admiratif pour un exploit), rythme, où ralentir. Jamais la même consigne d'un épisode à l'autre.
 - `"tempo"` (facultatif, 0,9 à 1,05) : ralentit ou accélère la voix sans changer sa hauteur.
