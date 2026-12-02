@@ -1,0 +1,463 @@
+{
+ "slug": "malpasset-barrage",
+ "title": "Un barrage s'effondre à Fréjus et la justice ne condamne personne",
+ "caption": "Le 2 décembre 1959, la rupture du barrage de Malpasset fait 423 morts à Fréjus. Une loi née de ce drame permet encore d'épouser un mort. Tu connaissais cette histoire ? #histoire #malpasset #frejus",
+ "anniversaire": "12-02",
+ "grade": "clair",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Barrage_de_Malpasset",
+  "https://en.wikipedia.org/wiki/Malpasset_Dam",
+  "https://fr.wikipedia.org/wiki/Mariage_posthume_en_France",
+  "https://www.actu-juridique.fr/civil/personnes-famille/mariage-a-titre-posthume-pour-tous/"
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator telling a disaster. Grave, slow, restrained; lower pitch on the death toll; a long silence before 'Sauf que'; the last line almost whispered.",
+  "tempo": 0.96,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Un barrage s'effondre, et la justice ne condamne personne.",
+   "pause": 0.5
+  },
+  {
+   "text": "Le 2 décembre 1959, à 21 h 13, le barrage de Malpasset cède au-dessus de Fréjus.",
+   "pause": 0.4,
+   "say": "Le deux décembre mille neuf cent cinquante-neuf, à vingt et une heures treize, le barrage de Malpasset cède au-dessus de Fréjus."
+  },
+  {
+   "text": "Il avait 60 mètres de haut. Il se remplissait depuis cinq ans.",
+   "pause": 0.35,
+   "say": "Il avait soixante mètres de haut. Il se remplissait depuis cinq ans."
+  },
+  {
+   "text": "Une vague de plus de 40 mètres dévale la vallée.",
+   "pause": 0.6,
+   "say": "Une vague de plus de quarante mètres dévale la vallée."
+  },
+  {
+   "text": "En quelques minutes, elle rase des quartiers entiers. Elle fait 423 morts.",
+   "pause": 0.7,
+   "say": "En quelques minutes, elle rase des quartiers entiers. Elle fait quatre cent vingt-trois morts."
+  },
+  {
+   "text": "Pourtant, la justice écarte toute faute humaine.",
+   "pause": 0.7
+  },
+  {
+   "text": "Sauf que…",
+   "pause": 0.8
+  },
+  {
+   "text": "Ce soir-là, des fiancés ont perdu leur promise ou leur promis.",
+   "pause": 0.4
+  },
+  {
+   "text": "Alors, trois semaines plus tard, une loi autorise à épouser un mort.",
+   "pause": 0.4
+  },
+  {
+   "text": "Elle existe toujours.",
+   "pause": 0.6
+  },
+  {
+   "text": "Le barrage, lui, n'a jamais été reconstruit.",
+   "pause": 0.4
+  },
+  {
+   "text": "Ses ruines sont encore là.",
+   "pause": 0.7,
+   "direction": "Slow, grave, almost a whisper."
+  }
+ ],
+ "keywords": [
+  "barrage",
+  "malpasset",
+  "fréjus",
+  "vague",
+  "justice",
+  "faute",
+  "loi",
+  "épouser",
+  "mort",
+  "ruines",
+  "423",
+  "condamne"
+ ],
+ "hook": [
+  "UN BARRAGE CÈDE",
+  "423 MORTS",
+  "AUCUN COUPABLE"
+ ],
+ "header": "FRÉJUS · 2 DÉCEMBRE 1959",
+ "end_title": "MALPASSET",
+ "images": {
+  "ruin": "File:Malpasset-1988.jpg",
+  "base": "File:Fréjus base détruite en 1959 après rupture du barrage de malpasset.jpg",
+  "ruin07": "File:Barrage Malpasset 2007.jpg",
+  "gorge": "File:Malpasset Barrage ruines.jpg",
+  "clean": "File:CH-KBAR - Dammbruchkatastrophe - KB-021234.tif",
+  "coffins": "File:CH-KBAR - Dammbruchkatastrophe - KB-022089.tif",
+  "broken": "File:Malpasset Barrage.jpg",
+  "boul": "File:Malpasset dam1988-Boulders-left-abutment.jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L0@0.7",
+   "image": "clean",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.55,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.45
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -5.5,
+    9.8,
+    41.0,
+    51.2
+   ],
+   "names": [
+    {
+     "text": "FRANCE",
+     "lon": 3.5,
+     "lat": 47.0,
+     "size": 64
+    },
+    {
+     "text": "MÉDITERRANÉE",
+     "lon": 5.5,
+     "lat": 42.0,
+     "size": 48
+    }
+   ],
+   "from": "L0@0.7",
+   "to": "L2",
+   "cam": [
+    [
+     0,
+     0.62,
+     0.6,
+     0.9
+    ],
+    [
+     1,
+     0.8,
+     0.762,
+     0.3
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 6.74,
+     "lat": 43.43,
+     "label": "FRÉJUS · VAR",
+     "at": "w:décembre@L1"
+    }
+   ]
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "ruin07",
+   "keys": [
+    [
+     0,
+     0.2,
+     0.35,
+     0.7
+    ],
+    [
+     1,
+     0.45,
+     0.45,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "boul",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.35,
+     0.55
+    ],
+    [
+     1,
+     0.4,
+     0.6,
+     0.45
+    ]
+   ],
+   "fx": {
+    "shake": 0.4
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L4@0.5",
+   "image": "base",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.45,
+     0.6,
+     0.6
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L4@0.5",
+   "to": "L5",
+   "image": "coffins",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.85,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.35,
+     0.5
+    ]
+   ],
+   "fx": {
+    "gray": 1
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "clean",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.55,
+     0.8
+    ],
+    [
+     1,
+     0.2,
+     0.4,
+     0.5
+    ]
+   ],
+   "fx": {
+    "gray": 1,
+    "dark": 0.2
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "type": "fog"
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "coffins",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.8,
+     0.4
+    ],
+    [
+     1,
+     0.55,
+     0.55,
+     0.4
+    ]
+   ],
+   "fx": {
+    "gray": 1
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "type": "card",
+   "title": "31 DÉCEMBRE 1959",
+   "sub": "LE MARIAGE POSTHUME"
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "gorge",
+   "keys": [
+    [
+     0,
+     0.2,
+     0.3,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L10",
+   "to": "L11",
+   "image": "broken",
+   "keys": [
+    [
+     0,
+     0.2,
+     0.4,
+     0.6
+    ],
+    [
+     1,
+     0.7,
+     0.6,
+     0.6
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L11",
+   "to": "fin",
+   "image": "ruin",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "stamps": [
+  {
+   "text": "423 MORTS",
+   "at": "w:423@L4",
+   "until": "L5",
+   "size": 120,
+   "y": 900
+  },
+  {
+   "text": "AUCUNE FAUTE",
+   "at": "w:faute@L5",
+   "until": "L6",
+   "size": 110,
+   "y": 420
+  }
+ ],
+ "labels": [
+  {
+   "text": "2 DÉCEMBRE 1959 · 21 H 13",
+   "from": "L0@0.7+0.2",
+   "to": "L2-0.2"
+  },
+  {
+   "text": "LES RUINES AUJOURD'HUI",
+   "from": "L2+0.2",
+   "to": "L3-0.2"
+  },
+  {
+   "text": "FRÉJUS · DÉCEMBRE 1959",
+   "from": "L4+0.3",
+   "to": "L5-0.2"
+  }
+ ],
+ "flash": [
+  "L6"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L6",
+    "Dm",
+    4.0
+   ],
+   [
+    "L6",
+    "fin",
+    "Am",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L2",
+    "L5",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L3",
+    "L5"
+   ]
+  ],
+  "drone": [
+   [
+    "L4",
+    "L7"
+   ]
+  ],
+  "hits": [
+   [
+    "L6-0.03",
+    0.9
+   ],
+   [
+    "w:morts@L4",
+    0.6
+   ]
+  ]
+ }
+}
