@@ -32,6 +32,10 @@ Modèle complet : `episodes/archive/_exemple/plan.json`.
 - Ligne de la chaîne : un **lieu ou un objet du patrimoine français** réel, nommable et montrable (trésor perdu, monument à
   l'histoire cachée, édifice au destin improbable, loi absurde liée à un lieu, découverte archéologique, disparition,
   exploit oublié). Outre-mer compris. Pas de fait divers criminel, pas de science générale.
+- **Priorité à ce que tout le monde connaît** : l'affaire s'accroche à un personnage célèbre (Napoléon, Jeanne d'Arc,
+  Louis XIV, Marie Curie…), un grand événement (Révolution, Grande Guerre…) ou un monument connu ; un lieu local est
+  le décor, pas l'accroche. Mesuré sur la chaîne : « 11 novembre 1918, 10 h 45 » (Grande Guerre + un village) part bien,
+  un village inconnu seul ne retient pas dans le flux.
 - Il faut une **vraie histoire** : un paradoxe ou un retournement qu'on peut dire en une phrase
   (« La France a fêté une victoire qui n'a jamais eu lieu »). Une simple curiosité ne suffit pas.
 - Il faut **au moins 6 archives libres** sur Wikimedia Commons : photos anciennes, cartes postales, gravures, unes de journaux,
@@ -105,7 +109,7 @@ Règles :
 - `"labels"` : noms, lieux, dates (30 caractères au plus), le temps du plan.
 - `"flash"` : flash blanc sur le retournement (`["L5"]`).
 - `"keywords"` : noms propres et mots forts, en jaune dans les sous-titres (les chiffres le sont d'office).
-- `"end_title"` : le nom de l'affaire sur le carton final (au-dessus de « abonne-toi pour la prochaine affaire »).
+- `"end_title"` : le nom de l'affaire sur le carton final (au-dessus de « abonne-toi : la prochaine est peut-être chez toi »).
 - Zones sûres de la chaîne : rien d'important au-dessus de y = 200, sous y = 1440 ni à droite de x = 930. Le moteur les respecte
   (filigrane en haut à gauche, sous-titres à y = 1344).
 
@@ -126,6 +130,9 @@ Après `stills`, lis `stills.jpg` (temps des images dans `stills_times.json`) et
 
 ## 10. Légende et métadonnées
 
-- `"title"` : 70 caractères au plus, la promesse de l'accroche.
+- `"title"` : 70 caractères au plus, un **paradoxe affirmé** qui commence par l'élément connu de tous (personnage,
+  événement, monument) ; le lieu suit, avec son département s'il n'est pas célèbre. Modèle mesuré sur la chaîne :
+  « La France a fêté une victoire qui n'a jamais existé » (72,8 % ont continué de regarder). Jamais « Découvrez le
+  secret… », « mystère », « caché » seuls (36 % : nos pires), pas d'emoji, pas de majuscules d'emphase, pas de hashtag.
 - `"caption"` : 1 ou 2 phrases qui donnent envie, puis 4 à 6 hashtags (`#histoire #france` + le sujet). Le hashtag de marque
   `#cestarriveici` est ajouté à l'upload.

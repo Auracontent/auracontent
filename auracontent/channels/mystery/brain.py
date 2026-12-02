@@ -39,10 +39,12 @@ MOODS = {"ominous", "intriguing", "tense", "awe", "scientific", "investigation"}
 ROLES = {"hook", "tension", "context", "value", "escalation", "reveal", "cta"}
 SCENE_TYPES = {"specific", "generic"}
 # (format, condition sur la source) : on ne propose pas « commence par l'année » sans date dans la source
+# Mesuré sur la chaîne (novembre 2026) : le paradoxe affirmé garde le plus de monde (« La France a fêté une victoire
+# qui n'a jamais existé » : 72,8 % ont continué) ; les titres « Découvrez le secret… » le moins (36 %).
 TITLE_FORMATS = [
-    ("fait daté (commence par l'année ou la date)", "date"),
-    ("lieu en tête, suivi de deux-points puis du fait", None),
     ("paradoxe en une phrase affirmative", None),
+    ("paradoxe en une phrase affirmative", None),   # tiré deux fois plus souvent
+    ("fait daté (commence par l'année ou la date)", "date"),
     ("chiffre précis en tête", "number"),
 ]
 MAX_TITLE_CHARS = 80              # au-delà, YouTube coupe le titre bien avant la fin
