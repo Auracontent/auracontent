@@ -1,0 +1,72 @@
+{
+ "slug": "paiement-plusieurs-fois",
+ "format": "vertical",
+ "suite_de": "2026-11-30-frais-bancaires",
+ "title": "Payer en plusieurs fois : ce que ça coûte vraiment (bonhomme)",
+ "caption": "Depuis le 20 novembre 2026, payer en 3 ou 4 fois relève du crédit à la consommation. Regarde le prix total, pas la mensualité. #finance #argent #paiementenplusieursfois #budget #credit",
+ "mood": "tension",
+ "sources": {
+  "lfp": {
+   "name": "La finance pour tous : Crédit à la consommation, de nouvelles règles en 2026",
+   "url": "https://www.lafinancepourtous.com/2025/09/19/credit-a-la-consommation-de-nouvelles-regles-en-2026/"
+  },
+  "inc": {
+   "name": "INC : Mini-crédits et paiements fractionnés, quels risques ?",
+   "url": "https://www.inc-conso.fr/content/mini-credits-et-paiements-fractionnes-quels-risques"
+  },
+  "ama": {
+   "name": "AMA / Journal of Marketing (Maesen et Ang) : « Buy Now, Pay Later » Increases Customer Spending",
+   "url": "https://www.ama.org/2025/02/04/buy-no"
+  }
+ },
+ "voice": {"name": "fr-FR-RemyMultilingualNeural", "rate": "-6%", "pause": 0.3},
+ "lines": [
+  {"text": "Payer en plusieurs fois, c'est un crédit.", "pause": 0.6},
+  {"text": "Depuis le 20 novembre, la loi le dit enfin.", "say": "Depuis le vingt novembre, la loi le dit enfin.", "source": "lfp"},
+  {"text": "Payer en trois ou quatre fois passe sous les règles du crédit.", "source": "lfp"},
+  {"text": "Le prêteur doit vérifier que tu peux rembourser.", "source": "lfp", "pause": 0.5},
+  {"text": "Imagine : quatre achats de 60 €, chacun payé en quatre fois.", "say": "Imagine : quatre achats de soixante euros, chacun payé en quatre fois.", "exemple": true},
+  {"text": "Chaque mois, ça fait 15 € par achat.", "say": "Chaque mois, ça fait quinze euros par achat.", "calc": "60 / 4 = 15"},
+  {"text": "Mais au total, 60 € partent chaque mois.", "say": "Mais au total, soixante euros partent chaque mois.", "calc": "4 x 15 = 60", "pause": 0.6},
+  {"text": "Le problème, ce n'est pas la mensualité."},
+  {"text": "C'est que les petites parts te font dépenser plus.", "pause": 0.4},
+  {"text": "Une étude du Journal of Marketing trouve environ 10 % d'achats en plus.", "say": "Une étude du Journal of Marketing trouve environ dix pour cent d'achats en plus.", "source": "ama"},
+  {"text": "Et en 2024, 17 % des dossiers de surendettement en comportaient.", "say": "Et en deux mille vingt-quatre, dix-sept pour cent des dossiers de surendettement en comportaient.", "source": "lfp", "pause": 0.5},
+  {"text": "Alors l'astuce : regarde le prix total, pas la mensualité."},
+  {"text": "Demande-toi : je l'achèterais payé d'un coup ?"},
+  {"text": "Si non, attends deux jours.", "pause": 0.6},
+  {"text": "La suite : les soldes, les vraies réductions et les fausses."}
+ ],
+ "scenes": [
+  {"type": "accroche", "from": 0, "title": "payer en plusieurs fois", "carte": "4 x 15 €", "carte_at": "L0@0.8",
+   "sous_titre": "(c'est un crédit)", "sous_titre_at": "L0@1.0",
+   "bonhomme": {"expr": "choc", "arms": "tete"}},
+  {"type": "liste", "from": "L1", "title": "Depuis le 20 novembre", "title_color": "or",
+   "items": ["3 ou 4 fois = un crédit", "Le prêteur vérifie"], "at": ["L2@0.3", "L3"],
+   "bonhomme": {"expr": "pense", "arms": "menton", "reactions": [{"at": "L2", "expr": "choc", "hop": true}]}},
+  {"type": "notifications", "from": "L4", "title": "4 achats, 4 fois",
+   "items": ["Baskets -15 €", "Écran -15 €", "Manteau -15 €", "Enceinte -15 €"],
+   "at": ["L4@1.0", "L4@2.0", "L5", "L5@1.2"],
+   "compteur": {"start": 0, "value": 60, "format": "{n} €"},
+   "title2": "60 € par mois", "title2_color": "rouge", "title2_at": "L6",
+   "bonhomme": {"expr": "neutre", "reactions": [{"at": "L5", "expr": "pense"}, {"at": "L6", "expr": "stresse", "arms": "tete"}]}},
+  {"type": "choix", "from": "L7", "title": "Les petites parts", "title2": "ton cerveau les adore", "title2_at": "L8",
+   "left": {"label": "15 € PAR MOIS", "value": "ça passe", "at": "L7@0.8"},
+   "right": {"label": "LE PRIX TOTAL", "value": "ça pique", "at": "L8@0.2"},
+   "pick": 0, "pick_at": "L8.end", "pick_label": "ton cerveau regarde ça",
+   "bonhomme": {"expr": "pense", "arms": "menton", "reactions": [{"at": "L8", "expr": "triste"}]}},
+  {"type": "compteur", "from": "L9", "title": "Une étude le prouve", "title_color": "or",
+   "value": 10, "start": 0, "format": "+{n} %", "count_at": "w:10@L9", "count_seconds": 1.2, "color": "or",
+   "legende": "d'achats en plus",
+   "bonhomme": {"expr": "choc", "arms": "tete", "reactions": [{"at": "L9@2.5", "expr": "triste", "arms": "bas"}]}},
+  {"type": "compteur", "from": "L10", "title": "Surendettement 2024", "title_color": "rouge",
+   "value": 17, "start": 0, "format": "{n} %", "count_at": "w:17@L10", "count_seconds": 1.4, "color": "rouge",
+   "legende": "des dossiers avec un paiement fractionné",
+   "bonhomme": {"expr": "stresse", "arms": "tete", "reactions": [{"at": "L10@2.5", "expr": "triste", "arms": "bas"}]}},
+  {"type": "liste", "from": "L11", "title": "L'astuce : le prix total", "title_color": "jaune",
+   "items": ["Regarde le prix total", "Payé d'un coup, tu le prends ?", "Sinon, attends deux jours"],
+   "at": ["L11@0.5", "L12", "L13"],
+   "bonhomme": {"expr": "content", "arms": "montre", "reactions": [{"at": "L12", "arms": "piece", "hop": true}, {"at": "L13", "expr": "malin"}]}},
+  {"type": "fin", "from": "L14", "kicker": "la suite :", "next": "les soldes, les vraies réductions et les fausses"}
+ ]
+}

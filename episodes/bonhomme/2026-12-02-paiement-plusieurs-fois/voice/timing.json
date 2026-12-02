@@ -1,0 +1,81 @@
+{
+ "duration": 48.62,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 2.21,
+   "text": "Payer en plusieurs fois, c'est un crédit."
+  },
+  {
+   "t0": 2.81,
+   "t1": 5.45,
+   "text": "Depuis le 20 novembre, la loi le dit enfin."
+  },
+  {
+   "t0": 5.75,
+   "t1": 8.51,
+   "text": "Payer en trois ou quatre fois passe sous les règles du crédit."
+  },
+  {
+   "t0": 8.81,
+   "t1": 11.24,
+   "text": "Le prêteur doit vérifier que tu peux rembourser."
+  },
+  {
+   "t0": 11.74,
+   "t1": 15.88,
+   "text": "Imagine : quatre achats de 60 €, chacun payé en quatre fois."
+  },
+  {
+   "t0": 16.18,
+   "t1": 18.51,
+   "text": "Chaque mois, ça fait 15 € par achat."
+  },
+  {
+   "t0": 18.81,
+   "t1": 21.43,
+   "text": "Mais au total, 60 € partent chaque mois."
+  },
+  {
+   "t0": 22.03,
+   "t1": 24.29,
+   "text": "Le problème, ce n'est pas la mensualité."
+  },
+  {
+   "t0": 24.59,
+   "t1": 27.03,
+   "text": "C'est que les petites parts te font dépenser plus."
+  },
+  {
+   "t0": 27.43,
+   "t1": 31.39,
+   "text": "Une étude du Journal of Marketing trouve environ 10 % d'achats en plus."
+  },
+  {
+   "t0": 31.69,
+   "t1": 35.95,
+   "text": "Et en 2024, 17 % des dossiers de surendettement en comportaient."
+  },
+  {
+   "t0": 36.45,
+   "t1": 40.25,
+   "text": "Alors l'astuce : regarde le prix total, pas la mensualité."
+  },
+  {
+   "t0": 40.55,
+   "t1": 42.92,
+   "text": "Demande-toi : je l'achèterais payé d'un coup ?"
+  },
+  {
+   "t0": 43.22,
+   "t1": 44.65,
+   "text": "Si non, attends deux jours."
+  },
+  {
+   "t0": 45.25,
+   "t1": 48.62,
+   "text": "La suite : les soldes, les vraies réductions et les fausses."
+  }
+ ],
+ "source": "edge"
+}
