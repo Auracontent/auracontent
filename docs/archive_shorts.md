@@ -29,7 +29,7 @@ Modèle complet : `episodes/archive/_exemple/plan.json`.
 
 ## 1. Choisir l'affaire
 
-- **Jour pour jour d'abord.** Le workflow te donne la date du jour. Cherche d'abord une affaire de la ligne de la chaîne
+- **Jour pour jour d'abord.** Lis la date du jour (`date +%F` ; si aucune affaire n'est imposée). Cherche d'abord une affaire de la ligne de la chaîne
   dont **l'anniversaire tombe aujourd'hui** (même jour, même mois, n'importe quelle année) : c'est le jour où les gens en
   parlent et où YouTube pousse le sujet. Sinon, dans les 3 jours qui viennent. Sinon seulement, une affaire hors calendrier.
   Écris-le dans `plan.json` : `"anniversaire": "MM-JJ"` (et l'année de l'événement dans `sources` comme d'habitude).

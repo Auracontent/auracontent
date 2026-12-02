@@ -258,8 +258,6 @@ jobs:
             Tu es le réalisateur de la chaîne « C'est arrivé ici ». Lis CLAUDE.md puis docs/archive_shorts.md en entier,
             et le modèle episodes/archive/_exemple/plan.json.
             ${{ github.event.inputs.topic != '' && format('Affaire imposée : « {0} ».', github.event.inputs.topic) || 'Choisis toi-même l''affaire (section 1), sans reprendre un sujet de episodes/archive/.' }}
-            Nous sommes le ${{ steps.ep.outputs.date }} (AAAA-MM-JJ). Sans affaire imposée, applique la règle « jour pour jour »
-            de la section 1 : d'abord une affaire dont l'anniversaire tombe aujourd'hui, sinon dans les 3 jours qui viennent.
 
             Crée le dossier episodes/archive/${{ steps.ep.outputs.date }}-<slug court>/ et réalise le short :
             recherche et vérification des faits (WebSearch, WebFetch), plan.json complet (voix, archives Commons, plans,
