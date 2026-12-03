@@ -1,0 +1,91 @@
+{
+ "duration": 49.8,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 2.05,
+   "text": "Ta réduction affichée est peut-être bidon."
+  },
+  {
+   "t0": 2.65,
+   "t1": 6.51,
+   "text": "Imagine : un manteau barré à 200 €, soldé à 100 €."
+  },
+  {
+   "t0": 6.81,
+   "t1": 8.74,
+   "text": "Moitié prix, tu te sens malin."
+  },
+  {
+   "t0": 9.14,
+   "t1": 11.15,
+   "text": "Sauf que le prix barré doit être honnête."
+  },
+  {
+   "t0": 11.45,
+   "t1": 14.08,
+   "text": "C'est le prix pratiqué au moins 30 jours avant les soldes."
+  },
+  {
+   "t0": 14.38,
+   "t1": 17.24,
+   "text": "Le gonfler pour faire croire à une affaire, c'est puni."
+  },
+  {
+   "t0": 17.54,
+   "t1": 20.5,
+   "text": "Jusqu'à 1 500 000 € d'amende pour une société."
+  },
+  {
+   "t0": 21.1,
+   "t1": 23.2,
+   "text": "Le problème, ce n'est pas la réduction."
+  },
+  {
+   "t0": 23.5,
+   "t1": 24.39,
+   "text": "C'est le prix barré."
+  },
+  {
+   "t0": 24.79,
+   "t1": 27.03,
+   "text": "Ton cerveau s'accroche au premier prix qu'il voit."
+  },
+  {
+   "t0": 27.33,
+   "t1": 29.18,
+   "text": "Les psychologues appellent ça l'ancrage."
+  },
+  {
+   "t0": 29.48,
+   "t1": 32.45,
+   "text": "À côté de 200, le prix soldé paraît cadeau."
+  },
+  {
+   "t0": 33.05,
+   "t1": 35.85,
+   "text": "Alors l'astuce : cherche le prix de référence."
+  },
+  {
+   "t0": 36.15,
+   "t1": 38.47,
+   "text": "Il doit être affiché sur chaque produit soldé."
+  },
+  {
+   "t0": 38.77,
+   "t1": 41.33,
+   "text": "Puis demande-toi : je le prendrais sans la réduction ?"
+  },
+  {
+   "t0": 41.63,
+   "t1": 45.2,
+   "text": "Si non, tu n'économises rien. Tu dépenses."
+  },
+  {
+   "t0": 45.8,
+   "t1": 49.8,
+   "text": "La suite : le crédit renouvelable, la réserve d'argent qui coûte cher."
+  }
+ ],
+ "source": "edge"
+}

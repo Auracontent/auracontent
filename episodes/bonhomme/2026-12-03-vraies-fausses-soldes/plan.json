@@ -1,0 +1,72 @@
+{
+ "slug": "vraies-fausses-soldes",
+ "format": "vertical",
+ "suite_de": "2026-12-02-paiement-plusieurs-fois",
+ "title": "Soldes : la vraie réduction et la fausse (expliqué par un bonhomme)",
+ "caption": "Un prix barré, ça rassure. Mais le prix de départ est-il honnête ? Compare avec le prix de référence avant de craquer. #finance #argent #soldes #budget #psychologie",
+ "mood": "tension",
+ "sources": {
+  "sp": {
+   "name": "Service-public.gouv.fr : Soldes, règles à respecter",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F24037?lang=fr"
+  },
+  "ancrage": {
+   "name": "Zong et Guo (2022), Frontiers in Psychology : l'effet d'ancrage dans le jugement de prix des consommateurs",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8860899/"
+  }
+ },
+ "voice": {"name": "fr-FR-RemyMultilingualNeural", "rate": "-6%", "pause": 0.3},
+ "lines": [
+  {"text": "Ta réduction affichée est peut-être bidon.", "pause": 0.6},
+  {"text": "Imagine : un manteau barré à 200 €, soldé à 100 €.",
+   "say": "Imagine : un manteau barré à deux cents euros, soldé à cent euros.", "exemple": true},
+  {"text": "Moitié prix, tu te sens malin.", "pause": 0.4},
+  {"text": "Sauf que le prix barré doit être honnête."},
+  {"text": "C'est le prix pratiqué au moins 30 jours avant les soldes.",
+   "say": "C'est le prix pratiqué au moins trente jours avant les soldes.", "source": "sp"},
+  {"text": "Le gonfler pour faire croire à une affaire, c'est puni.", "source": "sp"},
+  {"text": "Jusqu'à 1 500 000 € d'amende pour une société.",
+   "say": "Jusqu'à un million cinq cent mille euros d'amende pour une société.", "source": "sp", "pause": 0.6},
+  {"text": "Le problème, ce n'est pas la réduction."},
+  {"text": "C'est le prix barré.", "pause": 0.4},
+  {"text": "Ton cerveau s'accroche au premier prix qu'il voit.", "source": "ancrage"},
+  {"text": "Les psychologues appellent ça l'ancrage.", "source": "ancrage"},
+  {"text": "À côté de 200, le prix soldé paraît cadeau.",
+   "say": "À côté de deux cents, le prix soldé paraît cadeau.", "exemple": true, "pause": 0.6},
+  {"text": "Alors l'astuce : cherche le prix de référence.", "pause": 0.3},
+  {"text": "Il doit être affiché sur chaque produit soldé.", "source": "sp"},
+  {"text": "Puis demande-toi : je le prendrais sans la réduction ?"},
+  {"text": "Si non, tu n'économises rien. Tu dépenses.", "pause": 0.6},
+  {"text": "La suite : le crédit renouvelable, la réserve d'argent qui coûte cher."}
+ ],
+ "scenes": [
+  {"type": "accroche", "from": 0, "title": "FAUSSE RÉDUCTION ?", "carte": "-50 %", "carte_at": "L0@0.6",
+   "sous_titre": "(le prix barré ment parfois)", "sous_titre_at": "L0@1.2",
+   "bonhomme": {"expr": "choc", "arms": "tete"}},
+  {"type": "choix", "from": "L1", "title": "Le manteau à -50 %",
+   "left": {"label": "PRIX BARRÉ", "value": "200 €", "at": "w:200@L1"},
+   "right": {"label": "PRIX SOLDÉ", "value": "100 €", "at": "w:100@L1"},
+   "cerveau": false, "pick": 1, "pick_at": "L2", "pick_label": "t'es content",
+   "bonhomme": {"expr": "content", "arms": "haut", "reactions": [{"at": "L2", "arms": "pouce", "hop": true}]}},
+  {"type": "liste", "from": "L3", "title": "Le prix barré doit être vrai", "title_color": "or",
+   "items": ["Prix pratiqué 30 jours avant", "Le gonfler = puni"], "at": ["L4", "L5"],
+   "bonhomme": {"expr": "pense", "arms": "menton", "reactions": [{"at": "L5", "expr": "choc", "hop": true}]}},
+  {"type": "compteur", "from": "L6", "title": "Faux prix de référence", "title_color": "rouge",
+   "value": 1500000, "start": 0, "format": "{n} €", "count_at": "w:1@L6", "count_seconds": 1.6, "color": "rouge",
+   "legende": "d'amende max pour une société",
+   "bonhomme": {"expr": "stresse", "arms": "tete", "reactions": [{"at": "L6@2.5", "expr": "malin", "arms": "bas"}]}},
+  {"type": "choix", "from": "L7", "title": "Le problème ? Le prix barré.", "title2": "l'ancrage", "title2_at": "L10",
+   "left": {"label": "PRIX BARRÉ", "value": "200 €", "at": "L9"},
+   "right": {"label": "PRIX SOLDÉ", "value": "100 €", "at": "L11@0.3"},
+   "pick": 1, "pick_at": "L11.end", "pick_label": "paraît cadeau",
+   "bonhomme": {"expr": "pense", "arms": "menton", "reactions": [{"at": "L9", "expr": "stresse"}, {"at": "L11", "expr": "triste", "hop": true}]}},
+  {"type": "liste", "from": "L12", "title": "L'astuce : le prix de référence", "title_color": "jaune",
+   "items": ["Cherche le prix de référence", "Affiché sur chaque produit soldé", "Sans la réduction, tu le prends ?"],
+   "at": ["L12@0.5", "L13", "L14"],
+   "bonhomme": {"expr": "content", "arms": "montre", "reactions": [{"at": "L13", "arms": "piece", "hop": true}, {"at": "L14", "expr": "malin"}]}},
+  {"type": "liste", "from": "L15", "title": "Pas de besoin, pas d'économie", "title_color": "or",
+   "items": ["Sans la remise, tu n'en veux pas ?", "Alors tu n'économises rien"], "at": ["L15@0.1", "L15@1.3"],
+   "bonhomme": {"expr": "fier", "arms": "pouce", "reactions": [{"at": "L15@1.3", "expr": "malin", "hop": true}]}},
+  {"type": "fin", "from": "L16", "kicker": "la suite :", "next": "le crédit renouvelable, la réserve d'argent qui coûte cher"}
+ ]
+}
