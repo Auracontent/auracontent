@@ -1,0 +1,480 @@
+{
+ "slug": "neon-grand-palais",
+ "images": {
+  "claude": "File:Georges Claude 1926.jpg",
+  "institut": "File:Georges Claude à l'Institut 1926.jpg",
+  "gp1900": "File:Le Grand Palais, Exposition universelle de 1900.jpg",
+  "facade": "File:Exposition Universelle Internationale de 1900 Grand Palais des Champs-Elysées Façade sur l'avenue d'Antin. G.31639.jpg",
+  "inaug": "File:3-12-10, inauguration du Salon de l'Automobile 1910, Mr Touny et le général Maunoury - btv1b6915007k.jpg",
+  "vue": "File:4-12-10, vue générale du Salon - btv1b6915009d.jpg",
+  "panhard": "File:4-12-10. Salon de l'Automobile au Grand Palais. Stands Panhard-Levassor et Peugeot - btv1b6915012w.jpg"
+ },
+ "title": "Le Grand Palais s'est allumé en rouge avec un déchet d'usine",
+ "caption": "Il y a 116 ans jour pour jour, un tube rouge s'allumait au Grand Palais, en plein Salon de l'automobile. Il venait d'un gaz que l'industrie laissait derrière elle. Tu connaissais l'origine du néon ? #histoire #neon #paris",
+ "anniversaire": "12-03",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Georges_Claude",
+  "https://en.wikipedia.org/wiki/Georges_Claude",
+  "https://en.wikipedia.org/wiki/Neon_lighting",
+  "https://fr.wikipedia.org/wiki/Air_Liquide",
+  "https://thecinetourist.net/neon-paris-c1913.html"
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator revealing a hidden origin. Dry, a little incredulous, quietly amused; slow down on 'Rouge vif' and on the final line; a real beat of silence before 'Sauf que'.",
+  "tempo": 0.98,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Les enseignes rouges de nos villes sont nées d'un déchet d'usine.",
+   "pause": 0.3
+  },
+  {
+   "text": "Le 3 décembre 1910, le Salon de l'automobile ouvre au Grand Palais, à Paris.",
+   "pause": 0.35,
+   "say": "Le trois décembre mille neuf cent dix, le Salon de l'automobile ouvre au Grand Palais, à Paris."
+  },
+  {
+   "text": "Un ingénieur, Georges Claude, y présente un tube de verre rempli de néon.",
+   "pause": 0.35
+  },
+  {
+   "text": "Il l'allume. Rouge vif.",
+   "pause": 0.7,
+   "direction": "Slow, almost a whisper on 'Rouge vif'."
+  },
+  {
+   "text": "Huit ans plus tôt, en 1902, il a mis au point la liquéfaction de l'air.",
+   "pause": 0.35,
+   "say": "Huit ans plus tôt, en mille neuf cent deux, il a mis au point la liquéfaction de l'air."
+  },
+  {
+   "text": "Le but : séparer l'oxygène, l'azote et l'argon.",
+   "pause": 0.35
+  },
+  {
+   "text": "Mais le procédé laisse derrière lui un gaz rare : le néon.",
+   "pause": 0.4
+  },
+  {
+   "text": "Un gaz que sa société produit bientôt en quantité industrielle.",
+   "pause": 0.5
+  },
+  {
+   "text": "Le Figaro parle d'un immense succès pour cette lumière rouge.",
+   "pause": 0.8
+  },
+  {
+   "text": "Sauf que…",
+   "pause": 0.7
+  },
+  {
+   "text": "Ce rouge n'est pas fait pour éclairer : il est fait pour se faire voir.",
+   "pause": 0.5
+  },
+  {
+   "text": "Dès 1913, une enseigne au néon brille boulevard Montmartre, sur un salon de coiffure.",
+   "pause": 0.7,
+   "say": "Dès mille neuf cent treize, une enseigne au néon brille boulevard Montmartre, sur un salon de coiffure."
+  },
+  {
+   "text": "Le déchet de l'air est devenu la couleur de la nuit.",
+   "pause": 0.3,
+   "direction": "Quiet, final, a little amused."
+  }
+ ],
+ "keywords": [
+  "déchet",
+  "néon",
+  "claude",
+  "rouge",
+  "vif",
+  "grand",
+  "palais",
+  "oxygène",
+  "azote",
+  "argon",
+  "gaz",
+  "rare",
+  "succès",
+  "montmartre",
+  "enseigne",
+  "nuit",
+  "figaro"
+ ],
+ "hook": [
+  "LES ENSEIGNES ROUGES",
+  "SONT NÉES",
+  "D'UN DÉCHET"
+ ],
+ "header": "LE NÉON · 1910",
+ "end_title": "LE NÉON DU GRAND PALAIS",
+ "shots": [
+  {
+   "from": 0,
+   "to": "L0.end-0.6",
+   "image": "institut",
+   "keys": [
+    [
+     0,
+     0.78,
+     0.32,
+     0.5
+    ],
+    [
+     1,
+     0.75,
+     0.3,
+     0.45
+    ]
+   ]
+  },
+  {
+   "from": "L0.end-0.6",
+   "to": "L2",
+   "type": "map",
+   "bbox": [
+    -8,
+    14,
+    40,
+    53
+   ],
+   "names": [
+    {
+     "text": "FRANCE",
+     "lon": 1.0,
+     "lat": 46.3,
+     "size": 70
+    }
+   ],
+   "cam": [
+    [
+     0,
+     0.43,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.469,
+     0.318,
+     0.3
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 2.31,
+     "lat": 48.87,
+     "label": "GRAND PALAIS · PARIS",
+     "at": "w:Paris@L1"
+    }
+   ]
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "vue",
+   "keys": [
+    [
+     0,
+     0.42,
+     0.38,
+     0.6
+    ],
+    [
+     1,
+     0.46,
+     0.38,
+     0.55
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "gp1900",
+   "keys": [
+    [
+     0,
+     0.72,
+     0.45,
+     0.5
+    ],
+    [
+     1,
+     0.7,
+     0.45,
+     0.44
+    ]
+   ],
+   "fx": {
+    "dark": 0.35,
+    "depth": 1
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L6",
+   "image": "institut",
+   "keys": [
+    [
+     0,
+     0.28,
+     0.6,
+     0.42
+    ],
+    [
+     0.5,
+     0.3,
+     0.55,
+     0.4
+    ],
+    [
+     1,
+     0.45,
+     0.35,
+     0.4
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L8",
+   "image": "claude",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.7,
+     0.62
+    ],
+    [
+     1,
+     0.5,
+     0.69,
+     0.58
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "panhard",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.28,
+     0.55
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "type": "fog"
+  },
+  {
+   "from": "L10",
+   "to": "L11",
+   "image": "facade",
+   "keys": [
+    [
+     0,
+     0.3,
+     0.55,
+     0.6
+    ],
+    [
+     1,
+     0.6,
+     0.5,
+     0.55
+    ]
+   ],
+   "fx": {
+    "gray": 1,
+    "dark": 0.2
+   }
+  },
+  {
+   "from": "L11",
+   "to": "L12",
+   "type": "map",
+   "bbox": [
+    -8,
+    14,
+    40,
+    53
+   ],
+   "names": [
+    {
+     "text": "PARIS",
+     "lon": 2.0,
+     "lat": 48.95,
+     "size": 34
+    }
+   ],
+   "cam": [
+    [
+     0,
+     0.469,
+     0.318,
+     0.3
+    ],
+    [
+     1,
+     0.469,
+     0.318,
+     0.14
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 2.3425,
+     "lat": 48.8717,
+     "label": "BOULEVARD MONTMARTRE",
+     "at": "w:Montmartre@L11"
+    }
+   ]
+  },
+  {
+   "from": "L12",
+   "to": "fin",
+   "image": "vue",
+   "keys": [
+    [
+     0,
+     0.8,
+     0.7,
+     0.5
+    ],
+    [
+     1,
+     0.2,
+     0.65,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  }
+ ],
+ "stamps": [
+  {
+   "text": "ROUGE VIF",
+   "at": "L3",
+   "until": "L4",
+   "size": 120,
+   "y": 1000
+  },
+  {
+   "text": "SOUS-PRODUIT",
+   "at": "L7",
+   "until": "L8",
+   "size": 90,
+   "y": 1240
+  }
+ ],
+ "labels": [
+  {
+   "text": "SALON DE L'AUTO · 3 DÉC. 1910",
+   "from": "L2+0.2",
+   "to": "L3-0.1"
+  },
+  {
+   "text": "LE GRAND PALAIS EN 1900",
+   "from": "L3+0.2",
+   "to": "L4-0.1"
+  },
+  {
+   "text": "LIQUÉFACTION DE L'AIR · 1902",
+   "from": "L4+0.2",
+   "to": "L5.end"
+  },
+  {
+   "text": "GEORGES CLAUDE",
+   "from": "L6+0.2",
+   "to": "L8-0.2"
+  },
+  {
+   "text": "1913 · PREMIÈRE ENSEIGNE",
+   "from": "L11+0.3",
+   "to": "L12-0.2"
+  }
+ ],
+ "flash": [
+  "L9"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L9",
+    "Am",
+    4.5
+   ],
+   [
+    "L10",
+    "fin",
+    "Dmaj",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L6",
+    "L9",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L6",
+    "L9"
+   ]
+  ],
+  "drone": [
+   [
+    0,
+    "L3"
+   ],
+   [
+    "L9",
+    "L11"
+   ]
+  ],
+  "hits": [
+   [
+    "L3",
+    0.6
+   ],
+   [
+    "L9",
+    0.9
+   ]
+  ]
+ },
+ "grade": "clair"
+}
