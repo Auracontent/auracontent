@@ -1,0 +1,530 @@
+{
+ "slug": "richelieu-tete-volee",
+ "title": "Richelieu a perdu sa tête 178 ans, dans la chapelle de la Sorbonne",
+ "caption": "Il y a 384 ans jour pour jour, Richelieu mourait. Sa tête, elle, a connu un drôle de voyage : volée en 1793, enterrée de nouveau le 4 décembre 1971. Tu connaissais cette histoire ? #histoire #richelieu #sorbonne",
+ "anniversaire": "12-04",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Armand_Jean_du_Plessis_de_Richelieu",
+  "https://fr.wikipedia.org/wiki/Chapelle_de_la_Sorbonne",
+  "https://fr.anecdotrip.com/le-tombeau-du-cardinal-de-richelieu-a-la-sorbonne-une-histoire-de-tete-momifiee-par-vinaigrette",
+  "https://commons.wikimedia.org/wiki/File:Paris._Remise_par_S._E._le_ministre_de_l%27Instruction_publique_des_restes_du_cardinal_Richelieu,_Eglise_de_la_Sorbonne._ESTAMPES_55._Pi%C3%A8ce_7.jpg"
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator on a macabre true tale. Firm, dry, slightly incredulous; slow and grave on the beheading; a quiet beat of irony on 'épicier'; last line flat and final.",
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "La tête de Richelieu a été volée dans son propre tombeau.",
+   "pause": 0.4
+  },
+  {
+   "text": "Le cardinal meurt le 4 décembre 1642, au sommet de sa puissance.",
+   "pause": 0.35
+  },
+  {
+   "text": "On l'enterre à la Sorbonne, sous un tombeau de marbre.",
+   "pause": 0.35
+  },
+  {
+   "text": "Mais le 5 décembre 1793, la Révolution saccage la chapelle.",
+   "pause": 0.6
+  },
+  {
+   "text": "Les révolutionnaires exhument le corps, puis le décapitent.",
+   "pause": 0.7
+  },
+  {
+   "text": "On raconte qu'un épicier de la rue de la Harpe emporte la tête, à moitié momifiée.",
+   "pause": 0.4
+  },
+  {
+   "text": "Elle passe à un abbé, puis à un maire breton.",
+   "pause": 0.35
+  },
+  {
+   "text": "Son petit-neveu, député, la montre parfois à ses collègues.",
+   "pause": 0.4
+  },
+  {
+   "text": "En 1866, elle revient enfin à la Sorbonne.",
+   "pause": 0.8
+  },
+  {
+   "text": "Sauf que… elle ne reste pas en paix.",
+   "pause": 0.6,
+   "direction": "Low and slow, a real doubt."
+  },
+  {
+   "text": "Le 4 décembre 1971, la tête est solennellement replacée dans la chapelle.",
+   "pause": 0.45
+  },
+  {
+   "text": "329 ans jour pour jour après sa mort.",
+   "pause": 0.7,
+   "say": "Trois cent vingt-neuf ans jour pour jour après sa mort.",
+   "direction": "Slow, deliberate."
+  },
+  {
+   "text": "Le plus craint des cardinaux a mis 178 ans à retrouver le repos.",
+   "pause": 0.4,
+   "say": "Le plus craint des cardinaux a mis cent soixante-dix-huit ans à retrouver le repos."
+  }
+ ],
+ "keywords": [
+  "richelieu",
+  "tête",
+  "tombeau",
+  "sorbonne",
+  "révolution",
+  "décapitent",
+  "épicier",
+  "momifiée",
+  "breton",
+  "député",
+  "enfin",
+  "jour",
+  "repos",
+  "cardinal"
+ ],
+ "hook": [
+  "LA TÊTE DE RICHELIEU",
+  "VOLÉE DANS SON TOMBEAU",
+  "ENTERRÉE 178 ANS APRÈS"
+ ],
+ "header": "LA TÊTE VOLÉE · 1793 → 1971",
+ "end_title": "LA TÊTE DE RICHELIEU",
+ "images": {
+  "port": "File:Portrait of Richelieu - Philippe de Champaigne.jpg",
+  "triple": "File:Triple Portrait of Cardinal de Richelieu probably 1642, Philippe de Champaigne.jpg",
+  "tomb": "File:La Sorbonne. Tombeau de Richelieu par Girardon.jpg",
+  "facade": "File:Façade du portail de l'eglise de la Sorbonne du côté de la cour achevé en 1652 à été fonde par Richelieu qui y est inhumé dans magnifique tombeau par le fameux Girardon, l'architecte de cette superbe eglise est Lemercier.jpg",
+  "estampe": "File:Tombeau du cardinal de Richelieu dans l'église de la Sorbonne - estampe - btv1b8403836c.jpg",
+  "remise": "File:Paris. Remise par S. E. le ministre de l'Instruction publique des restes du cardinal Richelieu, Eglise de la Sorbonne. ESTAMPES 55. Pièce 7.jpg",
+  "photo": "File:Paris (75005) La Sorbonne Chapelle Sainte-Ursule Tombeau du Cardinal de Richelieu 01.JPG"
+ },
+ "grade": "clair",
+ "shots": [
+  {
+   "from": 0,
+   "to": "L0@0.6",
+   "image": "port",
+   "keys": [
+    [
+     0,
+     0.57,
+     0.4,
+     0.5
+    ],
+    [
+     1,
+     0.57,
+     0.36,
+     0.45
+    ]
+   ]
+  },
+  {
+   "bbox": [
+    -5.5,
+    8.5,
+    41.0,
+    51.5
+   ],
+   "names": [
+    {
+     "text": "FRANCE",
+     "lon": 1.8,
+     "lat": 46.2,
+     "size": 90
+    }
+   ],
+   "from": "L0@0.6",
+   "to": "L1",
+   "type": "map",
+   "cam": [
+    [
+     0,
+     0.56,
+     0.5,
+     1.0
+    ],
+    [
+     0.6,
+     0.561,
+     0.26,
+     0.3
+    ],
+    [
+     1,
+     0.561,
+     0.252,
+     0.22
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 2.343,
+     "lat": 48.848,
+     "label": "LA SORBONNE",
+     "at": "w:propre@L0"
+    }
+   ]
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "triple",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.65
+    ],
+    [
+     1,
+     0.5,
+     0.37,
+     0.58
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "tomb",
+   "keys": [
+    [
+     0,
+     0.7,
+     0.35,
+     0.6
+    ],
+    [
+     1,
+     0.7,
+     0.33,
+     0.55
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "facade",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.7
+    ]
+   ],
+   "fx": {
+    "shake": 0.5,
+    "dark": 0.15
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "estampe",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.55,
+     0.5,
+     0.55
+    ]
+   ],
+   "fx": {
+    "gray": 1,
+    "dark": 0.25
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "port",
+   "keys": [
+    [
+     0,
+     0.6,
+     0.38,
+     0.36
+    ],
+    [
+     1,
+     0.6,
+     0.35,
+     0.3
+    ]
+   ],
+   "fx": {
+    "gray": 1
+   }
+  },
+  {
+   "bbox": [
+    -5.5,
+    8.5,
+    41.0,
+    51.5
+   ],
+   "names": [
+    {
+     "text": "FRANCE",
+     "lon": 1.8,
+     "lat": 46.2,
+     "size": 90
+    }
+   ],
+   "from": "L6",
+   "to": "L7",
+   "type": "map",
+   "cam": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.33,
+     0.3,
+     0.4
+    ]
+   ],
+   "pins": [
+    {
+     "lon": -2.97,
+     "lat": 48.72,
+     "label": "BRETAGNE",
+     "at": "w:maire@L6"
+    }
+   ]
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "triple",
+   "keys": [
+    [
+     0,
+     0.27,
+     0.38,
+     0.5
+    ],
+    [
+     1,
+     0.73,
+     0.38,
+     0.5
+    ]
+   ],
+   "fx": {
+    "gray": 0.6
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "remise",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.52,
+     0.72,
+     0.5
+    ]
+   ]
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "type": "fog"
+  },
+  {
+   "from": "L10",
+   "to": "L11",
+   "image": "photo",
+   "keys": [
+    [
+     0,
+     0.4,
+     0.4,
+     0.6
+    ],
+    [
+     1,
+     0.4,
+     0.38,
+     0.55
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L11",
+   "to": "L12",
+   "image": "tomb",
+   "keys": [
+    [
+     0,
+     0.72,
+     0.32,
+     0.5
+    ],
+    [
+     1,
+     0.72,
+     0.22,
+     0.42
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L12",
+   "to": "fin",
+   "image": "facade",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.8
+    ],
+    [
+     1,
+     0.5,
+     0.42,
+     0.65
+    ]
+   ]
+  }
+ ],
+ "stamps": [
+  {
+   "text": "DÉCAPITÉ",
+   "at": "w:décapitent@L4",
+   "until": "L5",
+   "size": 120,
+   "y": 1150
+  },
+  {
+   "text": "1971",
+   "at": "w:replacée@L10",
+   "until": "L11",
+   "size": 130,
+   "y": 1150
+  }
+ ],
+ "labels": [
+  {
+   "text": "4 DÉCEMBRE 1642",
+   "from": "L1+0.2",
+   "to": "L2-0.2"
+  },
+  {
+   "text": "5 DÉCEMBRE 1793",
+   "from": "L3+0.2",
+   "to": "L4-0.2"
+  },
+  {
+   "text": "UN ÉPICIER, DIT-ON",
+   "from": "L5+0.2",
+   "to": "L6-0.2"
+  },
+  {
+   "text": "1866 · REMISE DES RESTES",
+   "from": "L8+0.2",
+   "to": "L9-0.2"
+  },
+  {
+   "text": "4 DÉCEMBRE 1971",
+   "from": "L10+0.2",
+   "to": "L11-0.2"
+  }
+ ],
+ "flash": [
+  "L9"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L9",
+    "Am",
+    4.5
+   ],
+   [
+    "L10",
+    "fin",
+    "Dm",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L3",
+    "L5",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L7",
+    "L9"
+   ]
+  ],
+  "drone": [
+   [
+    "L4",
+    "L6"
+   ]
+  ],
+  "hits": [
+   [
+    "L4-0.03",
+    0.9
+   ],
+   [
+    "L9",
+    0.6
+   ]
+  ]
+ }
+}
