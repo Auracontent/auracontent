@@ -244,7 +244,7 @@ jobs:
       # (relief des archives, archive/depth.py). PyTorch CPU, WhisperX sans sa partie transcription. Non bloquant :
       # sans ces paquets, la voix est découpée aux silences et les plans restent plats, comme avant.
       - name: Cache des modèles IA
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cache/torch
