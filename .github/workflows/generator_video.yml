@@ -309,6 +309,10 @@ jobs:
       - name: Rendu
         run: uv run python -m auracontent.archive.cli "${{ steps.done.outputs.dir }}" render
 
+      - name: Contrôler le relief (Depth Anything)
+        continue-on-error: true
+        run: uv run python scripts/relief_check.py "${{ steps.done.outputs.dir }}"
+
       - name: Vérifier le niveau sonore
         run: |
           V=$(ls "${{ steps.done.outputs.dir }}"/out/*.mp4 | head -n 1)
@@ -327,6 +331,8 @@ jobs:
           path: |
             episodes/archive/*/out/*.mp4
             episodes/archive/*/stills.jpg
+            episodes/archive/*/img/*.depth.png
+            episodes/archive/*/relief_check/*.jpg
           if-no-files-found: warn
 
   # Réalisateur finance : Claude réalise un short « L'éco du jour » (actualité économique sourcée, docs/finance_actu.md),
