@@ -1,0 +1,66 @@
+{
+ "slug": "credit-renouvelable",
+ "format": "vertical",
+ "suite_de": "2026-12-03-vraies-fausses-soldes",
+ "title": "Crédit renouvelable : la réserve d'argent qui coûte cher (bonhomme)",
+ "caption": "Ta réserve d'argent n'est pas à toi : c'est un crédit, avec des intérêts. Les petites mensualités rallongent la facture. #finance #argent #credit #budget #consommation",
+ "mood": "tension",
+ "sources": {
+  "inc": {
+   "name": "INC / 60 Millions de consommateurs : Le crédit renouvelable",
+   "url": "https://www.inc-conso.fr/content/le-credit-renouvelable"
+  },
+  "lfpt": {
+   "name": "La finance pour tous : Conditions de remboursement du crédit renouvelable",
+   "url": "https://www.lafinancepourtous.com/pratique/credit/credit-a-la-consommation/credit-renouvelable/conditions-de-remboursement-du-credit-renouvelable/"
+  }
+ },
+ "voice": {"name": "fr-FR-RemyMultilingualNeural", "rate": "-6%", "pause": 0.3},
+ "lines": [
+  {"text": "Ta réserve d'argent est un crédit déguisé.", "pause": 0.6},
+  {"text": "Imagine : 1 500 € disponibles sur ta carte du magasin.",
+   "say": "Imagine : mille cinq cents euros disponibles sur ta carte du magasin.", "exemple": true},
+  {"text": "Pratique, tu les prends quand tu veux.", "pause": 0.4},
+  {"text": "Sauf que ce n'est pas ton argent."},
+  {"text": "C'est un crédit, avec des intérêts.", "source": "inc"},
+  {"text": "Le taux affiché tourne souvent autour de 15 à 20 % par an.",
+   "say": "Le taux affiché tourne souvent autour de quinze à vingt pour cent par an.", "source": "lfpt", "pause": 0.6},
+  {"text": "Le problème, ce n'est pas la somme."},
+  {"text": "C'est la petite mensualité.", "pause": 0.5},
+  {"text": "Plus elle est faible, plus tu rembourses longtemps.", "source": "inc"},
+  {"text": "Et plus ça te coûte cher.", "source": "inc"},
+  {"text": "Chaque mois, une toute petite part rembourse vraiment ta dette.", "source": "lfpt"},
+  {"text": "Le reste part dans les intérêts.", "pause": 0.6},
+  {"text": "Alors l'astuce : paie plus que le minimum.", "pause": 0.3},
+  {"text": "Tu peux rembourser quand tu veux, sans frais.", "source": "inc"},
+  {"text": "Et avant de signer, compare le TAEG, pas la mensualité.", "source": "inc", "pause": 0.6},
+  {"text": "La suite : les achats d'impulsion et la règle des 48 heures.",
+   "say": "La suite : les achats d'impulsion et la règle des quarante-huit heures.", "exemple": true}
+ ],
+ "scenes": [
+  {"type": "accroche", "from": 0, "title": "CRÉDIT DÉGUISÉ", "carte": "1 500 €", "carte_at": "L0@0.6",
+   "sous_titre": "(ta « réserve » a un taux)", "sous_titre_at": "L0@1.2",
+   "bonhomme": {"expr": "choc", "arms": "tete"}},
+  {"type": "compteur", "from": "L1", "title": "1 500 € « disponibles » sur ta carte", "value": 1500,
+   "format": "{n} €", "count_at": "w:1@L1", "pieces": "pile", "legende": "de réserve (exemple)",
+   "bonhomme": {"expr": "content", "arms": "haut", "reactions": [{"at": "L2", "arms": "piece", "hop": true}]}},
+  {"type": "liste", "from": "L3", "title": "Un crédit, avec des intérêts", "title_color": "or",
+   "items": ["Ce n'est pas ton argent", "Taux : 15 à 20 % par an"], "at": ["L3@0.3", "w:15@L5"],
+   "bonhomme": {"expr": "stresse", "arms": "tete", "reactions": [{"at": "L5", "expr": "choc", "hop": true}]}},
+  {"type": "choix", "from": "L6", "title": "Le problème ? La petite mensualité.", "title2": "plus c'est petit, plus c'est long", "title2_at": "L8",
+   "left": {"label": "PETITE MENSUALITÉ", "value": "longtemps", "at": "L8", "couleur": "rouge"},
+   "right": {"label": "PLUS GROSSE", "value": "moins cher", "at": "L9", "couleur": "vert"},
+   "cerveau": true, "pick": 0, "pick_at": "L9.end", "pick_label": "le piège",
+   "bonhomme": {"expr": "pense", "arms": "menton", "reactions": [{"at": "L7", "expr": "triste"}, {"at": "L9", "expr": "stresse", "hop": true}]}},
+  {"type": "repartition", "from": "L10", "title": "Ta mensualité, où va-t-elle ?", "title_color": "rouge",
+   "source_label": "mensualité",
+   "parts": [{"label": "un peu de dette en moins", "at": "L10@0.6", "couleur": "vert"},
+             {"label": "le reste : intérêts", "at": "L11", "couleur": "rouge"}],
+   "bonhomme": {"expr": "choc", "arms": "tete", "reactions": [{"at": "L11", "expr": "triste", "hop": true}]}},
+  {"type": "liste", "from": "L12", "title": "L'astuce : plus que le minimum", "title_color": "jaune",
+   "items": ["Paie plus que le minimum", "Rembourse quand tu veux, sans frais", "Compare le TAEG"],
+   "at": ["L12@0.4", "L13", "L14"],
+   "bonhomme": {"expr": "content", "arms": "montre", "reactions": [{"at": "L13", "arms": "piece", "hop": true}, {"at": "L14", "expr": "malin"}]}},
+  {"type": "fin", "from": "L15", "kicker": "la suite :", "next": "les achats d'impulsion et la règle des 48 heures"}
+ ]
+}
