@@ -1,0 +1,76 @@
+{
+ "duration": 39.95,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 3.33,
+   "text": "Tu craques, puis tu regrettes. Chaque fois."
+  },
+  {
+   "t0": 3.93,
+   "t1": 7.74,
+   "text": "Imagine : un casque à 89 €, en promo jusqu'à minuit."
+  },
+  {
+   "t0": 8.04,
+   "t1": 9.32,
+   "text": "Ton doigt a déjà cliqué."
+  },
+  {
+   "t0": 9.72,
+   "t1": 11.26,
+   "text": "Ce n'est pas un manque de volonté."
+  },
+  {
+   "t0": 11.66,
+   "t1": 13.59,
+   "text": "Le problème, ce n'est pas le casque."
+  },
+  {
+   "t0": 13.89,
+   "t1": 14.85,
+   "text": "C'est l'urgence."
+  },
+  {
+   "t0": 15.35,
+   "t1": 19.88,
+   "text": "Dès que tu t'éloignes de l'achat, la partie réfléchie de ton cerveau reprend le dessus."
+  },
+  {
+   "t0": 20.38,
+   "t1": 23.04,
+   "text": "Alors l'astuce : la règle des 48 heures."
+  },
+  {
+   "t0": 23.34,
+   "t1": 24.89,
+   "text": "Tu mets l'article dans ton panier."
+  },
+  {
+   "t0": 25.19,
+   "t1": 26.45,
+   "text": "Tu attends 48 heures."
+  },
+  {
+   "t0": 26.75,
+   "t1": 29.83,
+   "text": "Encore envie après ? Alors tu l'achètes."
+  },
+  {
+   "t0": 30.23,
+   "t1": 33.08,
+   "text": "Sinon, tes 89 € restent dans ta poche."
+  },
+  {
+   "t0": 33.58,
+   "t1": 36.68,
+   "text": "Et en ligne, tu as même 14 jours pour changer d'avis."
+  },
+  {
+   "t0": 37.28,
+   "t1": 39.95,
+   "text": "La suite : combien mettre de côté pour les coups durs."
+  }
+ ],
+ "source": "edge"
+}
