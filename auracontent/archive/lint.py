@@ -8,7 +8,9 @@ centaines de milliers de vues (docs/archive_shorts.md, sections 3, 6 et 10) :
 - une carte dans les 4 premières secondes : le spectateur cherche si c'est près de chez lui ;
 - une même archive pas plus de deux fois ;
 - titre sans « secret », sans emoji ni hashtag (YouTube : 36 % pour « Découvrez le secret… ») ;
-- un plan en relief garde un cadrage presque fixe : un fort zoom écrase le relief (Colonne Vendôme, 2/12).
+- un plan en relief garde un cadrage presque fixe : un fort zoom écrase le relief (Colonne Vendôme, 2/12) ;
+- un plan en relief (hors 1er plan) est cadré large (`h` ≥ 0,85) : le fond doit se voir autour du sujet, sinon le
+  glissement du premier plan passe pour un simple panoramique (maréchal Ney, 5/12 : visage plein cadre à h = 0,65).
 
 `errors` bloque la planche (le réalisateur corrige plan.json) ; `warnings` est affiché pour qu'il juge.
 Une exception justifiée s'écrit dans plan.json : `"lint_ok": {"map": "raison", ...}` (clé = règle).
@@ -28,6 +30,7 @@ DATE_OPENING = re.compile(
 MAP_BEFORE = 4.0          # secondes
 FIRST_SHOT_MAX_H = 0.65   # part de l'image visible au premier instant (1 = image entière)
 MAX_IMAGE_USES = 2
+RELIEF_MIN_H = 0.85      # plan en relief : cadrage assez large pour voir le fond (sauf le 1er plan)
 MAX_TITLE = 70
 BANNED_TITLE = ("secret", "découvrez", "decouvrez", "mystère", "mystere", "caché", "cache ", "dévoil", "devoil",
                 "incroyable", "hallucinant")
@@ -98,6 +101,10 @@ def check(plan: dict, shots: list[dict]) -> tuple[list[str], list[str]]:
             if max(hs) - min(hs) > 0.12:
                 err("relief", f"plan {k} ({s.get('image')}) en relief : le cadrage zoome de {max(hs):g} à {min(hs):g}, "
                               "ce zoom écrase le relief ; garde h presque fixe (écart ≤ 0,1) ou mets \"depth\": 0")
+            if k > 0 and min(hs) < RELIEF_MIN_H:
+                err("relief_cadrage", f"plan {k} ({s.get('image')}) en relief cadré trop serré (h = {min(hs):g} < "
+                                      f"{RELIEF_MIN_H}) : le fond ne se voit pas, le relief passe pour un panoramique ; "
+                                      "élargis (h de 0,95 à 0,88 par exemple) ou mets \"depth\": 0 pour un gros plan")
 
     img_shots = [s for s in shots if s.get("image")]
     if len(img_shots) > 1 and img_shots[-1]["image"] != img_shots[0]["image"]:

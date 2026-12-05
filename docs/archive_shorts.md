@@ -125,6 +125,9 @@ Règles :
   **Sur un plan en relief, cadrage presque fixe** : `h` varie de 0,1 au plus entre les clés (0,55 → 0,48), sans grand
   déplacement de `cx`/`cy`. Un fort zoom de cadrage (0,6 → 0,4) écrase le relief : on ne voit plus qu'un zoom
   (Colonne Vendôme, 2/12). C'est le glissement du premier plan devant le fond qui doit faire le mouvement.
+  **Et cadrage large** (sauf le 1er plan) : `h` ≥ 0,85, par exemple 0,95 → 0,88, pour que le fond se voie autour du
+  sujet. Un visage plein cadre (h = 0,65) ne montre presque pas de fond : le relief passe pour un simple panoramique
+  (maréchal Ney, 5/12). Pour un gros plan sur un visage, mets `"depth": 0`.
 - Une image ne revient pas deux fois de suite. Une même image peut revenir plus tard avec un autre cadrage.
 - Les cadrages extrêmes (`h` < 0,35) floutent les petites images : vérifie sur la planche.
 
@@ -155,7 +158,8 @@ Le moteur ajoute un impact sur chaque tampon, un souffle à chaque coupe et un i
 
 `stills` vérifie d'abord les règles de la chaîne (`auracontent/archive/lint.py`) et **refuse de faire la planche** si
 la 1re phrase ouvre sur une date, si le 1er plan est trop large (`h` > 0,65), s'il n'y a pas de `map` avant 4 s, si une
-archive revient plus de 2 fois, si un plan en relief zoome trop (écart de `h` > 0,12), ou si le titre contient une date
+archive revient plus de 2 fois, si un plan en relief zoome trop (écart de `h` > 0,12)
+ou est cadré trop serré (`h` < 0,85, sauf le 1er plan), ou si le titre contient une date
 en tête, « secret », un emoji ou un hashtag. Corrige
 `plan.json`. Une exception vraiment justifiée (pas de carte possible pour une affaire en mer, par exemple) s'écrit
 `"lint_ok": {"map": "raison"}`. Les avertissements (`bandeau`, `boucle`) sont à juger, pas à ignorer.

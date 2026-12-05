@@ -82,3 +82,18 @@ def test_relief_shot_with_strong_zoom_is_refused():
     assert not any(e.startswith("[relief]") for e in errors)
     shots[0]["keys"] = [[0, 0.5, 0.3, 0.6], [1, 0.5, 0.2, 0.4]]; shots[0]["fx"] = {"depth": 0}   # relief retiré
     assert not any(e.startswith("[relief]") for e in lint.check(_plan(), shots)[0])
+
+
+def test_tight_relief_shot_is_refused_except_first():
+    shots = _shots()
+    extra = dict(shots[-1]); extra["fx"] = {"depth": 1}
+    extra["keys"] = [[0, 0.5, 0.45, 0.65], [1, 0.5, 0.44, 0.62]]        # maréchal Ney (5/12) : visage plein cadre
+    shots.append(extra)
+    errors, _ = lint.check(_plan(), shots)
+    assert any(e.startswith("[relief_cadrage]") for e in errors)
+    extra["keys"] = [[0, 0.5, 0.45, 0.95], [1, 0.5, 0.44, 0.88]]        # cadrage large : le fond se voit
+    assert not any(e.startswith("[relief_cadrage]") for e in lint.check(_plan(), shots)[0])
+    extra["keys"] = [[0, 0.5, 0.45, 0.65], [1, 0.5, 0.44, 0.62]]; extra["fx"] = {"depth": 0}   # gros plan sans relief
+    assert not any(e.startswith("[relief_cadrage]") for e in lint.check(_plan(), shots)[0])
+    first = _shots()                                                      # le 1er plan reste serré (règle d'ouverture)
+    assert not any(e.startswith("[relief_cadrage]") for e in lint.check(_plan(), first)[0])
