@@ -1,0 +1,523 @@
+{
+ "slug": "ney-fusille-amerique",
+ "title": "Le maréchal Ney a été fusillé, et il serait mort en Amérique",
+ "caption": "Il y a 211 ans jour pour jour, le maréchal Ney était fusillé à Paris. Mais en Caroline, un instituteur disait être lui. Tu y crois ? #histoire #ney #napoleonicietla",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Michel_Ney",
+  "https://en.wikipedia.org/wiki/Michel_Ney",
+  "https://commons.wikimedia.org/wiki/File:McGuire_Ney_Letter_-_DPLA_-_7398f140b7141d237d6144fa7df524ed.jpg"
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator on a historical doubt. Firm, a little incredulous; grave and slow on the execution; a quiet beat of skepticism on 'Sauf que'; last line dry and final.",
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Le maréchal Ney est fusillé à Paris, mais on raconte qu'il est mort en Amérique.",
+   "pause": 0.4
+  },
+  {
+   "text": "Le 7 décembre 1815, il est conduit avenue de l'Observatoire.",
+   "say": "Le sept décembre mille huit cent quinze, il est conduit avenue de l'Observatoire.",
+   "pause": 0.35
+  },
+  {
+   "text": "Condamné pour avoir rallié Napoléon, il refuse qu'on lui bande les yeux.",
+   "pause": 0.35
+  },
+  {
+   "text": "Il dit avoir affronté les boulets pendant 25 ans.",
+   "say": "Il dit avoir affronté les boulets pendant vingt-cinq ans.",
+   "pause": 0.5
+  },
+  {
+   "text": "Les soldats tirent, et le maréchal s'effondre.",
+   "pause": 0.8,
+   "direction": "Slow, grave, almost a whisper."
+  },
+  {
+   "text": "Quelques années plus tard, un instituteur apparaît en Caroline du Sud.",
+   "pause": 0.35
+  },
+  {
+   "text": "Il enseigne le français, le latin, les mathématiques, et se tient comme un militaire.",
+   "pause": 0.35
+  },
+  {
+   "text": "Il se fait appeler Peter Stuart Ney.",
+   "pause": 0.4
+  },
+  {
+   "text": "On raconte qu'en 1846, mourant, il aurait dit : « Je suis Ney de France. »",
+   "say": "On raconte qu'en mille huit cent quarante-six, mourant, il aurait dit : « Je suis Ney de France. »",
+   "pause": 0.8
+  },
+  {
+   "text": "Sauf que… les historiens n'y croient pas.",
+   "pause": 0.6
+  },
+  {
+   "text": "L'exécution est bien documentée, et une hypothèse en fait plutôt un Écossais.",
+   "pause": 0.4
+  },
+  {
+   "text": "Et en 1903, on raconte qu'un fossoyeur aurait trouvé son cercueil vide.",
+   "say": "Et en mille neuf cent trois, on raconte qu'un fossoyeur aurait trouvé son cercueil vide.",
+   "pause": 0.7
+  },
+  {
+   "text": "Le mystère, lui, n'a jamais été fusillé.",
+   "pause": 0.4,
+   "direction": "Dry, flat, final."
+  }
+ ],
+ "keywords": [
+  "ney",
+  "fusillé",
+  "amérique",
+  "paris",
+  "napoléon",
+  "caroline",
+  "peter",
+  "stuart",
+  "écossais",
+  "cercueil",
+  "vide",
+  "mystère",
+  "historiens"
+ ],
+ "hook": [
+  "FUSILLÉ À PARIS",
+  "EN 1815",
+  "IL MEURT EN AMÉRIQUE ?"
+ ],
+ "header": "NAPOLÉON EST PASSÉ PAR LÀ · 1815",
+ "end_title": "LE MARÉCHAL NEY",
+ "anniversaire": "12-07",
+ "grade": "clair",
+ "images": {
+  "port": "File:Portrait of Michel Ney attributed to Charles Meynier.jpg",
+  "gerome": "File:Gérôme--Execution of Marshall Ney--1868--Sheffield.jpg",
+  "print": "File:Exécution du maréchal Ney. G.43327.jpg",
+  "statue": "File:Statue du Maréchal Ney sur l'avenue de l'Observatoire, 6e arrondissement, Paris, PH78108.jpg",
+  "trial": "File:Marshal Ney - Trial of Marshal Ney for high treason (1816), frontispiece - BL.jpg",
+  "letter": "File:McGuire Ney Letter - DPLA - 7398f140b7141d237d6144fa7df524ed.jpg",
+  "marshal": "File:Marechal Ney.jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L0@0.6",
+   "image": "port",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.65
+    ],
+    [
+     1,
+     0.5,
+     0.44,
+     0.62
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -5.5,
+    8.5,
+    41.0,
+    51.5
+   ],
+   "names": [
+    {
+     "text": "FRANCE",
+     "lon": 1.8,
+     "lat": 46.2,
+     "size": 90
+    }
+   ],
+   "from": "L0@0.6",
+   "to": "L1",
+   "cam": [
+    [
+     0,
+     0.56,
+     0.5,
+     1.0
+    ],
+    [
+     0.6,
+     0.57,
+     0.28,
+     0.3
+    ],
+    [
+     1,
+     0.57,
+     0.27,
+     0.22
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 2.337,
+     "lat": 48.84,
+     "label": "PARIS",
+     "at": "w:Paris@L0"
+    }
+   ]
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "statue",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.8
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "trial",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.45
+    ]
+   ]
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "marshal",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.35,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.33,
+     0.55
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "gerome",
+   "keys": [
+    [
+     0,
+     0.2,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.72,
+     0.6,
+     0.9
+    ]
+   ],
+   "fx": {
+    "shake": 0.5,
+    "dark": 0.15
+   }
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -90.0,
+    -60.0,
+    28.0,
+    48.0
+   ],
+   "names": [],
+   "from": "L5",
+   "to": "L6",
+   "cam": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.32,
+     0.68,
+     0.5
+    ]
+   ],
+   "pins": [
+    {
+     "lon": -80.9,
+     "lat": 34.0,
+     "label": "CAROLINE DU SUD",
+     "at": "w:Caroline@L5"
+    }
+   ]
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "letter",
+   "keys": [
+    [
+     0,
+     0.3,
+     0.4,
+     0.6
+    ],
+    [
+     1,
+     0.7,
+     0.5,
+     0.55
+    ]
+   ],
+   "fx": {
+    "gray": 0.5
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "port",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.65
+    ],
+    [
+     1,
+     0.5,
+     0.44,
+     0.62
+    ]
+   ],
+   "fx": {
+    "depth": 1,
+    "gray": 1
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "letter",
+   "keys": [
+    [
+     0,
+     0.75,
+     0.5,
+     0.5
+    ],
+    [
+     1,
+     0.3,
+     0.45,
+     0.5
+    ]
+   ],
+   "fx": {
+    "gray": 0.8,
+    "dark": 0.2
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "type": "fog"
+  },
+  {
+   "from": "L10",
+   "to": "L11",
+   "image": "print",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.65
+    ]
+   ],
+   "fx": {
+    "gray": 0.6
+   }
+  },
+  {
+   "from": "L11",
+   "to": "L12",
+   "image": "marshal",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.7
+    ],
+    [
+     1,
+     0.5,
+     0.33,
+     0.62
+    ]
+   ],
+   "fx": {
+    "depth": 1,
+    "dark": 0.2
+   }
+  },
+  {
+   "from": "L12",
+   "to": "fin",
+   "image": "statue",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.55
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  }
+ ],
+ "stamps": [
+  {
+   "text": "FUSILLÉ",
+   "at": "w:tirent@L4",
+   "until": "L5",
+   "size": 120,
+   "y": 1150
+  },
+  {
+   "text": "SAUF QUE…",
+   "at": "L9",
+   "until": "L10",
+   "size": 110,
+   "y": 1150
+  }
+ ],
+ "labels": [
+  {
+   "text": "7 DÉCEMBRE 1815 · PARIS",
+   "from": "L1+0.2",
+   "to": "L2-0.2"
+  },
+  {
+   "text": "LE PROCÈS DU MARÉCHAL",
+   "from": "L2+0.2",
+   "to": "L3-0.2"
+  },
+  {
+   "text": "UN INSTITUTEUR… OU NEY ?",
+   "from": "L7+0.2",
+   "to": "L8-0.2"
+  },
+  {
+   "text": "1903 · PÈRE-LACHAISE",
+   "from": "L11+0.2",
+   "to": "L12-0.2"
+  }
+ ],
+ "flash": [
+  "L9"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L9",
+    "Dm",
+    4.5
+   ],
+   [
+    "L10",
+    "fin",
+    "Am",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L2",
+    "L4",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L7",
+    "L9"
+   ]
+  ],
+  "drone": [
+   [
+    "L4",
+    "L6"
+   ]
+  ],
+  "hits": [
+   [
+    "L4-0.03",
+    0.9
+   ],
+   [
+    "L9",
+    0.6
+   ]
+  ]
+ }
+}

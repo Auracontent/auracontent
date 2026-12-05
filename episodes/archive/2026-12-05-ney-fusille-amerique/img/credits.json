@@ -1,0 +1,44 @@
+{
+ "port": {
+  "title": "File:Portrait of Michel Ney attributed to Charles Meynier.jpg",
+  "author": "Attributed to Charles Meynier",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Michel_Ney_attributed_to_Charles_Meynier.jpg"
+ },
+ "gerome": {
+  "title": "File:Gérôme--Execution of Marshall Ney--1868--Sheffield.jpg",
+  "author": "Jean-Léon Gérôme",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:G%C3%A9r%C3%B4me--Execution_of_Marshall_Ney--1868--Sheffield.jpg"
+ },
+ "print": {
+  "title": "File:Exécution du maréchal Ney. G.43327.jpg",
+  "author": "Baulant, Alexandre (Paris, 07–01–1822 - Paris, en 1896), graveur",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ex%C3%A9cution_du_mar%C3%A9chal_Ney._G.43327.jpg"
+ },
+ "statue": {
+  "title": "File:Statue du Maréchal Ney sur l'avenue de l'Observatoire, 6e arrondissement, Paris, PH78108.jpg",
+  "author": "Blancard, Hippolyte (1843 - 1924), photographe",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Statue_du_Mar%C3%A9chal_Ney_sur_l%27avenue_de_l%27Observatoire,_6e_arrondissement,_Paris,_PH78108.jpg"
+ },
+ "trial": {
+  "title": "File:Marshal Ney - Trial of Marshal Ney for high treason (1816), frontispiece - BL.jpg",
+  "author": "Creator:J Kennerly",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Marshal_Ney_-_Trial_of_Marshal_Ney_for_high_treason_(1816),_frontispiece_-_BL.jpg"
+ },
+ "letter": {
+  "title": "File:McGuire Ney Letter - DPLA - 7398f140b7141d237d6144fa7df524ed.jpg",
+  "author": "",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:McGuire_Ney_Letter_-_DPLA_-_7398f140b7141d237d6144fa7df524ed.jpg"
+ },
+ "marshal": {
+  "title": "File:Marechal Ney.jpg",
+  "author": "François Gérard",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Marechal_Ney.jpg"
+ }
+}
