@@ -1,0 +1,56 @@
+{
+ "charles": {
+  "title": "File:Charles VIII, Roi de France (1483-1498).jpg",
+  "author": "No artist known",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Charles_VIII,_Roi_de_France_(1483-1498).jpg"
+ },
+ "salle": {
+  "title": "File:Chateau de Langeais - Salle du mariage.jpg",
+  "author": "AlSepPhoenix",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chateau_de_Langeais_-_Salle_du_mariage.jpg"
+ },
+ "chateau": {
+  "title": "File:Chateau de Langeais vu du jardin.jpg",
+  "author": "JackyM59",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chateau_de_Langeais_vu_du_jardin.jpg"
+ },
+ "max": {
+  "title": "File:Albrecht Dürer - Emperor Maximilian I.jpg",
+  "author": "Albrecht Dürer",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Emperor_Maximilian_I.jpg"
+ },
+ "marg": {
+  "title": "File:Marguerite d'Autriche par Bernard van Orley (Musée de Brou) février 2023.JPG",
+  "author": "Bernard van Orley",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Marguerite_d%27Autriche_par_Bernard_van_Orley_(Mus%C3%A9e_de_Brou)_f%C3%A9vrier_2023.JPG"
+ },
+ "anne1": {
+  "title": "File:Recueil. Portraits de la reine de France Anne de Bretagne (1477-1514) - btv1b8538738g (13 of 44).jpg",
+  "author": "",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Recueil._Portraits_de_la_reine_de_France_Anne_de_Bretagne_(1477-1514)_-_btv1b8538738g_(13_of_44).jpg"
+ },
+ "anne2": {
+  "title": "File:Recueil. Portraits de la reine de France Anne de Bretagne (1477-1514) - btv1b8538738g (27 of 44).jpg",
+  "author": "",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Recueil._Portraits_de_la_reine_de_France_Anne_de_Bretagne_(1477-1514)_-_btv1b8538738g_(27_of_44).jpg"
+ },
+ "mariage": {
+  "title": "File:Mariage de Charles VIII avec Anne de Bretagne, le 13 décembre 1491. G.41109.jpg",
+  "author": "Geffroy, H., editeur",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mariage_de_Charles_VIII_avec_Anne_de_Bretagne,_le_13_d%C3%A9cembre_1491._G.41109.jpg"
+ },
+ "nantes": {
+  "title": "File:Nantes - château - tour du vieux donjon.jpg",
+  "author": "Eusebius",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nantes_-_ch%C3%A2teau_-_tour_du_vieux_donjon.jpg"
+ }
+}

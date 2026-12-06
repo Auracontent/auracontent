@@ -1,0 +1,561 @@
+{
+ "slug": "anne-bretagne-deux-maris",
+ "images": {
+  "charles": "File:Charles VIII, Roi de France (1483-1498).jpg",
+  "salle": "File:Chateau de Langeais - Salle du mariage.jpg",
+  "chateau": "File:Chateau de Langeais vu du jardin.jpg",
+  "max": "File:Albrecht Dürer - Emperor Maximilian I.jpg",
+  "marg": "File:Marguerite d'Autriche par Bernard van Orley (Musée de Brou) février 2023.JPG",
+  "anne1": "File:Recueil. Portraits de la reine de France Anne de Bretagne (1477-1514) - btv1b8538738g (13 of 44).jpg",
+  "anne2": "File:Recueil. Portraits de la reine de France Anne de Bretagne (1477-1514) - btv1b8538738g (27 of 44).jpg",
+  "mariage": "File:Mariage de Charles VIII avec Anne de Bretagne, le 13 décembre 1491. G.41109.jpg",
+  "nantes": "File:Nantes - château - tour du vieux donjon.jpg"
+ },
+ "title": "Anne de Bretagne a épousé le roi de France… déjà mariée à un autre",
+ "caption": "6 décembre 1491, 7 h du matin, château de Langeais : Anne, 14 ans, épouse Charles VIII alors qu'elle l'est déjà, par procuration, à Maximilien. Une clause du contrat va décider de son second mariage. Tu connaissais cette histoire ? #histoire #annedebretagne #bretagne",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Anne_de_Bretagne",
+  "https://fr.wikipedia.org/wiki/Charles_VIII_(roi_de_France)",
+  "https://fr.wikipedia.org/wiki/Ch%C3%A2teau_de_Langeais"
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator on a royal marriage scheme. Measured and a little incredulous; matter-of-fact on dates; a hushed, knowing beat on 'Sauf que'; the last line dry, ironic and final.",
+  "pause": 0.35,
+  "tempo": 0.98
+ },
+ "lines": [
+  {
+   "text": "Elle épouse le roi de France alors qu'elle est déjà mariée.",
+   "pause": 0.5
+  },
+  {
+   "text": "Anne est duchesse de Bretagne.",
+   "pause": 0.3
+  },
+  {
+   "text": "En décembre 1490, elle a épousé par procuration Maximilien, roi des Romains.",
+   "pause": 0.4
+  },
+  {
+   "text": "Le roi de France, Charles VIII, était fiancé à la fille de Maximilien.",
+   "pause": 0.4,
+   "say": "Le roi de France, Charles Huit, était fiancé à la fille de Maximilien."
+  },
+  {
+   "text": "Mais il veut la Bretagne. Il assiège Rennes, qui se rend le 15 novembre 1491.",
+   "pause": 0.4
+  },
+  {
+   "text": "Trois semaines plus tard, à 7 h du matin, au château de Langeais, on les marie.",
+   "pause": 0.4,
+   "say": "Trois semaines plus tard, à sept heures du matin, au château de Langeais, on les marie."
+  },
+  {
+   "text": "Elle a 14 ans. Lui, 21.",
+   "pause": 0.4,
+   "say": "Elle a quatorze ans. Lui, vingt et un."
+  },
+  {
+   "text": "Dès février 1492, le pape annule le mariage avec Maximilien.",
+   "pause": 0.7
+  },
+  {
+   "text": "Sauf que le contrat de mariage cache une clause.",
+   "pause": 0.8,
+   "direction": "Almost whispered, a knowing beat."
+  },
+  {
+   "text": "Si Charles meurt sans fils, Anne devra épouser son successeur.",
+   "pause": 0.5
+  },
+  {
+   "text": "Il meurt le 7 avril 1498 à Amboise, après un choc à la tête contre une porte.",
+   "pause": 0.7
+  },
+  {
+   "text": "Neuf mois plus tard, à Nantes, Anne épouse Louis XII.",
+   "pause": 0.6,
+   "say": "Neuf mois plus tard, à Nantes, Anne épouse Louis Douze."
+  },
+  {
+   "text": "Reine de France, deux fois.",
+   "pause": 0.4,
+   "direction": "Dry, final, one beat of irony."
+  }
+ ],
+ "keywords": [
+  "mariée",
+  "bretagne",
+  "maximilien",
+  "charles",
+  "langeais",
+  "rennes",
+  "anne",
+  "clause",
+  "successeur",
+  "amboise",
+  "nantes",
+  "louis",
+  "pape",
+  "procuration",
+  "contrat",
+  "fiancé"
+ ],
+ "hook": [
+  "ELLE ÉPOUSE LE ROI",
+  "ALORS QU'ELLE EST",
+  "DÉJÀ MARIÉE"
+ ],
+ "header": "DEUX MARIAGES EN UN AN · 1491",
+ "end_title": "ANNE DE BRETAGNE",
+ "shots": [
+  {
+   "from": 0,
+   "to": "L0@0.5",
+   "image": "anne1",
+   "keys": [
+    [
+     0,
+     0.4,
+     0.3,
+     0.5
+    ],
+    [
+     1,
+     0.4,
+     0.27,
+     0.44
+    ]
+   ]
+  },
+  {
+   "from": "L0@0.5",
+   "to": "L2",
+   "type": "map",
+   "bbox": [
+    -5.5,
+    8.5,
+    41.0,
+    51.5
+   ],
+   "names": [
+    {
+     "text": "FRANCE",
+     "lon": 2.5,
+     "lat": 46.5,
+     "size": 90
+    }
+   ],
+   "cam": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.2,
+     0.34,
+     0.3
+    ],
+    [
+     1,
+     0.2,
+     0.34,
+     0.26
+    ]
+   ],
+   "pins": [
+    {
+     "lon": -3.0,
+     "lat": 48.2,
+     "label": "BRETAGNE",
+     "at": "w:Bretagne@L1"
+    }
+   ]
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "max",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "type": "split",
+   "top": {
+    "image": "charles",
+    "keys": [
+     [
+      0,
+      0.45,
+      0.38,
+      0.6
+     ],
+     [
+      1,
+      0.45,
+      0.38,
+      0.55
+     ]
+    ]
+   },
+   "bottom": {
+    "image": "marg",
+    "keys": [
+     [
+      0,
+      0.5,
+      0.3,
+      0.55
+     ],
+     [
+      1,
+      0.5,
+      0.3,
+      0.5
+     ]
+    ]
+   },
+   "labels": [
+    "CHARLES VIII",
+    "MARGUERITE D'AUTRICHE"
+   ]
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "type": "map",
+   "bbox": [
+    -5.5,
+    8.5,
+    41.0,
+    51.5
+   ],
+   "names": [],
+   "cam": [
+    [
+     0,
+     0.3,
+     0.36,
+     0.5
+    ],
+    [
+     1,
+     0.273,
+     0.323,
+     0.25
+    ]
+   ],
+   "pins": [
+    {
+     "lon": -1.68,
+     "lat": 48.11,
+     "label": "RENNES",
+     "at": "w:Rennes@L4"
+    }
+   ]
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "chateau",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.55,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "mariage",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.52,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "anne2",
+   "keys": [
+    [
+     0,
+     0.38,
+     0.34,
+     0.52
+    ],
+    [
+     1,
+     0.38,
+     0.34,
+     0.46
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "salle",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1,
+    "dark": 0.15
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "salle",
+   "keys": [
+    [
+     0,
+     0.35,
+     0.55,
+     0.5
+    ],
+    [
+     1,
+     0.4,
+     0.55,
+     0.4
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L10",
+   "to": "L11",
+   "image": "charles",
+   "keys": [
+    [
+     0,
+     0.48,
+     0.38,
+     0.6
+    ],
+    [
+     1,
+     0.48,
+     0.4,
+     0.55
+    ]
+   ],
+   "fx": {
+    "depth": 0,
+    "gray": 0.5
+   }
+  },
+  {
+   "from": "L11",
+   "to": "L12",
+   "image": "nantes",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L12",
+   "to": "fin",
+   "image": "anne1",
+   "keys": [
+    [
+     0,
+     0.4,
+     0.3,
+     0.55
+    ],
+    [
+     1,
+     0.4,
+     0.28,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  }
+ ],
+ "stamps": [
+  {
+   "text": "DÉJÀ MARIÉE",
+   "at": "w:procuration@L2",
+   "until": "L3",
+   "size": 110,
+   "y": 1150
+  },
+  {
+   "text": "UNE CLAUSE",
+   "at": "w:clause@L8",
+   "until": "L9",
+   "size": 120,
+   "y": 1150
+  }
+ ],
+ "labels": [
+  {
+   "text": "DÉC. 1490 · PAR PROCURATION",
+   "from": "L2+0.2",
+   "to": "L3-0.2"
+  },
+  {
+   "text": "15 NOV. 1491 · RENNES",
+   "from": "L4+1",
+   "to": "L5-0.2"
+  },
+  {
+   "text": "6 DÉC. 1491 · LANGEAIS",
+   "from": "L5+0.2",
+   "to": "L6-0.2"
+  },
+  {
+   "text": "FÉV. 1492 · LE PAPE ANNULE",
+   "from": "L7+0.2",
+   "to": "L8-0.2"
+  },
+  {
+   "text": "5 DÉC. 1491 · LE CONTRAT",
+   "from": "L9+0.2",
+   "to": "L10-0.2"
+  },
+  {
+   "text": "7 AVRIL 1498 · AMBOISE",
+   "from": "L10+0.2",
+   "to": "L11-0.2"
+  },
+  {
+   "text": "8 JANV. 1499 · NANTES",
+   "from": "L11+0.2",
+   "to": "L12-0.2"
+  }
+ ],
+ "flash": [
+  "L8"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L8",
+    "Am",
+    4.5
+   ],
+   [
+    "L9",
+    "fin",
+    "Dm",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L4",
+    "L7",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L7",
+    "L8"
+   ]
+  ],
+  "drone": [
+   [
+    "L9",
+    "L11"
+   ]
+  ],
+  "hits": [
+   [
+    "L8-0.03",
+    0.9
+   ],
+   [
+    "L11",
+    0.6
+   ]
+  ]
+ },
+ "anniversaire": "12-06",
+ "grade": "clair"
+}
