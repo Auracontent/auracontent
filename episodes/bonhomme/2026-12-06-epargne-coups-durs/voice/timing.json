@@ -1,0 +1,86 @@
+{
+ "duration": 49.33,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 2.15,
+   "text": "Une panne, et tu finis à découvert."
+  },
+  {
+   "t0": 2.65,
+   "t1": 6.19,
+   "text": "Imagine : ta chaudière lâche, 600 € de réparation."
+  },
+  {
+   "t0": 6.49,
+   "t1": 9.35,
+   "text": "Ton salaire de 1 850 € est déjà dépensé."
+  },
+  {
+   "t0": 9.65,
+   "t1": 12.09,
+   "text": "Sans réserve, tu pioches dans le découvert."
+  },
+  {
+   "t0": 12.49,
+   "t1": 14.37,
+   "text": "Le problème, ce n'est pas la panne."
+  },
+  {
+   "t0": 14.67,
+   "t1": 16.09,
+   "text": "C'est de n'avoir rien de côté."
+  },
+  {
+   "t0": 16.59,
+   "t1": 18.41,
+   "text": "Ça s'appelle l'épargne de précaution."
+  },
+  {
+   "t0": 18.71,
+   "t1": 21.0,
+   "text": "Le repère : de 2 à 6 mois de revenus."
+  },
+  {
+   "t0": 21.4,
+   "t1": 26.09,
+   "text": "Avec 1 850 € par mois, ça fait de 3 700 à 11 100 €."
+  },
+  {
+   "t0": 26.49,
+   "t1": 28.85,
+   "text": "Ça paraît énorme, alors commence petit."
+  },
+  {
+   "t0": 29.35,
+   "t1": 32.64,
+   "text": "L'astuce : un premier palier, un seul mois de salaire."
+  },
+  {
+   "t0": 32.94,
+   "t1": 36.41,
+   "text": "Le jour de la paie, un virement automatique part sur un compte à part."
+  },
+  {
+   "t0": 36.71,
+   "t1": 39.45,
+   "text": "Cet argent est là pour les galères, pas pour les soldes."
+  },
+  {
+   "t0": 39.75,
+   "t1": 42.84,
+   "text": "Il doit rester disponible rapidement, à l'abri des pertes."
+  },
+  {
+   "t0": 43.44,
+   "t1": 45.68,
+   "text": "Là, la chaudière ne te fait plus peur."
+  },
+  {
+   "t0": 46.28,
+   "t1": 49.33,
+   "text": "La suite : pourquoi tu dépenses plus quand tu paies par carte."
+  }
+ ],
+ "source": "edge"
+}
