@@ -1,0 +1,86 @@
+{
+ "duration": 44.83,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 2.06,
+   "text": "Tu dépenses plus quand tu paies par carte."
+  },
+  {
+   "t0": 2.56,
+   "t1": 6.07,
+   "text": "Imagine : tu pars faire les courses avec 50 € en poche."
+  },
+  {
+   "t0": 6.37,
+   "t1": 8.5,
+   "text": "En espèces, tu regardes chaque prix."
+  },
+  {
+   "t0": 8.8,
+   "t1": 11.32,
+   "text": "Avec la carte, tu ne regardes presque plus."
+  },
+  {
+   "t0": 11.62,
+   "t1": 14.5,
+   "text": "Des chercheurs ont testé ça, avec de vrais achats."
+  },
+  {
+   "t0": 14.8,
+   "t1": 17.44,
+   "text": "Ceux qui payaient par carte acceptaient de payer plus."
+  },
+  {
+   "t0": 18.04,
+   "t1": 20.09,
+   "text": "Le problème, ce n'est pas ton budget."
+  },
+  {
+   "t0": 20.39,
+   "t1": 22.24,
+   "text": "C'est que tu ne vois pas l'argent partir."
+  },
+  {
+   "t0": 22.74,
+   "t1": 24.8,
+   "text": "Les chercheurs appellent ça la douleur de payer."
+  },
+  {
+   "t0": 25.1,
+   "t1": 27.1,
+   "text": "Des billets qui partent, ça fait mal."
+  },
+  {
+   "t0": 27.4,
+   "t1": 30.0,
+   "text": "Un code, un bip, et la douleur disparaît."
+  },
+  {
+   "t0": 30.5,
+   "t1": 33.28,
+   "text": "Alors l'astuce, c'est de rendre la dépense visible."
+  },
+  {
+   "t0": 33.58,
+   "t1": 36.43,
+   "text": "Pour tes achats plaisir, prends une enveloppe de cash."
+  },
+  {
+   "t0": 36.73,
+   "t1": 38.34,
+   "text": "Quand elle est vide, c'est fini."
+  },
+  {
+   "t0": 38.64,
+   "t1": 40.56,
+   "text": "Tu sens enfin ce que tu dépenses."
+  },
+  {
+   "t0": 41.16,
+   "t1": 44.83,
+   "text": "La suite : pourquoi les prix en 9,99 € te piègent."
+  }
+ ],
+ "source": "edge"
+}

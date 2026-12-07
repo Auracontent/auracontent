@@ -1,0 +1,61 @@
+{
+ "slug": "payer-par-carte",
+ "format": "vertical",
+ "suite_de": "2026-12-06-epargne-coups-durs",
+ "title": "Pourquoi tu dépenses plus avec ta carte (expliqué par un bonhomme)",
+ "caption": "Payer par carte, ça ne fait presque pas mal. Et c'est justement le problème. #finance #argent #budget #carte #psychologie",
+ "mood": "calme",
+ "sources": {
+  "prelec": {
+   "name": "Prelec & Simester, « Always Leave Home Without It » (Marketing Letters, 2001) : la carte augmente ce qu'on accepte de payer",
+   "url": "https://doi.org/10.1023/A:1008196717017"
+  },
+  "douleur": {
+   "name": "La douleur de payer (Zellermayer) : l'espèces fait plus mal que la carte, le sans contact encore moins",
+   "url": "https://en.wikipedia.org/wiki/Pain_of_paying"
+  }
+ },
+ "voice": {"name": "fr-FR-RemyMultilingualNeural", "rate": "-6%", "pause": 0.3},
+ "lines": [
+  {"text": "Tu dépenses plus quand tu paies par carte.", "pause": 0.5},
+  {"text": "Imagine : tu pars faire les courses avec 50 € en poche.",
+   "say": "Imagine : tu pars faire les courses avec cinquante euros en poche.", "exemple": true},
+  {"text": "En espèces, tu regardes chaque prix."},
+  {"text": "Avec la carte, tu ne regardes presque plus."},
+  {"text": "Des chercheurs ont testé ça, avec de vrais achats.", "source": "prelec"},
+  {"text": "Ceux qui payaient par carte acceptaient de payer plus.", "source": "prelec", "pause": 0.6},
+  {"text": "Le problème, ce n'est pas ton budget."},
+  {"text": "C'est que tu ne vois pas l'argent partir.", "pause": 0.5},
+  {"text": "Les chercheurs appellent ça la douleur de payer.", "source": "douleur", "pause": 0.3},
+  {"text": "Des billets qui partent, ça fait mal.", "source": "douleur"},
+  {"text": "Un code, un bip, et la douleur disparaît.", "pause": 0.5},
+  {"text": "Alors l'astuce, c'est de rendre la dépense visible."},
+  {"text": "Pour tes achats plaisir, prends une enveloppe de cash."},
+  {"text": "Quand elle est vide, c'est fini."},
+  {"text": "Tu sens enfin ce que tu dépenses.", "pause": 0.6},
+  {"text": "La suite : pourquoi les prix en 9,99 € te piègent.",
+   "say": "La suite : pourquoi les prix en neuf euros quatre-vingt-dix-neuf te piègent.", "exemple": true}
+ ],
+ "scenes": [
+  {"type": "accroche", "from": 0, "title": "tu paies plus", "sous_titre": "(avec ta carte)", "sous_titre_at": "L0@0.7",
+   "bonhomme": {"expr": "choc", "arms": "tete"}},
+  {"type": "compteur", "from": "L1", "title": "Tu pars avec de l'argent en poche.", "value": 50, "start": 0,
+   "format": "{n} €", "count_at": "L1@0.4", "pieces": "pile",
+   "bonhomme": {"expr": "content", "reactions": [{"at": "L2", "expr": "pense", "arms": "menton"}]}},
+  {"type": "choix", "from": "L2", "title": "Espèces ou carte ?",
+   "left": {"label": "ESPÈCES", "value": "je regarde", "at": "L2@0.3"},
+   "right": {"label": "CARTE", "value": "bip", "at": "L3@0.3", "couleur": "or"},
+   "pick": 1, "pick_at": "L3.end", "pick_label": "on dépense plus",
+   "title2": "des chercheurs l'ont testé", "title2_at": "L4",
+   "bonhomme": {"expr": "pense", "arms": "menton", "reactions": [{"at": "L5", "expr": "choc", "hop": true}]}},
+  {"type": "liste", "from": "L6", "title": "Le problème ? Tu ne vois rien partir.", "title_color": "rouge",
+   "items": ["la douleur de payer", "billets : ça fait mal", "bip : plus rien"],
+   "at": ["L8", "L9", "L10"],
+   "bonhomme": {"expr": "stresse", "reactions": [{"at": "L9", "expr": "triste"}, {"at": "L10", "expr": "triste", "hop": true}]}},
+  {"type": "liste", "from": "L11", "title": "L'astuce : rends-le visible.", "title_color": "jaune",
+   "items": ["une enveloppe de cash pour tes plaisirs", "vide = c'est fini"],
+   "at": ["L12", "L13"],
+   "bonhomme": {"expr": "content", "arms": "montre", "reactions": [{"at": "L14", "expr": "fier", "arms": "piece"}]}},
+  {"type": "fin", "from": "L15", "kicker": "la suite :", "next": "pourquoi les prix en 9,99 € te piègent"}
+ ]
+}
