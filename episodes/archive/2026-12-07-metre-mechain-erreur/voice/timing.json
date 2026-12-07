@@ -1,0 +1,70 @@
+{
+ "duration": 53.323,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 3.69,
+   "text": "Le mètre est trop court de deux dixièmes de millimètre."
+  },
+  {
+   "t0": 4.19,
+   "t1": 8.505,
+   "text": "Il devait valoir la dix-millionième partie du quart du méridien terrestre."
+  },
+  {
+   "t0": 8.855,
+   "t1": 14.312,
+   "text": "Pour le mesurer, Delambre et Méchain relèvent la France, de Dunkerque jusqu'à Barcelone."
+  },
+  {
+   "t0": 14.662,
+   "t1": 18.945,
+   "text": "Ça dure six ans, en pleine Terreur, et même en guerre contre l'Espagne."
+  },
+  {
+   "t0": 19.345,
+   "t1": 23.326,
+   "text": "À Barcelone, Méchain observe les étoiles depuis la tour de Montjuïc."
+  },
+  {
+   "t0": 23.677,
+   "t1": 27.041,
+   "text": "Et ses chiffres ne collent pas : 3 secondes d'arc d'écart."
+  },
+  {
+   "t0": 27.841,
+   "t1": 29.719,
+   "text": "Mais il refuse de montrer ses mesures."
+  },
+  {
+   "t0": 30.319,
+   "t1": 35.088,
+   "text": "Il cache l'écart dans ses notes jusqu'à sa mort, en 1804, de la fièvre jaune."
+  },
+  {
+   "t0": 35.588,
+   "t1": 38.6,
+   "text": "Le mètre en platine est déjà déposé aux Archives nationales."
+  },
+  {
+   "t0": 38.95,
+   "t1": 42.922,
+   "text": "Le 10 décembre 1799, une loi en fait l'étalon définitif."
+  },
+  {
+   "t0": 43.522,
+   "t1": 45.954,
+   "text": "Delambre ne découvre l'écart qu'en 1806."
+  },
+  {
+   "t0": 46.354,
+   "t1": 51.156,
+   "text": "Aujourd'hui, les satellites trouvent 10 002 290 mètres, pas dix millions."
+  },
+  {
+   "t0": 51.856,
+   "t1": 53.323,
+   "text": "Le monde entier s'en sert encore."
+  }
+ ]
+}

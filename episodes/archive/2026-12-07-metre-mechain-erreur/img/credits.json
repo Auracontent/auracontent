@@ -1,0 +1,44 @@
+{
+ "metre": {
+  "title": "File:Mètre étalon (36, rue de Vaugirard, Paris).jpg",
+  "author": "Airair",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:M%C3%A8tre_%C3%A9talon_(36,_rue_de_Vaugirard,_Paris).jpg"
+ },
+ "metre2": {
+  "title": "File:Le mètre en marbre de la rue Vaugirard à Paris.jpg",
+  "author": "Sina.ahm",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Le_m%C3%A8tre_en_marbre_de_la_rue_Vaugirard_%C3%A0_Paris.jpg"
+ },
+ "mechain": {
+  "title": "File:Pierre mechain.jpg",
+  "author": "Hurle",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Pierre_mechain.jpg"
+ },
+ "delambre": {
+  "title": "File:Jean-baptiste delambre.jpg",
+  "author": "Henri Coroênne",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Jean-baptiste_delambre.jpg"
+ },
+ "cercle": {
+  "title": "File:Cercle répétiteur vertical.jpg",
+  "author": "Delambre",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Cercle_r%C3%A9p%C3%A9titeur_vertical.jpg"
+ },
+ "page": {
+  "title": "File:Delambre, Méchain - Base du système métrique décimal, T.1 (page 742 crop).jpg",
+  "author": "Jean-Baptiste Joseph Delambre / Pierre Méchain",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Delambre,_M%C3%A9chain_-_Base_du_syst%C3%A8me_m%C3%A9trique_d%C3%A9cimal,_T.1_(page_742_crop).jpg"
+ },
+ "plaque": {
+  "title": "File:Plaque sur le mètre étalon, rue de Vaugirard.jpg",
+  "author": "Edhral",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Plaque_sur_le_m%C3%A8tre_%C3%A9talon,_rue_de_Vaugirard.jpg"
+ }
+}

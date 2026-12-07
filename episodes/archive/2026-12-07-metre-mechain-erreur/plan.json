@@ -1,0 +1,478 @@
+{
+ "slug": "metre-mechain-erreur",
+ "title": "Le mètre est trop court de 0,2 mm : l'astronome s'est tu",
+ "caption": "Pour définir le mètre, deux astronomes ont mesuré la France de Dunkerque à Barcelone. L'un d'eux a gardé un écart secret jusqu'à sa mort. Tu connaissais cette histoire ? #histoire #mètre #france",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Pierre_M%C3%A9chain",
+  "https://fr.wikipedia.org/wiki/M%C3%A8tre",
+  "https://en.wikipedia.org/wiki/Pierre_M%C3%A9chain"
+ ],
+ "anniversaire": "12-10",
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator on a scientific secret. Precise, a little incredulous; slow and hushed when the astronomer hides his numbers; the last line dry and final.",
+  "pause": 0.35,
+  "tempo": 0.97
+ },
+ "lines": [
+  {
+   "text": "Le mètre est trop court de deux dixièmes de millimètre.",
+   "pause": 0.5
+  },
+  {
+   "text": "Il devait valoir la dix-millionième partie du quart du méridien terrestre.",
+   "pause": 0.35,
+   "say": "Il devait valoir la dix-millionième partie du quart du méridien terrestre."
+  },
+  {
+   "text": "Pour le mesurer, Delambre et Méchain relèvent la France, de Dunkerque jusqu'à Barcelone.",
+   "pause": 0.35
+  },
+  {
+   "text": "Ça dure six ans, en pleine Terreur, et même en guerre contre l'Espagne.",
+   "pause": 0.4
+  },
+  {
+   "text": "À Barcelone, Méchain observe les étoiles depuis la tour de Montjuïc.",
+   "pause": 0.35
+  },
+  {
+   "text": "Et ses chiffres ne collent pas : 3 secondes d'arc d'écart.",
+   "pause": 0.8,
+   "say": "Et ses chiffres ne collent pas : trois secondes d'arc d'écart.",
+   "direction": "Quietly alarmed, then a held breath."
+  },
+  {
+   "text": "Mais il refuse de montrer ses mesures.",
+   "pause": 0.6
+  },
+  {
+   "text": "Il cache l'écart dans ses notes jusqu'à sa mort, en 1804, de la fièvre jaune.",
+   "pause": 0.5,
+   "say": "Il cache l'écart dans ses notes jusqu'à sa mort, en dix-huit cent quatre, de la fièvre jaune."
+  },
+  {
+   "text": "Le mètre en platine est déjà déposé aux Archives nationales.",
+   "pause": 0.35
+  },
+  {
+   "text": "Le 10 décembre 1799, une loi en fait l'étalon définitif.",
+   "pause": 0.6,
+   "say": "Le dix décembre dix-sept cent quatre-vingt-dix-neuf, une loi en fait l'étalon définitif."
+  },
+  {
+   "text": "Delambre ne découvre l'écart qu'en 1806.",
+   "pause": 0.4,
+   "say": "Delambre ne découvre l'écart qu'en dix-huit cent six."
+  },
+  {
+   "text": "Aujourd'hui, les satellites trouvent 10 002 290 mètres, pas dix millions.",
+   "pause": 0.7,
+   "say": "Aujourd'hui, les satellites trouvent dix millions deux mille deux cent quatre-vingt-dix mètres, pas dix millions."
+  },
+  {
+   "text": "Le monde entier s'en sert encore.",
+   "pause": 0.3,
+   "direction": "Dry, final, almost a shrug."
+  }
+ ],
+ "keywords": [
+  "mètre",
+  "court",
+  "méridien",
+  "Delambre",
+  "Méchain",
+  "Dunkerque",
+  "Barcelone",
+  "Montjuïc",
+  "secondes",
+  "écart",
+  "mesures",
+  "cache",
+  "platine",
+  "définitif",
+  "satellites",
+  "1804",
+  "1799",
+  "1806"
+ ],
+ "hook": [
+  "LE MÈTRE EST FAUX",
+  "L'HOMME QUI LE SAIT",
+  "SE TAIT"
+ ],
+ "header": "UN ASTRONOME SE TAIT · 1799",
+ "end_title": "LE MÈTRE",
+ "images": {
+  "metre": "File:Mètre étalon (36, rue de Vaugirard, Paris).jpg",
+  "metre2": "File:Le mètre en marbre de la rue Vaugirard à Paris.jpg",
+  "mechain": "File:Pierre mechain.jpg",
+  "delambre": "File:Jean-baptiste delambre.jpg",
+  "cercle": "File:Cercle répétiteur vertical.jpg",
+  "page": "File:Delambre, Méchain - Base du système métrique décimal, T.1 (page 742 crop).jpg"
+ },
+ "shots": [
+  {
+   "type": "image",
+   "image": "metre",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.6,
+     0.65
+    ],
+    [
+     1,
+     0.5,
+     0.62,
+     0.58
+    ]
+   ],
+   "from": 0,
+   "to": "L0@0.6"
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -5.5,
+    8.5,
+    38,
+    53
+   ],
+   "cam": [
+    [
+     0,
+     0.55,
+     0.4,
+     1.2
+    ],
+    [
+     1,
+     0.55,
+     0.4,
+     1.15
+    ]
+   ],
+   "names": [
+    {
+     "text": "FRANCE",
+     "lon": 2.0,
+     "lat": 47.0,
+     "size": 90
+    }
+   ],
+   "from": "L0@0.6",
+   "to": "L3",
+   "pins": [
+    {
+     "lon": 2.37,
+     "lat": 51.03,
+     "label": "DUNKERQUE",
+     "at": "w:Dunkerque@L2"
+    },
+    {
+     "lon": 2.17,
+     "lat": 41.38,
+     "label": "BARCELONE",
+     "at": "w:Barcelone@L2"
+    }
+   ],
+   "route": {
+    "from": [
+     2.37,
+     51.03
+    ],
+    "to": [
+     2.17,
+     41.38
+    ],
+    "at": "w:Dunkerque@L2",
+    "until": "L2.end",
+    "cross": false
+   }
+  },
+  {
+   "type": "image",
+   "image": "cercle",
+   "keys": [
+    [
+     0,
+     0.28,
+     0.45,
+     0.7
+    ],
+    [
+     1,
+     0.3,
+     0.4,
+     0.6
+    ]
+   ],
+   "from": "L3",
+   "to": "L4",
+   "fx": {
+    "gray": 1
+   }
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -5.5,
+    8.5,
+    38,
+    53
+   ],
+   "cam": [
+    [
+     0,
+     0.55,
+     0.62,
+     0.6
+    ],
+    [
+     1,
+     0.55,
+     0.66,
+     0.35
+    ]
+   ],
+   "names": [
+    {
+     "text": "ESPAGNE",
+     "lon": -2.5,
+     "lat": 41.8,
+     "size": 64
+    }
+   ],
+   "from": "L4",
+   "to": "L5",
+   "pins": [
+    {
+     "lon": 2.165,
+     "lat": 41.364,
+     "label": "MONTJUÏC",
+     "at": "w:Montjuïc@L4"
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "image": "mechain",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.3,
+     0.6
+    ],
+    [
+     1,
+     0.45,
+     0.28,
+     0.55
+    ]
+   ],
+   "from": "L5",
+   "to": "L7"
+  },
+  {
+   "type": "image",
+   "image": "page",
+   "keys": [
+    [
+     0,
+     0.4,
+     0.2,
+     0.6
+    ],
+    [
+     1,
+     0.45,
+     0.75,
+     0.55
+    ]
+   ],
+   "from": "L7",
+   "to": "L8",
+   "fx": {
+    "gray": 1,
+    "dark": 0.2
+   }
+  },
+  {
+   "type": "image",
+   "image": "metre2",
+   "keys": [
+    [
+     0,
+     0.75,
+     0.7,
+     0.85
+    ],
+    [
+     0.5,
+     0.75,
+     0.7,
+     0.8
+    ],
+    [
+     1,
+     0.3,
+     0.3,
+     0.9
+    ]
+   ],
+   "from": "L8",
+   "to": "L10"
+  },
+  {
+   "type": "image",
+   "image": "delambre",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.7
+    ],
+    [
+     1,
+     0.5,
+     0.28,
+     0.62
+    ]
+   ],
+   "from": "L10",
+   "to": "L11"
+  },
+  {
+   "type": "image",
+   "image": "cercle",
+   "keys": [
+    [
+     0,
+     0.8,
+     0.3,
+     0.6
+    ],
+    [
+     1,
+     0.84,
+     0.4,
+     0.5
+    ]
+   ],
+   "from": "L11",
+   "to": "L12",
+   "fx": {
+    "gray": 1
+   }
+  },
+  {
+   "type": "image",
+   "image": "metre",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.62,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     1.0
+    ]
+   ],
+   "from": "L12",
+   "to": "fin"
+  }
+ ],
+ "stamps": [
+  {
+   "text": "TROP COURT",
+   "at": "w:court@L0",
+   "until": "L1",
+   "size": 120,
+   "y": 1100
+  },
+  {
+   "text": "3 SECONDES D'ARC",
+   "at": "w:secondes@L5",
+   "until": "L6",
+   "size": 90,
+   "y": 1100
+  }
+ ],
+ "labels": [
+  {
+   "text": "PIERRE MÉCHAIN",
+   "from": "L5+0.3",
+   "to": "L6"
+  },
+  {
+   "text": "MORT EN 1804 · CASTELLÓN",
+   "from": "L7+0.3",
+   "to": "L8-0.2"
+  },
+  {
+   "text": "10 DÉC. 1799 · LA LOI",
+   "from": "L9",
+   "to": "L10-0.2"
+  },
+  {
+   "text": "JEAN-BAPTISTE DELAMBRE",
+   "from": "L10+0.2",
+   "to": "L11-0.2"
+  }
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L9",
+    "Am",
+    4.5
+   ],
+   [
+    "L10",
+    "fin",
+    "Dm",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L5",
+    "L8",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L6",
+    "L9"
+   ]
+  ],
+  "drone": [
+   [
+    "L7",
+    "L9"
+   ]
+  ],
+  "hits": [
+   [
+    "L6-0.03",
+    0.9
+   ],
+   [
+    "L10",
+    0.6
+   ]
+  ]
+ },
+ "grade": "clair"
+}
