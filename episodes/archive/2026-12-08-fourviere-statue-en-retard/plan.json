@@ -1,0 +1,456 @@
+{
+ "slug": "fourviere-statue-en-retard",
+ "title": "La Fête des Lumières de Lyon est née d'une statue en retard",
+ "caption": "Il y a 174 ans jour pour jour, une crue de la Saône retardait une statue… et allumait les fenêtres de Lyon. Tu connaissais l'origine des lumignons ? #histoire #fetedeslumieres #lyon",
+ "anniversaire": "12-08",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Fête_des_Lumières_(Lyon)",
+  "https://en.wikipedia.org/wiki/Festival_of_Lights_(Lyon)",
+  "https://www.visiterlyon.com/sortir/les-grands-evenements/fete-des-lumieres/les-origines-de-la-fete-des-lumieres",
+  "https://www.guichetdusavoir.org/question/voir/139680",
+  "https://www.lyoncapitale.fr/?p=119474"
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, warm and amused, telling how a delay lit a city. Calm pace, a small smile on the twist, softer and slower on the last line.",
+  "pause": 0.35,
+  "tempo": 0.98
+ },
+ "lines": [
+  {
+   "text": "Lyon s'illumine chaque 8 décembre à cause d'une statue en retard.",
+   "pause": 0.5,
+   "say": "Lyon s'illumine chaque huit décembre à cause d'une statue en retard."
+  },
+  {
+   "text": "Tout commence en 1852, sur la colline de Fourvière.",
+   "pause": 0.35
+  },
+  {
+   "text": "Depuis 1643 et la peste, la ville doit un hommage annuel à la Vierge.",
+   "pause": 0.35
+  },
+  {
+   "text": "Pour le 8 septembre 1852, on prépare une statue dorée.",
+   "pause": 0.4,
+   "say": "Pour le huit septembre dix-huit cent cinquante-deux, on prépare une statue dorée."
+  },
+  {
+   "text": "Mais la Saône déborde, et la cérémonie est repoussée de trois mois.",
+   "pause": 0.4
+  },
+  {
+   "text": "Nouvelle date : le 8 décembre, fête de l'Immaculée Conception.",
+   "pause": 0.4,
+   "say": "Nouvelle date : le huit décembre, fête de l'Immaculée Conception."
+  },
+  {
+   "text": "Ce soir-là, un violent orage éclate. Le feu d'artifice est annulé.",
+   "pause": 0.8
+  },
+  {
+   "text": "Sauf que…",
+   "pause": 0.9,
+   "direction": "Short, a beat of suspense, then lighter."
+  },
+  {
+   "text": "Le ciel se dégage.",
+   "pause": 0.4
+  },
+  {
+   "text": "On raconte que les Lyonnais posent alors des bougies à leurs fenêtres.",
+   "pause": 0.4
+  },
+  {
+   "text": "Personne n'avait rien organisé.",
+   "pause": 0.45
+  },
+  {
+   "text": "Les lumignons sont nés ce soir-là, et reviennent chaque année depuis.",
+   "pause": 0.4
+  },
+  {
+   "text": "Aujourd'hui, la fête dure quatre jours et attire des centaines de milliers de personnes.",
+   "pause": 0.6
+  },
+  {
+   "text": "Une crue a tout retardé. Lyon n'a jamais éteint la lumière.",
+   "pause": 0.5,
+   "direction": "Slow, warm, almost smiling on the last sentence."
+  }
+ ],
+ "keywords": [
+  "lyon",
+  "fourvière",
+  "vierge",
+  "saône",
+  "orage",
+  "lumignons",
+  "bougies",
+  "fenêtres",
+  "statue",
+  "retard",
+  "crue"
+ ],
+ "hook": [
+  "LYON S'ILLUMINE",
+  "À CAUSE D'UNE",
+  "STATUE EN RETARD"
+ ],
+ "header": "LA STATUE EN RETARD · 1852",
+ "end_title": "LA FÊTE DES LUMIÈRES",
+ "images": {
+  "clocher": "File:Lyon 5e - Chapelle Saint-Thomas - Clocher et Vierge, depuis le toit de la basilique Notre-Dame de Fourvière 02.jpg",
+  "medaille": "File:Médaille d'inauguration de la statue de la Vierge de la chapelle de Fourvière, par Marius Penin et Joseph-Hugues Fabisch (avers).jpg",
+  "vue": "File:Vue d'une partie de la ville de Lyon, du côté de la Saone ; de l'église de St Jean, de l'archevêché, et de Notre Dame des Fourvières, sur la côte.jpg",
+  "pierre": "File:Pose de la première pierre de Fourvière.JPG",
+  "lumi": "File:Lumignons fete des Lumieres Lyon 8-12-2013.jpg",
+  "carte": "File:Lyon - Palais de justice et Coteau de Fourvière (CP Martel).jpg",
+  "saone": "File:Rive droite de la Saône à Lyon au soir du 8 décembre 2017 (2).JPG"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L0@0.7",
+   "image": "clocher",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.3,
+     0.6
+    ],
+    [
+     1,
+     0.55,
+     0.32,
+     0.56
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -5.5,
+    9.8,
+    41.0,
+    51.3
+   ],
+   "from": "L0@0.7",
+   "to": "L2",
+   "names": [
+    {
+     "text": "FRANCE",
+     "lon": 2.5,
+     "lat": 47.5,
+     "size": 64
+    }
+   ],
+   "cam": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.675,
+     0.54,
+     0.3
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 4.83,
+     "lat": 45.76,
+     "label": "LYON · FOURVIÈRE",
+     "at": "w:Fourvière@L1"
+    }
+   ]
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "vue",
+   "keys": [
+    [
+     0,
+     0.4,
+     0.65,
+     0.55
+    ],
+    [
+     1,
+     0.75,
+     0.55,
+     0.45
+    ]
+   ],
+   "fx": {
+    "gray": 1
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "medaille",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.35,
+     0.6
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "carte",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "type": "card",
+   "from": "L5",
+   "to": "L6",
+   "title": "8 DÉCEMBRE 1852",
+   "sub": "Immaculée Conception"
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "pierre",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.7
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.55
+    ]
+   ],
+   "fx": {
+    "dark": 0.2,
+    "depth": 0
+   }
+  },
+  {
+   "type": "fog",
+   "from": "L7",
+   "to": "L8"
+  },
+  {
+   "from": "L8",
+   "to": "L10",
+   "image": "lumi",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.8,
+     0.55
+    ],
+    [
+     1,
+     0.6,
+     0.65,
+     0.45
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L10",
+   "to": "L11",
+   "image": "vue",
+   "keys": [
+    [
+     0,
+     0.75,
+     0.55,
+     0.5
+    ],
+    [
+     1,
+     0.8,
+     0.5,
+     0.4
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L11",
+   "to": "L12",
+   "image": "lumi",
+   "keys": [
+    [
+     0,
+     0.2,
+     0.8,
+     0.45
+    ],
+    [
+     1,
+     0.8,
+     0.8,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L12",
+   "to": "L13",
+   "image": "saone",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L13",
+   "to": "fin",
+   "image": "clocher",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.2,
+     0.55
+    ],
+    [
+     1,
+     0.55,
+     0.3,
+     0.45
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  }
+ ],
+ "stamps": [
+  {
+   "text": "REPORTÉE",
+   "at": "w:repoussée@L4",
+   "until": "L5",
+   "size": 130,
+   "y": 900
+  }
+ ],
+ "labels": [
+  {
+   "text": "FOURVIÈRE · 1852",
+   "from": "L2+0.3",
+   "to": "L3-0.2"
+  },
+  {
+   "text": "LA STATUE DE LA VIERGE",
+   "from": "L3+0.3",
+   "to": "L4-0.2"
+  },
+  {
+   "text": "LYON · 8 DÉCEMBRE 1852",
+   "from": "L8",
+   "to": "L10"
+  }
+ ],
+ "flash": [
+  "L8"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L7",
+    "Am",
+    4.0
+   ],
+   [
+    "L8",
+    "fin",
+    "Dmaj",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L4",
+    "L7",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L4",
+    "L7"
+   ]
+  ],
+  "drone": [
+   [
+    "L6",
+    "L8"
+   ]
+  ],
+  "hits": [
+   [
+    "L7-0.03",
+    0.9
+   ]
+  ]
+ },
+ "grade": "clair"
+}
