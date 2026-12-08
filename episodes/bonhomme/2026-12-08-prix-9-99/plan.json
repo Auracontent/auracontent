@@ -1,0 +1,77 @@
+{
+ "slug": "prix-9-99",
+ "format": "vertical",
+ "suite_de": "2026-12-07-payer-par-carte",
+ "title": "Pourquoi les prix en 9,99 € te piègent (expliqué par un bonhomme)",
+ "caption": "Un centime de moins et ton cerveau croit à une affaire. C'est l'effet du chiffre de gauche. #finance #argent #budget #prix #psychologie",
+ "mood": "calme",
+ "sources": {
+  "manning": {
+   "name": "Université d'État du Colorado : étude Manning & Sprott (Journal of Consumer Research, 2009), cadeaux à 29,99 $/39,99 $ puis 30 $/40 $",
+   "url": "https://newsmediarelations.colostate.edu/2009/02/24/new-study-by-colorado-state-washington-state-universities-reveals-leftmost-digit-of-price-makes-big-difference/"
+  },
+  "thomas": {
+   "name": "Thomas & Morwitz, « Penny Wise and Pound Foolish » (Journal of Consumer Research, 2005) : l'effet du chiffre de gauche",
+   "url": "https://sciencedaily.com/releases/2005/06/050607030351.htm"
+  },
+  "lacetera": {
+   "name": "Lacetera, Pope & Sydnor, « Heuristic Thinking and Limited Attention in the Car Market » (NBER 17030 ; American Economic Review, 2012)",
+   "url": "https://www.nber.org/papers/w17030"
+  }
+ },
+ "voice": {"name": "fr-FR-RemyMultilingualNeural", "rate": "-6%", "pause": 0.3},
+ "lines": [
+  {"text": "Un centime de moins, et ton cerveau craque.", "pause": 0.5},
+  {"text": "Imagine : un pull affiché 19,99 €.",
+   "say": "Imagine : un pull affiché dix-neuf euros quatre-vingt-dix-neuf.", "exemple": true},
+  {"text": "Pas 20 €. Un centime de moins.", "say": "Pas vingt euros. Un centime de moins.", "exemple": true},
+  {"text": "Pourtant, tu le trouves nettement moins cher.", "source": "thomas", "pause": 0.4},
+  {"text": "Des chercheurs ont proposé deux cadeaux, à 29,99 $ et 39,99 $.",
+   "say": "Des chercheurs ont proposé deux cadeaux, à vingt-neuf dollars quatre-vingt-dix-neuf et trente-neuf dollars quatre-vingt-dix-neuf.",
+   "source": "manning"},
+  {"text": "Seulement 25 % ont pris le plus cher.", "say": "Seulement vingt-cinq pour cent ont pris le plus cher.",
+   "source": "manning", "pause": 0.4},
+  {"text": "À 30 $ et 40 $, deux fois plus.", "say": "À trente dollars et quarante dollars, deux fois plus.",
+   "source": "manning", "pause": 0.6},
+  {"text": "Le problème, ce n'est pas le centime."},
+  {"text": "C'est le premier chiffre.", "pause": 0.5},
+  {"text": "Ton cerveau lit de gauche à droite, et s'arrête trop tôt.", "source": "thomas"},
+  {"text": "Les chercheurs appellent ça l'effet du chiffre de gauche.", "source": "thomas", "pause": 0.4},
+  {"text": "Même pour des voitures : 79 999 miles se vendent 210 $ plus cher que 80 000.",
+   "say": "Même pour des voitures : soixante-dix-neuf mille neuf cent quatre-vingt-dix-neuf miles se vendent deux cent dix dollars plus cher que quatre-vingt mille.",
+   "source": "lacetera", "pause": 0.5},
+  {"text": "Alors l'astuce, c'est d'arrondir à la hausse."},
+  {"text": "Un prix en 19,99 €, lis-le comme 20 €.",
+   "say": "Un prix en dix-neuf quatre-vingt-dix-neuf, lis-le comme vingt euros.", "exemple": true},
+  {"text": "Si c'est trop pour 20 €, c'est trop pour 19,99 €.",
+   "say": "Si c'est trop pour vingt euros, c'est trop pour dix-neuf euros quatre-vingt-dix-neuf.", "exemple": true, "pause": 0.6},
+  {"text": "La suite : pourquoi le gratuit te coûte cher."}
+ ],
+ "scenes": [
+  {"type": "accroche", "from": 0, "title": "un centime te pigeonne", "sous_titre": "(le prix en 9,99 €)", "sous_titre_at": "L0@0.7",
+   "bonhomme": {"expr": "choc", "arms": "tete"}},
+  {"type": "choix", "from": "L1", "title": "19,99 € ou 20 € ?",
+   "left": {"label": "AFFICHÉ", "value": "19,99 €", "at": "L1@0.8"},
+   "right": {"label": "VRAI PRIX", "value": "20 €", "at": "L2@0.2", "couleur": "or"},
+   "pick": 0, "pick_at": "L3", "pick_label": "ça paraît moins cher",
+   "bonhomme": {"expr": "pense", "arms": "menton", "reactions": [{"at": "L2", "expr": "choc", "hop": true}]}},
+  {"type": "choix", "from": "L4", "title": "Des chercheurs l'ont testé.",
+   "left": {"label": "29,99 $", "value": "25 %", "at": "w:25@L5"},
+   "right": {"label": "39,99 $", "value": "75 %", "at": "L5@0.8", "couleur": "or"},
+   "cerveau": false,
+   "title2": "à 30 $ et 40 $ : deux fois plus", "title2_at": "L6", "title2_color": "rouge",
+   "bonhomme": {"expr": "pense", "reactions": [{"at": "L5", "expr": "stresse"}, {"at": "L6", "expr": "choc", "hop": true}]}},
+  {"type": "liste", "from": "L7", "title": "Le problème ? Le premier chiffre.", "title_color": "rouge",
+   "items": ["ton cerveau lit de gauche à droite", "il s'arrête trop tôt", "l'effet du chiffre de gauche"],
+   "at": ["L9@0.3", "L9@1.8", "L10"],
+   "bonhomme": {"expr": "stresse", "reactions": [{"at": "L9", "expr": "triste"}, {"at": "L10", "expr": "pense", "arms": "menton"}]}},
+  {"type": "compteur", "from": "L11", "title": "Même pour des voitures d'occasion.", "value": 210, "start": 0,
+   "format": "{n} $", "count_at": "w:210@L11", "legende": "de plus pour 79 999 miles que pour 80 000", "pieces": "pile",
+   "bonhomme": {"expr": "choc", "arms": "tete", "reactions": [{"at": "L11@2", "expr": "choc", "hop": true}]}},
+  {"type": "liste", "from": "L12", "title": "L'astuce : arrondis à la hausse.", "title_color": "jaune",
+   "items": ["19,99 € = 20 €", "20 € trop cher ? 19,99 € aussi"],
+   "at": ["L13", "L14"],
+   "bonhomme": {"expr": "content", "arms": "montre", "reactions": [{"at": "L14", "expr": "fier", "arms": "piece"}]}},
+  {"type": "fin", "from": "L15", "kicker": "la suite :", "next": "pourquoi le gratuit te coûte cher"}
+ ]
+}

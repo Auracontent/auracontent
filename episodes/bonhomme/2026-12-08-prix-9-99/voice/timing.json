@@ -1,0 +1,86 @@
+{
+ "duration": 53.9,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 2.42,
+   "text": "Un centime de moins, et ton cerveau craque."
+  },
+  {
+   "t0": 2.92,
+   "t1": 6.02,
+   "text": "Imagine : un pull affiché 19,99 €."
+  },
+  {
+   "t0": 6.32,
+   "t1": 8.92,
+   "text": "Pas 20 €. Un centime de moins."
+  },
+  {
+   "t0": 9.22,
+   "t1": 11.43,
+   "text": "Pourtant, tu le trouves nettement moins cher."
+  },
+  {
+   "t0": 11.83,
+   "t1": 17.53,
+   "text": "Des chercheurs ont proposé deux cadeaux, à 29,99 $ et 39,99 $."
+  },
+  {
+   "t0": 17.83,
+   "t1": 20.02,
+   "text": "Seulement 25 % ont pris le plus cher."
+  },
+  {
+   "t0": 20.42,
+   "t1": 23.26,
+   "text": "À 30 $ et 40 $, deux fois plus."
+  },
+  {
+   "t0": 23.86,
+   "t1": 25.94,
+   "text": "Le problème, ce n'est pas le centime."
+  },
+  {
+   "t0": 26.24,
+   "t1": 27.28,
+   "text": "C'est le premier chiffre."
+  },
+  {
+   "t0": 27.78,
+   "t1": 30.65,
+   "text": "Ton cerveau lit de gauche à droite, et s'arrête trop tôt."
+  },
+  {
+   "t0": 30.95,
+   "t1": 33.56,
+   "text": "Les chercheurs appellent ça l'effet du chiffre de gauche."
+  },
+  {
+   "t0": 33.96,
+   "t1": 40.54,
+   "text": "Même pour des voitures : 79 999 miles se vendent 210 $ plus cher que 80 000."
+  },
+  {
+   "t0": 41.04,
+   "t1": 43.44,
+   "text": "Alors l'astuce, c'est d'arrondir à la hausse."
+  },
+  {
+   "t0": 43.74,
+   "t1": 46.93,
+   "text": "Un prix en 19,99 €, lis-le comme 20 €."
+  },
+  {
+   "t0": 47.23,
+   "t1": 50.83,
+   "text": "Si c'est trop pour 20 €, c'est trop pour 19,99 €."
+  },
+  {
+   "t0": 51.43,
+   "t1": 53.9,
+   "text": "La suite : pourquoi le gratuit te coûte cher."
+  }
+ ],
+ "source": "edge"
+}
