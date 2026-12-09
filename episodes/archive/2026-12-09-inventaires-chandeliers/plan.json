@@ -1,0 +1,544 @@
+{
+ "slug": "inventaires-chandeliers",
+ "title": "Clemenceau a vu tomber un gouvernement pour des chandeliers d'église",
+ "caption": "Il y a 120 ans jour pour jour, la France votait la séparation des Églises et de l'État. Trois mois plus tard, un inventaire d'église tournait au drame à Boeschepe, dans le Nord, et un gouvernement tombait. Tu connaissais cette histoire ? #histoire #separation1905 #boeschepe",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Loi_du_9_d%C3%A9cembre_1905_concernant_la_s%C3%A9paration_des_%C3%89glises_et_de_l%27%C3%89tat",
+  "https://fr.wikipedia.org/wiki/Querelle_des_inventaires",
+  "https://fr.wikipedia.org/wiki/Boeschepe",
+  "https://fr.wikipedia.org/wiki/Gouvernement_Maurice_Rouvier_(3)",
+  "https://museedupatrimoine.fr/iglesia-de-san-martín-de-boeschepe-nord/78457.html"
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, firm and a little incredulous at first, then grave when the death is told. Slow down on the name and the date; a real silence after the dead man; the last line dry and low.",
+  "tempo": 0.97,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Un gouvernement tombe en France à cause de chandeliers d'église.",
+   "pause": 0.5
+  },
+  {
+   "text": "Le 9 décembre 1905, une loi sépare l'Église et l'État.",
+   "pause": 0.35
+  },
+  {
+   "text": "Le Sénat l'a votée le 6 décembre, par 181 voix contre 102.",
+   "pause": 0.35,
+   "say": "Le Sénat l'a votée le six décembre, par cent quatre-vingt-une voix contre cent deux."
+  },
+  {
+   "text": "Les cathédrales sont à l'État, les autres églises aux communes.",
+   "pause": 0.35
+  },
+  {
+   "text": "Il faut alors inventorier les biens de 70 000 églises.",
+   "pause": 0.35,
+   "say": "Il faut alors inventorier les biens de soixante-dix mille églises."
+  },
+  {
+   "text": "Même les tabernacles doivent être ouverts.",
+   "pause": 0.35
+  },
+  {
+   "text": "Dans 4 800 églises, les fidèles se mobilisent.",
+   "pause": 0.4,
+   "say": "Dans quatre mille huit cents églises, les fidèles se mobilisent."
+  },
+  {
+   "text": "Le 27 février, à Champels, en Haute-Loire, quatre manifestants sont blessés.",
+   "pause": 0.5,
+   "say": "Le vingt-sept février, à Champels, en Haute-Loire, quatre manifestants sont blessés."
+  },
+  {
+   "text": "Le 6 mars 1906, à Boeschepe, dans le Nord, les gendarmes tirent dans l'église.",
+   "pause": 0.6,
+   "say": "Le six mars mille neuf cent six, à Boeschepe, dans le Nord, les gendarmes tirent dans l'église."
+  },
+  {
+   "text": "Un boucher de 29 ans, Géry Ghysel, est tué.",
+   "pause": 0.9,
+   "say": "Un boucher de vingt-neuf ans, Géry Ghysel, est tué.",
+   "direction": "Slow, low, almost a whisper."
+  },
+  {
+   "text": "Le lendemain, le gouvernement Rouvier tombe.",
+   "pause": 0.5
+  },
+  {
+   "text": "Les inventaires sont suspendus.",
+   "pause": 0.4
+  },
+  {
+   "text": "Clemenceau, nouveau ministre de l'Intérieur, tranche : des chandeliers ne valent pas une vie humaine.",
+   "pause": 0.5
+  },
+  {
+   "text": "Il en restait 5 000 à inventorier.",
+   "pause": 0.4,
+   "say": "Il en restait cinq mille à inventorier."
+  }
+ ],
+ "keywords": [
+  "gouvernement",
+  "chandeliers",
+  "boeschepe",
+  "ghysel",
+  "géry",
+  "rouvier",
+  "clemenceau",
+  "tué",
+  "tabernacles",
+  "inventorier",
+  "gendarmes",
+  "tirent"
+ ],
+ "hook": [
+  "UN GOUVERNEMENT TOMBE",
+  "POUR DES CHANDELIERS"
+ ],
+ "header": "LA QUERELLE DES INVENTAIRES · 1906",
+ "end_title": "LES CHANDELIERS DE 1906",
+ "images": {
+  "petit": "File:Le Petit Journal - 18 mars 1906 - Les inventaires dans les départements.jpg",
+  "briec": "File:Briec 1906 querelle des inventaires.jpg",
+  "maure": "File:Maure-de-Bretagne Manifestation inventaire église 7 mars 1906.jpg",
+  "ghysel": "File:19060309 Géry Ghysel dans Le Journal.png",
+  "clem": "File:Georges Clemenceau 1.jpg",
+  "briand": "File:Aristide Briand 07.jpg",
+  "rire": "File:Le Rire - Séparation de l'Eglise et de l'Etat.jpg",
+  "plouay": "File:Plouay inventaire 1906.jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L0@0.55",
+   "image": "petit",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.5
+    ],
+    [
+     1,
+     0.66,
+     0.45,
+     0.4
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "type": "map",
+   "from": "L0@0.55",
+   "to": "L2",
+   "bbox": [
+    -5.5,
+    9.8,
+    41.0,
+    53.5
+   ],
+   "names": [
+    {
+     "text": "FRANCE",
+     "lon": 2.2,
+     "lat": 46.6,
+     "size": 70
+    }
+   ],
+   "cam": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.5
+    ],
+    [
+     1,
+     0.53,
+     0.2,
+     0.35
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 2.65,
+     "lat": 50.79,
+     "label": "BOESCHEPE",
+     "at": "L0@0.8"
+    }
+   ]
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "briand",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.7
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.6
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "rire",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.75
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "plouay",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.7
+    ],
+    [
+     1,
+     0.5,
+     0.65,
+     0.6
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "maure",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.6,
+     0.95
+    ],
+    [
+     1,
+     0.45,
+     0.55,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "briec",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.4,
+     0.55,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "petit",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.8,
+     0.5
+    ],
+    [
+     1,
+     0.4,
+     0.6,
+     0.4
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "type": "map",
+   "from": "L8",
+   "to": "L9",
+   "bbox": [
+    -5.5,
+    9.8,
+    41.0,
+    53.5
+   ],
+   "cam": [
+    [
+     0,
+     0.53,
+     0.2,
+     0.35
+    ],
+    [
+     1,
+     0.53,
+     0.2,
+     0.28
+    ]
+   ],
+   "names": [
+    {
+     "text": "NORD",
+     "lon": 3.3,
+     "lat": 50.2,
+     "size": 60
+    }
+   ],
+   "pins": [
+    {
+     "lon": 2.65,
+     "lat": 50.79,
+     "label": "BOESCHEPE",
+     "at": "L8"
+    }
+   ]
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "ghysel",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.8
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.7
+    ]
+   ],
+   "fx": {
+    "gray": 1,
+    "dark": 0.2,
+    "depth": 0
+   }
+  },
+  {
+   "from": "L10",
+   "to": "L11",
+   "image": "maure",
+   "keys": [
+    [
+     0,
+     0.75,
+     0.8,
+     0.5
+    ],
+    [
+     1,
+     0.6,
+     0.75,
+     0.4
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L11",
+   "to": "L12",
+   "image": "briec",
+   "keys": [
+    [
+     0,
+     0.75,
+     0.5,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.8
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L12",
+   "to": "fin",
+   "image": "clem",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.7
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.55
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  }
+ ],
+ "stamps": [
+  {
+   "text": "UN MORT",
+   "at": "w:tué@L9",
+   "until": "L10",
+   "size": 120,
+   "y": 1230
+  }
+ ],
+ "labels": [
+  {
+   "text": "9 DÉC. 1905 · LA LOI",
+   "from": "L1",
+   "to": "L2"
+  },
+  {
+   "text": "ARISTIDE BRIAND, RAPPORTEUR",
+   "from": "L2",
+   "to": "L3"
+  },
+  {
+   "text": "PLOUAY (MORBIHAN) · 10 FÉV. 1906",
+   "from": "L4",
+   "to": "L5"
+  },
+  {
+   "text": "MAURE-DE-BRETAGNE · 7 MARS 1906",
+   "from": "L5",
+   "to": "L6"
+  },
+  {
+   "text": "BRIEC (FINISTÈRE) · 1906",
+   "from": "L6",
+   "to": "L7"
+  },
+  {
+   "text": "BOESCHEPE · 6 MARS 1906",
+   "from": "L8",
+   "to": "L9"
+  },
+  {
+   "text": "GÉRY GHYSEL, 29 ANS",
+   "from": "L9",
+   "to": "L10"
+  },
+  {
+   "text": "GEORGES CLEMENCEAU",
+   "from": "L12",
+   "to": "L13"
+  }
+ ],
+ "flash": [
+  "L10"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L10",
+    "Am",
+    4.5
+   ],
+   [
+    "L10",
+    "fin",
+    "Dm",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L6",
+    "L10",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L7",
+    "L10"
+   ]
+  ],
+  "drone": [
+   [
+    0,
+    "L1"
+   ],
+   [
+    "L9",
+    "fin"
+   ]
+  ],
+  "hits": [
+   [
+    "L10-0.03",
+    0.9
+   ]
+  ]
+ },
+ "anniversaire": "12-09",
+ "grade": "clair"
+}
