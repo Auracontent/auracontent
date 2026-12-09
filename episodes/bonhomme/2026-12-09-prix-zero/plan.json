@@ -1,0 +1,60 @@
+{
+ "slug": "prix-zero",
+ "format": "vertical",
+ "suite_de": "2026-12-08-prix-9-99",
+ "title": "Pourquoi le gratuit te coûte cher (expliqué par un bonhomme)",
+ "caption": "Un chocolat à 0 € et ton cerveau oublie de comparer. C'est l'effet du prix zéro. #finance #argent #budget #gratuit #psychologie",
+ "mood": "calme",
+ "sources": {
+  "zero": {
+   "name": "Shampanier, Mazar & Ariely, « Zero as a Special Price: The True Value of Free Products » (Marketing Science, 2007) : Hershey's Kiss et truffe Lindt",
+   "url": "https://web.mit.edu/ariely/www/MIT/Papers/zero.pdf"
+  }
+ },
+ "voice": {"name": "fr-FR-RemyMultilingualNeural", "rate": "-6%", "pause": 0.3},
+ "lines": [
+  {"text": "Le gratuit te fait faire n'importe quoi.", "pause": 0.5},
+  {"text": "Des chercheurs ont proposé deux chocolats."},
+  {"text": "Un basique à 1 centime, un luxe à 15 centimes.", "say": "Un basique à un centime, un luxe à quinze centimes.", "source": "zero"},
+  {"text": "Résultat : 73 % ont pris le luxe.", "say": "Résultat : soixante-treize pour cent ont pris le luxe.", "source": "zero", "pause": 0.4},
+  {"text": "Puis ils ont baissé les deux prix d'un centime.", "say": "Puis ils ont baissé les deux prix d'un centime.", "source": "zero"},
+  {"text": "Le basique devient gratuit, le luxe passe à 14 centimes.", "say": "Le basique devient gratuit, le luxe passe à quatorze centimes.", "source": "zero", "pause": 0.4},
+  {"text": "Cette fois, 69 % ont pris le gratuit.", "say": "Cette fois, soixante-neuf pour cent ont pris le gratuit.", "source": "zero", "pause": 0.6},
+  {"text": "Pourtant, l'écart est resté le même : 14 centimes.", "say": "Pourtant, l'écart est resté le même : quatorze centimes.", "calc": "15 - 1 = 14 centimes avant ; 14 - 0 = 14 centimes après"},
+  {"text": "Le problème, ce n'est pas le prix."},
+  {"text": "C'est le zéro.", "pause": 0.5},
+  {"text": "Le zéro ne ressemble pas à un prix."},
+  {"text": "Ton cerveau n'y voit plus un coût, seulement un gain.", "source": "zero"},
+  {"text": "Les chercheurs appellent ça l'effet du prix zéro.", "source": "zero", "pause": 0.5},
+  {"text": "Alors l'astuce, c'est de remettre un prix dessus."},
+  {"text": "Devant un gratuit, demande-toi : je le prendrais à 1 € ?", "say": "Devant un gratuit, demande-toi : je le prendrais à un euro ?", "exemple": true},
+  {"text": "Si non, laisse-le : même gratuit, il te coûte de la place et du temps.", "pause": 0.6},
+  {"text": "La suite : pourquoi tu gardes ce que tu n'utilises jamais."}
+ ],
+ "scenes": [
+  {"type": "accroche", "from": 0, "title": "le gratuit te piège", "sous_titre": "(l'effet du prix zéro)", "sous_titre_at": "L0@0.7",
+   "bonhomme": {"expr": "choc", "arms": "tete"}},
+  {"type": "choix", "from": "L1", "title": "Des chercheurs l'ont testé.",
+   "left": {"label": "BASIQUE", "value": "1 centime", "at": "w:basique@L2"},
+   "right": {"label": "LUXE", "value": "15 centimes", "at": "w:luxe@L2", "couleur": "or"},
+   "cerveau": false, "pick": 1, "pick_at": "L3@0.6", "pick_label": "73 % prennent le luxe",
+   "bonhomme": {"expr": "pense", "reactions": [{"at": "L2", "expr": "neutre", "arms": "montre"}, {"at": "L3", "expr": "content"}]}},
+  {"type": "choix", "from": "L4", "title": "On baisse les deux d'un centime.",
+   "left": {"label": "BASIQUE", "value": "GRATUIT", "at": "w:gratuit@L5", "couleur": "vert"},
+   "right": {"label": "LUXE", "value": "14 centimes", "at": "w:luxe@L5", "couleur": "or"},
+   "cerveau": false, "pick": 0, "pick_at": "L6@0.5", "pick_label": "69 % prennent le gratuit",
+   "bonhomme": {"expr": "pense", "reactions": [{"at": "L5", "expr": "stresse"}, {"at": "L6", "expr": "choc", "hop": true}]}},
+  {"type": "compteur", "from": "L7", "title": "Pourtant, rien n'a changé.", "value": 14, "start": 0,
+   "format": "{n} centimes", "count_at": "w:14@L7", "legende": "d'écart, avant comme après", "color": "or",
+   "bonhomme": {"expr": "choc", "arms": "tete", "reactions": [{"at": "L7@1.5", "expr": "pense", "arms": "menton", "hop": true}]}},
+  {"type": "liste", "from": "L8", "title": "Le problème ? Le zéro.", "title_color": "rouge",
+   "items": ["le zéro ne ressemble pas à un prix", "ton cerveau y voit un gain", "l'effet du prix zéro"],
+   "at": ["L10", "L11", "L12"],
+   "bonhomme": {"expr": "stresse", "reactions": [{"at": "L9", "expr": "choc", "hop": true}, {"at": "L11", "expr": "triste"}]}},
+  {"type": "liste", "from": "L13", "title": "L'astuce : remets un prix dessus.", "title_color": "jaune",
+   "items": ["gratuit : je le prendrais à 1 € ?", "non ? laisse-le"],
+   "at": ["L14@0.5", "L15"],
+   "bonhomme": {"expr": "content", "arms": "montre", "reactions": [{"at": "L15", "expr": "fier", "arms": "piece"}]}},
+  {"type": "fin", "from": "L16", "kicker": "la suite :", "next": "pourquoi tu gardes ce que tu n'utilises jamais"}
+ ]
+}

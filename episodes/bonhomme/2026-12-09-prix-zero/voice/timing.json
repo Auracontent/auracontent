@@ -1,0 +1,91 @@
+{
+ "duration": 50.25,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 1.87,
+   "text": "Le gratuit te fait faire n'importe quoi."
+  },
+  {
+   "t0": 2.37,
+   "t1": 4.36,
+   "text": "Des chercheurs ont proposé deux chocolats."
+  },
+  {
+   "t0": 4.66,
+   "t1": 7.6,
+   "text": "Un basique à 1 centime, un luxe à 15 centimes."
+  },
+  {
+   "t0": 7.9,
+   "t1": 10.85,
+   "text": "Résultat : 73 % ont pris le luxe."
+  },
+  {
+   "t0": 11.25,
+   "t1": 13.27,
+   "text": "Puis ils ont baissé les deux prix d'un centime."
+  },
+  {
+   "t0": 13.57,
+   "t1": 17.01,
+   "text": "Le basique devient gratuit, le luxe passe à 14 centimes."
+  },
+  {
+   "t0": 17.41,
+   "t1": 20.27,
+   "text": "Cette fois, 69 % ont pris le gratuit."
+  },
+  {
+   "t0": 20.87,
+   "t1": 24.27,
+   "text": "Pourtant, l'écart est resté le même : 14 centimes."
+  },
+  {
+   "t0": 24.57,
+   "t1": 26.45,
+   "text": "Le problème, ce n'est pas le prix."
+  },
+  {
+   "t0": 26.75,
+   "t1": 27.48,
+   "text": "C'est le zéro."
+  },
+  {
+   "t0": 27.98,
+   "t1": 29.87,
+   "text": "Le zéro ne ressemble pas à un prix."
+  },
+  {
+   "t0": 30.17,
+   "t1": 32.86,
+   "text": "Ton cerveau n'y voit plus un coût, seulement un gain."
+  },
+  {
+   "t0": 33.16,
+   "t1": 35.37,
+   "text": "Les chercheurs appellent ça l'effet du prix zéro."
+  },
+  {
+   "t0": 35.87,
+   "t1": 38.46,
+   "text": "Alors l'astuce, c'est de remettre un prix dessus."
+  },
+  {
+   "t0": 38.76,
+   "t1": 42.18,
+   "text": "Devant un gratuit, demande-toi : je le prendrais à 1 € ?"
+  },
+  {
+   "t0": 42.48,
+   "t1": 46.63,
+   "text": "Si non, laisse-le : même gratuit, il te coûte de la place et du temps."
+  },
+  {
+   "t0": 47.23,
+   "t1": 50.25,
+   "text": "La suite : pourquoi tu gardes ce que tu n'utilises jamais."
+  }
+ ],
+ "source": "edge"
+}
