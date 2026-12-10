@@ -1,0 +1,58 @@
+{
+ "slug": "effet-dotation",
+ "format": "vertical",
+ "suite_de": "2026-12-09-prix-zero",
+ "title": "Pourquoi tu gardes ce que tu n'utilises jamais (par un bonhomme)",
+ "caption": "Ton placard est plein de trucs inutiles et t'arrives pas à t'en séparer ? C'est l'effet de dotation. #finance #argent #budget #minimalisme #psychologie",
+ "mood": "calme",
+ "sources": {
+  "kkt": {
+   "name": "Kahneman, Knetsch & Thaler, « Experimental Tests of the Endowment Effect and the Coase Theorem » (Journal of Political Economy, 1990) : expérience des tasses, résumée par Wikipedia (environ 7 $ demandés par les propriétaires, environ 3 $ offerts par les acheteurs)",
+   "url": "https://en.wikipedia.org/wiki/Endowment_effect"
+  },
+  "decisionlab": {
+   "name": "The Decision Lab, « Endowment Effect » : les vendeurs veulent près de deux fois plus que ce que les acheteurs offrent ; on valorise plus ce qu'on possède",
+   "url": "https://thedecisionlab.com/biases/endowment-effect"
+  }
+ },
+ "voice": {"name": "fr-FR-RemyMultilingualNeural", "rate": "-6%", "pause": 0.3},
+ "lines": [
+  {"text": "Ton placard est plein de trucs inutiles.", "pause": 0.5},
+  {"text": "Des chercheurs ont donné une tasse à la moitié d'un groupe."},
+  {"text": "Ceux qui l'avaient voulaient environ 7 $ pour la céder.", "say": "Ceux qui l'avaient voulaient environ sept dollars pour la céder.", "source": "kkt"},
+  {"text": "Les autres n'en offraient qu'environ 3 $.", "say": "Les autres n'en offraient qu'environ trois dollars.", "source": "kkt", "pause": 0.4},
+  {"text": "Même tasse. Un seul changement."},
+  {"text": "Elle appartenait à quelqu'un.", "pause": 0.6},
+  {"text": "Le problème, ce n'est pas l'objet."},
+  {"text": "C'est le fait qu'il soit à toi.", "pause": 0.5},
+  {"text": "Ton cerveau valorise plus ce que tu possèdes.", "source": "decisionlab"},
+  {"text": "Les chercheurs appellent ça l'effet de dotation.", "source": "kkt", "pause": 0.4},
+  {"text": "Résultat : la machine à pain dort au fond du placard."},
+  {"text": "Mais t'as du mal à la lâcher.", "pause": 0.5},
+  {"text": "Alors l'astuce, c'est de te poser une question."},
+  {"text": "Si je ne l'avais pas, est-ce que j'en voudrais aujourd'hui ?"},
+  {"text": "Si non, mets-le dans une boîte à doutes."},
+  {"text": "Pas touché en 3 mois ? Il sort de chez toi.", "say": "Pas touché en trois mois ? Il sort de chez toi.", "exemple": true, "pause": 0.6},
+  {"text": "La suite : pourquoi tu continues ce que t'as déjà payé."}
+ ],
+ "scenes": [
+  {"type": "accroche", "from": 0, "title": "ton placard te ruine", "sous_titre": "(l'effet de dotation)", "sous_titre_at": "L0@0.7",
+   "bonhomme": {"expr": "choc", "arms": "tete"}},
+  {"type": "choix", "from": "L1", "title": "Une tasse donnée au hasard.",
+   "left": {"label": "PROPRIÉTAIRE", "value": "≈ 7 $", "at": "w:7@L2", "couleur": "or"},
+   "right": {"label": "ACHETEUR", "value": "≈ 3 $", "at": "w:3@L3"},
+   "cerveau": false,
+   "bonhomme": {"expr": "pense", "reactions": [{"at": "L2", "expr": "neutre", "arms": "montre"}, {"at": "L3", "expr": "choc", "hop": true}]}},
+  {"type": "liste", "from": "L4", "title": "Même tasse, un seul changement.", "title_color": "jaune",
+   "items": ["elle est à quelqu'un"], "at": ["L5"],
+   "bonhomme": {"expr": "stresse", "reactions": [{"at": "L5", "expr": "choc", "hop": true}]}},
+  {"type": "liste", "from": "L6", "title": "Le problème ? Ce qui est à toi.", "title_color": "rouge",
+   "items": ["ce qui est à toi vaut plus", "l'effet de dotation"], "at": ["L8", "L9"],
+   "bonhomme": {"expr": "stresse", "reactions": [{"at": "L7", "expr": "choc", "hop": true}, {"at": "L10", "expr": "triste"}]}},
+  {"type": "liste", "from": "L12", "title": "L'astuce : la question du placard.", "title_color": "jaune",
+   "items": ["sans lui, j'en voudrais ?", "non ? boîte à doutes", "3 mois sans y toucher : dehors"],
+   "at": ["L13", "L14", "L15"],
+   "bonhomme": {"expr": "content", "arms": "montre", "reactions": [{"at": "L15", "expr": "fier", "arms": "piece"}]}},
+  {"type": "fin", "from": "L16", "kicker": "la suite :", "next": "pourquoi tu continues ce que t'as déjà payé"}
+ ]
+}
