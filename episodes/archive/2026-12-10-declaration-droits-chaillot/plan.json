@@ -1,0 +1,494 @@
+{
+ "slug": "declaration-droits-chaillot",
+ "title": "Les droits de l'homme ont été votés dans un palais d'exposition",
+ "caption": "Il y a 78 ans jour pour jour, le 10 décembre 1948, le monde adoptait la Déclaration universelle des droits de l'homme au palais de Chaillot. Personne n'a voté contre… mais huit pays se sont abstenus. Tu savais que ça s'était passé à Paris ? #histoire #droitsdelhomme #paris",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/D%C3%A9claration_universelle_des_droits_de_l%27homme",
+  "https://www.herodote.net/10_decembre_1948-evenement-19481210.php",
+  "https://fr.wikipedia.org/wiki/Palais_de_Chaillot",
+  "https://commons.wikimedia.org/wiki/File:Paris_expo_1937_Palais_de_Chaillot.jpg"
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, measured and quietly astonished. Slow, solemn weight on the vote; a beat of silence before 'Sauf que'; the ending dry and incredulous, almost a smile.",
+  "tempo": 0.97,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Aucun pays n'ose voter contre les droits de l'homme.",
+   "pause": 0.5
+  },
+  {
+   "text": "Le 10 décembre 1948, les Nations unies adoptent à Paris un texte de 30 articles.",
+   "say": "Le dix décembre mille neuf cent quarante-huit, les Nations unies adoptent à Paris un texte de trente articles.",
+   "pause": 0.35
+  },
+  {
+   "text": "Les délégués siègent au palais de Chaillot, avant de rejoindre New York.",
+   "pause": 0.35
+  },
+  {
+   "text": "Un palais construit pour l'Exposition universelle de 1937.",
+   "say": "Un palais construit pour l'Exposition universelle de mille neuf cent trente-sept.",
+   "pause": 0.4
+  },
+  {
+   "text": "Eleanor Roosevelt, veuve du président américain, préside la commission qui rédige le texte.",
+   "pause": 0.35
+  },
+  {
+   "text": "René Cassin, juriste français, en est l'un des inspirateurs.",
+   "pause": 0.5
+  },
+  {
+   "text": "Résultat : zéro voix contre.",
+   "pause": 0.8
+  },
+  {
+   "text": "Sauf que…",
+   "pause": 0.7
+  },
+  {
+   "text": "Huit États s'abstiennent.",
+   "pause": 0.4
+  },
+  {
+   "text": "L'Afrique du Sud refuse l'égalité entre les races. L'Arabie saoudite, l'égalité entre les sexes.",
+   "pause": 0.35
+  },
+  {
+   "text": "L'URSS et ses alliés contestent l'article 2.",
+   "say": "L'URSS et ses alliés contestent l'article deux.",
+   "pause": 0.5
+  },
+  {
+   "text": "Aujourd'hui, ce texte existe en plus de 500 langues.",
+   "say": "Aujourd'hui, ce texte existe en plus de cinq cents langues.",
+   "pause": 0.5
+  },
+  {
+   "text": "Le monde l'a voté dans un palais d'exposition.",
+   "pause": 0.3,
+   "direction": "Dry, incredulous, final."
+  }
+ ],
+ "keywords": [
+  "aucun",
+  "droits",
+  "l'homme",
+  "paris",
+  "chaillot",
+  "new",
+  "york",
+  "exposition",
+  "roosevelt",
+  "cassin",
+  "zéro",
+  "contre",
+  "huit",
+  "abstiennent",
+  "urss",
+  "langues",
+  "palais"
+ ],
+ "hook": [
+  "AUCUN PAYS N'OSE",
+  "VOTER CONTRE",
+  "LES DROITS DE L'HOMME…"
+ ],
+ "header": "DROITS DE L'HOMME · 1948",
+ "end_title": "LA DÉCLARATION DE 1948",
+ "images": {
+  "roosevelt": "File:Eleanor Roosevelt UDHR.jpg",
+  "nara": "File:Eleanor Roosevelt, E. Gross and P.C. Jessup at United Nations in Paris - NARA - 195960.jpg",
+  "palais": "File:Palais de Chaillot where the UN General Assembly is Being Held - DPLA - 4bc2d4ef8575fa2583a762df5948944a.jpg",
+  "palais51": "File:Palais de Chaillot where the UN General Assembly is Being Held - DPLA - 38cdd2964f7bb99e95f51a6936bb3acd.jpg",
+  "expo": "File:Paris expo 1937 Palais de Chaillot.jpg",
+  "cassin": "File:René Cassin - photo Henri Manuel.jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L0@0.6",
+   "image": "roosevelt",
+   "keys": [
+    [
+     0,
+     0.2,
+     0.28,
+     0.55
+    ],
+    [
+     1,
+     0.22,
+     0.3,
+     0.5
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -5.5,
+    9.8,
+    41.0,
+    51.3
+   ],
+   "from": "L0@0.6",
+   "to": "L2",
+   "names": [
+    {
+     "text": "FRANCE",
+     "lon": 2.5,
+     "lat": 46.5,
+     "size": 64
+    }
+   ],
+   "cam": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.51,
+     0.27,
+     0.3
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 2.29,
+     "lat": 48.86,
+     "label": "PARIS · PALAIS DE CHAILLOT",
+     "at": "w:Paris@L1"
+    }
+   ]
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "palais",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.48,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "expo",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.38,
+     0.65
+    ],
+    [
+     1,
+     0.5,
+     0.42,
+     0.6
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "nara",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "cassin",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.3,
+     0.55
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "roosevelt",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "type": "card",
+   "from": "L7",
+   "to": "L8",
+   "title": "HUIT ABSTENTIONS",
+   "sub": "10 décembre 1948"
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "palais51",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.35,
+     0.88
+    ]
+   ],
+   "fx": {
+    "dark": 0.2,
+    "depth": 1
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "nara",
+   "keys": [
+    [
+     0,
+     0.3,
+     0.45,
+     0.95
+    ],
+    [
+     1,
+     0.7,
+     0.45,
+     0.9
+    ]
+   ],
+   "fx": {
+    "gray": 1,
+    "depth": 1
+   }
+  },
+  {
+   "from": "L10",
+   "to": "L11",
+   "image": "palais",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.6,
+     0.92
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.88
+    ]
+   ],
+   "fx": {
+    "gray": 1,
+    "depth": 1
+   }
+  },
+  {
+   "from": "L11",
+   "to": "L12",
+   "image": "cassin",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.3,
+     0.6
+    ],
+    [
+     1,
+     0.45,
+     0.35,
+     0.55
+    ]
+   ],
+   "fx": {
+    "gray": 1,
+    "depth": 0
+   }
+  },
+  {
+   "from": "L12",
+   "to": "fin",
+   "image": "expo",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.25,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.27,
+     0.58
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  }
+ ],
+ "stamps": [
+  {
+   "text": "ZÉRO CONTRE",
+   "at": "w:zéro@L6",
+   "until": "L7",
+   "size": 120,
+   "y": 900
+  },
+  {
+   "text": "8 ABSTENTIONS",
+   "at": "w:Huit@L8",
+   "until": "L9",
+   "size": 110,
+   "y": 900
+  }
+ ],
+ "labels": [
+  {
+   "text": "PALAIS DE CHAILLOT · 1948",
+   "from": "L2+0.3",
+   "to": "L3-0.2"
+  },
+  {
+   "text": "EXPOSITION UNIVERSELLE 1937",
+   "from": "L3+0.3",
+   "to": "L4-0.2"
+  },
+  {
+   "text": "ELEANOR ROOSEVELT · 1948",
+   "from": "L4+0.3",
+   "to": "L5-0.2"
+  },
+  {
+   "text": "RENÉ CASSIN",
+   "from": "L5+0.3",
+   "to": "L6-0.2"
+  }
+ ],
+ "flash": [
+  "L7"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L7",
+    "Dm",
+    4.0
+   ],
+   [
+    "L7",
+    "L11",
+    "Am",
+    4.0
+   ],
+   [
+    "L12",
+    "fin",
+    "Dmaj",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L5",
+    "L7",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L5",
+    "L7"
+   ]
+  ],
+  "drone": [
+   [
+    "L7",
+    "L10"
+   ]
+  ],
+  "hits": [
+   [
+    "L7-0.03",
+    0.9
+   ]
+  ]
+ },
+ "anniversaire": "12-10",
+ "grade": "clair"
+}
