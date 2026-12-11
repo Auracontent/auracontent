@@ -111,7 +111,7 @@ def check(plan: dict) -> list[str]:
                 errs.append(f"scène {j} (liste) : autant de « at » que de cartes")
         if typ == "objets":
             items = sc.get("items") or []
-            if not 1 <= len(items) <= 6:
+            if not (1 if not sc.get("chiffre") else 0) <= len(items) <= 6:
                 errs.append(f"scène {j} (objets) : 1 à 6 objets")
             for it in items:
                 if it.get("objet") not in D.OBJETS:
@@ -127,9 +127,11 @@ def check(plan: dict) -> list[str]:
             errs.append(f"scène {j} : pas d'« abonne-toi » à l'écran (n'apporte rien au spectateur)")
     if scenes and scenes[0].get("from") not in (0, "0", 0.0):
         errs.append("la première scène commence à 0")
-    if scenes and scenes[0].get("type") != "accroche":
-        errs.append("la première scène est l'accroche (type « accroche »)")
-    elif scenes and len(scenes[0].get("title", "")) > 30:
+    # fond blanc : la vidéo peut s'ouvrir directement sur des objets (pas de grand titre), comme les shorts à doodles
+    first_ok = ("accroche", "objets") if plan.get("theme") == "blanc" else ("accroche",)
+    if scenes and scenes[0].get("type") not in first_ok:
+        errs.append("la première scène est l'accroche (type « accroche »" + (" ou « objets »" if len(first_ok) > 1 else "") + ")")
+    elif scenes and scenes[0].get("type") == "accroche" and len(scenes[0].get("title", "")) > 30:
         errs.append("accroche : titre de 30 caractères au plus (2 lignes énormes, lisibles en une seconde)")
     if lines and len(lines[0].get("text", "").split()) > 10:
         errs.append("phrase 0 (l'accroche) : 10 mots au plus, elle doit claquer dès la 1re seconde")

@@ -105,7 +105,7 @@ class Renderer:
 
     # ---------- sous-titres mot à mot (posés après la caméra : ils ne tremblent pas) ----------
     def _caption(self, im, t: float):
-        cur = None
+        cur = self.chunks[0] if self.chunks and t < self.chunks[0][0] else None   # 1re image : déjà des mots
         for c in self.chunks:
             if c[0] <= t < c[1]:
                 cur = c
@@ -115,7 +115,7 @@ class Renderer:
         txt = " ".join(w for _a, _b, w in cur[2]).replace("\u202f", " ")
         L = self.L
         size, lines = D.fit(txt, L["cap_size"], L["cap_w"], 2, "petit", min_size=40)
-        k = 1 + 0.12 * (1 - D.ease((t - cur[0]) / 0.12))          # petit « pop » à chaque groupe de mots
+        k = 1 + 0.12 * (1 - D.ease(max(0.0, t - cur[0]) / 0.12))          # petit « pop » à chaque groupe de mots
         f = D.font(size * k / D.SS, "petit")
         ink = D.INK if self.theme == "blanc" else D.WHITE
         halo = D.PAPER if self.theme == "blanc" else D.BLACK
@@ -341,17 +341,17 @@ class Renderer:
         for i, it in enumerate(items):
             x, y = it.get("pos") or slots[min(i, len(slots) - 1)]
             a0 = self.at(sc, it.get("at"), 0.3 + 0.5 * i)
-            k = D.clamp((t - a0) / 0.4)
+            k = 1.0 if a0 <= 0.01 else D.clamp((t - a0) / 0.4)    # objet posé à 0 : visible dès l'image 0
             bob = math.sin(t * 2.2 + i) * 4                       # l'objet respire un peu
             D.objet(pen, b, it["objet"], x, y + bob, float(it.get("taille", size_def)), k,
                     "€€€" if it.get("prix") is True else it.get("prix"))
             if it.get("label") and k >= 1:
-                size, lines = D.fit(it["label"], b.s(46), b.s(300), 1, "petit", min_size=10)
+                size, lines = D.fit(it["label"], b.s(80), b.s(340), 1, "titre", min_size=10)
                 pen.text(*b.p(x, y + float(it.get("taille", size_def)) * 0.6), lines[0], size, D.WHITE, "petit",
                          reveal=(t - a0 - 0.4) / 0.4)
         if fl:
             a0 = self.at(sc, fl.get("at"), 0.5)
-            k = D.clamp((t - a0) / 1.0)
+            k = 1.0 if a0 <= 0.01 else D.clamp((t - a0) / 1.0)
             cx, base = fl.get("pos", (500, 470 if n != 1 else 520))
             D.fleches(pen, b, cx, base, k, int(fl.get("n", 5)), fl.get("sens", "haut"),
                       D.color(fl.get("couleur"), D.RED), float(fl.get("hauteur", 340)))

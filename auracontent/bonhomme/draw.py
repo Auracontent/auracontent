@@ -628,7 +628,28 @@ def _o_baril(pen, u, ow):
     pen.poly([u.p(0, -0.12), u.p(0.17, 0.05), u.p(0, 0.22), u.p(-0.17, 0.05)], fill=(250, 200, 40), out=OUTLINE, w=ow * 0.5)
 
 
-OBJETS = {"maison": _o_maison, "voiture": _o_voiture, "courses": _o_courses, "essence": _o_essence,
+def _o_graphique(pen, u, ow):
+    pen.rect(*u.p(-0.9, -0.8), *u.p(0.9, 0.8), fill=(252, 252, 250), out=OUTLINE, w=ow, rad=u.s(0.05))
+    for i in range(1, 4):
+        pen.line([u.p(-0.75, -0.65 + i * 0.35), u.p(0.75, -0.65 + i * 0.35)], (215, 215, 220), u.s(0.025))
+    pen.line([u.p(-0.75, -0.65), u.p(-0.75, 0.65), u.p(0.75, 0.65)], OUTLINE, u.s(0.05))
+    pts = [(-0.7, 0.5), (-0.4, 0.3), (-0.15, 0.38), (0.15, 0.0), (0.4, -0.1), (0.62, -0.5)]
+    pen.line([u.p(*q) for q in pts], (220, 45, 45), u.s(0.09))
+    pen.poly([u.p(0.72, -0.68), u.p(0.48, -0.55), u.p(0.7, -0.38)], fill=(220, 45, 45))
+
+
+def _o_calendrier(pen, u, ow):
+    pen.rect(*u.p(-0.8, -0.7), *u.p(0.8, 0.85), fill=(252, 252, 250), out=OUTLINE, w=ow, rad=u.s(0.08))
+    pen.rect(*u.p(-0.8, -0.7), *u.p(0.8, -0.32), fill=(220, 55, 50), out=OUTLINE, w=ow, rad=u.s(0.08))
+    for x in (-0.4, 0.4):
+        pen.rect(*u.p(x - 0.06, -0.88), *u.p(x + 0.06, -0.55), fill=(90, 90, 95), out=OUTLINE, w=ow * 0.6)
+    for r in range(3):
+        for c in range(4):
+            x, y = -0.6 + c * 0.4, -0.12 + r * 0.32
+            pen.rect(*u.p(x - 0.12, y - 0.1), *u.p(x + 0.12, y + 0.1), fill=(225, 225, 230))
+
+
+OBJETS = {"maison": _o_maison, "graphique": _o_graphique, "calendrier": _o_calendrier, "voiture": _o_voiture, "courses": _o_courses, "essence": _o_essence,
           "billets": _o_billets, "factures": _o_factures, "ordi": _o_ordi, "tirelire": _o_tirelire,
           "cafe": _o_cafe, "salaire": _o_salaire, "telephone": _o_telephone, "baril": _o_baril}
 

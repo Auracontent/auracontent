@@ -174,3 +174,8 @@ Scène `objets` : `items` (1 à 6) {`objet`, `at`, `prix` (`true` = « €€€
 `chiffre` (+ `chiffre_at`, `chiffre_pos`). Objets : maison, voiture, courses, essence, billets, factures, ordi, tirelire,
 cafe, salaire, telephone, baril. `"bonhomme": {"cache": true}` laisse toute la place aux objets.
 `compteur` accepte `decimals` (« 5,2 % »). Essai : `episodes/bonhomme_essais/inflation-style-casual/`.
+
+Voix plus naturelle : `"voice": {"engine": "gemini", "name": "Achird", "style": "<consigne en anglais>", "tempo": 1.03}`.
+Gemini lit tout le texte d'une seule prise (intonation de conversation), découpée ensuite aux silences ; `"direction"` sur
+1 à 3 phrases clés. Clé `GEMINI_API_KEY_FINANCE` ; si Gemini échoue, l'étape échoue (pas de repli silencieux sur Rémy).
+Une voix enregistrée à la main (`voice/lines/00.wav`...) reste la plus naturelle.

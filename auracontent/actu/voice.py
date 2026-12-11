@@ -4,6 +4,10 @@ Chaque phrase de `plan.json` est synthétisée à part (Edge TTS est gratuit et 
 narration est recomposée avec les pauses du plan. Résultat : voice/voice.wav et voice/timing.json, au même format que
 les shorts d'archives (auracontent.archive.timeline les lit tels quels).
 
+`"voice": {"engine": "gemini", "name": "Achird", "style": "..."}` : voix Gemini dirigée (une seule prise pour tout le
+texte, découpée aux silences, comme les shorts d'archives) : intonation de conversation, beaucoup moins « voix de
+synthèse » que Rémy. Clé GEMINI_API_KEY_FINANCE (jamais celle de mystery) ; si Gemini échoue, l'étape échoue.
+
 Une voix enregistrée à la main remplace Edge : déposer voice/lines/00.wav, 01.wav... (une par phrase).
 `--preview` (sans réseau) : minutage estimé et voix muette, pour régler la planche ; jamais publiable (upload refuse).
 """
@@ -53,6 +57,29 @@ def edge_lines(plan: dict, out: Path, attempts: int = 3) -> list[np.ndarray]:
     return pieces
 
 
+GEMINI_KEY_ENV = "GEMINI_API_KEY_FINANCE"     # clé (et quota) propres à la chaîne finance
+
+
+def gemini_lines(plan: dict, out: Path) -> list[np.ndarray]:
+    """Voix Gemini dirigée : toute la narration en une prise (intonation naturelle), découpée en phrases."""
+    import os
+
+    from auracontent.archive.voice import generate_lines
+
+    key = os.getenv(GEMINI_KEY_ENV, "")
+    if not key:
+        raise RuntimeError(f"secret {GEMINI_KEY_ENV} absent : pas de voix Gemini (jamais la clé de mystery)")
+    old = os.environ.get("GEMINI_API_KEY")
+    os.environ["GEMINI_API_KEY"] = key
+    try:
+        return generate_lines(plan, out)
+    finally:
+        if old is None:
+            os.environ.pop("GEMINI_API_KEY", None)
+        else:
+            os.environ["GEMINI_API_KEY"] = old
+
+
 def preview_lines(plan: dict) -> list[np.ndarray]:
     """Silence de la durée estimée de chaque phrase (aperçu sans réseau)."""
     out = []
@@ -74,6 +101,8 @@ def build(episode: Path, preview: bool = False) -> dict:
         pieces, source = [trim(_read(p)) for p in manual], "manuelle"
     elif preview:
         pieces, source = preview_lines(plan), "estimée"
+    elif (plan.get("voice") or {}).get("engine") == "gemini":
+        pieces, source = gemini_lines(plan, out), "gemini"
     else:
         pieces, source = edge_lines(plan, out), "edge"
     tempo = float((plan.get("voice") or {}).get("tempo", 1.0))

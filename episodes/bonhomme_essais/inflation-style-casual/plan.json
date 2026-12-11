@@ -3,7 +3,7 @@
  "format": "vertical",
  "theme": "blanc",
  "sous_titres": true,
- "title": "Pourquoi tout coûte plus cher chaque année (expliqué par un bonhomme)",
+ "title": "Pourquoi tout coûte plus cher chaque année",
  "caption": "Ton argent ne disparaît pas : c'est ce qu'il achète qui fond. #finance #argent #inflation #pouvoirdachat",
  "mood": "calme",
  "sources": {
@@ -13,21 +13,19 @@
   }
  },
  "voice": {
-  "name": "fr-FR-RemyMultilingualNeural",
-  "rate": "-6%",
-  "pause": 0.3
+  "engine": "gemini",
+  "name": "Achird",
+  "pause": 0.2,
+  "tempo": 1.03,
+  "style": "Casual, warm, slightly amused French voice, like a big brother explaining money to a friend over coffee. Natural conversational rhythm, not a radio announcer and not a documentary narrator: relaxed, a smile in the voice, a bit faster on lists (le loyer, le plein, les courses), a tiny pause before the twist, then land the numbers clearly."
  },
  "lines": [
   {
-   "text": "Tout coûte plus cher, et personne ne te prévient.",
-   "pause": 0.5
+   "text": "Tout coûte plus cher, chaque année, sans bruit."
   },
   {
-   "text": "Le loyer, le plein, les courses, la voiture."
-  },
-  {
-   "text": "Tout monte, un peu chaque année, sans bruit.",
-   "pause": 0.4
+   "text": "Le loyer. Le plein. Les courses. La voiture.",
+   "direction": "Quick list, almost ticking items off."
   },
   {
    "text": "Ça porte un nom : l'inflation."
@@ -38,22 +36,21 @@
    "source": "insee"
   },
   {
-   "text": "Et la nourriture, de 6,8 % !",
-   "say": "Et la nourriture, de six virgule huit pour cent !",
-   "source": "insee",
-   "pause": 0.5
+   "text": "La nourriture ? 6,8 % !",
+   "say": "La nourriture ? Six virgule huit pour cent !",
+   "source": "insee"
   },
   {
-   "text": "Imagine : 1 000 € qui dorment sur ton compte.",
-   "say": "Imagine : mille euros qui dorment sur ton compte.",
+   "text": "Imagine 1 000 € qui dorment sur ton compte.",
+   "say": "Imagine mille euros qui dorment sur ton compte.",
    "exemple": true
   },
   {
-   "text": "Dix ans plus tard, ils sont là."
+   "text": "Dix ans plus tard, ils sont toujours là."
   },
   {
-   "text": "Mais avec 2 % d'inflation par an, ils n'achètent plus que l'équivalent de 820 €.",
-   "say": "Mais avec deux pour cent d'inflation par an, ils n'achètent plus que l'équivalent de huit cent vingt euros.",
+   "text": "Mais avec 2 % d'inflation par an, ils n'achètent plus que pour 820 €.",
+   "say": "Mais avec deux pour cent d'inflation par an, ils n'achètent plus que pour huit cent vingt euros.",
    "calc": "1000 / 1,02^10 = 820,35"
   },
   {
@@ -61,26 +58,19 @@
   },
   {
    "text": "C'est ce qu'il peut acheter qui a fondu.",
-   "pause": 0.6
+   "direction": "Slower, the punchline, a hint of irony."
   },
   {
-   "text": "Le piège, ce n'est pas de dépenser trop."
-  },
-  {
-   "text": "C'est de ne pas voir que les prix bougent.",
-   "pause": 0.5
-  },
-  {
-   "text": "L'astuce : compare chaque année ta hausse de salaire à l'inflation."
-  },
-  {
-   "text": "Une hausse de 2 % quand les prix montent de 5 %, c'est une baisse de pouvoir d'achat.",
-   "say": "Une hausse de deux pour cent quand les prix montent de cinq pour cent, c'est une baisse de pouvoir d'achat.",
+   "text": "Ton salaire monte de 2 % ? Les prix, de 5 % ?",
+   "say": "Ton salaire monte de deux pour cent ? Les prix, de cinq pour cent ?",
    "exemple": true
   },
   {
-   "text": "Les chiffres montent, mais ton panier rétrécit.",
-   "pause": 0.6
+   "text": "Alors en pouvoir d'achat, tu recules.",
+   "direction": "Matter-of-fact, a little dry."
+  },
+  {
+   "text": "L'astuce : compare chaque année ta hausse de salaire aux prix."
   },
   {
    "text": "La suite : pourquoi les banques centrales veulent un peu d'inflation."
@@ -88,12 +78,31 @@
  ],
  "scenes": [
   {
-   "type": "accroche",
+   "type": "objets",
    "from": 0,
-   "title": "tout coûte plus cher",
+   "items": [
+    {
+     "objet": "courses",
+     "at": 0,
+     "pos": [
+      330,
+      300
+     ],
+     "taille": 440,
+     "prix": true
+    }
+   ],
+   "fleches": {
+    "at": 0,
+    "n": 5,
+    "pos": [
+     760,
+     500
+    ],
+    "hauteur": 400
+   },
    "bonhomme": {
-    "expr": "choc",
-    "arms": "tete"
+    "cache": true
    }
   },
   {
@@ -122,9 +131,8 @@
     }
    ],
    "fleches": {
-    "at": "L2",
-    "n": 5,
-    "sens": "haut"
+    "at": "w:voiture@L1+0.3",
+    "n": 5
    },
    "bonhomme": {
     "cache": true
@@ -132,115 +140,225 @@
   },
   {
    "type": "objets",
-   "from": "L3",
-   "title": "l'inflation",
-   "title_color": "rouge",
-   "chiffre": "+5,2 %",
-   "chiffre_at": "w:5,2@L4",
+   "from": "L2",
+   "chiffre": "INFLATION",
+   "chiffre_at": "w:inflation@L2",
+   "chiffre_pos": [
+    500,
+    470
+   ],
    "items": [
     {
-     "objet": "courses",
-     "at": "w:nourriture@L5",
+     "objet": "graphique",
+     "at": "L2",
      "pos": [
-      790,
-      390
+      500,
+      170
      ],
-     "taille": 320,
-     "prix": "+6,8 %"
+     "taille": 360
     }
    ],
    "bonhomme": {
-    "expr": "pense",
-    "arms": "menton",
-    "reactions": [
-     {
-      "at": "w:5,2@L4",
-      "expr": "choc",
-      "arms": "tete",
-      "hop": true
-     },
-     {
-      "at": "w:nourriture@L5",
-      "expr": "stresse"
-     }
-    ]
-   },
-   "chiffre_pos": [
-    380,
-    200
-   ]
+    "cache": true
+   }
   },
   {
-   "type": "compteur",
-   "from": "L6",
-   "value": 1000,
-   "start": 0,
-   "format": "{n} €",
-   "count_at": "L6@0.3",
-   "count_seconds": 1.2,
-   "pieces": "pile",
-   "legende": "sur ton compte",
+   "type": "objets",
+   "from": "L3",
+   "chiffre": "+5,2 %",
+   "chiffre_at": "w:5,2@L3",
+   "chiffre_pos": [
+    640,
+    300
+   ],
+   "items": [
+    {
+     "objet": "calendrier",
+     "at": "L3",
+     "pos": [
+      190,
+      300
+     ],
+     "taille": 320,
+     "label": "2022"
+    }
+   ],
    "bonhomme": {
-    "expr": "content",
-    "reactions": [
-     {
-      "at": "L7",
-      "arms": "pouce"
-     }
-    ]
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L4",
+   "items": [
+    {
+     "objet": "courses",
+     "at": "L4",
+     "pos": [
+      330,
+      300
+     ],
+     "taille": 440,
+     "prix": "+6,8 %"
+    }
+   ],
+   "fleches": {
+    "at": "w:6,8@L4",
+    "n": 5,
+    "pos": [
+     760,
+     500
+    ],
+    "hauteur": 420
+   },
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L5",
+   "chiffre": "1 000 €",
+   "chiffre_at": "w:1@L5",
+   "chiffre_pos": [
+    500,
+    470
+   ],
+   "chiffre_color": "vert",
+   "items": [
+    {
+     "objet": "billets",
+     "at": "L5",
+     "pos": [
+      300,
+      170
+     ],
+     "taille": 320
+    },
+    {
+     "objet": "tirelire",
+     "at": "w:compte@L5",
+     "pos": [
+      720,
+      170
+     ],
+     "taille": 320
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L6",
+   "items": [
+    {
+     "objet": "calendrier",
+     "at": "L6",
+     "pos": [
+      280,
+      280
+     ],
+     "taille": 360,
+     "label": "+10 ans"
+    },
+    {
+     "objet": "billets",
+     "at": "w:toujours@L6",
+     "pos": [
+      740,
+      280
+     ],
+     "taille": 340
+    }
+   ],
+   "bonhomme": {
+    "cache": true
    }
   },
   {
    "type": "compteur",
-   "from": "L8",
+   "from": "L7",
    "start": 1000,
    "value": 820,
    "format": "{n} €",
    "color": "rouge",
-   "count_at": "w:inflation@L8",
-   "count_seconds": 1.8,
+   "count_at": "w:inflation@L7",
+   "count_seconds": 1.6,
    "pieces": "fuite",
-   "legende": "ce qu'ils achètent, 10 ans plus tard",
+   "legende": "ce qu'ils achètent vraiment",
    "bonhomme": {
-    "expr": "neutre",
-    "reactions": [
-     {
-      "at": "w:820@L8",
-      "expr": "choc",
-      "hop": true
-     }
-    ]
+    "cache": true
    }
   },
   {
    "type": "choix",
-   "from": "L9",
+   "from": "L8",
    "cerveau": false,
    "left": {
     "label": "EN EUROS",
     "value": "1 000 €",
-    "at": "L9",
+    "at": "L8",
     "couleur": "vert"
    },
    "right": {
     "label": "CE QU'ILS ACHÈTENT",
     "value": "820 €",
-    "at": "L10",
+    "at": "L9",
     "couleur": "rouge"
    },
    "pick": 1,
-   "pick_at": "w:fondu@L10",
+   "pick_at": "w:fondu@L9",
    "pick_label": "ça a fondu",
    "bonhomme": {
     "expr": "pense",
     "arms": "menton",
     "reactions": [
      {
-      "at": "w:fondu@L10",
-      "expr": "triste",
-      "arms": "bas"
+      "at": "w:fondu@L9",
+      "expr": "choc",
+      "hop": true
      }
     ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L10",
+   "items": [
+    {
+     "objet": "salaire",
+     "at": "w:salaire@L10",
+     "pos": [
+      250,
+      260
+     ],
+     "taille": 340,
+     "prix": "+2 %"
+    },
+    {
+     "objet": "courses",
+     "at": "w:prix@L10",
+     "pos": [
+      750,
+      260
+     ],
+     "taille": 340,
+     "prix": "+5 %"
+    }
+   ],
+   "fleches": {
+    "at": "w:prix@L10+0.2",
+    "n": 3,
+    "pos": [
+     750,
+     560
+    ],
+    "hauteur": 200
+   },
+   "bonhomme": {
+    "cache": true
    }
   },
   {
@@ -251,106 +369,56 @@
      "objet": "tirelire",
      "at": "L11",
      "pos": [
-      200,
+      330,
       280
      ],
-     "taille": 380
-    },
-    {
-     "objet": "factures",
-     "at": "w:prix@L12",
-     "pos": [
-      800,
-      280
-     ],
-     "taille": 380,
-     "prix": true
+     "taille": 400
     }
    ],
    "fleches": {
-    "at": "w:bougent@L12",
-    "n": 3,
+    "at": "w:recules@L11",
+    "n": 4,
+    "sens": "bas",
     "pos": [
-     500,
-     470
+     770,
+     480
     ],
-    "hauteur": 280
+    "hauteur": 360
    },
    "bonhomme": {
-    "expr": "malin",
-    "reactions": [
-     {
-      "at": "w:bougent@L12",
-      "expr": "stresse",
-      "arms": "tete"
-     }
-    ]
-   }
-  },
-  {
-   "type": "choix",
-   "from": "L13",
-   "cerveau": false,
-   "title": "l'astuce : compare",
-   "title_color": "or",
-   "left": {
-    "label": "TON SALAIRE",
-    "value": "+2 %",
-    "at": "w:2@L14",
-    "couleur": "vert"
-   },
-   "right": {
-    "label": "LES PRIX",
-    "value": "+5 %",
-    "at": "w:5@L14",
-    "couleur": "rouge"
-   },
-   "pick": 1,
-   "pick_at": "w:baisse@L14",
-   "pick_label": "les prix gagnent",
-   "bonhomme": {
-    "expr": "content",
-    "arms": "montre",
-    "reactions": [
-     {
-      "at": "w:baisse@L14",
-      "expr": "choc",
-      "zoom": true
-     }
-    ]
+    "cache": true
    }
   },
   {
    "type": "objets",
-   "from": "L15",
+   "from": "L12",
    "items": [
     {
-     "objet": "courses",
-     "at": "L15",
-     "taille": 420,
+     "objet": "calendrier",
+     "at": "L12",
      "pos": [
-      330,
+      250,
       280
-     ]
+     ],
+     "taille": 340
+    },
+    {
+     "objet": "graphique",
+     "at": "w:salaire@L12",
+     "pos": [
+      750,
+      280
+     ],
+     "taille": 340
     }
    ],
-   "fleches": {
-    "at": "w:rétrécit@L15",
-    "n": 3,
-    "sens": "bas",
-    "pos": [
-     760,
-     480
-    ],
-    "hauteur": 300
-   },
    "bonhomme": {
-    "expr": "triste"
+    "cache": true
    }
   },
   {
    "type": "fin",
-   "from": "L16",
+   "from": "L13",
    "kicker": "la suite :",
    "next": "pourquoi les banques centrales veulent de l'inflation"
   }
