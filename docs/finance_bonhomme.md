@@ -1,5 +1,9 @@
 # Shorts « expliqué par un bonhomme » réalisés (Le Fric en Clair)
 
+> **Style par défaut depuis le 11/12/2026 : section 8** (fond blanc, sous-titres mot à mot, voix Gemini dirigée,
+> casting de personnages, objets vivants, ouverture directe sur les objets). Modèle :
+> `episodes/bonhomme_essais/inflation-style-casual/plan.json`. Le fond noir ne sert plus qu'aux anciens épisodes.
+
 Format inspiré des chaînes d'explication à bonhomme : **un problème d'argent du quotidien que tout le monde vit,
 expliqué par un bonhomme blanc sur fond noir**, avec une accroche qui pique, le mécanisme (souvent psychologique)
 et une astuce concrète. 45 à 60 s en Short vertical ; le même plan peut sortir en vidéo longue 16:9 (`"format": "paysage"`).
