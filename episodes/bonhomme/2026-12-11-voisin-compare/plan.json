@@ -1,0 +1,613 @@
+{
+ "slug": "voisin-compare",
+ "format": "vertical",
+ "theme": "blanc",
+ "sous_titres": true,
+ "suite_de": "2026-12-11-perte-vs-gain",
+ "title": "Pourquoi tu dépenses plus quand tu te compares",
+ "caption": "Ton voisin change de voiture et ton budget trinque : la comparaison sociale coûte cher. #finance #argent #psychologie #budget #lefricenclair",
+ "mood": "calme",
+ "sources": {
+  "fed": {
+   "name": "Agarwal, Mikhed & Scholnick, « Does Keeping Up with the Joneses Cause Financial Distress? Evidence from Lottery Winners and Neighboring Bankruptcies », Federal Reserve Bank of Philadelphia, Working Paper 16-04/R, octobre 2016",
+   "url": "https://www.philadelphiafed.org/-/media/frbp/assets/working-papers/2016/wp16-04r.pdf"
+  }
+ },
+ "voice": {
+  "engine": "gemini",
+  "name": "Achird",
+  "pause": 0.2,
+  "tempo": 1.03,
+  "style": "Casual, warm, slightly teasing French voice, like a big brother gossiping about the neighbours over coffee. Natural conversational rhythm, never a radio announcer: relaxed, a smile in the voice, a little knowing tone when talking about the neighbour's new car, a tiny pause before the twist, then land the amounts clearly."
+ },
+ "lines": [
+  {
+   "text": "Ton voisin change de voiture. Toi, tu dépenses."
+  },
+  {
+   "text": "Un gros SUV neuf devant chez lui. Soudain, ta voiture te paraît vieille.",
+   "direction": "Teasing, a bit of fake outrage."
+  },
+  {
+   "text": "Pourtant, elle roule très bien."
+  },
+  {
+   "text": "Ça s'appelle la comparaison sociale."
+  },
+  {
+   "text": "Des chercheurs ont suivi des gagnants de loterie au Canada.",
+   "source": "fed"
+  },
+  {
+   "text": "Plus le gain était gros, plus leurs voisins faisaient faillite ensuite.",
+   "source": "fed"
+  },
+  {
+   "text": "Pas les gagnants. Les voisins.",
+   "direction": "Slower, the surprise."
+  },
+  {
+   "text": "Leurs bilans montraient surtout des maisons et des voitures. Des choses qu'on voit de la rue.",
+   "source": "fed"
+  },
+  {
+   "text": "Le problème, ce n'est pas ton salaire. C'est le salaire des autres.",
+   "direction": "A tiny pause before the twist, matter-of-fact."
+  },
+  {
+   "text": "Imagine : tu gagnes 2 000 €, et ton collègue s'offre un écran à 800 €.",
+   "say": "Imagine : tu gagnes deux mille euros, et ton collègue s'offre un écran à huit cents euros.",
+   "exemple": true
+  },
+  {
+   "text": "Toi, tu le veux aussi. Pour ne pas rester derrière."
+  },
+  {
+   "text": "Ce n'est plus un besoin. C'est un concours.",
+   "direction": "Dry, a hint of irony."
+  },
+  {
+   "text": "L'astuce : avant d'acheter, demande-toi si tu le voudrais si personne ne le voyait."
+  },
+  {
+   "text": "La suite : pourquoi un prix barré te fait croire que tu fais une affaire."
+  }
+ ],
+ "scenes": [
+  {
+   "type": "objets",
+   "from": 0,
+   "items": [
+    {
+     "objet": "voiture",
+     "at": 0,
+     "pos": [
+      650,
+      300
+     ],
+     "taille": 380,
+     "yeux": "content"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "patron",
+     "at": 0,
+     "pos": [
+      880,
+      560
+     ],
+     "taille": 0.5,
+     "expr": "malin",
+     "arms": "hanches",
+     "flip": true
+    }
+   ],
+   "bonhomme": {
+    "expr": "choc",
+    "arms": "tete",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:dépenses@L0",
+      "expr": "stresse"
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L1",
+   "items": [
+    {
+     "objet": "voiture",
+     "at": "w:SUV@L1",
+     "pos": [
+      760,
+      300
+     ],
+     "taille": 400,
+     "yeux": "content"
+    },
+    {
+     "objet": "voiture",
+     "at": "w:ta@L1",
+     "pos": [
+      220,
+      420
+     ],
+     "taille": 260,
+     "yeux": "triste"
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   },
+   "persos": [
+    {
+     "perso": "patron",
+     "at": "w:SUV@L1",
+     "pos": [
+      520,
+      560
+     ],
+     "taille": 0.5,
+     "expr": "malin",
+     "arms": "pouce",
+     "bulle": "elle est belle, hein ?",
+     "bulle_at": "w:neuf@L1"
+    }
+   ]
+  },
+  {
+   "type": "objets",
+   "from": "L2",
+   "items": [
+    {
+     "objet": "voiture",
+     "at": "L2",
+     "pos": [
+      620,
+      300
+     ],
+     "taille": 380,
+     "yeux": "content",
+     "reactions": [
+      {
+       "at": "w:roule@L2",
+       "yeux": "content"
+      }
+     ]
+    }
+   ],
+   "bonhomme": {
+    "expr": "pense",
+    "arms": "menton",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:très@L2",
+      "expr": "content",
+      "arms": "pouce"
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L3",
+   "items": [
+    {
+     "objet": "tableau",
+     "at": "L3",
+     "pos": [
+      650,
+      280
+     ],
+     "taille": 560,
+     "texte": "comparaison sociale",
+     "texte_at": "w:comparaison@L3"
+    }
+   ],
+   "bonhomme": {
+    "expr": "malin",
+    "arms": "montre",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:sociale@L3",
+      "expr": "pense"
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L4",
+   "citation": {
+    "texte": "We provide new causal evidence that keeping up with the Joneses behavior causes financial distress",
+    "surligne": "keeping up with the Joneses",
+    "surligne_at": "w:loterie@L4",
+    "source": "Fed de Philadelphie, WP 16-04/R, 2016",
+    "at": "L4",
+    "y": 20
+   },
+   "items": [
+    {
+     "objet": "billets",
+     "at": "w:gagnants@L4",
+     "pos": [
+      770,
+      400
+     ],
+     "taille": 260,
+     "yeux": "content"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "etat",
+     "at": "w:Canada@L4",
+     "pos": [
+      200,
+      560
+     ],
+     "taille": 0.5,
+     "expr": "malin",
+     "arms": "montre"
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L5",
+   "items": [
+    {
+     "objet": "billets",
+     "at": "w:gain@L5",
+     "pos": [
+      270,
+      400
+     ],
+     "taille": 300,
+     "yeux": "content"
+    },
+    {
+     "objet": "factures",
+     "at": "w:faillite@L5",
+     "pos": [
+      760,
+      380
+     ],
+     "taille": 300,
+     "yeux": "choc"
+    }
+   ],
+   "fleches": {
+    "at": "w:plus@L5",
+    "n": 4,
+    "pos": [
+     520,
+     500
+    ],
+    "hauteur": 300
+   },
+   "persos": [
+    {
+     "perso": "banquier",
+     "at": "w:faisaient@L5",
+     "pos": [
+      900,
+      560
+     ],
+     "taille": 0.5,
+     "expr": "choc",
+     "arms": "tete",
+     "flip": true
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L6",
+   "items": [
+    {
+     "objet": "billets",
+     "at": "L6",
+     "pos": [
+      430,
+      400
+     ],
+     "taille": 240,
+     "yeux": "content"
+    },
+    {
+     "objet": "maison",
+     "at": "w:voisins@L6",
+     "pos": [
+      800,
+      330
+     ],
+     "taille": 300,
+     "yeux": "choc"
+    }
+   ],
+   "bonhomme": {
+    "expr": "choc",
+    "arms": "tete",
+    "taille": 0.5,
+    "reactions": [
+     {
+      "at": "w:voisins@L6",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L7",
+   "items": [
+    {
+     "objet": "maison",
+     "at": "w:maisons@L7",
+     "pos": [
+      240,
+      320
+     ],
+     "taille": 300,
+     "yeux": "triste"
+    },
+    {
+     "objet": "voiture",
+     "at": "w:voitures@L7",
+     "pos": [
+      600,
+      350
+     ],
+     "taille": 320,
+     "yeux": "triste"
+    },
+    {
+     "objet": "factures",
+     "at": "w:rue@L7",
+     "pos": [
+      420,
+      140
+     ],
+     "taille": 200
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   },
+   "persos": [
+    {
+     "perso": "narrateur",
+     "at": "L7",
+     "pos": [
+      920,
+      560
+     ],
+     "taille": 0.5,
+     "expr": "pense",
+     "arms": "montre",
+     "flip": true
+    }
+   ]
+  },
+  {
+   "type": "objets",
+   "from": "L8",
+   "items": [
+    {
+     "objet": "monstre",
+     "at": "w:autres@L8",
+     "pos": [
+      780,
+      330
+     ],
+     "taille": 340
+    },
+    {
+     "objet": "salaire",
+     "at": "w:salaire@L8",
+     "pos": [
+      420,
+      320
+     ],
+     "taille": 250,
+     "yeux": "neutre"
+    }
+   ],
+   "bonhomme": {
+    "expr": "pense",
+    "arms": "montre",
+    "taille": 0.5,
+    "reactions": [
+     {
+      "at": "w:autres@L8",
+      "expr": "choc",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L9",
+   "chiffre": "2 000 €",
+   "chiffre_at": "w:2@L9",
+   "chiffre_pos": [
+    330,
+    70
+   ],
+   "items": [
+    {
+     "objet": "ordi",
+     "at": "w:écran@L9",
+     "pos": [
+      640,
+      340
+     ],
+     "taille": 300,
+     "prix": "800 €",
+     "yeux": "content"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "patron",
+     "at": "w:collègue@L9",
+     "pos": [
+      940,
+      560
+     ],
+     "taille": 0.5,
+     "expr": "malin",
+     "arms": "pouce",
+     "flip": true,
+     "bulle": "nouveau !",
+     "bulle_at": "w:s'offre@L9"
+    }
+   ],
+   "bonhomme": {
+    "expr": "stresse",
+    "arms": "tete",
+    "taille": 0.5,
+    "reactions": [
+     {
+      "at": "w:écran@L9",
+      "expr": "choc"
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L10",
+   "items": [
+    {
+     "objet": "ordi",
+     "at": "w:aussi@L10",
+     "pos": [
+      640,
+      320
+     ],
+     "taille": 300,
+     "yeux": "mechant"
+    },
+    {
+     "objet": "tirelire",
+     "at": "w:derrière@L10",
+     "pos": [
+      880,
+      380
+     ],
+     "taille": 200,
+     "yeux": "triste"
+    }
+   ],
+   "bonhomme": {
+    "expr": "colere",
+    "arms": "hanches",
+    "taille": 0.55,
+    "reactions": [
+     {
+      "at": "w:derrière@L10",
+      "expr": "triste",
+      "arms": "bas"
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L11",
+   "items": [
+    {
+     "objet": "tableau",
+     "at": "L11",
+     "pos": [
+      650,
+      280
+     ],
+     "taille": 560,
+     "texte": "pas un besoin : un concours",
+     "texte_at": "w:concours@L11"
+    }
+   ],
+   "bonhomme": {
+    "expr": "malin",
+    "arms": "montre",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:concours@L11",
+      "expr": "pense"
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L12",
+   "items": [
+    {
+     "objet": "ordi",
+     "at": "w:acheter@L12",
+     "pos": [
+      640,
+      320
+     ],
+     "taille": 300,
+     "yeux": "neutre",
+     "reactions": [
+      {
+       "at": "w:personne@L12",
+       "yeux": "content"
+      }
+     ]
+    }
+   ],
+   "persos": [
+    {
+     "perso": "narrateur",
+     "at": "w:personne@L12",
+     "pos": [
+      920,
+      560
+     ],
+     "taille": 0.5,
+     "expr": "neutre",
+     "arms": "bas",
+     "flip": true
+    }
+   ],
+   "bonhomme": {
+    "expr": "pense",
+    "arms": "menton",
+    "taille": 0.5,
+    "reactions": [
+     {
+      "at": "w:voyait@L12",
+      "expr": "fier",
+      "arms": "pouce"
+     }
+    ]
+   }
+  },
+  {
+   "type": "fin",
+   "from": "L13",
+   "kicker": "la suite :",
+   "next": "pourquoi un prix barré te fait croire que tu fais une affaire"
+  }
+ ]
+}
