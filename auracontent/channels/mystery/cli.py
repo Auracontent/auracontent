@@ -49,9 +49,26 @@ def prepare_depth(r: Renderer) -> None:
     print(f"   relief : {len(ok)}/{len(keys)} archive(s) avec carte de profondeur ({', '.join(ok) or 'aucune'})")
 
 
+TICS_SINCE = "2026-12-12"   # les épisodes plus anciens (rendus à nouveau) ne sont pas contrôlés sur les tics
+
+
+def _history(ep: Path) -> list[dict] | None:
+    """Plans des épisodes précédents (dossiers datés avant celui-ci), pour repérer les tics d'écriture."""
+    if not re.match(r"\d{4}-\d{2}-\d{2}-", ep.name) or ep.name[:10] < TICS_SINCE:
+        return None
+    out = []
+    for d in sorted(ep.parent.glob("[0-9][0-9][0-9][0-9]-*/")):
+        if d.name < ep.name and (d / "plan.json").exists():
+            try:
+                out.append(json.loads((d / "plan.json").read_text()))
+            except (OSError, ValueError):
+                pass
+    return out
+
+
 def check_plan(r: Renderer) -> None:
     """Règles éditoriales (lint.py) : les avertissements s'affichent, les erreurs bloquent la planche."""
-    errors, warnings = lint.check(r.plan, r.shots)
+    errors, warnings = lint.check(r.plan, r.shots, _history(r.ep))
     for w in warnings:
         print(f"   ⚠️ {w}")
     if errors:

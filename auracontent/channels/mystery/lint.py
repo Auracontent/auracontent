@@ -12,6 +12,10 @@ centaines de milliers de vues (docs/mystery.md, sections 3, 6 et 10) :
 - un plan en relief (hors 1er plan) est cadré large (`h` ≥ 0,85) : le fond doit se voir autour du sujet, sinon le
   glissement du premier plan passe pour un simple panoramique (maréchal Ney, 5/12 : visage plein cadre à h = 0,65).
 
+- pas de tic d'écriture : « Sauf que… » revenait dans 16 épisodes sur 19 (12 fois en phrase seule) et faisait sonner
+  chaque vidéo comme le même script écrit par une IA. Les formules de retournement toutes faites sont refusées, et une
+  phrase courte (4 mots au plus) déjà dite dans 2 des 8 épisodes précédents aussi : le retournement passe par les faits.
+
 `errors` bloque la planche (le réalisateur corrige plan.json) ; `warnings` est affiché pour qu'il juge.
 Une exception justifiée s'écrit dans plan.json : `"lint_ok": {"map": "raison", ...}` (clé = règle).
 """
@@ -36,6 +40,44 @@ BANNED_TITLE = ("secret", "découvrez", "decouvrez", "mystère", "mystere", "cac
                 "incroyable", "hallucinant")
 
 
+# Formules de transition toutes faites, refusées en début de phrase (le spectateur les entend venir d'une vidéo à l'autre).
+TICS = ("sauf que", "et pourtant", "mais ce n'est pas tout", "mais attendez", "accrochez-vous", "spoiler",
+        "vous ne devinerez jamais", "personne ne s'attendait", "le plus fou", "et c'est là que", "mais voilà",
+        "plot twist", "le problème", "seul problème")
+TIC_HISTORY = 8          # épisodes précédents comparés
+TIC_REPEAT = 2           # une phrase courte déjà dite dans 2 d'entre eux = un tic de la chaîne
+SHORT_LINE = 4           # mots
+
+
+def _norm(text: str) -> str:
+    t = unicodedata.normalize("NFKD", text.lower().replace("’", "'"))
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    return " ".join(re.findall(r"[a-z0-9']+", t))
+
+
+def tics(plan: dict, history: list[dict]) -> list[str]:
+    """Tics d'écriture : formules toutes faites, et phrases courtes qui reviennent d'un épisode à l'autre."""
+    out = []
+    bad = [_norm(x) for x in TICS]
+    for i, ln in enumerate(plan.get("lines", [])):
+        n = _norm(ln.get("text", ""))
+        hit = next((b for b, raw in zip(bad, TICS) if n == b or n.startswith(b + " ")), None)
+        if hit:
+            raw = TICS[bad.index(hit)]
+            out.append(f"phrase {i} (« {ln['text'][:45]} ») : « {raw} » est une formule toute faite ; dis le "
+                       "retournement par le fait lui-même (une date, un chiffre, un nom, une action), sans connecteur")
+    seen = Counter()
+    for h in history[-TIC_HISTORY:]:
+        seen.update({_norm(x.get("text", "")) for x in h.get("lines", [])
+                     if 0 < len(_norm(x.get("text", "")).split()) <= SHORT_LINE})
+    for i, ln in enumerate(plan.get("lines", [])):
+        n = _norm(ln.get("text", ""))
+        if 0 < len(n.split()) <= SHORT_LINE and seen[n] >= TIC_REPEAT:
+            out.append(f"phrase {i} (« {ln['text']} ») déjà dite dans {seen[n]} des {min(len(history), TIC_HISTORY)} "
+                       "derniers épisodes : c'est devenu un tic de la chaîne, écris une autre phrase")
+    return out
+
+
 def _has_emoji(text: str) -> bool:
     return any(unicodedata.category(c) in ("So", "Sk", "Cs") or 0x1F000 <= ord(c) <= 0x1FFFF for c in text)
 
@@ -46,13 +88,20 @@ def opens_on_date(text: str) -> bool:
     return bool(DATE_OPENING.match(head))
 
 
-def check(plan: dict, shots: list[dict]) -> tuple[list[str], list[str]]:
-    """(erreurs, avertissements) pour un plan dont les plans `shots` ont leurs temps `t0`/`t1` résolus."""
+def check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> tuple[list[str], list[str]]:
+    """(erreurs, avertissements) pour un plan dont les plans `shots` ont leurs temps `t0`/`t1` résolus.
+
+    `history` : les plans des épisodes précédents (du plus ancien au plus récent) ; None = pas de contrôle des tics
+    (anciens épisodes rendus à nouveau)."""
     errors, warnings = [], []
     ok = plan.get("lint_ok", {}) or {}
 
     def err(rule: str, msg: str) -> None:
         (warnings if rule in ok else errors).append(f"[{rule}] {msg}" + (f" (exception : {ok[rule]})" if rule in ok else ""))
+
+    if history is not None:
+        for m in tics(plan, history):
+            err("tic", m)
 
     lines = plan.get("lines", [])
     if lines and opens_on_date(lines[0].get("text", "")):

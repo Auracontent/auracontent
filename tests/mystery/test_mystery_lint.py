@@ -97,3 +97,20 @@ def test_tight_relief_shot_is_refused_except_first():
     assert not any(e.startswith("[relief_cadrage]") for e in lint.check(_plan(), shots)[0])
     first = _shots()                                                      # le 1er plan reste serré (règle d'ouverture)
     assert not any(e.startswith("[relief_cadrage]") for e in lint.check(_plan(), first)[0])
+
+
+def test_tics_formule_toute_faite():
+    plan = _plan()
+    plan["lines"] = plan["lines"] + [{"text": "Sauf que…"}, {"text": "Et pourtant, personne ne bouge."}]
+    errors, _ = lint.check(plan, _shots(), history=[])
+    assert sum(e.startswith("[tic]") for e in errors) == 2
+    assert not any(e.startswith("[tic]") for e in lint.check(plan, _shots())[0])   # ancien épisode : pas contrôlé
+
+
+def test_tics_phrase_courte_qui_revient():
+    hist = [{"lines": [{"text": "Rien."}]}, {"lines": [{"text": "Rien !"}]}, {"lines": [{"text": "Le pont tient."}]}]
+    plan = _plan()
+    plan["lines"] = plan["lines"] + [{"text": "Rien."}, {"text": "Le pont tient."}]
+    errors, _ = lint.check(plan, _shots(), history=hist)
+    tic = [e for e in errors if e.startswith("[tic]")]
+    assert len(tic) == 1 and "Rien" in tic[0]
