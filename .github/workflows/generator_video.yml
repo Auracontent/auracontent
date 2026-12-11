@@ -543,12 +543,14 @@ jobs:
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.bonhomme_upload == false }}
         run: |
           E="${{ steps.done.outputs.dir }}"
+          # un dossier d'essai (episodes/bonhomme_essais/...) est déjà hors de la suite : rien à marquer
+          case "$E" in episodes/bonhomme/*) ;; *) echo "essai hors série : rien à marquer"; exit 0 ;; esac
           echo "Essai non publié (case bonhomme_upload décochée) : ignoré pour la suite des épisodes." > "$E/ESSAI.md"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$E/ESSAI.md"
           git commit -m "chore(finance): essai bonhomme $(basename "$E") non publié"
-          git pull -q --rebase && git push
+          git pull -q --rebase --autostash && git push   # --autostash : stills.jpg réécrit par le rendu
 
       - name: Sauvegarder la vidéo
         if: always()
