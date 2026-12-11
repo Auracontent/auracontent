@@ -5,7 +5,7 @@ phrase, le temps de silence qui la suit (`pause`) et, s'il le faut, une indicati
 
 Toute la narration part en UNE requête Gemini (quota), phrase par phrase. Le fichier est ensuite découpé aux
 silences, chaque phrase est rognée de ses blancs, puis la narration est recomposée avec les pauses du plan :
-c'est ce qui donne le temps avant un « Sauf que… » et le silence après une révélation.
+c'est ce qui donne le temps avant un retournement et le silence après une révélation.
 
 Pas de voix de secours robotique : si Gemini ne répond pas, l'étape échoue et la vidéo n'est pas produite.
 Une voix enregistrée à la main peut remplacer Gemini : déposer voice/lines/00.wav, 01.wav... (une par phrase).
