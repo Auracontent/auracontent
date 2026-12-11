@@ -85,24 +85,27 @@
      "objet": "courses",
      "at": 0,
      "pos": [
-      330,
-      300
+      560,
+      290
      ],
-     "taille": 440,
-     "prix": true
+     "taille": 380,
+     "prix": true,
+     "yeux": "choc"
     }
    ],
    "fleches": {
     "at": 0,
-    "n": 5,
+    "n": 4,
     "pos": [
-     760,
-     500
+     860,
+     470
     ],
-    "hauteur": 400
+    "hauteur": 380
    },
    "bonhomme": {
-    "cache": true
+    "expr": "choc",
+    "arms": "tete",
+    "taille": 0.62
    }
   },
   {
@@ -112,22 +115,26 @@
     {
      "objet": "maison",
      "at": "w:loyer@L1",
-     "prix": true
+     "prix": true,
+     "yeux": "triste"
     },
     {
      "objet": "essence",
      "at": "w:plein@L1",
-     "prix": true
+     "prix": true,
+     "yeux": "choc"
     },
     {
      "objet": "courses",
      "at": "w:courses@L1",
-     "prix": true
+     "prix": true,
+     "yeux": "triste"
     },
     {
      "objet": "voiture",
      "at": "w:voiture@L1",
-     "prix": true
+     "prix": true,
+     "yeux": "choc"
     }
    ],
    "fleches": {
@@ -141,50 +148,77 @@
   {
    "type": "objets",
    "from": "L2",
-   "chiffre": "INFLATION",
-   "chiffre_at": "w:inflation@L2",
-   "chiffre_pos": [
-    500,
-    470
-   ],
    "items": [
     {
-     "objet": "graphique",
-     "at": "L2",
+     "objet": "monstre",
+     "at": "w:inflation@L2",
      "pos": [
-      500,
-      170
+      650,
+      300
      ],
-     "taille": 360
+     "taille": 440
     }
    ],
    "bonhomme": {
-    "cache": true
+    "expr": "stresse",
+    "arms": "montre",
+    "taille": 0.62,
+    "reactions": [
+     {
+      "at": "w:inflation@L2",
+      "expr": "choc",
+      "arms": "tete",
+      "hop": true
+     }
+    ]
    }
   },
   {
    "type": "objets",
    "from": "L3",
-   "chiffre": "+5,2 %",
-   "chiffre_at": "w:5,2@L3",
-   "chiffre_pos": [
-    640,
-    300
-   ],
+   "citation": {
+    "texte": "L'inflation annuelle s'élève ainsi à +5,2 %, après +1,6 % en 2021.",
+    "surligne": "+5,2 %",
+    "source": "Insee, 13 janvier 2023",
+    "at": "L3",
+    "surligne_at": "w:grimpé@L3",
+    "y": 20
+   },
    "items": [
     {
-     "objet": "calendrier",
+     "objet": "bureau",
      "at": "L3",
      "pos": [
-      190,
-      300
+      175,
+      470
      ],
-     "taille": 320,
-     "label": "2022"
+     "taille": 270,
+     "devant": true
+    }
+   ],
+   "persos": [
+    {
+     "perso": "etat",
+     "at": "w:France@L3",
+     "pos": [
+      820,
+      560
+     ],
+     "taille": 0.5,
+     "expr": "malin",
+     "arms": "hanches"
     }
    ],
    "bonhomme": {
-    "cache": true
+    "expr": "pense",
+    "arms": "bas",
+    "taille": 0.5,
+    "reactions": [
+     {
+      "at": "w:5,2@L3",
+      "expr": "choc"
+     }
+    ]
    }
   },
   {
@@ -195,22 +229,37 @@
      "objet": "courses",
      "at": "L4",
      "pos": [
-      330,
+      640,
       300
      ],
-     "taille": 440,
-     "prix": "+6,8 %"
+     "taille": 360,
+     "prix": "+6,8 %",
+     "yeux": "triste"
     }
    ],
    "fleches": {
     "at": "w:6,8@L4",
-    "n": 5,
+    "n": 3,
     "pos": [
-     760,
-     500
+     900,
+     470
     ],
-    "hauteur": 420
+    "hauteur": 330
    },
+   "persos": [
+    {
+     "perso": "vendeuse",
+     "at": "L4",
+     "pos": [
+      175,
+      560
+     ],
+     "expr": "content",
+     "arms": "montre",
+     "bulle": "et avec ceci ?",
+     "bulle_at": "w:6,8@L4"
+    }
+   ],
    "bonhomme": {
     "cache": true
    }
@@ -218,31 +267,39 @@
   {
    "type": "objets",
    "from": "L5",
-   "chiffre": "1 000 €",
-   "chiffre_at": "w:1@L5",
-   "chiffre_pos": [
-    500,
-    470
-   ],
-   "chiffre_color": "vert",
    "items": [
     {
      "objet": "billets",
-     "at": "L5",
+     "at": "w:1@L5",
      "pos": [
-      300,
-      170
+      560,
+      250
      ],
-     "taille": 320
+     "taille": 300,
+     "yeux": "content"
     },
     {
      "objet": "tirelire",
      "at": "w:compte@L5",
      "pos": [
-      720,
-      170
+      850,
+      330
      ],
-     "taille": 320
+     "taille": 260
+    }
+   ],
+   "persos": [
+    {
+     "perso": "mamie",
+     "at": "L5",
+     "pos": [
+      175,
+      560
+     ],
+     "expr": "content",
+     "arms": "pouce",
+     "bulle": "1 000 € de côté !",
+     "bulle_at": "w:dorment@L5"
     }
    ],
    "bonhomme": {
@@ -257,20 +314,33 @@
      "objet": "calendrier",
      "at": "L6",
      "pos": [
-      280,
-      280
+      560,
+      240
      ],
-     "taille": 360,
+     "taille": 300,
      "label": "+10 ans"
     },
     {
      "objet": "billets",
      "at": "w:toujours@L6",
      "pos": [
-      740,
-      280
+      850,
+      330
      ],
-     "taille": 340
+     "taille": 260,
+     "yeux": "content"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "mamie",
+     "at": "L6",
+     "pos": [
+      175,
+      560
+     ],
+     "expr": "fier",
+     "arms": "hanches"
     }
    ],
    "bonhomme": {
@@ -278,47 +348,89 @@
    }
   },
   {
-   "type": "compteur",
+   "type": "objets",
    "from": "L7",
-   "start": 1000,
-   "value": 820,
-   "format": "{n} €",
-   "color": "rouge",
-   "count_at": "w:inflation@L7",
-   "count_seconds": 1.6,
-   "pieces": "fuite",
-   "legende": "ce qu'ils achètent vraiment",
+   "chiffre": "820 €",
+   "chiffre_at": "w:820@L7",
+   "chiffre_pos": [
+    560,
+    70
+   ],
+   "items": [
+    {
+     "objet": "monstre",
+     "at": "w:inflation@L7",
+     "pos": [
+      760,
+      340
+     ],
+     "taille": 330
+    },
+    {
+     "objet": "billets",
+     "at": "L7",
+     "pos": [
+      430,
+      360
+     ],
+     "taille": 240,
+     "yeux": "content",
+     "reactions": [
+      {
+       "at": "w:inflation@L7",
+       "yeux": "choc"
+      }
+     ]
+    }
+   ],
+   "persos": [
+    {
+     "perso": "mamie",
+     "at": "L7",
+     "pos": [
+      150,
+      560
+     ],
+     "taille": 0.55,
+     "expr": "neutre",
+     "reactions": [
+      {
+       "at": "w:820@L7",
+       "expr": "choc",
+       "arms": "tete",
+       "hop": true
+      }
+     ]
+    }
+   ],
    "bonhomme": {
     "cache": true
    }
   },
   {
-   "type": "choix",
+   "type": "objets",
    "from": "L8",
-   "cerveau": false,
-   "left": {
-    "label": "EN EUROS",
-    "value": "1 000 €",
-    "at": "L8",
-    "couleur": "vert"
-   },
-   "right": {
-    "label": "CE QU'ILS ACHÈTENT",
-    "value": "820 €",
-    "at": "L9",
-    "couleur": "rouge"
-   },
-   "pick": 1,
-   "pick_at": "w:fondu@L9",
-   "pick_label": "ça a fondu",
+   "items": [
+    {
+     "objet": "tableau",
+     "at": "L8",
+     "pos": [
+      660,
+      280
+     ],
+     "taille": 560,
+     "texte": "1 000 € = 820 € d'achats",
+     "texte_at": "L9"
+    }
+   ],
    "bonhomme": {
     "expr": "pense",
-    "arms": "menton",
+    "arms": "montre",
+    "taille": 0.6,
     "reactions": [
      {
       "at": "w:fondu@L9",
-      "expr": "choc",
-      "hop": true
+      "expr": "malin"
      }
     ]
    }
@@ -331,32 +443,49 @@
      "objet": "salaire",
      "at": "w:salaire@L10",
      "pos": [
-      250,
-      260
+      480,
+      300
      ],
-     "taille": 340,
-     "prix": "+2 %"
+     "taille": 250,
+     "prix": "+2 %",
+     "yeux": "content"
     },
     {
      "objet": "courses",
      "at": "w:prix@L10",
      "pos": [
-      750,
+      830,
       260
      ],
-     "taille": 340,
-     "prix": "+5 %"
+     "taille": 260,
+     "prix": "+5 %",
+     "yeux": "mechant"
     }
    ],
    "fleches": {
     "at": "w:prix@L10+0.2",
     "n": 3,
     "pos": [
-     750,
+     830,
      560
     ],
-    "hauteur": 200
+    "hauteur": 150
    },
+   "persos": [
+    {
+     "perso": "patron",
+     "at": "L10",
+     "pos": [
+      160,
+      560
+     ],
+     "taille": 0.58,
+     "expr": "malin",
+     "arms": "montre",
+     "bulle": "+2 %, merci qui ?",
+     "bulle_at": "w:2@L10"
+    }
+   ],
    "bonhomme": {
     "cache": true
    }
@@ -369,10 +498,11 @@
      "objet": "tirelire",
      "at": "L11",
      "pos": [
-      330,
-      280
+      600,
+      300
      ],
-     "taille": 400
+     "taille": 320,
+     "yeux": "triste"
     }
    ],
    "fleches": {
@@ -380,11 +510,30 @@
     "n": 4,
     "sens": "bas",
     "pos": [
-     770,
+     880,
      480
     ],
-    "hauteur": 360
+    "hauteur": 330
    },
+   "persos": [
+    {
+     "perso": "etudiant",
+     "at": "L11",
+     "pos": [
+      175,
+      560
+     ],
+     "expr": "triste",
+     "arms": "bas",
+     "reactions": [
+      {
+       "at": "w:recules@L11",
+       "expr": "stresse",
+       "arms": "tete"
+      }
+     ]
+    }
+   ],
    "bonhomme": {
     "cache": true
    }
@@ -394,26 +543,28 @@
    "from": "L12",
    "items": [
     {
-     "objet": "calendrier",
+     "objet": "tableau",
      "at": "L12",
      "pos": [
-      250,
+      660,
       280
      ],
-     "taille": 340
-    },
-    {
-     "objet": "graphique",
-     "at": "w:salaire@L12",
-     "pos": [
-      750,
-      280
-     ],
-     "taille": 340
+     "taille": 560,
+     "texte": "salaire vs prix : chaque année",
+     "texte_at": "w:compare@L12"
     }
    ],
    "bonhomme": {
-    "cache": true
+    "expr": "content",
+    "arms": "montre",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:prix@L12",
+      "expr": "fier",
+      "arms": "pouce"
+     }
+    ]
    }
   },
   {

@@ -78,6 +78,14 @@ def check(plan: dict) -> list[str]:
             errs.append(f"scène {j} : « from » manquant")
         if sc.get("source") and sc["source"] not in sources:
             errs.append(f"scène {j} : source {sc['source']!r} absente de sources")
+        for pp in sc.get("persos") or []:
+            if pp.get("perso") not in D.CASTING:
+                errs.append(f"scène {j} : personnage {pp.get('perso')!r} inconnu ({', '.join(D.CASTING)})")
+            for r in [pp, *pp.get("reactions", [])]:
+                if r.get("expr") and r["expr"] not in D.EXPRS:
+                    errs.append(f"scène {j} : expression {r['expr']!r} inconnue ({', '.join(D.EXPRS)})")
+                if r.get("arms") and r["arms"] not in D.ARMS:
+                    errs.append(f"scène {j} : bras {r['arms']!r} inconnus ({', '.join(D.ARMS)})")
         bh = sc.get("bonhomme") or {}
         for r in [bh, *bh.get("reactions", [])]:
             if r.get("expr") and r["expr"] not in D.EXPRS:
@@ -111,11 +119,22 @@ def check(plan: dict) -> list[str]:
                 errs.append(f"scène {j} (liste) : autant de « at » que de cartes")
         if typ == "objets":
             items = sc.get("items") or []
-            if not (1 if not sc.get("chiffre") else 0) <= len(items) <= 6:
+            if not (1 if not (sc.get("chiffre") or sc.get("citation")) else 0) <= len(items) <= 6:
                 errs.append(f"scène {j} (objets) : 1 à 6 objets")
             for it in items:
                 if it.get("objet") not in D.OBJETS:
                     errs.append(f"scène {j} (objets) : objet {it.get('objet')!r} inconnu ({', '.join(D.OBJETS)})")
+            for it in items:
+                for y in [it.get("yeux"), *[r.get("yeux") for r in it.get("reactions", [])]]:
+                    if y and y not in D.FACES:
+                        errs.append(f"scène {j} (objets) : yeux {y!r} inconnus ({', '.join(D.FACES)})")
+            c = sc.get("citation")
+            if c and (not c.get("texte") or not sc.get("source") and not c.get("source")):
+                errs.append(f"scène {j} (objets) : citation = texte + source")
+            if c and len(c.get("texte", "").split()) > 25:
+                errs.append(f"scène {j} (objets) : citation de 25 mots au plus (une phrase courte, citée telle quelle)")
+            if c and c.get("surligne") and c["surligne"] not in c.get("texte", ""):
+                errs.append(f"scène {j} (objets) : « surligne » doit être un morceau exact de la citation")
             fl = sc.get("fleches")
             if fl and fl.get("sens", "haut") not in ("haut", "bas"):
                 errs.append(f"scène {j} (objets) : fleches.sens vaut « haut » ou « bas »")
@@ -168,6 +187,18 @@ def check_refs(plan: dict, tl) -> list[str]:
             if isinstance(it, dict):
                 ref(j, "items.at", it.get("at"))
         ref(j, "fleches.at", (sc.get("fleches") or {}).get("at"))
+        for it in sc.get("items") or []:
+            if isinstance(it, dict):
+                ref(j, "items.texte_at", it.get("texte_at"))
+                for r in it.get("reactions", []):
+                    ref(j, "items.reactions.at", r.get("at"))
+        ref(j, "citation.at", (sc.get("citation") or {}).get("at"))
+        for pp in sc.get("persos") or []:
+            ref(j, "persos.at", pp.get("at"))
+            ref(j, "persos.bulle_at", pp.get("bulle_at"))
+            for r in pp.get("reactions", []):
+                ref(j, "persos.reactions.at", r.get("at"))
+        ref(j, "citation.surligne_at", (sc.get("citation") or {}).get("surligne_at"))
         for r in (sc.get("bonhomme") or {}).get("reactions", []):
             ref(j, "reactions.at", r.get("at"))
     return errs

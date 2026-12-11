@@ -17,6 +17,7 @@ FONTS = {
     "main": ROOT / "assets" / "finance" / "fonts" / "GochiHand-Regular.ttf",
     "petit": ROOT / "assets" / "finance" / "fonts" / "PatrickHand-Regular.ttf",
     "titre": ROOT / "assets" / "finance" / "fonts" / "Anton-Regular.ttf",     # le lettrage du logo
+    "article": ROOT / "assets" / "finance" / "fonts" / "Poppins-SemiBold.ttf",   # carte « source »
 }
 SS = 2                      # suréchantillonnage
 
@@ -213,7 +214,8 @@ MARKS = {"pense": "?", "choc": "!", "stresse": "?!", "colere": "!"}
 
 
 def figure(pen: Pen, x: float, y: float, s: float = 1.0, expr: str = "neutre", arms: str = "bas", t: float = 0.0,
-           hop: float = 0.0, look: float = 0.0, flip: bool = False, marks: bool = True) -> tuple[float, float, float]:
+           hop: float = 0.0, look: float = 0.0, flip: bool = False, marks: bool = True,
+           tenue: dict | None = None) -> tuple[float, float, float]:
     """Bonhomme blanc du logo : grosse tête ronde, corps plein, membres épais ; (x, y) = entre les pieds ;
     hauteur ~ 520 * s. `piece` : il brandit la pièce d'or du logo. Renvoie (x, y, rayon) de la tête."""
     y = y - hop
@@ -254,27 +256,34 @@ def figure(pen: Pen, x: float, y: float, s: float = 1.0, expr: str = "neutre", a
         else:
             b = down_r
     body = BODY if pen.theme == "blanc" else WHITE
-    passes = [(OUTLINE, 9 * s), (body, 0.0)] if pen.theme == "blanc" else [(body, 0.0)]
-    for col, ex in passes:                       # thème blanc : trait noir dessous, corps blanc dessus
+    tn = tenue or {}
+    outline = pen.theme == "blanc" or bool(tn)
+    passes = [(OUTLINE, 9 * s), (None, 0.0)] if outline else [(None, 0.0)]
+    for col, ex in passes:                       # trait noir dessous, puis peau / vêtements dessus
         h = ex / 2
-        pen.line([(x - 26 * s, hip_y), (x - 58 * s, y)], col, lw + ex)
-        pen.line([(x + 26 * s, hip_y), (x + 58 * s, y)], col, lw + ex)
+        skin = col or tn.get("peau", body)
+        top = col or tn.get("corps", body)
+        legs = col or tn.get("jambes", tn.get("corps", body))
+        pen.line([(x - 26 * s, hip_y), (x - 58 * s, y)], legs, lw + ex)
+        pen.line([(x + 26 * s, hip_y), (x + 58 * s, y)], legs, lw + ex)
         pen.poly([(x - 62 * s - h, sh_y - h), (x + 62 * s + h, sh_y - h), (x + 50 * s + h, hip_y + 8 * s + h),
-                  (x - 50 * s - h, hip_y + 8 * s + h)], fill=col)
-        pen.circ(x - 40 * s, sh_y + 10 * s, 26 * s + h, fill=col)
-        pen.circ(x + 40 * s, sh_y + 10 * s, 26 * s + h, fill=col)
-        pen.rect(x - 52 * s - h, hip_y - 30 * s - h, x + 52 * s + h, hip_y + 18 * s + h, fill=col, rad=22 * s + h)
-        pen.line([L0, *a], col, lw + ex)
-        pen.line([R0, *b], col, lw + ex)
+                  (x - 50 * s - h, hip_y + 8 * s + h)], fill=top)
+        pen.circ(x - 40 * s, sh_y + 10 * s, 26 * s + h, fill=top)
+        pen.circ(x + 40 * s, sh_y + 10 * s, 26 * s + h, fill=top)
+        pen.rect(x - 52 * s - h, hip_y - 30 * s - h, x + 52 * s + h, hip_y + 18 * s + h, fill=top, rad=22 * s + h)
+        if not col:
+            _clothes(pen, tn, x, sh_y, hip_y, s)
+        pen.line([L0, *a], top, lw + ex)
+        pen.line([R0, *b], top, lw + ex)
         for hand in (a[-1], b[-1]):
-            pen.circ(*hand, lw * 0.75 + h, fill=col)
+            pen.circ(*hand, lw * 0.75 + h, fill=skin)
         if arms == "pouce":
             tx, ty = b[-1]
-            pen.line([(tx, ty), (tx, ty - 48 * s)], col, lw * 0.7 + ex)
-        pen.circ(hx, hy, hr + h, fill=col)
-    if pen.theme == "blanc":                     # le cou et les épaules : on repasse le corps sur les traits
-        pen.circ(hx, hy, hr, fill=body)
+            pen.line([(tx, ty), (tx, ty - 48 * s)], skin, lw * 0.7 + ex)
+        pen.circ(hx, hy, hr + h, fill=skin)
+    _head_back(pen, tn, hx, hy, hr, s)
     _face(pen, hx, hy, hr, s, expr, t, look)
+    _head_front(pen, tn, hx, hy, hr, s, t)
     if coin_at:
         R = 62 * s
         cx, cy = coin_at[0] + sd * 10 * s, coin_at[1] - R * 0.7
@@ -341,6 +350,91 @@ def _face(pen: Pen, hx, hy, hr, s, expr, t, look):
         pen.line([(hx - 18 * s + lk, my), (hx + 22 * s + lk, my - 6 * s)], BLACK, 6 * s)
     else:
         pen.line([(hx - 22 * s + lk, my), (hx + 22 * s + lk, my)], BLACK, 6 * s)
+
+
+# ---------- costumes du casting (chaque rôle a sa silhouette ; aucun n'est le personnage d'une autre chaîne) ----------
+CASTING = {
+    "narrateur": {},
+    "banquier": {"corps": (55, 58, 70), "jambes": (40, 42, 50), "chapeau": "haut", "extras": ["noeud", "monocle"]},
+    "patron": {"corps": (60, 100, 185), "jambes": (45, 50, 70), "extras": ["cravate", "lunettes", "moustache"],
+               "cheveux": "raie"},
+    "vendeuse": {"corps": (225, 70, 70), "jambes": (60, 60, 75), "chapeau": "casquette", "extras": ["tablier"]},
+    "mamie": {"corps": (165, 120, 200), "jambes": (120, 90, 150), "cheveux": "chignon", "extras": ["lunettes"]},
+    "etudiant": {"corps": (80, 170, 110), "jambes": (60, 80, 130), "chapeau": "bonnet", "extras": ["sac"]},
+    "robot": {"corps": (160, 165, 175), "jambes": (120, 125, 135), "peau": (205, 210, 218), "chapeau": "antenne",
+              "extras": ["boulons"]},
+    "etat": {"corps": (40, 70, 150), "jambes": (35, 40, 60), "extras": ["echarpe", "cravate"], "cheveux": "court"},
+}
+
+
+def _clothes(pen, tn, x, sh_y, hip_y, s):
+    ex = tn.get("extras", [])
+    if "tablier" in ex:
+        pen.rect(x - 42 * s, sh_y + 40 * s, x + 42 * s, hip_y + 10 * s, fill=(250, 250, 245), out=OUTLINE, w=4 * s,
+                 rad=8 * s)
+    if "cravate" in ex:
+        pen.poly([(x - 12 * s, sh_y - 4 * s), (x + 12 * s, sh_y - 4 * s), (x + 16 * s, sh_y + 110 * s),
+                  (x, sh_y + 135 * s), (x - 16 * s, sh_y + 110 * s)], fill=(210, 40, 45), out=OUTLINE, w=3 * s)
+    if "echarpe" in ex:                           # écharpe tricolore
+        for i, c in enumerate(((40, 70, 200), (250, 250, 250), (225, 45, 50))):
+            pen.line([(x - 60 * s + i * 14 * s, sh_y + 5 * s), (x + 45 * s + i * 14 * s, hip_y - 20 * s)], c, 14 * s)
+    if "boulons" in ex:
+        for dy in (40, 90, 140):
+            pen.circ(x, sh_y + dy * s, 9 * s, fill=(90, 95, 105))
+    if "sac" in ex:
+        pen.line([(x - 40 * s, sh_y), (x - 30 * s, hip_y - 30 * s)], (120, 70, 40), 9 * s)
+
+
+def _head_back(pen, tn, hx, hy, hr, s):
+    if tn.get("cheveux") == "chignon":
+        pen.circ(hx, hy - hr * 1.02, hr * 0.38, fill=(205, 205, 210), out=OUTLINE, w=5 * s)
+
+
+def _head_front(pen, tn, hx, hy, hr, s, t):
+    ex = tn.get("extras", [])
+    hair = tn.get("cheveux")
+    if hair == "chignon":
+        pen.d.chord([pen._p(hx - hr, hy - hr), pen._p(hx + hr, hy + hr * 0.4)], 180, 360,
+                    fill=(205, 205, 210), outline=OUTLINE, width=int(5 * s * SS))
+    elif hair == "raie":
+        pen.d.chord([pen._p(hx - hr, hy - hr), pen._p(hx + hr, hy + hr * 0.3)], 185, 355,
+                    fill=(70, 50, 35), outline=OUTLINE, width=int(5 * s * SS))
+        pen.line([(hx - hr * 0.2, hy - hr * 0.98), (hx - hr * 0.25, hy - hr * 0.55)], (245, 230, 210), 5 * s)
+    elif hair == "court":
+        pen.d.chord([pen._p(hx - hr, hy - hr), pen._p(hx + hr, hy + hr * 0.2)], 190, 350,
+                    fill=(40, 40, 45), outline=OUTLINE, width=int(5 * s * SS))
+    if "lunettes" in ex:
+        for sx in (-1, 1):
+            pen.circ(hx + sx * hr * 0.36, hy - hr * 0.05, hr * 0.22, out=OUTLINE, w=5 * s)
+        pen.line([(hx - hr * 0.14, hy - hr * 0.05), (hx + hr * 0.14, hy - hr * 0.05)], OUTLINE, 4 * s)
+    if "monocle" in ex:
+        pen.circ(hx + hr * 0.36, hy - hr * 0.05, hr * 0.24, out=GOLD_DARK, w=5 * s)
+        pen.line([(hx + hr * 0.58, hy + hr * 0.05), (hx + hr * 0.7, hy + hr * 0.9)], GOLD_DARK, 3 * s)
+    if "moustache" in ex:
+        my = hy + hr * 0.32
+        pen.d.chord([pen._p(hx - hr * 0.42, my - hr * 0.12), pen._p(hx, my + hr * 0.18)], 180, 360, fill=OUTLINE)
+        pen.d.chord([pen._p(hx, my - hr * 0.12), pen._p(hx + hr * 0.42, my + hr * 0.18)], 180, 360, fill=OUTLINE)
+    if "noeud" in ex:
+        ny = hy + hr * 1.18
+        pen.poly([(hx, ny), (hx - 30 * s, ny - 16 * s), (hx - 30 * s, ny + 16 * s)], fill=(200, 35, 40), out=OUTLINE, w=3 * s)
+        pen.poly([(hx, ny), (hx + 30 * s, ny - 16 * s), (hx + 30 * s, ny + 16 * s)], fill=(200, 35, 40), out=OUTLINE, w=3 * s)
+    hat = tn.get("chapeau")
+    if hat == "haut":
+        pen.rect(hx - hr * 1.0, hy - hr * 0.92, hx + hr * 1.0, hy - hr * 0.76, fill=(25, 25, 30), out=OUTLINE, w=4 * s)
+        pen.rect(hx - hr * 0.62, hy - hr * 1.85, hx + hr * 0.62, hy - hr * 0.84, fill=(25, 25, 30), out=OUTLINE, w=4 * s)
+        pen.rect(hx - hr * 0.62, hy - hr * 1.1, hx + hr * 0.62, hy - hr * 0.95, fill=(200, 35, 40))
+    elif hat == "casquette":
+        pen.d.chord([pen._p(hx - hr * 0.95, hy - hr * 1.05), pen._p(hx + hr * 0.95, hy - hr * 0.1)], 180, 360,
+                    fill=(225, 70, 70), outline=OUTLINE, width=int(5 * s * SS))
+        pen.rect(hx, hy - hr * 0.62, hx + hr * 1.35, hy - hr * 0.48, fill=(225, 70, 70), out=OUTLINE, w=4 * s, rad=6 * s)
+    elif hat == "bonnet":
+        pen.d.chord([pen._p(hx - hr * 1.0, hy - hr * 1.15), pen._p(hx + hr * 1.0, hy + hr * 0.1)], 180, 360,
+                    fill=(240, 160, 40), outline=OUTLINE, width=int(5 * s * SS))
+        pen.circ(hx, hy - hr * 1.15, hr * 0.2, fill=(250, 250, 245), out=OUTLINE, w=4 * s)
+    elif hat == "antenne":
+        pen.line([(hx, hy - hr), (hx, hy - hr * 1.55)], OUTLINE, 6 * s)
+        pen.circ(hx, hy - hr * 1.6, hr * 0.14, fill=(220, 50, 50) if (t * 2) % 1 < 0.5 else (255, 120, 120),
+                 out=OUTLINE, w=4 * s)
 
 
 # ---------- accessoires (coordonnées virtuelles via Box) ----------
@@ -654,13 +748,19 @@ OBJETS = {"maison": _o_maison, "graphique": _o_graphique, "calendrier": _o_calen
           "cafe": _o_cafe, "salaire": _o_salaire, "telephone": _o_telephone, "baril": _o_baril}
 
 
-def objet(pen: Pen, b: Box, name: str, cx, cy, size, k=1.0, prix=None):
+def objet(pen: Pen, b: Box, name: str, cx, cy, size, k=1.0, prix=None, yeux=None, texte=None, texte_k=1.0):
     """Objet `name` qui apparaît en rebondissant (k : 0 -> 1) ; `prix` : étiquette jaune (« €€€ ») accrochée."""
     if k <= 0:
         return
     u = _U(b, cx, cy, size, back(k))
     ow = max(2.0, b.s(size * 0.022))
     OBJETS[name](pen, u, ow)
+    if yeux and k > 0.5 and name in FACE_AT:
+        fx, fy, fs = FACE_AT[name]
+        face_on(pen, u, fx, fy, fs, yeux, getattr(pen, "t", 0.0))
+    if texte and name == "tableau" and k > 0.8:
+        chalk(pen, u, texte, texte_k)
+    prix = "€€€" if prix is True else prix
     if prix and k > 0.6:
         tag = _box(u, 0.4, 0.42, 1.12, 0.84, -0.5)
         pen.poly(tag, fill=(255, 214, 60), out=OUTLINE, w=ow * 0.7)
@@ -681,3 +781,148 @@ def fleches(pen: Pen, b: Box, cx, base, k, n=5, sens="haut", col=RED, h=330, gap
             arrow(pen, b, x, base, x, base - h * hh, ki, col, 14)
         else:
             arrow(pen, b, x, base - h * hh, x, base, ki, col, 14)
+
+
+# ---------- objets vivants, bureau, tableau, monstre « Inflation » ----------
+FACE_AT = {"maison": (0.0, 0.12, 0.7), "courses": (0.0, 0.38, 1.0), "voiture": (-0.05, 0.16, 0.75),
+           "essence": (-0.17, 0.32, 0.8), "billets": (0.0, 0.0, 0.8), "factures": (0.25, 0.05, 0.75),
+           "ordi": (0.0, -0.2, 0.9), "cafe": (0.0, 0.2, 0.9), "salaire": (0.0, 0.32, 0.8),
+           "telephone": (0.0, 0.25, 0.8), "baril": (0.0, 0.25, 0.8), "calendrier": (0.0, 0.3, 0.8),
+           "graphique": (0.0, 0.15, 0.8), "tableau": (0.0, 0.0, 0.9)}
+FACES = ("neutre", "content", "choc", "triste", "mechant")
+
+
+def face_on(pen: Pen, u: _U, x, y, sc, expr: str, t: float = 0.0):
+    """Yeux et bouche posés sur un objet (objets vivants) : neutre, content, choc, triste, mechant."""
+    blink = ((t + 0.7) % 3.3) < 0.09
+    for sx in (-1, 1):
+        ex, ey = x + sx * 0.17 * sc, y - 0.05 * sc
+        if blink:
+            pen.line([u.p(ex - 0.09 * sc, ey), u.p(ex + 0.09 * sc, ey)], OUTLINE, u.s(0.04 * sc))
+        else:
+            r = 0.13 if expr == "choc" else 0.11
+            pen.circ(*u.p(ex, ey), u.s(r * sc), fill=(255, 255, 255), out=OUTLINE, w=u.s(0.03 * sc))
+            pen.circ(*u.p(ex + 0.02 * sc, ey + 0.01 * sc), u.s(0.05 * sc), fill=OUTLINE)
+        if expr == "mechant":
+            pen.line([u.p(ex - 0.12 * sc, ey - 0.2 * sc * (1 if sx < 0 else 0.4)),
+                      u.p(ex + 0.12 * sc, ey - 0.2 * sc * (0.4 if sx < 0 else 1))], OUTLINE, u.s(0.045 * sc))
+        elif expr == "triste":
+            pen.line([u.p(ex - 0.12 * sc, ey - 0.15 * sc * (0.4 if sx < 0 else 1)),
+                      u.p(ex + 0.12 * sc, ey - 0.15 * sc * (1 if sx < 0 else 0.4))], OUTLINE, u.s(0.04 * sc))
+    my = y + 0.2 * sc
+    if expr == "content":
+        pen.arc(*u.p(x, my - 0.08 * sc), u.s(0.14 * sc), 20, 160, OUTLINE, u.s(0.045 * sc))
+    elif expr == "choc":
+        pen.ell(*u.p(x - 0.07 * sc, my - 0.05 * sc), *u.p(x + 0.07 * sc, my + 0.1 * sc), fill=OUTLINE)
+    elif expr == "triste":
+        pen.arc(*u.p(x, my + 0.1 * sc), u.s(0.13 * sc), 200, 340, OUTLINE, u.s(0.045 * sc))
+    elif expr == "mechant":
+        pen.arc(*u.p(x, my - 0.12 * sc), u.s(0.17 * sc), 25, 155, OUTLINE, u.s(0.05 * sc))
+    else:
+        pen.line([u.p(x - 0.08 * sc, my), u.p(x + 0.08 * sc, my)], OUTLINE, u.s(0.04 * sc))
+
+
+def _o_bureau(pen, u, ow):
+    """Bureau vu de face, ordinateur portable dos au spectateur (à poser DEVANT le bonhomme)."""
+    pen.poly([u.p(-0.25, -0.05), u.p(0.55, -0.05), u.p(0.48, -0.62), u.p(-0.18, -0.62)], fill=(120, 120, 128),
+             out=OUTLINE, w=ow)
+    pen.circ(*u.p(0.15, -0.34), u.s(0.1), fill=GOLD, out=GOLD_DARK, w=ow * 0.5)
+    pen.rect(*u.p(-0.95, -0.08), *u.p(0.95, 0.12), fill=(150, 100, 62), out=OUTLINE, w=ow)
+    pen.rect(*u.p(-0.85, 0.12), *u.p(0.85, 0.95), fill=(125, 82, 50), out=OUTLINE, w=ow)
+    pen.rect(*u.p(-0.7, 0.28), *u.p(-0.1, 0.55), fill=(140, 92, 56), out=OUTLINE, w=ow * 0.6)
+    pen.rect(*u.p(-0.7, 0.62), *u.p(-0.1, 0.88), fill=(140, 92, 56), out=OUTLINE, w=ow * 0.6)
+
+
+def _o_tableau(pen, u, ow):
+    pen.rect(*u.p(-1.0, -0.62), *u.p(1.0, 0.62), fill=(125, 85, 55), out=OUTLINE, w=ow, rad=u.s(0.03))
+    pen.rect(*u.p(-0.9, -0.52), *u.p(0.9, 0.52), fill=(46, 110, 70), out=OUTLINE, w=ow * 0.7)
+    pen.rect(*u.p(-0.6, 0.62), *u.p(0.6, 0.7), fill=(125, 85, 55), out=OUTLINE, w=ow * 0.6)
+
+
+def _o_monstre(pen, u, ow):
+    """Le monstre « Inflation » : boule violette à piques qui mâche des pièces (le méchant récurrent)."""
+    t = getattr(pen, "t", 0.0)
+    sq = 1 + 0.05 * math.sin(t * 9)                    # il mâche : la mâchoire et le corps pulsent
+    purple, dark = (140, 80, 200), (95, 50, 145)
+    for x in (-0.35, 0.35):
+        pen.rect(*u.p(x - 0.1, 0.55), *u.p(x + 0.1, 0.95), fill=purple, out=OUTLINE, w=ow)
+        pen.ell(*u.p(x - 0.18, 0.86), *u.p(x + 0.18, 1.0), fill=purple, out=OUTLINE, w=ow)
+    spikes = []
+    for i in range(7):
+        a = math.pi * (1.1 + 0.8 * i / 6)
+        spikes += [u.p(0.75 * math.cos(a - 0.12), -0.05 + 0.7 * math.sin(a - 0.12)),
+                   u.p(1.0 * math.cos(a), -0.05 + 0.95 * math.sin(a)),
+                   u.p(0.75 * math.cos(a + 0.12), -0.05 + 0.7 * math.sin(a + 0.12))]
+    for i in range(7):
+        pen.poly(spikes[i * 3:i * 3 + 3], fill=dark, out=OUTLINE, w=ow * 0.7)
+    pen.ell(*u.p(-0.8, -0.75 * sq), *u.p(0.8, 0.7), fill=purple, out=OUTLINE, w=ow)
+    pen.line([u.p(-0.75, 0.0), u.p(-1.0, -0.35 + 0.1 * math.sin(t * 6))], OUTLINE, u.s(0.07))   # bras
+    pen.line([u.p(0.75, 0.0), u.p(1.0, -0.35 - 0.1 * math.sin(t * 6))], OUTLINE, u.s(0.07))
+    mo = 0.12 + 0.1 * abs(math.sin(t * 9))                                                    # bouche qui mâche
+    pen.ell(*u.p(-0.45, 0.18), *u.p(0.45, 0.18 + mo * 2.2), fill=(60, 20, 40), out=OUTLINE, w=ow)
+    for i in range(5):
+        x = -0.32 + i * 0.16
+        pen.poly([u.p(x - 0.06, 0.2), u.p(x + 0.06, 0.2), u.p(x, 0.3)], fill=(255, 255, 255))
+    pen.circ(*u.p(0.15, 0.22 + mo * 1.6), u.s(0.12), fill=GOLD, out=GOLD_DARK, w=ow * 0.5)     # la pièce avalée
+    face_on(pen, u, 0.0, -0.25, 1.3, "mechant", t)
+
+
+OBJETS.update({"bureau": _o_bureau, "tableau": _o_tableau, "monstre": _o_monstre})
+
+
+def chalk(pen: Pen, u: _U, text: str, reveal: float = 1.0):
+    """Texte écrit à la craie sur le tableau (2 lignes au plus)."""
+    size, lines = fit(text, u.s(0.42), u.s(1.65), 2, "main", min_size=8)
+    pen.block(*u.p(0, 0), lines, size, (240, 240, 232), reveal=reveal)
+
+
+def citation(pen: Pen, b: Box, text: str, hl: str, source: str, k: float, hk: float, y=110, width=900):
+    """Carte « source » : la citation tapée, la partie clé surlignée en jaune au fil de la voix (hk : 0 -> 1)."""
+    if k <= 0:
+        return
+    size = b.s(40)
+    lines = wrap(text, size, b.s(width - 60), "article")
+    lh = size * 1.32
+    h = lh * len(lines) + b.s(90)
+    x0, y0 = b.p(500 - width / 2, y)
+    yo = (1 - ease(k)) * b.s(40)
+    pen.rect(x0 + b.s(8), y0 + b.s(10) + yo, x0 + b.s(width) + b.s(8), y0 + h + b.s(10) + yo, fill=(225, 225, 228),
+             rad=b.s(10))
+    pen.rect(x0, y0 + yo, x0 + b.s(width), y0 + h + yo, fill=(255, 255, 255), out=(200, 200, 205), w=b.s(3),
+             rad=b.s(10))
+    f = font(size, "article")
+    s0 = text.find(hl) if hl else -1
+    s1 = s0 + int(len(hl) * clamp(hk)) if s0 >= 0 else -1
+    pos = 0
+    for i, ln in enumerate(lines):
+        start = text.find(ln, pos)
+        pos = start + len(ln)
+        ly = y0 + yo + b.s(30) + lh * i + lh / 2
+        lx = x0 + b.s(30)
+        a, z = max(s0, start), min(s1, pos)
+        if s0 >= 0 and z > a:
+            xa = lx + f.getlength(ln[:a - start]) / SS
+            xz = lx + f.getlength(ln[:z - start]) / SS
+            pen.rect(xa - 2, ly - size * 0.62, xz + 2, ly + size * 0.55, fill=(255, 232, 60))
+        pen.text(lx, ly, ln, size, (30, 30, 34), "article", anchor="lm")
+    pen.text(x0 + b.s(30), y0 + yo + h - b.s(28), f"Source : {source}", size * 0.7, (110, 110, 118), "main", anchor="lm")
+
+
+def bulle(pen: Pen, hx: float, hy: float, hr: float, text: str, k: float, side: int = 1, size: float = 40):
+    """Bulle de dialogue au-dessus d'une tête (k : 0 -> 1), queue vers la bouche."""
+    if k <= 0 or not text:
+        return
+    sz, lines = fit(text, size, 330, 2, "main", min_size=20)
+    w = max(font(sz).getlength(ln) / SS for ln in lines) + 44
+    h = sz * 1.1 * len(lines) + 30
+    kk = back(k)
+    cx = hx + side * (hr * 0.4 + w / 2) * 0.9
+    cy = hy - hr - h / 2 - 20
+    cx = min(max(cx, 60 + w / 2), 1020 - w / 2)
+    x0, y0, x1, y1 = cx - w / 2 * kk, cy - h / 2 * kk, cx + w / 2 * kk, cy + h / 2 * kk
+    pen.poly([(hx + side * hr * 0.2, hy - hr * 0.95), (cx - 18, y1 - 4), (cx + 18, y1 - 4)], fill=(255, 255, 255),
+             out=OUTLINE, w=4)
+    pen.rect(x0, y0, x1, y1, fill=(255, 255, 255), out=OUTLINE, w=4, rad=22 * kk)
+    pen.rect(cx - 16, y1 - 8, cx + 16, y1 - 1, fill=(255, 255, 255))
+    if kk > 0.8:
+        pen.block(cx, cy, lines, sz, OUTLINE)

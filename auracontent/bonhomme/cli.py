@@ -137,6 +137,15 @@ def cues(r: Renderer) -> list[tuple[float, str, float]]:
                 out.append((r.at(s, s.get("chiffre_at"), 0.6), "hit.wav", 0.4))
         elif typ == "fin":
             out.append((s["t0"] + 0.9, "chime.wav", 0.35))
+        for pp in s.get("persos") or []:                      # un personnage entre : pop ; il réagit : boing / impact
+            a0 = r.at(s, pp.get("at"), 0.0)
+            if a0 > s["t0"] + 0.01:
+                out.append((a0, "pop.wav", 0.25))
+            for re_ in pp.get("reactions", []):
+                if re_.get("hop"):
+                    out.append((tl.t(re_["at"]), "boing.wav", 0.2))
+                elif re_.get("expr") in ("choc", "colere"):
+                    out.append((tl.t(re_["at"]), "hit.wav", 0.25))
         for re_ in (s.get("bonhomme") or {}).get("reactions", []):
             if re_.get("hop"):
                 out.append((tl.t(re_["at"]), "boing.wav", 0.2))

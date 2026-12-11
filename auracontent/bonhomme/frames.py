@@ -60,6 +60,9 @@ class Renderer:
         # sous-titres mot à mot (1 à 3 mots, au rythme de la voix), sous l'image : le bonhomme rapetisse pour leur
         # laisser la place
         self.captions = bool(tl.plan.get("sous_titres"))
+        if self.captions and self.fmt == "vertical":        # scène plus grande, sous-titres juste dessous
+            self.box = D.Box((20, 400, 1060, 1000))
+            self.L = {**self.L, "cap_y": 1075}
         if self.captions:
             from auracontent.archive.timeline import caption_chunks
             self.chunks = caption_chunks(tl.words, max_words=3, max_chars=22)
@@ -86,6 +89,7 @@ class Renderer:
         t = fi / 30.0
         sc = self.scene_at(t)
         pen = D.Pen(self.W, self.H, self.theme)
+        pen.t = t
         u = t - sc["t0"]
         if sc["type"] == "accroche":
             hx, hy = self.W / 2, self.L["hook_y"] + 40
@@ -96,6 +100,9 @@ class Renderer:
         getattr(self, "_" + sc["type"])(pen, sc, t, u)
         self._titles(pen, sc, t)
         self._figure(pen, sc, t)
+        self._persos(pen, sc, t)
+        if sc["type"] == "objets":
+            self._objets(pen, sc, t, u, front=True)            # ce qui passe devant le bonhomme (bureau)
         z, dx, dy = self.camera(sc, t)
         fx, fy = self.L["focus"]
         im = pen.image(z, fx, fy, dx, dy)
@@ -194,10 +201,46 @@ class Renderer:
                 if r.get("hop") and t - ra < 0.9:
                     hop = abs(math.sin((t - ra) * 7)) * 45 * (1 - (t - ra) / 0.9)
         L = self.L
+        if self._side(sc):                                       # dans la scène, à gauche, au niveau des objets
+            x, y = self.box.p(*bh.get("at_xy", (175, 560)))
+            D.figure(pen, x, y, float(bh.get("taille", 0.66)), expr, arms, t, hop=hop, look=0.7)
+            return
         pos = bh.get("pos", L["fig_default"])
         fs = L["fig_s_cap"] if self.captions else L["fig_s"]
         D.figure(pen, L["fig_x"].get(pos, L["fig_x"][L["fig_default"]]), L["fig_y"], fs, expr, arms, t,
                  hop=hop, look=L["look"])
+
+    def _persos(self, pen: D.Pen, sc: dict, t: float):
+        """Le casting : d'autres personnages entrent selon ce que dit la voix (banquier, patron, vendeuse...)."""
+        b = self.box
+        for p in sc.get("persos") or []:
+            a0 = self.at(sc, p.get("at"), 0.0)
+            if t < a0:
+                continue
+            expr, arms, hop, bub = p.get("expr", "neutre"), p.get("arms", "bas"), 0.0, p.get("bulle")
+            bub_t = self.at(sc, p.get("bulle_at"), a0 - sc["t0"] + 0.3) if bub else 0
+            for r in sorted(p.get("reactions", []), key=lambda r: self.tl.t(r["at"])):
+                ra = self.tl.t(r["at"])
+                if ra <= t:
+                    expr, arms = r.get("expr", expr), r.get("arms", arms)
+                    if r.get("bulle"):
+                        bub, bub_t = r["bulle"], ra
+                    if r.get("hop") and t - ra < 0.9:
+                        hop = abs(math.sin((t - ra) * 7)) * 45 * (1 - (t - ra) / 0.9)
+            vx, vy = p.get("pos", (175, 560))
+            x, y = b.p(vx, vy)
+            k = 1.0 if a0 <= sc["t0"] + 0.01 else D.back((t - a0) / 0.3)
+            sz = float(p.get("taille", 0.62)) * max(0.05, k)
+            flip = bool(p.get("flip", vx > 600))
+            hx, hy, hr = D.figure(pen, x, y, sz, expr, arms, t, hop=hop, look=-0.7 if flip else 0.7, flip=flip,
+                                  tenue=D.CASTING.get(p["perso"], {}))
+            if bub:
+                D.bulle(pen, hx, hy, hr, bub, (t - bub_t) / 0.3, -1 if flip else 1)
+
+    def _side(self, sc: dict) -> bool:
+        """Scène « objets » avec sous-titres et bonhomme visible : il joue dans l'image, à gauche (comme un acteur)."""
+        return sc["type"] == "objets" and self.captions and not (sc.get("bonhomme") or {}).get("cache") \
+            and self.fmt == "vertical"
 
     # ---------- scènes (coordonnées virtuelles 1000 x 560) ----------
     def _accroche(self, pen, sc, t, u):
@@ -331,20 +374,35 @@ class Renderer:
              5: [(185, 120), (815, 120), (185, 430), (815, 430), (500, 60)],
              6: [(170, 130), (500, 130), (830, 130), (170, 430), (500, 430), (830, 430)]}
 
-    def _objets(self, pen, sc, t, u):
+    def _objets(self, pen, sc, t, u, front=False):
         b = self.box
-        items = sc.get("items") or []
+        side = self._side(sc)
+        items = [it for it in (sc.get("items") or []) if bool(it.get("devant")) == front]
         n = len(items)
-        fl = sc.get("fleches")
+        fl = None if front else sc.get("fleches")
         slots = self.SLOTS.get(n, self.SLOTS[6])
         size_def = {1: 440, 2: 400}.get(n, 330)
+        if side:                                   # le bonhomme prend la gauche : objets resserrés à droite
+            slots = [(370 + x * 0.63, y) for x, y in slots]
+            size_def = int(size_def * 0.8)
+        if not front and sc.get("citation"):
+            c = sc["citation"]
+            c0 = self.at(sc, c.get("at"), 0.2)
+            h0 = self.at(sc, c.get("surligne_at"), 1.0)
+            D.citation(pen, b, c["texte"], c.get("surligne", ""), c.get("source", ""), (t - c0) / 0.35,
+                       (t - h0) / float(c.get("surligne_seconds", 1.2)), float(c.get("y", 40)))
         for i, it in enumerate(items):
             x, y = it.get("pos") or slots[min(i, len(slots) - 1)]
             a0 = self.at(sc, it.get("at"), 0.3 + 0.5 * i)
             k = 1.0 if a0 <= 0.01 else D.clamp((t - a0) / 0.4)    # objet posé à 0 : visible dès l'image 0
             bob = math.sin(t * 2.2 + i) * 4                       # l'objet respire un peu
-            D.objet(pen, b, it["objet"], x, y + bob, float(it.get("taille", size_def)), k,
-                    "€€€" if it.get("prix") is True else it.get("prix"))
+            yeux = it.get("yeux")
+            for r in it.get("reactions", []):                     # l'objet change de tête sur un mot
+                if self.tl.t(r["at"]) <= t:
+                    yeux = r.get("yeux", yeux)
+            tx0 = self.at(sc, it.get("texte_at"), 0.0) if it.get("texte_at") is not None else a0 + 0.4
+            D.objet(pen, b, it["objet"], x, y + (0 if it.get("devant") else bob), float(it.get("taille", size_def)), k,
+                    "€€€" if it.get("prix") is True else it.get("prix"), yeux, it.get("texte"), (t - tx0) / 0.5)
             if it.get("label") and k >= 1:
                 size, lines = D.fit(it["label"], b.s(80), b.s(340), 1, "titre", min_size=10)
                 pen.text(*b.p(x, y + float(it.get("taille", size_def)) * 0.6), lines[0], size, D.WHITE, "petit",
@@ -352,7 +410,7 @@ class Renderer:
         if fl:
             a0 = self.at(sc, fl.get("at"), 0.5)
             k = 1.0 if a0 <= 0.01 else D.clamp((t - a0) / 1.0)
-            cx, base = fl.get("pos", (500, 470 if n != 1 else 520))
+            cx, base = fl.get("pos", (680 if side else 500, 470 if n != 1 else 520))
             D.fleches(pen, b, cx, base, k, int(fl.get("n", 5)), fl.get("sens", "haut"),
                       D.color(fl.get("couleur"), D.RED), float(fl.get("hauteur", 340)))
         if sc.get("chiffre"):
