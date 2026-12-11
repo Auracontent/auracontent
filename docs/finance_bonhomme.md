@@ -162,3 +162,35 @@ Après `voice` puis `stills`, lis `stills.jpg` (temps dans `stills_times.json`),
 - `"title"` : 70 caractères au plus, franc et direct (« Pourquoi t'es toujours à découvert (expliqué par un bonhomme) »).
 - `"caption"` : 1 ou 2 phrases, puis 4 à 6 hashtags (`#finance #argent` + le sujet). Les sources, la mention
   « pas un conseil » et `#lefricenclair` sont ajoutées à l'upload.
+
+## 8. Variante « fond blanc » (objets dessinés, sous-titres mot à mot)
+
+Deux champs du plan, l'un sans l'autre possible :
+- `"theme": "blanc"` : fond blanc, encre noire, bonhomme blanc cerné de noir (défaut : `"noir"`).
+- `"sous_titres": true` : la voix s'affiche par groupes de 1 à 3 mots sous l'image ; le bonhomme rapetisse pour leur laisser la place.
+
+Scène `objets` : `items` (1 à 6) {`objet`, `at`, `prix` (`true` = « €€€ », ou un texte court comme « +6,8 % »), `pos` [x, y] et
+`taille` dans le cadre 1000 x 560, `label`}, `fleches` {`at`, `n`, `sens` (`haut` / `bas`), `pos`, `hauteur`, `couleur`},
+`chiffre` (+ `chiffre_at`, `chiffre_pos`). Objets : maison, voiture, courses, essence, billets, factures, ordi, tirelire,
+cafe, salaire, telephone, baril. `"bonhomme": {"cache": true}` laisse toute la place aux objets.
+`compteur` accepte `decimals` (« 5,2 % »). Essai : `episodes/bonhomme_essais/inflation-style-casual/`.
+
+Voix plus naturelle : `"voice": {"engine": "gemini", "name": "Achird", "style": "<consigne en anglais>", "tempo": 1.03}`.
+Gemini lit tout le texte d'une seule prise (intonation de conversation), découpée ensuite aux silences ; `"direction"` sur
+1 à 3 phrases clés. Clé `GEMINI_API_KEY_FINANCE` ; si Gemini échoue, l'étape échoue (pas de repli silencieux sur Rémy).
+Une voix enregistrée à la main (`voice/lines/00.wav`...) reste la plus naturelle.
+
+### Casting, objets vivants, carte source (fond blanc)
+
+- `"persos"` (toute scène) : d'autres personnages entrent selon la voix : `narrateur`, `banquier`, `patron`, `vendeuse`,
+  `mamie`, `etudiant`, `robot`, `etat`. Champs : `perso`, `at`, `pos` [x, y des pieds dans le cadre 1000 x 560], `taille`
+  (0,5 à 0,65), `expr`, `arms`, `flip`, `bulle` + `bulle_at` (bulle de dialogue courte), `reactions` (`expr`, `arms`,
+  `hop`, `bulle`). Tous gardent la grosse tête ronde du logo ; jamais le personnage d'une autre chaîne.
+- Scène `objets` avec sous-titres : le bonhomme joue dans l'image, à gauche (`bonhomme.taille`, `bonhomme.at_xy`) ;
+  `"cache": true` laisse la place aux autres personnages.
+- Objets vivants : `"yeux"` (`neutre`, `content`, `choc`, `triste`, `mechant`) et `reactions` [{`at`, `yeux`}].
+- `monstre` : le monstre « Inflation » (méchant récurrent, il mâche des pièces) ; `bureau` (`"devant": true` : posé devant
+  le bonhomme) ; `tableau` (`texte` écrit à la craie, `texte_at`).
+- `"citation"` : {`texte` (une phrase exacte de la source, 25 mots au plus), `surligne` (le morceau surligné au fil de la
+  voix), `surligne_at`, `source`, `at`, `y`} : la carte « source » tapée, surlignée en jaune.
+- Rythme : une image nouvelle toutes les 1 à 3 s ; un personnage ou un objet qui réagit à chaque idée.

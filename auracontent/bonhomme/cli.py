@@ -128,8 +128,24 @@ def cues(r: Renderer) -> list[tuple[float, str, float]]:
                 out.append((a, "pop.wav", 0.25))
                 if p.get("bocal"):
                     out.append((a + 0.7, "fill.wav", 0.25))
+        elif typ == "objets":
+            for k, it in enumerate(s.get("items") or []):
+                out.append((r.at(s, it.get("at"), 0.3 + 0.5 * k), "pop.wav", 0.3))
+            if s.get("fleches"):
+                out.append((r.at(s, s["fleches"].get("at"), 0.5), "whoosh.wav", 0.3))
+            if s.get("chiffre"):
+                out.append((r.at(s, s.get("chiffre_at"), 0.6), "hit.wav", 0.4))
         elif typ == "fin":
             out.append((s["t0"] + 0.9, "chime.wav", 0.35))
+        for pp in s.get("persos") or []:                      # un personnage entre : pop ; il réagit : boing / impact
+            a0 = r.at(s, pp.get("at"), 0.0)
+            if a0 > s["t0"] + 0.01:
+                out.append((a0, "pop.wav", 0.25))
+            for re_ in pp.get("reactions", []):
+                if re_.get("hop"):
+                    out.append((tl.t(re_["at"]), "boing.wav", 0.2))
+                elif re_.get("expr") in ("choc", "colere"):
+                    out.append((tl.t(re_["at"]), "hit.wav", 0.25))
         for re_ in (s.get("bonhomme") or {}).get("reactions", []):
             if re_.get("hop"):
                 out.append((tl.t(re_["at"]), "boing.wav", 0.2))

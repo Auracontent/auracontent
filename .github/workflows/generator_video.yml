@@ -450,6 +450,7 @@ jobs:
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       TOPIC: ${{ github.event.inputs.topic || '' }}
+      GEMINI_API_KEY_FINANCE: ${{ secrets.GEMINI_API_KEY_FINANCE }}   # voix Gemini dirigée ("engine": "gemini")
     steps:
       - uses: actions/checkout@v7
 

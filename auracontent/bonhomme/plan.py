@@ -16,7 +16,7 @@ from . import draw as D
 if TYPE_CHECKING:
     from pathlib import Path
 
-SCENE_TYPES = ("accroche", "compteur", "notifications", "choix", "repartition", "liste", "fin")
+SCENE_TYPES = ("accroche", "compteur", "notifications", "choix", "repartition", "liste", "objets", "fin")
 FORMATS = ("vertical", "paysage")
 # mots prononcés : Short de 40 à 65 s ; vidéo longue de 3 à 12 min
 WORDS = {"vertical": (90, 165), "paysage": (400, 1700)}
@@ -39,6 +39,8 @@ def check(plan: dict) -> list[str]:
     fmt = plan.get("format", "vertical")
     if fmt not in FORMATS:
         return [f"format {fmt!r} inconnu ({', '.join(FORMATS)})"]
+    if plan.get("theme", "noir") not in D.THEMES:
+        errs.append(f"theme {plan.get('theme')!r} inconnu ({', '.join(D.THEMES)})")
     sources = plan.get("sources") or {}
     for k, s in sources.items():
         if not isinstance(s, dict) or not str(s.get("url", "")).startswith("http") or not s.get("name"):
@@ -76,6 +78,14 @@ def check(plan: dict) -> list[str]:
             errs.append(f"scène {j} : « from » manquant")
         if sc.get("source") and sc["source"] not in sources:
             errs.append(f"scène {j} : source {sc['source']!r} absente de sources")
+        for pp in sc.get("persos") or []:
+            if pp.get("perso") not in D.CASTING:
+                errs.append(f"scène {j} : personnage {pp.get('perso')!r} inconnu ({', '.join(D.CASTING)})")
+            for r in [pp, *pp.get("reactions", [])]:
+                if r.get("expr") and r["expr"] not in D.EXPRS:
+                    errs.append(f"scène {j} : expression {r['expr']!r} inconnue ({', '.join(D.EXPRS)})")
+                if r.get("arms") and r["arms"] not in D.ARMS:
+                    errs.append(f"scène {j} : bras {r['arms']!r} inconnus ({', '.join(D.ARMS)})")
         bh = sc.get("bonhomme") or {}
         for r in [bh, *bh.get("reactions", [])]:
             if r.get("expr") and r["expr"] not in D.EXPRS:
@@ -107,6 +117,27 @@ def check(plan: dict) -> list[str]:
                 errs.append(f"scène {j} (liste) : 1 à 3 cartes")
             if sc.get("at") and len(sc["at"]) != len(items):
                 errs.append(f"scène {j} (liste) : autant de « at » que de cartes")
+        if typ == "objets":
+            items = sc.get("items") or []
+            if not (1 if not (sc.get("chiffre") or sc.get("citation")) else 0) <= len(items) <= 6:
+                errs.append(f"scène {j} (objets) : 1 à 6 objets")
+            for it in items:
+                if it.get("objet") not in D.OBJETS:
+                    errs.append(f"scène {j} (objets) : objet {it.get('objet')!r} inconnu ({', '.join(D.OBJETS)})")
+            for it in items:
+                for y in [it.get("yeux"), *[r.get("yeux") for r in it.get("reactions", [])]]:
+                    if y and y not in D.FACES:
+                        errs.append(f"scène {j} (objets) : yeux {y!r} inconnus ({', '.join(D.FACES)})")
+            c = sc.get("citation")
+            if c and (not c.get("texte") or not sc.get("source") and not c.get("source")):
+                errs.append(f"scène {j} (objets) : citation = texte + source")
+            if c and len(c.get("texte", "").split()) > 25:
+                errs.append(f"scène {j} (objets) : citation de 25 mots au plus (une phrase courte, citée telle quelle)")
+            if c and c.get("surligne") and c["surligne"] not in c.get("texte", ""):
+                errs.append(f"scène {j} (objets) : « surligne » doit être un morceau exact de la citation")
+            fl = sc.get("fleches")
+            if fl and fl.get("sens", "haut") not in ("haut", "bas"):
+                errs.append(f"scène {j} (objets) : fleches.sens vaut « haut » ou « bas »")
         if typ == "fin" and not sc.get("next"):
             errs.append(f"scène {j} (fin) : « next » (le sujet du prochain épisode) manquant")
         if len(sc.get("title", "")) > 60:
@@ -115,9 +146,11 @@ def check(plan: dict) -> list[str]:
             errs.append(f"scène {j} : pas d'« abonne-toi » à l'écran (n'apporte rien au spectateur)")
     if scenes and scenes[0].get("from") not in (0, "0", 0.0):
         errs.append("la première scène commence à 0")
-    if scenes and scenes[0].get("type") != "accroche":
-        errs.append("la première scène est l'accroche (type « accroche »)")
-    elif scenes and len(scenes[0].get("title", "")) > 30:
+    # fond blanc : la vidéo peut s'ouvrir directement sur des objets (pas de grand titre), comme les shorts à doodles
+    first_ok = ("accroche", "objets") if plan.get("theme") == "blanc" else ("accroche",)
+    if scenes and scenes[0].get("type") not in first_ok:
+        errs.append("la première scène est l'accroche (type « accroche »" + (" ou « objets »" if len(first_ok) > 1 else "") + ")")
+    elif scenes and scenes[0].get("type") == "accroche" and len(scenes[0].get("title", "")) > 30:
         errs.append("accroche : titre de 30 caractères au plus (2 lignes énormes, lisibles en une seconde)")
     if lines and len(lines[0].get("text", "").split()) > 10:
         errs.append("phrase 0 (l'accroche) : 10 mots au plus, elle doit claquer dès la 1re seconde")
@@ -150,6 +183,22 @@ def check_refs(plan: dict, tl) -> list[str]:
             ref(j, f"{side}.at", (sc.get(side) or {}).get("at"))
         for p in sc.get("parts") or []:
             ref(j, "parts.at", p.get("at"))
+        for it in sc.get("items") or []:
+            if isinstance(it, dict):
+                ref(j, "items.at", it.get("at"))
+        ref(j, "fleches.at", (sc.get("fleches") or {}).get("at"))
+        for it in sc.get("items") or []:
+            if isinstance(it, dict):
+                ref(j, "items.texte_at", it.get("texte_at"))
+                for r in it.get("reactions", []):
+                    ref(j, "items.reactions.at", r.get("at"))
+        ref(j, "citation.at", (sc.get("citation") or {}).get("at"))
+        for pp in sc.get("persos") or []:
+            ref(j, "persos.at", pp.get("at"))
+            ref(j, "persos.bulle_at", pp.get("bulle_at"))
+            for r in pp.get("reactions", []):
+                ref(j, "persos.reactions.at", r.get("at"))
+        ref(j, "citation.surligne_at", (sc.get("citation") or {}).get("surligne_at"))
         for r in (sc.get("bonhomme") or {}).get("reactions", []):
             ref(j, "reactions.at", r.get("at"))
     return errs

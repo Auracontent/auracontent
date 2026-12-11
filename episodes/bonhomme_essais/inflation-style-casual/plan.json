@@ -1,0 +1,577 @@
+{
+ "slug": "inflation-style-casual",
+ "format": "vertical",
+ "theme": "blanc",
+ "sous_titres": true,
+ "title": "Pourquoi tout coûte plus cher chaque année",
+ "caption": "Ton argent ne disparaît pas : c'est ce qu'il achète qui fond. #finance #argent #inflation #pouvoirdachat",
+ "mood": "calme",
+ "sources": {
+  "insee": {
+   "name": "Insee, Informations Rapides n° 9 du 13 janvier 2023 : prix à la consommation, moyennes annuelles 2022",
+   "url": "https://www.insee.fr/fr/statistiques/6688595"
+  }
+ },
+ "voice": {
+  "engine": "gemini",
+  "name": "Achird",
+  "pause": 0.2,
+  "tempo": 1.03,
+  "style": "Casual, warm, slightly amused French voice, like a big brother explaining money to a friend over coffee. Natural conversational rhythm, not a radio announcer and not a documentary narrator: relaxed, a smile in the voice, a bit faster on lists (le loyer, le plein, les courses), a tiny pause before the twist, then land the numbers clearly."
+ },
+ "lines": [
+  {
+   "text": "Tout coûte plus cher, chaque année, sans bruit."
+  },
+  {
+   "text": "Le loyer. Le plein. Les courses. La voiture.",
+   "direction": "Quick list, almost ticking items off."
+  },
+  {
+   "text": "Ça porte un nom : l'inflation."
+  },
+  {
+   "text": "En 2022, les prix ont grimpé de 5,2 % en France.",
+   "say": "En deux mille vingt-deux, les prix ont grimpé de cinq virgule deux pour cent en France.",
+   "source": "insee"
+  },
+  {
+   "text": "La nourriture ? 6,8 % !",
+   "say": "La nourriture ? Six virgule huit pour cent !",
+   "source": "insee"
+  },
+  {
+   "text": "Imagine 1 000 € qui dorment sur ton compte.",
+   "say": "Imagine mille euros qui dorment sur ton compte.",
+   "exemple": true
+  },
+  {
+   "text": "Dix ans plus tard, ils sont toujours là."
+  },
+  {
+   "text": "Mais avec 2 % d'inflation par an, ils n'achètent plus que pour 820 €.",
+   "say": "Mais avec deux pour cent d'inflation par an, ils n'achètent plus que pour huit cent vingt euros.",
+   "calc": "1000 / 1,02^10 = 820,35"
+  },
+  {
+   "text": "Ton argent n'a pas disparu."
+  },
+  {
+   "text": "C'est ce qu'il peut acheter qui a fondu.",
+   "direction": "Slower, the punchline, a hint of irony."
+  },
+  {
+   "text": "Ton salaire monte de 2 % ? Les prix, de 5 % ?",
+   "say": "Ton salaire monte de deux pour cent ? Les prix, de cinq pour cent ?",
+   "exemple": true
+  },
+  {
+   "text": "Alors en pouvoir d'achat, tu recules.",
+   "direction": "Matter-of-fact, a little dry."
+  },
+  {
+   "text": "L'astuce : compare chaque année ta hausse de salaire aux prix."
+  },
+  {
+   "text": "La suite : pourquoi les banques centrales veulent un peu d'inflation."
+  }
+ ],
+ "scenes": [
+  {
+   "type": "objets",
+   "from": 0,
+   "items": [
+    {
+     "objet": "courses",
+     "at": 0,
+     "pos": [
+      560,
+      290
+     ],
+     "taille": 380,
+     "prix": true,
+     "yeux": "choc"
+    }
+   ],
+   "fleches": {
+    "at": 0,
+    "n": 4,
+    "pos": [
+     860,
+     470
+    ],
+    "hauteur": 380
+   },
+   "bonhomme": {
+    "expr": "choc",
+    "arms": "tete",
+    "taille": 0.62
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L1",
+   "items": [
+    {
+     "objet": "maison",
+     "at": "w:loyer@L1",
+     "prix": true,
+     "yeux": "triste"
+    },
+    {
+     "objet": "essence",
+     "at": "w:plein@L1",
+     "prix": true,
+     "yeux": "choc"
+    },
+    {
+     "objet": "courses",
+     "at": "w:courses@L1",
+     "prix": true,
+     "yeux": "triste"
+    },
+    {
+     "objet": "voiture",
+     "at": "w:voiture@L1",
+     "prix": true,
+     "yeux": "choc"
+    }
+   ],
+   "fleches": {
+    "at": "w:voiture@L1+0.3",
+    "n": 5
+   },
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L2",
+   "items": [
+    {
+     "objet": "monstre",
+     "at": "w:inflation@L2",
+     "pos": [
+      650,
+      300
+     ],
+     "taille": 440
+    }
+   ],
+   "bonhomme": {
+    "expr": "stresse",
+    "arms": "montre",
+    "taille": 0.62,
+    "reactions": [
+     {
+      "at": "w:inflation@L2",
+      "expr": "choc",
+      "arms": "tete",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L3",
+   "citation": {
+    "texte": "L'inflation annuelle s'élève ainsi à +5,2 %, après +1,6 % en 2021.",
+    "surligne": "+5,2 %",
+    "source": "Insee, 13 janvier 2023",
+    "at": "L3",
+    "surligne_at": "w:grimpé@L3",
+    "y": 20
+   },
+   "items": [
+    {
+     "objet": "bureau",
+     "at": "L3",
+     "pos": [
+      175,
+      470
+     ],
+     "taille": 270,
+     "devant": true
+    }
+   ],
+   "persos": [
+    {
+     "perso": "etat",
+     "at": "w:France@L3",
+     "pos": [
+      820,
+      560
+     ],
+     "taille": 0.5,
+     "expr": "malin",
+     "arms": "hanches"
+    }
+   ],
+   "bonhomme": {
+    "expr": "pense",
+    "arms": "bas",
+    "taille": 0.5,
+    "reactions": [
+     {
+      "at": "w:5,2@L3",
+      "expr": "choc"
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L4",
+   "items": [
+    {
+     "objet": "courses",
+     "at": "L4",
+     "pos": [
+      640,
+      300
+     ],
+     "taille": 360,
+     "prix": "+6,8 %",
+     "yeux": "triste"
+    }
+   ],
+   "fleches": {
+    "at": "w:6,8@L4",
+    "n": 3,
+    "pos": [
+     900,
+     470
+    ],
+    "hauteur": 330
+   },
+   "persos": [
+    {
+     "perso": "vendeuse",
+     "at": "L4",
+     "pos": [
+      175,
+      560
+     ],
+     "expr": "content",
+     "arms": "montre",
+     "bulle": "et avec ceci ?",
+     "bulle_at": "w:6,8@L4"
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L5",
+   "items": [
+    {
+     "objet": "billets",
+     "at": "w:1@L5",
+     "pos": [
+      560,
+      250
+     ],
+     "taille": 300,
+     "yeux": "content"
+    },
+    {
+     "objet": "tirelire",
+     "at": "w:compte@L5",
+     "pos": [
+      850,
+      330
+     ],
+     "taille": 260
+    }
+   ],
+   "persos": [
+    {
+     "perso": "mamie",
+     "at": "L5",
+     "pos": [
+      175,
+      560
+     ],
+     "expr": "content",
+     "arms": "pouce",
+     "bulle": "1 000 € de côté !",
+     "bulle_at": "w:dorment@L5"
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L6",
+   "items": [
+    {
+     "objet": "calendrier",
+     "at": "L6",
+     "pos": [
+      560,
+      240
+     ],
+     "taille": 300,
+     "label": "+10 ans"
+    },
+    {
+     "objet": "billets",
+     "at": "w:toujours@L6",
+     "pos": [
+      850,
+      330
+     ],
+     "taille": 260,
+     "yeux": "content"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "mamie",
+     "at": "L6",
+     "pos": [
+      175,
+      560
+     ],
+     "expr": "fier",
+     "arms": "hanches"
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L7",
+   "chiffre": "820 €",
+   "chiffre_at": "w:820@L7",
+   "chiffre_pos": [
+    560,
+    70
+   ],
+   "items": [
+    {
+     "objet": "monstre",
+     "at": "w:inflation@L7",
+     "pos": [
+      760,
+      340
+     ],
+     "taille": 330
+    },
+    {
+     "objet": "billets",
+     "at": "L7",
+     "pos": [
+      430,
+      360
+     ],
+     "taille": 240,
+     "yeux": "content",
+     "reactions": [
+      {
+       "at": "w:inflation@L7",
+       "yeux": "choc"
+      }
+     ]
+    }
+   ],
+   "persos": [
+    {
+     "perso": "mamie",
+     "at": "L7",
+     "pos": [
+      150,
+      560
+     ],
+     "taille": 0.55,
+     "expr": "neutre",
+     "reactions": [
+      {
+       "at": "w:820@L7",
+       "expr": "choc",
+       "arms": "tete",
+       "hop": true
+      }
+     ]
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L8",
+   "items": [
+    {
+     "objet": "tableau",
+     "at": "L8",
+     "pos": [
+      660,
+      280
+     ],
+     "taille": 560,
+     "texte": "1 000 € = 820 € d'achats",
+     "texte_at": "L9"
+    }
+   ],
+   "bonhomme": {
+    "expr": "pense",
+    "arms": "montre",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:fondu@L9",
+      "expr": "malin"
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L10",
+   "items": [
+    {
+     "objet": "salaire",
+     "at": "w:salaire@L10",
+     "pos": [
+      480,
+      300
+     ],
+     "taille": 250,
+     "prix": "+2 %",
+     "yeux": "content"
+    },
+    {
+     "objet": "courses",
+     "at": "w:prix@L10",
+     "pos": [
+      830,
+      260
+     ],
+     "taille": 260,
+     "prix": "+5 %",
+     "yeux": "mechant"
+    }
+   ],
+   "fleches": {
+    "at": "w:prix@L10+0.2",
+    "n": 3,
+    "pos": [
+     830,
+     560
+    ],
+    "hauteur": 150
+   },
+   "persos": [
+    {
+     "perso": "patron",
+     "at": "L10",
+     "pos": [
+      160,
+      560
+     ],
+     "taille": 0.58,
+     "expr": "malin",
+     "arms": "montre",
+     "bulle": "+2 %, merci qui ?",
+     "bulle_at": "w:2@L10"
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L11",
+   "items": [
+    {
+     "objet": "tirelire",
+     "at": "L11",
+     "pos": [
+      600,
+      300
+     ],
+     "taille": 320,
+     "yeux": "triste"
+    }
+   ],
+   "fleches": {
+    "at": "w:recules@L11",
+    "n": 4,
+    "sens": "bas",
+    "pos": [
+     880,
+     480
+    ],
+    "hauteur": 330
+   },
+   "persos": [
+    {
+     "perso": "etudiant",
+     "at": "L11",
+     "pos": [
+      175,
+      560
+     ],
+     "expr": "triste",
+     "arms": "bas",
+     "reactions": [
+      {
+       "at": "w:recules@L11",
+       "expr": "stresse",
+       "arms": "tete"
+      }
+     ]
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L12",
+   "items": [
+    {
+     "objet": "tableau",
+     "at": "L12",
+     "pos": [
+      660,
+      280
+     ],
+     "taille": 560,
+     "texte": "salaire vs prix : chaque année",
+     "texte_at": "w:compare@L12"
+    }
+   ],
+   "bonhomme": {
+    "expr": "content",
+    "arms": "montre",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:prix@L12",
+      "expr": "fier",
+      "arms": "pouce"
+     }
+    ]
+   }
+  },
+  {
+   "type": "fin",
+   "from": "L13",
+   "kicker": "la suite :",
+   "next": "pourquoi les banques centrales veulent de l'inflation"
+  }
+ ]
+}
