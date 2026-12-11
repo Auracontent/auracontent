@@ -128,6 +128,13 @@ def cues(r: Renderer) -> list[tuple[float, str, float]]:
                 out.append((a, "pop.wav", 0.25))
                 if p.get("bocal"):
                     out.append((a + 0.7, "fill.wav", 0.25))
+        elif typ == "objets":
+            for k, it in enumerate(s.get("items") or []):
+                out.append((r.at(s, it.get("at"), 0.3 + 0.5 * k), "pop.wav", 0.3))
+            if s.get("fleches"):
+                out.append((r.at(s, s["fleches"].get("at"), 0.5), "whoosh.wav", 0.3))
+            if s.get("chiffre"):
+                out.append((r.at(s, s.get("chiffre_at"), 0.6), "hit.wav", 0.4))
         elif typ == "fin":
             out.append((s["t0"] + 0.9, "chime.wav", 0.35))
         for re_ in (s.get("bonhomme") or {}).get("reactions", []):

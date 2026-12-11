@@ -36,6 +36,15 @@ SCREEN = (55, 60, 75)
 CARD_BLUE = (40, 60, 120)
 COLORS = {"blanc": WHITE, "rouge": RED, "jaune": YELLOW, "vert": GREEN, "or": GOLD, "gris": GREY}
 
+# Thème « blanc » (fond clair, objets dessinés en couleur, façon chaînes d'explication à doodles) : le décor
+# devient blanc, l'encre noire ; le bonhomme garde son corps blanc, cerné de noir (BODY n'est jamais remplacé).
+PAPER = (255, 255, 255)
+INK = (22, 22, 26)
+BODY = (255, 255, 254)
+OUTLINE = (12, 12, 14)
+THEMES = ("noir", "blanc")
+REMAP = {"blanc": {WHITE: INK, YELLOW: (226, 138, 0), GREY: (125, 125, 130)}}
+
 
 def color(name: str | None, default=WHITE):
     return COLORS.get(name or "", default)
@@ -87,10 +96,15 @@ def fit(text: str, size: float, width: float, max_lines: int, kind: str = "main"
 class Pen:
     """Toile suréchantillonnée ; toutes les coordonnées en pixels de sortie."""
 
-    def __init__(self, w: int, h: int):
-        self.w, self.h = w, h
-        self.im = Image.new("RGB", (w * SS, h * SS), BLACK)
+    def __init__(self, w: int, h: int, theme: str = "noir"):
+        self.w, self.h, self.theme = w, h, theme
+        self.map = REMAP.get(theme, {})
+        self.im = Image.new("RGB", (w * SS, h * SS), PAPER if theme == "blanc" else BLACK)
         self.d = ImageDraw.Draw(self.im)
+
+    def c(self, col):
+        """Couleur selon le thème (blanc -> encre sur fond clair) ; None reste None."""
+        return self.map.get(col, col) if col is not None else None
 
     def image(self, zoom: float = 1.0, cx: float | None = None, cy: float | None = None,
               dx: float = 0.0, dy: float = 0.0) -> Image.Image:
@@ -111,6 +125,7 @@ class Pen:
         return (x * SS, y * SS)
 
     def line(self, pts, col=WHITE, w=10.0):
+        col = self.c(col)
         p = [self._p(*q) for q in pts]
         self.d.line(p, fill=col, width=max(1, int(w * SS)), joint="curve")
         r = w * SS / 2
@@ -120,35 +135,46 @@ class Pen:
     def circ(self, x, y, r, fill=None, out=None, w=8.0):
         if r <= 0:
             return
-        self.d.ellipse([self._p(x - r, y - r), self._p(x + r, y + r)], fill=fill, outline=out,
+        self.d.ellipse([self._p(x - r, y - r), self._p(x + r, y + r)], fill=self.c(fill), outline=self.c(out),
+                       width=max(1, int(w * SS)))
+
+    def ell(self, x0, y0, x1, y1, fill=None, out=None, w=8.0):
+        if x1 <= x0 or y1 <= y0:
+            return
+        self.d.ellipse([self._p(x0, y0), self._p(x1, y1)], fill=self.c(fill), outline=self.c(out),
                        width=max(1, int(w * SS)))
 
     def rect(self, x0, y0, x1, y1, fill=None, out=None, w=8.0, rad=0.0):
         if x1 <= x0 or y1 <= y0:
             return
-        self.d.rounded_rectangle([self._p(x0, y0), self._p(x1, y1)], radius=max(0, rad * SS), fill=fill,
-                                 outline=out, width=max(1, int(w * SS)))
+        self.d.rounded_rectangle([self._p(x0, y0), self._p(x1, y1)], radius=max(0, rad * SS), fill=self.c(fill),
+                                 outline=self.c(out), width=max(1, int(w * SS)))
 
-    def poly(self, pts, fill=None):
-        self.d.polygon([self._p(*q) for q in pts], fill=fill)
+    def poly(self, pts, fill=None, out=None, w=6.0):
+        p = [self._p(*q) for q in pts]
+        self.d.polygon(p, fill=self.c(fill))
+        if out is not None:
+            self.d.line([*p, p[0], p[1]], fill=self.c(out), width=max(1, int(w * SS)), joint="curve")
 
     def arc(self, x, y, r, a0, a1, col=BLACK, w=6.0):
         if r <= 0 or a1 <= a0:
             return
-        self.d.arc([self._p(x - r, y - r), self._p(x + r, y + r)], a0, a1, fill=col, width=max(1, int(w * SS)))
+        self.d.arc([self._p(x - r, y - r), self._p(x + r, y + r)], a0, a1, fill=self.c(col), width=max(1, int(w * SS)))
 
-    def text(self, x, y, txt, size, col=WHITE, kind="main", reveal=1.0, anchor="mm"):
+    def text(self, x, y, txt, size, col=WHITE, kind="main", reveal=1.0, anchor="mm", stroke=0.0, stroke_col=None):
         """Texte centré en (x, y) ; reveal < 1 l'écrit de gauche à droite (sans bouger sa position finale)."""
         if not txt or reveal <= 0:
             return
+        col = self.c(col)
+        st = {"stroke_width": int(stroke * SS), "stroke_fill": self.c(stroke_col)} if stroke else {}
         f = font(size, kind)
         if reveal >= 1:
-            self.d.text(self._p(x, y), txt, font=f, fill=col, anchor=anchor)
+            self.d.text(self._p(x, y), txt, font=f, fill=col, anchor=anchor, **st)
             return
         n = max(1, round(len(txt) * reveal))
         full = f.getlength(txt) / SS
         x0 = x - full / 2 if anchor == "mm" else x
-        self.d.text(self._p(x0, y), txt[:n], font=f, fill=col, anchor="lm")
+        self.d.text(self._p(x0, y), txt[:n], font=f, fill=col, anchor="lm", **st)
 
     def block(self, x, y, lines, size, col=WHITE, kind="main", reveal=1.0, spacing=1.08):
         """Plusieurs lignes centrées autour de y ; reveal écrit les lignes l'une après l'autre."""
@@ -197,14 +223,6 @@ def figure(pen: Pen, x: float, y: float, s: float = 1.0, expr: str = "neutre", a
     sh_y = hy + hr + 22 * s                      # épaules
     hip_y = y - 205 * s
     lw = 30 * s                                  # épaisseur des membres
-    # jambes
-    pen.line([(x - 26 * s, hip_y), (x - 58 * s, y)], WHITE, lw)
-    pen.line([(x + 26 * s, hip_y), (x + 58 * s, y)], WHITE, lw)
-    # corps plein (forme de haricot, plus large aux épaules)
-    pen.poly([(x - 62 * s, sh_y), (x + 62 * s, sh_y), (x + 50 * s, hip_y + 8 * s), (x - 50 * s, hip_y + 8 * s)], fill=WHITE)
-    pen.circ(x - 40 * s, sh_y + 10 * s, 26 * s, fill=WHITE)
-    pen.circ(x + 40 * s, sh_y + 10 * s, 26 * s, fill=WHITE)
-    pen.rect(x - 52 * s, hip_y - 30 * s, x + 52 * s, hip_y + 18 * s, fill=WHITE, rad=22 * s)
     # bras
     sw = math.sin(t * 6) * 8 * s
     L0, R0 = (x - 55 * s, sh_y + 12 * s), (x + 55 * s, sh_y + 12 * s)
@@ -235,15 +253,27 @@ def figure(pen: Pen, x: float, y: float, s: float = 1.0, expr: str = "neutre", a
             coin_at = b[-1]
         else:
             b = down_r
-    pen.line([L0, *a], WHITE, lw)
-    pen.line([R0, *b], WHITE, lw)
-    for hand in (a[-1], b[-1]):
-        pen.circ(*hand, lw * 0.75, fill=WHITE)
-    if arms == "pouce":
-        tx, ty = b[-1]
-        pen.line([(tx, ty), (tx, ty - 48 * s)], WHITE, lw * 0.7)
-    # tête
-    pen.circ(hx, hy, hr, fill=WHITE)
+    body = BODY if pen.theme == "blanc" else WHITE
+    passes = [(OUTLINE, 9 * s), (body, 0.0)] if pen.theme == "blanc" else [(body, 0.0)]
+    for col, ex in passes:                       # thème blanc : trait noir dessous, corps blanc dessus
+        h = ex / 2
+        pen.line([(x - 26 * s, hip_y), (x - 58 * s, y)], col, lw + ex)
+        pen.line([(x + 26 * s, hip_y), (x + 58 * s, y)], col, lw + ex)
+        pen.poly([(x - 62 * s - h, sh_y - h), (x + 62 * s + h, sh_y - h), (x + 50 * s + h, hip_y + 8 * s + h),
+                  (x - 50 * s - h, hip_y + 8 * s + h)], fill=col)
+        pen.circ(x - 40 * s, sh_y + 10 * s, 26 * s + h, fill=col)
+        pen.circ(x + 40 * s, sh_y + 10 * s, 26 * s + h, fill=col)
+        pen.rect(x - 52 * s - h, hip_y - 30 * s - h, x + 52 * s + h, hip_y + 18 * s + h, fill=col, rad=22 * s + h)
+        pen.line([L0, *a], col, lw + ex)
+        pen.line([R0, *b], col, lw + ex)
+        for hand in (a[-1], b[-1]):
+            pen.circ(*hand, lw * 0.75 + h, fill=col)
+        if arms == "pouce":
+            tx, ty = b[-1]
+            pen.line([(tx, ty), (tx, ty - 48 * s)], col, lw * 0.7 + ex)
+        pen.circ(hx, hy, hr + h, fill=col)
+    if pen.theme == "blanc":                     # le cou et les épaules : on repasse le corps sur les traits
+        pen.circ(hx, hy, hr, fill=body)
     _face(pen, hx, hy, hr, s, expr, t, look)
     if coin_at:
         R = 62 * s
@@ -406,7 +436,7 @@ def arrow(pen: Pen, b: Box, x0, y0, x1, y1, k, col=WHITE, w=10):
     if k > 0.95:
         ang = math.atan2(y1 - y0, x1 - x0)
         tip = b.p(x1, y1)
-        L = b.s(34)
+        L = b.s(max(34, w * 3.4))
         pen.poly([tip, (tip[0] - L * math.cos(ang - 0.45), tip[1] - L * math.sin(ang - 0.45)),
                   (tip[0] - L * math.cos(ang + 0.45), tip[1] - L * math.sin(ang + 0.45))], fill=col)
 
@@ -437,7 +467,10 @@ def rays(pen: Pen, cx: float, cy: float, k: float, n: int = 14, r0: float = 160,
                (cx + rb * math.cos(a - w), cy + rb * math.sin(a - w)),
                (cx + rb * math.cos(a + w), cy + rb * math.sin(a + w)),
                (cx + ra * math.cos(a + w * 0.4), cy + ra * math.sin(a + w * 0.4))]
-        pen.poly(pts, fill=(64, 48, 10) if i % 2 else (40, 31, 8))
+        if pen.theme == "blanc":
+            pen.poly(pts, fill=(255, 236, 170) if i % 2 else (255, 245, 210))
+        else:
+            pen.poly(pts, fill=(64, 48, 10) if i % 2 else (40, 31, 8))
 
 
 def swoosh(pen: Pen, x0: float, x1: float, y: float, k: float, col=GOLD, w: float = 14):
@@ -455,3 +488,175 @@ def rain(pen: Pen, t: float, dens: int = 60):
         sp = 700 + (i * 37) % 400
         y = ((t * sp + i * 173) % (pen.h + 200)) - 100
         pen.line([(x, y), (x - 8, y + 40)], GREY, 4)
+
+
+# ---------- objets du quotidien dessinés (scène « objets ») ----------
+# Chaque objet est dessiné dans un carré unité [-1, 1] x [-1, 1], centré en (cx, cy) virtuels, de côté `size`
+# virtuel ; trait noir épais et aplats de couleur, comme un dessin au feutre. Rien n'est une image externe.
+class _U:
+    def __init__(self, b: Box, cx, cy, size, k=1.0):
+        self.b, self.cx, self.cy, self.r = b, cx, cy, size / 2 * k
+
+    def p(self, x, y):
+        return self.b.p(self.cx + x * self.r, self.cy + y * self.r)
+
+    def s(self, v):
+        return self.b.s(v * self.r)
+
+
+def _rot(pts, ang, ox=0.0, oy=0.0):
+    c, s = math.cos(ang), math.sin(ang)
+    return [(ox + (x - ox) * c - (y - oy) * s, oy + (x - ox) * s + (y - oy) * c) for x, y in pts]
+
+
+def _box(u: _U, x0, y0, x1, y1, ang=0.0):
+    return [u.p(*q) for q in _rot([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], ang, (x0 + x1) / 2, (y0 + y1) / 2)]
+
+
+def _o_maison(pen, u, ow):
+    pen.rect(*u.p(0.42, -0.78), *u.p(0.58, -0.3), fill=(150, 70, 55), out=OUTLINE, w=ow)          # cheminée
+    pen.rect(*u.p(-0.72, -0.15), *u.p(0.72, 0.85), fill=(250, 226, 185), out=OUTLINE, w=ow)        # murs
+    pen.poly([u.p(-0.92, -0.08), u.p(0, -0.85), u.p(0.92, -0.08)], fill=(200, 64, 52), out=OUTLINE, w=ow)
+    pen.rect(*u.p(-0.16, 0.3), *u.p(0.16, 0.85), fill=(130, 85, 50), out=OUTLINE, w=ow)            # porte
+    for x in (-0.48, 0.48):
+        pen.rect(*u.p(x - 0.17, 0.1), *u.p(x + 0.17, 0.42), fill=(160, 210, 245), out=OUTLINE, w=ow * 0.8)
+    pen.ell(*u.p(-1.0, 0.62), *u.p(-0.6, 0.92), fill=(80, 160, 70), out=OUTLINE, w=ow * 0.8)       # buisson
+    pen.ell(*u.p(0.62, 0.6), *u.p(1.0, 0.92), fill=(80, 160, 70), out=OUTLINE, w=ow * 0.8)
+
+
+def _o_voiture(pen, u, ow):
+    blue = (70, 110, 215)
+    pen.poly([u.p(-0.52, -0.05), u.p(-0.3, -0.5), u.p(0.38, -0.5), u.p(0.6, -0.05)], fill=blue, out=OUTLINE, w=ow)
+    pen.poly([u.p(-0.4, -0.08), u.p(-0.25, -0.4), u.p(0.02, -0.4), u.p(0.02, -0.08)], fill=(185, 220, 250))
+    pen.poly([u.p(0.1, -0.08), u.p(0.1, -0.4), u.p(0.33, -0.4), u.p(0.48, -0.08)], fill=(185, 220, 250))
+    pen.rect(*u.p(-0.95, -0.08), *u.p(0.95, 0.42), fill=blue, out=OUTLINE, w=ow, rad=u.s(0.16))
+    pen.rect(*u.p(0.78, 0.02), *u.p(0.93, 0.14), fill=(255, 230, 120))                            # phare
+    for x in (-0.52, 0.52):
+        pen.circ(*u.p(x, 0.44), u.s(0.22), fill=(35, 35, 40), out=OUTLINE, w=ow)
+        pen.circ(*u.p(x, 0.44), u.s(0.09), fill=(190, 190, 195))
+
+
+def _o_courses(pen, u, ow):
+    pen.poly([u.p(0.05, -0.2), u.p(0.38, -0.95), u.p(0.55, -0.88), u.p(0.25, -0.15)], fill=(225, 170, 90),
+             out=OUTLINE, w=ow * 0.8)                                                            # baguette
+    pen.poly([u.p(-0.45, -0.2), u.p(-0.32, -0.75), u.p(-0.18, -0.2)], fill=(240, 130, 40), out=OUTLINE, w=ow * 0.8)
+    for x, y in ((-0.05, -0.35), (-0.25, -0.42), (0.12, -0.3)):
+        pen.circ(*u.p(x, y), u.s(0.16), fill=(70, 160, 70), out=OUTLINE, w=ow * 0.7)            # salade
+    pen.poly([u.p(-0.62, -0.22), u.p(0.62, -0.22), u.p(0.72, 0.9), u.p(-0.72, 0.9)], fill=(205, 160, 105),
+             out=OUTLINE, w=ow)
+    pen.line([u.p(-0.4, 0.0), u.p(-0.38, 0.7)], (160, 115, 70), u.s(0.03))
+
+
+def _o_essence(pen, u, ow):
+    pen.rect(*u.p(-0.6, -0.8), *u.p(0.25, 0.9), fill=(220, 55, 50), out=OUTLINE, w=ow, rad=u.s(0.1))
+    pen.rect(*u.p(-0.45, -0.62), *u.p(0.1, -0.2), fill=(235, 245, 250), out=OUTLINE, w=ow * 0.7)
+    pen.text(*u.p(-0.17, -0.41), "€", u.s(0.35), (220, 55, 50), "titre")
+    pen.line([u.p(0.25, -0.35), u.p(0.62, -0.2), u.p(0.66, 0.45)], OUTLINE, u.s(0.07))           # tuyau
+    pen.poly(_box(u, 0.55, 0.4, 0.8, 0.72, 0.2), fill=(60, 60, 65), out=OUTLINE, w=ow * 0.7)
+    pen.rect(*u.p(-0.75, 0.82), *u.p(0.4, 0.98), fill=(90, 90, 95), out=OUTLINE, w=ow * 0.7)
+
+
+def _o_billets(pen, u, ow):
+    for ang, dx, dy in ((-0.25, -0.12, 0.12), (0.15, 0.1, -0.1)):
+        pen.poly(_box(u, -0.85 + dx, -0.42 + dy, 0.85 + dx, 0.42 + dy, ang), fill=(120, 190, 100), out=OUTLINE, w=ow)
+        c = (dx, dy)
+        pen.circ(*u.p(*c), u.s(0.24), fill=(170, 225, 150), out=OUTLINE, w=ow * 0.6)
+        pen.text(*u.p(c[0], c[1] + 0.02), "€", u.s(0.34), (40, 110, 40), "titre")
+
+
+def _o_factures(pen, u, ow):
+    for ang, dx in ((-0.22, -0.25), (0.0, 0.0), (0.2, 0.25)):
+        pen.poly(_box(u, -0.5 + dx, -0.8, 0.5 + dx, 0.8, ang), fill=(252, 252, 250), out=OUTLINE, w=ow)
+    for i in range(5):
+        y = -0.5 + i * 0.25
+        pts = _rot([(0.0 + 0.25 - 0.35, y), (0.25 + 0.3 - (0.25 if i == 4 else 0), y)], 0.2, 0.25, 0.0)
+        pen.line([u.p(*q) for q in pts], (120, 120, 125), u.s(0.05))
+    pen.text(*u.p(0.42, 0.52), "€", u.s(0.3), (220, 55, 50), "titre")
+
+
+def _o_ordi(pen, u, ow):
+    pen.rect(*u.p(-0.85, -0.75), *u.p(0.85, 0.35), fill=(30, 30, 35), out=OUTLINE, w=ow, rad=u.s(0.06))
+    pen.rect(*u.p(-0.74, -0.65), *u.p(0.74, 0.25), fill=(30, 50, 90))
+    pts = [(-0.68 + i * 0.12, 0.1 - 0.55 * (i / 11) + 0.12 * math.sin(i * 1.7)) for i in range(12)]
+    pen.line([u.p(*q) for q in pts], (90, 220, 255), u.s(0.05))
+    pen.rect(*u.p(-0.12, 0.35), *u.p(0.12, 0.6), fill=(60, 60, 65), out=OUTLINE, w=ow * 0.7)
+    pen.poly([u.p(-0.75, 0.68), u.p(0.75, 0.68), u.p(0.9, 0.92), u.p(-0.9, 0.92)], fill=(60, 60, 65), out=OUTLINE, w=ow * 0.7)
+
+
+def _o_tirelire(pen, u, ow):
+    pink, dark = (245, 160, 185), (200, 95, 130)
+    for x in (-0.45, -0.15, 0.25, 0.5):
+        pen.rect(*u.p(x - 0.1, 0.35), *u.p(x + 0.1, 0.8), fill=pink, out=OUTLINE, w=ow * 0.8)
+    pen.ell(*u.p(-0.85, -0.5), *u.p(0.85, 0.6), fill=pink, out=OUTLINE, w=ow)
+    pen.poly([u.p(-0.45, -0.38), u.p(-0.3, -0.78), u.p(-0.1, -0.45)], fill=pink, out=OUTLINE, w=ow * 0.8)
+    pen.ell(*u.p(-1.0, -0.12), *u.p(-0.7, 0.22), fill=dark, out=OUTLINE, w=ow * 0.8)
+    pen.circ(*u.p(-0.5, -0.12), u.s(0.06), fill=OUTLINE)
+    pen.rect(*u.p(-0.12, -0.5), *u.p(0.28, -0.42), fill=OUTLINE)
+    coin_y = -0.95
+    pen.circ(*u.p(0.08, coin_y), u.s(0.2), fill=GOLD, out=GOLD_DARK, w=ow * 0.6)
+
+
+def _o_cafe(pen, u, ow):
+    for x in (-0.25, 0.0, 0.25):
+        pen.line([u.p(x, -0.85), u.p(x + 0.08, -0.65), u.p(x, -0.45)], (150, 150, 155), u.s(0.05))
+    pen.arc(*u.p(0.55, 0.1), u.s(0.25), 270, 450, OUTLINE, u.s(0.09))
+    pen.poly([u.p(-0.6, -0.3), u.p(0.6, -0.3), u.p(0.45, 0.7), u.p(-0.45, 0.7)], fill=(250, 250, 248), out=OUTLINE, w=ow)
+    pen.rect(*u.p(-0.58, -0.3), *u.p(0.58, -0.18), fill=(110, 70, 40))
+    pen.ell(*u.p(-0.85, 0.65), *u.p(0.85, 0.9), fill=(235, 235, 232), out=OUTLINE, w=ow * 0.8)
+
+
+def _o_salaire(pen, u, ow):
+    pen.rect(*u.p(-0.9, -0.55), *u.p(0.9, 0.6), fill=(250, 240, 215), out=OUTLINE, w=ow)
+    pen.line([u.p(-0.88, -0.52), u.p(0, 0.1), u.p(0.88, -0.52)], OUTLINE, ow)
+    pen.circ(*u.p(0, 0.12), u.s(0.2), fill=(220, 55, 50), out=OUTLINE, w=ow * 0.6)
+    pen.text(*u.p(0, 0.13), "€", u.s(0.28), (255, 255, 255), "titre")
+
+
+def _o_telephone(pen, u, ow):
+    pen.rect(*u.p(-0.45, -0.9), *u.p(0.45, 0.9), fill=(35, 35, 40), out=OUTLINE, w=ow, rad=u.s(0.15))
+    pen.rect(*u.p(-0.36, -0.75), *u.p(0.36, 0.72), fill=(80, 140, 230), rad=u.s(0.06))
+    pen.rect(*u.p(-0.25, -0.55), *u.p(0.25, -0.3), fill=(255, 255, 255), rad=u.s(0.05))
+    pen.text(*u.p(0, -0.43), "-€", u.s(0.2), (220, 55, 50), "titre")
+
+
+def _o_baril(pen, u, ow):
+    pen.ell(*u.p(-0.9, 0.62), *u.p(0.6, 0.95), fill=(20, 20, 22))                                 # flaque
+    pen.rect(*u.p(-0.5, -0.65), *u.p(0.5, 0.75), fill=(45, 45, 50), out=OUTLINE, w=ow)
+    for y in (-0.25, 0.3):
+        pen.line([u.p(-0.5, y), u.p(0.5, y)], (90, 90, 95), u.s(0.06))
+    pen.ell(*u.p(-0.5, -0.8), *u.p(0.5, -0.5), fill=(70, 70, 75), out=OUTLINE, w=ow)
+    pen.poly([u.p(0, -0.12), u.p(0.17, 0.05), u.p(0, 0.22), u.p(-0.17, 0.05)], fill=(250, 200, 40), out=OUTLINE, w=ow * 0.5)
+
+
+OBJETS = {"maison": _o_maison, "voiture": _o_voiture, "courses": _o_courses, "essence": _o_essence,
+          "billets": _o_billets, "factures": _o_factures, "ordi": _o_ordi, "tirelire": _o_tirelire,
+          "cafe": _o_cafe, "salaire": _o_salaire, "telephone": _o_telephone, "baril": _o_baril}
+
+
+def objet(pen: Pen, b: Box, name: str, cx, cy, size, k=1.0, prix=None):
+    """Objet `name` qui apparaît en rebondissant (k : 0 -> 1) ; `prix` : étiquette jaune (« €€€ ») accrochée."""
+    if k <= 0:
+        return
+    u = _U(b, cx, cy, size, back(k))
+    ow = max(2.0, b.s(size * 0.022))
+    OBJETS[name](pen, u, ow)
+    if prix and k > 0.6:
+        tag = _box(u, 0.4, 0.42, 1.12, 0.84, -0.5)
+        pen.poly(tag, fill=(255, 214, 60), out=OUTLINE, w=ow * 0.7)
+        pen.circ(*u.p(0.55, 0.42), u.s(0.04), fill=OUTLINE)
+        pen.text(*u.p(0.76, 0.62), prix, u.s(0.26 if len(prix) <= 3 else 0.17), (215, 45, 45), "titre")
+
+
+def fleches(pen: Pen, b: Box, cx, base, k, n=5, sens="haut", col=RED, h=330, gap=58):
+    """Faisceau de flèches qui poussent l'une après l'autre (les prix qui montent, ou qui descendent)."""
+    heights = [0.62, 1.0, 0.78, 0.92, 0.5, 0.85, 0.7][:n]
+    x0 = cx - gap * (n - 1) / 2
+    for i, hh in enumerate(heights):
+        ki = ease((k - i * 0.12) / 0.5)
+        if ki <= 0:
+            continue
+        x = x0 + i * gap
+        if sens == "haut":
+            arrow(pen, b, x, base, x, base - h * hh, ki, col, 14)
+        else:
+            arrow(pen, b, x, base - h * hh, x, base, ki, col, 14)

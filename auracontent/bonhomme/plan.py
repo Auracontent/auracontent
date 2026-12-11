@@ -16,7 +16,7 @@ from . import draw as D
 if TYPE_CHECKING:
     from pathlib import Path
 
-SCENE_TYPES = ("accroche", "compteur", "notifications", "choix", "repartition", "liste", "fin")
+SCENE_TYPES = ("accroche", "compteur", "notifications", "choix", "repartition", "liste", "objets", "fin")
 FORMATS = ("vertical", "paysage")
 # mots prononcés : Short de 40 à 65 s ; vidéo longue de 3 à 12 min
 WORDS = {"vertical": (90, 165), "paysage": (400, 1700)}
@@ -39,6 +39,8 @@ def check(plan: dict) -> list[str]:
     fmt = plan.get("format", "vertical")
     if fmt not in FORMATS:
         return [f"format {fmt!r} inconnu ({', '.join(FORMATS)})"]
+    if plan.get("theme", "noir") not in D.THEMES:
+        errs.append(f"theme {plan.get('theme')!r} inconnu ({', '.join(D.THEMES)})")
     sources = plan.get("sources") or {}
     for k, s in sources.items():
         if not isinstance(s, dict) or not str(s.get("url", "")).startswith("http") or not s.get("name"):
@@ -107,6 +109,16 @@ def check(plan: dict) -> list[str]:
                 errs.append(f"scène {j} (liste) : 1 à 3 cartes")
             if sc.get("at") and len(sc["at"]) != len(items):
                 errs.append(f"scène {j} (liste) : autant de « at » que de cartes")
+        if typ == "objets":
+            items = sc.get("items") or []
+            if not 1 <= len(items) <= 6:
+                errs.append(f"scène {j} (objets) : 1 à 6 objets")
+            for it in items:
+                if it.get("objet") not in D.OBJETS:
+                    errs.append(f"scène {j} (objets) : objet {it.get('objet')!r} inconnu ({', '.join(D.OBJETS)})")
+            fl = sc.get("fleches")
+            if fl and fl.get("sens", "haut") not in ("haut", "bas"):
+                errs.append(f"scène {j} (objets) : fleches.sens vaut « haut » ou « bas »")
         if typ == "fin" and not sc.get("next"):
             errs.append(f"scène {j} (fin) : « next » (le sujet du prochain épisode) manquant")
         if len(sc.get("title", "")) > 60:
@@ -150,6 +162,10 @@ def check_refs(plan: dict, tl) -> list[str]:
             ref(j, f"{side}.at", (sc.get(side) or {}).get("at"))
         for p in sc.get("parts") or []:
             ref(j, "parts.at", p.get("at"))
+        for it in sc.get("items") or []:
+            if isinstance(it, dict):
+                ref(j, "items.at", it.get("at"))
+        ref(j, "fleches.at", (sc.get("fleches") or {}).get("at"))
         for r in (sc.get("bonhomme") or {}).get("reactions", []):
             ref(j, "reactions.at", r.get("at"))
     return errs

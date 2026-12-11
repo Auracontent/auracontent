@@ -162,3 +162,15 @@ Après `voice` puis `stills`, lis `stills.jpg` (temps dans `stills_times.json`),
 - `"title"` : 70 caractères au plus, franc et direct (« Pourquoi t'es toujours à découvert (expliqué par un bonhomme) »).
 - `"caption"` : 1 ou 2 phrases, puis 4 à 6 hashtags (`#finance #argent` + le sujet). Les sources, la mention
   « pas un conseil » et `#lefricenclair` sont ajoutées à l'upload.
+
+## 8. Variante « fond blanc » (objets dessinés, sous-titres mot à mot)
+
+Deux champs du plan, l'un sans l'autre possible :
+- `"theme": "blanc"` : fond blanc, encre noire, bonhomme blanc cerné de noir (défaut : `"noir"`).
+- `"sous_titres": true` : la voix s'affiche par groupes de 1 à 3 mots sous l'image ; le bonhomme rapetisse pour leur laisser la place.
+
+Scène `objets` : `items` (1 à 6) {`objet`, `at`, `prix` (`true` = « €€€ », ou un texte court comme « +6,8 % »), `pos` [x, y] et
+`taille` dans le cadre 1000 x 560, `label`}, `fleches` {`at`, `n`, `sens` (`haut` / `bas`), `pos`, `hauteur`, `couleur`},
+`chiffre` (+ `chiffre_at`, `chiffre_pos`). Objets : maison, voiture, courses, essence, billets, factures, ordi, tirelire,
+cafe, salaire, telephone, baril. `"bonhomme": {"cache": true}` laisse toute la place aux objets.
+`compteur` accepte `decimals` (« 5,2 % »). Essai : `episodes/bonhomme_essais/inflation-style-casual/`.

@@ -31,12 +31,14 @@ LAYOUTS = {
         "fig_x": {"gauche": 300, "centre": 495, "droite": 690}, "fig_default": "centre",
         "title_y": 278, "title_size": 86, "title_w": 860, "title_lines": 2, "title2_y": 418, "title2_size": 64,
         "hook_size": 150, "hook_y": 330, "focus": (495, 800), "look": 0.0,
+        "cap_y": 1000, "cap_x": 495, "cap_size": 92, "cap_w": 860, "fig_s_cap": 0.8,
     },
     "paysage": {
         "size": (1920, 1080), "props": (820, 230, 1870, 1010), "fig_y": 1045, "fig_s": 1.31,
         "fig_x": {"gauche": 400, "centre": 400, "droite": 400}, "fig_default": "gauche",
         "title_y": 100, "title_size": 80, "title_w": 1780, "title_lines": 1, "title2_y": 188, "title2_size": 64,
         "hook_size": 170, "hook_y": 150, "focus": (960, 520), "look": 0.7,
+        "cap_y": 1000, "cap_x": 1345, "cap_size": 80, "cap_w": 1000, "fig_s_cap": 1.31,
     },
 }
 DISCLAIMER = "Contenu pédagogique, pas un conseil en investissement."
@@ -44,7 +46,7 @@ BRAND = ("LE FRIC", "EN CLAIR")
 TAGLINE = "L'argent, sans langue de bois."
 DEFAULT_POSE = {"accroche": ("choc", "tete"), "compteur": ("content", "bas"), "notifications": ("stresse", "bas"),
                 "choix": ("pense", "menton"), "repartition": ("content", "montre"), "liste": ("content", "montre"),
-                "fin": ("malin", "piece")}
+                "fin": ("malin", "piece"), "objets": ("pense", "bas")}
 
 
 class Renderer:
@@ -54,6 +56,13 @@ class Renderer:
         self.L = LAYOUTS[self.fmt]
         self.W, self.H = self.L["size"]
         self.box = D.Box(self.L["props"])
+        self.theme = tl.plan.get("theme", "noir")
+        # sous-titres mot à mot (1 à 3 mots, au rythme de la voix), sous l'image : le bonhomme rapetisse pour leur
+        # laisser la place
+        self.captions = bool(tl.plan.get("sous_titres"))
+        if self.captions:
+            from auracontent.archive.timeline import caption_chunks
+            self.chunks = caption_chunks(tl.words, max_words=3, max_chars=22)
         self.scenes = []
         raw = tl.plan["scenes"]
         for i, sc in enumerate(raw):
@@ -76,7 +85,7 @@ class Renderer:
     def frame(self, fi: int) -> np.ndarray:
         t = fi / 30.0
         sc = self.scene_at(t)
-        pen = D.Pen(self.W, self.H)
+        pen = D.Pen(self.W, self.H, self.theme)
         u = t - sc["t0"]
         if sc["type"] == "accroche":
             hx, hy = self.W / 2, self.L["hook_y"] + 40
@@ -89,7 +98,32 @@ class Renderer:
         self._figure(pen, sc, t)
         z, dx, dy = self.camera(sc, t)
         fx, fy = self.L["focus"]
-        return np.asarray(pen.image(z, fx, fy, dx, dy))
+        im = pen.image(z, fx, fy, dx, dy)
+        if self.captions and sc["type"] != "fin":
+            self._caption(im, t)
+        return np.asarray(im)
+
+    # ---------- sous-titres mot à mot (posés après la caméra : ils ne tremblent pas) ----------
+    def _caption(self, im, t: float):
+        cur = None
+        for c in self.chunks:
+            if c[0] <= t < c[1]:
+                cur = c
+        if not cur:
+            return
+        from PIL import ImageDraw
+        txt = " ".join(w for _a, _b, w in cur[2]).replace("\u202f", " ")
+        L = self.L
+        size, lines = D.fit(txt, L["cap_size"], L["cap_w"], 2, "petit", min_size=40)
+        k = 1 + 0.12 * (1 - D.ease((t - cur[0]) / 0.12))          # petit « pop » à chaque groupe de mots
+        f = D.font(size * k / D.SS, "petit")
+        ink = D.INK if self.theme == "blanc" else D.WHITE
+        halo = D.PAPER if self.theme == "blanc" else D.BLACK
+        d = ImageDraw.Draw(im)
+        lh = size * 1.05
+        y0 = L["cap_y"] - lh * (len(lines) - 1) / 2
+        for i, ln in enumerate(lines):
+            d.text((L["cap_x"], y0 + i * lh), ln, font=f, fill=ink, anchor="mm", stroke_width=7, stroke_fill=halo)
 
     # ---------- caméra : coup de zoom à chaque scène, sur les chocs, et tremblement ----------
     def camera(self, sc: dict, t: float) -> tuple[float, float, float]:
@@ -140,7 +174,8 @@ class Renderer:
         last = D.color(sc.get("title_color"), D.GOLD)
         for i, ln in enumerate(lines):
             col = last if i == len(lines) - 1 else D.WHITE
-            pen.text(self.W / 2, y0 + i * lh, ln, size, col, "titre")
+            st = {"stroke": 5, "stroke_col": D.OUTLINE} if self.theme == "blanc" and col == D.GOLD else {}
+            pen.text(self.W / 2, y0 + i * lh, ln, size, col, "titre", **st)
         w = D.font(size, "titre").getlength(lines[-1]) / D.SS
         D.swoosh(pen, self.W / 2 - w / 2, self.W / 2 + w / 2, y0 + (len(lines) - 1) * lh + size * 0.62,
                  D.ease((t - sc["t0"] - 0.25) / 0.35), D.RED, size * 0.09)
@@ -160,7 +195,8 @@ class Renderer:
                     hop = abs(math.sin((t - ra) * 7)) * 45 * (1 - (t - ra) / 0.9)
         L = self.L
         pos = bh.get("pos", L["fig_default"])
-        D.figure(pen, L["fig_x"].get(pos, L["fig_x"][L["fig_default"]]), L["fig_y"], L["fig_s"], expr, arms, t,
+        fs = L["fig_s_cap"] if self.captions else L["fig_s"]
+        D.figure(pen, L["fig_x"].get(pos, L["fig_x"][L["fig_default"]]), L["fig_y"], fs, expr, arms, t,
                  hop=hop, look=L["look"])
 
     # ---------- scènes (coordonnées virtuelles 1000 x 560) ----------
@@ -186,7 +222,9 @@ class Renderer:
         k = D.ease((t - c0) / float(sc.get("count_seconds", 1.8)))
         start, end = float(sc.get("start", 0)), float(sc["value"])
         val = start + (end - start) * k
-        txt = sc.get("format", "{n} €").replace("{n}", f"{round(val):,}".replace(",", NNBSP))
+        dec = int(sc.get("decimals", 0))
+        num = f"{val:,.{dec}f}".replace(",", NNBSP).replace(".", ",")
+        txt = sc.get("format", "{n} €").replace("{n}", num)
         col = D.color(sc.get("color"), D.GOLD if end >= start else D.RED)
         size, lines = D.fit(txt, b.s(170), b.s(960), 1, "titre")
         pen.text(*b.p(500, 115), lines[0], size, col, "titre")
@@ -231,21 +269,22 @@ class Renderer:
         brain = sc.get("cerveau", True)
         if brain:
             D.brain_bubble(pen, b, 170, 250, D.back((t - sc["t0"] - 0.3) / 0.6))
-        xs = (510, 830) if brain else (300, 700)
+        xs = (510, 830) if brain else (270, 730)
+        bw, bh = (290, 220) if brain else (420, 270)
         for side, x, a_def, col_def in (("left", xs[0], 1.0, "vert"), ("right", xs[1], 2.4, "gris")):
             o = sc[side]
             a = D.back((t - self.at(sc, o.get("at"), a_def)) / 0.5)
-            D.value_box(pen, b, x, 260, 290, 220, o.get("label", ""), o.get("value", ""), D.color(o.get("couleur"), D.color(col_def)), a)
+            D.value_box(pen, b, x, 260, bw, bh, o.get("label", ""), o.get("value", ""), D.color(o.get("couleur"), D.color(col_def)), a)
         if "pick" in sc:
             p0 = self.at(sc, sc.get("pick_at"), 4.0)
             k = D.ease((t - p0) / 0.6)
             x = xs[int(sc["pick"])]
             if brain and int(sc["pick"]) == 0:
                 D.arrow(pen, b, 330, 260, 360, 260, k, D.RED)
-            pen.arc(*b.p(x, 260), b.s(175), 0, 360 * k, D.RED, b.s(9))
+            pen.arc(*b.p(x, 260), b.s(175 if brain else 240), 0, 360 * k, D.RED, b.s(9))
             if sc.get("pick_label"):
                 size, lines = D.fit(sc["pick_label"], b.s(54), b.s(600), 1, min_size=10)
-                pen.text(*b.p(x, 485), lines[0], size, D.RED, reveal=(t - p0 - 0.6) / 0.8)
+                pen.text(*b.p(x, 485 if brain else 540), lines[0], size, D.RED, reveal=(t - p0 - 0.6) / 0.8)
 
     def _repartition(self, pen, sc, t, u):
         b = self.box
@@ -285,6 +324,46 @@ class Renderer:
                 pen.text(*b.p(90, y), str(i + 1), b.s(54), D.BLACK)
                 size, lines = D.fit(it, b.s(48), b.s(780), 2, min_size=10)
                 pen.block(*b.p(555, y), lines, size, D.WHITE)
+
+    # positions par défaut (cadre 1000 x 560) selon le nombre d'objets ; les flèches occupent le centre
+    SLOTS = {1: [(500, 280)], 2: [(240, 280), (760, 280)], 3: [(190, 130), (810, 130), (500, 420)],
+             4: [(185, 120), (815, 120), (185, 430), (815, 430)],
+             5: [(185, 120), (815, 120), (185, 430), (815, 430), (500, 60)],
+             6: [(170, 130), (500, 130), (830, 130), (170, 430), (500, 430), (830, 430)]}
+
+    def _objets(self, pen, sc, t, u):
+        b = self.box
+        items = sc.get("items") or []
+        n = len(items)
+        fl = sc.get("fleches")
+        slots = self.SLOTS.get(n, self.SLOTS[6])
+        size_def = {1: 440, 2: 400}.get(n, 330)
+        for i, it in enumerate(items):
+            x, y = it.get("pos") or slots[min(i, len(slots) - 1)]
+            a0 = self.at(sc, it.get("at"), 0.3 + 0.5 * i)
+            k = D.clamp((t - a0) / 0.4)
+            bob = math.sin(t * 2.2 + i) * 4                       # l'objet respire un peu
+            D.objet(pen, b, it["objet"], x, y + bob, float(it.get("taille", size_def)), k,
+                    "€€€" if it.get("prix") is True else it.get("prix"))
+            if it.get("label") and k >= 1:
+                size, lines = D.fit(it["label"], b.s(46), b.s(300), 1, "petit", min_size=10)
+                pen.text(*b.p(x, y + float(it.get("taille", size_def)) * 0.6), lines[0], size, D.WHITE, "petit",
+                         reveal=(t - a0 - 0.4) / 0.4)
+        if fl:
+            a0 = self.at(sc, fl.get("at"), 0.5)
+            k = D.clamp((t - a0) / 1.0)
+            cx, base = fl.get("pos", (500, 470 if n != 1 else 520))
+            D.fleches(pen, b, cx, base, k, int(fl.get("n", 5)), fl.get("sens", "haut"),
+                      D.color(fl.get("couleur"), D.RED), float(fl.get("hauteur", 340)))
+        if sc.get("chiffre"):
+            c0 = self.at(sc, sc.get("chiffre_at"), 0.6)
+            if t >= c0:
+                kk = D.clamp((t - c0) / 0.18)
+                size, lines = D.fit(sc["chiffre"], b.s(190), b.s(600), 1, "titre", min_size=20)
+                size *= 1 + 0.4 * (1 - D.ease(kk))
+                st = {"stroke": 5, "stroke_col": D.OUTLINE} if self.theme == "blanc" else {}
+                pen.text(*b.p(*sc.get("chiffre_pos", (500, 280))), lines[0], size,
+                         D.color(sc.get("chiffre_color"), D.RED), "titre", **st)
 
     def _fin(self, pen, sc, t, u):
         b = self.box
