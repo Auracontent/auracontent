@@ -1,0 +1,86 @@
+{
+ "duration": 45.91,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 2.3,
+   "text": "Tu continues des trucs juste parce que t'as payé."
+  },
+  {
+   "t0": 2.8,
+   "t1": 5.2,
+   "text": "Des chercheurs ont imaginé un week-end au ski."
+  },
+  {
+   "t0": 5.5,
+   "t1": 9.51,
+   "text": "Tu paies 100 $ un voyage, puis 50 $ un autre, plus sympa."
+  },
+  {
+   "t0": 9.81,
+   "t1": 12.46,
+   "text": "Les deux tombent le même week-end, sans remboursement."
+  },
+  {
+   "t0": 12.76,
+   "t1": 14.61,
+   "text": "Logique : tu pars au plus sympa."
+  },
+  {
+   "t0": 15.01,
+   "t1": 17.79,
+   "text": "Pourtant, beaucoup ont gardé celui payé 100 $."
+  },
+  {
+   "t0": 18.39,
+   "t1": 20.27,
+   "text": "Le problème, ce n'est pas le prix."
+  },
+  {
+   "t0": 20.57,
+   "t1": 21.95,
+   "text": "C'est l'argent déjà parti."
+  },
+  {
+   "t0": 22.45,
+   "t1": 25.18,
+   "text": "Les chercheurs appellent ça le biais des coûts irrécupérables."
+  },
+  {
+   "t0": 25.48,
+   "t1": 28.26,
+   "text": "Lâcher, ça donne l'impression d'avoir tout perdu."
+  },
+  {
+   "t0": 28.66,
+   "t1": 30.53,
+   "text": "Alors tu finis le film qui t'ennuie."
+  },
+  {
+   "t0": 30.83,
+   "t1": 32.87,
+   "text": "Ou tu gardes l'abonnement que tu n'ouvres plus."
+  },
+  {
+   "t0": 33.37,
+   "t1": 35.8,
+   "text": "Alors l'astuce, c'est de poser une question."
+  },
+  {
+   "t0": 36.1,
+   "t1": 38.99,
+   "text": "Si c'était gratuit aujourd'hui, est-ce que je continuerais ?"
+  },
+  {
+   "t0": 39.29,
+   "t1": 42.42,
+   "text": "Si non, tu arrêtes : l'argent est parti de toute façon."
+  },
+  {
+   "t0": 43.02,
+   "t1": 45.91,
+   "text": "La suite : pourquoi perdre fait plus mal que gagner."
+  }
+ ],
+ "source": "edge"
+}

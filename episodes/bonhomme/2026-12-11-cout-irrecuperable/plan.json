@@ -1,0 +1,217 @@
+{
+ "slug": "cout-irrecuperable",
+ "format": "vertical",
+ "suite_de": "2026-12-10-effet-dotation",
+ "title": "Pourquoi tu continues ce que t'as déjà payé (par un bonhomme)",
+ "caption": "Un film nul, un abonnement inutile : tu continues parce que t'as déjà payé ? C'est le biais des coûts irrécupérables. #finance #argent #budget #psychologie #abonnements",
+ "mood": "calme",
+ "sources": {
+  "arkes": {
+   "name": "Arkes & Blumer, « The Psychology of Sunk Cost » (Organizational Behavior and Human Decision Processes, 1985) : voyage au ski à 100 $ et à 50 $ le même week-end ; beaucoup gardent le plus cher",
+   "url": "https://cognition.aau.at/bg/BA/Arkes%20%26%20Blumer%201985.pdf"
+  },
+  "decisionlab": {
+   "name": "The Decision Lab, « L'erreur des coûts irrécupérables » : tendance à poursuivre une entreprise parce qu'on y a déjà investi, en partie due à l'aversion pour les pertes",
+   "url": "https://thedecisionlab.com/fr/biases/the-sunk-cost-fallacy"
+  }
+ },
+ "voice": {
+  "name": "fr-FR-RemyMultilingualNeural",
+  "rate": "-6%",
+  "pause": 0.3
+ },
+ "lines": [
+  {
+   "text": "Tu continues des trucs juste parce que t'as payé.",
+   "pause": 0.5
+  },
+  {
+   "text": "Des chercheurs ont imaginé un week-end au ski."
+  },
+  {
+   "text": "Tu paies 100 $ un voyage, puis 50 $ un autre, plus sympa.",
+   "say": "Tu paies cent dollars un voyage, puis cinquante dollars un autre, plus sympa.",
+   "source": "arkes"
+  },
+  {
+   "text": "Les deux tombent le même week-end, sans remboursement."
+  },
+  {
+   "text": "Logique : tu pars au plus sympa.",
+   "pause": 0.4
+  },
+  {
+   "text": "Pourtant, beaucoup ont gardé celui payé 100 $.",
+   "say": "Pourtant, beaucoup ont gardé celui payé cent dollars.",
+   "source": "arkes",
+   "pause": 0.6
+  },
+  {
+   "text": "Le problème, ce n'est pas le prix."
+  },
+  {
+   "text": "C'est l'argent déjà parti.",
+   "pause": 0.5
+  },
+  {
+   "text": "Les chercheurs appellent ça le biais des coûts irrécupérables.",
+   "source": "decisionlab"
+  },
+  {
+   "text": "Lâcher, ça donne l'impression d'avoir tout perdu.",
+   "source": "decisionlab",
+   "pause": 0.4
+  },
+  {
+   "text": "Alors tu finis le film qui t'ennuie."
+  },
+  {
+   "text": "Ou tu gardes l'abonnement que tu n'ouvres plus.",
+   "pause": 0.5
+  },
+  {
+   "text": "Alors l'astuce, c'est de poser une question."
+  },
+  {
+   "text": "Si c'était gratuit aujourd'hui, est-ce que je continuerais ?"
+  },
+  {
+   "text": "Si non, tu arrêtes : l'argent est parti de toute façon.",
+   "pause": 0.6
+  },
+  {
+   "text": "La suite : pourquoi perdre fait plus mal que gagner."
+  }
+ ],
+ "scenes": [
+  {
+   "type": "accroche",
+   "from": 0,
+   "title": "t'as payé, donc tu restes",
+   "sous_titre": "(le biais des coûts irrécupérables)",
+   "sous_titre_at": "L0@0.7",
+   "bonhomme": {
+    "expr": "choc",
+    "arms": "tete"
+   }
+  },
+  {
+   "type": "choix",
+   "from": "L1",
+   "title": "Deux voyages, le même week-end.",
+   "left": {
+    "label": "PAYÉ CHER",
+    "value": "100 $",
+    "at": "w:100@L2",
+    "couleur": "or"
+   },
+   "right": {
+    "label": "PLUS SYMPA",
+    "value": "50 $",
+    "at": "w:50@L2"
+   },
+   "cerveau": false,
+   "pick": 0,
+   "pick_at": "L5@0.5",
+   "pick_label": "beaucoup gardent le cher",
+   "bonhomme": {
+    "expr": "pense",
+    "reactions": [
+     {
+      "at": "L4",
+      "expr": "content",
+      "arms": "montre"
+     },
+     {
+      "at": "L5",
+      "expr": "choc",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "liste",
+   "from": "L6",
+   "title": "Le problème ? L'argent déjà parti.",
+   "title_color": "rouge",
+   "items": [
+    "le biais des coûts irrécupérables",
+    "lâcher = tout perdre"
+   ],
+   "at": [
+    "L8",
+    "L9"
+   ],
+   "bonhomme": {
+    "expr": "stresse",
+    "reactions": [
+     {
+      "at": "L7",
+      "expr": "choc",
+      "hop": true
+     },
+     {
+      "at": "L9",
+      "expr": "triste"
+     }
+    ]
+   }
+  },
+  {
+   "type": "liste",
+   "from": "L10",
+   "title": "Résultat : tu t'accroches.",
+   "title_color": "jaune",
+   "items": [
+    "le film qui t'ennuie",
+    "l'abonnement jamais ouvert"
+   ],
+   "at": [
+    "L10",
+    "L11"
+   ],
+   "bonhomme": {
+    "expr": "triste",
+    "reactions": [
+     {
+      "at": "L11",
+      "expr": "stresse",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "liste",
+   "from": "L12",
+   "title": "L'astuce : si c'était gratuit ?",
+   "title_color": "jaune",
+   "items": [
+    "gratuit aujourd'hui, je continue ?",
+    "non ? j'arrête"
+   ],
+   "at": [
+    "L13",
+    "L14"
+   ],
+   "bonhomme": {
+    "expr": "content",
+    "arms": "montre",
+    "reactions": [
+     {
+      "at": "L14",
+      "expr": "fier",
+      "arms": "piece"
+     }
+    ]
+   }
+  },
+  {
+   "type": "fin",
+   "from": "L15",
+   "kicker": "la suite :",
+   "next": "pourquoi perdre fait plus mal que gagner"
+  }
+ ]
+}
