@@ -52,7 +52,7 @@ on:
         type: boolean
         default: true
       bonhomme_episode:
-        description: "Short « bonhomme » : refaire le rendu d'un épisode existant (ex. 2026-11-26-abonnements-oublies), sans le réécrire"
+        description: "Short « bonhomme » : refaire le rendu d'un épisode existant (ex. 2026-11-26-abonnements-oublies, ou episodes/bonhomme_essais/inflation-style-casual), sans le réécrire"
         required: false
         default: ""
   repository_dispatch:
@@ -479,7 +479,12 @@ jobs:
           claude_args: "--max-turns 200 --allowedTools Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
           prompt: |
             Tu es le réalisateur de « Le Fric en Clair » (ex-Capital Simple), format « expliqué par un bonhomme ». Nous sommes le ${{ steps.ep.outputs.date }}.
-            Lis CLAUDE.md puis docs/finance_bonhomme.md en entier, et le modèle episodes/bonhomme/_exemple/plan.json.
+            Lis CLAUDE.md puis docs/finance_bonhomme.md en entier, et le modèle episodes/bonhomme_essais/inflation-style-casual/plan.json.
+            STYLE OBLIGATOIRE (section 8 de la doc) : "theme": "blanc", "sous_titres": true, voix Gemini dirigée
+            ("engine": "gemini", "name": "Achird", une consigne "style" propre au sujet), ouverture directe sur une scène
+            « objets » (pas de grand titre d'accroche), une image nouvelle toutes les 1 à 3 s, un casting de personnages
+            ("persos") qui change selon ce que dit la voix, des objets avec des yeux, une carte "citation" quand une source
+            le permet. N'utilise plus le style fond noir ni la voix de Rémy.
             Lance d'abord : uv run python -m auracontent.bonhomme.cli episodes/bonhomme suite
             ${{ github.event.inputs.topic != '' && format('Sujet imposé : « {0} ». L''épisode est hors suite : mets "hors_suite": "sujet imposé" et réannonce à la fin la suite promise s''il y en a une (section 1).', github.event.inputs.topic) || 'S''il affiche une suite promise, c''est ton sujet (avec "suite_de") ; sinon choisis le sujet toi-même (section 1).' }}
 
@@ -503,7 +508,7 @@ jobs:
         run: |
           git pull -q --rebase || git pull -q
           if [ -n "$REDO" ]; then
-            E="episodes/bonhomme/${REDO#episodes/bonhomme/}"; E=${E%/}
+            case "$REDO" in episodes/*) E="$REDO" ;; *) E="episodes/bonhomme/$REDO" ;; esac; E=${E%/}   # essai : episodes/bonhomme_essais/...
             [ -f "$E/plan.json" ] || { echo "::error::$E/plan.json introuvable"; exit 1; }
             # nouveau rendu d'un épisode existant : la voix (non versionnée) est refaite à l'identique
             uv run python -m auracontent.bonhomme.cli "$E" voice
@@ -551,6 +556,6 @@ jobs:
         with:
           name: bonhomme-${{ github.run_id }}
           path: |
-            episodes/bonhomme/*/out/*.mp4
-            episodes/bonhomme/*/stills.jpg
+            episodes/bonhomme*/*/out/*.mp4
+            episodes/bonhomme*/*/stills.jpg
           if-no-files-found: warn
