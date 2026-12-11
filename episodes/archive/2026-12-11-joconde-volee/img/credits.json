@@ -1,0 +1,50 @@
+{
+ "exc": {
+  "title": "File:Excelsior - Vincenzo Peruggia - Vol de La Joconde - Mona Lisa.jpg",
+  "author": "Lafitte, Pierre (1872-1938). Directeur de publication",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Excelsior_-_Vincenzo_Peruggia_-_Vol_de_La_Joconde_-_Mona_Lisa.jpg"
+ },
+ "stolen": {
+  "title": "File:Mona Lisa stolen-1911.jpg",
+  "author": "Unknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa_stolen-1911.jpg"
+ },
+ "peruggia": {
+  "title": "File:Vincenzo peruggia.jpg",
+  "author": "Unknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Vincenzo_peruggia.jpg"
+ },
+ "recovered": {
+  "title": "File:Mona Lisa is recovered.jpg",
+  "author": "AnonymousUnknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa_is_recovered.jpg"
+ },
+ "uffizi": {
+  "title": "File:Monalisa uffizi 1913.jpg",
+  "author": "Unknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Monalisa_uffizi_1913.jpg"
+ },
+ "carry": {
+  "title": "File:Two men carry the Mona Lisa back to the Louvre in January 1914.jpg",
+  "author": "AnonymousUnknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Two_men_carry_the_Mona_Lisa_back_to_the_Louvre_in_January_1914.jpg"
+ },
+ "louvre": {
+  "title": "File:Palais du Louvre, ca. 1880–1910.jpg",
+  "author": "Unknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Palais_du_Louvre,_ca._1880%E2%80%931910.jpg"
+ },
+ "mona": {
+  "title": "File:Mona Lisa headcrop.jpg",
+  "author": "Leonardo da Vinci",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa_headcrop.jpg"
+ }
+}

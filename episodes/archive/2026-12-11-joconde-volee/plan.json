@@ -1,0 +1,505 @@
+{
+ "slug": "joconde-volee",
+ "title": "La Joconde est devenue célèbre parce qu'un vitrier l'a volée",
+ "caption": "Il y a 113 ans jour pour jour, le 11 décembre 1913, la Joconde était retrouvée à Florence, deux ans après son vol au Louvre. Avant le voleur, elle n'était pas la star qu'on connaît. Tu savais que c'était un vitrier ? #histoire #joconde #louvre",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Vol_de_La_Joconde",
+  "https://en.wikipedia.org/wiki/Mona_Lisa",
+  "https://commons.wikimedia.org/wiki/File:Excelsior_-_Vincenzo_Peruggia_-_Vol_de_La_Joconde_-_Mona_Lisa.jpg"
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, dry and quietly amused, like telling a heist that became a legend. Brisk through the theft, a held breath before 'Sauf que', warm and wry on the last line.",
+  "tempo": 1.0,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "La Joconde n'était pas une star. Il a fallu la voler.",
+   "pause": 0.5,
+   "direction": "Dry, incredulous, a little amused."
+  },
+  {
+   "text": "Le lundi 21 août 1911, le Louvre est fermé.",
+   "pause": 0.35,
+   "say": "Le lundi vingt et un août mille neuf cent onze, le Louvre est fermé."
+  },
+  {
+   "text": "Un vitrier italien, Vincenzo Peruggia, entre en blouse de travail.",
+   "pause": 0.35
+  },
+  {
+   "text": "Il décroche le tableau, abandonne le cadre dans un escalier, et ressort.",
+   "pause": 0.4
+  },
+  {
+   "text": "Le vol n'est constaté que le lendemain.",
+   "pause": 0.45
+  },
+  {
+   "text": "Le Louvre ferme une semaine. Apollinaire est emprisonné, Picasso interrogé.",
+   "pause": 0.4
+  },
+  {
+   "text": "Les journaux du monde entier ne parlent plus que de ça.",
+   "pause": 0.35
+  },
+  {
+   "text": "Des foules viennent regarder le mur vide.",
+   "pause": 0.5
+  },
+  {
+   "text": "Pendant deux ans, le chef-d'œuvre reste caché dans une chambre de Paris.",
+   "pause": 0.8
+  },
+  {
+   "text": "Sauf que…",
+   "pause": 0.7
+  },
+  {
+   "text": "Le 11 décembre 1913, à Florence, Peruggia le montre au directeur des Offices.",
+   "pause": 0.5,
+   "say": "Le onze décembre mille neuf cent treize, à Florence, Peruggia le montre au directeur des Offices."
+  },
+  {
+   "text": "Il est arrêté. En Italie, on le salue presque en patriote.",
+   "pause": 0.4
+  },
+  {
+   "text": "Le 4 janvier 1914, la Joconde rentre au Louvre.",
+   "pause": 0.45,
+   "say": "Le quatre janvier mille neuf cent quatorze, la Joconde rentre au Louvre."
+  },
+  {
+   "text": "Le voleur lui a offert la gloire.",
+   "pause": 0.5,
+   "direction": "Slow, final, almost a smile."
+  }
+ ],
+ "keywords": [
+  "joconde",
+  "peruggia",
+  "louvre",
+  "vitrier",
+  "apollinaire",
+  "picasso",
+  "florence",
+  "offices",
+  "gloire",
+  "vol"
+ ],
+ "hook": [
+  "ELLE N'ÉTAIT PAS CÉLÈBRE",
+  "IL A FALLU",
+  "LA VOLER"
+ ],
+ "header": "LA JOCONDE · 1911",
+ "end_title": "LE VOL DE LA JOCONDE",
+ "images": {
+  "exc": "File:Excelsior - Vincenzo Peruggia - Vol de La Joconde - Mona Lisa.jpg",
+  "stolen": "File:Mona Lisa stolen-1911.jpg",
+  "peruggia": "File:Vincenzo peruggia.jpg",
+  "recovered": "File:Mona Lisa is recovered.jpg",
+  "carry": "File:Two men carry the Mona Lisa back to the Louvre in January 1914.jpg",
+  "louvre": "File:Palais du Louvre, ca. 1880–1910.jpg",
+  "mona": "File:Mona Lisa headcrop.jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "mona",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.42,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.33,
+     0.5
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -5.5,
+    9.8,
+    41.0,
+    51.3
+   ],
+   "from": "L1",
+   "to": "L2",
+   "names": [
+    {
+     "text": "FRANCE",
+     "lon": 2.5,
+     "lat": 46.5,
+     "size": 64
+    }
+   ],
+   "cam": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.48,
+     0.27,
+     0.3
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 2.34,
+     "lat": 48.86,
+     "label": "PARIS · LE LOUVRE",
+     "at": "w:Louvre@L1"
+    }
+   ]
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "peruggia",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.7
+    ],
+    [
+     1,
+     0.5,
+     0.35,
+     0.55
+    ]
+   ]
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "exc",
+   "keys": [
+    [
+     0,
+     0.14,
+     0.31,
+     0.3
+    ],
+    [
+     1,
+     0.2,
+     0.31,
+     0.28
+    ]
+   ]
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "stolen",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.4,
+     0.42,
+     0.6
+    ]
+   ],
+   "fx": {
+    "gray": 1
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "louvre",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "exc",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.8
+    ],
+    [
+     1,
+     0.5,
+     0.2,
+     0.62
+    ]
+   ]
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "stolen",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.5
+    ]
+   ]
+  },
+  {
+   "from": "L8",
+   "to": "L10",
+   "type": "fog"
+  },
+  {
+   "type": "map",
+   "bbox": [
+    5.0,
+    19.0,
+    36.0,
+    47.5
+   ],
+   "from": "L10",
+   "to": "L10@0.55",
+   "names": [
+    {
+     "text": "ITALIE",
+     "lon": 12.0,
+     "lat": 42.5,
+     "size": 64
+    }
+   ],
+   "cam": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.43,
+     0.4,
+     0.3
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 11.25,
+     "lat": 43.77,
+     "label": "FLORENCE",
+     "at": "w:Florence@L9"
+    }
+   ]
+  },
+  {
+   "from": "L10@0.55",
+   "to": "L11",
+   "image": "recovered",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.62,
+     0.4,
+     0.7
+    ]
+   ]
+  },
+  {
+   "from": "L11",
+   "to": "L12",
+   "image": "peruggia",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.35,
+     0.6
+    ]
+   ],
+   "fx": {
+    "gray": 1
+   }
+  },
+  {
+   "from": "L12",
+   "to": "L13",
+   "image": "carry",
+   "keys": [
+    [
+     0,
+     0.4,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.58,
+     0.5,
+     0.75
+    ]
+   ]
+  },
+  {
+   "from": "L13",
+   "to": "fin",
+   "image": "mona",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.35,
+     0.7
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.45
+    ]
+   ]
+  }
+ ],
+ "stamps": [
+  {
+   "text": "2 ANS",
+   "at": "w:deux@L8",
+   "until": "L9",
+   "size": 130,
+   "y": 900
+  },
+  {
+   "text": "RETROUVÉE",
+   "at": "w:Florence@L10",
+   "until": "L11",
+   "size": 120,
+   "y": 1180
+  }
+ ],
+ "labels": [
+  {
+   "text": "21 AOÛT 1911 · LE LOUVRE",
+   "from": "L1+0.3",
+   "to": "L2-0.2"
+  },
+  {
+   "text": "VINCENZO PERUGGIA",
+   "from": "L2+0.3",
+   "to": "L3-0.2"
+  },
+  {
+   "text": "LE MUR VIDE · 1911",
+   "from": "L7+0.2",
+   "to": "L8-0.2"
+  },
+  {
+   "text": "11 DÉCEMBRE 1913 · FLORENCE",
+   "from": "L10+0.3",
+   "to": "L11-0.2"
+  }
+ ],
+ "flash": [
+  "L9"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L10",
+    "Am",
+    4.5
+   ],
+   [
+    "L10",
+    "L13",
+    "Dm",
+    4.0
+   ],
+   [
+    "L13",
+    "fin",
+    "Dmaj",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L2",
+    "L9",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L7",
+    "L10"
+   ]
+  ],
+  "drone": [
+   [
+    "L9",
+    "L11"
+   ]
+  ],
+  "hits": [
+   [
+    "L10-0.03",
+    0.9
+   ]
+  ]
+ },
+ "anniversaire": "12-11",
+ "grade": "clair"
+}
