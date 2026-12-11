@@ -1,0 +1,55 @@
+{
+ "slug": "perte-vs-gain",
+ "format": "vertical",
+ "suite_de": "2026-12-11-cout-irrecuperable",
+ "title": "Pourquoi perdre fait plus mal que gagner (par un bonhomme)",
+ "caption": "Perdre 100 € pique plus que gagner 100 € ne fait plaisir : c'est l'aversion à la perte, et elle te fait garder des dépenses inutiles. #finance #argent #budget #psychologie #abonnements",
+ "mood": "calme",
+ "sources": {
+  "jel_perte": {
+   "name": "Brown, Imai, Vieider & Camerer, « Meta-analysis of Empirical Estimates of Loss Aversion » (Journal of Economic Literature, 2024) : coefficient moyen d'aversion à la perte de 1,955, intervalle à 95 % [1,820 ; 2,102]",
+   "url": "https://www.aeaweb.org/doi/10.1257/jel.20221698"
+  }
+ },
+ "voice": {"name": "fr-FR-RemyMultilingualNeural", "rate": "-6%", "pause": 0.3},
+ "lines": [
+  {"text": "Perdre de l'argent fait plus mal qu'en gagner.", "pause": 0.5},
+  {"text": "Des économistes ont passé en revue des centaines d'études.", "source": "jel_perte"},
+  {"text": "Leur verdict : une perte pèse environ 2 fois plus qu'un gain.",
+   "say": "Leur verdict : une perte pèse environ deux fois plus qu'un gain.", "source": "jel_perte", "pause": 0.4},
+  {"text": "Imagine : tu perds 100 €.", "say": "Imagine : tu perds cent euros.", "exemple": true},
+  {"text": "Ça pique autant que 200 € gagnés font plaisir.",
+   "say": "Ça pique autant que deux cents euros gagnés font plaisir.", "calc": true, "pause": 0.6},
+  {"text": "Le problème, ce n'est pas la perte."},
+  {"text": "C'est la peur de la perdre.", "pause": 0.5},
+  {"text": "Les économistes appellent ça l'aversion à la perte.", "source": "jel_perte"},
+  {"text": "Résilier ou changer, ça ressemble à une perte."},
+  {"text": "Alors tu gardes un abonnement que tu n'utilises plus.", "pause": 0.4},
+  {"text": "Disons 13 € par mois : ça fait 156 € par an.",
+   "say": "Disons treize euros par mois : ça fait cent cinquante-six euros par an.", "exemple": true, "calc": true, "pause": 0.5},
+  {"text": "Alors l'astuce, c'est de compter ce que rester te coûte."},
+  {"text": "Ne rien changer, c'est aussi perdre de l'argent.", "pause": 0.6},
+  {"text": "La suite : pourquoi tu te compares aux autres et tu dépenses plus."}
+ ],
+ "scenes": [
+  {"type": "accroche", "from": 0, "title": "perdre fait plus mal",
+   "sous_titre": "(l'aversion à la perte)", "sous_titre_at": "L0@0.7",
+   "bonhomme": {"expr": "choc", "arms": "tete"}},
+  {"type": "choix", "from": "L1", "title": "Une perte pèse environ 2 fois plus.", "title_color": "or",
+   "left": {"label": "GAIN", "value": "200 €", "at": "w:200@L4", "couleur": "vert"},
+   "right": {"label": "PERTE", "value": "100 €", "at": "w:100@L3", "couleur": "rouge"},
+   "cerveau": false,
+   "bonhomme": {"expr": "pense", "reactions": [{"at": "L2", "expr": "choc", "hop": true}, {"at": "L4", "expr": "stresse"}]}},
+  {"type": "liste", "from": "L5", "title": "Le problème ? La peur de perdre.", "title_color": "rouge",
+   "items": ["l'aversion à la perte", "résilier = perdre"], "at": ["L7", "L8"],
+   "bonhomme": {"expr": "stresse", "reactions": [{"at": "L6", "expr": "choc", "hop": true}, {"at": "L8", "expr": "triste"}]}},
+  {"type": "compteur", "from": "L9", "title": "Rester te coûte aussi.", "title_color": "rouge",
+   "value": 156, "start": 0, "format": "{n} €", "count_at": "w:156@L10", "count_seconds": 1.5,
+   "color": "rouge", "legende": "13 € par mois, sur un an", "pieces": "fuite",
+   "bonhomme": {"expr": "triste", "reactions": [{"at": "L10@0.5", "expr": "choc", "hop": true}]}},
+  {"type": "liste", "from": "L11", "title": "L'astuce : compte ce que rester coûte.", "title_color": "jaune",
+   "items": ["combien ça coûte par an ?", "je garde ou je coupe"], "at": ["L11@0.5", "L12"],
+   "bonhomme": {"expr": "content", "arms": "montre", "reactions": [{"at": "L12", "expr": "fier", "arms": "piece"}]}},
+  {"type": "fin", "from": "L13", "kicker": "la suite :", "next": "pourquoi tu te compares aux autres et tu dépenses plus"}
+ ]
+}
