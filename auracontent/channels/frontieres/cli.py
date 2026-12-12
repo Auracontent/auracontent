@@ -82,7 +82,12 @@ def check_plan(r: Renderer) -> None:
 def stills(episode: Path) -> Path:
     tl = load(episode); r = Renderer(episode, tl)
     check_plan(r)
-    prepare_depth(r)
+    if r.fmt == "long":
+        # format long : ~100 archives, le relief coûterait des dizaines de minutes ; la planche se juge à plat,
+        # le relief est calculé au rendu (le pilote du 12/12 s'est arrêté pendant cette étape)
+        print("   format long : planche sans relief (calculé au rendu)")
+    else:
+        prepare_depth(r)
     ts = [1.5] + [(s["t0"] + min(s["t1"], tl.dur)) / 2 for s in r.shots] + [x[1] + 0.3 for x in r.stamps] + [tl.dur - 1]
     ts = sorted(min(tl.dur - 0.05, x) for x in ts)
     tw, th = (270, 480) if r.fmt == "short" else (384, 216)
