@@ -15,6 +15,10 @@ on:
         description: "mystery : déposer sur Hugging Face pour le Publisher (décocher pour un essai)"
         type: boolean
         default: true
+      mystery_episode:
+        description: "mystery : reprendre un épisode bloqué (PROBLEME.md), ex. episodes/mystery/essais/abomey-tresors-royaux"
+        required: false
+        default: ""
       bonhomme_upload:
         description: "finance : déposer sur Hugging Face pour le Publisher (décocher pour un essai)"
         type: boolean
@@ -104,6 +108,7 @@ jobs:
           allowed_bots: "github-actions,github-actions[bot]"
           claude_args: "--max-turns 250 --allowedTools Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
           prompt: |
+            ${{ inputs.mystery_episode != '' && inputs.mystery_episode != null && format('REPRISE : ne crée PAS de nouvel épisode. Reprends {0} : lis son PROBLEME.md et fais ce qu''il demande (voice une seule fois, stills, planche propre), supprime PROBLEME.md, puis git add {0} ; git commit ; git pull --rebase ; git push. Les consignes de création plus bas ne valent que pour la qualité du plan.', inputs.mystery_episode) || '' }}
             Tu es le réalisateur de la chaîne « C'est arrivé ici ». Lis CLAUDE.md puis docs/mystery.md en entier,
             et le modèle episodes/mystery/_exemple/plan.json.
             AVANT D'ÉCRIRE (section 0 de la doc) : lis .tendances/mystery/tendances.md, regarde chaque miniature
@@ -128,11 +133,17 @@ jobs:
 
       - name: Retrouver l'épisode réalisé
         id: done
+        env:
+          REDO: ${{ inputs.mystery_episode }}
         run: |
           git pull -q --rebase || git pull -q
-          # seulement un dossier créé par CE lancement : un 2e essai le même jour ne doit pas reprendre l'épisode du 1er
-          E=$(comm -13 "$RUNNER_TEMP/episodes_avant.txt" <(ls -d episodes/mystery/${{ steps.ep.outputs.date }}-*/ 2>/dev/null | sort) | tail -n 1)
-          E=${E%/}
+          if [ -n "$REDO" ]; then
+            E="${REDO%/}"   # reprise d'un épisode bloqué
+          else
+            # seulement un dossier créé par CE lancement : un 2e essai le même jour ne doit pas reprendre l'épisode du 1er
+            E=$(comm -13 "$RUNNER_TEMP/episodes_avant.txt" <(ls -d episodes/mystery/${{ steps.ep.outputs.date }}-*/ 2>/dev/null | sort) | tail -n 1)
+            E=${E%/}
+          fi
           [ -n "$E" ] || { echo "::error::Aucun épisode créé aujourd'hui."; exit 1; }
           if [ -f "$E/PROBLEME.md" ]; then echo "::error::Le réalisateur s'est arrêté :"; cat "$E/PROBLEME.md"; exit 1; fi
           for f in plan.json stills.jpg voice/timing.json voice/voice.wav; do
@@ -165,6 +176,8 @@ jobs:
           path: |
             episodes/mystery/*/out/*.mp4
             episodes/mystery/*/stills.jpg
+            episodes/mystery/essais/*/out/*.mp4
+            episodes/mystery/essais/*/stills.jpg
             episodes/mystery/*/img/*.depth.png
             episodes/mystery/*/relief_check/*.jpg
           if-no-files-found: warn

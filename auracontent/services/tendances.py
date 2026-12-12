@@ -47,7 +47,10 @@ DEFAULTS = {
 _FR = {"le", "la", "les", "un", "une", "des", "du", "de", "d", "l", "ton", "ta", "tes", "mon", "ma", "mes", "ce",
        "ces", "cette", "et", "ou", "à", "au", "aux", "en", "pour", "pas", "ne", "est", "c", "qui", "que", "qu",
        "comment", "pourquoi", "combien", "avec", "sans", "sur", "dans", "par", "tu", "te", "je", "j", "on", "il",
-       "elle", "ils", "ça", "plus", "moins", "argent", "jour", "histoire", "vrai", "vraie", "france", "a"}
+       "elle", "ils", "ça", "plus", "moins", "argent", "jour", "histoire", "vrai", "vraie", "france"}
+# mots anglais courants : « How 400 men carved faces into a mountain » passait (« a ») sans être en français
+_EN = {"the", "how", "of", "and", "is", "to", "in", "into", "with", "you", "your", "this", "that", "what", "why",
+       "be", "just", "edit", "men", "was", "were", "my", "for"}
 
 
 @dataclass
@@ -91,7 +94,12 @@ def clean_title(title: str) -> str:
 
 def in_language(title: str, language: str = "fr") -> bool:
     words = re.findall(r"[^\W\d_]+", clean_title(title).lower())
-    return len(words) >= 3 and (language != "fr" or any(w in _FR for w in words))
+    if len(words) < 3:
+        return False
+    if language != "fr":
+        return True
+    fr, en = sum(w in _FR for w in words), sum(w in _EN for w in words)
+    return fr >= 1 and fr > en
 
 
 def _get(session, path: str, params: dict) -> dict:

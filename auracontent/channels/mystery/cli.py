@@ -54,11 +54,13 @@ TICS_SINCE = "2026-12-12"   # les épisodes plus anciens (rendus à nouveau) ne 
 
 def _history(ep: Path) -> list[dict] | None:
     """Plans des épisodes précédents (dossiers datés avant celui-ci), pour repérer les tics d'écriture."""
-    if not re.match(r"\d{4}-\d{2}-\d{2}-", ep.name) or ep.name[:10] < TICS_SINCE:
+    essai = ep.parent.name == "essais"               # essai : comparé à tous les épisodes de la chaîne
+    if not essai and (not re.match(r"\d{4}-\d{2}-\d{2}-", ep.name) or ep.name[:10] < TICS_SINCE):
         return None
+    root = ep.parent.parent if essai else ep.parent
     out = []
-    for d in sorted(ep.parent.glob("[0-9][0-9][0-9][0-9]-*/")):
-        if d.name < ep.name and (d / "plan.json").exists():
+    for d in sorted(root.glob("[0-9][0-9][0-9][0-9]-*/")):
+        if (essai or d.name < ep.name) and (d / "plan.json").exists():
             try:
                 out.append(json.loads((d / "plan.json").read_text()))
             except (OSError, ValueError):
@@ -151,6 +153,10 @@ def main(argv=None) -> int:
         if s == "fetch":
             commons.fetch(ep)
         elif s == "voice":
+            errs = lint.text_errors(json.loads((ep / "plan.json").read_text(encoding="utf-8")), _history(ep))
+            if errs:                                # avant Gemini : une voix refusée ensuite gâche le quota du jour
+                raise SystemExit("texte refusé avant la voix (docs/mystery.md) :\n" + "\n".join(f"   ❌ {e}" for e in errs)
+                                 + "\nCorrige les phrases de plan.json et relance voice.")
             voice.build(ep)
         elif s == "stills":
             stills(ep)

@@ -122,3 +122,10 @@ def test_nouvel_episode_court_et_boucle():
     errors, _ = lint.check(plan, _shots(), history=[])
     assert any(e.startswith("[longueur]") for e in errors)
     assert not any(e.startswith("[longueur]") for e in lint.check(plan, _shots())[0])   # ancien épisode : pas contrôlé
+
+
+def test_texte_controle_avant_la_voix():
+    plan = _plan()
+    plan["lines"] = plan["lines"] + [{"text": "Sauf que…"}]
+    assert any(e.startswith("[tic]") for e in lint.text_errors(plan, []))
+    assert lint.text_errors(_plan(), []) == [] or all(not e.startswith("[tic]") for e in lint.text_errors(_plan(), []))

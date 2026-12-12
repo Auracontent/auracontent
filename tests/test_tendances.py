@@ -76,3 +76,8 @@ def test_le_workflow_prepare_les_tendances_avant_le_realisateur():
         assert names.index("Ce qui marche sur YouTube") < names.index("Claude réalise le short")
         prompt = next(s for s in wf["jobs"][ch]["steps"] if s.get("name") == "Claude réalise le short")["with"]["prompt"]
         assert f".tendances/{ch}/tendances.md" in prompt
+
+
+def test_titres_anglais_ecartes():
+    assert not T.in_language("How 400 men carved 60-foot faces into a mountain using dynamite")
+    assert T.in_language("La France sur le toit du monde")
