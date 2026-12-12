@@ -5,12 +5,13 @@ français), `finance` (« Le Fric en Clair », ex-« Capital Simple ») et `fron
 pas encore ouverte : `enabled: false`). Voir README.md pour l'architecture.
 
 ## Rangement : tout est classé par chaîne
-- Code : `auracontent/channels/mystery/` (moteur d'archives, aussi utilisé par `frontieres`) et `auracontent/channels/finance/` ;
-  commun : `auracontent/services/`
+- Code : un moteur par chaîne, **indépendants** (aucune chaîne n'importe le code d'une autre ; si une chaîne a besoin
+  de ce qu'une autre sait faire, on le copie chez elle) : `auracontent/channels/mystery/`,
+  `auracontent/channels/frontieres/`, `auracontent/channels/finance/` ; commun : `auracontent/services/`
   (voix, publication, tendances YouTube) et `auracontent/cli/publish.py`.
 - Épisodes : `episodes/mystery/`, `episodes/finance/`, `episodes/frontieres/` (essais hors série : `essais/` dans chacun).
 - Config : `config/channels/<chaîne>.yaml` (publication, tendances YouTube, habillage `marque`) ; doc : `docs/mystery.md`,
-  `docs/finance.md`, `docs/frontieres.md` (ce qui change par rapport à mystery).
+  `docs/finance.md`, `docs/frontieres.md` (chacune complète à elle seule).
 - Workflow `generator_video.yml` : une tâche par chaîne (`mystery`, `finance`, `frontieres`). Rien d'autre : du code, un fichier
   ou une tâche qui ne sert à aucune chaîne se supprime (l'historique Git le garde).
 
@@ -22,7 +23,7 @@ pas encore ouverte : `enabled: false`). Voir README.md pour l'architecture.
 - Ne jamais lancer `auracontent.cli.publish` hors du workflow `publisher.yml` : il publie publiquement.
 
 ## Shorts d'archives réalisés (chaîne mystery)
-Avant d'écrire un short, des deux chaînes : regarde ce qui marche sur YouTube (section 0 de la doc de la chaîne).
+Avant d'écrire un short, quelle que soit la chaîne : regarde ce qui marche sur YouTube (section 0 de la doc de la chaîne).
 
 Quand on te demande de réaliser un short (tâche `mystery` du workflow `generator_video.yml`, ou à la main), suis **docs/mystery.md** à la lettre :
 choix de l'affaire, vérification des faits, voix dirigée, archives Commons, plans, habillage, musique, contrôle de la planche.
@@ -35,8 +36,9 @@ Modèle : `episodes/mystery/_exemple/plan.json`. Moteur : `auracontent/channels/
   `PROBLEME.md` dans le dossier de l'épisode, commite et arrête-toi : ne publie jamais un short au rabais.
 
 ## Avant les Frontières (chaîne frontieres)
-Même format et même moteur que mystery : suis **docs/frontieres.md** (ce qui change : sujets africains, ton, carte de
-l'Afrique) puis **docs/mystery.md**. Modèle : `episodes/frontieres/essais/abomey-tresors-royaux/plan.json`. L'habillage
+Shorts d'archives, moteur à elle (`auracontent/channels/frontieres/`, CLI `python -m auracontent.channels.frontieres.cli`) :
+suis **docs/frontieres.md** à la lettre (complet à lui seul). Mêmes règles d'or que mystery (faits sourcés, Commons
+seulement, planche obligatoire, PROBLEME.md si ça bloque). Modèle : `episodes/frontieres/essais/abomey-tresors-royaux/plan.json`. L'habillage
 (filigrane, noir, blanc et rouge façon Nota Bene, médaillon de l'Afrique, titres en Archivo, phrase de fin) vient de `config/channels/frontieres.yaml`.
 
 ## Shorts « expliqué par un bonhomme » (chaîne finance)
@@ -51,4 +53,5 @@ Modèle : `episodes/finance/essais/inflation-style-casual/plan.json` (style de l
 - Le bonhomme est celui du logo de Le Fric en Clair (blanc, corps plein, pièce d'or, « ?! ») ; ton franc, « sans langue
   de bois ». Ne copie jamais le personnage d'une autre chaîne.
 - Le contrôle de la planche `stills.jpg` est obligatoire, comme pour les autres formats réalisés.
-- Ce format ne touche à rien de la chaîne mystery (ni `auracontent/channels/mystery/`, ni `episodes/mystery/`, ni `config/channels/mystery.yaml`).
+- Ce format ne touche à rien des autres chaînes (ni leur moteur, ni leurs épisodes, ni leur config) ; son moteur a sa
+  propre copie de la timeline, de la voix Gemini et de l'alignement (`timeline.py`, `voix_base.py`, `align.py`).

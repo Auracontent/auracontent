@@ -1,30 +1,81 @@
 # Avant les Frontières : shorts d'archives sur l'histoire de l'Afrique (chaîne `frontieres`)
 
-**Même format, même moteur et même méthode que « C'est arrivé ici »** : suis `docs/mystery.md` à la lettre (section 0
-les tendances, faits sourcés, archives libres de Commons, voix dirigée, 90 à 115 mots, question ouverte, fin qui
-boucle, planche contrôlée, pas de tic d'écriture). Ce fichier ne dit que ce qui change.
+Un short d'archives est **réalisé**, pas assemblé : une histoire forte, une archive choisie pour chaque phrase,
+une caméra qui va vers ce dont parle la voix, des tampons posés sur le mot, une voix dirigée avec de vrais silences.
+Le réalisateur (Claude, dans la tâche `frontieres` du workflow `generator_video.yml`) écrit `plan.json` ; le moteur
+de la chaîne, `auracontent/channels/frontieres/`, fait le reste. Cette chaîne a son propre moteur, ses polices, son
+habillage et ses épisodes : elle ne dépend d'aucune autre chaîne, et aucune autre ne dépend d'elle.
 
-- Moteur : `auracontent/channels/mystery/` (CLI `python -m auracontent.channels.mystery.cli <épisode> …`).
-- Épisodes : `episodes/frontieres/<date>-<slug>/` ; essais hors série : `episodes/frontieres/essais/<slug>/`.
-- Modèle : `episodes/frontieres/essais/abomey-tresors-royaux/plan.json` (le roi-requin d'Abomey, l'essai qui a lancé la
-  chaîne).
-- Tendances : `.tendances/frontieres/tendances.md` (requêtes dans `config/channels/frontieres.yaml`).
+```
+episodes/frontieres/<AAAA-MM-JJ>-<slug>/          (essais hors série : episodes/frontieres/essais/<slug>/)
+  plan.json            écrit par le réalisateur (versionné)
+  img/<clé>.jpg        archives Commons (téléchargées, non versionnées) + img/credits.json (versionné)
+  voice/voice.wav      voix recomposée (non versionnée) + voice/timing.json (versionné)
+  stills.jpg           planche de contrôle (versionnée)
+  out/<slug>.mp4       vidéo finale (non versionnée, envoyée sur Hugging Face)
+```
+
+Commandes (depuis la racine) :
+
+```bash
+uv run python -m auracontent.channels.frontieres.cli episodes/frontieres/<épisode> fetch    # archives
+uv run python -m auracontent.channels.frontieres.cli episodes/frontieres/<épisode> voice    # voix Gemini dirigée
+uv run python -m auracontent.channels.frontieres.cli episodes/frontieres/<épisode> stills   # planche stills.jpg
+uv run python -m auracontent.channels.frontieres.cli episodes/frontieres/<épisode> render   # vidéo
+uv run python -m auracontent.channels.frontieres.cli episodes/frontieres/<épisode> upload   # Hugging Face -> publisher
+```
+
+Modèle complet : `episodes/frontieres/essais/abomey-tresors-royaux/plan.json` (le roi-requin d'Abomey, l'essai qui a
+lancé la chaîne).
+
+---
+
+## 0. Regarder ce qui marche sur YouTube (avant d'écrire)
+
+Le workflow prépare `.tendances/frontieres/tendances.md` : les Shorts récents les plus vus de la niche (requêtes dans
+`config/channels/frontieres.yaml`, section `tendances`), le plus populaire d'abord, avec vues, durée, mots par
+seconde, la miniature (`<id>.jpg`) et, quand YouTube la donne, la transcription de la voix (`<id>.txt`). À la main :
+`uv run python -m auracontent.services.tendances frontieres --out .tendances/frontieres` (clé `YOUTUBE_API_KEY`).
+
+1. Lis le rapport, **regarde chaque miniature** (Read sur le .jpg) et **lis chaque transcription**.
+2. Relève ce que font les 3 plus vus : les mots et l'image des **2 premières secondes**, la **durée** et le nombre de
+   mots par seconde, la question qu'ils ouvrent et quand ils y répondent, la **fin** (boucle, chute, appel), la
+   **formule du titre** (longueur, mot connu en tête, paradoxe).
+3. **Fais pareil** sur ton sujet : même type d'accroche, même longueur, même rythme, même fin. Si la recette des plus
+   vus contredit une règle de cette doc (durée, structure), suis les plus vus et dis-le dans `"inspiration"`, sauf pour
+   les règles qui protègent la chaîne (faits vérifiés et sourcés, archives libres de Commons, aucune image d'IA, ton
+   de la section 2, pas de tic d'écriture).
+4. Écris ce que tu reprends dans `plan.json` :
+   `"inspiration": [{"url": "https://www.youtube.com/shorts/…", "vues": 1200000, "reprend": "accroche en question
+   au présent sur le visage, 32 s, fin qui boucle sur la 1re phrase"}]`.
+5. **Ne copie jamais** leur texte, leur titre, leurs images ni leurs personnages : c'est la recette qu'on reprend.
+
+Sans clé YouTube ou si l'API échoue, le rapport le dit : cherche alors toi-même (WebSearch) les Shorts les plus vus
+de la niche ce mois-ci, et fais de même avec ce que tu trouves.
 
 ## 1. Choisir l'histoire
 
-- **Un roi, un objet, un royaume, une femme ou un homme réel** de l'histoire africaine, avec un paradoxe qu'on comprend
-  en une phrase : « Un roi mi-homme, mi-requin est resté 129 ans à Paris » (Abomey), « L'homme le plus riche de
-  l'histoire a fait chuter le prix de l'or au Caire » (Mansa Moussa), « Une armée de femmes a fait reculer la France »
-  (les Agojié du Dahomey).
-- **La promesse du nom** : l'Afrique d'avant les frontières tracées en 1885 à Berlin (royaumes, empires, cités, routes).
-  Ce qui s'est passé après (conquête, objets emportés, objets rendus) a sa place quand il part de ce monde d'avant.
-  Le spectateur doit sentir
-  qu'il découvre quelque chose que l'école ne lui a pas appris.
-- **Priorité aux histoires qui touchent aussi la France, la Belgique ou le Canada** (objets rendus, personnages passés
-  par Paris, batailles contre une armée européenne, inventions reprises ailleurs) : c'est là que la vue rapporte, et
-  c'est l'audience qui partage.
-- Varie les régions (Afrique de l'Ouest, du Nord, de l'Est, centrale, australe) et les époques (de l'Égypte et Koush
-  aux indépendances) : jamais deux épisodes de suite sur le même royaume.
+- **La promesse du nom** : l'Afrique d'avant les frontières tracées en 1884-1885 à Berlin (royaumes, empires, cités,
+  routes, savoirs). Ce qui s'est passé après (conquête, objets emportés, objets rendus, indépendances) a sa place
+  quand il part de ce monde d'avant. Le spectateur doit sentir qu'il découvre ce que l'école ne lui a pas appris.
+- **Un roi, un objet, un royaume, une femme ou un homme réel**, avec un paradoxe qu'on comprend en une phrase :
+  « Un roi mi-homme, mi-requin est resté 129 ans à Paris » (Abomey), « L'homme le plus riche de l'histoire a fait
+  chuter le prix de l'or au Caire » (Mansa Moussa), « Une armée de femmes a fait reculer la France » (les Agojié du
+  Dahomey). Une simple curiosité ne suffit pas : il faut un retournement.
+- **Priorité à ce que les gens connaissent déjà un peu** : un nom célèbre (Mansa Moussa, Soundiata, Chaka, Ménélik,
+  la reine Nzinga, Tombouctou, les pyramides de Méroé), un objet de musée connu, un lien avec la France, la Belgique
+  ou le Canada (objets rendus, personnages passés par Paris, batailles contre une armée européenne). C'est là que la
+  vue rapporte, et c'est l'audience qui partage.
+- **Jour pour jour d'abord.** Lis la date du jour (`date +%F`, si aucune histoire n'est imposée). Cherche d'abord une
+  histoire dont **l'anniversaire tombe aujourd'hui** (même jour, même mois, n'importe quelle année), sinon dans les 3
+  jours qui viennent, sinon une histoire hors calendrier. Écris-le dans `plan.json` : `"anniversaire": "MM-JJ"`. Le
+  jour même, la légende peut commencer par « Il y a 132 ans jour pour jour… » ; jamais la 1re phrase de la voix.
+- Il faut **au moins 6 archives libres** sur Wikimedia Commons (photos d'objets de musée, gravures, portraits,
+  photos anciennes des lieux, cartes anciennes). Vérifie-le AVANT d'écrire. Sans archives, change de sujet : pas
+  d'image IA, pas de banque d'images.
+- **Varie** les régions (Afrique de l'Ouest, du Nord, de l'Est, centrale, australe) et les époques (de l'Égypte et
+  Koush aux indépendances) : lis les `plan.json` de `episodes/frontieres/` et ne reprends ni le même royaume, ni la
+  même région, ni la même époque que les 3 derniers épisodes.
 
 ## 2. Le ton
 
@@ -36,30 +87,153 @@ boucle, planche contrôlée, pas de tic d'écriture). Ce fichier ne dit que ce q
 - **Les noms se disent juste** : écris dans `"say"` la prononciation d'un nom difficile (« Béhanzin » :
   « Bé-han-zine »), et vérifie l'orthographe française usuelle (Wikipédia en français).
 
-## 3. Les archives
+## 3. Vérifier les faits
 
-- Les mêmes règles que mystery (Commons, licence libre, regarder chaque image). Les meilleures sources : photos
-  d'objets de musée (statues, trônes, masques, manuscrits, souvent CC BY-SA), gravures de presse du XIXe siècle,
-  portraits, photos anciennes des lieux.
+- Source principale : l'article Wikipédia FR, plus au moins une autre source (Wikipédia EN, musée, archives,
+  ouvrage d'historien, presse). Pour les objets : la fiche du musée qui les conserve.
+- Chaque date, chiffre, nom et lieu de la voix est vérifié dans une source. Une légende se dit « on raconte que » ;
+  une tradition orale se dit telle (« selon la tradition des griots »).
+- Les URL vont dans `"sources"`.
+
+## 4. Écrire la voix (`"lines"`)
+
+- **90 à 115 mots, 30 à 40 s** (refusé au-delà de 115 : `[longueur]`). Un Short court est vu jusqu'au bout et revu :
+  c'est ce qui le fait pousser. Une entrée de `lines` = une phrase de 6 à 15 mots (une phrase très courte est permise
+  quand elle porte un fait : « Refusé. », « Personne ne revient. »).
+- **Une info nouvelle toutes les 2 à 3 s** : chaque phrase apporte un fait qui fait avancer l'histoire ou monter la
+  question. Rien qui plante seulement le décor.
+- **Une question ouverte dès l'accroche, résolue à la fin seulement** : le spectateur reste pour la réponse.
+- **Fin qui boucle** (refusée sinon : `[boucle]`) : la dernière archive est celle du début, et la dernière phrase
+  renvoie à la première, si bien qu'on enchaîne sur le début sans s'en rendre compte.
+- **La phrase 0 ne commence jamais par une date** : elle dit le paradoxe en 9 à 14 mots, au présent ; la date vient
+  en phrase 1 ou 2.
+- Structure : **accroche** paradoxale qui ouvre la question (phrase 0) → 2 ou 3 faits qui montent →
+  **retournement** sur sa propre ligne → **chute** courte qui répond à la question et renvoie à la 1re phrase.
+- **Le retournement n'a pas de formule** : c'est un **fait**, dit sec, que le silence d'avant (`pause` 0,6 à 0,9 s)
+  suffit à annoncer : une date qui tombe, un chiffre, un nom, une action, une citation courte d'époque. Change de
+  procédé d'un épisode à l'autre : relis les retournements des 3 derniers épisodes avant d'écrire le tien.
+- Formules refusées par `check` / `stills` (`[tic]`) : « Sauf que », « Et pourtant », « Mais ce n'est pas tout »,
+  « Mais attendez », « Accrochez-vous », « Le plus fou », « Et c'est là que », « Mais voilà », « Le problème »…
+  Une phrase courte (4 mots au plus) déjà dite dans 2 des 8 épisodes précédents est refusée aussi. Lis-toi à voix
+  haute : si une phrase pourrait servir telle quelle dans une autre vidéo, réécris-la avec un détail de cette histoire.
+- Dates et nombres en chiffres dans `text` (« le 17 novembre 1892 ») : les sous-titres les montrent sur un bandeau
+  rouge. Si la lecture peut hésiter (sigles, chiffres romains, noms difficiles), écris aussi `"say"` : la phrase telle
+  qu'elle doit être prononcée. `say` sert à la voix, `text` aux sous-titres.
+- Aucune phrase ne décrit ce qu'on voit déjà. Pas d'adjectifs creux (majestueux, fascinant, mystérieux…).
+- `"pause"` : silence après la phrase (défaut `voice.pause`, 0,35 s). 0,6 à 0,9 s avant le retournement et après une
+  révélation.
+- `"direction"` : seulement sur 1 à 3 phrases clés (« Almost whispered, one word, final. »).
+
+## 5. Diriger la voix (`"voice"`)
+
+- `"name"` : **Orus**, pour toutes les vidéos de la chaîne : une voix toujours identique fait reconnaître la chaîne.
+  Une histoire grave se joue avec la même voix, plus lente et plus basse (`style`, `tempo`).
+- `"style"` : une consigne en anglais **propre à l'histoire**, toujours dans le ton de la section 2 (« respectful and
+  sober, no militancy and no pity: just the facts »), avec le rythme et où ralentir. Jamais la même d'un épisode à
+  l'autre.
+- `"tempo"` (facultatif, 0,9 à 1,05) : ralentit ou accélère la voix sans changer sa hauteur.
+- Clé : `GEMINI_API_KEY_FRONTIERES` si elle existe (quota à part), sinon `GEMINI_API_KEY`. Si Gemini échoue, l'étape
+  échoue : aucune voix de secours robotique n'est publiée.
+
+## 6. Choisir et cadrer les archives
+
+- `"images"` : `{"<clé>": "File:<nom exact sur Commons>"}`. Licences libres uniquement (le téléchargement vérifie).
+  Les meilleures sources : photos d'objets de musée (statues, trônes, masques, manuscrits, souvent CC BY-SA),
+  gravures de presse du XIXe siècle, portraits, photos anciennes des lieux, cartes anciennes.
+- Après `fetch`, **regarde chaque image** (Read sur `img/<clé>.jpg`) et note où sont les visages, l'objet, le détail
+  utile : ces coordonnées (0 à 1) servent aux cadrages.
 - **Respect des personnes photographiées** : pas de photo humiliante (zoos humains, corps exposés, prisonniers
   enchaînés montrés comme un spectacle) pour faire de l'effet. Si l'histoire en parle, on le dit, et on montre un
   document, un lieu, un objet.
-- **Plan 0** : l'objet ou le visage lui-même, plein cadre (la statue du roi-requin a ouvert l'essai Abomey).
+- Une même archive sert **deux fois au plus** (variée par le cadrage). Le héros en gros plan (visage, objet) sert
+  pour l'ouverture.
+- `"grade"` : `"clair"` par défaut ; `"sepia"` seulement si l'histoire est vraiment nocturne ou funèbre.
+- Une archive par idée : chaque phrase montre ce qu'elle dit. Une étiquette ne nomme que ce qui est vraiment sur la
+  photo.
 
-## 4. La carte (remplace la carte de France de mystery)
+## 7. Les plans (`"shots"`)
 
-- Dans les 4 premières secondes : un plan `map` qui **part de l'Afrique entière et zoome sur le pays d'aujourd'hui**,
-  avec un `pin` sur la ville et, dans `names`, le pays, les voisins et la mer ou le fleuve : une carte sans nom paraît
-  vide (essai Abomey, 12/12 : seulement « Bénin » et « golfe de Guinée »).
-- Le spectateur doit pouvoir dire « c'est au Bénin, à côté du Nigeria » : c'est la promesse de la chaîne.
+Bornes en références de temps : `0`, `"L3"`, `"L3@0.5"`, `"L3.end"`, `"w:mot@L3"`, `"end"`, `"fin"`, avec décalage
+`"L3+0.4"`. Les plans se suivent sans trou, du `0` à `"fin"` (carton final compris).
 
-## 5. L'habillage
+| Type | Usage |
+|---|---|
+| `image` | `keys: [[u, cx, cy, h], ...]` : la caméra va vers le sujet de la phrase. `h` 1,0 = image entière, 0,35 = détail. `fx`: `gray` (le passé), `dark`, `shake`, `depth` (relief 2.5D, 0 à 1,5 : voir plus bas) |
+| `split` | deux personnes ou avant/après : `top`, `bottom`, `labels` |
+| `map` | carte ancienne : `bbox`, `cam`, `pins` (apparaissent sur un mot), `route` (trajet, croix à l'arrivée), `names`, `fog` |
+| `fog` | brouillard : disparition, océan, ellipse |
+| `sign` | plaque ou inscription : `lines` |
+| `card` | carton daté : `title`, `sub` |
 
-Tout l'habillage vient de `config/channels/frontieres.yaml` (section `marque`), rien à écrire dans `plan.json` :
-filigrane « Avant les Frontières », **noir et blanc + rouge** façon Nota Bene (jamais le jaune de « C'est arrivé ici ») : mots clés en
-blanc sur bandeau rouge, texte blanc, titres en **Archivo Black**, phrase de fin « Abonne-toi : un royaume oublié chaque jour ». `header` et
-`end_title` restent ceux de l'histoire (« LE ROI REQUIN D'ABOMEY · 1892 », « LES TRÉSORS D'ABOMEY »).
+Règles :
+- Un plan par phrase en général, deux pour une phrase longue. Jamais plus de 4 s d'image sans mouvement.
+- **On comprend le sujet sans le son, en moins d'une seconde.** Plan 0 : **l'objet ou le visage lui-même** (la statue
+  du roi-requin a ouvert l'essai Abomey), qui remplit **au moins la moitié de l'écran** (`h` ≤ 0,6 sur le sujet) et
+  **bouge dès la première image**. Jamais un paysage large ou une façade inconnue en ouverture.
+- **La carte** : dans les 4 premières secondes, un plan `map` qui **part de l'Afrique entière et zoome sur le pays
+  d'aujourd'hui**, avec un `pin` sur la ville et, dans `names`, le pays, les voisins et la mer ou le fleuve : une carte
+  sans nom paraît vide (essai Abomey, 12/12 : seulement « Bénin » et « golfe de Guinée »). Le spectateur doit pouvoir
+  dire « c'est au Bénin, à côté du Nigeria » : c'est la promesse de la chaîne.
+- L'accroche (`hook`) dit le paradoxe, pas le lieu.
+- **Relief (`fx.depth`)** : une carte de profondeur fait glisser le premier plan de la photo un peu plus que le fond.
+  Le **premier plan l'a d'office** (1) ; ajoute `"depth": 1` aux plans de personnes, d'objets en volume, de
+  bâtiments, de paysages, jamais aux documents plats (gravures de presse, lettres, cartes) où le relief déforme
+  l'écrit. **Sur un plan en relief, cadrage presque fixe** (`h` varie de 0,1 au plus) **et large** (`h` ≥ 0,85, sauf
+  le 1er plan). Pour un gros plan sur un visage, mets `"depth": 0`.
+- Une image ne revient pas deux fois de suite. Les cadrages extrêmes (`h` < 0,35) floutent les petites images.
 
-Identité de la chaîne (à plat : « AVANT LES » petit et espacé, « FRONTIÈRES » en Archivo étroite très grasse, dont
-le O est un médaillon rouge avec l'Afrique sans aucune frontière ; le médaillon seul est l'avatar) :
-`assets/frontieres/images/`, refaite par `uv run python scripts/frontieres_identite.py`. Palette : noir #111111, blanc, rouge #C82626.
+## 8. L'habillage
+
+Couleurs, polices, filigrane et phrase de fin sont ceux de la chaîne (moteur, et section `marque` de
+`config/channels/frontieres.yaml`) : rien à écrire dans `plan.json`. Noir, blanc et rouge, façon Nota Bene (jamais de
+jaune) : mots clés en blanc sur bandeau rouge, titres en Archivo étroite comme le logo, filigrane « Avant les
+Frontières » en haut à gauche, phrase de fin « Abonne-toi : un royaume oublié chaque jour ».
+
+- `"hook"` : 2 ou 3 lignes de 22 caractères au plus, affichées 3,6 s ; la dernière (en rouge) est le retournement.
+- `"header"` : le sujet et l'année (« LE ROI REQUIN D'ABOMEY · 1892 »), affiché ensuite en haut.
+- `"stamps"` : 1 à 3 tampons rouges au plus (`RENDU`, `129 ANS`), posés sur le mot, jamais sur un visage.
+- `"labels"` : noms, lieux, dates (30 caractères au plus), le temps du plan.
+- `"flash"` : flash blanc sur le retournement (`["L5"]`).
+- `"keywords"` : noms propres et mots forts, sur bandeau rouge dans les sous-titres (les chiffres le sont d'office).
+- `"end_title"` : le nom de l'histoire sur le carton final (« LES TRÉSORS D'ABOMEY »).
+- Zones sûres : rien d'important au-dessus de y = 200, sous y = 1440 ni à droite de x = 930.
+
+Identité de la chaîne (« AVANT LES » petit et espacé, « FRONTIÈRES » en Archivo étroite très grasse, dont le O est un
+médaillon rouge avec l'Afrique sans aucune frontière ; le médaillon seul est l'avatar) : `assets/frontieres/images/`,
+refaite par `uv run python scripts/frontieres_identite.py`. Palette : noir #111111, blanc, rouge #C82626.
+
+## 9. La musique (`"music"`)
+
+`sections` (nappes + piano : `Dm` grave, `Am` mystère, `Dmaj` résolution), `pulse` (battement pendant la tension),
+`rise` (montée jusqu'au choc), `drone` (bourdon après un choc), `hits` (impacts : retournement, révélation).
+Le moteur ajoute un impact sur chaque tampon, un souffle à chaque coupe et un impact final, puis mixe à -14 LUFS.
+
+## 10. Contrôle de la planche (obligatoire)
+
+`stills` vérifie d'abord les règles de la chaîne (`auracontent/channels/frontieres/lint.py`) et **refuse de faire la
+planche** si la 1re phrase ouvre sur une date, si le 1er plan est trop large (`h` > 0,65), s'il n'y a pas de `map`
+avant 4 s, si une archive revient plus de 2 fois, si un plan en relief zoome trop ou est cadré trop serré, si le
+titre contient une date en tête, « secret », un emoji ou un hashtag, si la voix dépasse 115 mots (`longueur`), si la
+fin ne revient pas à la 1re archive (`boucle`) ou s'il y a un tic d'écriture (`tic`). Corrige `plan.json`. Une
+exception vraiment justifiée s'écrit `"lint_ok": {"map": "raison"}`. Les avertissements sont à juger, pas à ignorer.
+
+Après `stills`, lis `stills.jpg` (temps des images dans `stills_times.json`) et corrige le plan puis recommence, tant
+qu'il reste :
+- un tampon, une étiquette ou un sous-titre sur un visage ;
+- une étiquette qui ne correspond pas à la photo ;
+- une image floue ou sans rapport avec la phrase ;
+- un texte coupé au bord, une carte dont le repère sort de l'écran ;
+- deux images de suite presque identiques ;
+- une image qui contredit la section 2 (photo humiliante, cliché).
+
+Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits invérifiables), écris le problème dans
+`PROBLEME.md` dans le dossier de l'épisode, commite et arrête-toi : ne publie jamais un short au rabais.
+
+## 11. Légende et métadonnées
+
+- `"title"` : 70 caractères au plus, un **paradoxe affirmé** qui commence par l'élément connu (personnage, objet,
+  royaume) : « Un roi mi-homme mi-requin est resté 129 ans à Paris ». Jamais « Découvrez le secret… », « mystère »,
+  « caché » seuls, pas d'emoji, pas de majuscules d'emphase, pas de hashtag.
+- `"caption"` : 1 ou 2 phrases qui donnent envie, puis **une question courte** qui appelle un commentaire (« Tu
+  connaissais cette histoire ? », « On t'en avait parlé à l'école ? »), puis **2 ou 3 hashtags** au plus :
+  `#histoire` + le royaume ou le pays. Le hashtag de marque `#avantlesfrontieres` est ajouté à l'upload.

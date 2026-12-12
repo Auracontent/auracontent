@@ -12,11 +12,19 @@ on:
         required: false
         default: ""
       archive_upload:
-        description: "mystery / frontieres : déposer sur Hugging Face pour le Publisher (décocher pour un essai)"
+        description: "mystery : déposer sur Hugging Face pour le Publisher (décocher pour un essai)"
         type: boolean
         default: true
       mystery_episode:
-        description: "mystery / frontieres : reprendre ou refaire un épisode, ex. episodes/frontieres/essais/abomey-tresors-royaux"
+        description: "mystery : reprendre ou refaire un épisode, ex. episodes/mystery/2026-12-11-joconde-volee"
+        required: false
+        default: ""
+      frontieres_upload:
+        description: "frontieres : déposer sur Hugging Face pour le Publisher (décocher pour un essai)"
+        type: boolean
+        default: true
+      frontieres_episode:
+        description: "frontieres : reprendre ou refaire un épisode, ex. episodes/frontieres/essais/abomey-tresors-royaux"
         required: false
         default: ""
       bonhomme_upload:
@@ -182,7 +190,7 @@ jobs:
             episodes/mystery/*/relief_check/*.jpg
           if-no-files-found: warn
 
-  # Réalisateur frontieres : « Avant les Frontières », même moteur et même méthode que mystery (docs/frontieres.md). Lancé seulement
+  # Réalisateur frontieres : « Avant les Frontières », moteur à elle (auracontent/channels/frontieres/, docs/frontieres.md). Lancé seulement
   # avec channel=frontieres tant que la chaîne n'est pas ouverte (config/channels/frontieres.yaml : enabled: false).
   frontieres:
     if: >-
@@ -241,7 +249,7 @@ jobs:
           ls -d episodes/frontieres/$D-*/ 2>/dev/null | sort > "$RUNNER_TEMP/episodes_avant.txt" || true   # épisodes du jour déjà là (2e lancement)
           if [ -z "$GEMINI_API_KEY" ]; then echo "::error::Secret GEMINI_API_KEY_FRONTIERES ou GEMINI_API_KEY absent : pas de voix."; exit 1; fi
 
-      # Ce qui marche sur YouTube : les Shorts récents les plus vus de la niche, lus par le réalisateur (docs/frontieres.md et docs/mystery.md, section 0)
+      # Ce qui marche sur YouTube : les Shorts récents les plus vus de la niche, lus par le réalisateur (docs/frontieres.md, section 0)
       - name: Ce qui marche sur YouTube
         continue-on-error: true
         env:
@@ -255,9 +263,9 @@ jobs:
           allowed_bots: "github-actions,github-actions[bot]"
           claude_args: "--max-turns 250 --allowedTools Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
           prompt: |
-            ${{ inputs.mystery_episode != '' && inputs.mystery_episode != null && format('REPRISE : ne crée PAS de nouvel épisode. Reprends {0} : lis son PROBLEME.md s''il existe et fais ce qu''il demande ; lance fetch, voice (une seule fois), stills, et corrige jusqu''à une planche propre ; supprime PROBLEME.md, puis git add {0} ; git commit ; git pull --rebase ; git push. Les consignes de création plus bas ne valent que pour la qualité du plan.', inputs.mystery_episode) || '' }}
+            ${{ inputs.frontieres_episode != '' && inputs.frontieres_episode != null && format('REPRISE : ne crée PAS de nouvel épisode. Reprends {0} : lis son PROBLEME.md s''il existe et fais ce qu''il demande ; lance fetch, voice (une seule fois), stills, et corrige jusqu''à une planche propre ; supprime PROBLEME.md, puis git add {0} ; git commit ; git pull --rebase ; git push. Les consignes de création plus bas ne valent que pour la qualité du plan.', inputs.frontieres_episode) || '' }}
             Tu es le réalisateur de la chaîne « Avant les Frontières » (histoire de l'Afrique). Lis CLAUDE.md, docs/frontieres.md
-            puis docs/mystery.md en entier (même méthode ; docs/frontieres.md dit ce qui change), et le modèle
+            en entier (la méthode complète de la chaîne), et le modèle
             episodes/frontieres/essais/abomey-tresors-royaux/plan.json.
             AVANT D'ÉCRIRE (section 0 de la doc) : lis .tendances/frontieres/tendances.md, regarde chaque miniature
             (Read sur .tendances/frontieres/<id>.jpg) et lis chaque transcription (.tendances/frontieres/<id>.txt). Relève ce
@@ -269,10 +277,10 @@ jobs:
             Crée le dossier episodes/frontieres/${{ steps.ep.outputs.date }}-<slug court>/ et réalise le short :
             recherche et vérification des faits (WebSearch, WebFetch), plan.json complet (voix, archives Commons, plans,
             habillage, musique, légende), puis dans l'ordre :
-              uv run python -m auracontent.channels.mystery.cli <dossier> fetch
+              uv run python -m auracontent.channels.frontieres.cli <dossier> fetch
               (regarde chaque image avec Read pour placer les cadrages)
-              uv run python -m auracontent.channels.mystery.cli <dossier> voice      (UNE seule fois si elle réussit : quota Gemini)
-              uv run python -m auracontent.channels.mystery.cli <dossier> stills
+              uv run python -m auracontent.channels.frontieres.cli <dossier> voice      (UNE seule fois si elle réussit : quota Gemini)
+              uv run python -m auracontent.channels.frontieres.cli <dossier> stills
             Lis stills.jpg, corrige plan.json et relance stills jusqu'à ce que la planche soit propre (section 9).
             Ne relance « voice » que si tu as changé le texte d'une phrase.
             Ne lance PAS « render » ni « upload » : l'étape suivante du workflow s'en charge.
@@ -282,7 +290,7 @@ jobs:
       - name: Retrouver l'épisode réalisé
         id: done
         env:
-          REDO: ${{ inputs.mystery_episode }}
+          REDO: ${{ inputs.frontieres_episode }}
         run: |
           git pull -q --rebase || git pull -q
           if [ -n "$REDO" ]; then
@@ -300,7 +308,7 @@ jobs:
           echo "dir=$E" >> "$GITHUB_OUTPUT"
 
       - name: Rendu
-        run: uv run python -m auracontent.channels.mystery.cli "${{ steps.done.outputs.dir }}" render
+        run: uv run python -m auracontent.channels.frontieres.cli "${{ steps.done.outputs.dir }}" render
 
       - name: Contrôler le relief (Depth Anything)
         continue-on-error: true
@@ -311,10 +319,10 @@ jobs:
           V=$(ls "${{ steps.done.outputs.dir }}"/out/*.mp4 | head -n 1)
           ffmpeg -i "$V" -af ebur128 -f null - 2>&1 | grep -A1 "Integrated" | tail -n 1
 
-      # Dépôt sauf essai manuel (case archive_upload décochée) ; le cron et `trigger-videos` déposent toujours
+      # Dépôt sauf essai manuel (case frontieres_upload décochée) ; le cron et `trigger-videos` déposent toujours
       - name: Déposer sur Hugging Face
-        if: ${{ github.event_name != 'workflow_dispatch' || inputs.archive_upload != false }}
-        run: uv run python -m auracontent.channels.mystery.cli "${{ steps.done.outputs.dir }}" upload --channel frontieres
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.frontieres_upload != false }}
+        run: uv run python -m auracontent.channels.frontieres.cli "${{ steps.done.outputs.dir }}" upload --channel frontieres
 
       - name: Sauvegarder la vidéo
         if: always()

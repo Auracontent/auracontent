@@ -2,7 +2,7 @@
 
 Chaque phrase de `plan.json` est synthétisée à part (Edge TTS est gratuit et sans quota), rognée de ses blancs, puis la
 narration est recomposée avec les pauses du plan. Résultat : voice/voice.wav et voice/timing.json, au même format que
-les shorts d'archives (auracontent.channels.mystery.timeline les lit tels quels).
+les shorts d'archives (auracontent.channels.finance.timeline les lit).
 
 `"voice": {"engine": "gemini", "name": "Achird", "style": "..."}` : voix Gemini dirigée (une seule prise pour tout le
 texte, découpée aux silences, comme les shorts d'archives) : intonation de conversation, beaucoup moins « voix de
@@ -20,7 +20,7 @@ from pathlib import Path
 
 import numpy as np
 
-from auracontent.channels.mystery.voice import SR, _read, _tempo, _write, trim
+from auracontent.channels.finance.voix_base import SR, _read, _tempo, _write, trim
 
 DEFAULT_VOICE = {"name": "fr-FR-RemyMultilingualNeural", "rate": "-6%", "pitch": "+0Hz"}   # comme finance.yaml
 WORDS_PER_SECOND = 2.6          # Rémy ralenti, mesuré sur la chaîne (finance.yaml : voice_words_per_second)
@@ -64,7 +64,7 @@ def gemini_lines(plan: dict, out: Path) -> list[np.ndarray]:
     """Voix Gemini dirigée : toute la narration en une prise (intonation naturelle), découpée en phrases."""
     import os
 
-    from auracontent.channels.mystery.voice import generate_lines
+    from auracontent.channels.finance.voix_base import generate_lines
 
     key = os.getenv(GEMINI_KEY_ENV, "")
     if not key:

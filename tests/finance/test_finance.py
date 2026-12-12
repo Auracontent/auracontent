@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from auracontent.channels.finance import voice
-from auracontent.channels.mystery.timeline import load
+from auracontent.channels.finance.timeline import load
 from auracontent.channels.finance import cli, plan
 from auracontent.channels.finance.frames import Renderer, stills_times
 
