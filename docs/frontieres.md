@@ -226,9 +226,24 @@ refaite par `uv run python scripts/frontieres_identite.py`. Palette : noir #1111
 
 ## 9. La musique (`"music"`)
 
-`sections` (nappes + piano : `Dm` grave, `Am` mystère, `Dmaj` résolution), `pulse` (battement pendant la tension),
-`rise` (montée jusqu'au choc), `drone` (bourdon après un choc), `hits` (impacts : retournement, révélation).
-Le moteur ajoute un impact sur chaque tampon, un souffle à chaque coupe et un impact final, puis mixe à -14 LUFS.
+Une musique à la chaîne, **inspirée des musiques d'Afrique de l'Ouest et entièrement synthétisée par le moteur**
+(`score.py` : aucun enregistrement, aucun droit d'auteur), rien de la musique de « C'est arrivé ici » :
+kora en ostinato (le cœur), shekere, djembé sur une mesure à 12/8, balafon et tama (tambour parlant) aux moments forts,
+basse grave en bourdon. Elle est adoucie et creusée autour de 2,8 kHz pour laisser la place à la voix.
+
+- `sections` : `[début, fin, mode, pas_s, intensité]`.
+  - `mode` : `"mineur"` (tension, enquête), `"majeur"` (fierté, victoire), `"sauta"` (couleur lumineuse des koras
+    mandingues : la résolution, le retour).
+  - `pas_s` : durée d'un cycle de kora (3,5 à 4,5 s ; plus court = plus pressant).
+  - `intensité` : 0 kora seule, douce ; 1 + shekere ; 2 + djembé ; 3 + balafon et tama. Monte avec l'histoire :
+    1 à l'accroche, 2 pendant les faits qui montent, 3 au retournement, 1 à la chute.
+- **Hors des sections, pas de musique** (la voix et le souffle de pièce seuls), avec des fondus d'entrée et de sortie.
+  Un Short couvre toute la vidéo de sections. Le **format long** n'en met qu'aux moments forts : l'ouverture, les
+  changements de chapitre, le sommet de l'histoire, la fin ; l'exposé se raconte sans musique.
+- `pulse` : battement grave de tama ; `rise` : kora qui monte et s'accélère, shekere qui roule (jusqu'au choc) ;
+  `drone` : bourdon grave après un choc ; `hits` : impacts (retournement, révélation), doublés d'un coup de tama.
+- Le moteur ajoute un coup de tama sur chaque tampon, un souffle à chaque coupe et un impact final, puis mixe à
+  -14 LUFS, la musique compressée par la voix.
 
 ## 10. Contrôle de la planche (obligatoire)
 
