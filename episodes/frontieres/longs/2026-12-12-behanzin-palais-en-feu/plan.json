@@ -1455,25 +1455,22 @@
    "to": "L44"
   },
   {
-   "type": "journal",
+   "type": "image",
    "image": "exp3",
    "keys": [
     [
      0,
      0.7,
      0.3,
-     0.85
+     0.9
     ],
     [
      1,
      0.7,
      0.3,
-     0.6
+     0.7
     ]
    ],
-   "quote": "Le 17 novembre 1892, le général français Alfred Amédée Dodds pénètre dans Abomey, capitale du royaume du Danhomé, après deux ans de guerre sans merci.",
-   "source": "Panneau de l'exposition de Cotonou, 2021",
-   "quote_at": 0.3,
    "from": "L44",
    "to": "L46"
   },
@@ -2437,6 +2434,11 @@
    "text": "LA STATUE DU ROI GLÉLÉ",
    "from": "L75+0.4",
    "to": "L76-0.3"
+  },
+  {
+   "text": "EXPOSITION DE COTONOU · 2021",
+   "from": "L44+0.4",
+   "to": "L45"
   }
  ],
  "stamps": [
