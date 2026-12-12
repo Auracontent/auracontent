@@ -133,10 +133,16 @@ class AudioEngine:
                 }
                 r = requests.post(url, json=payload, timeout=180, headers={"x-goog-api-key": self.gemini_key})
                 if r.status_code == 200:
-                    parts = r.json()["candidates"][0]["content"]["parts"]
+                    # une réponse « 200 » peut arriver sans audio (finishReason OTHER, filtre…) : c'est un échec à
+                    # réessayer, puis le modèle suivant ; avant le 12/12 c'était un KeyError qui arrêtait tout
+                    cand = (r.json().get("candidates") or [{}])[0]
+                    parts = (cand.get("content") or {}).get("parts") or []
                     inline = next((p["inlineData"] for p in parts if "inlineData" in p), None)
                     if not inline:
-                        raise RuntimeError("Gemini : pas de données audio")
+                        last_error = f"Gemini {model} : réponse sans audio (finishReason={cand.get('finishReason')})"
+                        print(f"      ⚠️ {last_error}, nouvel essai")
+                        time.sleep(3)
+                        continue
                     pcm = _strip_provenance(base64.b64decode(inline["data"]))
                     with wave.open(str(path), "wb") as wf:
                         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(24000)

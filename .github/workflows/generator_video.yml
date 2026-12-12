@@ -277,6 +277,15 @@ jobs:
         env:
           REDO: ${{ inputs.frontieres_episode }}
 
+      # Blocs de voix déjà lus (format long) : gardés d'un lancement à l'autre, pour ne pas relire après un quota épuisé
+      - name: Blocs de voix déjà lus
+        if: ${{ inputs.frontieres_episode != '' && inputs.frontieres_episode != null }}
+        uses: actions/cache/restore@v4
+        with:
+          path: episodes/frontieres/**/voice/blocs
+          key: voix-blocs-${{ inputs.frontieres_episode }}-${{ github.run_id }}
+          restore-keys: voix-blocs-${{ inputs.frontieres_episode }}-
+
       - name: Reprise directe (archives, voix, planche)
         if: ${{ steps.ep.outputs.director == 'false' }}
         env:
@@ -390,6 +399,14 @@ jobs:
       - name: Déposer sur Hugging Face
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.frontieres_upload != false }}
         run: uv run python -m auracontent.channels.frontieres.cli "${{ steps.done.outputs.dir }}" upload --channel frontieres
+
+      - name: Garder les blocs de voix lus
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: episodes/frontieres/**/voice/blocs
+          key: voix-blocs-${{ inputs.frontieres_episode || steps.done.outputs.dir }}-${{ github.run_id }}
 
       - name: Sauvegarder la vidéo
         if: always()

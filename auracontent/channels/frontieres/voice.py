@@ -322,6 +322,11 @@ def generate_lines(plan: dict, out: Path, attempts: int = 2) -> list[np.ndarray]
     parts = blocks(plan, texts)
     cache = out / "blocs"
     cache.mkdir(exist_ok=True)
+    # Plusieurs blocs (format long) : tous lus par le même modèle, sinon le timbre change en cours d'épisode. Le modèle
+    # du 1er bloc réussi est gardé (blocs/modele.txt) ; s'il n'a plus de quota, on s'arrête et on reprend demain.
+    pinned = cache / "modele.txt"
+    if len(parts) > 1 and pinned.exists():
+        eng.gemini_models = [pinned.read_text(encoding="utf-8").strip()]
     pieces: list[np.ndarray] = []
     for bi, rg in enumerate(parts):
         done = [cache / f"{bi:02d}_{i:03d}.wav" for i in rg]
@@ -336,7 +341,16 @@ def generate_lines(plan: dict, out: Path, attempts: int = 2) -> list[np.ndarray]
         got = None
         for k in range(attempts):
             full = out / f"gemini_{bi:02d}_{k}.wav"
-            eng._gemini_request(prompt, speech, full)
+            try:
+                eng._gemini_request(prompt, speech, full)
+            except RuntimeError as e:
+                if len(parts) > 1 and bi > 0:
+                    raise RuntimeError(f"bloc {bi + 1}/{len(parts)} impossible ({e}) : les {bi} premiers blocs sont "
+                                       "gardés ; relance l'épisode quand le quota Gemini est revenu (vers 9 h)") from e
+                raise
+            if len(parts) > 1 and not pinned.exists():
+                pinned.write_text(eng.last_model, encoding="utf-8")
+                eng.gemini_models = [eng.last_model]
             total = audio_duration(str(full))
             cuts = split_take(eng, full, total, sub_texts, out)
             if cuts is not None:
@@ -402,9 +416,13 @@ def synthesize(plan: dict, out: Path) -> list[np.ndarray]:
             (out / "moteur.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
             print(f"   voix retenue : {engine}" + (f" (après : {'; '.join(errors)})" if errors else ""))
             return pieces
-        except (RuntimeError, cbx.VoixRefusee) as e:
-            errors.append(f"{engine} : {str(e)[:200]}")
-            print(f"   ⚠️ voix {engine} impossible ({str(e)[:160]})")
+        except Exception as e:                    # noqa: BLE001 : toute panne d'un moteur passe au suivant
+            errors.append(f"{engine} : {type(e).__name__}: {str(e)[:200]}")
+            print(f"   ⚠️ voix {engine} impossible ({type(e).__name__}: {str(e)[:160]})")
+            if engine == "gemini" and plan.get("format") == "long":
+                # format long : pas de secours Chatterbox (10 min sur processeur, autre grain de voix) ; les blocs
+                # Gemini déjà lus sont gardés pour la relance
+                raise RuntimeError("voix Gemini interrompue : " + str(e)) from e
     raise RuntimeError("aucune voix propre : " + " | ".join(errors))
 
 
