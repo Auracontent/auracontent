@@ -1,0 +1,627 @@
+{
+ "slug": "prix-barre-ancrage",
+ "format": "vertical",
+ "theme": "blanc",
+ "sous_titres": true,
+ "suite_de": "2026-12-11-voisin-compare",
+ "title": "Pourquoi un prix barré te fait croire à une affaire",
+ "caption": "Le prix barré ne te donne pas une affaire : il te donne un repère, et ton cerveau s'y accroche. #finance #argent #psychologie #ancrage #soldes #lefricenclair",
+ "mood": "calme",
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/nGXRFhvTx4Q",
+   "vues": 449000,
+   "reprend": "1re image = un objet d'argent concret en gros plan (ici le manteau à 200 €), titre en question/paradoxe, 54 s ; transcriptions indisponibles, jugé sur titres et miniatures"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/TWmZHBvSBr0",
+   "vues": 332000,
+   "reprend": "un chiffre qui claque dès la 1re image (200 € barré) et un rythme de 48 à 90 s ; je reste à environ 45 s, plus court, pour une fin qui tient la promesse"
+  }
+ ],
+ "sources": {
+  "tk": {
+   "name": "Tversky & Kahneman (1974), « Judgment under Uncertainty: Heuristics and Biases », Science 185(4157), 1124-1131 : roue truquée sur 10 ou 65, estimations médianes de 25 % et 45 %",
+   "url": "https://www.science.org/doi/10.1126/science.185.4157.1124"
+  }
+ },
+ "voice": {
+  "engine": "gemini",
+  "name": "Achird",
+  "pause": 0.2,
+  "tempo": 1.03,
+  "style": "Casual, warm, slightly mischievous French voice, like a big brother exposing a shop trick over coffee. Natural conversational rhythm, not a radio announcer: relaxed, a smile in the voice, a little knowing tone on the price tag, a tiny pause before the twist, then land the numbers clearly."
+ },
+ "lines": [
+  {
+   "text": "Le prix barré te ment, même quand il est vrai."
+  },
+  {
+   "text": "Imagine un manteau barré à 200 €, affiché à 120 €.",
+   "say": "Imagine un manteau barré à deux cents euros, affiché à cent vingt euros.",
+   "exemple": true,
+   "direction": "Teasing, setting the scene like a shop assistant."
+  },
+  {
+   "text": "Tu te dis : j'économise 80 € !",
+   "say": "Tu te dis : j'économise quatre-vingts euros !",
+   "calc": "200 - 120 = 80"
+  },
+  {
+   "text": "Sauf que tu sors quand même 120 € de ta poche.",
+   "say": "Sauf que tu sors quand même cent vingt euros de ta poche.",
+   "exemple": true
+  },
+  {
+   "text": "Ton cerveau s'accroche au premier chiffre qu'il voit."
+  },
+  {
+   "text": "Ça s'appelle l'ancrage."
+  },
+  {
+   "text": "En 1974, deux chercheurs ont fait tourner une roue truquée.",
+   "say": "En mille neuf cent soixante-quatorze, deux chercheurs ont fait tourner une roue truquée.",
+   "source": "tk"
+  },
+  {
+   "text": "Elle s'arrêtait sur 10 ou sur 65.",
+   "say": "Elle s'arrêtait sur dix ou sur soixante-cinq.",
+   "source": "tk"
+  },
+  {
+   "text": "Puis : quelle part de pays africains à l'ONU ?"
+  },
+  {
+   "text": "Après le 10 : 25 %. Après le 65 : 45 %.",
+   "say": "Après le dix : vingt-cinq pour cent. Après le soixante-cinq : quarante-cinq pour cent.",
+   "source": "tk"
+  },
+  {
+   "text": "Un nombre sorti du hasard a déplacé les réponses.",
+   "direction": "Slower, a bit amazed."
+  },
+  {
+   "text": "Un prix barré, c'est la même roue. En plus chic.",
+   "direction": "Dry, a hint of irony."
+  },
+  {
+   "text": "L'astuce : cache le prix barré, regarde seulement le prix final."
+  },
+  {
+   "text": "Demande-toi : sans le barré, je le prends ?"
+  },
+  {
+   "text": "La suite : pourquoi les frais cachés arrivent à la fin de ta commande."
+  }
+ ],
+ "scenes": [
+  {
+   "type": "objets",
+   "from": 0,
+   "items": [
+    {
+     "objet": "courses",
+     "at": 0,
+     "pos": [
+      600,
+      290
+     ],
+     "taille": 380,
+     "prix": "200 €",
+     "yeux": "choc"
+    }
+   ],
+   "fleches": {
+    "at": "w:vrai@L0",
+    "n": 3,
+    "sens": "bas",
+    "pos": [
+     880,
+     470
+    ],
+    "hauteur": 300
+   },
+   "bonhomme": {
+    "expr": "choc",
+    "arms": "tete",
+    "taille": 0.62,
+    "reactions": [
+     {
+      "at": "w:ment@L0",
+      "expr": "stresse",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L1",
+   "items": [
+    {
+     "objet": "courses",
+     "at": "w:200@L1",
+     "pos": [
+      330,
+      330
+     ],
+     "taille": 300,
+     "prix": "200 €",
+     "yeux": "neutre"
+    },
+    {
+     "objet": "courses",
+     "at": "w:120@L1",
+     "pos": [
+      720,
+      300
+     ],
+     "taille": 330,
+     "prix": "120 €",
+     "yeux": "content"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "vendeuse",
+     "at": "w:affiché@L1",
+     "pos": [
+      930,
+      560
+     ],
+     "taille": 0.5,
+     "expr": "content",
+     "arms": "montre",
+     "flip": true,
+     "bulle": "quelle affaire !",
+     "bulle_at": "w:120@L1"
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L2",
+   "items": [
+    {
+     "objet": "tirelire",
+     "at": "w:économise@L2",
+     "pos": [
+      620,
+      300
+     ],
+     "taille": 320,
+     "prix": "+80 €",
+     "yeux": "content"
+    }
+   ],
+   "bonhomme": {
+    "expr": "content",
+    "arms": "pouce",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:80@L2",
+      "expr": "fier",
+      "arms": "piece",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L3",
+   "items": [
+    {
+     "objet": "billets",
+     "at": "w:sors@L3",
+     "pos": [
+      560,
+      300
+     ],
+     "taille": 320,
+     "prix": "-120 €",
+     "yeux": "triste"
+    }
+   ],
+   "fleches": {
+    "at": "w:poche@L3",
+    "n": 3,
+    "sens": "bas",
+    "pos": [
+     880,
+     470
+    ],
+    "hauteur": 300
+   },
+   "bonhomme": {
+    "expr": "stresse",
+    "arms": "tete",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:quand@L3",
+      "expr": "choc",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L4",
+   "items": [
+    {
+     "objet": "courses",
+     "at": "w:premier@L4",
+     "pos": [
+      640,
+      300
+     ],
+     "taille": 340,
+     "prix": "200 €",
+     "yeux": "mechant"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "banquier",
+     "at": "w:accroche@L4",
+     "pos": [
+      180,
+      560
+     ],
+     "taille": 0.5,
+     "expr": "malin",
+     "arms": "hanches",
+     "bulle": "regarde ce chiffre",
+     "bulle_at": "w:chiffre@L4"
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L5",
+   "items": [
+    {
+     "objet": "tableau",
+     "at": "L5",
+     "pos": [
+      660,
+      280
+     ],
+     "taille": 560,
+     "texte": "ANCRAGE",
+     "texte_at": "w:ancrage@L5"
+    }
+   ],
+   "bonhomme": {
+    "expr": "malin",
+    "arms": "montre",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:ancrage@L5",
+      "expr": "pense",
+      "arms": "menton"
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L6",
+   "items": [
+    {
+     "objet": "calendrier",
+     "at": "L6",
+     "pos": [
+      650,
+      260
+     ],
+     "taille": 300,
+     "label": "1974"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "narrateur",
+     "at": "w:chercheurs@L6",
+     "pos": [
+      190,
+      560
+     ],
+     "taille": 0.5,
+     "expr": "pense",
+     "arms": "montre"
+    },
+    {
+     "perso": "etudiant",
+     "at": "w:roue@L6",
+     "pos": [
+      900,
+      560
+     ],
+     "taille": 0.5,
+     "expr": "choc",
+     "arms": "tete",
+     "flip": true
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L7",
+   "items": [
+    {
+     "objet": "tableau",
+     "at": "L7",
+     "pos": [
+      660,
+      280
+     ],
+     "taille": 560,
+     "texte": "10  ou  65",
+     "texte_at": "w:10@L7"
+    }
+   ],
+   "bonhomme": {
+    "expr": "pense",
+    "arms": "montre",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:65@L7",
+      "expr": "choc",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L8",
+   "items": [
+    {
+     "objet": "graphique",
+     "at": "L8",
+     "pos": [
+      640,
+      290
+     ],
+     "taille": 340,
+     "label": "pays africains à l'ONU ?",
+     "yeux": "neutre"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "etat",
+     "at": "w:ONU@L8",
+     "pos": [
+      190,
+      560
+     ],
+     "taille": 0.5,
+     "expr": "pense",
+     "arms": "montre",
+     "bulle": "hmm...",
+     "bulle_at": "w:ONU@L8"
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L9",
+   "items": [
+    {
+     "objet": "tableau",
+     "at": "L9",
+     "pos": [
+      590,
+      300
+     ],
+     "taille": 460,
+     "texte": "25 %  vs  45 %",
+     "texte_at": "w:10@L9"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "mamie",
+     "at": "w:10@L9",
+     "pos": [
+      170,
+      560
+     ],
+     "taille": 0.5,
+     "expr": "content",
+     "arms": "bas",
+     "bulle": "25 %",
+     "bulle_at": "w:25@L9"
+    },
+    {
+     "perso": "etudiant",
+     "at": "w:65@L9",
+     "pos": [
+      950,
+      560
+     ],
+     "taille": 0.45,
+     "expr": "stresse",
+     "arms": "haut",
+     "flip": true,
+     "bulle": "45 %",
+     "bulle_at": "w:45@L9"
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L10",
+   "items": [
+    {
+     "objet": "graphique",
+     "at": "L10",
+     "pos": [
+      620,
+      290
+     ],
+     "taille": 340,
+     "label": "un nombre au hasard",
+     "yeux": "choc"
+    }
+   ],
+   "fleches": {
+    "at": "w:déplacé@L10",
+    "n": 4,
+    "pos": [
+     880,
+     470
+    ],
+    "hauteur": 330
+   },
+   "bonhomme": {
+    "expr": "choc",
+    "arms": "tete",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:hasard@L10",
+      "expr": "pense"
+     },
+     {
+      "at": "w:déplacé@L10",
+      "expr": "choc",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L11",
+   "items": [
+    {
+     "objet": "courses",
+     "at": "L11",
+     "pos": [
+      640,
+      300
+     ],
+     "taille": 340,
+     "prix": "200 €",
+     "yeux": "mechant"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "vendeuse",
+     "at": "w:roue@L11",
+     "pos": [
+      180,
+      560
+     ],
+     "taille": 0.5,
+     "expr": "malin",
+     "arms": "montre",
+     "bulle": "plus chic, la roue",
+     "bulle_at": "w:chic@L11"
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L12",
+   "items": [
+    {
+     "objet": "courses",
+     "at": "L12",
+     "pos": [
+      640,
+      300
+     ],
+     "taille": 340,
+     "prix": "120 €",
+     "yeux": "content"
+    }
+   ],
+   "bonhomme": {
+    "expr": "malin",
+    "arms": "montre",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:cache@L12",
+      "expr": "pense",
+      "arms": "menton"
+     },
+     {
+      "at": "w:final@L12",
+      "expr": "fier",
+      "arms": "pouce"
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L13",
+   "items": [
+    {
+     "objet": "courses",
+     "at": "L13",
+     "pos": [
+      640,
+      300
+     ],
+     "taille": 330,
+     "label": "sans le barré ?",
+     "yeux": "neutre",
+     "reactions": [
+      {
+       "at": "w:prends@L13",
+       "yeux": "content"
+      }
+     ]
+    }
+   ],
+   "bonhomme": {
+    "expr": "pense",
+    "arms": "menton",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:prends@L13",
+      "expr": "content",
+      "arms": "piece"
+     }
+    ]
+   }
+  },
+  {
+   "type": "fin",
+   "from": "L14",
+   "kicker": "la suite :",
+   "next": "pourquoi les frais cachés arrivent à la fin de ta commande"
+  }
+ ]
+}

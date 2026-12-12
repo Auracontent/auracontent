@@ -1,0 +1,81 @@
+{
+ "duration": 44.662,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 2.941,
+   "text": "Le prix barré te ment, même quand il est vrai."
+  },
+  {
+   "t0": 3.141,
+   "t1": 6.618,
+   "text": "Imagine un manteau barré à 200 €, affiché à 120 €."
+  },
+  {
+   "t0": 6.818,
+   "t1": 9.08,
+   "text": "Tu te dis : j'économise 80 € !"
+  },
+  {
+   "t0": 9.28,
+   "t1": 11.741,
+   "text": "Sauf que tu sors quand même 120 € de ta poche."
+  },
+  {
+   "t0": 11.941,
+   "t1": 14.253,
+   "text": "Ton cerveau s'accroche au premier chiffre qu'il voit."
+  },
+  {
+   "t0": 14.453,
+   "t1": 16.003,
+   "text": "Ça s'appelle l'ancrage."
+  },
+  {
+   "t0": 16.203,
+   "t1": 20.082,
+   "text": "En 1974, deux chercheurs ont fait tourner une roue truquée."
+  },
+  {
+   "t0": 20.282,
+   "t1": 22.51,
+   "text": "Elle s'arrêtait sur 10 ou sur 65."
+  },
+  {
+   "t0": 22.71,
+   "t1": 25.295,
+   "text": "Puis : quelle part de pays africains à l'ONU ?"
+  },
+  {
+   "t0": 25.495,
+   "t1": 29.96,
+   "text": "Après le 10 : 25 %. Après le 65 : 45 %."
+  },
+  {
+   "t0": 30.16,
+   "t1": 32.641,
+   "text": "Un nombre sorti du hasard a déplacé les réponses."
+  },
+  {
+   "t0": 32.841,
+   "t1": 35.427,
+   "text": "Un prix barré, c'est la même roue. En plus chic."
+  },
+  {
+   "t0": 35.627,
+   "t1": 39.006,
+   "text": "L'astuce : cache le prix barré, regarde seulement le prix final."
+  },
+  {
+   "t0": 39.206,
+   "t1": 41.515,
+   "text": "Demande-toi : sans le barré, je le prends ?"
+  },
+  {
+   "t0": 41.715,
+   "t1": 44.662,
+   "text": "La suite : pourquoi les frais cachés arrivent à la fin de ta commande."
+  }
+ ],
+ "source": "gemini"
+}
