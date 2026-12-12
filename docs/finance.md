@@ -1,0 +1,200 @@
+# Shorts « expliqué par un bonhomme » réalisés (Le Fric en Clair)
+
+> **Style par défaut depuis le 11/12/2026 : section 8** (fond blanc, sous-titres mot à mot, voix Gemini dirigée,
+> casting de personnages, objets vivants, ouverture directe sur les objets). Modèle :
+> `episodes/finance/essais/inflation-style-casual/plan.json`. Le fond noir ne sert plus qu'aux anciens épisodes.
+
+Format inspiré des chaînes d'explication à bonhomme : **un problème d'argent du quotidien que tout le monde vit,
+expliqué par un bonhomme blanc sur fond noir**, avec une accroche qui pique, le mécanisme (souvent psychologique)
+et une astuce concrète. 45 à 60 s en Short vertical ; le même plan peut sortir en vidéo longue 16:9 (`"format": "paysage"`).
+
+**La chaîne s'appelle « Le Fric en Clair » : « L'argent, sans langue de bois. »** Le personnage est celui du logo :
+bonhomme blanc à grosse tête ronde, corps plein, sourcils qui parlent, « ?! » au-dessus de la tête quand il ne comprend
+pas, **la pièce d'or** qu'il brandit quand il a compris. Les couleurs : noir, blanc, **or**. Le lettrage du logo (Anton,
+majuscules, blanc puis or) sert à l'accroche, aux chiffres et à la carte de fin ; l'écriture à la main au reste.
+Ne jamais reprendre le personnage, les miniatures ni les titres d'une autre chaîne : on reprend un format, pas une identité.
+
+**Le ton : sans langue de bois.** Franc, direct, un peu insolent, jamais méprisant : on dit les choses comme elles sont
+(« Ta banque se gave sur ton découvert. »), on tutoie, on ne fait pas la leçon. Pas de jargon, pas de « il convient de ».
+
+Le réalisateur (Claude, dans la tâche `finance` du workflow `generator_video.yml`) choisit le sujet, vérifie
+les faits et écrit `plan.json` ; le moteur `auracontent/channels/finance` fait le reste (voix Gemini dirigée, dessin, musique).
+
+```
+episodes/finance/<AAAA-MM-JJ>-<slug>/
+  plan.json            écrit par le réalisateur (versionné)
+  voice/timing.json    minutage de la voix (versionné) ; voice/voice.wav non versionné
+  stills.jpg           planche de contrôle (versionnée)
+  out/<slug>.mp4       vidéo finale (non versionnée, envoyée sur Hugging Face)
+```
+
+Commandes (depuis la racine) :
+
+```bash
+uv run python -m auracontent.channels.finance.cli episodes/finance/<épisode> check     # contrôle bloquant (plan + repères)
+uv run python -m auracontent.channels.finance.cli episodes/finance/<épisode> voice     # voix de Rémy (Edge TTS)
+uv run python -m auracontent.channels.finance.cli episodes/finance/<épisode> stills    # planche stills.jpg
+uv run python -m auracontent.channels.finance.cli episodes/finance/<épisode> render    # vidéo
+uv run python -m auracontent.channels.finance.cli episodes/finance/<épisode> upload    # Hugging Face -> publisher
+```
+
+`voice --preview` donne un minutage estimé sans réseau ; une vidéo faite ainsi n'a pas de voix et `upload` la refuse.
+Une voix enregistrée à la main remplace Rémy : `voice/lines/00.wav`, `01.wav`... (une par phrase).
+Modèle complet : `episodes/finance/_exemple/plan.json`.
+
+---
+
+## 1. Choisir le sujet
+
+**D'abord, la suite promise.** Chaque épisode finit en annonçant le suivant (« la suite : comment tenir jusqu'au 30 »).
+Cette promesse est tenue : lance `uv run python -m auracontent.channels.finance.cli episodes/finance suite`.
+- S'il affiche une suite promise, **c'est le sujet de l'épisode**, et `plan.json` porte `"suite_de": "<dossier qui l'a annoncée>"`.
+- Si un sujet est imposé (tâche lancée avec un sujet), l'épisode est hors suite : `"hors_suite": "sujet imposé"`, et sa
+  carte de fin **réannonce la même suite** (même `next`, même dernière phrase de voix) ; elle reste due à l'épisode suivant.
+- Un épisode en échec (`PROBLEME.md`) ou un essai non publié (`ESSAI.md`, posé par le workflow) ne compte pas :
+  sa promesse n'existe pas.
+- `check` refuse un plan qui ne respecte pas ces règles. La suite que tu annonces à ton tour doit être un sujet que tu
+  sais pouvoir traiter et sourcer demain (pas de promesse vague comme « un secret incroyable »).
+
+S'il n'y a aucune suite promise (premier épisode), choisis librement :
+
+- **Un problème d'argent que le spectateur vit lui-même** : être à découvert, ne pas arriver à épargner, les
+  abonnements oubliés, les achats d'impulsion, le paiement en plusieurs fois, les soldes, la carte sans contact,
+  le crédit renouvelable, la comparaison aux autres, l'argent et le stress, les frais bancaires...
+- Le cœur de la vidéo est **un mécanisme** qu'on peut dessiner : un biais (biais du présent, ancrage, aversion
+  à la perte, effet de dotation...), une technique commerciale, un calcul qui surprend.
+- Pas de doublon : lis les `plan.json` de `episodes/finance/` et évite le même sujet que les 10 derniers
+  (la suite promise n'est pas un doublon : elle prolonge l'épisode d'avant sous un autre angle).
+
+## 2. Vérifier les faits
+
+- Un fait (une étude, un biais, une loi, un taux, un frais bancaire) est vérifié dans une source fiable :
+  Banque de France, AMF, Insee, INC / 60 Millions de consommateurs, service-public.fr, institut de la finance
+  comportementale, articles scientifiques (HAL, revues). Chaque source va dans `"sources"` (`name` + `url`).
+- **Chaque phrase qui contient un chiffre porte `source`, `calc` ou `exemple`** :
+  - `source` : la clé d'une source (fait réel) ;
+  - `calc` : un calcul fait à partir de chiffres sourcés ;
+  - `exemple: true` : un **montant fictif présenté comme un exemple** (« Imagine : ton salaire de 1 850 € »).
+    La phrase doit le faire comprendre (« imagine », « disons », « par exemple »).
+- `check` refuse un plan qui ne le fait pas, et tout chiffre sans `say`.
+
+## 3. Règles de la chaîne
+
+- On explique et on donne des **habitudes** de budget (mettre de côté le jour de la paie, attendre 48 h avant un achat,
+  couper les abonnements inutiles). **Jamais de produit financier recommandé, jamais d'ordre d'investir**
+  (achète, investis, place, vends, emprunte, souscris...), jamais de promesse (rendement garanti, sans risque, devenir
+  riche) : `check` les refuse.
+- Pas de moquerie du spectateur : le bonhomme vit le problème avec lui (« t'es à découvert » est un constat, pas un reproche).
+- **Pas d'« abonne-toi »** ni à l'écran ni dans la voix : la fin annonce le prochain sujet, c'est elle qui donne
+  envie de revenir. `check` refuse « abonne » dans un titre ou une carte de fin.
+- La carte de fin affiche d'office « Contenu pédagogique, pas un conseil en investissement. »
+
+## 4. Écrire la voix (`"lines"`)
+
+- **Short vertical : 110 à 150 mots prononcés** (le contrôle accepte 90 à 165), soit 45 à 60 s.
+  Vidéo longue (`paysage`) : 400 à 1 700 mots.
+- Une entrée = une phrase de 3 à 15 mots, tutoiement, ton de grand frère, un peu d'humour, aucun jargon.
+- Structure :
+  1. **accroche** (phrase 0, **10 mots au plus**, `check` le vérifie) : une vérité qui pique, dite cash, adressée au
+     spectateur, qui donne envie de savoir pourquoi (« Tu paies des trucs que tu n'utilises plus. », « Ta banque gagne
+     de l'argent quand t'es à découvert. »). Jamais d'introduction (« Aujourd'hui on parle de… »), jamais de question molle ;
+  2. **la situation** en 3 à 5 phrases, avec un exemple chiffré qu'on voit (salaire, dépenses) ;
+  3. **le retournement** : « Le problème, ce n'est pas X. C'est Y. » puis le mécanisme en 2 ou 3 phrases ;
+  4. **l'astuce** : une habitude concrète, montrée ;
+  5. **la suite** : le sujet du prochain épisode (« La suite : comment tenir jusqu'au 30 sans te priver. »), le même que
+     le `next` de la carte de fin. Ce sera le sujet obligatoire de l'épisode suivant (section 1).
+- Chiffres en chiffres dans `text`, **`say` obligatoire dès qu'il y a un chiffre** (la phrase telle que Rémy la lit).
+- `"pause"` : silence après la phrase (défaut 0,3 s) ; 0,5 à 0,6 s après l'accroche, avant le retournement et avant la suite.
+
+## 5. Les scènes (`"scenes"`)
+
+Chaque scène commence à `"from"` (références de temps : `0`, `"L3"`, `"L3@0.5"`, `"L3.end"`, `"w:mot@L3"`, `"L3+0.4"`)
+et dure jusqu'à la suivante. La première est une `accroche` à `0`, la dernière une `fin`.
+
+Champs communs :
+- `title` : la phrase clé écrite à la main en haut (60 caractères au plus ; c'est aussi ce que lit un spectateur sans
+  le son, donc elle résume la voix) ; `title_color` (`blanc`, `rouge`, `jaune`, `vert`, `or`, `gris`) ; `title_at`.
+- `title2` : une 2e ligne qui arrive plus tard (jaune par défaut), `title2_at`, `title2_color`.
+- `bonhomme` : `expr` (`neutre`, `content`, `triste`, `choc`, `stresse`, `pense`, `fier`, `malin`, `colere`), `arms`
+  (`bas`, `haut`, `tete`, `montre`, `pouce`, `salut`, `menton`, `piece` (il brandit la pièce d'or du logo), `hanches`),
+  `pos` (`gauche`, `centre`, `droite` ; vertical seulement), `cache`, et **`reactions`** :
+  `[{"at": "L5", "expr": "stresse"}, {"at": "L6@0.5", "arms": "tete", "hop": true}]`.
+  `choc` affiche « ! », `pense` « ? », `stresse` « ?! » et une goutte de sueur. `hop` le fait sauter ; `choc`, `colere`,
+  `hop` ou `"zoom": true` donnent un coup de zoom et un tremblement de caméra avec un impact sonore.
+- `pluie` : pluie grise sur toute l'image (coup dur ; pas dans l'accroche, qu'elle rend triste au lieu de choquante).
+
+| Type | Champs | Usage |
+|---|---|---|
+| `accroche` | `title` (30 caractères au plus : 2 lignes énormes, blanc puis or), `chiffre` (un montant qui claque en or, avec `chiffre_at`), `carte` (« -312 € » sur une carte bancaire), `carte_at`, `sous_titre`, `sous_titre_at` | la 1re image : le problème |
+| `compteur` | `value`, `start`, `format` (« {n} € »), `count_at`, `count_seconds`, `color`, `legende`, `pieces` (`pile` ou `fuite`) | un montant qui monte ou qui fond |
+| `notifications` | `items` (1 à 5, « Livraison -24 € »), `at` (une référence par notification), `compteur` {`start`, `value`, `format`, `fuite`} | les petites dépenses qui s'accumulent |
+| `choix` | `left` / `right` {`label`, `value`, `at`, `couleur`}, `cerveau` (bulle avec un cerveau, oui par défaut), `pick` (0 ou 1), `pick_at`, `pick_label` | deux options, le cerveau choisit |
+| `repartition` | `source_label` (« salaire »), `parts` (1 à 3) {`label`, `at`, `couleur`, `bocal`, `fill`} | où part l'argent (épargne d'abord) |
+| `liste` | `items` (1 à 3 phrases courtes), `at` | 2 ou 3 conseils ou conséquences |
+| `fin` | `kicker` (« la suite : »), `next` (le prochain sujet) | carte de fin, le bonhomme salue |
+
+- **Une scène par idée, 4 à 12 s**, et l'image suit la voix : chaque élément arrive quand la voix le dit (`at`, `count_at`,
+  `pick_at` sur le mot exact avec `w:mot@Lx`). Le bonhomme **réagit** au moins une fois par scène.
+- Un montant affiché (carte, compteur, notifications, boîtes) est le même que celui dit dans la voix.
+- `"mood"` : `calme` ou `tension` (musique) ; `"format"` : `vertical` (défaut) ou `paysage`.
+
+## 5 bis. Une accroche explosive (les 2 premières secondes décident de tout)
+
+Le moteur fait déjà sa part : à l'image 0 le titre est **déjà écrit en entier** (énorme, au lettrage du logo), la caméra
+arrive en coup de zoom avec un tremblement, des rayons dorés jaillissent, un impact sonore part, et chaque scène suivante
+entre avec un whoosh et un petit coup de zoom. À toi de faire le reste :
+- le titre de l'accroche dit le problème en 2 à 5 mots, au présent, à la 2e personne (« TU PAIES POUR RIEN »,
+  « T'ES À DÉCOUVERT »), et la voix le dit en même temps (phrase 0 de 10 mots au plus) ;
+- le bonhomme est en `choc` ou `stresse`, bras `tete`, dès l'image 0 (jamais `neutre`) ;
+- s'il y a un chiffre choc vrai et sourcé, mets-le en `chiffre` avec `chiffre_at` sur le mot exact ;
+- **une scène nouvelle toutes les 3 à 6 s** et au moins une réaction forte (`choc`, `hop`, `zoom`) par scène :
+  quand rien ne bouge, le pouce swipe ;
+- la première image doit faire une bonne miniature : lis l'image 0 de la planche comme si c'était une miniature.
+
+## 6. Contrôle de la planche (obligatoire)
+
+Après `voice` puis `stills`, lis `stills.jpg` (temps dans `stills_times.json`), corrige le plan et relance `stills` tant qu'il reste :
+- un texte coupé, trop petit pour un téléphone, ou qui chevauche le bonhomme ou un autre texte ;
+- un élément qui arrive avant ou après ce que dit la voix ;
+- un montant affiché différent du montant dit ;
+- une scène où le bonhomme ne réagit pas, ou qui ne montre pas ce que dit la voix.
+
+`check` puis `stills` doivent passer sans erreur. Ne relance `voice` que si tu as changé le texte d'une phrase.
+
+## 7. Légende et métadonnées
+
+- `"title"` : 70 caractères au plus, franc et direct (« Pourquoi t'es toujours à découvert (expliqué par un bonhomme) »).
+- `"caption"` : 1 ou 2 phrases, puis 4 à 6 hashtags (`#finance #argent` + le sujet). Les sources, la mention
+  « pas un conseil » et `#lefricenclair` sont ajoutées à l'upload.
+
+## 8. Variante « fond blanc » (objets dessinés, sous-titres mot à mot)
+
+Deux champs du plan, l'un sans l'autre possible :
+- `"theme": "blanc"` : fond blanc, encre noire, bonhomme blanc cerné de noir (défaut : `"noir"`).
+- `"sous_titres": true` : la voix s'affiche par groupes de 1 à 3 mots sous l'image ; le bonhomme rapetisse pour leur laisser la place.
+
+Scène `objets` : `items` (1 à 6) {`objet`, `at`, `prix` (`true` = « €€€ », ou un texte court comme « +6,8 % »), `pos` [x, y] et
+`taille` dans le cadre 1000 x 560, `label`}, `fleches` {`at`, `n`, `sens` (`haut` / `bas`), `pos`, `hauteur`, `couleur`},
+`chiffre` (+ `chiffre_at`, `chiffre_pos`). Objets : maison, voiture, courses, essence, billets, factures, ordi, tirelire,
+cafe, salaire, telephone, baril. `"bonhomme": {"cache": true}` laisse toute la place aux objets.
+`compteur` accepte `decimals` (« 5,2 % »). Essai : `episodes/finance/essais/inflation-style-casual/`.
+
+Voix plus naturelle : `"voice": {"engine": "gemini", "name": "Achird", "style": "<consigne en anglais>", "tempo": 1.03}`.
+Gemini lit tout le texte d'une seule prise (intonation de conversation), découpée ensuite aux silences ; `"direction"` sur
+1 à 3 phrases clés. Clé `GEMINI_API_KEY_FINANCE` ; si Gemini échoue, l'étape échoue (pas de repli silencieux sur Rémy).
+Une voix enregistrée à la main (`voice/lines/00.wav`...) reste la plus naturelle.
+
+### Casting, objets vivants, carte source (fond blanc)
+
+- `"persos"` (toute scène) : d'autres personnages entrent selon la voix : `narrateur`, `banquier`, `patron`, `vendeuse`,
+  `mamie`, `etudiant`, `robot`, `etat`. Champs : `perso`, `at`, `pos` [x, y des pieds dans le cadre 1000 x 560], `taille`
+  (0,5 à 0,65), `expr`, `arms`, `flip`, `bulle` + `bulle_at` (bulle de dialogue courte), `reactions` (`expr`, `arms`,
+  `hop`, `bulle`). Tous gardent la grosse tête ronde du logo ; jamais le personnage d'une autre chaîne.
+- Scène `objets` avec sous-titres : le bonhomme joue dans l'image, à gauche (`bonhomme.taille`, `bonhomme.at_xy`) ;
+  `"cache": true` laisse la place aux autres personnages.
+- Objets vivants : `"yeux"` (`neutre`, `content`, `choc`, `triste`, `mechant`) et `reactions` [{`at`, `yeux`}].
+- `monstre` : le monstre « Inflation » (méchant récurrent, il mâche des pièces) ; `bureau` (`"devant": true` : posé devant
+  le bonhomme) ; `tableau` (`texte` écrit à la craie, `texte_at`).
+- `"citation"` : {`texte` (une phrase exacte de la source, 25 mots au plus), `surligne` (le morceau surligné au fil de la
+  voix), `surligne_at`, `source`, `at`, `y`} : la carte « source » tapée, surlignée en jaune.
+- Rythme : une image nouvelle toutes les 1 à 3 s ; un personnage ou un objet qui réagit à chaque idée.

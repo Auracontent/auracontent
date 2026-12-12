@@ -10,7 +10,7 @@
 [project]
 name = "auracontent"
 version = "1.0.0"
-description = "Automated faceless video factory"
+description = "Shorts réalisés par Claude : C'est arrivé ici (mystery) et Le Fric en Clair (finance)"
 requires-python = ">=3.10,<3.13"
 
 # ---------------------------------------------------------------------------
@@ -24,8 +24,7 @@ default = [
     "pyyaml>=6.0",
     "huggingface_hub>=0.24.0",
     "requests>=2.31.0",
-    "openai>=1.0.0",        # client LLM (Groq / OpenRouter, API compatible OpenAI)
-    "pillow>=10.0.0",       # image de secours (scraping_helpers)
+    "pillow>=10.0.0",
 ]
 
 # ---- Media Processing (Audio / Video) -------------------------------------
@@ -35,7 +34,6 @@ media = [
     "numpy>=1.26",
     "opencv-python-headless>=4.9",
     "global-land-mask>=1.0.0",   # cartes des shorts d'archives
-    "ffmpeg-python>=0.2.0",
     "mutagen>=1.47.0",
 ]
 

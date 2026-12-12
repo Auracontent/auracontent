@@ -9,51 +9,31 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Build outputs
+# Sorties de build
 /dist
 /build
-/video-gen
-/assets/audio_clips
-/assets/final
-/assets/temp
-/assets/video_clips
-/modules/__pycache__
-/assets/avatar/avatar.mp4
-/assets/avatar/Gemini_Generated_Image_ww2ko4ww2ko4ww2k.png
 *.log
 *.mp4
-!assets/videos/*.mp4
-!assets/backgrounds/*.mp4
-
-# Sorties du Composer
-/temp/
-/output/
 __pycache__/
-
-# État synchronisé sur Hugging Face (meta/), source de vérité = HF
-/assets/shared/state/
 
 # Clés locales (jamais commitées)
 .gemini_key*
 
-# Shorts d'archives : seuls plan.json, stills.jpg, img/credits.json et voice/timing.json sont versionnés
-episodes/archive/*/img/*.jpg
-episodes/archive/*/img/*.depth.png
-episodes/archive/*/voice/*.wav
-episodes/archive/*/voice/lines/
-episodes/archive/*/build/
-episodes/archive/*/out/
+# mystery (shorts d'archives) : seuls plan.json, stills.jpg, img/credits.json et voice/timing.json sont versionnés
+episodes/mystery/*/img/*.jpg
+episodes/mystery/*/img/*.depth.png
+episodes/mystery/*/voice/*.wav
+episodes/mystery/*/voice/lines/
+episodes/mystery/*/build/
+episodes/mystery/*/out/
 
-# Shorts « L'éco du jour » (finance) : seuls plan.json, stills.jpg et voice/timing.json sont versionnés
+# finance (bonhomme) : seuls plan.json, stills.jpg et voice/timing.json sont versionnés
 episodes/finance/*/voice/*.wav
 episodes/finance/*/voice/edge/
 episodes/finance/*/voice/lines/
 episodes/finance/*/build/
 episodes/finance/*/out/
-
-# Format « expliqué par un bonhomme » (finance) : seuls plan.json, stills.jpg et voice/timing.json sont versionnés
-episodes/bonhomme/*/voice/*.wav
-episodes/bonhomme/*/voice/edge/
-episodes/bonhomme/*/voice/lines/
-episodes/bonhomme/*/build/
-episodes/bonhomme/*/out/
+# essais : le plan et la planche seulement (la voix est refaite à chaque rendu)
+episodes/finance/essais/*/voice/
+episodes/finance/essais/*/build/
+episodes/finance/essais/*/out/
