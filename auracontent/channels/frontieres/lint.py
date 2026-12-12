@@ -41,6 +41,11 @@ MAX_IMAGE_USES = 2
 RELIEF_MIN_H = 0.85      # plan en relief : cadrage assez large pour voir le fond (sauf le 1er plan)
 MAX_TITLE = 70
 WORDS_MIN, WORDS_MAX = 85, 115   # mots prononcés (`say` s'il existe) : 30 à 40 s avec Orus
+# Format long (`"format": "long"`, 8 à 20 min) : autres bornes, pas de boucle, carte dans la 1re minute,
+# chapitres annoncés par des cartons (`"chapitre": true`), musique seulement aux moments forts.
+LONG_WORDS_MIN, LONG_WORDS_MAX = 1100, 3200
+LONG_MAP_BEFORE = 60.0
+LONG_MIN_CHAPTERS = 3
 BANNED_TITLE = ("secret", "découvrez", "decouvrez", "mystère", "mystere", "caché", "cache ", "dévoil", "devoil",
                 "incroyable", "hallucinant")
 
@@ -113,6 +118,8 @@ def check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> t
         err("date", f"la 1re phrase ouvre sur une date (« {lines[0]['text'][:50]} ») : ouvre sur le paradoxe, "
                     "la date vient après")
 
+    long = plan.get("format") == "long"
+    map_before = LONG_MAP_BEFORE if long else MAP_BEFORE
     if shots:
         s0 = shots[0]
         if s0.get("type", "image") == "image" and s0.get("keys"):
@@ -121,9 +128,14 @@ def check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> t
                 err("ouverture", f"1er plan trop large (h = {h:g} > {FIRST_SHOT_MAX_H}) : le sujet doit remplir "
                                  "au moins la moitié de l'écran dès la 1re image")
         maps = [s for s in shots if s.get("type") == "map"]
-        if not maps or maps[0]["t0"] > MAP_BEFORE:
+        if not maps or maps[0]["t0"] > map_before:
             when = f"à {maps[0]['t0']:.1f} s" if maps else "absente"
-            err("map", f"carte {when} : il faut un plan `map` qui situe le lieu avant {MAP_BEFORE:g} s")
+            err("map", f"carte {when} : il faut un plan `map` qui situe le lieu avant {map_before:g} s")
+        if long:
+            chapters = [x for x in shots if x.get("type") == "card" and x.get("chapitre")]
+            if len(chapters) < LONG_MIN_CHAPTERS:
+                err("chapitres", f"{len(chapters)} carton(s) de chapitre : il en faut au moins {LONG_MIN_CHAPTERS} "
+                                 "(plans `card` avec \"chapitre\": true) ; ils font les chapitres YouTube")
 
     uses = Counter(s.get("image") for s in shots if s.get("image"))
     for key, n in uses.items():
@@ -161,6 +173,12 @@ def check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> t
                                       "élargis (h de 0,95 à 0,88 par exemple) ou mets \"depth\": 0 pour un gros plan")
 
     new = history is not None                     # règles du 12/12/2026 : nouveaux épisodes seulement
+    if long:
+        n_words = sum(len(re.findall(r"[\wÀ-ÿ'’-]+", ln.get("say") or ln.get("text", ""))) for ln in lines)  # noqa: RUF001
+        if n_words and not LONG_WORDS_MIN <= n_words <= LONG_WORDS_MAX:
+            err("longueur", f"voix de {n_words} mots : un épisode long en fait {LONG_WORDS_MIN} à {LONG_WORDS_MAX} "
+                            "(8 à 20 min)")
+        return errors, warnings                   # pas de boucle ni de limite de Short en format long
     if new:
         n_words = sum(len(re.findall(r"[\wÀ-ÿ'’-]+", ln.get("say") or ln.get("text", ""))) for ln in lines)  # noqa: RUF001
         if n_words > WORDS_MAX:

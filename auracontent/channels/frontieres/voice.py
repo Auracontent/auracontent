@@ -274,8 +274,37 @@ def split_take(eng, full: Path, total: float, texts: list[str], out: Path) -> li
     return None
 
 
+BLOCK_WORDS, BLOCK_LINES = 380, 28      # une requête Gemini lit au plus ce bloc (format long : plusieurs requêtes)
+
+
+def blocks(plan: dict, texts: list[str]) -> list[range]:
+    """Découpe la narration en blocs lus chacun d'une traite : un seul bloc pour un Short ; pour un épisode long,
+    des blocs d'environ 380 mots, coupés de préférence à un début de chapitre (`"chapitre": true` sur la phrase) :
+    si un chapitre commence dans les 6 phrases qui suivent la limite, le bloc va jusqu'à lui (30 % de marge)."""
+    lines = plan["lines"]
+    n_words = [len(x.split()) for x in texts]
+    chapter = [bool(lines[i].get("chapitre")) for i in range(len(texts))]
+    out, start, words = [], 0, 0
+    i = 0
+    while i < len(texts):
+        over = i > start and (words + n_words[i] > BLOCK_WORDS or i - start >= BLOCK_LINES)
+        if i > start and chapter[i] and words > BLOCK_WORDS * 0.5:
+            cut = True
+        elif over:
+            ahead = next((j for j in range(i, min(len(texts), i + 7)) if chapter[j]), None)
+            cut = ahead is None or ahead == i or words + sum(n_words[i:ahead]) > BLOCK_WORDS * 1.3
+        else:
+            cut = False
+        if cut:
+            out.append(range(start, i)); start, words = i, 0
+        words += n_words[i]; i += 1
+    out.append(range(start, len(texts)))
+    return out
+
+
 def generate_lines(plan: dict, out: Path, attempts: int = 2) -> list[np.ndarray]:
-    """Une requête Gemini pour toute la narration, découpée en phrases. Lève une erreur sans voix de secours."""
+    """Voix Gemini, bloc par bloc (un seul pour un Short), découpée en phrases. Chaque bloc réussi est gardé dans
+    voice/blocs/ : relancer après un quota épuisé ne relit que les blocs manquants. Erreur sans voix de secours."""
     from auracontent.services.audios.audio import AudioEngine, audio_duration
 
     eng = AudioEngine({"engines": ["gemini"], "gemini": {}, "gemini_models": list(GEMINI_MODELS),
@@ -283,20 +312,43 @@ def generate_lines(plan: dict, out: Path, attempts: int = 2) -> list[np.ndarray]
     if "gemini" not in eng.engines:
         raise RuntimeError("GEMINI_API_KEY absent : pas de voix Gemini.")
     texts = [eng.prepare_text(ln.get("say") or ln["text"]) for ln in plan["lines"]]
-    prompt, speech = prompt_for(plan, texts)
-    for k in range(attempts):
-        full = out / f"gemini_{k}.wav"
-        eng._gemini_request(prompt, speech, full)
-        total = audio_duration(str(full))
-        cuts = split_take(eng, full, total, texts, out)
-        if cuts is not None:
-            x = _read(full)
-            bounds = [0.0] + cuts + [total]
-            generate_lines.model = getattr(eng, "last_model", None)
-            print(f"   voix Gemini : modèle {generate_lines.model}")
-            return [trim(x[int(a * SR):int(b * SR)]) for a, b in zip(bounds, bounds[1:])]
-        print(f"   découpage aux silences impossible (essai {k + 1}/{attempts})")
-    raise RuntimeError("la voix Gemini ne se découpe pas en phrases : relancer, ou raccourcir les phrases.")
+    parts = blocks(plan, texts)
+    cache = out / "blocs"
+    cache.mkdir(exist_ok=True)
+    pieces: list[np.ndarray] = []
+    for bi, rg in enumerate(parts):
+        done = [cache / f"{bi:02d}_{i:03d}.wav" for i in rg]
+        sig = "\n".join(texts[i] for i in rg)
+        sig_file = cache / f"{bi:02d}.txt"
+        if all(f.exists() for f in done) and sig_file.exists() and sig_file.read_text(encoding="utf-8") == sig:
+            pieces += [_read(f) for f in done]
+            continue
+        sub = dict(plan, lines=[plan["lines"][i] for i in rg])
+        sub_texts = [texts[i] for i in rg]
+        prompt, speech = prompt_for(sub, sub_texts)
+        got = None
+        for k in range(attempts):
+            full = out / f"gemini_{bi:02d}_{k}.wav"
+            eng._gemini_request(prompt, speech, full)
+            total = audio_duration(str(full))
+            cuts = split_take(eng, full, total, sub_texts, out)
+            if cuts is not None:
+                x = _read(full)
+                bounds = [0.0] + cuts + [total]
+                got = [trim(x[int(a * SR):int(b * SR)]) for a, b in zip(bounds, bounds[1:])]
+                break
+            print(f"   bloc {bi + 1}/{len(parts)} : découpage impossible (essai {k + 1}/{attempts})")
+        if got is None:
+            raise RuntimeError("la voix Gemini ne se découpe pas en phrases : relancer, ou raccourcir les phrases.")
+        for f, x in zip(done, got):
+            _write(f, x)
+        sig_file.write_text(sig, encoding="utf-8")
+        pieces += got
+        if len(parts) > 1:
+            print(f"   bloc {bi + 1}/{len(parts)} lu ({len(rg)} phrases)")
+    generate_lines.model = getattr(eng, "last_model", None) or getattr(generate_lines, "model", None)
+    print(f"   voix Gemini : modèle {generate_lines.model}")
+    return pieces
 
 
 def save_reference(pieces: list[np.ndarray], cfg: dict) -> None:

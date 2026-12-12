@@ -22,7 +22,7 @@ def test_habillage_de_la_chaine():
     assert p["brand"]["watermark"].startswith("frontieres/") and (ASSETS_DIR / p["brand"]["watermark"]).exists()
     assert (ASSETS_DIR / p["brand"]["titre_font"]).exists()
     assert p["brand"]["accent"] != [255, 212, 0]                     # jamais le jaune de « C'est arrivé ici »
-    assert p["brand"]["surligne"] is True and p["end_sub"][0].startswith("ABONNE-TOI")
+    assert p["brand"]["surligne"] is True and p["end_sub"] == []          # carton final : le titre seul
 
 
 def test_le_plan_l_emporte():

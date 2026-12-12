@@ -206,10 +206,10 @@ Règles :
 
 ## 8. L'habillage
 
-Couleurs, polices, filigrane et phrase de fin sont ceux de la chaîne (moteur, et section `marque` de
+Couleurs, polices et filigrane sont ceux de la chaîne (moteur, et section `marque` de
 `config/channels/frontieres.yaml`) : rien à écrire dans `plan.json`. Noir, blanc et rouge, façon Nota Bene (jamais de
 jaune) : mots clés en blanc sur bandeau rouge, titres en Archivo étroite comme le logo, filigrane « Avant les
-Frontières » en haut à gauche, phrase de fin « Abonne-toi : un royaume oublié chaque jour ».
+Frontières » en haut à gauche. Le carton final ne montre que le titre de l'histoire (`end_title`), sans « abonne-toi ».
 
 - `"hook"` : 2 ou 3 lignes de 22 caractères au plus, affichées 3,6 s ; la dernière (en rouge) est le retournement.
 - `"header"` : le sujet et l'année (« LE ROI REQUIN D'ABOMEY · 1892 »), affiché ensuite en haut.
@@ -274,3 +274,35 @@ Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits i
 - `"caption"` : 1 ou 2 phrases qui donnent envie, puis **une question courte** qui appelle un commentaire (« Tu
   connaissais cette histoire ? », « On t'en avait parlé à l'école ? »), puis **2 ou 3 hashtags** au plus :
   `#histoire` + le royaume ou le pays. Le hashtag de marque `#avantlesfrontieres` est ajouté à l'upload.
+
+## 12. Le format long (8 à 20 min, 16:9)
+
+Lancé avec `frontieres_format: long` : dossier `episodes/frontieres/longs/<date>-<slug>/`, `"format": "long"` dans
+`plan.json`. Même méthode que le Short (faits sourcés, archives Commons, planche contrôlée, ton de la section 2),
+mais une autre écriture : on raconte une histoire entière, pas un paradoxe.
+
+**Structure** (1 100 à 3 200 mots, soit 8 à 20 min ; `lint` refuse hors de ces bornes) :
+1. **Ouverture (30 à 60 s)** : la scène la plus forte de l'histoire, au présent, sans date en première phrase, puis
+   la promesse de l'épisode (« ce que cette statue a vu, et pourquoi elle est revenue »). Musique.
+2. **3 à 6 chapitres**, chacun annoncé par un carton : plan `card` avec `"chapitre": true`, `title` (« CHAPITRE 2 »)
+   et `sub` (« LE ROI REQUIN »), 3 à 4 s, pendant un silence de la voix. Ils deviennent les chapitres YouTube
+   (`out/chapitres.txt`). Mets aussi `"chapitre": true` sur la 1re phrase de chaque chapitre (la voix est lue par
+   blocs coupés là).
+3. Chaque chapitre ouvre une **question** et la ferme sur un **fait nouveau** qui relance vers le suivant.
+4. **Fin** : retour sur l'image d'ouverture, ce que l'histoire dit aujourd'hui, puis la question aux spectateurs.
+
+**Image** : une archive toutes les 5 à 10 s (80 à 150 plans pour 12 min) ; une carte dans la 1re minute qui part de
+l'Afrique entière, puis une carte à chaque changement de lieu ; `labels` (nom, titre, date) en bas à gauche quand
+une personne ou un lieu apparaît ; `stamps` rares (2 ou 3 sur tout l'épisode). `hook` facultatif (titre au centre
+pendant 5 s). Pas de sous-titres incrustés : le moteur écrit `out/<slug>.srt` pour YouTube.
+
+**Musique** : **seulement aux moments forts** : l'ouverture, chaque carton de chapitre (entrée sur le carton, sortie
+quelques phrases après), le sommet de l'histoire, la fin. L'exposé se raconte sur la voix seule (et le souffle de
+pièce) : en tout, pas plus de la moitié de l'épisode sous musique. Varie les modes et l'intensité d'une section à
+l'autre (section 9).
+
+**Voix** : Orus, lue par blocs d'environ 380 mots (un bloc = une requête Gemini) ; `voice` ne relit que les blocs
+manquants s'il est relancé dans le même lancement. Phrases de 8 à 25 mots, plus amples que dans un Short.
+
+**Sorties** (artefact du workflow) : `out/<slug>.mp4` (1920 x 1080), `out/<slug>.srt` (sous-titres à envoyer sur
+YouTube), `out/chapitres.txt` (à coller dans la description), `stills.jpg`.

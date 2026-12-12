@@ -53,6 +53,7 @@ episodes/frontieres/*/img/*.depth.png
 episodes/frontieres/*/voice/*.wav
 episodes/frontieres/*/voice/lines/
 episodes/frontieres/*/voice/chatterbox/
+episodes/frontieres/*/voice/blocs/
 episodes/frontieres/*/build/
 episodes/frontieres/*/out/
 episodes/frontieres/essais/*/img/*.jpg
@@ -60,5 +61,14 @@ episodes/frontieres/essais/*/img/*.depth.png
 episodes/frontieres/essais/*/voice/*.wav
 episodes/frontieres/essais/*/voice/lines/
 episodes/frontieres/essais/*/voice/chatterbox/
+episodes/frontieres/essais/*/voice/blocs/
+episodes/frontieres/longs/*/img/*.jpg
+episodes/frontieres/longs/*/img/*.depth.png
+episodes/frontieres/longs/*/voice/*.wav
+episodes/frontieres/longs/*/voice/lines/
+episodes/frontieres/longs/*/voice/chatterbox/
+episodes/frontieres/longs/*/voice/blocs/
+episodes/frontieres/longs/*/build/
+episodes/frontieres/longs/*/out/
 episodes/frontieres/essais/*/build/
 episodes/frontieres/essais/*/out/
