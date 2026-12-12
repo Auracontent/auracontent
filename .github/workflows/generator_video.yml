@@ -266,15 +266,37 @@ jobs:
           echo "date=$D" >> "$GITHUB_OUTPUT"
           ls -d $B/$D-*/ 2>/dev/null | sort > "$RUNNER_TEMP/episodes_avant.txt" || true   # épisodes du jour déjà là (2e lancement)
           if [ -z "$GEMINI_API_KEY" ]; then echo "::error::Secret GEMINI_API_KEY_FRONTIERES ou GEMINI_API_KEY absent : pas de voix."; exit 1; fi
+          # Reprise d'un épisode déjà écrit et sans PROBLEME.md : pas besoin du réalisateur, le workflow refait seul
+          # archives, voix, planche et rendu (le 12/12, le réalisateur relancé n'a rien refait en 24 s).
+          R="${REDO%/}"
+          if [ -n "$R" ] && [ -f "$R/plan.json" ] && [ ! -f "$R/PROBLEME.md" ]; then
+            echo "director=false" >> "$GITHUB_OUTPUT"; echo "Reprise directe de $R (sans réalisateur)"
+          else
+            echo "director=true" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          REDO: ${{ inputs.frontieres_episode }}
+
+      - name: Reprise directe (archives, voix, planche)
+        if: ${{ steps.ep.outputs.director == 'false' }}
+        env:
+          E: ${{ inputs.frontieres_episode }}
+        run: |
+          E="${E%/}"
+          uv run python -m auracontent.channels.frontieres.cli "$E" fetch
+          uv run python -m auracontent.channels.frontieres.cli "$E" voice
+          uv run python -m auracontent.channels.frontieres.cli "$E" stills
 
       # Ce qui marche sur YouTube : les Shorts récents les plus vus de la niche, lus par le réalisateur (docs/frontieres.md, section 0)
       - name: Ce qui marche sur YouTube
+        if: ${{ steps.ep.outputs.director != 'false' }}
         continue-on-error: true
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: uv run python -m auracontent.services.tendances frontieres --out .tendances/frontieres
 
       - name: Claude réalise le short
+        if: ${{ steps.ep.outputs.director != 'false' }}
         uses: anthropics/claude-code-action@v1
         env:
           BASH_DEFAULT_TIMEOUT_MS: "3300000"   # le secours Chatterbox sur processeur peut prendre jusqu'à 45 min
