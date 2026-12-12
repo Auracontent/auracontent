@@ -1,0 +1,434 @@
+{
+ "slug": "napoleon-cendres-sans-tombe",
+ "title": "Napoléon a eu ses funérailles nationales vingt ans avant sa tombe",
+ "caption": "Le 15 décembre 1840, le retour des cendres de Napoléon traverse Paris sous un froid glacial. Mais aux Invalides, il n'y a pas encore de tombe : le cercueil attendra plus de vingt ans. Tu connaissais cette histoire ? #histoire #napoleon #napoleonicietla",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Retour_des_cendres",
+  "https://en.wikipedia.org/wiki/Napoleon%27s_tomb"
+ ],
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/Kabtq86RKSg",
+   "vues": 1800000,
+   "reprend": "Napoléon en gros plan dès la 1re image (miniature : visage + uniforme remplissent le cadre), 39 s : portrait de Napoléon sur l'accroche, short de 35 s environ"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/nL7nsVfIzlY",
+   "vues": 615000,
+   "reprend": "Napoléon + carte de France/Europe dans les premières secondes, un chiffre à l'écran par idée ; ici carte de France zoomée sur Paris dès la phrase 1"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/lxiKl8xDsmE",
+   "vues": 447000,
+   "reprend": "titre-promesse court au premier plan (24 s) ; ici hook en 3 lignes dont le retournement en jaune. Transcriptions indisponibles : jugé sur titres et miniatures"
+  }
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, solemn and dry, a funeral procession told with quiet irony. Slow and low on the cold and the chapel, a held breath before 'plus de vingt ans', gentle and final on the last line.",
+  "tempo": 0.97,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Napoléon a droit à des funérailles nationales. Mais pas de tombe.",
+   "pause": 0.5,
+   "direction": "Dry, firm, a little incredulous."
+  },
+  {
+   "text": "Le 15 décembre 1840, Paris gèle : moins dix degrés.",
+   "pause": 0.35,
+   "say": "Le quinze décembre mille huit cent quarante, Paris gèle : moins dix degrés."
+  },
+  {
+   "text": "Son cercueil descend les Champs-Élysées, ramené de Sainte-Hélène.",
+   "pause": 0.35
+  },
+  {
+   "text": "Ses « cendres » n'en sont pas : il n'a jamais été incinéré.",
+   "pause": 0.4
+  },
+  {
+   "text": "Aux Invalides, aucun tombeau n'existe encore.",
+   "pause": 0.4
+  },
+  {
+   "text": "Le vainqueur du concours ne sera choisi qu'en 1842.",
+   "pause": 0.8,
+   "say": "Le vainqueur du concours ne sera choisi qu'en mille huit cent quarante-deux."
+  },
+  {
+   "text": "Le cercueil est déposé dans la chapelle Saint-Jérôme.",
+   "pause": 0.8,
+   "direction": "Slow, held breath before it."
+  },
+  {
+   "text": "Il y restera plus de vingt ans.",
+   "pause": 0.7
+  },
+  {
+   "text": "Le 2 avril 1861, Napoléon entre enfin dans sa tombe.",
+   "pause": 0.5,
+   "say": "Le deux avril mille huit cent soixante et un, Napoléon entre enfin dans sa tombe."
+  },
+  {
+   "text": "Il a eu ses funérailles vingt ans avant sa tombe.",
+   "pause": 0.5,
+   "direction": "Slow, final, almost a smile."
+  }
+ ],
+ "keywords": [
+  "napoléon",
+  "funérailles",
+  "tombe",
+  "champs-élysées",
+  "sainte-hélène",
+  "million",
+  "cendres",
+  "incinéré",
+  "invalides",
+  "tombeau",
+  "concours",
+  "chapelle",
+  "saint-jérôme",
+  "vingt",
+  "sarcophage",
+  "russie",
+  "enfin"
+ ],
+ "hook": [
+  "FUNÉRAILLES NATIONALES",
+  "MAIS",
+  "PAS DE TOMBE"
+ ],
+ "header": "NAPOLÉON EST PASSÉ PAR LÀ · 1840",
+ "end_title": "LE RETOUR DES CENDRES",
+ "images": {
+  "nap": "File:Napoleon at Fontainebleau, 31 March 1814 (by Hippolyte Paul Delaroche).jpg",
+  "char": "File:Funérailles de l'Empereur Napoléon - Passage du char funèbre aux Champs-Elysées.png",
+  "cour": "File:Retour des Cendres - 4.jpg",
+  "arrive": "File:Anonymous - Arrivée des cendres de Napoléon sur l'esplanade des Invalides, le 15 décembre 1840. - P1460 - Musée Carnavalet.jpg",
+  "visconti": "File:Vue du tombeau de l'empereur Napoléon Bonaparte dans l'église des Invalides par Mr Visconti, Architecte du Gouvernem, Paris Musées 20230613084514.jpg",
+  "tomb": "File:Le Tombeau de l'Empereur Napoléon aux Invalides.jpg"
+ },
+ "shots": [
+  {
+   "type": "image",
+   "from": 0,
+   "to": "L0@0.6",
+   "image": "nap",
+   "keys": [
+    [
+     0,
+     0.52,
+     0.37,
+     0.5
+    ],
+    [
+     1,
+     0.52,
+     0.33,
+     0.42
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -5.5,
+    9.8,
+    41.0,
+    51.3
+   ],
+   "from": "L0@0.6",
+   "to": "L2",
+   "names": [
+    {
+     "text": "FRANCE",
+     "lon": 2.5,
+     "lat": 46.5,
+     "size": 64
+    },
+    {
+     "text": "PARIS",
+     "lon": 2.35,
+     "lat": 49.5,
+     "size": 60
+    }
+   ],
+   "cam": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.95
+    ],
+    [
+     1,
+     0.513,
+     0.3,
+     0.6
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 2.35,
+     "lat": 48.86,
+     "label": "PARIS",
+     "at": "w:Paris@L1"
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "from": "L2",
+   "to": "L3",
+   "image": "char",
+   "keys": [
+    [
+     0,
+     0.58,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.6,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "type": "image",
+   "from": "L3",
+   "to": "L4",
+   "image": "cour",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.55,
+     0.95
+    ],
+    [
+     1,
+     0.47,
+     0.55,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "type": "image",
+   "from": "L4",
+   "to": "L5",
+   "image": "arrive",
+   "keys": [
+    [
+     0,
+     0.47,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.47,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "type": "image",
+   "from": "L5",
+   "to": "L6",
+   "image": "visconti",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.8
+    ],
+    [
+     1,
+     0.52,
+     0.68,
+     0.6
+    ]
+   ]
+  },
+  {
+   "type": "image",
+   "from": "L6",
+   "to": "L8",
+   "image": "arrive",
+   "keys": [
+    [
+     0,
+     0.15,
+     0.55,
+     0.95
+    ],
+    [
+     1,
+     0.28,
+     0.55,
+     0.88
+    ]
+   ],
+   "fx": {
+    "gray": 1,
+    "dark": 0.2,
+    "depth": 1
+   }
+  },
+  {
+   "type": "image",
+   "from": "L8",
+   "to": "L9",
+   "image": "tomb",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.55,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "type": "image",
+   "from": "L9",
+   "to": "fin",
+   "image": "nap",
+   "keys": [
+    [
+     0,
+     0.52,
+     0.37,
+     0.42
+    ],
+    [
+     1,
+     0.52,
+     0.34,
+     0.5
+    ]
+   ]
+  }
+ ],
+ "stamps": [
+  {
+   "text": "SANS TOMBE",
+   "at": "w:tombeau@L4",
+   "until": "L5",
+   "size": 120,
+   "y": 900
+  },
+  {
+   "text": "20 ANS",
+   "at": "w:vingt@L7",
+   "until": "L8",
+   "size": 130,
+   "y": 900
+  }
+ ],
+ "labels": [
+  {
+   "text": "15 DÉCEMBRE 1840 · PARIS",
+   "from": "L2+0.2",
+   "to": "L3-0.2"
+  },
+  {
+   "text": "LES INVALIDES · 1840",
+   "from": "L4+0.2",
+   "to": "L5-0.2"
+  },
+  {
+   "text": "LE TOMBEAU DES INVALIDES",
+   "from": "L8+0.2",
+   "to": "L9-0.2"
+  }
+ ],
+ "flash": [
+  "L6"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L6",
+    "Dm",
+    4.0
+   ],
+   [
+    "L7",
+    "L9",
+    "Am",
+    3.5
+   ],
+   [
+    "L9",
+    "fin",
+    "Dmaj",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L4",
+    "L7",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L4",
+    "L7"
+   ]
+  ],
+  "drone": [
+   [
+    0,
+    "L1+1"
+   ],
+   [
+    "L7",
+    "L8"
+   ]
+  ],
+  "hits": [
+   [
+    "L6-0.03",
+    0.9
+   ],
+   [
+    "w:enfin@L8",
+    0.6
+   ]
+  ]
+ },
+ "anniversaire": "12-15",
+ "grade": "clair"
+}
