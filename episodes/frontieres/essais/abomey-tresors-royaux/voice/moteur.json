@@ -1,0 +1,6 @@
+{
+ "moteur": "gemini",
+ "voix": "Orus",
+ "modele": "gemini-3.8-flash-tts",
+ "echecs_avant": null
+}
