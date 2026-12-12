@@ -56,7 +56,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           grep -vE '^\s*(#|$)' packages.txt | xargs sudo apt-get install -y -qq
-      - uses: astral-sh/setup-uv@v10.4.1
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
           cache-dependency-glob: "uv.lock"
@@ -181,7 +181,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           grep -vE '^\s*(#|$)' packages.txt | xargs sudo apt-get install -y -qq
-      - uses: astral-sh/setup-uv@v10.4.1
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
           cache-dependency-glob: "uv.lock"
