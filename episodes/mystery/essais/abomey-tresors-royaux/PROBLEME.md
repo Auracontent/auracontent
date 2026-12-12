@@ -18,3 +18,7 @@
 3. Ne PAS lancer render/upload avant la planche propre.
 
 Je ne publie pas de short au rabais (CLAUDE.md).
+
+## Reprise du 2026-12-12
+`voice` relancé une fois : toujours HTTP 429 « quota journalier atteint » sur flash et pro TTS. Rien n'a changé ;
+`stills` non lancé (voice/timing.json périmé). À reprendre quand le quota Gemini est rétabli.
