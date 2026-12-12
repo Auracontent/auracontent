@@ -1,14 +1,14 @@
-# Le Trône Vide : shorts d'archives sur l'histoire de l'Afrique (chaîne `trone`)
+# Avant les Frontières : shorts d'archives sur l'histoire de l'Afrique (chaîne `frontieres`)
 
 **Même format, même moteur et même méthode que « C'est arrivé ici »** : suis `docs/mystery.md` à la lettre (section 0
 les tendances, faits sourcés, archives libres de Commons, voix dirigée, 90 à 115 mots, question ouverte, fin qui
 boucle, planche contrôlée, pas de tic d'écriture). Ce fichier ne dit que ce qui change.
 
 - Moteur : `auracontent/channels/mystery/` (CLI `python -m auracontent.channels.mystery.cli <épisode> …`).
-- Épisodes : `episodes/trone/<date>-<slug>/` ; essais hors série : `episodes/trone/essais/<slug>/`.
-- Modèle : `episodes/trone/essais/abomey-tresors-royaux/plan.json` (le roi-requin d'Abomey, l'essai qui a lancé la
+- Épisodes : `episodes/frontieres/<date>-<slug>/` ; essais hors série : `episodes/frontieres/essais/<slug>/`.
+- Modèle : `episodes/frontieres/essais/abomey-tresors-royaux/plan.json` (le roi-requin d'Abomey, l'essai qui a lancé la
   chaîne).
-- Tendances : `.tendances/trone/tendances.md` (requêtes dans `config/channels/trone.yaml`).
+- Tendances : `.tendances/frontieres/tendances.md` (requêtes dans `config/channels/frontieres.yaml`).
 
 ## 1. Choisir l'histoire
 
@@ -16,7 +16,9 @@ boucle, planche contrôlée, pas de tic d'écriture). Ce fichier ne dit que ce q
   en une phrase : « Un roi mi-homme, mi-requin est resté 129 ans à Paris » (Abomey), « L'homme le plus riche de
   l'histoire a fait chuter le prix de l'or au Caire » (Mansa Moussa), « Une armée de femmes a fait reculer la France »
   (les Agojié du Dahomey).
-- **Le nom du titre** : la chaîne dit qu'un trône est vide, chaque vidéo dit à qui il était. Le spectateur doit sentir
+- **La promesse du nom** : l'Afrique d'avant les frontières tracées en 1885 à Berlin (royaumes, empires, cités, routes).
+  Ce qui s'est passé après (conquête, objets emportés, objets rendus) a sa place quand il part de ce monde d'avant.
+  Le spectateur doit sentir
   qu'il découvre quelque chose que l'école ne lui a pas appris.
 - **Priorité aux histoires qui touchent aussi la France, la Belgique ou le Canada** (objets rendus, personnages passés
   par Paris, batailles contre une armée européenne, inventions reprises ailleurs) : c'est là que la vue rapporte, et
@@ -53,12 +55,11 @@ boucle, planche contrôlée, pas de tic d'écriture). Ce fichier ne dit que ce q
 
 ## 5. L'habillage
 
-Tout l'habillage vient de `config/channels/trone.yaml` (section `marque`), rien à écrire dans `plan.json` :
-filigrane « le trône vide », mots clés et bandeau en **terre cuite** (jamais le jaune de « C'est arrivé ici »), texte
-**ivoire**, titres en **Outfit Black**, phrase de fin « Abonne-toi : un royaume oublié chaque jour ». `header` et
+Tout l'habillage vient de `config/channels/frontieres.yaml` (section `marque`), rien à écrire dans `plan.json` :
+filigrane « Avant les Frontières », **noir et blanc + rouge** façon Nota Bene (jamais le jaune de « C'est arrivé ici ») : mots clés en
+blanc sur bandeau rouge, texte blanc, titres en **Archivo Black**, phrase de fin « Abonne-toi : un royaume oublié chaque jour ». `header` et
 `end_title` restent ceux de l'histoire (« LE ROI REQUIN D'ABOMEY · 1892 », « LES TRÉSORS D'ABOMEY »).
 
-Identité de la chaîne (à plat, sans dégradé : pictogramme du trône vide, logotype dont l'accent du « ô » est une
-couronne ; avatar, bannière, filigrane) : `assets/trone/images/`, refaite par
-`uv run --with cairosvg python scripts/trone_identite.py`. Palette : indigo nuit #141B2E, terre cuite #D0573A,
-ivoire #F2E6CF.
+Identité de la chaîne (à plat : « AVANT LES » petit et espacé, « FRONTIÈRES » en Archivo étroite très grasse, dont
+le O est un médaillon rouge avec l'Afrique sans aucune frontière ; le médaillon seul est l'avatar) :
+`assets/frontieres/images/`, refaite par `uv run python scripts/frontieres_identite.py`. Palette : noir #111111, blanc, rouge #C82626.

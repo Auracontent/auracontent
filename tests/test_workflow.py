@@ -71,9 +71,9 @@ def _ctx(event, channel=None, archive_upload=True, bonhomme_upload=True, episode
 
 def test_une_tache_par_chaine():
     wf = _workflow()
-    assert set(wf["jobs"]) == {"mystery", "trone", "finance"}             # plus d'ancien pipeline (generate)
+    assert set(wf["jobs"]) == {"mystery", "frontieres", "finance"}             # plus d'ancien pipeline (generate)
     assert "trigger-videos" in wf[True]["repository_dispatch"]["types"]    # `on:` lu comme True par PyYAML
-    groups = {wf["jobs"][j]["concurrency"]["group"] for j in ("mystery", "trone", "finance")}
+    groups = {wf["jobs"][j]["concurrency"]["group"] for j in ("mystery", "frontieres", "finance")}
     assert len(groups) == 3
 
 
@@ -103,23 +103,23 @@ def test_depot_sauf_essai_manuel(job, ctx, upload):
     assert bool(_gh_eval(step["if"], ctx)) is upload
 
 
-@pytest.mark.parametrize("ctx, trone", [
+@pytest.mark.parametrize("ctx, frontieres", [
     (_ctx("workflow_dispatch"), False),                       # le cron (all) ne lance pas une chaîne pas encore ouverte
     (_ctx("repository_dispatch"), False),
-    (_ctx("workflow_dispatch", "trone"), True),
-    (_ctx("repository_dispatch", payload_channel="trone"), True),
+    (_ctx("workflow_dispatch", "frontieres"), True),
+    (_ctx("repository_dispatch", payload_channel="frontieres"), True),
     (_ctx("workflow_dispatch", "mystery"), False),
 ])
-def test_trone_seulement_sur_demande(ctx, trone):
+def test_frontieres_seulement_sur_demande(ctx, frontieres):
     jobs = _workflow()["jobs"]
-    assert bool(_gh_eval(jobs["trone"]["if"], ctx)) is trone
-    if trone:
+    assert bool(_gh_eval(jobs["frontieres"]["if"], ctx)) is frontieres
+    if frontieres:
         assert not _gh_eval(jobs["mystery"]["if"], ctx) and not _gh_eval(jobs["finance"]["if"], ctx)
 
 
-def test_trone_ecrit_dans_ses_dossiers():
-    job = yaml_dump(_workflow()["jobs"]["trone"])
-    assert "episodes/trone/" in job and "docs/trone.md" in job and "upload --channel trone" in job
+def test_frontieres_ecrit_dans_ses_dossiers():
+    job = yaml_dump(_workflow()["jobs"]["frontieres"])
+    assert "episodes/frontieres/" in job and "docs/frontieres.md" in job and "upload --channel frontieres" in job
     assert "episodes/mystery/" not in job
 
 

@@ -47,16 +47,16 @@ episodes/finance/essais/*/out/
 # Tendances YouTube lues par le réalisateur (refaites à chaque run)
 .tendances/
 
-# trone (Le Trône Vide) : comme mystery
-episodes/trone/*/img/*.jpg
-episodes/trone/*/img/*.depth.png
-episodes/trone/*/voice/*.wav
-episodes/trone/*/voice/lines/
-episodes/trone/*/build/
-episodes/trone/*/out/
-episodes/trone/essais/*/img/*.jpg
-episodes/trone/essais/*/img/*.depth.png
-episodes/trone/essais/*/voice/*.wav
-episodes/trone/essais/*/voice/lines/
-episodes/trone/essais/*/build/
-episodes/trone/essais/*/out/
+# frontieres (Avant les Frontières) : comme mystery
+episodes/frontieres/*/img/*.jpg
+episodes/frontieres/*/img/*.depth.png
+episodes/frontieres/*/voice/*.wav
+episodes/frontieres/*/voice/lines/
+episodes/frontieres/*/build/
+episodes/frontieres/*/out/
+episodes/frontieres/essais/*/img/*.jpg
+episodes/frontieres/essais/*/img/*.depth.png
+episodes/frontieres/essais/*/voice/*.wav
+episodes/frontieres/essais/*/voice/lines/
+episodes/frontieres/essais/*/build/
+episodes/frontieres/essais/*/out/

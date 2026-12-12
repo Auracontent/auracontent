@@ -35,9 +35,12 @@ HEADER_Y = 300; LABEL_Y = 420; STAMP_Y = 1060; HOOK_TOP = 215
 
 
 @lru_cache(maxsize=64)
-def font(path: Path, size: int, var: str | None = None) -> ImageFont.FreeTypeFont:
+def font(path: Path, size: int, var: str | tuple | None = None) -> ImageFont.FreeTypeFont:
+    """`var` : nom d'une variante (« Black ») ou valeurs des axes de la police variable (ex. graisse, chasse)."""
     f = ImageFont.truetype(str(path), size)
-    if var:
+    if isinstance(var, (list, tuple)):
+        f.set_variation_by_axes(list(var))
+    elif var:
         f.set_variation_by_name(var)
     return f
 
@@ -77,8 +80,10 @@ class Renderer:
         b = self.plan.get("brand", {})
         self.accent = tuple(b.get("accent", YEL))
         self.white = tuple(b.get("texte", WHITE))
+        self.surligne = bool(b.get("surligne"))      # mots clés en noir sur bandeau blanc (marque noir et blanc)
         self.tfont = ASSETS_DIR / b["titre_font"] if b.get("titre_font") else ANTON
-        self.tvar = b.get("titre_var")
+        tv = b.get("titre_var")
+        self.tvar = tuple(tv) if isinstance(tv, list) else tv
         self.rng = np.random.default_rng(3)
         self.images: dict[str, np.ndarray] = {}
         self.depths: dict[str, np.ndarray | None] = {}
@@ -251,8 +256,15 @@ class Renderer:
         f = font(MONT, 94, "Black"); sp = 26; widths = [f.getbbox(t)[2] for t in toks]
         tw = sum(widths) + sp * (len(toks) - 1); pad = 30
         im = Image.new("RGBA", (tw + 2 * pad, 150), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = pad
-        for t, c, wd in zip(toks, cols, widths):
-            d.text((x, 18), t, font=f, fill=c + (255,), stroke_width=9, stroke_fill=INK + (255,)); x += wd + sp
+        for t, c, wd, w in zip(toks, cols, widths, words):
+            if self.surligne and hot(w[2]):
+                _, by0, _, by1 = f.getbbox(t)
+                d.rectangle([x - 12, 18 + by0 - 10, x + wd + 12, 18 + by1 + 10], fill=self.accent + (255,))
+                light = sum(self.accent) > 450                     # bandeau clair : texte noir ; bandeau coloré : blanc
+                d.text((x, 18), t, font=f, fill=(INK if light else self.white) + (255,))
+            else:
+                d.text((x, 18), t, font=f, fill=c + (255,), stroke_width=9, stroke_fill=INK + (255,))
+            x += wd + sp
         sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
         sh.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(10)).point(lambda v: v * 0.6))
         out = Image.new("RGBA", im.size, (0, 0, 0, 0)); out.alpha_composite(sh, (0, 6)); out.alpha_composite(im)

@@ -6,7 +6,7 @@ Shorts YouTube / TikTok sans visage, en français, **réalisés par Claude** dan
 | Chaîne (nom interne) | Format | Doc | Code | Épisodes |
 |---|---|---|---|---|
 | **C'est arrivé ici** (`mystery`) | short d'archives : une histoire vraie du patrimoine français, archives libres de Wikimedia Commons, voix Gemini dirigée (Orus) | `docs/mystery.md` | `auracontent/channels/mystery/` | `episodes/mystery/` |
-| **Le Trône Vide** (`trone`, pas encore ouverte) | short d'archives sur l'histoire de l'Afrique, même moteur que mystery, habillage terre cuite et ivoire | `docs/trone.md` | `auracontent/channels/mystery/` | `episodes/trone/` |
+| **Avant les Frontières** (`frontieres`, pas encore ouverte) | short d'archives sur l'histoire de l'Afrique, même moteur que mystery, habillage noir, blanc et rouge | `docs/frontieres.md` | `auracontent/channels/mystery/` | `episodes/frontieres/` |
 | **Le Fric en Clair** (`finance`) | « expliqué par un bonhomme » : fond blanc, casting de personnages, objets vivants, sous-titres mot à mot, voix Gemini dirigée (Achird) | `docs/finance.md` | `auracontent/channels/finance/` | `episodes/finance/` (essais : `episodes/finance/essais/`) |
 
 Consignes pour Claude (règles du dépôt, de chaque format) : `CLAUDE.md`.

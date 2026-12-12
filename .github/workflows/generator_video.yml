@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       channel:
-        description: "Chaîne à générer : mystery, finance, trone, ou all (mystery + finance)"
+        description: "Chaîne à générer : mystery, finance, frontieres, ou all (mystery + finance)"
         required: false
         default: "all"
       topic:
@@ -12,11 +12,11 @@ on:
         required: false
         default: ""
       archive_upload:
-        description: "mystery / trone : déposer sur Hugging Face pour le Publisher (décocher pour un essai)"
+        description: "mystery / frontieres : déposer sur Hugging Face pour le Publisher (décocher pour un essai)"
         type: boolean
         default: true
       mystery_episode:
-        description: "mystery / trone : reprendre ou refaire un épisode, ex. episodes/trone/essais/abomey-tresors-royaux"
+        description: "mystery / frontieres : reprendre ou refaire un épisode, ex. episodes/frontieres/essais/abomey-tresors-royaux"
         required: false
         default: ""
       bonhomme_upload:
@@ -182,13 +182,13 @@ jobs:
             episodes/mystery/*/relief_check/*.jpg
           if-no-files-found: warn
 
-  # Réalisateur trone : « Le Trône Vide », même moteur et même méthode que mystery (docs/trone.md). Lancé seulement
-  # avec channel=trone tant que la chaîne n'est pas ouverte (config/channels/trone.yaml : enabled: false).
-  trone:
+  # Réalisateur frontieres : « Avant les Frontières », même moteur et même méthode que mystery (docs/frontieres.md). Lancé seulement
+  # avec channel=frontieres tant que la chaîne n'est pas ouverte (config/channels/frontieres.yaml : enabled: false).
+  frontieres:
     if: >-
-      ${{ (github.event.inputs.channel || github.event.client_payload.channel) == 'trone' }}
+      ${{ (github.event.inputs.channel || github.event.client_payload.channel) == 'frontieres' }}
     concurrency:
-      group: director-trone
+      group: director-frontieres
       cancel-in-progress: false
     runs-on: ubuntu-26.04
     timeout-minutes: 75
@@ -196,7 +196,7 @@ jobs:
       contents: write
       id-token: write
     env:
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_TRONE || secrets.GEMINI_API_KEY }}   # quota à part si GEMINI_API_KEY_TRONE existe
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_FRONTIERES || secrets.GEMINI_API_KEY }}   # quota à part si GEMINI_API_KEY_FRONTIERES existe
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       WIKIMEDIA_CONTACT: ${{ secrets.WIKIMEDIA_CONTACT }}
       TOPIC: ${{ github.event.inputs.topic || '' }}
@@ -236,17 +236,17 @@ jobs:
         id: ep
         run: |
           D=$(date -u +%Y-%m-%d)
-          echo "dir=episodes/trone/$D-a-nommer" >> "$GITHUB_OUTPUT"
+          echo "dir=episodes/frontieres/$D-a-nommer" >> "$GITHUB_OUTPUT"
           echo "date=$D" >> "$GITHUB_OUTPUT"
-          ls -d episodes/trone/$D-*/ 2>/dev/null | sort > "$RUNNER_TEMP/episodes_avant.txt" || true   # épisodes du jour déjà là (2e lancement)
-          if [ -z "$GEMINI_API_KEY" ]; then echo "::error::Secret GEMINI_API_KEY_TRONE ou GEMINI_API_KEY absent : pas de voix."; exit 1; fi
+          ls -d episodes/frontieres/$D-*/ 2>/dev/null | sort > "$RUNNER_TEMP/episodes_avant.txt" || true   # épisodes du jour déjà là (2e lancement)
+          if [ -z "$GEMINI_API_KEY" ]; then echo "::error::Secret GEMINI_API_KEY_FRONTIERES ou GEMINI_API_KEY absent : pas de voix."; exit 1; fi
 
-      # Ce qui marche sur YouTube : les Shorts récents les plus vus de la niche, lus par le réalisateur (docs/trone.md et docs/mystery.md, section 0)
+      # Ce qui marche sur YouTube : les Shorts récents les plus vus de la niche, lus par le réalisateur (docs/frontieres.md et docs/mystery.md, section 0)
       - name: Ce qui marche sur YouTube
         continue-on-error: true
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-        run: uv run python -m auracontent.services.tendances trone --out .tendances/trone
+        run: uv run python -m auracontent.services.tendances frontieres --out .tendances/frontieres
 
       - name: Claude réalise le short
         uses: anthropics/claude-code-action@v1
@@ -256,17 +256,17 @@ jobs:
           claude_args: "--max-turns 250 --allowedTools Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
           prompt: |
             ${{ inputs.mystery_episode != '' && inputs.mystery_episode != null && format('REPRISE : ne crée PAS de nouvel épisode. Reprends {0} : lis son PROBLEME.md s''il existe et fais ce qu''il demande ; lance fetch, voice (une seule fois), stills, et corrige jusqu''à une planche propre ; supprime PROBLEME.md, puis git add {0} ; git commit ; git pull --rebase ; git push. Les consignes de création plus bas ne valent que pour la qualité du plan.', inputs.mystery_episode) || '' }}
-            Tu es le réalisateur de la chaîne « Le Trône Vide » (histoire de l'Afrique). Lis CLAUDE.md, docs/trone.md
-            puis docs/mystery.md en entier (même méthode ; docs/trone.md dit ce qui change), et le modèle
-            episodes/trone/essais/abomey-tresors-royaux/plan.json.
-            AVANT D'ÉCRIRE (section 0 de la doc) : lis .tendances/trone/tendances.md, regarde chaque miniature
-            (Read sur .tendances/trone/<id>.jpg) et lis chaque transcription (.tendances/trone/<id>.txt). Relève ce
+            Tu es le réalisateur de la chaîne « Avant les Frontières » (histoire de l'Afrique). Lis CLAUDE.md, docs/frontieres.md
+            puis docs/mystery.md en entier (même méthode ; docs/frontieres.md dit ce qui change), et le modèle
+            episodes/frontieres/essais/abomey-tresors-royaux/plan.json.
+            AVANT D'ÉCRIRE (section 0 de la doc) : lis .tendances/frontieres/tendances.md, regarde chaque miniature
+            (Read sur .tendances/frontieres/<id>.jpg) et lis chaque transcription (.tendances/frontieres/<id>.txt). Relève ce
             que font les plus vus (accroche des 2 premières secondes, première image, durée et mots par seconde, question
             ouverte, fin, titre) et fais pareil ; note-le dans plan.json, champ "inspiration". Ne copie ni texte, ni titre,
             ni image : ton histoire, tes faits sourcés, tes archives Commons.
-            ${{ github.event.inputs.topic != '' && format('Affaire imposée : « {0} ».', github.event.inputs.topic) || 'Choisis toi-même l''histoire (docs/trone.md, section 1), sans reprendre un sujet de episodes/trone/.' }}
+            ${{ github.event.inputs.topic != '' && format('Affaire imposée : « {0} ».', github.event.inputs.topic) || 'Choisis toi-même l''histoire (docs/frontieres.md, section 1), sans reprendre un sujet de episodes/frontieres/.' }}
 
-            Crée le dossier episodes/trone/${{ steps.ep.outputs.date }}-<slug court>/ et réalise le short :
+            Crée le dossier episodes/frontieres/${{ steps.ep.outputs.date }}-<slug court>/ et réalise le short :
             recherche et vérification des faits (WebSearch, WebFetch), plan.json complet (voix, archives Commons, plans,
             habillage, musique, légende), puis dans l'ordre :
               uv run python -m auracontent.channels.mystery.cli <dossier> fetch
@@ -276,7 +276,7 @@ jobs:
             Lis stills.jpg, corrige plan.json et relance stills jusqu'à ce que la planche soit propre (section 9).
             Ne relance « voice » que si tu as changé le texte d'une phrase.
             Ne lance PAS « render » ni « upload » : l'étape suivante du workflow s'en charge.
-            Termine par : git add <dossier> ; git commit -m "feat(trone): short d'archives <slug>" ; git pull --rebase ; git push.
+            Termine par : git add <dossier> ; git commit -m "feat(frontieres): short d'archives <slug>" ; git pull --rebase ; git push.
             Si quelque chose bloque, écris <dossier>/PROBLEME.md, commite-le et arrête-toi.
 
       - name: Retrouver l'épisode réalisé
@@ -289,7 +289,7 @@ jobs:
             E="${REDO%/}"   # reprise d'un épisode bloqué
           else
             # seulement un dossier créé par CE lancement : un 2e essai le même jour ne doit pas reprendre l'épisode du 1er
-            E=$(comm -13 "$RUNNER_TEMP/episodes_avant.txt" <(ls -d episodes/trone/${{ steps.ep.outputs.date }}-*/ 2>/dev/null | sort) | tail -n 1)
+            E=$(comm -13 "$RUNNER_TEMP/episodes_avant.txt" <(ls -d episodes/frontieres/${{ steps.ep.outputs.date }}-*/ 2>/dev/null | sort) | tail -n 1)
             E=${E%/}
           fi
           [ -n "$E" ] || { echo "::error::Aucun épisode créé aujourd'hui."; exit 1; }
@@ -314,20 +314,20 @@ jobs:
       # Dépôt sauf essai manuel (case archive_upload décochée) ; le cron et `trigger-videos` déposent toujours
       - name: Déposer sur Hugging Face
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.archive_upload != false }}
-        run: uv run python -m auracontent.channels.mystery.cli "${{ steps.done.outputs.dir }}" upload --channel trone
+        run: uv run python -m auracontent.channels.mystery.cli "${{ steps.done.outputs.dir }}" upload --channel frontieres
 
       - name: Sauvegarder la vidéo
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: trone-${{ github.run_id }}
+          name: frontieres-${{ github.run_id }}
           path: |
-            episodes/trone/*/out/*.mp4
-            episodes/trone/*/stills.jpg
-            episodes/trone/essais/*/out/*.mp4
-            episodes/trone/essais/*/stills.jpg
-            episodes/trone/*/img/*.depth.png
-            episodes/trone/*/relief_check/*.jpg
+            episodes/frontieres/*/out/*.mp4
+            episodes/frontieres/*/stills.jpg
+            episodes/frontieres/essais/*/out/*.mp4
+            episodes/frontieres/essais/*/stills.jpg
+            episodes/frontieres/*/img/*.depth.png
+            episodes/frontieres/*/relief_check/*.jpg
           if-no-files-found: warn
 
   # Réalisateur finance : Claude réalise un short « expliqué par un bonhomme » (docs/finance.md),
