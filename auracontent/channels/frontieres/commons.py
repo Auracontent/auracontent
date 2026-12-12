@@ -20,6 +20,8 @@ API = "https://commons.wikimedia.org/w/api.php"
 UA = {"User-Agent": f"AuraContent-archive/1.0 ({os.getenv('WIKIMEDIA_CONTACT', 'contact non configuré')})"}
 FREE = re.compile(r"public domain|domaine public|^pd|cc0|cc[- ]by|attribution", re.I)
 WIDTH = 1920
+PAUSE = 1.0                    # entre deux images : Commons limite le débit (HTTP 429 sur la reprise du 12/12)
+RETRIES = (5, 15, 40, 90)      # attentes (s) quand Commons répond 429 ou 503 ; Retry-After l'emporte s'il est donné
 
 
 def _strip(html: str) -> str:
@@ -80,17 +82,8 @@ def fetch(episode: Path) -> dict:
             missing.append(f"{key} ({title}) : licence « {m.get('license')} » non libre")
             continue
         if not path.exists():
-            for url in [u for u in (m.get("url"), direct_url(title), original_url(title)) if u]:
-                try:
-                    r = requests.get(url, headers=UA, timeout=120)
-                except requests.RequestException as e:
-                    print(f"   {key} : {type(e).__name__} sur {url.split('/')[2]}, adresse suivante")
-                    continue
-                if r.status_code == 200 and r.headers.get("content-type", "").startswith("image/"):
-                    _save_jpeg(r.content, path)
-                    break
-                print(f"   {key} : HTTP {r.status_code} sur {url.split('/')[2]}")
-                time.sleep(1)
+            _download(key, [u for u in (m.get("url"), direct_url(title), original_url(title)) if u], path)
+            time.sleep(PAUSE)
         if not path.exists():
             missing.append(f"{key} ({title}) : téléchargement impossible")
             continue
@@ -103,6 +96,31 @@ def fetch(episode: Path) -> dict:
     if missing:
         raise RuntimeError("archives manquantes : " + "; ".join(missing))
     return credits
+
+
+def _download(key: str, urls: list[str], path: Path) -> bool:
+    """Télécharge la première adresse qui répond. Sur un 429/503 (débit limité), attend puis réessaie la même
+    adresse (RETRIES), au lieu d'abandonner l'épisode."""
+    for url in urls:
+        host = url.split("/")[2]
+        for wait in (*RETRIES, None):
+            try:
+                r = requests.get(url, headers=UA, timeout=120)
+            except requests.RequestException as e:
+                print(f"   {key} : {type(e).__name__} sur {host}, adresse suivante")
+                break
+            if r.status_code == 200 and r.headers.get("content-type", "").startswith("image/"):
+                _save_jpeg(r.content, path)
+                return True
+            if r.status_code in (429, 503) and wait is not None:
+                ra = r.headers.get("Retry-After", "")
+                delay = min(180, int(ra)) if ra.isdigit() else wait
+                print(f"   {key} : HTTP {r.status_code} sur {host}, nouvel essai dans {delay} s")
+                time.sleep(delay)
+                continue
+            print(f"   {key} : HTTP {r.status_code} sur {host}")
+            break
+    return False
 
 
 def _save_jpeg(data: bytes, path: Path) -> None:
