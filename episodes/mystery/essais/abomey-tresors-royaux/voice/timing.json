@@ -1,54 +1,54 @@
 {
- "duration": 48.563,
+ "duration": 42.389,
  "lines": [
   {
    "t0": 0.0,
-   "t1": 5.0,
+   "t1": 4.163,
    "text": "Un roi mi-homme, mi-requin est resté 129 ans à Paris."
   },
   {
-   "t0": 5.5,
-   "t1": 12.413,
-   "text": "En novembre 1892, la colonne du colonel Dodds entre dans Abomey, capitale du Dahomey."
+   "t0": 4.663,
+   "t1": 9.07,
+   "text": "En novembre 1892, la colonne du colonel Dodds prend Abomey."
   },
   {
-   "t0": 12.763,
-   "t1": 16.219,
+   "t0": 9.42,
+   "t1": 12.487,
    "text": "Le palais brûle. Le roi Béhanzin a pris le maquis."
   },
   {
-   "t0": 16.619,
-   "t1": 21.614,
-   "text": "Vingt-six œuvres partent en France : trônes, portes du palais, statues de rois."
+   "t0": 12.887,
+   "t1": 16.943,
+   "text": "Vingt-six œuvres partent en France : trônes, portes, statues de rois."
   },
   {
-   "t0": 22.014,
-   "t1": 27.979,
-   "text": "Chaque roi a son animal : l'oiseau, le lion et, pour Béhanzin, le requin."
+   "t0": 17.343,
+   "t1": 21.771,
+   "text": "Chaque roi a son animal : le lion, et pour Béhanzin, le requin."
   },
   {
-   "t0": 28.479,
-   "t1": 32.916,
+   "t0": 22.271,
+   "t1": 26.759,
    "text": "En 2016, le Bénin réclame ses trésors. La France refuse."
   },
   {
-   "t0": 33.816,
-   "t1": 37.439,
+   "t0": 27.659,
+   "t1": 31.114,
    "text": "Une loi du 24 décembre 2020 autorise leur départ."
   },
   {
-   "t0": 37.939,
-   "t1": 41.507,
+   "t0": 31.614,
+   "t1": 34.911,
    "text": "Le 9 novembre 2021, l'acte est signé à l'Élysée."
   },
   {
-   "t0": 41.907,
-   "t1": 44.799,
+   "t0": 35.311,
+   "t1": 38.089,
    "text": "Quelques jours plus tard, les vingt-six œuvres sont à Cotonou."
   },
   {
-   "t0": 45.399,
-   "t1": 48.563,
+   "t0": 38.689,
+   "t1": 42.389,
    "text": "Le roi requin rentre chez lui, après 129 ans."
   }
  ]
