@@ -1,0 +1,493 @@
+{
+ "slug": "abomey-tresors-royaux",
+ "title": "Un roi mi-homme mi-requin est resté 129 ans à Paris",
+ "images": {
+  "shark": "File:Statue royale mi-homme mi-requin du roi Béhanzin, Musée du quai Branly.jpg",
+  "entry": "File:Entrée des troupes à Abomey-Le Monde illustré-28 janvier 1893.jpg",
+  "throne": "File:Trône du Ghézo, Fon, Bénin, Musée du quai Branly.jpg",
+  "behanzin": "File:Behanzin-1895.jpg",
+  "palace": "File:Royal Palaces of Abomey-133469.jpg",
+  "dodds": "File:Le petit journal illustré - Au Dahomey. Le Général Dodds 1892-12-03.jpg",
+  "trones": "File:Trônes royaux d'Abomey (Guézo, Glélé, Béhanzin, Agoliagbo) devant la salle de réception (ajalala) de la cour du palais de null Guézo (jalalahennou) - A63516S.jpg"
+ },
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/lxiKl8xDsmE",
+   "vues": 447000,
+   "reprend": "24 s, sujet compris sans le son sur la 1re image (le trophée / ici le roi requin en plein cadre), mots du titre en gros à l'écran"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/nL7nsVfIzlY",
+   "vues": 615000,
+   "reprend": "carte dès les premières secondes avec un repère qui se pose sur le mot ; chiffre clé (129 ans) dit tôt et repris à la fin"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/Kabtq86RKSg",
+   "vues": 1800000,
+   "reprend": "39 s centrées sur UN personnage célèbre en gros plan dès la première image ; ici un roi (statue) au lieu de Napoléon. Transcriptions indisponibles : jugé sur titres et miniatures"
+  }
+ ],
+ "essai": "ESSAI chaîne histoire de l'Afrique (hors ligne patrimoine français), épisode de test non publié : carte du Bénin au lieu de la France.",
+ "sources": [
+  "https://www.elysee.fr/emmanuel-macron/2021/11/14/les-26-oeuvres-des-tresors-royaux-dabomey-sont-revenues-au-benin (26 œuvres, loi du 24 décembre 2020, acte signé à l'Élysée le 9 novembre 2021)",
+  "https://www.elysee.fr/emmanuel-macron/2021/11/09/declaration-du-president-emmanuel-macron-et-du-president-du-benin-patrice-talon",
+  "https://quaibranly.fr/en/collections/living-collections/news/restitution-of-26-works-to-the-republic-of-benin",
+  "https://www.magnumphotos.com/arts-culture/patrick-zachmann-abomey-royal-treasures/ (17 novembre 1892 : entrée à Abomey, palais en feu ; emblèmes : cardinal Ghézo, lion Glélé, requin Béhanzin)",
+  "https://fr.wikipedia.org/wiki/Alfred_Dodds (prise d'Abomey le 17 novembre 1892 ; 26 œuvres données en 1893 et 1895)",
+  "https://plone.unige.ch/art-adr/cases-affaires/tresor-de-behanzin-2013-france-et-benin/fiche-2013-tresor-de-behanzin-2013-france-et-benin (demande béninoise du 26 août 2016, refusée ; source secondaire)",
+  "https://www.euronews.com/ et https://fr.euronews.com/2021/11/11/effervescence-au-benin-pour-le-retour-des-26-uvres-restituees-par-la-france (arrivée à Cotonou quelques jours après le 9 novembre 2021)",
+  "Calcul : 1892 -> 2021 = 129 ans"
+ ],
+ "caption": "Novembre 1892 : la colonne du colonel Dodds prend Abomey, capitale du Dahomey. 26 œuvres royales partent en France ; elles ne rentreront au Bénin qu'en 2021. Tu connaissais cette histoire ? #histoire #abomey #benin",
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, respectful and sober, no militancy and no pity: just the facts. Slightly incredulous on the first line, slow and low on the refusal, a held breath before the law, warm and quiet on the last line.",
+  "tempo": 0.97,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Un roi mi-homme, mi-requin est resté 129 ans à Paris.",
+   "say": "Un roi mi-homme, mi-requin est resté cent vingt-neuf ans à Paris.",
+   "pause": 0.5,
+   "direction": "Dry, firm, a little incredulous."
+  },
+  {
+   "text": "En novembre 1892, la colonne du colonel Dodds prend Abomey.",
+   "say": "En novembre mille huit cent quatre-vingt-douze, la colonne du colonel Dodds prend Abomey.",
+   "pause": 0.35
+  },
+  {
+   "text": "Le palais brûle. Le roi Béhanzin a pris le maquis.",
+   "pause": 0.4
+  },
+  {
+   "text": "Vingt-six œuvres partent en France : trônes, portes, statues de rois.",
+   "pause": 0.4
+  },
+  {
+   "text": "Chaque roi a son animal : le lion, et pour Béhanzin, le requin.",
+   "pause": 0.5
+  },
+  {
+   "text": "En 2016, le Bénin réclame ses trésors. La France refuse.",
+   "say": "En deux mille seize, le Bénin réclame ses trésors. La France refuse.",
+   "pause": 0.9,
+   "direction": "Slow, low, a held breath after."
+  },
+  {
+   "text": "Une loi du 24 décembre 2020 autorise leur départ.",
+   "say": "Une loi du vingt-quatre décembre deux mille vingt autorise leur départ.",
+   "pause": 0.5
+  },
+  {
+   "text": "Le 9 novembre 2021, l'acte est signé à l'Élysée.",
+   "say": "Le neuf novembre deux mille vingt et un, l'acte est signé à l'Élysée.",
+   "pause": 0.4
+  },
+  {
+   "text": "Quelques jours plus tard, les vingt-six œuvres sont à Cotonou.",
+   "pause": 0.6
+  },
+  {
+   "text": "Le roi requin rentre chez lui, après 129 ans.",
+   "say": "Le roi requin rentre chez lui, après cent vingt-neuf ans.",
+   "pause": 0.5,
+   "direction": "Warm, slow, final."
+  }
+ ],
+ "keywords": [
+  "requin",
+  "129",
+  "Dodds",
+  "Abomey",
+  "Dahomey",
+  "Béhanzin",
+  "vingt-six",
+  "œuvres",
+  "2016",
+  "refuse",
+  "loi",
+  "Élysée",
+  "Cotonou",
+  "chez",
+  "lui",
+  "roi"
+ ],
+ "hook": [
+  "UN ROI MI-REQUIN",
+  "EXPOSÉ À PARIS",
+  "129 ANS"
+ ],
+ "header": "LE ROI REQUIN D'ABOMEY · 1892",
+ "end_title": "LES TRÉSORS D'ABOMEY",
+ "grade": "clair",
+ "shots": [
+  {
+   "from": 0,
+   "to": "L0@0.6",
+   "image": "shark",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.55
+    ],
+    [
+     1,
+     0.5,
+     0.25,
+     0.5
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -3,
+    9,
+    3,
+    13
+   ],
+   "names": [
+    {
+     "text": "BÉNIN",
+     "lon": 2.3,
+     "lat": 9.4,
+     "size": 70
+    },
+    {
+     "text": "GOLFE DE GUINÉE",
+     "lon": 3.0,
+     "lat": 4.2,
+     "size": 56
+    }
+   ],
+   "from": "L0@0.6",
+   "to": "L2",
+   "cam": [
+    [
+     0,
+     0.45,
+     0.55,
+     0.9
+    ],
+    [
+     1,
+     0.42,
+     0.58,
+     0.5
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 1.99,
+     "lat": 7.18,
+     "label": "ABOMEY",
+     "at": "w:Abomey@L1"
+    }
+   ],
+   "fog": [
+    0.15,
+    0.6
+   ]
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "entry",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.47,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "throne",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.55,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "behanzin",
+   "keys": [
+    [
+     0,
+     0.47,
+     0.3,
+     0.6
+    ],
+    [
+     1,
+     0.47,
+     0.27,
+     0.5
+    ]
+   ]
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "palace",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1,
+    "gray": 1
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "trones",
+   "keys": [
+    [
+     0,
+     0.2,
+     0.5,
+     0.75
+    ],
+    [
+     1,
+     0.42,
+     0.5,
+     0.7
+    ]
+   ]
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "throne",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -3,
+    9,
+    3,
+    13
+   ],
+   "names": [
+    {
+     "text": "BÉNIN",
+     "lon": 2.3,
+     "lat": 9.4,
+     "size": 70
+    },
+    {
+     "text": "GOLFE DE GUINÉE",
+     "lon": 3.0,
+     "lat": 4.2,
+     "size": 56
+    }
+   ],
+   "from": "L8",
+   "to": "L9",
+   "cam": [
+    [
+     0,
+     0.45,
+     0.62,
+     0.8
+    ],
+    [
+     1,
+     0.45,
+     0.66,
+     0.5
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 2.43,
+     "lat": 6.37,
+     "label": "COTONOU",
+     "at": "L8@0.3"
+    }
+   ],
+   "fog": [
+    0.15,
+    0.6
+   ]
+  },
+  {
+   "from": "L9",
+   "to": "fin",
+   "image": "shark",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.25,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.3,
+     0.55
+    ]
+   ]
+  }
+ ],
+ "stamps": [
+  {
+   "text": "REFUS",
+   "at": "w:refuse@L5",
+   "until": "L6",
+   "size": 130,
+   "y": 900
+  },
+  {
+   "text": "RENDUS",
+   "at": "L8@0.4",
+   "until": "L9",
+   "size": 130,
+   "y": 900
+  }
+ ],
+ "labels": [
+  {
+   "text": "17 NOVEMBRE 1892 · ABOMEY",
+   "from": "L2+0.2",
+   "to": "L3-0.2"
+  },
+  {
+   "text": "TRÔNE DU ROI GHÉZO",
+   "from": "L3+0.3",
+   "to": "L4-0.2"
+  },
+  {
+   "text": "LE ROI BÉHANZIN",
+   "from": "L4+0.3",
+   "to": "L5-0.2"
+  },
+  {
+   "text": "PALAIS ROYAL D'ABOMEY",
+   "from": "L5+0.3",
+   "to": "L6-0.2"
+  },
+  {
+   "text": "TRÔNES ROYAUX D'ABOMEY",
+   "from": "L6+0.3",
+   "to": "L7-0.2"
+  }
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L6",
+    "Am",
+    4.0
+   ],
+   [
+    "L6",
+    "L9",
+    "Dm",
+    3.5
+   ],
+   [
+    "L9",
+    "fin",
+    "Dmaj",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L3",
+    "L6",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L3",
+    "L6"
+   ]
+  ],
+  "drone": [
+   [
+    0,
+    "L1+1"
+   ],
+   [
+    "L5",
+    "L6+1"
+   ]
+  ],
+  "hits": [
+   [
+    "L6-0.03",
+    0.9
+   ],
+   [
+    "w:requin@L9",
+    0.6
+   ]
+  ]
+ }
+}
