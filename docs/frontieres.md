@@ -204,6 +204,23 @@ Règles :
   le 1er plan). Pour un gros plan sur un visage, mets `"depth": 0`.
 - Une image ne revient pas deux fois de suite. Les cadrages extrêmes (`h` < 0,35) floutent les petites images.
 
+### Les extraits de journaux (`"type": "journal"`)
+
+Ce qui fait « vrai » : montrer ce que la presse écrivait **le jour même**. La presse française illustrée de
+1880-1910 a couvert les guerres coloniales (Dahomey, Madagascar, Soudan, Maroc) ; ses pages sont dans le domaine
+public sur Commons (catégories « Le Petit Journal Supplément illustré », « Le Petit Parisien. Supplément littéraire
+illustré », « L'Illustration », « Le Journal illustré »). Un ou deux extraits par Short, trois à six par épisode long.
+
+- `{"type": "journal", "image": "<scan de la page>", "keys": [[0, cx, cy, 0.9], [1, cx, cy, 0.5]], "quote": "…",
+  "source": "Le Petit Journal, 20 novembre 1892", "quote_at": 0.25}` : la caméra glisse vers l'article, puis
+  l'extrait apparaît dans un encadré avec le journal et la date.
+- **L'extrait est recopié mot pour mot** depuis le scan (Read sur l'image, ou la transcription de Gallica/Retronews
+  citée dans `sources`) ; 30 mots au plus ; jamais un extrait inventé ou résumé. `source` : le titre et la date.
+- **Presse coloniale** : elle parle souvent avec les mots du racisme de l'époque. Ces mots ne s'affichent jamais
+  (`lint` les refuse) : choisis un autre passage, ou dis dans la voix « la presse de l'époque le décrit comme un
+  tyran sanguinaire » pour montrer comment on le voyait, sans le reprendre à ton compte (section 2).
+- Pas de tampon, d'étiquette ni de sous-titre par-dessus l'extrait.
+
 ## 8. L'habillage
 
 Couleurs, polices et filigrane sont ceux de la chaîne (moteur, et section `marque` de

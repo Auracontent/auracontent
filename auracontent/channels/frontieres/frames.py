@@ -11,6 +11,9 @@ Types de plans (clé "type", "image" par défaut) :
           "names": [{"text", "lon", "lat"}], "fog": [début, fin]}
   sign   plaque de rue : {"lines": ["RUE", "NOM", "« inscription »"], "background": clé}
   card   carton texte : {"title": "9 MAI 1927", "sub": "TERRE-NEUVE", "background": clé (facultatif)}
+  journal  page de journal d'époque : {"image": clé (scan de la page), "keys": [[u, cx, cy, h], ...] (la caméra va
+         vers l'article), "quote": "extrait mot pour mot", "source": "Le Petit Journal, 20 novembre 1892",
+         "quote_at": 0.25 (moment du plan où l'extrait apparaît, 0..1)}
 """
 from __future__ import annotations
 
@@ -37,9 +40,11 @@ RED = (200, 38, 38); WHITE = (255, 255, 255); INK = (20, 14, 12)   # noir, blanc
 # (« lower third »), cartons et tampons au centre, en-tête discret en haut.
 FORMATS = {
     "short": dict(W=1080, H=1920, CAPTION_Y=1344, HEADER_Y=300, LABEL_Y=420, LABEL_LEFT=False, STAMP_Y=1060,
+                  QUOTE_W=900, QUOTE_Y=1020,
                   HOOK_Y=455, CARD_Y=880, SIGN_Y=900, END_Y=880, MAXW=860, GRAD_TOP=420, GRAD_BOTTOM=900,
                   CAPTIONS=True, HEADER_SIZE=60),
     "long": dict(W=1920, H=1080, CAPTION_Y=930, HEADER_Y=72, LABEL_Y=930, LABEL_LEFT=True, STAMP_Y=520,
+                 QUOTE_W=1180, QUOTE_Y=760,
                  HOOK_Y=540, CARD_Y=560, SIGN_Y=540, END_Y=600, MAXW=1100, GRAD_TOP=200, GRAD_BOTTOM=380,
                  CAPTIONS=False, HEADER_SIZE=44),
 }
@@ -198,6 +203,8 @@ class Renderer:
     def depth_strength(self, s: dict) -> float:
         """Relief du plan : `fx.depth` (0 à 1,5) ; par défaut 1 pour le premier plan (il doit bouger dès l'image 0)."""
         fx = s.get("fx", {})
+        if s.get("type") == "journal":
+            return 0.0                          # une page imprimée reste plate (le relief déformerait le texte)
         if "depth" in fx:
             return float(fx["depth"])
         return 1.0 if self.shots and s is self.shots[0] else 0.0
@@ -329,6 +336,8 @@ class Renderer:
             return self.map_frame(s, t, u)
         if kind == "sign":
             return self.sign_frame(s, u)
+        if kind == "journal":
+            return self.journal_frame(s, u)
         if kind == "card":
             fr = self.blurred(s.get("background")).copy() if s.get("background") else self.fog(t)
             v = ease(u * 4)
@@ -364,6 +373,48 @@ class Renderer:
             if tx:
                 bw = f.getbbox(tx)[2]; d.text(((W - bw) // 2, y), tx, font=f, fill=c + (255,), stroke_width=7, stroke_fill=INK + (255,))
         return np.asarray(im)
+
+    def journal_frame(self, s, u):
+        """Page de journal : le papier jauni, la caméra glisse vers l'article, puis l'extrait apparaît encadré avec
+        le titre du journal et la date (une source qu'on voit, c'est ce qui fait vrai)."""
+        cx, cy, h = keyed(s["keys"], u)
+        fr = self.crop(s["image"], cx, cy, h).astype(np.float32)
+        g = fr.mean(axis=2, keepdims=True)
+        fr = g * 0.55 + fr * 0.15 + np.array([92, 80, 58], np.float32) * 0.3 + g * 0.0   # papier jauni, encre brune
+        if s.get("quote"):
+            at = float(s.get("quote_at", 0.25)); v = ease((u - at) / 0.12)
+            if v > 0:
+                fr *= 1 - 0.35 * v                                                        # la page s'efface derrière
+                card, shd = self._quote_cached(s["quote"], s.get("source", ""))
+                y = L["QUOTE_Y"] + (1 - v) * 40
+                paste(fr, shd, W / 2, y + 14, v * 0.9); paste(fr, card, W / 2, y, v)
+        return fr
+
+    @lru_cache(maxsize=32)
+    def _quote_cached(self, quote: str, source: str):
+        """Encadré de citation : papier, caractères à empattement, barre rouge, source en petites capitales."""
+        w = L["QUOTE_W"]; pad = 54; size = 50 if self.fmt == "short" else 44
+        f = font(SERIF, size)
+        words, rows, cur = quote.split(), [], ""
+        for wd in words:
+            if cur and f.getlength(f"{cur} {wd}") > w - 2 * pad - 20:
+                rows.append(cur); cur = wd
+            else:
+                cur = f"{cur} {wd}".strip()
+        rows.append(cur)
+        fs = font(MONT, int(size * 0.56), "Bold")
+        lh = int(size * 1.32); h = pad + lh * len(rows) + (int(size * 1.4) if source else 0) + pad
+        im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.rectangle([0, 0, w - 1, h - 1], fill=(243, 235, 216, 250))
+        d.rectangle([0, 0, 12, h - 1], fill=RED + (255,))
+        y = pad
+        for r in rows:
+            d.text((pad + 20, y), r, font=f, fill=(34, 28, 22, 255)); y += lh
+        if source:
+            d.text((pad + 20, y + int(size * 0.35)), "— " + source.upper(), font=fs, fill=(120, 96, 70, 255))
+        shd = Image.new("RGBA", (w + 60, h + 60), (0, 0, 0, 0))
+        ImageDraw.Draw(shd).rectangle([30, 30, w + 30, h + 30], fill=(0, 0, 0, 170))
+        return np.asarray(im), np.asarray(shd.filter(ImageFilter.GaussianBlur(18)))
 
     def sign_frame(self, s, u):
         fr = self.blurred(s.get("background")).copy()
