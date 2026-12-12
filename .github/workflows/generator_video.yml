@@ -27,6 +27,11 @@ on:
         description: "frontieres : reprendre ou refaire un épisode, ex. episodes/frontieres/essais/abomey-tresors-royaux"
         required: false
         default: ""
+      frontieres_format:
+        description: "frontieres : short (Short vertical) ou long (épisode de 8 à 20 min, 16:9, dans episodes/frontieres/longs/)"
+        type: choice
+        options: [short, long]
+        default: short
       bonhomme_upload:
         description: "finance : déposer sur Hugging Face pour le Publisher (décocher pour un essai)"
         type: boolean
@@ -199,11 +204,12 @@ jobs:
       group: director-frontieres
       cancel-in-progress: false
     runs-on: ubuntu-26.04
-    timeout-minutes: 150   # Chatterbox sur processeur : jusqu'à 45 min de voix
+    timeout-minutes: ${{ inputs.frontieres_format == 'long' && 340 || 150 }}   # long : ~45 min de rendu, voix en plusieurs blocs
     permissions:
       contents: write
       id-token: write
     env:
+      FORMAT: ${{ inputs.frontieres_format || 'short' }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_FRONTIERES || secrets.GEMINI_API_KEY }}   # quota à part si GEMINI_API_KEY_FRONTIERES existe
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       WIKIMEDIA_CONTACT: ${{ secrets.WIKIMEDIA_CONTACT }}
@@ -254,9 +260,11 @@ jobs:
         id: ep
         run: |
           D=$(date -u +%Y-%m-%d)
-          echo "dir=episodes/frontieres/$D-a-nommer" >> "$GITHUB_OUTPUT"
+          B=episodes/frontieres; [ "$FORMAT" = long ] && B=episodes/frontieres/longs
+          echo "base=$B" >> "$GITHUB_OUTPUT"
+          echo "dir=$B/$D-a-nommer" >> "$GITHUB_OUTPUT"
           echo "date=$D" >> "$GITHUB_OUTPUT"
-          ls -d episodes/frontieres/$D-*/ 2>/dev/null | sort > "$RUNNER_TEMP/episodes_avant.txt" || true   # épisodes du jour déjà là (2e lancement)
+          ls -d $B/$D-*/ 2>/dev/null | sort > "$RUNNER_TEMP/episodes_avant.txt" || true   # épisodes du jour déjà là (2e lancement)
           if [ -z "$GEMINI_API_KEY" ]; then echo "::error::Secret GEMINI_API_KEY_FRONTIERES ou GEMINI_API_KEY absent : pas de voix."; exit 1; fi
 
       # Ce qui marche sur YouTube : les Shorts récents les plus vus de la niche, lus par le réalisateur (docs/frontieres.md, section 0)
@@ -274,7 +282,7 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           allowed_bots: "github-actions,github-actions[bot]"
-          claude_args: "--max-turns 250 --allowedTools Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
+          claude_args: "--max-turns 400 --allowedTools Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
           prompt: |
             ${{ inputs.frontieres_episode != '' && inputs.frontieres_episode != null && format('REPRISE : ne crée PAS de nouvel épisode. Reprends {0} : lis son PROBLEME.md s''il existe et fais ce qu''il demande ; lance fetch, voice (une seule fois), stills, et corrige jusqu''à une planche propre ; supprime PROBLEME.md, puis git add {0} ; git commit ; git pull --rebase ; git push. Les consignes de création plus bas ne valent que pour la qualité du plan.', inputs.frontieres_episode) || '' }}
             Tu es le réalisateur de la chaîne « Avant les Frontières » (histoire de l'Afrique). Lis CLAUDE.md, docs/frontieres.md
@@ -286,8 +294,9 @@ jobs:
             ouverte, fin, titre) et fais pareil ; note-le dans plan.json, champ "inspiration". Ne copie ni texte, ni titre,
             ni image : ton histoire, tes faits sourcés, tes archives Commons.
             ${{ github.event.inputs.topic != '' && format('Affaire imposée : « {0} ».', github.event.inputs.topic) || 'Choisis toi-même l''histoire (docs/frontieres.md, section 1), sans reprendre un sujet de episodes/frontieres/.' }}
+            ${{ inputs.frontieres_format == 'long' && 'FORMAT LONG : ce n''est PAS un Short. Suis la section 12 de docs/frontieres.md (épisode de 8 à 20 min en 16:9, "format": "long", chapitres, musique seulement aux moments forts, pas de sous-titres incrustés). La section 0 (tendances) vaut pour les Shorts : ici, inspire-toi de la structure des documentaires d''histoire. Dans tout ce qui suit, « le short » veut dire cet épisode long.' || '' }}
 
-            Crée le dossier episodes/frontieres/${{ steps.ep.outputs.date }}-<slug court>/ et réalise le short :
+            Crée le dossier ${{ steps.ep.outputs.base }}/${{ steps.ep.outputs.date }}-<slug court>/ et réalise le short :
             recherche et vérification des faits (WebSearch, WebFetch), plan.json complet (voix, archives Commons, plans,
             habillage, musique, légende), puis dans l'ordre :
               uv run python -m auracontent.channels.frontieres.cli <dossier> fetch
@@ -312,7 +321,7 @@ jobs:
             E="${REDO%/}"   # reprise d'un épisode bloqué
           else
             # seulement un dossier créé par CE lancement : un 2e essai le même jour ne doit pas reprendre l'épisode du 1er
-            E=$(comm -13 "$RUNNER_TEMP/episodes_avant.txt" <(ls -d episodes/frontieres/${{ steps.ep.outputs.date }}-*/ 2>/dev/null | sort) | tail -n 1)
+            E=$(comm -13 "$RUNNER_TEMP/episodes_avant.txt" <(ls -d ${{ steps.ep.outputs.base }}/${{ steps.ep.outputs.date }}-*/ 2>/dev/null | sort) | tail -n 1)
             E=${E%/}
           fi
           [ -n "$E" ] || { echo "::error::Aucun épisode créé aujourd'hui."; exit 1; }
@@ -365,6 +374,10 @@ jobs:
             episodes/frontieres/essais/*/voice/moteur.json
             episodes/frontieres/*/img/*.depth.png
             episodes/frontieres/*/relief_check/*.jpg
+            episodes/frontieres/longs/*/out/*
+            episodes/frontieres/longs/*/stills.jpg
+            episodes/frontieres/longs/*/voice/voice.wav
+            episodes/frontieres/longs/*/voice/moteur.json
           if-no-files-found: warn
 
   # Réalisateur finance : Claude réalise un short « expliqué par un bonhomme » (docs/finance.md),

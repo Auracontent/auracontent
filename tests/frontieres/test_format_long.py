@@ -1,0 +1,71 @@
+"""Format long d'« Avant les Frontières » : mise en page 16:9, règles, voix par blocs, sous-titres et chapitres."""
+from pathlib import Path
+
+import pytest
+
+from auracontent.channels.frontieres import cli, frames, lint, timeline, voice
+
+
+@pytest.fixture(autouse=True)
+def _short_after():
+    yield
+    frames.configure("short")                    # le format est global au module : on revient au Short
+
+
+def test_mise_en_page_par_format():
+    assert frames.configure("long")["W"] == 1920 and frames.H == 1080 and frames.L["CAPTIONS"] is False
+    assert frames.configure("short")["W"] == 1080 and frames.H == 1920 and frames.L["CAPTIONS"] is True
+    with pytest.raises(ValueError):
+        frames.configure("carre")
+
+
+def _plan(words_per_line=10, n_lines=150, chapters=3):
+    lines = [{"text": " ".join(["mot"] * (words_per_line - 1)) + " fin."} for _ in range(n_lines)]
+    for k in range(chapters):
+        lines[k * (n_lines // chapters)]["chapitre"] = True
+    return {"format": "long", "title": "Le roi requin d'Abomey et ses trésors", "lines": lines}
+
+
+def _shots(chapters=3, with_map=True):
+    shots = [{"type": "image", "image": "a", "keys": [[0, .5, .5, .6]], "t0": 0, "t1": 10}]
+    if with_map:
+        shots.append({"type": "map", "t0": 10, "t1": 20})
+    shots += [{"type": "card", "chapitre": True, "t0": 30 + 10 * k, "t1": 33 + 10 * k} for k in range(chapters)]
+    return shots
+
+
+def test_regles_du_format_long():
+    errors, _ = lint.check(_plan(), _shots(), [])
+    assert errors == []                           # 1 500 mots, carte à 10 s, 3 chapitres, pas de boucle exigée
+    errors, _ = lint.check(_plan(n_lines=30), _shots(chapters=2, with_map=False), [])
+    rules = {e.split("]")[0][1:] for e in errors}
+    assert {"longueur", "chapitres", "map"} <= rules
+
+
+def test_voix_par_blocs_coupes_aux_chapitres():
+    plan = _plan(words_per_line=12, n_lines=120, chapters=4)
+    texts = [ln["text"] for ln in plan["lines"]]
+    parts = voice.blocks(plan, texts)
+    assert len(parts) > 1 and sum(len(r) for r in parts) == 120
+    assert all(sum(len(texts[i].split()) for i in r) <= voice.BLOCK_WORDS + 12 for r in parts)
+    starts = {r.start for r in parts}
+    assert {k * 30 for k in range(1, 4)} <= starts           # chaque chapitre commence un bloc
+    short = {"lines": [{"text": "Une phrase courte."}] * 10}
+    assert len(voice.blocks(short, ["Une phrase courte."] * 10)) == 1   # un Short : une seule requête
+
+
+def test_sous_titres_et_chapitres(tmp_path: Path):
+    long_line = "Le roi Béhanzin met le feu à son propre palais et prend le maquis avec ses fidèles, " * 2
+    tl = timeline.Timeline(plan={"format": "long"}, lines=[(1.0, 4.0, "Une phrase."), (5.0, 13.0, long_line.strip())],
+                           vo_end=13.0)
+    cues = cli.subtitle_cues(tl)
+    assert cues[0] == (1.0, 4.0, "Une phrase.") and len(cues) >= 3 and all(len(c[2]) <= 84 for c in cues)
+    assert cues[-1][1] == pytest.approx(13.0)
+    srt = cli.write_subtitles(tl, tmp_path / "x.srt").read_text()
+    assert srt.startswith("1\n00:00:01,000 --> 00:00:04,000\nUne phrase.")
+
+    class R:
+        shots = [{"type": "card", "chapitre": True, "t0": 65.0, "title": "LE ROI REQUIN"},
+                 {"type": "card", "chapitre": True, "t0": 312.4, "title": "Le retour"}]
+    chap = cli.write_chapters(R, tl, tmp_path / "chapitres.txt").read_text().splitlines()
+    assert chap == ["0:00 Introduction", "1:05 Le roi requin", "5:12 Le retour"]

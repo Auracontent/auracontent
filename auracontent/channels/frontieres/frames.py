@@ -1,4 +1,5 @@
-"""Rendu image par image d'un short d'archives (1080x1920, 30 i/s) à partir de plan.json.
+"""Rendu image par image d'un épisode d'archives à partir de plan.json, 30 i/s : Short vertical (1080x1920) ou
+format long horizontal (1920x1080, `"format": "long"` dans le plan ; voir FORMATS).
 
 Types de plans (clé "type", "image" par défaut) :
   image  {"image": clé, "keys": [[u, cx, cy, h], ...], "fx": {"gray": 1, "dark": 0.2, "shake": 1}}
@@ -31,8 +32,31 @@ FONTS = ASSETS_DIR / "frontieres" / "fonts"
 ARCHIVO, MONT, SERIF = FONTS / "Archivo-Variable.ttf", FONTS / "Montserrat-Variable.ttf", FONTS / "Caladea-Bold.ttf"
 ARCHIVO_VAR = (900, 75)                      # Archivo : graisse 900, chasse étroite 75 (comme le logo)
 RED = (200, 38, 38); WHITE = (255, 255, 255); INK = (20, 14, 12)   # noir, blanc, rouge du médaillon : jamais de jaune
-CAPTION_Y = 1344        # 70 % de la hauteur, au-dessus de la zone basse (y > 1440) couverte par les plateformes
-HEADER_Y = 300; LABEL_Y = 420; STAMP_Y = 1060; HOOK_TOP = 215
+# Mise en page par format. Short : sous-titres incrustés (y 1344, au-dessus de la zone basse couverte par les
+# plateformes). Long : pas de sous-titres incrustés (fichier .srt pour YouTube), étiquettes en bas à gauche
+# (« lower third »), cartons et tampons au centre, en-tête discret en haut.
+FORMATS = {
+    "short": dict(W=1080, H=1920, CAPTION_Y=1344, HEADER_Y=300, LABEL_Y=420, LABEL_LEFT=False, STAMP_Y=1060,
+                  HOOK_Y=455, CARD_Y=880, SIGN_Y=900, END_Y=880, MAXW=860, GRAD_TOP=420, GRAD_BOTTOM=900,
+                  CAPTIONS=True, HEADER_SIZE=60),
+    "long": dict(W=1920, H=1080, CAPTION_Y=930, HEADER_Y=72, LABEL_Y=930, LABEL_LEFT=True, STAMP_Y=520,
+                 HOOK_Y=540, CARD_Y=560, SIGN_Y=540, END_Y=600, MAXW=1100, GRAD_TOP=200, GRAD_BOTTOM=380,
+                 CAPTIONS=False, HEADER_SIZE=44),
+}
+L = dict(FORMATS["short"])
+CAPTION_Y, HEADER_Y, LABEL_Y, STAMP_Y = L["CAPTION_Y"], L["HEADER_Y"], L["LABEL_Y"], L["STAMP_Y"]
+
+
+def configure(fmt: str) -> dict:
+    """Choisit la mise en page (et la taille d'image) du format ; appelé par chaque Renderer, y compris dans les
+    processus de rendu en parallèle."""
+    global W, H, L, CAPTION_Y, HEADER_Y, LABEL_Y, STAMP_Y
+    if fmt not in FORMATS:
+        raise ValueError(f"format inconnu : {fmt!r} (short ou long)")
+    L = dict(FORMATS[fmt])
+    W, H = L["W"], L["H"]
+    CAPTION_Y, HEADER_Y, LABEL_Y, STAMP_Y = L["CAPTION_Y"], L["HEADER_Y"], L["LABEL_Y"], L["STAMP_Y"]
+    return L
 
 
 @lru_cache(maxsize=64)
@@ -76,6 +100,9 @@ def keyed(keys, u):
 class Renderer:
     def __init__(self, episode: Path, tl: Timeline):
         self.ep, self.tl, self.plan = episode, tl, tl.plan
+        self.fmt = self.plan.get("format", "short")
+        configure(self.fmt)
+        self.captions = bool(self.plan.get("captions", L["CAPTIONS"]))
         # couleurs et police des titres : celles de la chaîne (section `marque` de config/channels/frontieres.yaml,
         # reprise dans plan["brand"]) ; par défaut rouge, blanc, Archivo étroite, mots clés sur bandeau rouge
         b = self.plan.get("brand", {})
@@ -99,9 +126,11 @@ class Renderer:
         self.labels = [(self._label(s["text"]), tl.t(s["from"]), tl.t(s["to"]), int(s.get("y", LABEL_Y)))
                        for s in self.plan.get("labels", [])]
         self.flashes = [tl.t(x) for x in self.plan.get("flash", [])]
-        self.hook = self._hook(self.plan["hook"]); self.hook_end = float(self.plan.get("hook_seconds", 3.6))
+        hook = self.plan.get("hook") or []
+        self.hook = self._hook(hook) if hook else None
+        self.hook_end = float(self.plan.get("hook_seconds", 3.6 if self.fmt == "short" else 5.0)) if hook else 0.0
         self.header = self._header(self.plan.get("header", ""))
-        self.endcard = self._endcard(self.plan.get("end_title", ""), self.plan.get("end_sub", ["ABONNE-TOI : UN ROYAUME", "OUBLIÉ CHAQUE JOUR"]))
+        self.endcard = self._endcard(self.plan.get("end_title", ""), self.plan.get("end_sub", []))
         self.wm = self._watermark()
         self.caps: dict[int, np.ndarray] = {}
         self.maps: dict[int, tuple] = {}
@@ -109,7 +138,8 @@ class Renderer:
         bright = self.plan.get("grade", "clair") == "clair"   # vignette et dégradés plus légers : image moins sombre
         vig_amt, vig_min, top, bottom = (0.38, 0.55, 0.62, 0.72) if bright else (0.6, 0.3, 0.5, 0.62)
         self.vig = (1 - vig_amt * (((xx - W / 2) / (W / 2)) ** 2 * 0.7 + ((yy - H / 2) / (H / 2)) ** 2) ** 1.4).clip(vig_min, 1)[..., None].astype(np.float32)
-        g = np.ones((H, 1, 1), np.float32); g[:420, 0, 0] = np.linspace(top, 1, 420); g[H - 900:, 0, 0] = np.linspace(1, bottom, 900)
+        gt, gb = L["GRAD_TOP"], L["GRAD_BOTTOM"]
+        g = np.ones((H, 1, 1), np.float32); g[:gt, 0, 0] = np.linspace(top, 1, gt); g[H - gb:, 0, 0] = np.linspace(1, bottom, gb)
         self.grad = g
         self.grain = [cv2.GaussianBlur(self.rng.normal(0, 8, (H, W)).astype(np.float32), (0, 0), 0.8)[..., None] for _ in range(6)]
         fog = cv2.GaussianBlur(self.rng.normal(0, 1, (900, 2400)).astype(np.float32), (0, 0), 40)
@@ -147,7 +177,8 @@ class Renderer:
             self.images[key] = np.clip(a, 0, 255).astype(np.uint8)
         return self.images[key]
 
-    def crop(self, key, cx, cy, h, ow=W, oh=H, src: np.ndarray | None = None) -> np.ndarray:
+    def crop(self, key, cx, cy, h, ow=None, oh=None, src: np.ndarray | None = None) -> np.ndarray:
+        ow, oh = ow or W, oh or H               # taille du format choisi (pas celle connue au chargement du module)
         a = self.img(key) if src is None else src; ih, iw = a.shape[:2]
         ch = h * ih; cw = ch * ow / oh
         if cw > iw:
@@ -189,16 +220,16 @@ class Renderer:
         d.text((45, int(size * 0.12)), text, font=f, fill=RED + (240,))
         a = np.asarray(im).astype(np.float32); a[..., 3][self.rng.random(a.shape[:2]) < 0.14] *= 0.2
         out = Image.fromarray(a.astype(np.uint8)).rotate(-8, expand=True, resample=Image.BICUBIC)
-        if out.width > 860:
-            out = out.resize((860, int(out.height * 860 / out.width)))
+        if out.width > L["MAXW"]:
+            out = out.resize((L["MAXW"], int(out.height * L["MAXW"] / out.width)))
         return np.asarray(out)
 
     def _label(self, text, size=42):
         f = font(MONT, size, "ExtraBold"); bw = f.getbbox(text)[2]
         im = Image.new("RGBA", (bw + 56, int(size * 1.9)), (14, 12, 10, 225))
         ImageDraw.Draw(im).text((28, int(size * 0.35)), text, font=f, fill=(245, 238, 222, 255))
-        if im.width > 860:
-            im = im.resize((860, int(im.height * 860 / im.width)))
+        if im.width > L["MAXW"]:
+            im = im.resize((L["MAXW"], int(im.height * L["MAXW"] / im.width)))
         return np.asarray(im)
 
     def _hook(self, lines):
@@ -215,8 +246,8 @@ class Renderer:
     def _header(self, tx):
         if not tx:
             return None
-        f = self.tf(60); bw = f.getbbox(tx)[2]
-        im = Image.new("RGBA", (bw + 60, 104), (0, 0, 0, 0))
+        f = self.tf(L["HEADER_SIZE"]); bw = f.getbbox(tx)[2]
+        im = Image.new("RGBA", (bw + 60, int(L["HEADER_SIZE"] * 1.75)), (0, 0, 0, 0))
         ImageDraw.Draw(im).text((30, 10), tx, font=f, fill=(250, 246, 236, 255), stroke_width=6, stroke_fill=INK + (255,))
         return np.asarray(im)
 
@@ -280,6 +311,13 @@ class Renderer:
         u = (t - s["t0"]) / max(1e-6, s["t1"] - s["t0"]); kind = s.get("type", "image")
         if kind == "fog":
             return self.fog(t)
+        if kind == "split" and W > H:          # format long : gauche / droite
+            left = self.crop(s["top"]["image"], *keyed(s["top"]["keys"], u), W // 2, H)
+            right = self.crop(s["bottom"]["image"], *keyed(s["bottom"]["keys"], u), W // 2, H)
+            fr = np.concatenate([left, right], 1).astype(np.float32); fr[:, W // 2 - 4:W // 2 + 4] = 245
+            for txt, x in zip(s.get("labels", []), (W // 4, 3 * W // 4)):
+                paste(fr, self._label_cached(txt), x, H - 150)
+            return fr
         if kind == "split":
             top = self.crop(s["top"]["image"], *keyed(s["top"]["keys"], u), W, H // 2)
             bot = self.crop(s["bottom"]["image"], *keyed(s["bottom"]["keys"], u), W, H // 2)
@@ -294,7 +332,7 @@ class Renderer:
         if kind == "card":
             fr = self.blurred(s.get("background")).copy() if s.get("background") else self.fog(t)
             v = ease(u * 4)
-            paste(fr, self._card_cached(s.get("title", ""), s.get("sub", "")), W / 2, 880 - (1 - v) * 60, v, 0.9 + 0.1 * v)
+            paste(fr, self._card_cached(s.get("title", ""), s.get("sub", "")), W / 2, L["CARD_Y"] - (1 - v) * 60, v, 0.9 + 0.1 * v)
             return fr
         cx, cy, h = keyed(s["keys"], u); fx = s.get("fx", {})
         if fx.get("shake"):
@@ -346,7 +384,7 @@ class Renderer:
             ImageDraw.Draw(shd).rounded_rectangle([40, 40, w + 40, h + 40], 34, fill=(0, 0, 0, 200))
             self.maps[key] = (np.asarray(sg), np.asarray(shd.filter(ImageFilter.GaussianBlur(24))))
         sg, shd = self.maps[key]; v = ease(u * 4); sc = 0.86 + 0.14 * v + 0.04 * u
-        paste(fr, shd, W / 2, 912, v, sc); paste(fr, sg, W / 2, 900 - (1 - v) * 80, v, sc)
+        paste(fr, shd, W / 2, L["SIGN_Y"] + 12, v, sc); paste(fr, sg, W / 2, L["SIGN_Y"] - (1 - v) * 80, v, sc)
         return fr
 
     # ---------- carte ----------
@@ -441,19 +479,20 @@ class Renderer:
                 v = min(1.0, (t - t0) / 0.12); paste(fr, spr, W / 2, y, min(1.0, v * 1.2), 1 + 0.5 * (1 - v))
         for spr, a, b, y in self.labels:
             if a <= t < b:
-                paste(fr, spr, W / 2, y, min(1.0, (t - a) / 0.25, (b - t) / 0.25))
-        if t < self.hook_end + 0.3:
+                x = 90 + spr.shape[1] / 2 if L["LABEL_LEFT"] else W / 2
+                paste(fr, spr, x, y, min(1.0, (t - a) / 0.25, (b - t) / 0.25))
+        if self.hook is not None and t < self.hook_end + 0.3:
             v = min(1.0, t / 0.15) * min(1.0, (self.hook_end + 0.3 - t) / 0.3)
-            paste(fr, self.hook, W / 2, HOOK_TOP + 240, v, 1 + 0.03 * (1 - min(1.0, t / 0.3)))
+            paste(fr, self.hook, W / 2, L["HOOK_Y"], v, 1 + 0.03 * (1 - min(1.0, t / 0.3)))
         elif t < tl.vo_end and self.header is not None:
             paste(fr, self.header, W / 2, HEADER_Y, min(1.0, (t - self.hook_end - 0.3) / 0.4) * 0.95)
-        if t < tl.vo_end:
+        if self.captions and t < tl.vo_end:
             for i, (a, b, _) in enumerate(tl.chunks):
                 if a - 0.03 <= t < b:
                     pop = min(1.0, (t - a + 0.03) / 0.09); paste(fr, self.caption(i), W / 2, CAPTION_Y, 1, 0.86 + 0.14 * pop)
                     break
         if t >= tl.vo_end - 0.1:
-            v = min(1.0, (t - tl.vo_end + 0.1) / 0.5); paste(fr, self.endcard, W / 2, 880, v, 0.92 + 0.08 * v)
+            v = min(1.0, (t - tl.vo_end + 0.1) / 0.5); paste(fr, self.endcard, W / 2, L["END_Y"], v, 0.92 + 0.08 * v)
         if self.wm:
             spr, op, x, y = self.wm; paste(fr, spr, x + spr.shape[1] / 2, y + spr.shape[0] / 2, op)
         return np.clip(fr, 0, 255).astype(np.uint8)

@@ -32,13 +32,20 @@ from .timeline import LEAD_IN, Timeline
 SR = 44100
 # Place pour la voix : la musique est adoucie au-dessus de 5,5 kHz et creusée autour de 2,8 kHz (là où se comprend
 # la voix), avant d'être glissée dessous.
+MUSIC_LEVEL = 0.24     # avant : 0,42 (12/12 : « musique trop forte ») ; la voix l'abaisse encore quand elle parle
 MUSIC_EQ = "lowpass=f=5500,equalizer=f=2800:t=q:w=1.4:g=-5,equalizer=f=220:t=q:w=1:g=1.5"
 ROOT = 50                                    # ré grave : la tonique de la chaîne
 MODES = {"mineur": [0, 2, 3, 5, 7, 9, 10], "majeur": [0, 2, 4, 5, 7, 9, 11], "sauta": [0, 2, 4, 6, 7, 9, 11]}
 ALIAS = {"Am": "mineur", "Dm": "mineur", "Dmaj": "majeur", "minor": "mineur", "major": "majeur"}
 # Ostinato de kora sur 12 temps (12/8), deux mesures : degrés de la gamme (None = silence). Le pouce tient la basse,
 # l'index brode au-dessus, la 2e mesure se pose sur un autre degré (le « cycle » de la kora).
-KORA = [[0, 4, 2, 7, 4, 9, 0, 4, 2, 7, 11, 9], [-2, 3, 1, 6, 3, 8, -2, 3, 5, 6, 3, 8]]
+# Trois ostinatos, un par section (à la suite) : la musique change de figure quand l'histoire change de moment.
+KORAS = [
+    [[0, 4, 2, 7, 4, 9, 0, 4, 2, 7, 11, 9], [-2, 3, 1, 6, 3, 8, -2, 3, 5, 6, 3, 8]],
+    [[0, 2, 4, 2, 7, 4, 0, 2, 4, 9, 7, 4], [-3, 1, 2, 1, 6, 2, -3, 1, 2, 8, 6, 2]],
+    [[0, 7, 4, 9, 7, 11, 2, 7, 4, 9, 7, 4], [-1, 6, 3, 8, 6, 10, 1, 6, 3, 8, 6, 3]],
+]
+KORA = KORAS[0]
 BALAFON = [[7, None, 9, 7, None, 4, 7, None, 9, 11, 9, 7], [6, None, 8, 6, None, 3, 5, None, 6, 8, 6, 5]]
 # Djembé 12/8 : B basse, T tonique, S claqué ; shekere : x
 DJEMBE = "B..T.TS.TT.S"
@@ -132,7 +139,8 @@ def compose(tl: Timeline, shot_starts: list[float], stamp_times: list[float]) ->
             b[max(0, i):j] += s[a:a + j - max(0, i)]
 
     M = tl.plan.get("music", {})
-    for sec in M.get("sections", [["0", "fin", "mineur", 4.0, 1]]):
+    for si, sec in enumerate(M.get("sections", [["0", "fin", "mineur", 4.0, 1]])):
+        kora = KORAS[si % len(KORAS)]
         a, b, mode, step = sec[:4]
         level = int(sec[4]) if len(sec) > 4 else 1
         mode = ALIAS.get(mode, mode if mode in MODES else "mineur")
@@ -142,12 +150,12 @@ def compose(tl: Timeline, shot_starts: list[float], stamp_times: list[float]) ->
         bar = float(step) / 2; tick = bar / 12; k = 0; tt = t0
         while tt < t1 - 0.2:
             cyc = k % 2
-            put(mus, tt, sy.bass(hz(note(mode, KORA[cyc][0], -1)), bar + 0.6, 0.05, att=0.4))
+            put(mus, tt, sy.bass(hz(note(mode, kora[cyc][0], -1)), bar + 0.6, 0.05, att=0.4))
             for j in range(12):
                 tj = tt + j * tick
                 if tj >= t1 - 0.15:
                     break
-                deg = KORA[cyc][j]
+                deg = kora[cyc][j]
                 put(mus, tj, sy.kora(hz(note(mode, deg, 1 if j % 3 else 0)), 0.05 if j % 3 else 0.065))
                 if level >= 1 and SHEKERE[j] == "x":
                     put(mus, tj, sy.drum("x", 0.05 + 0.02 * (j % 3 == 0)))
@@ -173,8 +181,11 @@ def compose(tl: Timeline, shot_starts: list[float], stamp_times: list[float]) ->
     for a, b in M.get("drone", []):
         gate[int(tl.t(a) * SR):int(tl.t(b) * SR)] = 1
         put(mus, tl.t(a), sy.bass(hz(ROOT - 24), tl.t(b) - tl.t(a), 0.09, att=2))
+    breaths = []
     for a, amp in M.get("hits", []):
         put(sfx, tl.t(a), sy.hit(32, 4.5, float(amp))); put(sfx, tl.t(a), sy.tama(hz(43), 0.4 * float(amp), dur=1.2))
+        if float(amp) >= 0.7:                   # la musique se tait juste avant un retournement, puis repart
+            breaths.append(tl.t(a))
     put(sfx, tl.vo_end - 0.1, sy.hit(36, 4, 0.8))
     for s0 in stamp_times:
         put(sfx, s0, sy.tama(hz(50), 0.45, dur=0.6, bend=0.6))
@@ -183,6 +194,11 @@ def compose(tl: Timeline, shot_starts: list[float], stamp_times: list[float]) ->
     # entrées et sorties de musique en fondu (1,2 s) : jamais de coupure sèche, et rien hors des sections
     k = int(1.2 * SR)
     env = np.convolve(gate, np.ones(k) / k, mode="same")
+    for th in breaths:
+        a0, a1 = int((th - 0.9) * SR), int((th + 0.15) * SR)
+        env[max(0, a0):max(0, a1)] *= 0.0
+        k2 = int(0.25 * SR)
+        env = np.convolve(env, np.ones(k2) / k2, mode="same") if k2 else env
     mus *= env * np.clip(t / 0.3, 0, 1) * np.clip((D - t) / 1.5, 0, 1)
     return mus, sfx
 
@@ -200,8 +216,8 @@ def build(episode: Path, tl: Timeline, shot_starts: list[float], stamp_times: li
     mix = work / "mix.wav"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(episode / "voice" / "voice.wav"), "-i", str(work / "music.wav"),
                     "-i", str(work / "sfx.wav"), "-filter_complex",
-                    f"[0:a]adelay={int(LEAD_IN * 1000)}:all=1,apad,asplit[v1][v2];[1:a]{MUSIC_EQ},volume=0.42[m];"
-                    "[m][v1]sidechaincompress=threshold=0.03:ratio=4:attack=60:release=700[md];[2:a]volume=0.55[s];"
+                    f"[0:a]adelay={int(LEAD_IN * 1000)}:all=1,apad,asplit[v1][v2];[1:a]{MUSIC_EQ},volume={MUSIC_LEVEL}[m];"
+                    "[m][v1]sidechaincompress=threshold=0.015:ratio=8:attack=40:release=500[md];[2:a]volume=0.5[s];"
                     "[md][s][v2]amix=inputs=3:duration=shortest:weights=1 1 2.2:normalize=0,"
                     "loudnorm=I=-14:TP=-1.5:LRA=11,volume=3dB,alimiter=limit=0.89",
                     "-t", f"{D:.3f}", "-ar", "48000", "-ac", "2", str(mix)], check=True)

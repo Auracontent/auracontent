@@ -15,7 +15,7 @@ marque:
     surligne: true               # mots clés : texte blanc sur bandeau rouge, façon Nota Bene
     titre_font: "frontieres/fonts/Archivo-Variable.ttf"
     titre_var: [900, 75]          # Archivo : graisse 900, chasse étroite 75 (comme le logo)
-  fin: ["ABONNE-TOI : UN ROYAUME", "OUBLIÉ CHAQUE JOUR"]
+  fin: []   # carton final : le titre de l'histoire seul (12/12 : plus de « Abonne-toi : un royaume oublié chaque jour »)
 
 # Voix (auracontent/channels/frontieres/voice.py) : Gemini, voix Orus, modèle 3.8 (gratuit), dirigée comme un comédien,
 # texte lu d'une traite, traitement « voix radio » et souffle de pièce. Secours si Gemini ne répond pas : Chatterbox

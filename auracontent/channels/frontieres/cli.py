@@ -85,10 +85,12 @@ def stills(episode: Path) -> Path:
     prepare_depth(r)
     ts = [1.5] + [(s["t0"] + min(s["t1"], tl.dur)) / 2 for s in r.shots] + [x[1] + 0.3 for x in r.stamps] + [tl.dur - 1]
     ts = sorted(min(tl.dur - 0.05, x) for x in ts)
-    ims = [Image.fromarray(r.frame(int(t * FPS))).resize((270, 480)) for t in ts]
-    sheet = Image.new("RGB", (270 * 8, 480 * ((len(ims) + 7) // 8)))
+    tw, th = (270, 480) if r.fmt == "short" else (384, 216)
+    cols = 8 if r.fmt == "short" else 6
+    ims = [Image.fromarray(r.frame(int(t * FPS))).resize((tw, th)) for t in ts]
+    sheet = Image.new("RGB", (tw * cols, th * ((len(ims) + cols - 1) // cols)))
     for i, im in enumerate(ims):
-        sheet.paste(im, ((i % 8) * 270, (i // 8) * 480))
+        sheet.paste(im, ((i % cols) * tw, (i // cols) * th))
     out = episode / "stills.jpg"; sheet.save(out, quality=82)
     (episode / "stills_times.json").write_text(json.dumps([round(t, 2) for t in ts]))
     print(f"   planche : {out} ({len(ims)} images, temps dans stills_times.json)")
@@ -119,7 +121,55 @@ def render(episode: Path, workers: int | None = None) -> Path:
     for p in parts:
         Path(p).unlink(missing_ok=True)
     print(f"   vidéo : {final} ({tl.dur:.1f} s, {frames} images)")
+    if r.fmt == "long":
+        write_subtitles(tl, final.with_suffix(".srt"))
+        write_chapters(r, tl, out / "chapitres.txt")
     return final
+
+
+def _ts(x: float, srt: bool = True) -> str:
+    h, rem = divmod(max(0.0, x), 3600); m, s = divmod(rem, 60)
+    if srt:
+        return f"{int(h):02d}:{int(m):02d}:{int(s):02d},{int(round((s - int(s)) * 1000)) % 1000:03d}"
+    return f"{int(h)}:{int(m):02d}:{int(s):02d}" if h else f"{int(m)}:{int(s):02d}"
+
+
+def subtitle_cues(tl, max_chars: int = 84) -> list[tuple[float, float, str]]:
+    """Sous-titres pour YouTube (fichier .srt, pas incrustés) : une phrase par sous-titre, coupée en deux ou plus
+    si elle dépasse ~2 lignes, le temps partagé au prorata des caractères."""
+    cues = []
+    for a, b, text in tl.lines:
+        words, chunks, cur = text.split(), [], ""
+        for w in words:
+            if cur and len(cur) + 1 + len(w) > max_chars:
+                chunks.append(cur); cur = w
+            else:
+                cur = f"{cur} {w}".strip()
+        chunks.append(cur)
+        total = sum(len(c) for c in chunks) or 1; t0 = a
+        for c in chunks:
+            t1 = t0 + (b - a) * len(c) / total
+            cues.append((t0, t1, c)); t0 = t1
+    return cues
+
+
+def write_subtitles(tl, path: Path) -> Path:
+    body = "".join(f"{i}\n{_ts(a)} --> {_ts(b)}\n{txt}\n\n" for i, (a, b, txt) in enumerate(subtitle_cues(tl), 1))
+    path.write_text(body, encoding="utf-8")
+    print(f"   sous-titres YouTube : {path.name}")
+    return path
+
+
+def write_chapters(r: Renderer, tl, path: Path) -> Path:
+    """Chapitres YouTube (à coller dans la description) : les cartons `"chapitre": true`, le premier à 0:00."""
+    chaps = [(s["t0"], s.get("title") or s.get("sub") or "Chapitre") for s in r.shots
+             if s.get("type") == "card" and s.get("chapitre")]
+    if not chaps or chaps[0][0] > 0.5:
+        chaps.insert(0, (0.0, tl.plan.get("intro_title", "Introduction")))
+    path.write_text("".join(f"{_ts(t, srt=False)} {title.capitalize() if title.isupper() else title}\n"
+                            for t, title in chaps), encoding="utf-8")
+    print(f"   chapitres YouTube : {path.name} ({len(chaps)})")
+    return path
 
 
 def upload(episode: Path, channel: str) -> str:
