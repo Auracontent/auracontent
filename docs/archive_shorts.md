@@ -57,13 +57,24 @@ Modèle complet : `episodes/archive/_exemple/plan.json`.
 
 ## 3. Écrire la voix (`"lines"`)
 
-- **130 à 160 mots**, 45 à 60 s. Une entrée de `lines` = une phrase de 6 à 15 mots (une phrase très courte est permise :
-  « Rien. », « Sauf que… »).
+- **130 à 160 mots**, 45 à 60 s. Une entrée de `lines` = une phrase de 6 à 15 mots (une phrase très courte est permise
+  quand elle porte un fait : « Rien. », « Personne ne bouge. », « Le pont tient. »).
 - **La phrase 0 ne commence jamais par une date** (« Le 11 novembre 1918, … », « En 1420, … ») : mesuré sur la chaîne,
   l'ouverture datée garde 60 % des gens, le paradoxe 73 %. Elle dit le paradoxe en 9 à 14 mots, au présent
   (« Il meurt quinze minutes avant la fin de la guerre. Et l'armée change sa date. ») ; la date vient en phrase 1 ou 2.
 - Structure : **accroche** paradoxale (phrase 0) → 2 ou 3 détails qui montent → **retournement** sur sa propre ligne
-  (« Sauf que… », « Mais… ») → conséquence → **chute** courte au dernier mot.
+  → conséquence → **chute** courte au dernier mot.
+- **Le retournement n'a pas de formule.** « Sauf que… » revenait dans 16 épisodes sur 19 : le public entend venir le
+  même script d'une vidéo à l'autre, et ça sonne « écrit par une IA ». Le retournement est un **fait**, dit sec, que le
+  silence d'avant (`pause` 0,6 à 0,9 s) suffit à annoncer : une date qui tombe (« Trois jours plus tard, le pont
+  s'effondre. »), un chiffre (« Coût final : six fois le devis. »), un nom (« Le coupable ? Le gardien lui-même. »),
+  une action (« Le préfet signe quand même. »), une citation courte d'époque, une question du spectateur. Change de
+  procédé d'un épisode à l'autre : relis les retournements des 3 derniers épisodes avant d'écrire le tien.
+- Formules refusées par `check` / `stills` (`[tic]`) : « Sauf que », « Et pourtant », « Mais ce n'est pas tout »,
+  « Mais attendez », « Accrochez-vous », « Le plus fou », « Et c'est là que », « Mais voilà », « Le problème »…
+  Une phrase courte (4 mots au plus) déjà dite dans 2 des 8 épisodes précédents est refusée aussi : c'est un tic de la
+  chaîne. Lis-toi à voix haute : si une phrase pourrait servir telle quelle dans une autre vidéo, réécris-la avec un
+  détail qui n'appartient qu'à cette histoire.
 - Dates et nombres en chiffres dans `text` (« le 10 mai 1927 ») : les sous-titres les montrent en jaune. Si la lecture peut
   hésiter (« 25 000 $ », « 5 h 17 », chiffres romains, sigles), écris aussi `"say"` : la phrase telle qu'elle doit être
   prononcée (« vingt-cinq mille dollars »). `say` sert à la voix, `text` aux sous-titres.
