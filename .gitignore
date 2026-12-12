@@ -52,11 +52,13 @@ episodes/frontieres/*/img/*.jpg
 episodes/frontieres/*/img/*.depth.png
 episodes/frontieres/*/voice/*.wav
 episodes/frontieres/*/voice/lines/
+episodes/frontieres/*/voice/chatterbox/
 episodes/frontieres/*/build/
 episodes/frontieres/*/out/
 episodes/frontieres/essais/*/img/*.jpg
 episodes/frontieres/essais/*/img/*.depth.png
 episodes/frontieres/essais/*/voice/*.wav
 episodes/frontieres/essais/*/voice/lines/
+episodes/frontieres/essais/*/voice/chatterbox/
 episodes/frontieres/essais/*/build/
 episodes/frontieres/essais/*/out/

@@ -124,16 +124,38 @@ de la niche ce mois-ci, et fais de même avec ce que tu trouves.
   révélation.
 - `"direction"` : seulement sur 1 à 3 phrases clés (« Almost whispered, one word, final. »).
 
-## 5. Diriger la voix (`"voice"`)
+## 5. La voix (`"voice"`)
 
-- `"name"` : **Orus**, pour toutes les vidéos de la chaîne : une voix toujours identique fait reconnaître la chaîne.
-  Une histoire grave se joue avec la même voix, plus lente et plus basse (`style`, `tempo`).
-- `"style"` : une consigne en anglais **propre à l'histoire**, toujours dans le ton de la section 2 (« respectful and
-  sober, no militancy and no pity: just the facts »), avec le rythme et où ralentir. Jamais la même d'un épisode à
-  l'autre.
-- `"tempo"` (facultatif, 0,9 à 1,05) : ralentit ou accélère la voix sans changer sa hauteur.
-- Clé : `GEMINI_API_KEY_FRONTIERES` si elle existe (quota à part), sinon `GEMINI_API_KEY`. Si Gemini échoue, l'étape
-  échoue : aucune voix de secours robotique n'est publiée.
+**Gemini, voix Orus, modèle 3.8 (gratuit) en principal ; Chatterbox en secours** (`voice.py`, réglages dans la
+section `voix` de `config/channels/frontieres.yaml`). `voice/moteur.json` dit quelle voix a parlé, avec quel modèle,
+et pourquoi le principal a échoué s'il a échoué.
+
+Ce qui rend la voix humaine (le moteur le fait seul) :
+- **Dirigée comme un comédien** : un personnage (un historien qui raconte à un ami, le soir, à son bureau), une
+  scène, des notes du réalisateur ; pas une liste d'adjectifs.
+- **Le texte est lu d'une traite**, une phrase par ligne, sans numéros ni silences imposés (une liste numérotée
+  donnait un rythme récité) ; les phrases sont recoupées ensuite par l'alignement mot à mot.
+- **Traitement « voix radio »** identique sur toute la narration, et **souffle de pièce** sous tout : jamais de silence
+  numérique absolu entre les phrases.
+
+Ce que tu écris dans le plan :
+- `"name"` : **Orus**, toujours la même voix : elle fait reconnaître la chaîne.
+- `"style"` : une ou deux notes de jeu en anglais **propres à l'histoire**, dans le ton de la section 2 (« sober, no
+  pity, just the facts; slower and lower on the refusal »). Courtes : laisser de la marge au modèle sonne plus naturel
+  que tout régler.
+- `"direction"` sur 1 à 3 phrases clés seulement (« almost whispered »). La ponctuation fait le reste : virgules et
+  points sont les respirations du narrateur.
+- `"tempo"` : à éviter (1 par défaut) ; ralentir le fichier abîme un peu la voix. Demande plutôt un débit plus posé
+  dans `style`.
+
+Secours : si Gemini ne répond pas (quota du jour, panne), **Chatterbox Multilingual** (gratuit, licence MIT) lit tout
+l'épisode en clonant la même voix : 10 s d'Orus gardées automatiquement après la première voix Gemini réussie
+(`assets/frontieres/voix/orus_reference.wav`), ou une vraie voix de la chaîne si un jour elle en a une
+(`reference.wav`, avec l'accord de la personne). Chaque phrase y est lue en 2 prises, contrôlées (durée, silence
+parasite, saturation, niveau, alignement mot à mot) ; la meilleure est gardée, 3 tours au plus. Jamais deux voix dans
+une vidéo : si le secours échoue aussi, l'étape échoue (PROBLEME.md).
+
+Clé Gemini : `GEMINI_API_KEY_FRONTIERES` si elle existe (quota à part), sinon `GEMINI_API_KEY`.
 
 ## 6. Choisir et cadrer les archives
 

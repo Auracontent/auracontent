@@ -7,8 +7,11 @@ Toute la narration part en UNE requête Gemini (quota), phrase par phrase. Le fi
 silences, chaque phrase est rognée de ses blancs, puis la narration est recomposée avec les pauses du plan :
 c'est ce qui donne le temps avant un retournement et le silence après une révélation.
 
-Pas de voix de secours robotique : si Gemini ne répond pas, l'étape échoue et la vidéo n'est pas produite.
-Une voix enregistrée à la main peut remplacer Gemini : déposer voice/lines/00.wav, 01.wav... (une par phrase).
+Moteur : Chatterbox Multilingual en principal (voix_chatterbox.py : prises contrôlées, la meilleure gardée) ; si une
+phrase reste mauvaise ou si Chatterbox manque, TOUT l'épisode passe en Gemini, voix Orus (ce fichier). Jamais deux
+voix dans une vidéo ; le moteur retenu et la raison vont dans voice/moteur.json.
+Pas de voix de secours robotique : si Gemini ne répond pas non plus, l'étape échoue et la vidéo n'est pas produite.
+Une voix enregistrée à la main remplace les deux : déposer voice/lines/00.wav, 01.wav... (une par phrase).
 """
 from __future__ import annotations
 
@@ -21,9 +24,18 @@ from pathlib import Path
 import numpy as np
 
 SR = 24000
-DEFAULT_VOICE = "Orus"   # voix de la chaîne depuis le 2/12/2026 (ferme, un peu incrédule)
-DEFAULT_STYLE = ("French documentary narrator telling a true story. Deep, calm and intimate, never theatrical. "
-                 "Unhurried pace with real silences; a short beat before each reveal.")
+DEFAULT_VOICE = "Orus"   # voix de la chaîne (ferme, posée)
+# Modèles Gemini de la chaîne, le plus naturel d'abord (tous gratuits) ; le service passe au suivant s'il échoue.
+GEMINI_MODELS = ["gemini-3.8-flash-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]
+# Direction façon comédien (profil, scène, notes du réalisateur) : décrire une personne dans une pièce, pas une
+# liste d'adjectifs ; laisser de la marge au modèle. Le `style` du plan s'ajoute aux notes du réalisateur.
+AUDIO_PROFILE = ("AUDIO PROFILE: A French historian in his forties who tells stories for a living. Warm, low voice, "
+                 "close to the microphone. He knows the story by heart and is still a little amazed by it.")
+SCENE = ("THE SCENE: A quiet study at night, one lamp on. He is telling this true story to one friend sitting "
+         "across the table, not reading it. He breathes naturally between sentences.")
+DEFAULT_STYLE = ("Natural, unhurried storytelling, like real speech, never like an announcer or a reading. "
+                 "Let sentences land; a short breath before a reveal. Respectful and sober: just the facts.")
+ROOM_TONE_DB = -64       # « silence de pièce » sous toute la voix : jamais de silence numérique absolu
 
 
 def _read(path: Path) -> np.ndarray:
@@ -55,18 +67,17 @@ def trim(x: np.ndarray, pad: float = 0.06, floor_db: float = -38) -> np.ndarray:
 
 
 def prompt_for(plan: dict, texts: list[str]) -> tuple[str, dict]:
+    """Consigne façon comédien et texte CONTINU (une phrase par ligne, sans numéros) : une liste numérotée avec des
+    silences imposés donnait un rythme récité. Les phrases sont recoupées ensuite (alignement mot à mot)."""
     v = plan.get("voice", {})
-    header = [v.get("style") or DEFAULT_STYLE,
-              "Read this French narration as one continuous documentary voice-over. "
-              "Each numbered line is one sentence: leave a long, clear silence of about one and a half seconds after "
-              "every line, and only short breaths inside a line. "
-              "Never read the numbers."]
-    notes = [f"- Line {i + 1}: {ln['direction']}" for i, ln in enumerate(plan["lines"]) if ln.get("direction")]
-    if notes:
-        header.append("Delivery per line:\n" + "\n".join(notes))
-    body = "\n".join(f"{i + 1}. {t}" for i, t in enumerate(texts))
+    notes = [DEFAULT_STYLE] + ([v["style"]] if v.get("style") else [])
+    notes += [f"When he says « {plan['lines'][i]['text'][:60]} », {ln['direction']}"
+              for i, ln in enumerate(plan["lines"]) if ln.get("direction")]
+    header = [AUDIO_PROFILE, SCENE, "DIRECTOR'S NOTES:\n" + "\n".join(f"- {n}" for n in notes),
+              "Speak only the French transcript below, nothing else. Pause briefly at the end of each line."]
+    body = "\n".join(texts)
     speech = {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": v.get("name") or DEFAULT_VOICE}}}
-    return "\n\n".join(header) + "\n\nTRANSCRIPT TO READ ALOUD (read only this):\n\n" + body, speech
+    return "\n\n".join(header) + "\n\nTRANSCRIPT:\n" + body, speech
 
 
 def longest_gaps(total: float, weights: list[float], silences: list[tuple[float, float]],
@@ -267,10 +278,10 @@ def generate_lines(plan: dict, out: Path, attempts: int = 2) -> list[np.ndarray]
     """Une requête Gemini pour toute la narration, découpée en phrases. Lève une erreur sans voix de secours."""
     from auracontent.services.audios.audio import AudioEngine, audio_duration
 
-    eng = AudioEngine({"engines": ["gemini"], "gemini": {}, "pronunciation": plan.get("pronunciation", {})},
-                      output_dir=str(out))
+    eng = AudioEngine({"engines": ["gemini"], "gemini": {}, "gemini_models": list(GEMINI_MODELS),
+                       "pronunciation": plan.get("pronunciation", {})}, output_dir=str(out))
     if "gemini" not in eng.engines:
-        raise RuntimeError("GEMINI_API_KEY absent : pas de voix (aucune voix de secours robotique).")
+        raise RuntimeError("GEMINI_API_KEY absent : pas de voix Gemini.")
     texts = [eng.prepare_text(ln.get("say") or ln["text"]) for ln in plan["lines"]]
     prompt, speech = prompt_for(plan, texts)
     for k in range(attempts):
@@ -281,9 +292,61 @@ def generate_lines(plan: dict, out: Path, attempts: int = 2) -> list[np.ndarray]
         if cuts is not None:
             x = _read(full)
             bounds = [0.0] + cuts + [total]
+            generate_lines.model = getattr(eng, "last_model", None)
+            print(f"   voix Gemini : modèle {generate_lines.model}")
             return [trim(x[int(a * SR):int(b * SR)]) for a, b in zip(bounds, bounds[1:])]
         print(f"   découpage aux silences impossible (essai {k + 1}/{attempts})")
     raise RuntimeError("la voix Gemini ne se découpe pas en phrases : relancer, ou raccourcir les phrases.")
+
+
+def save_reference(pieces: list[np.ndarray], cfg: dict) -> None:
+    """Après une voix Gemini réussie : garde 8 à 12 s d'Orus (phrases entières) comme voix à cloner par Chatterbox
+    en secours, si la chaîne n'en a pas encore (assets/frontieres/voix/orus_reference.wav, commité par le workflow)."""
+    from config.settings import ASSETS_DIR
+    path = ASSETS_DIR / cfg["reference_secours"]
+    if path.exists():
+        return
+    gap = np.zeros(int(0.3 * SR), np.float32)
+    seq, dur = [], 0.0
+    for x in pieces:
+        if dur >= 8:
+            break
+        if dur + len(x) / SR > 12 and dur > 0:
+            continue
+        seq += [x, gap]; dur += len(x) / SR + 0.3
+    if dur >= 5:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        _write(path, np.concatenate(seq))
+        print(f"   voix de référence pour le secours Chatterbox : {path.name} ({dur:.0f} s d'Orus)")
+
+
+def synthesize(plan: dict, out: Path) -> list[np.ndarray]:
+    """Gemini (Orus, modèle 3.8) en principal ; Chatterbox contrôlé en secours si Gemini ne répond pas (quota,
+    panne). Jamais deux voix dans une vidéo ; voice/moteur.json dit la voix retenue et pourquoi."""
+    from . import voix_chatterbox as cbx
+    cfg = cbx.settings(plan)
+    name = plan.get("voice", {}).get("name") or DEFAULT_VOICE
+    order = [cfg["moteur"]] + [m for m in [cfg.get("secours")] if m and m != cfg["moteur"]]
+    errors = []
+    for engine in order:
+        try:
+            if engine == "gemini":
+                pieces = generate_lines(plan, out)
+                rep = {"moteur": "gemini", "voix": name, "modele": getattr(generate_lines, "model", None)}
+                save_reference(pieces, cfg)
+            else:
+                from auracontent.services.audios.audio import AudioEngine
+                prep = AudioEngine({"engines": [], "pronunciation": plan.get("pronunciation", {})}, output_dir=str(out))
+                texts = [prep.prepare_text(ln.get("say") or ln["text"]) for ln in plan["lines"]]
+                pieces, rep = cbx.generate(plan, texts, out, cfg, _read)
+            rep["echecs_avant"] = errors or None
+            (out / "moteur.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
+            print(f"   voix retenue : {engine}" + (f" (après : {'; '.join(errors)})" if errors else ""))
+            return pieces
+        except (RuntimeError, cbx.VoixRefusee) as e:
+            errors.append(f"{engine} : {str(e)[:200]}")
+            print(f"   ⚠️ voix {engine} impossible ({str(e)[:160]})")
+    raise RuntimeError("aucune voix propre : " + " | ".join(errors))
 
 
 def build(episode: Path) -> dict:
@@ -297,7 +360,7 @@ def build(episode: Path) -> dict:
             raise RuntimeError(f"{len(manual)} fichiers dans voice/lines pour {len(plan['lines'])} phrases")
         pieces = [trim(_read(p)) for p in manual]
     else:
-        pieces = generate_lines(plan, out)
+        pieces = synthesize(plan, out)
     tempo = float(plan.get("voice", {}).get("tempo", 1.0))
     seq, lines, t = [], [], 0.0
     default_pause = float(plan.get("voice", {}).get("pause", 0.35))
@@ -313,11 +376,39 @@ def build(episode: Path) -> dict:
         pause = float(ln.get("pause", default_pause))
         if ln is not plan["lines"][-1]:
             seq.append(np.zeros(int(pause * SR))); t += pause
-    _write(out / "voice.wav", np.concatenate(seq))
+    _write(out / "voice.wav", polish(np.concatenate(seq)))
     timing = {"duration": round(t, 3), "lines": lines}
     (out / "timing.json").write_text(json.dumps(timing, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"   voix : {len(lines)} phrases, {t:.1f} s")
     return timing
+
+
+def room_tone(n: int, db: float = ROOM_TONE_DB, seed: int = 11) -> np.ndarray:
+    """Souffle de pièce : bruit rose très bas, qui respire à peine. Un enregistrement humain n'est jamais à zéro."""
+    rng = np.random.default_rng(seed)
+    white = rng.normal(0, 1, n + 4096)
+    spec = np.fft.rfft(white)
+    f = np.arange(len(spec)); f[0] = 1
+    pink = np.fft.irfft(spec / np.sqrt(f), n + 4096)[:n]
+    pink /= np.sqrt(np.mean(pink ** 2)) + 1e-12
+    breathe = 1 + 0.15 * np.sin(2 * np.pi * 0.07 * np.arange(n) / SR)
+    return (pink * breathe * 10 ** (db / 20)).astype(np.float32)
+
+
+# Chaîne « voix radio », la même sur toute la narration : grave parasite coupé, un peu de corps, compression douce,
+# brillance légère. Discrète : elle rapproche la voix d'un enregistrement au micro, sans effet audible.
+POLISH = ("highpass=f=70,equalizer=f=180:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1.2:g=1.2,"
+          "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=1.5")
+
+
+def polish(x: np.ndarray) -> np.ndarray:
+    """Voix finie : traitement radio puis souffle de pièce sous tout (silences compris)."""
+    p = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-",
+                        "-af", POLISH, "-f", "s16le", "-"],
+                       input=(np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes(), capture_output=True, check=True)
+    y = np.frombuffer(p.stdout, np.int16).astype(np.float32) / 32768
+    y = y[: len(x)] if len(y) >= len(x) else np.pad(y, (0, len(x) - len(y)))
+    return np.clip(y + room_tone(len(y)), -0.99, 0.99)
 
 
 def _tempo(x: np.ndarray, factor: float) -> np.ndarray:

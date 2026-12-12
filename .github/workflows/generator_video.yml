@@ -199,7 +199,7 @@ jobs:
       group: director-frontieres
       cancel-in-progress: false
     runs-on: ubuntu-26.04
-    timeout-minutes: 75
+    timeout-minutes: 150   # Chatterbox sur processeur : jusqu'à 45 min de voix
     permissions:
       contents: write
       id-token: write
@@ -231,7 +231,7 @@ jobs:
             ~/.cache/torch
             ~/.cache/huggingface
             ~/nltk_data
-          key: ia-modeles-v1
+          key: ia-modeles-frontieres-v2   # + modèle Chatterbox (~2 Go)
       - name: Dépendances IA (CPU)
         continue-on-error: true
         run: |
@@ -239,6 +239,16 @@ jobs:
           uv pip install "transformers>=4.48,<5" "nltk>=3.9.1" "pandas>=2.2.3" "huggingface-hub<1.0"
           uv pip install --no-deps "whisperx==3.8.6"
           uv run --no-sync python -c "import torch, torchaudio, transformers, whisperx; print('IA prêtes : torch', torch.__version__)"
+
+      # Voix de secours : Chatterbox Multilingual (MIT), dans SON environnement (il impose torch 2.6, le moteur 2.8).
+      # Sert seulement si Gemini (voix principale) ne répond pas. Non bloquant : sans lui, pas de secours.
+      - name: Voix Chatterbox (CPU)
+        continue-on-error: true
+        run: |
+          uv venv "$HOME/.chatterbox" --python 3.12
+          uv pip install --python "$HOME/.chatterbox/bin/python" --torch-backend cpu "chatterbox-tts==0.1.7"
+          "$HOME/.chatterbox/bin/python" -c "from chatterbox.mtl_tts import ChatterboxMultilingualTTS; print('Chatterbox prêt')"
+          echo "CHATTERBOX_PYTHON=$HOME/.chatterbox/bin/python" >> "$GITHUB_ENV"
 
       - name: Dossier de l'épisode
         id: ep
@@ -258,6 +268,9 @@ jobs:
 
       - name: Claude réalise le short
         uses: anthropics/claude-code-action@v1
+        env:
+          BASH_DEFAULT_TIMEOUT_MS: "3300000"   # le secours Chatterbox sur processeur peut prendre jusqu'à 45 min
+          BASH_MAX_TIMEOUT_MS: "3300000"
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           allowed_bots: "github-actions,github-actions[bot]"
@@ -279,7 +292,9 @@ jobs:
             habillage, musique, légende), puis dans l'ordre :
               uv run python -m auracontent.channels.frontieres.cli <dossier> fetch
               (regarde chaque image avec Read pour placer les cadrages)
-              uv run python -m auracontent.channels.frontieres.cli <dossier> voice      (UNE seule fois si elle réussit : quota Gemini)
+              uv run python -m auracontent.channels.frontieres.cli <dossier> voice      (UNE seule fois si elle réussit ;
+              Gemini Orus, ou le secours Chatterbox tout seul si Gemini ne répond pas : jusqu'à 45 min, laisse-la
+              finir. voice/moteur.json dit quelle voix a été retenue et pourquoi)
               uv run python -m auracontent.channels.frontieres.cli <dossier> stills
             Lis stills.jpg, corrige plan.json et relance stills jusqu'à ce que la planche soit propre (section 9).
             Ne relance « voice » que si tu as changé le texte d'une phrase.
@@ -310,6 +325,16 @@ jobs:
       - name: Rendu
         run: uv run python -m auracontent.channels.frontieres.cli "${{ steps.done.outputs.dir }}" render
 
+      # Première voix Gemini réussie : 10 s d'Orus gardées pour que le secours Chatterbox clone la même voix
+      - name: Garder la voix de référence du secours
+        continue-on-error: true
+        run: |
+          R=assets/frontieres/voix/orus_reference.wav
+          [ -f "$R" ] || exit 0
+          git ls-files --error-unmatch "$R" >/dev/null 2>&1 && exit 0
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add "$R" && git commit -m "chore(frontieres): voix de référence du secours (extrait d'Orus)" && git pull --rebase && git push
+
       - name: Contrôler le relief (Depth Anything)
         continue-on-error: true
         run: uv run python scripts/relief_check.py "${{ steps.done.outputs.dir }}"
@@ -334,6 +359,10 @@ jobs:
             episodes/frontieres/*/stills.jpg
             episodes/frontieres/essais/*/out/*.mp4
             episodes/frontieres/essais/*/stills.jpg
+            episodes/frontieres/*/voice/voice.wav
+            episodes/frontieres/*/voice/moteur.json
+            episodes/frontieres/essais/*/voice/voice.wav
+            episodes/frontieres/essais/*/voice/moteur.json
             episodes/frontieres/*/img/*.depth.png
             episodes/frontieres/*/relief_check/*.jpg
           if-no-files-found: warn
