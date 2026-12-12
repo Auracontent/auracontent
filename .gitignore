@@ -46,3 +46,17 @@ episodes/finance/essais/*/out/
 
 # Tendances YouTube lues par le réalisateur (refaites à chaque run)
 .tendances/
+
+# frontieres (Avant les Frontières) : comme mystery
+episodes/frontieres/*/img/*.jpg
+episodes/frontieres/*/img/*.depth.png
+episodes/frontieres/*/voice/*.wav
+episodes/frontieres/*/voice/lines/
+episodes/frontieres/*/build/
+episodes/frontieres/*/out/
+episodes/frontieres/essais/*/img/*.jpg
+episodes/frontieres/essais/*/img/*.depth.png
+episodes/frontieres/essais/*/voice/*.wav
+episodes/frontieres/essais/*/voice/lines/
+episodes/frontieres/essais/*/build/
+episodes/frontieres/essais/*/out/

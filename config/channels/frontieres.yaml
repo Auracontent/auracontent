@@ -1,0 +1,43 @@
+# Chaîne frontieres (« Avant les Frontières ») : publication, habillage et tendances YouTube. Même moteur d'archives que mystery.
+# Uniquement des NOMS de variables d'environnement, jamais de secret.
+channel_name: "frontieres"
+# Coupée tant que la chaîne YouTube / TikTok et ses comptes Zernio n'existent pas : ni cron, ni publication.
+enabled: false
+description: "Avant les Frontières : l'Afrique d'avant les cartes coloniales. Un roi, un objet, un royaume, une histoire vraie en moins d'une minute."
+
+# Habillage des vidéos (lu par le moteur d'archives : auracontent/channels/mystery/timeline.py, with_brand)
+marque:
+  brand:
+    watermark: "frontieres/images/avant_les_frontieres_watermark.png"
+    watermark_width: 230
+    accent: [200, 38, 38]        # rouge du médaillon, la seule couleur (jamais le jaune de « C'est arrivé ici »)
+    texte: [255, 255, 255]
+    surligne: true               # mots clés : texte blanc sur bandeau rouge, façon Nota Bene
+    titre_font: "frontieres/fonts/Archivo-Variable.ttf"
+    titre_var: [900, 75]          # Archivo : graisse 900, chasse étroite 75 (comme le logo)
+  fin: ["ABONNE-TOI : UN ROYAUME", "OUBLIÉ CHAQUE JOUR"]
+
+publish:
+  hf_repo: "soradata/AIShortvideos"   # même dataset que les autres chaînes
+  hf_folder: "frontieres"
+  zernio_key_env: "ZERNIO_API_KEY_FRONTIERES"
+  platforms:
+    - {platform: youtube, account_env: YOUTUBE_ACCOUNT_ID_FRONTIERES}
+    - {platform: tiktok,  account_env: TIKTOK_ACCOUNT_ID_FRONTIERES}
+  delay_between_platforms: 15
+  first_comment: "🗺️ Quel royaume, quel roi, quel objet veux-tu voir dans la prochaine vidéo ? Dis-le en commentaire."
+  stats:
+    platform: null
+    account_env: null
+    limit: 20
+  fallback_hashtags: "#histoire #afrique #histoireafricaine #avantlesfrontieres"
+  brand_hashtag: "#avantlesfrontieres"
+
+tendances:
+  requetes: ["histoire de l'Afrique", "histoire africaine", "roi africain", "royaume africain", "empire du Mali", "Afrique histoire vraie"]
+  langue: fr
+  pays: FR
+  age_jours: 60
+  vues_min: 10000
+  top: 6
+  transcriptions: 4

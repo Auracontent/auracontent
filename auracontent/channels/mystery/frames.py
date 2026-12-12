@@ -35,9 +35,12 @@ HEADER_Y = 300; LABEL_Y = 420; STAMP_Y = 1060; HOOK_TOP = 215
 
 
 @lru_cache(maxsize=64)
-def font(path: Path, size: int, var: str | None = None) -> ImageFont.FreeTypeFont:
+def font(path: Path, size: int, var: str | tuple | None = None) -> ImageFont.FreeTypeFont:
+    """`var` : nom d'une variante (« Black ») ou valeurs des axes de la police variable (ex. graisse, chasse)."""
     f = ImageFont.truetype(str(path), size)
-    if var:
+    if isinstance(var, (list, tuple)):
+        f.set_variation_by_axes(list(var))
+    elif var:
         f.set_variation_by_name(var)
     return f
 
@@ -72,6 +75,15 @@ def keyed(keys, u):
 class Renderer:
     def __init__(self, episode: Path, tl: Timeline):
         self.ep, self.tl, self.plan = episode, tl, tl.plan
+        # couleurs et police des titres : celles de la chaîne (section `marque` de config/channels/<chaîne>.yaml,
+        # reprise dans plan["brand"]) ; mystery garde le jaune, le blanc et Anton
+        b = self.plan.get("brand", {})
+        self.accent = tuple(b.get("accent", YEL))
+        self.white = tuple(b.get("texte", WHITE))
+        self.surligne = bool(b.get("surligne"))      # mots clés en noir sur bandeau blanc (marque noir et blanc)
+        self.tfont = ASSETS_DIR / b["titre_font"] if b.get("titre_font") else ANTON
+        tv = b.get("titre_var")
+        self.tvar = tuple(tv) if isinstance(tv, list) else tv
         self.rng = np.random.default_rng(3)
         self.images: dict[str, np.ndarray] = {}
         self.depths: dict[str, np.ndarray | None] = {}
@@ -170,7 +182,7 @@ class Renderer:
 
     # ---------- habillage ----------
     def _stamp(self, text, size):
-        f = font(ANTON, size); bw = f.getbbox(text)[2]; w, h = bw + 90, int(size * 1.55)
+        f = self.tf(size); bw = f.getbbox(text)[2]; w, h = bw + 90, int(size * 1.55)
         im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
         d.rectangle([8, 8, w - 8, h - 8], outline=RED + (240,), width=max(6, size // 13))
         d.text((45, int(size * 0.12)), text, font=f, fill=RED + (240,))
@@ -192,28 +204,32 @@ class Renderer:
         im = Image.new("RGBA", (W, 480), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
         for i, tx in enumerate(lines[:3]):
             size = 116
-            while font(ANTON, size).getbbox(tx)[2] > W - 140 and size > 60:
+            while self.tf(size).getbbox(tx)[2] > W - 140 and size > 60:
                 size -= 4
-            f = font(ANTON, size); bw = f.getbbox(tx)[2]
-            c = YEL if i == len(lines) - 1 and len(lines) > 1 else WHITE
+            f = self.tf(size); bw = f.getbbox(tx)[2]
+            c = self.accent if i == len(lines) - 1 and len(lines) > 1 else self.white
             d.text(((W - bw) // 2, 10 + i * 145), tx, font=f, fill=c + (255,), stroke_width=8, stroke_fill=INK + (255,))
         return np.asarray(im)
 
     def _header(self, tx):
         if not tx:
             return None
-        f = font(ANTON, 60); bw = f.getbbox(tx)[2]
+        f = self.tf(60); bw = f.getbbox(tx)[2]
         im = Image.new("RGBA", (bw + 60, 104), (0, 0, 0, 0))
         ImageDraw.Draw(im).text((30, 10), tx, font=f, fill=(250, 246, 236, 255), stroke_width=6, stroke_fill=INK + (255,))
         return np.asarray(im)
 
+    def tf(self, size: int) -> ImageFont.FreeTypeFont:
+        """Police des titres de la chaîne (Anton pour mystery)."""
+        return font(self.tfont, size, self.tvar)
+
     def _endcard(self, title, sub):
         im = Image.new("RGBA", (W, 560), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
         size = 150
-        while title and font(ANTON, size).getbbox(title)[2] > W - 120:
+        while title and self.tf(size).getbbox(title)[2] > W - 120:
             size -= 6
-        rows = ([(title, font(ANTON, size), WHITE, 0)] if title else []) + \
-               [(s, font(MONT, 54, "Black"), YEL, 230 + 75 * i) for i, s in enumerate(sub)]
+        rows = ([(title, self.tf(size), self.white, 0)] if title else []) + \
+               [(s, font(MONT, 54, "Black"), self.accent, 230 + 75 * i) for i, s in enumerate(sub)]
         for tx, f, c, y in rows:
             bw = f.getbbox(tx)[2]; d.text(((W - bw) // 2, y), tx, font=f, fill=c + (255,), stroke_width=7, stroke_fill=INK + (255,))
         return np.asarray(im)
@@ -236,12 +252,19 @@ class Renderer:
         def hot(w):
             parts = re.sub(r"[^\w'’ -]", "", w.lower()).split(" ")
             return any(p in self.keywords for p in parts) or bool(re.search(r"\d", w))
-        cols = [YEL if hot(w[2]) else WHITE for w in words]
+        cols = [self.accent if hot(w[2]) else self.white for w in words]
         f = font(MONT, 94, "Black"); sp = 26; widths = [f.getbbox(t)[2] for t in toks]
         tw = sum(widths) + sp * (len(toks) - 1); pad = 30
         im = Image.new("RGBA", (tw + 2 * pad, 150), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = pad
-        for t, c, wd in zip(toks, cols, widths):
-            d.text((x, 18), t, font=f, fill=c + (255,), stroke_width=9, stroke_fill=INK + (255,)); x += wd + sp
+        for t, c, wd, w in zip(toks, cols, widths, words):
+            if self.surligne and hot(w[2]):
+                _, by0, _, by1 = f.getbbox(t)
+                d.rectangle([x - 12, 18 + by0 - 10, x + wd + 12, 18 + by1 + 10], fill=self.accent + (255,))
+                light = sum(self.accent) > 450                     # bandeau clair : texte noir ; bandeau coloré : blanc
+                d.text((x, 18), t, font=f, fill=(INK if light else self.white) + (255,))
+            else:
+                d.text((x, 18), t, font=f, fill=c + (255,), stroke_width=9, stroke_fill=INK + (255,))
+            x += wd + sp
         sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
         sh.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(10)).point(lambda v: v * 0.6))
         out = Image.new("RGBA", im.size, (0, 0, 0, 0)); out.alpha_composite(sh, (0, 6)); out.alpha_composite(im)
@@ -296,9 +319,9 @@ class Renderer:
     def _card_cached(self, title, sub):
         im = Image.new("RGBA", (W, 420), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
         size = 170
-        while font(ANTON, size).getbbox(title)[2] > W - 120:
+        while self.tf(size).getbbox(title)[2] > W - 120:
             size -= 6
-        for tx, f, c, y in [(title, font(ANTON, size), WHITE, 0), (sub, font(MONT, 58, "Black"), YEL, size + 40)]:
+        for tx, f, c, y in [(title, self.tf(size), self.white, 0), (sub, font(MONT, 58, "Black"), self.accent, size + 40)]:
             if tx:
                 bw = f.getbbox(tx)[2]; d.text(((W - bw) // 2, y), tx, font=f, fill=c + (255,), stroke_width=7, stroke_fill=INK + (255,))
         return np.asarray(im)

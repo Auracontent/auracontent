@@ -71,9 +71,10 @@ def _ctx(event, channel=None, archive_upload=True, bonhomme_upload=True, episode
 
 def test_une_tache_par_chaine():
     wf = _workflow()
-    assert set(wf["jobs"]) == {"mystery", "finance"}                      # plus d'ancien pipeline (generate)
+    assert set(wf["jobs"]) == {"mystery", "frontieres", "finance"}             # plus d'ancien pipeline (generate)
     assert "trigger-videos" in wf[True]["repository_dispatch"]["types"]    # `on:` lu comme True par PyYAML
-    assert wf["jobs"]["mystery"]["concurrency"]["group"] != wf["jobs"]["finance"]["concurrency"]["group"]
+    groups = {wf["jobs"][j]["concurrency"]["group"] for j in ("mystery", "frontieres", "finance")}
+    assert len(groups) == 3
 
 
 @pytest.mark.parametrize("ctx, mystery, finance", [
@@ -100,3 +101,28 @@ def test_quelle_chaine_tourne(ctx, mystery, finance):
 def test_depot_sauf_essai_manuel(job, ctx, upload):
     step = next(s for s in _workflow()["jobs"][job]["steps"] if s.get("name") == "Déposer sur Hugging Face")
     assert bool(_gh_eval(step["if"], ctx)) is upload
+
+
+@pytest.mark.parametrize("ctx, frontieres", [
+    (_ctx("workflow_dispatch"), False),                       # le cron (all) ne lance pas une chaîne pas encore ouverte
+    (_ctx("repository_dispatch"), False),
+    (_ctx("workflow_dispatch", "frontieres"), True),
+    (_ctx("repository_dispatch", payload_channel="frontieres"), True),
+    (_ctx("workflow_dispatch", "mystery"), False),
+])
+def test_frontieres_seulement_sur_demande(ctx, frontieres):
+    jobs = _workflow()["jobs"]
+    assert bool(_gh_eval(jobs["frontieres"]["if"], ctx)) is frontieres
+    if frontieres:
+        assert not _gh_eval(jobs["mystery"]["if"], ctx) and not _gh_eval(jobs["finance"]["if"], ctx)
+
+
+def test_frontieres_ecrit_dans_ses_dossiers():
+    job = yaml_dump(_workflow()["jobs"]["frontieres"])
+    assert "episodes/frontieres/" in job and "docs/frontieres.md" in job and "upload --channel frontieres" in job
+    assert "episodes/mystery/" not in job
+
+
+def yaml_dump(x):
+    import yaml
+    return yaml.safe_dump(x, allow_unicode=True)
