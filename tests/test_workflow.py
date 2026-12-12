@@ -71,9 +71,10 @@ def _ctx(event, channel=None, archive_upload=True, bonhomme_upload=True, episode
 
 def test_une_tache_par_chaine():
     wf = _workflow()
-    assert set(wf["jobs"]) == {"mystery", "finance"}                      # plus d'ancien pipeline (generate)
+    assert set(wf["jobs"]) == {"mystery", "trone", "finance"}             # plus d'ancien pipeline (generate)
     assert "trigger-videos" in wf[True]["repository_dispatch"]["types"]    # `on:` lu comme True par PyYAML
-    assert wf["jobs"]["mystery"]["concurrency"]["group"] != wf["jobs"]["finance"]["concurrency"]["group"]
+    groups = {wf["jobs"][j]["concurrency"]["group"] for j in ("mystery", "trone", "finance")}
+    assert len(groups) == 3
 
 
 @pytest.mark.parametrize("ctx, mystery, finance", [
@@ -100,3 +101,28 @@ def test_quelle_chaine_tourne(ctx, mystery, finance):
 def test_depot_sauf_essai_manuel(job, ctx, upload):
     step = next(s for s in _workflow()["jobs"][job]["steps"] if s.get("name") == "Déposer sur Hugging Face")
     assert bool(_gh_eval(step["if"], ctx)) is upload
+
+
+@pytest.mark.parametrize("ctx, trone", [
+    (_ctx("workflow_dispatch"), False),                       # le cron (all) ne lance pas une chaîne pas encore ouverte
+    (_ctx("repository_dispatch"), False),
+    (_ctx("workflow_dispatch", "trone"), True),
+    (_ctx("repository_dispatch", payload_channel="trone"), True),
+    (_ctx("workflow_dispatch", "mystery"), False),
+])
+def test_trone_seulement_sur_demande(ctx, trone):
+    jobs = _workflow()["jobs"]
+    assert bool(_gh_eval(jobs["trone"]["if"], ctx)) is trone
+    if trone:
+        assert not _gh_eval(jobs["mystery"]["if"], ctx) and not _gh_eval(jobs["finance"]["if"], ctx)
+
+
+def test_trone_ecrit_dans_ses_dossiers():
+    job = yaml_dump(_workflow()["jobs"]["trone"])
+    assert "episodes/trone/" in job and "docs/trone.md" in job and "upload --channel trone" in job
+    assert "episodes/mystery/" not in job
+
+
+def yaml_dump(x):
+    import yaml
+    return yaml.safe_dump(x, allow_unicode=True)

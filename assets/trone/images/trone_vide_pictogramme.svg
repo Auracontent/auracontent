@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <path fill="#D0573A" d="M38 20 L38 8 L44 13 L50 4 L56 13 L62 8 L62 20 Z"/>
+  <path fill="#D0573A" fill-rule="evenodd" d="M32 77 V44 A18 18 0 0 1 68 44 V77 Z M42 77 V47 A8 8 0 0 1 58 47 V77 Z"/>
+  <rect fill="#D0573A" x="17" y="56" width="17" height="20" rx="2"/>
+  <rect fill="#D0573A" x="66" y="56" width="17" height="20" rx="2"/>
+  <rect fill="#D0573A" x="17" y="74" width="66" height="10" rx="2"/>
+  <rect fill="#D0573A" x="26" y="84" width="9" height="12" rx="1.5"/>
+  <rect fill="#D0573A" x="65" y="84" width="9" height="12" rx="1.5"/>
+</svg>

@@ -1,16 +1,18 @@
 # AuraContent : consignes pour Claude
 
-Shorts / TikTok sans visage, en français, réalisés par Claude. Deux chaînes : `mystery` (« C'est arrivé ici », patrimoine
-français) et `finance` (« Le Fric en Clair », ex-« Capital Simple »). Voir README.md pour l'architecture.
+Shorts / TikTok sans visage, en français, réalisés par Claude. Trois chaînes : `mystery` (« C'est arrivé ici », patrimoine
+français), `finance` (« Le Fric en Clair », ex-« Capital Simple ») et `trone` (« Le Trône Vide », histoire de l'Afrique,
+pas encore ouverte : `enabled: false`). Voir README.md pour l'architecture.
 
 ## Rangement : tout est classé par chaîne
-- Code : `auracontent/channels/mystery/` et `auracontent/channels/finance/` ; commun aux deux : `auracontent/services/`
+- Code : `auracontent/channels/mystery/` (moteur d'archives, aussi utilisé par `trone`) et `auracontent/channels/finance/` ;
+  commun : `auracontent/services/`
   (voix, publication, tendances YouTube) et `auracontent/cli/publish.py`.
-- Épisodes : `episodes/mystery/` et `episodes/finance/` (essais hors série : `episodes/finance/essais/`).
-- Config : `config/channels/<chaîne>.yaml` (publication et requêtes des tendances YouTube) ; doc : `docs/mystery.md` (mystery),
-  `docs/finance.md` (finance).
-- Workflow `generator_video.yml` : une tâche par chaîne (`mystery`, `finance`). Rien d'autre : du code, un fichier ou
-  une tâche qui ne sert à aucune des deux chaînes se supprime (l'historique Git le garde).
+- Épisodes : `episodes/mystery/`, `episodes/finance/`, `episodes/trone/` (essais hors série : `essais/` dans chacun).
+- Config : `config/channels/<chaîne>.yaml` (publication, tendances YouTube, habillage `marque`) ; doc : `docs/mystery.md`,
+  `docs/finance.md`, `docs/trone.md` (ce qui change par rapport à mystery).
+- Workflow `generator_video.yml` : une tâche par chaîne (`mystery`, `finance`, `trone`). Rien d'autre : du code, un fichier
+  ou une tâche qui ne sert à aucune chaîne se supprime (l'historique Git le garde).
 
 ## Règles du dépôt
 - Messages de commit au format **conventional commits** (`feat(mystery): …`, `fix(finance): …`, `chore: …`, `docs: …`) :
@@ -31,6 +33,11 @@ Modèle : `episodes/mystery/_exemple/plan.json`. Moteur : `auracontent/channels/
 - Le contrôle de la planche `stills.jpg` est obligatoire : lis-la, corrige le plan, recommence jusqu'à ce qu'elle soit propre.
 - Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits invérifiables), écris le problème dans
   `PROBLEME.md` dans le dossier de l'épisode, commite et arrête-toi : ne publie jamais un short au rabais.
+
+## Le Trône Vide (chaîne trone)
+Même format et même moteur que mystery : suis **docs/trone.md** (ce qui change : sujets africains, ton, carte de
+l'Afrique) puis **docs/mystery.md**. Modèle : `episodes/trone/essais/abomey-tresors-royaux/plan.json`. L'habillage
+(filigrane, couleurs terre cuite et ivoire, titres en Outfit, phrase de fin) vient de `config/channels/trone.yaml`.
 
 ## Shorts « expliqué par un bonhomme » (chaîne finance)
 Quand on te demande un short « bonhomme » pour Le Fric en Clair (tâche `finance` du workflow `generator_video.yml`,

@@ -84,8 +84,31 @@ class Timeline:
         raise ValueError(f"référence de temps invalide : {ref!r}")
 
 
+def channel_of(episode: Path) -> str:
+    """Chaîne d'un épisode d'après son dossier : episodes/<chaîne>/... (et .../essais/...) ; mystery par défaut."""
+    parts = Path(episode).resolve().parts
+    return parts[parts.index("episodes") + 1] if "episodes" in parts[:-1] else "mystery"
+
+
+def with_brand(plan: dict, channel: str) -> dict:
+    """Habillage de la chaîne (section `marque` de config/channels/<chaîne>.yaml) : filigrane, phrase de fin.
+    Ce que le plan précise l'emporte ; sans section `marque`, rien ne change (mystery)."""
+    from auracontent.channels.config import load_channel_config
+
+    try:
+        marque = load_channel_config(channel).get("marque") or {}
+    except FileNotFoundError:
+        return plan
+    out = dict(plan)
+    if marque.get("brand"):
+        out["brand"] = {**marque["brand"], **plan.get("brand", {})}
+    if marque.get("fin") and "end_sub" not in plan:
+        out["end_sub"] = list(marque["fin"])
+    return out
+
+
 def load(episode: Path) -> Timeline:
-    plan = json.loads((episode / "plan.json").read_text(encoding="utf-8"))
+    plan = with_brand(json.loads((episode / "plan.json").read_text(encoding="utf-8")), channel_of(episode))
     timing = json.loads((episode / "voice" / "timing.json").read_text(encoding="utf-8"))
     lines = [(LEAD_IN + x["t0"], LEAD_IN + x["t1"], x["text"]) for x in timing["lines"]]
     tl = Timeline(plan=plan, lines=lines, vo_end=LEAD_IN + timing["duration"])
