@@ -107,6 +107,7 @@ class Renderer:
         self.ep, self.tl, self.plan = episode, tl, tl.plan
         self.fmt = self.plan.get("format", "short")
         configure(self.fmt)
+        self.size = (W, H)                        # (largeur, hauteur) du format : c'est elle qu'on donne à ffmpeg
         self.captions = bool(self.plan.get("captions", L["CAPTIONS"]))
         # couleurs et police des titres : celles de la chaîne (section `marque` de config/channels/frontieres.yaml,
         # reprise dans plan["brand"]) ; par défaut rouge, blanc, Archivo étroite, mots clés sur bandeau rouge

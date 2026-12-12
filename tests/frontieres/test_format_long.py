@@ -105,3 +105,30 @@ def test_extraits_de_journaux():
 def test_page_de_journal_reste_plate():
     r = object.__new__(frames.Renderer); r.shots = []
     assert r.depth_strength({"type": "journal", "fx": {"depth": 1}}) == 0.0
+
+
+def test_encodage_a_la_taille_du_format(tmp_path: Path):
+    """Pilote long du 12/12 : ffmpeg recevait la taille du Short (1080x1920) pour des images 1920x1080 -> vidéo rayée."""
+    import json
+    import shutil
+    import subprocess
+
+    import cv2
+    import numpy as np
+
+    root = Path(__file__).resolve().parents[2]
+    src = root / "episodes" / "frontieres" / "essais" / "abomey-tresors-royaux"
+    ep = tmp_path / "episodes" / "frontieres" / "essais" / "x"
+    (ep / "voice").mkdir(parents=True); (ep / "img").mkdir()
+    shutil.copy(src / "voice" / "timing.json", ep / "voice" / "timing.json")
+    plan = json.loads((src / "plan.json").read_text(encoding="utf-8"))
+    for k in plan["images"]:
+        cv2.imwrite(str(ep / "img" / f"{k}.jpg"), np.full((600, 800, 3), 120, np.uint8))
+    for fmt, size in (("long", "1920,1080"), ("short", "1080,1920")):
+        plan["format"] = fmt
+        (ep / "plan.json").write_text(json.dumps(plan, ensure_ascii=False), encoding="utf-8")
+        out = tmp_path / f"{fmt}.mp4"
+        cli._render_part((str(ep), 0, 3, str(out)))
+        probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                "stream=width,height", "-of", "csv=p=0", str(out)], capture_output=True, text=True)
+        assert probe.stdout.strip() == size

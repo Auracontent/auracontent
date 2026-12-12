@@ -24,17 +24,22 @@ from PIL import Image
 
 from . import commons, depth, lint, score, voice
 from .frames import Renderer
-from .timeline import FPS, H, W, load
+from .timeline import FPS, load
 
 
 def _render_part(args):
     episode, a, b, path = args
     tl = load(Path(episode)); r = Renderer(Path(episode), tl)
-    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                          "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+    w, h = r.size                              # taille du format de l'épisode (Short 1080x1920, long 1920x1080) :
+    crf = "18" if r.fmt == "short" else "21"   # jamais celle connue au chargement du module (pilote long du 12/12)
+    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}",
+                          "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", crf,
                           "-pix_fmt", "yuv420p", path], stdin=subprocess.PIPE)
     for fi in range(a, min(b, tl.nframes)):
-        p.stdin.write(r.frame(fi).tobytes())
+        fr = r.frame(fi)
+        if fr.shape[:2] != (h, w):
+            raise RuntimeError(f"image {fi} de {fr.shape[1]}x{fr.shape[0]} au lieu de {w}x{h}")
+        p.stdin.write(fr.tobytes())
     p.stdin.close()
     if p.wait() != 0:
         raise RuntimeError(f"ffmpeg a échoué sur {path}")
