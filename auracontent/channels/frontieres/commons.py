@@ -1,6 +1,7 @@
-"""Téléchargement des archives d'un épisode depuis Wikimedia Commons, avec licence et auteur.
+"""Téléchargement des archives d'un épisode (Wikimedia Commons, The Met, Library of Congress), avec licence et auteur.
 
-plan.json : "images": {"<clé>": "File:Nom du fichier.jpg", ...}
+plan.json : "images": {"<clé>": "File:Nom du fichier.jpg" | "met:<numéro>" | "loc:<identifiant>", ...}
+(The Met et la Library of Congress : sources.py)
 Sortie    : img/<clé>.jpg (1920 px de large au plus) et img/credits.json (titre, auteur, licence, page).
 Seules les licences libres sont acceptées (domaine public, CC0, CC BY, CC BY-SA).
 """
@@ -64,31 +65,47 @@ def original_url(title: str) -> str:
 
 
 def fetch(episode: Path) -> dict:
+    from . import sources
     plan = json.loads((episode / "plan.json").read_text(encoding="utf-8"))
-    wanted = {k: (v if v.startswith("File:") else "File:" + v) for k, v in plan.get("images", {}).items()}
+    wanted = {k: (v if v.startswith("File:") or sources.is_external(v) else "File:" + v)
+              for k, v in plan.get("images", {}).items()}
     out = episode / "img"; out.mkdir(exist_ok=True)
     try:
-        meta = info(list(wanted.values()))
+        meta = info([t for t in wanted.values() if t.startswith("File:")])
     except requests.RequestException as e:
         print(f"   API Commons indisponible ({e}) : téléchargement direct, licences non vérifiées")
         meta = {}
+    refused = {}
+    for t in [t for t in wanted.values() if sources.is_external(t)]:
+        try:
+            meta[t] = sources.info(t)                 # licence vérifiée : NotFree si le document n'est pas libre
+        except sources.NotFree as e:
+            refused[t] = str(e)
+        except requests.RequestException as e:
+            refused[t] = f"source indisponible ({type(e).__name__})"
     old = out / "credits.json"
     credits = json.loads(old.read_text(encoding="utf-8")) if old.exists() else {}
     missing = []
     for key, title in wanted.items():
         path = out / f"{key}.jpg"
+        if title in refused:
+            missing.append(f"{key} ({title}) : {refused[title]}")
+            continue
         m = meta.get(title, {})
-        if m and not FREE.search(m.get("license", "")):
+        if m and not sources.is_external(title) and not FREE.search(m.get("license", "")):
             missing.append(f"{key} ({title}) : licence « {m.get('license')} » non libre")
             continue
         if not path.exists():
-            _download(key, [u for u in (m.get("url"), direct_url(title), original_url(title)) if u], path)
+            urls = [m["url"]] if sources.is_external(title) else [
+                u for u in (m.get("url"), direct_url(title), original_url(title)) if u]
+            _download(key, urls, path)
             time.sleep(PAUSE)
         if not path.exists():
             missing.append(f"{key} ({title}) : téléchargement impossible")
             continue
         if m or key not in credits:
-            credits[key] = {"title": title, **{k: m.get(k) for k in ("author", "license", "page")}}
+            credits[key] = {"title": title, **{k: m.get(k) for k in ("author", "license", "page")},
+                            **({"name": m.get("title")} if sources.is_external(title) else {})}
     (out / "credits.json").write_text(json.dumps(credits, ensure_ascii=False, indent=1), encoding="utf-8")
     for line in missing:
         print("   ⚠️ " + line)
