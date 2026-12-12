@@ -332,7 +332,7 @@ sous-titres incrustés : le moteur écrit `out/<slug>.srt` pour YouTube.
 
 **Voix** : Orus, **très grave, très basse, tout près du micro** (le moteur la dirige ainsi d'office en format long) ;
 ton posé de conteur, jamais d'emphase. Phrases de 8 à 25 mots, plus amples que dans un Short ; des silences
-(`pause` 0,8 à 1,5 s) avant une révélation. Lue par blocs d'environ 380 mots.
+(`pause` 0,8 à 1,5 s) avant une révélation. Lue par blocs d'environ 800 mots (2 requêtes Gemini pour 10 min).
 
 **Musique** : seulement aux moments forts (l'ouverture, les grands tournants, le sommet de l'histoire, la fin) ;
 l'exposé se raconte sur la voix seule et le souffle de pièce. Pas plus de la moitié de l'épisode sous musique.

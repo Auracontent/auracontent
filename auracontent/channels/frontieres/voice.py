@@ -281,7 +281,7 @@ def split_take(eng, full: Path, total: float, texts: list[str], out: Path) -> li
     return None
 
 
-BLOCK_WORDS, BLOCK_LINES = 380, 28      # une requête Gemini lit au plus ce bloc (format long : plusieurs requêtes)
+BLOCK_WORDS, BLOCK_LINES = 800, 60      # une requête Gemini lit au plus ce bloc (~5 min de voix ; quota gratuit : peu de requêtes par jour)
 
 
 def blocks(plan: dict, texts: list[str]) -> list[range]:
@@ -295,7 +295,7 @@ def blocks(plan: dict, texts: list[str]) -> list[range]:
     i = 0
     while i < len(texts):
         over = i > start and (words + n_words[i] > BLOCK_WORDS or i - start >= BLOCK_LINES)
-        if i > start and chapter[i] and words > BLOCK_WORDS * 0.5:
+        if i > start and chapter[i] and words > BLOCK_WORDS * 0.85:
             cut = True
         elif over:
             ahead = next((j for j in range(i, min(len(texts), i + 7)) if chapter[j]), None)
