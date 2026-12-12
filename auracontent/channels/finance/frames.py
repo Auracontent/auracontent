@@ -21,7 +21,7 @@ from . import draw as D
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from auracontent.channels.mystery.timeline import Timeline
+    from auracontent.channels.finance.timeline import Timeline
 
 NNBSP = "\u202f"          # espace fine insécable entre les milliers
 
@@ -64,7 +64,7 @@ class Renderer:
             self.box = D.Box((20, 400, 1060, 1000))
             self.L = {**self.L, "cap_y": 1075}
         if self.captions:
-            from auracontent.channels.mystery.timeline import caption_chunks
+            from auracontent.channels.finance.timeline import caption_chunks
             self.chunks = caption_chunks(tl.words, max_words=3, max_chars=22)
         self.scenes = []
         raw = tl.plan["scenes"]

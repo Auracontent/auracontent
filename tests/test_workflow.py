@@ -120,7 +120,9 @@ def test_frontieres_seulement_sur_demande(ctx, frontieres):
 def test_frontieres_ecrit_dans_ses_dossiers():
     job = yaml_dump(_workflow()["jobs"]["frontieres"])
     assert "episodes/frontieres/" in job and "docs/frontieres.md" in job and "upload --channel frontieres" in job
-    assert "episodes/mystery/" not in job
+    assert "episodes/mystery/" not in job and "channels.mystery" not in job       # moteur à elle
+    assert "auracontent.channels.frontieres.cli" in job
+    assert "mystery_episode" not in job and "archive_upload" not in job      # ses propres champs, jamais ceux de mystery
 
 
 def yaml_dump(x):

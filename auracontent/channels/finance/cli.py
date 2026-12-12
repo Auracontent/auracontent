@@ -25,7 +25,7 @@ from pathlib import Path
 from PIL import Image
 
 from auracontent.channels.finance import score, voice
-from auracontent.channels.mystery.timeline import FPS, LEAD_IN, load
+from auracontent.channels.finance.timeline import FPS, LEAD_IN, load
 
 from . import plan as plan_mod
 from .frames import Renderer, stills_times
