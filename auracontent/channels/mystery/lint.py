@@ -177,3 +177,13 @@ def check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> t
         else:
             warnings.append(f"[boucle] {msg}")
     return errors, warnings
+
+
+TEXT_RULES = ("tic", "date", "longueur", "titre")
+
+
+def text_errors(plan: dict, history: list[dict] | None = None) -> list[str]:
+    """Règles qui ne dépendent que du texte : vérifiées AVANT la voix, pour ne pas dépenser le quota Gemini sur une
+    voix que la planche refusera ensuite (Abomey, 12/12 : 119 mots refusés après génération, quota épuisé)."""
+    errors, _ = check(plan, [], history)
+    return [e for e in errors if e.startswith(tuple(f"[{r}]" for r in TEXT_RULES))]

@@ -26,6 +26,12 @@ episodes/mystery/*/voice/*.wav
 episodes/mystery/*/voice/lines/
 episodes/mystery/*/build/
 episodes/mystery/*/out/
+episodes/mystery/essais/*/img/*.jpg
+episodes/mystery/essais/*/img/*.depth.png
+episodes/mystery/essais/*/voice/*.wav
+episodes/mystery/essais/*/voice/lines/
+episodes/mystery/essais/*/build/
+episodes/mystery/essais/*/out/
 
 # finance (bonhomme) : seuls plan.json, stills.jpg et voice/timing.json sont versionnés
 episodes/finance/*/voice/*.wav
