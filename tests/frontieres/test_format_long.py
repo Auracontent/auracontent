@@ -69,3 +69,21 @@ def test_sous_titres_et_chapitres(tmp_path: Path):
                  {"type": "card", "chapitre": True, "t0": 312.4, "title": "Le retour"}]
     chap = cli.write_chapters(R, tl, tmp_path / "chapitres.txt").read_text().splitlines()
     assert chap == ["0:00 Introduction", "1:05 Le roi requin", "5:12 Le retour"]
+
+
+def test_extraits_de_journaux():
+    plan = {"title": "Le roi requin", "lines": []}
+
+    def j(quote, source="Le Petit Journal, 20 novembre 1892"):
+        return [{"type": "journal", "image": "p", "keys": [[0, .5, .5, .8]], "quote": quote, "source": source,
+                 "t0": 0, "t1": 5}]
+    assert not [e for e in lint.check(plan, j("Le roi refuse de livrer ses armes."))[0] if "[journal]" in e]
+    errs = lint.check(plan, j(" ".join(["mot"] * 40)))[0]
+    assert any("[journal]" in e and "40 mots" in e for e in errs)
+    assert any("source" in e for e in lint.check(plan, j("Le roi refuse.", source="Le Petit Journal"))[0])
+    assert any("raciste" in e for e in lint.check(plan, j("Les sauvages du Dahomey résistent."))[0])
+
+
+def test_page_de_journal_reste_plate():
+    r = object.__new__(frames.Renderer); r.shots = []
+    assert r.depth_strength({"type": "journal", "fx": {"depth": 1}}) == 0.0

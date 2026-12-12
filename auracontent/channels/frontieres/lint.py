@@ -46,6 +46,10 @@ WORDS_MIN, WORDS_MAX = 85, 115   # mots prononcés (`say` s'il existe) : 30 à 4
 LONG_WORDS_MIN, LONG_WORDS_MAX = 1100, 3200
 LONG_MAP_BEFORE = 60.0
 LONG_MIN_CHAPTERS = 3
+JOURNAL_MAX_WORDS = 30
+# Termes de la presse coloniale qu'on n'affiche jamais à l'écran (cherchés sans accents ni majuscules).
+JOURNAL_BANNED = ("negre", "negresse", "negrillon", "sauvage", "barbare", "cannibale", "anthropophage", "indigene",
+                  "moricaud", "macaque", "race inferieure", "races inferieures")
 BANNED_TITLE = ("secret", "découvrez", "decouvrez", "mystère", "mystere", "caché", "cache ", "dévoil", "devoil",
                 "incroyable", "hallucinant")
 
@@ -136,6 +140,22 @@ def check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> t
             if len(chapters) < LONG_MIN_CHAPTERS:
                 err("chapitres", f"{len(chapters)} carton(s) de chapitre : il en faut au moins {LONG_MIN_CHAPTERS} "
                                  "(plans `card` avec \"chapitre\": true) ; ils font les chapitres YouTube")
+
+    for k, s in enumerate(shots):
+        if s.get("type") != "journal":
+            continue
+        q = s.get("quote", "")
+        if q and len(q.split()) > JOURNAL_MAX_WORDS:
+            err("journal", f"plan {k} : extrait de journal de {len(q.split())} mots (maximum {JOURNAL_MAX_WORDS}, "
+                           "il doit se lire pendant qu'on l'entend)")
+        if q and not re.search(r"\b1[6-9]\d\d\b|\b20\d\d\b", s.get("source", "")):
+            err("journal", f"plan {k} : extrait sans « source » datée (journal et date, ex. "
+                           "« Le Petit Journal, 20 novembre 1892 »)")
+        low = _norm(q)
+        bad = [w for w in JOURNAL_BANNED if w in low]
+        if bad:
+            err("journal", f"plan {k} : l'extrait contient un terme raciste de la presse coloniale (« {bad[0]} ») : "
+                           "choisis un autre passage, ou dis dans la voix ce qu'écrivait la presse sans l'afficher")
 
     uses = Counter(s.get("image") for s in shots if s.get("image"))
     for key, n in uses.items():
