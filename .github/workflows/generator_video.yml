@@ -294,7 +294,7 @@ jobs:
             ouverte, fin, titre) et fais pareil ; note-le dans plan.json, champ "inspiration". Ne copie ni texte, ni titre,
             ni image : ton histoire, tes faits sourcés, tes archives Commons.
             ${{ github.event.inputs.topic != '' && format('Affaire imposée : « {0} ».', github.event.inputs.topic) || 'Choisis toi-même l''histoire (docs/frontieres.md, section 1), sans reprendre un sujet de episodes/frontieres/.' }}
-            ${{ inputs.frontieres_format == 'long' && 'FORMAT LONG : ce n''est PAS un Short. Suis la section 12 de docs/frontieres.md (épisode de 8 à 20 min en 16:9, "format": "long", chapitres, musique seulement aux moments forts, pas de sous-titres incrustés). La section 0 (tendances) vaut pour les Shorts : ici, inspire-toi de la structure des documentaires d''histoire. Dans tout ce qui suit, « le short » veut dire cet épisode long.' || '' }}
+            ${{ inputs.frontieres_format == 'long' && 'FORMAT LONG : les commandes fetch, voice et stills peuvent durer 10 à 40 min : lance-les au premier plan avec un délai long et ATTENDS leur fin (jamais en arrière-plan), puis continue. Ne termine jamais ta session avant le commit final. Ce n''est PAS un Short. Suis la section 12 de docs/frontieres.md (épisode de 8 à 20 min en 16:9, "format": "long", chapitres, musique seulement aux moments forts, pas de sous-titres incrustés). La section 0 (tendances) vaut pour les Shorts : ici, inspire-toi de la structure des documentaires d''histoire. Dans tout ce qui suit, « le short » veut dire cet épisode long.' || '' }}
 
             Crée le dossier ${{ steps.ep.outputs.base }}/${{ steps.ep.outputs.date }}-<slug court>/ et réalise le short :
             recherche et vérification des faits (WebSearch, WebFetch), plan.json complet (voix, archives Commons, plans,
@@ -325,10 +325,21 @@ jobs:
             E=${E%/}
           fi
           [ -n "$E" ] || { echo "::error::Aucun épisode créé aujourd'hui."; exit 1; }
+          # le travail du réalisateur est toujours sauvé (plan, minutage de la voix, crédits) : on peut reprendre
+          # l'épisode avec frontieres_episode au lieu de tout refaire (pilote long du 12/12, perdu)
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add "$E" 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -q -m "chore(frontieres): travail du réalisateur sauvé ($(basename "$E"))" && (git pull -q --rebase && git push -q || echo "::warning::sauvegarde non poussée")
+          fi
           if [ -f "$E/PROBLEME.md" ]; then echo "::error::Le réalisateur s'est arrêté :"; cat "$E/PROBLEME.md"; exit 1; fi
-          for f in plan.json stills.jpg voice/timing.json voice/voice.wav; do
-            [ -f "$E/$f" ] || { echo "::error::manque $E/$f"; exit 1; }
+          for f in plan.json voice/timing.json voice/voice.wav; do
+            [ -f "$E/$f" ] || { echo "::error::manque $E/$f (reprendre avec frontieres_episode=$E)"; exit 1; }
           done
+          if [ ! -f "$E/stills.jpg" ]; then
+            echo "::warning::le réalisateur n'a pas fait la planche : le workflow la fait (règles vérifiées), à relire"
+            uv run python -m auracontent.channels.frontieres.cli "$E" stills
+          fi
           echo "dir=$E" >> "$GITHUB_OUTPUT"
 
       - name: Rendu
@@ -378,6 +389,7 @@ jobs:
             episodes/frontieres/longs/*/stills.jpg
             episodes/frontieres/longs/*/voice/voice.wav
             episodes/frontieres/longs/*/voice/moteur.json
+            ${{ runner.temp }}/claude-execution-output.json
           if-no-files-found: warn
 
   # Réalisateur finance : Claude réalise un short « expliqué par un bonhomme » (docs/finance.md),
