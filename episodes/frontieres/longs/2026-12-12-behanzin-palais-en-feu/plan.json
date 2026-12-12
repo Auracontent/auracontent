@@ -45,13 +45,7 @@
  "voice": {
   "name": "Orus",
   "style": "French history documentary narrator, very deep and low, close to the microphone, calm storyteller at his desk. Sober: just the facts, no pity, no militancy. Slower and lower on the night of the fire, on the death of the king and on the return of the treasures; warm and quiet on the last lines.",
-  "pause": 0.4,
-  "engine": "chatterbox",
-  "chatterbox": {
-   "prises": 1,
-   "tours": 3,
-   "delai_min": 150
-  }
+  "pause": 0.4
  },
  "end_title": "BÉHANZIN, ROI D'ABOMEY",
  "grade": "clair",
