@@ -116,7 +116,7 @@ def get_latest_video(repo_id: str, folder: str, require_today: bool = True) -> S
 
 
 if __name__ == "__main__":
-    from auracontent.channels.base_channel import load_channel_config
+    from auracontent.channels.config import load_channel_config
 
     if len(sys.argv) < 4:
         sys.exit(__doc__)

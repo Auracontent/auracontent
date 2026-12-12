@@ -109,4 +109,4 @@ for var in GEMINI_API_KEY GROQ_API_KEY OPENROUTER_API_KEY PEXELS_API_KEY PIXABAY
     if [ -z "${!var:-}" ]; then say "ℹ️  $var absent (ajoute-le dans Vault ou .env)"; fi
 done
 
-say "✅ Environnement prêt dans $REPO_DIR — vérifier : uv run python -m auracontent.cli.doctor"
+say "✅ Environnement prêt dans $REPO_DIR — vérifier : uv run pytest -q"

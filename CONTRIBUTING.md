@@ -21,15 +21,14 @@ Thanks for your interest! Bug fixes, new channels, new providers (LLM, TTS, visu
 3. **Configure your keys**:
 
    ```bash
-   cp .env.example .env    # then fill in at least one LLM key
-   uv run python -m auracontent.cli.doctor
+   cp .env.example .env    # Gemini keys for the voice, HF/Zernio only to upload or publish
    ```
 
-4. **Run the pipeline**:
+4. **Render an episode** (see `README.md` and `docs/mystery.md`, `docs/finance.md`):
 
    ```bash
-   uv run python -m auracontent.cli.generate mystery --script-only   # fast: script only
-   uv run python -m auracontent.cli.generate mystery                 # full video in output/
+   uv run python -m auracontent.channels.finance.cli episodes/finance/essais/inflation-style-casual voice --preview
+   uv run python -m auracontent.channels.finance.cli episodes/finance/essais/inflation-style-casual stills
    ```
 
    Only run `auracontent.cli.publish` with test accounts: it posts publicly.
@@ -71,7 +70,7 @@ Examples: `feat(llm): add a new LLM provider`, `fix(audio): handle empty TTS res
 ## 🔒 Never Commit
 
 - `.env`, API keys or tokens (put new variable **names** in `.env.example` and in the channel YAML, never values);
-- generated media (`output/`, `temp/`, `*.mp4`);
+- generated media (`episodes/*/*/out/`, `build/`, `*.mp4`);
 - assets you don't have the rights to redistribute (music, images, fonts).
 
 Happy coding!

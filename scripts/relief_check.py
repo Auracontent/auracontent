@@ -1,6 +1,6 @@
 """Contrôle du relief 2.5D (Depth Anything) d'un épisode d'archives.
 
-    uv run python scripts/relief_check.py episodes/archive/<épisode>
+    uv run python scripts/relief_check.py episodes/mystery/<épisode>
 
 Pour chaque plan avec relief, écrit dans <épisode>/relief_check/ :
   - <n>_<image>_carte.jpg : la carte de profondeur (blanc = proche, noir = loin) à côté de l'image ;
@@ -17,9 +17,9 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from auracontent.archive import depth  # noqa: E402
-from auracontent.archive.frames import Renderer  # noqa: E402
-from auracontent.archive.timeline import load  # noqa: E402
+from auracontent.channels.mystery import depth  # noqa: E402
+from auracontent.channels.mystery.frames import Renderer  # noqa: E402
+from auracontent.channels.mystery.timeline import load  # noqa: E402
 
 
 def keyed_frame(r: Renderer, s: dict, u: float, with_depth: bool) -> np.ndarray:

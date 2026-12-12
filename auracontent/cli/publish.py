@@ -15,7 +15,7 @@ import time
 import requests
 from dotenv import load_dotenv
 
-from auracontent.channels.base_channel import channel_enabled, load_channel_config
+from auracontent.channels.config import channel_enabled, load_channel_config
 from auracontent.services.publishing.caption import apply_caption_footer, apply_hashtag_rules
 from auracontent.services.publishing.hf_storage import get_latest_video
 from auracontent.services.publishing.zernio import check_audio_loudness, publish_to_platform

@@ -1,7 +1,16 @@
 # AuraContent : consignes pour Claude
 
-Pipeline de Shorts / TikTok sans visage, en français. Deux chaînes : `mystery` (« C'est arrivé ici », patrimoine français)
-et `finance` (« Le Fric en Clair », ex-« Capital Simple »). Voir README.md pour l'architecture.
+Shorts / TikTok sans visage, en français, réalisés par Claude. Deux chaînes : `mystery` (« C'est arrivé ici », patrimoine
+français) et `finance` (« Le Fric en Clair », ex-« Capital Simple »). Voir README.md pour l'architecture.
+
+## Rangement : tout est classé par chaîne
+- Code : `auracontent/channels/mystery/` et `auracontent/channels/finance/` ; commun aux deux : `auracontent/services/`
+  (voix, publication) et `auracontent/cli/publish.py`.
+- Épisodes : `episodes/mystery/` et `episodes/finance/` (essais hors série : `episodes/finance/essais/`).
+- Config : `config/channels/<chaîne>.yaml` (publication seulement) ; doc : `docs/mystery.md` (mystery),
+  `docs/finance.md` (finance).
+- Workflow `generator_video.yml` : une tâche par chaîne (`mystery`, `finance`). Rien d'autre : du code, un fichier ou
+  une tâche qui ne sert à aucune des deux chaînes se supprime (l'historique Git le garde).
 
 ## Règles du dépôt
 - Messages de commit au format **conventional commits** (`feat(mystery): …`, `fix(finance): …`, `chore: …`, `docs: …`) :
@@ -11,9 +20,9 @@ et `finance` (« Le Fric en Clair », ex-« Capital Simple »). Voir README.md p
 - Ne jamais lancer `auracontent.cli.publish` hors du workflow `publisher.yml` : il publie publiquement.
 
 ## Shorts d'archives réalisés (chaîne mystery)
-Quand on te demande de réaliser un short (tâche `direct` du workflow `generator_video.yml`, ou à la main), suis **docs/archive_shorts.md** à la lettre :
+Quand on te demande de réaliser un short (tâche `mystery` du workflow `generator_video.yml`, ou à la main), suis **docs/mystery.md** à la lettre :
 choix de l'affaire, vérification des faits, voix dirigée, archives Commons, plans, habillage, musique, contrôle de la planche.
-Modèle : `episodes/archive/_exemple/plan.json`. Moteur : `auracontent/archive/` (CLI `python -m auracontent.archive.cli`).
+Modèle : `episodes/mystery/_exemple/plan.json`. Moteur : `auracontent/channels/mystery/` (CLI `python -m auracontent.channels.mystery.cli`).
 
 - Tout fait (date, chiffre, nom, lieu) est vérifié dans une source citée dans `plan.json` ; une légende est dite « on raconte que ».
 - Uniquement des archives libres de Wikimedia Commons : jamais d'image générée par IA ni de banque d'images dans ce format.
@@ -22,15 +31,15 @@ Modèle : `episodes/archive/_exemple/plan.json`. Moteur : `auracontent/archive/`
   `PROBLEME.md` dans le dossier de l'épisode, commite et arrête-toi : ne publie jamais un short au rabais.
 
 ## Shorts « expliqué par un bonhomme » (chaîne finance)
-Quand on te demande un short « bonhomme » pour Le Fric en Clair (tâche `direct_bonhomme` du workflow `generator_video.yml`,
-variable `FINANCE_MODE=bonhomme` ou case « finance_bonhomme », ou à la main), suis **docs/finance_bonhomme.md** à la lettre.
-Modèle : `episodes/bonhomme/_exemple/plan.json`. Moteur : `auracontent/bonhomme/` (CLI `python -m auracontent.bonhomme.cli`).
+Quand on te demande un short « bonhomme » pour Le Fric en Clair (tâche `finance` du workflow `generator_video.yml`,
+ou à la main), suis **docs/finance.md** à la lettre.
+Modèle : `episodes/finance/essais/inflation-style-casual/plan.json` (style de la section 8). Moteur : `auracontent/channels/finance/` (CLI `python -m auracontent.channels.finance.cli`).
 
 - Chaque chiffre de la voix porte `source`, `calc` ou `exemple` (montant fictif dit comme un exemple) ; jamais d'ordre
   d'investir, de produit recommandé ni d'« abonne-toi ».
-- Chaque épisode tient la suite annoncée par le précédent (`cli episodes/bonhomme suite`, champ `suite_de`) ;
+- Chaque épisode tient la suite annoncée par le précédent (`cli episodes/finance suite`, champ `suite_de`) ;
   un sujet imposé est `hors_suite` et réannonce la même suite.
 - Le bonhomme est celui du logo de Le Fric en Clair (blanc, corps plein, pièce d'or, « ?! ») ; ton franc, « sans langue
   de bois ». Ne copie jamais le personnage d'une autre chaîne.
 - Le contrôle de la planche `stills.jpg` est obligatoire, comme pour les autres formats réalisés.
-- Ce format ne touche à rien de la chaîne mystery (ni `auracontent/archive/`, ni `episodes/archive/`, ni `config/channels/mystery.yaml`).
+- Ce format ne touche à rien de la chaîne mystery (ni `auracontent/channels/mystery/`, ni `episodes/mystery/`, ni `config/channels/mystery.yaml`).
