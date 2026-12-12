@@ -17,6 +17,19 @@ marque:
     titre_var: [900, 75]          # Archivo : graisse 900, chasse étroite 75 (comme le logo)
   fin: ["ABONNE-TOI : UN ROYAUME", "OUBLIÉ CHAQUE JOUR"]
 
+# Voix (auracontent/channels/frontieres/voix_chatterbox.py) : Chatterbox Multilingual en principal, avec contrôle
+# qualité phrase par phrase ; si une phrase reste mauvaise, tout l'épisode passe en Gemini (voix Orus).
+voix:
+  moteur: chatterbox
+  secours: gemini
+  reference: "frontieres/voix/reference.wav"   # 10 s de la voix de la chaîne ; absente : un extrait d'Orus
+  prises: 2              # prises par phrase, la meilleure est gardée
+  tours: 3               # relectures au plus des phrases refusées
+  exaggeration: 0.45     # expressivité (0,5 neutre ; plus bas = plus posé)
+  cfg_weight: 0.3        # rythme (plus bas = plus lent, plus naturel en récit)
+  temperature: 0.75
+  delai_min: 45          # au-delà : Gemini
+
 publish:
   hf_repo: "soradata/AIShortvideos"   # même dataset que les autres chaînes
   hf_folder: "frontieres"

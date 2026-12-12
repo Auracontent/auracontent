@@ -199,7 +199,7 @@ jobs:
       group: director-frontieres
       cancel-in-progress: false
     runs-on: ubuntu-26.04
-    timeout-minutes: 75
+    timeout-minutes: 150   # Chatterbox sur processeur : jusqu'à 45 min de voix
     permissions:
       contents: write
       id-token: write
@@ -231,7 +231,7 @@ jobs:
             ~/.cache/torch
             ~/.cache/huggingface
             ~/nltk_data
-          key: ia-modeles-v1
+          key: ia-modeles-frontieres-v2   # + modèle Chatterbox (~2 Go)
       - name: Dépendances IA (CPU)
         continue-on-error: true
         run: |
@@ -239,6 +239,16 @@ jobs:
           uv pip install "transformers>=4.48,<5" "nltk>=3.9.1" "pandas>=2.2.3" "huggingface-hub<1.0"
           uv pip install --no-deps "whisperx==3.8.6"
           uv run --no-sync python -c "import torch, torchaudio, transformers, whisperx; print('IA prêtes : torch', torch.__version__)"
+
+      # Voix principale : Chatterbox Multilingual (MIT), dans SON environnement (il impose torch 2.6, le moteur 2.8).
+      # Non bloquant : s'il ne s'installe pas, CHATTERBOX_PYTHON reste vide et la voix passe en Gemini (Orus).
+      - name: Voix Chatterbox (CPU)
+        continue-on-error: true
+        run: |
+          uv venv "$HOME/.chatterbox" --python 3.12
+          uv pip install --python "$HOME/.chatterbox/bin/python" --torch-backend cpu "chatterbox-tts==0.1.7"
+          "$HOME/.chatterbox/bin/python" -c "from chatterbox.mtl_tts import ChatterboxMultilingualTTS; print('Chatterbox prêt')"
+          echo "CHATTERBOX_PYTHON=$HOME/.chatterbox/bin/python" >> "$GITHUB_ENV"
 
       - name: Dossier de l'épisode
         id: ep
@@ -258,6 +268,9 @@ jobs:
 
       - name: Claude réalise le short
         uses: anthropics/claude-code-action@v1
+        env:
+          BASH_DEFAULT_TIMEOUT_MS: "3300000"   # la voix Chatterbox sur processeur peut prendre jusqu'à 45 min
+          BASH_MAX_TIMEOUT_MS: "3300000"
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           allowed_bots: "github-actions,github-actions[bot]"
@@ -279,7 +292,9 @@ jobs:
             habillage, musique, légende), puis dans l'ordre :
               uv run python -m auracontent.channels.frontieres.cli <dossier> fetch
               (regarde chaque image avec Read pour placer les cadrages)
-              uv run python -m auracontent.channels.frontieres.cli <dossier> voice      (UNE seule fois si elle réussit : quota Gemini)
+              uv run python -m auracontent.channels.frontieres.cli <dossier> voice      (UNE seule fois si elle réussit ;
+              Chatterbox contrôlé, sinon Gemini Orus tout seul : jusqu'à 45 min, laisse-la finir. voice/moteur.json dit
+              quelle voix a été retenue et pourquoi)
               uv run python -m auracontent.channels.frontieres.cli <dossier> stills
             Lis stills.jpg, corrige plan.json et relance stills jusqu'à ce que la planche soit propre (section 9).
             Ne relance « voice » que si tu as changé le texte d'une phrase.

@@ -124,16 +124,30 @@ de la niche ce mois-ci, et fais de même avec ce que tu trouves.
   révélation.
 - `"direction"` : seulement sur 1 à 3 phrases clés (« Almost whispered, one word, final. »).
 
-## 5. Diriger la voix (`"voice"`)
+## 5. La voix (`"voice"`)
 
-- `"name"` : **Orus**, pour toutes les vidéos de la chaîne : une voix toujours identique fait reconnaître la chaîne.
-  Une histoire grave se joue avec la même voix, plus lente et plus basse (`style`, `tempo`).
-- `"style"` : une consigne en anglais **propre à l'histoire**, toujours dans le ton de la section 2 (« respectful and
-  sober, no militancy and no pity: just the facts »), avec le rythme et où ralentir. Jamais la même d'un épisode à
-  l'autre.
-- `"tempo"` (facultatif, 0,9 à 1,05) : ralentit ou accélère la voix sans changer sa hauteur.
-- Clé : `GEMINI_API_KEY_FRONTIERES` si elle existe (quota à part), sinon `GEMINI_API_KEY`. Si Gemini échoue, l'étape
-  échoue : aucune voix de secours robotique n'est publiée.
+**Chatterbox Multilingual en principal, Gemini (Orus) en secours** (`voix_chatterbox.py`, réglages dans la section
+`voix` de `config/channels/frontieres.yaml`) :
+
+- Chatterbox (Resemble AI, licence MIT, gratuit) **clone la voix de la chaîne** :
+  `assets/frontieres/voix/reference.wav` (10 s d'une vraie voix, enregistrée avec l'accord de la personne). Tant que
+  ce fichier manque, il clone un extrait d'Orus fait par Gemini (une petite requête).
+- **Contrôle qualité** : chaque phrase est lue en 2 prises ; chaque prise doit avoir une durée cohérente avec le
+  texte, aucun silence parasite au milieu, aucune saturation, un niveau normal, et s'aligner mot à mot sur le texte
+  (WhisperX : aucun mot inaudible, rien après le dernier mot). La meilleure prise est gardée ; les phrases refusées
+  sont relues (3 tours au plus). Les phrases gardées sont mises au même niveau.
+- **Secours** : si une phrase reste mauvaise, ou si Chatterbox manque, plante ou dépasse 45 min, **tout l'épisode**
+  passe en Gemini, voix Orus (jamais deux voix dans une vidéo). `voice/moteur.json` dit quelle voix a été retenue,
+  la note de chaque prise et la raison d'un refus.
+- Chatterbox ne suit pas de consigne écrite : `style` et `direction` ne servent qu'à Gemini. Ce qui dirige
+  Chatterbox, c'est le texte lui-même (ponctuation, phrases courtes, `say` pour un nom difficile) et les `pause`.
+  Un épisode peut forcer Gemini (`"engine": "gemini"` dans `voice`) ou ajuster Chatterbox
+  (`"chatterbox": {"exaggeration": 0.5}`).
+- `"name"` : **Orus** pour Gemini, toujours la même voix ; `"style"` : une consigne en anglais **propre à l'histoire**,
+  dans le ton de la section 2 (« respectful and sober, no militancy and no pity: just the facts ») ; `"tempo"`
+  (facultatif, 0,9 à 1,05) ralentit ou accélère la voix retenue sans changer sa hauteur.
+- Clé Gemini : `GEMINI_API_KEY_FRONTIERES` si elle existe (quota à part), sinon `GEMINI_API_KEY`. Si Gemini échoue
+  aussi, l'étape échoue : aucune voix de secours robotique n'est publiée.
 
 ## 6. Choisir et cadrer les archives
 

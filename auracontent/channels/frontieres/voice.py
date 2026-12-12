@@ -7,8 +7,11 @@ Toute la narration part en UNE requête Gemini (quota), phrase par phrase. Le fi
 silences, chaque phrase est rognée de ses blancs, puis la narration est recomposée avec les pauses du plan :
 c'est ce qui donne le temps avant un retournement et le silence après une révélation.
 
-Pas de voix de secours robotique : si Gemini ne répond pas, l'étape échoue et la vidéo n'est pas produite.
-Une voix enregistrée à la main peut remplacer Gemini : déposer voice/lines/00.wav, 01.wav... (une par phrase).
+Moteur : Chatterbox Multilingual en principal (voix_chatterbox.py : prises contrôlées, la meilleure gardée) ; si une
+phrase reste mauvaise ou si Chatterbox manque, TOUT l'épisode passe en Gemini, voix Orus (ce fichier). Jamais deux
+voix dans une vidéo ; le moteur retenu et la raison vont dans voice/moteur.json.
+Pas de voix de secours robotique : si Gemini ne répond pas non plus, l'étape échoue et la vidéo n'est pas produite.
+Une voix enregistrée à la main remplace les deux : déposer voice/lines/00.wav, 01.wav... (une par phrase).
 """
 from __future__ import annotations
 
@@ -286,6 +289,54 @@ def generate_lines(plan: dict, out: Path, attempts: int = 2) -> list[np.ndarray]
     raise RuntimeError("la voix Gemini ne se découpe pas en phrases : relancer, ou raccourcir les phrases.")
 
 
+REFERENCE_TEXT = ("En 1892, une colonne française entre dans Abomey, capitale du royaume du Dahomey. "
+                  "Le roi met le feu à son propre palais, et refuse de se rendre.")
+
+
+def gemini_reference(plan: dict, path: Path) -> None:
+    """Une phrase d'Orus (Gemini), environ 10 s : la voix que Chatterbox clone tant que la chaîne n'a pas la sienne."""
+    from auracontent.services.audios.audio import AudioEngine
+    eng = AudioEngine({"engines": ["gemini"], "gemini": {}}, output_dir=str(path.parent))
+    if "gemini" not in eng.engines:
+        raise RuntimeError("GEMINI_API_KEY absent : pas de voix de référence pour Chatterbox")
+    mini = {"voice": {"name": plan.get("voice", {}).get("name") or DEFAULT_VOICE,
+                      "style": "French documentary narrator, calm, deep and warm, natural pace."},
+            "lines": [{"text": REFERENCE_TEXT}]}
+    prompt, speech = prompt_for(mini, [REFERENCE_TEXT])
+    raw = path.with_suffix(".raw.wav")
+    eng._gemini_request(prompt, speech, raw)
+    _write(path, trim(_read(raw)))
+
+
+def synthesize(plan: dict, out: Path) -> list[np.ndarray]:
+    """Chatterbox contrôlé, sinon Gemini (Orus) pour tout l'épisode."""
+    from . import voix_chatterbox as cbx
+    cfg = cbx.settings(plan)
+    if cfg["moteur"] == "chatterbox":
+        from auracontent.services.audios.audio import AudioEngine
+        prep = AudioEngine({"engines": [], "pronunciation": plan.get("pronunciation", {})}, output_dir=str(out))
+        texts = [prep.prepare_text(ln.get("say") or ln["text"]) for ln in plan["lines"]]
+        try:
+            pieces, _ = cbx.generate(plan, texts, out, cfg, _read, lambda p: gemini_reference(plan, p))
+            print("   voix : Chatterbox (contrôle qualité passé)")
+            return pieces
+        except cbx.VoixRefusee as e:
+            if cfg.get("secours") != "gemini":
+                raise RuntimeError(f"voix Chatterbox refusée, pas de secours : {e}") from e
+            print(f"   ⚠️ Chatterbox refusé ({e}) : tout l'épisode passe en Gemini (Orus)")
+            reason = str(e)
+    else:
+        reason = "moteur gemini choisi"
+    pieces = generate_lines(plan, out)
+    prev = {}
+    if (out / "moteur.json").exists():
+        prev = json.loads((out / "moteur.json").read_text(encoding="utf-8"))
+    (out / "moteur.json").write_text(json.dumps({"moteur": "gemini", "voix": plan.get("voice", {}).get("name") or DEFAULT_VOICE,
+                                                 "raison": reason, "chatterbox": prev or None},
+                                                ensure_ascii=False, indent=1), encoding="utf-8")
+    return pieces
+
+
 def build(episode: Path) -> dict:
     """Écrit voice/voice.wav et voice/timing.json à partir de plan.json."""
     plan = json.loads((episode / "plan.json").read_text(encoding="utf-8"))
@@ -297,7 +348,7 @@ def build(episode: Path) -> dict:
             raise RuntimeError(f"{len(manual)} fichiers dans voice/lines pour {len(plan['lines'])} phrases")
         pieces = [trim(_read(p)) for p in manual]
     else:
-        pieces = generate_lines(plan, out)
+        pieces = synthesize(plan, out)
     tempo = float(plan.get("voice", {}).get("tempo", 1.0))
     seq, lines, t = [], [], 0.0
     default_pause = float(plan.get("voice", {}).get("pause", 0.35))
