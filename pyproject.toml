@@ -35,6 +35,7 @@ media = [
     "opencv-python-headless>=4.9",
     "global-land-mask>=1.0.0",   # cartes des shorts d'archives
     "mutagen>=1.47.0",
+    "yt-dlp>=2025.1.1",          # transcriptions des Shorts de référence (tendances)
 ]
 
 # ---- Development -----------------------------------------------------------

@@ -1,4 +1,4 @@
-# Chaîne mystery : seule la publication se règle ici (les formats réalisés par Claude ont leur doc dans docs/).
+# Chaîne mystery : publication et tendances YouTube (les formats réalisés par Claude ont leur doc dans docs/).
 # Uniquement des NOMS de variables d'environnement, jamais de secret.
 channel_name: "mystery"
 description: "C’est arrivé ici : les secrets du patrimoine français. Un lieu réel, une histoire que personne ne raconte, en moins d'une minute."
@@ -21,3 +21,13 @@ publish:
   fallback_hashtags: "#histoire #patrimoine #france #cestarriveici"
   brand_hashtag: "#cestarriveici"     # ajouté à la légende s'il manque
   banned_hashtags: ["#minutemystere"]   # ancien nom, retiré de la légende (casse et accents ignorés)
+
+# Shorts les plus vus de la niche, lus par le réalisateur avant chaque short (auracontent/services/tendances.py)
+tendances:
+  requetes: ["histoire de France", "anecdote histoire", "histoire vraie incroyable", "patrimoine France histoire", "monument histoire secret", "histoire Napoléon"]
+  langue: fr
+  pays: FR
+  age_jours: 30
+  vues_min: 20000
+  top: 6
+  transcriptions: 4

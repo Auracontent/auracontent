@@ -5,9 +5,9 @@ français) et `finance` (« Le Fric en Clair », ex-« Capital Simple »). Voir 
 
 ## Rangement : tout est classé par chaîne
 - Code : `auracontent/channels/mystery/` et `auracontent/channels/finance/` ; commun aux deux : `auracontent/services/`
-  (voix, publication) et `auracontent/cli/publish.py`.
+  (voix, publication, tendances YouTube) et `auracontent/cli/publish.py`.
 - Épisodes : `episodes/mystery/` et `episodes/finance/` (essais hors série : `episodes/finance/essais/`).
-- Config : `config/channels/<chaîne>.yaml` (publication seulement) ; doc : `docs/mystery.md` (mystery),
+- Config : `config/channels/<chaîne>.yaml` (publication et requêtes des tendances YouTube) ; doc : `docs/mystery.md` (mystery),
   `docs/finance.md` (finance).
 - Workflow `generator_video.yml` : une tâche par chaîne (`mystery`, `finance`). Rien d'autre : du code, un fichier ou
   une tâche qui ne sert à aucune des deux chaînes se supprime (l'historique Git le garde).
@@ -20,6 +20,8 @@ français) et `finance` (« Le Fric en Clair », ex-« Capital Simple »). Voir 
 - Ne jamais lancer `auracontent.cli.publish` hors du workflow `publisher.yml` : il publie publiquement.
 
 ## Shorts d'archives réalisés (chaîne mystery)
+Avant d'écrire un short, des deux chaînes : regarde ce qui marche sur YouTube (section 0 de la doc de la chaîne).
+
 Quand on te demande de réaliser un short (tâche `mystery` du workflow `generator_video.yml`, ou à la main), suis **docs/mystery.md** à la lettre :
 choix de l'affaire, vérification des faits, voix dirigée, archives Commons, plans, habillage, musique, contrôle de la planche.
 Modèle : `episodes/mystery/_exemple/plan.json`. Moteur : `auracontent/channels/mystery/` (CLI `python -m auracontent.channels.mystery.cli`).

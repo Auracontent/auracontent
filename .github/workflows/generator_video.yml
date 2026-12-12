@@ -90,6 +90,13 @@ jobs:
           ls -d episodes/mystery/$D-*/ 2>/dev/null | sort > "$RUNNER_TEMP/episodes_avant.txt" || true   # épisodes du jour déjà là (2e lancement)
           if [ -z "$GEMINI_API_KEY" ]; then echo "::error::Secret GEMINI_API_KEY absent : pas de voix."; exit 1; fi
 
+      # Ce qui marche sur YouTube : les Shorts récents les plus vus de la niche, lus par le réalisateur (docs/mystery.md, section 0)
+      - name: Ce qui marche sur YouTube
+        continue-on-error: true
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: uv run python -m auracontent.services.tendances mystery --out .tendances/mystery
+
       - name: Claude réalise le short
         uses: anthropics/claude-code-action@v1
         with:
@@ -99,6 +106,11 @@ jobs:
           prompt: |
             Tu es le réalisateur de la chaîne « C'est arrivé ici ». Lis CLAUDE.md puis docs/mystery.md en entier,
             et le modèle episodes/mystery/_exemple/plan.json.
+            AVANT D'ÉCRIRE (section 0 de la doc) : lis .tendances/mystery/tendances.md, regarde chaque miniature
+            (Read sur .tendances/mystery/<id>.jpg) et lis chaque transcription (.tendances/mystery/<id>.txt). Relève ce
+            que font les plus vus (accroche des 2 premières secondes, première image, durée et mots par seconde, question
+            ouverte, fin, titre) et fais pareil ; note-le dans plan.json, champ "inspiration". Ne copie ni texte, ni titre,
+            ni image : ton histoire, tes faits sourcés, tes archives Commons.
             ${{ github.event.inputs.topic != '' && format('Affaire imposée : « {0} ».', github.event.inputs.topic) || 'Choisis toi-même l''affaire (section 1), sans reprendre un sujet de episodes/mystery/.' }}
 
             Crée le dossier episodes/mystery/${{ steps.ep.outputs.date }}-<slug court>/ et réalise le short :
@@ -193,6 +205,14 @@ jobs:
           D=$(TZ=Europe/Paris date +%Y-%m-%d)
           echo "date=$D" >> "$GITHUB_OUTPUT"
 
+      # Ce qui marche sur YouTube : les Shorts récents les plus vus de la niche, lus par le réalisateur (docs/finance.md, section 0)
+      - name: Ce qui marche sur YouTube
+        if: ${{ inputs.bonhomme_episode == '' || inputs.bonhomme_episode == null }}
+        continue-on-error: true
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: uv run python -m auracontent.services.tendances finance --out .tendances/finance
+
       - name: Claude réalise le short
         if: ${{ inputs.bonhomme_episode == '' || inputs.bonhomme_episode == null }}
         uses: anthropics/claude-code-action@v1
@@ -203,6 +223,11 @@ jobs:
           prompt: |
             Tu es le réalisateur de « Le Fric en Clair » (ex-Capital Simple), format « expliqué par un bonhomme ». Nous sommes le ${{ steps.ep.outputs.date }}.
             Lis CLAUDE.md puis docs/finance.md en entier, et le modèle episodes/finance/essais/inflation-style-casual/plan.json.
+            AVANT D'ÉCRIRE (section 0 de la doc) : lis .tendances/finance/tendances.md, regarde chaque miniature
+            (Read sur .tendances/finance/<id>.jpg) et lis chaque transcription (.tendances/finance/<id>.txt). Relève ce
+            que font les plus vus (accroche des 2 premières secondes, première image, durée et mots par seconde, rythme
+            des images, fin, titre) et fais pareil ; note-le dans plan.json, champ "inspiration". Ne copie ni texte,
+            ni titre, ni personnage : ton sujet, tes chiffres sourcés, ton bonhomme.
             STYLE OBLIGATOIRE (section 8 de la doc) : "theme": "blanc", "sous_titres": true, voix Gemini dirigée
             ("engine": "gemini", "name": "Achird", une consigne "style" propre au sujet), ouverture directe sur une scène
             « objets » (pas de grand titre d'accroche), une image nouvelle toutes les 1 à 3 s, un casting de personnages
