@@ -40,8 +40,8 @@ Shorts d'archives, moteur à elle (`auracontent/channels/frontieres/`, CLI `pyth
 suis **docs/frontieres.md** à la lettre (complet à lui seul). Mêmes règles d'or que mystery (faits sourcés, Commons
 seulement, planche obligatoire, PROBLEME.md si ça bloque). Modèle : `episodes/frontieres/essais/abomey-tresors-royaux/plan.json`. L'habillage
 (filigrane, noir, blanc et rouge façon Nota Bene, médaillon de l'Afrique, titres en Archivo, phrase de fin) vient de `config/channels/frontieres.yaml`.
-Voix : Chatterbox Multilingual (clone de la voix de la chaîne, contrôle qualité), Gemini Orus en secours pour tout
-l'épisode (`voice/moteur.json`).
+Voix : Gemini Orus (modèle 3.8, dirigé comme un comédien, souffle de pièce), Chatterbox contrôlé en secours pour tout
+l'épisode si Gemini ne répond pas (`voice/moteur.json`).
 
 ## Shorts « expliqué par un bonhomme » (chaîne finance)
 Quand on te demande un short « bonhomme » pour Le Fric en Clair (tâche `finance` du workflow `generator_video.yml`,

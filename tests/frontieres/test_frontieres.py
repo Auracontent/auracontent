@@ -56,11 +56,11 @@ def test_trim_removes_silence():
     assert 0.9 * sr < len(y) < 1.3 * sr
 
 
-def test_prompt_numbers_lines_and_keeps_directions():
+def test_prompt_continu_garde_les_directions():
     plan = {"voice": {"name": "Orus", "style": "Calm."},
             "lines": [{"text": "Un."}, {"text": "Deux.", "direction": "Whisper."}]}
     prompt, speech = voice.prompt_for(plan, ["Un.", "Deux."])
-    assert "1. Un.\n2. Deux." in prompt and "Line 2: Whisper." in prompt and prompt.startswith("Calm.")
+    assert prompt.endswith("TRANSCRIPT:\nUn.\nDeux.") and "« Deux. », Whisper." in prompt and "- Calm." in prompt
     assert speech["voiceConfig"]["prebuiltVoiceConfig"]["voiceName"] == "Orus"
 
 

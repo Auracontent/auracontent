@@ -141,6 +141,7 @@ class AudioEngine:
                     with wave.open(str(path), "wb") as wf:
                         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(24000)
                         wf.writeframes(pcm)
+                    self.last_model = model           # modèle qui a vraiment parlé (rapport de voix)
                     return
                 last_error = f"Gemini {model} HTTP {r.status_code}: {r.text[:200]}"
                 if r.status_code == 429:

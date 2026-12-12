@@ -240,8 +240,8 @@ jobs:
           uv pip install --no-deps "whisperx==3.8.6"
           uv run --no-sync python -c "import torch, torchaudio, transformers, whisperx; print('IA prêtes : torch', torch.__version__)"
 
-      # Voix principale : Chatterbox Multilingual (MIT), dans SON environnement (il impose torch 2.6, le moteur 2.8).
-      # Non bloquant : s'il ne s'installe pas, CHATTERBOX_PYTHON reste vide et la voix passe en Gemini (Orus).
+      # Voix de secours : Chatterbox Multilingual (MIT), dans SON environnement (il impose torch 2.6, le moteur 2.8).
+      # Sert seulement si Gemini (voix principale) ne répond pas. Non bloquant : sans lui, pas de secours.
       - name: Voix Chatterbox (CPU)
         continue-on-error: true
         run: |
@@ -269,7 +269,7 @@ jobs:
       - name: Claude réalise le short
         uses: anthropics/claude-code-action@v1
         env:
-          BASH_DEFAULT_TIMEOUT_MS: "3300000"   # la voix Chatterbox sur processeur peut prendre jusqu'à 45 min
+          BASH_DEFAULT_TIMEOUT_MS: "3300000"   # le secours Chatterbox sur processeur peut prendre jusqu'à 45 min
           BASH_MAX_TIMEOUT_MS: "3300000"
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -293,8 +293,8 @@ jobs:
               uv run python -m auracontent.channels.frontieres.cli <dossier> fetch
               (regarde chaque image avec Read pour placer les cadrages)
               uv run python -m auracontent.channels.frontieres.cli <dossier> voice      (UNE seule fois si elle réussit ;
-              Chatterbox contrôlé, sinon Gemini Orus tout seul : jusqu'à 45 min, laisse-la finir. voice/moteur.json dit
-              quelle voix a été retenue et pourquoi)
+              Gemini Orus, ou le secours Chatterbox tout seul si Gemini ne répond pas : jusqu'à 45 min, laisse-la
+              finir. voice/moteur.json dit quelle voix a été retenue et pourquoi)
               uv run python -m auracontent.channels.frontieres.cli <dossier> stills
             Lis stills.jpg, corrige plan.json et relance stills jusqu'à ce que la planche soit propre (section 9).
             Ne relance « voice » que si tu as changé le texte d'une phrase.
@@ -325,6 +325,16 @@ jobs:
       - name: Rendu
         run: uv run python -m auracontent.channels.frontieres.cli "${{ steps.done.outputs.dir }}" render
 
+      # Première voix Gemini réussie : 10 s d'Orus gardées pour que le secours Chatterbox clone la même voix
+      - name: Garder la voix de référence du secours
+        continue-on-error: true
+        run: |
+          R=assets/frontieres/voix/orus_reference.wav
+          [ -f "$R" ] || exit 0
+          git ls-files --error-unmatch "$R" >/dev/null 2>&1 && exit 0
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add "$R" && git commit -m "chore(frontieres): voix de référence du secours (extrait d'Orus)" && git pull --rebase && git push
+
       - name: Contrôler le relief (Depth Anything)
         continue-on-error: true
         run: uv run python scripts/relief_check.py "${{ steps.done.outputs.dir }}"
@@ -349,6 +359,10 @@ jobs:
             episodes/frontieres/*/stills.jpg
             episodes/frontieres/essais/*/out/*.mp4
             episodes/frontieres/essais/*/stills.jpg
+            episodes/frontieres/*/voice/voice.wav
+            episodes/frontieres/*/voice/moteur.json
+            episodes/frontieres/essais/*/voice/voice.wav
+            episodes/frontieres/essais/*/voice/moteur.json
             episodes/frontieres/*/img/*.depth.png
             episodes/frontieres/*/relief_check/*.jpg
           if-no-files-found: warn

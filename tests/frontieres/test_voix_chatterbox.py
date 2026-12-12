@@ -57,14 +57,29 @@ def fake(tmp_path, monkeypatch):
     monkeypatch.setattr(cbx, "alignment_check", lambda wav, text, cfg: ([], None, None))   # pas de WhisperX ici
     ep = tmp_path / "ep"; (ep / "voice").mkdir(parents=True)
     (ep / "plan.json").write_text(json.dumps(PLAN), encoding="utf-8")
-    ref = tmp_path / "ref.wav"
+    assets = tmp_path / "assets"
+    monkeypatch.setattr("config.settings.ASSETS_DIR", assets)
+    ref = assets / "frontieres" / "voix" / "orus_reference.wav"
+    ref.parent.mkdir(parents=True)
     voice._write(ref, speech(10))
-    monkeypatch.setattr(cbx, "reference", lambda cfg, out, make: ref)
 
-    def mode(m):
+    def mode(m, gemini_ok=False, with_ref=True):
         (ep / "voice" / "mode.txt").write_text(m)
+        if not with_ref:
+            ref.unlink(missing_ok=True)
+
+        def gemini(plan, out):
+            if not gemini_ok:
+                raise RuntimeError("Gemini gemini-3.8-flash-tts HTTP 429: quota du jour")
+            voice.generate_lines.model = "gemini-3.8-flash-tts"
+            return [speech(cbx.spoken_chars(ln["text"]) / 14) for ln in plan["lines"]]
+        monkeypatch.setattr(voice, "generate_lines", gemini)
         return ep
     return mode
+
+
+def report(ep):
+    return json.loads((ep / "voice" / "moteur.json").read_text())
 
 
 def test_controle_acoustique():
@@ -80,41 +95,63 @@ def test_controle_acoustique():
 
 def test_reglages_chaine_puis_plan():
     cfg = cbx.settings({"voice": {"chatterbox": {"prises": 3}}})
-    assert cfg["moteur"] == "chatterbox" and cfg["secours"] == "gemini" and cfg["prises"] == 3
-    assert cbx.settings({"voice": {"engine": "gemini"}})["moteur"] == "gemini"
+    assert cfg["moteur"] == "gemini" and cfg["secours"] == "chatterbox" and cfg["prises"] == 3
+    assert cbx.settings({"voice": {"engine": "chatterbox"}})["moteur"] == "chatterbox"
 
 
-def test_chatterbox_propre_garde(fake, monkeypatch):
-    ep = fake("propre")
-    monkeypatch.setattr(voice, "generate_lines", lambda plan, out: pytest.fail("Gemini ne doit pas servir"))
+def test_gemini_principal(fake):
+    ep = fake("babil", gemini_ok=True)                  # Chatterbox ne doit même pas servir
     timing = voice.build(ep)
-    rep = json.loads((ep / "voice" / "moteur.json").read_text())
-    assert rep["moteur"] == "chatterbox" and len(timing["lines"]) == 3 and len(rep["phrases_gardees"]) == 3
-    assert all(len(v) == 2 for v in rep["phrases"].values())          # 2 prises par phrase, 1 seul tour
+    rep = report(ep)
+    assert rep["moteur"] == "gemini" and rep["voix"] == "Orus" and rep["modele"] == "gemini-3.8-flash-tts"
+    assert len(timing["lines"]) == 3 and not (ep / "voice" / "chatterbox").exists()
+
+
+def test_reference_du_secours_gardee_apres_gemini(fake):
+    ep = fake("propre", gemini_ok=True, with_ref=False)
+    voice.build(ep)
+    from config import settings
+    ref = settings.ASSETS_DIR / "frontieres" / "voix" / "orus_reference.wav"
+    with wave.open(str(ref)) as w:
+        assert 5 <= w.getnframes() / w.getframerate() <= 13
+
+
+def test_gemini_en_panne_chatterbox_propre(fake):
+    ep = fake("propre")
+    timing = voice.build(ep)
+    rep = report(ep)
+    assert rep["moteur"] == "chatterbox" and "quota" in rep["echecs_avant"][0]
+    assert len(rep["phrases_gardees"]) == 3 and all(len(v) == 2 for v in rep["phrases"].values())
     with wave.open(str(ep / "voice" / "voice.wav")) as w:
-        assert w.getframerate() == SR and w.getnframes() > SR * 5
+        assert w.getframerate() == SR and w.getnframes() / SR == pytest.approx(timing["duration"], abs=0.05)
 
 
 @pytest.mark.parametrize("mode", ["babil", "silence"])
-def test_mauvaise_voix_passe_en_gemini(fake, monkeypatch, mode):
+def test_secours_mauvais_arret(fake, mode):
     ep = fake(mode)
-    called = []
-
-    def gemini(plan, out):
-        called.append(1)
-        return [speech(cbx.spoken_chars(ln["text"]) / 14) for ln in plan["lines"]]
-    monkeypatch.setattr(voice, "generate_lines", gemini)
-    voice.build(ep)
-    rep = json.loads((ep / "voice" / "moteur.json").read_text())
-    assert called and rep["moteur"] == "gemini" and rep["voix"] == "Orus"
-    assert "sans prise propre" in rep["raison"] and rep["chatterbox"]["refus"]   # 3 tours tentés, refus détaillés
-    assert len(next(iter(rep["chatterbox"]["phrases"].values()))) == 3 * 2
+    with pytest.raises(RuntimeError, match="aucune voix propre"):
+        voice.build(ep)
+    refus = json.loads((ep / "voice" / "moteur.json").read_text())["refus"]
+    assert refus                                         # 3 tours tentés, raisons écrites
 
 
-def test_sans_chatterbox_installe_gemini(fake, monkeypatch):
-    ep = fake("propre")
-    monkeypatch.delenv("CHATTERBOX_PYTHON")
-    monkeypatch.setattr(voice, "generate_lines", lambda plan, out: [speech(2) for _ in plan["lines"]])
-    voice.build(ep)
-    rep = json.loads((ep / "voice" / "moteur.json").read_text())
-    assert rep["moteur"] == "gemini" and "pas installé" in rep["raison"]
+def test_secours_sans_voix_a_cloner(fake):
+    ep = fake("propre", with_ref=False)
+    with pytest.raises(RuntimeError, match="pas de voix à cloner"):
+        voice.build(ep)
+
+
+def test_silence_de_piece():
+    y = voice.polish(np.concatenate([speech(1.0), np.zeros(SR, np.float32)]))
+    quiet = y[int(1.3 * SR):]
+    db = 20 * np.log10(np.sqrt(np.mean(quiet ** 2)))
+    assert -70 < db < -55                                # jamais de silence numérique, jamais audible
+
+
+def test_consigne_continue():
+    prompt, speech_cfg = voice.prompt_for({"voice": {"name": "Orus", "style": "Grave."},
+                                           "lines": [{"text": "Une."}, {"text": "Deux.", "direction": "slower"}]},
+                                          ["Une.", "Deux."])
+    assert "AUDIO PROFILE" in prompt and "DIRECTOR'S NOTES" in prompt and "Grave." in prompt
+    assert prompt.endswith("TRANSCRIPT:\nUne.\nDeux.") and "1." not in prompt.split("TRANSCRIPT:")[1]
+    assert speech_cfg["voiceConfig"]["prebuiltVoiceConfig"]["voiceName"] == "Orus"

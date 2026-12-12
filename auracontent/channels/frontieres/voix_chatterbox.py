@@ -1,6 +1,9 @@
-"""Voix principale de la chaîne : Chatterbox Multilingual, avec contrôle qualité ; Gemini (Orus) en secours.
+"""Voix de secours de la chaîne : Chatterbox Multilingual, avec contrôle qualité (la voix principale est Gemini Orus,
+voice.py ; on peut inverser avec `voix.moteur: chatterbox` dans config/channels/frontieres.yaml).
 
-Chatterbox lit chaque phrase en plusieurs prises (`prises`, 2 par défaut) dans son propre environnement Python
+Chatterbox clone la voix de la chaîne : assets/frontieres/voix/reference.wav (une vraie voix, avec son accord) ou,
+à défaut, orus_reference.wav (un extrait d'Orus gardé automatiquement après une voix Gemini réussie). Sans l'une ni
+l'autre, il refuse : sa voix intégrée est anglophone. Chatterbox lit chaque phrase en plusieurs prises (`prises`, 2 par défaut) dans son propre environnement Python
 (`chatterbox_tts.py`, variable CHATTERBOX_PYTHON). Chaque prise passe un contrôle :
 
 - durée cohérente avec le texte (une phrase coupée ou qui se met à babiller sort de la fourchette) ;
@@ -12,9 +15,9 @@ On garde la meilleure prise de chaque phrase ; les phrases sans prise valable so
 d'autres graines. Les prises gardées sont mises au même niveau, filtrées (grave parasite) et adoucies aux bords :
 c'est ce qui fait une seule voix posée plutôt que des phrases collées.
 
-Si une phrase reste mauvaise, si Chatterbox manque, plante ou dépasse le temps permis, TOUT l'épisode passe en
-Gemini (voix Orus) : jamais deux voix dans une même vidéo. Le moteur retenu et la raison vont dans
-voice/moteur.json.
+Si une phrase reste mauvaise, si Chatterbox manque, plante ou dépasse le temps permis, la voix est refusée (voice.py
+passe alors à l'autre moteur, ou s'arrête) : jamais deux voix dans une même vidéo. Le moteur retenu et la raison
+vont dans voice/moteur.json.
 """
 from __future__ import annotations
 
@@ -32,9 +35,10 @@ SR = 24000
 SCRIPT = Path(__file__).with_name("chatterbox_tts.py")
 
 DEFAULTS = {
-    "moteur": "chatterbox",       # voix principale ; "gemini" pour s'en passer
-    "secours": "gemini",          # si Chatterbox échoue au contrôle : Gemini, voix Orus (voice.py)
+    "moteur": "gemini",           # voix principale : Gemini, voix Orus (voice.py)
+    "secours": "chatterbox",      # si Gemini ne répond pas (quota, panne) : Chatterbox contrôlé
     "reference": "frontieres/voix/reference.wav",   # sous assets/ : 10 s de la voix de la chaîne (avec son accord)
+    "reference_secours": "frontieres/voix/orus_reference.wav",   # extrait d'Orus gardé après une voix Gemini
     "langue": "fr",
     "prises": 2,                  # prises par phrase, on garde la meilleure
     "tours": 3,                   # relectures au plus pour les phrases refusées
@@ -173,17 +177,14 @@ def chatterbox_python() -> str:
     return py
 
 
-def reference(cfg: dict, out: Path, make_reference) -> Path:
-    """Voix de référence à cloner : celle de la chaîne (assets), sinon un extrait d'Orus fait par Gemini."""
+def reference(cfg: dict) -> Path:
+    """Voix à cloner : celle de la chaîne, sinon l'extrait d'Orus ; VoixRefusee sans l'une ni l'autre."""
     from config.settings import ASSETS_DIR
-    ref = ASSETS_DIR / cfg["reference"]
-    if ref.exists():
-        return ref
-    local = out / "reference.wav"
-    if not local.exists():
-        print(f"   pas de voix de référence ({cfg['reference']}) : extrait d'Orus (Gemini) comme voix à cloner")
-        make_reference(local)
-    return local
+    for key in ("reference", "reference_secours"):
+        ref = ASSETS_DIR / cfg[key]
+        if ref.exists():
+            return ref
+    raise VoixRefusee(f"pas de voix à cloner ({cfg['reference']} ni {cfg['reference_secours']})")
 
 
 def run_takes(texts: dict[int, str], cfg: dict, ref: Path, work: Path, rnd: int, deadline: float) -> None:
@@ -230,11 +231,12 @@ def even_out(pieces: list[np.ndarray]) -> list[np.ndarray]:
     return out
 
 
-def generate(plan: dict, texts: list[str], out: Path, cfg: dict, read, make_reference) -> tuple[list[np.ndarray], dict]:
+def generate(plan: dict, texts: list[str], out: Path, cfg: dict, read) -> tuple[list[np.ndarray], dict]:
     """Phrases lues par Chatterbox et contrôlées, ou VoixRefusee. Renvoie (phrases, rapport)."""
     t0 = time.time()
     deadline = t0 + 60 * float(cfg["delai_min"])
-    ref = reference(cfg, out, make_reference)
+    chatterbox_python()
+    ref = reference(cfg)
     work = out / "chatterbox"
     best: dict[int, dict] = {}
     todo = dict(enumerate(texts))
