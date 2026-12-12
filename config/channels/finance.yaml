@@ -1,4 +1,4 @@
-# Chaîne finance : seule la publication se règle ici (les formats réalisés par Claude ont leur doc dans docs/).
+# Chaîne finance : publication et tendances YouTube (les formats réalisés par Claude ont leur doc dans docs/).
 # Uniquement des NOMS de variables d'environnement, jamais de secret.
 channel_name: "finance"
 enabled: true
@@ -19,3 +19,13 @@ publish:
   fallback_hashtags: "#finance #epargne #argent #lefricenclair"
   brand_hashtag: "#lefricenclair"
   caption_footer: "Une astuce chiffrée par jour sur Le Fric en Clair.\nContenu pédagogique, pas un conseil en investissement."
+
+# Shorts les plus vus de la niche, lus par le réalisateur avant chaque short (auracontent/services/tendances.py)
+tendances:
+  requetes: ["argent expliqué", "astuce argent", "économiser argent", "finance perso", "inflation expliquée", "budget mois"]
+  langue: fr
+  pays: FR
+  age_jours: 30
+  vues_min: 20000
+  top: 6
+  transcriptions: 4

@@ -27,6 +27,28 @@ Modèle complet : `episodes/mystery/_exemple/plan.json`.
 
 ---
 
+## 0. Regarder ce qui marche sur YouTube (avant d'écrire)
+
+Le workflow prépare `.tendances/mystery/tendances.md` : les Shorts récents les plus vus de la niche (requêtes dans
+`config/channels/mystery.yaml`, section `tendances`), le plus populaire d'abord, avec vues, durée, mots par seconde,
+la miniature (`<id>.jpg`) et, quand YouTube la donne, la transcription de la voix (`<id>.txt`). À la main :
+`uv run python -m auracontent.services.tendances mystery --out .tendances/mystery` (clé `YOUTUBE_API_KEY`).
+
+1. Lis le rapport, **regarde chaque miniature** (Read sur le .jpg) et **lis chaque transcription**.
+2. Relève ce que font les 3 plus vus : les mots et l'image des **2 premières secondes**, la **durée** et le nombre de
+   mots par seconde, la question qu'ils ouvrent et quand ils y répondent, la **fin** (boucle, chute, appel), la
+   **formule du titre** (longueur, mot connu en tête, paradoxe).
+3. **Fais pareil** sur ton sujet : même type d'accroche, même longueur, même rythme, même fin. Si la recette des plus
+   vus contredit une règle de cette doc (durée, structure), suis les plus vus et dis-le dans `"inspiration"`, sauf pour
+   les règles qui protègent la chaîne (faits vérifiés et sourcés, archives libres de Commons, aucune image d'IA, pas de tic d'écriture).
+4. Écris ce que tu reprends dans `plan.json` :
+   `"inspiration": [{"url": "https://www.youtube.com/shorts/…", "vues": 1200000, "reprend": "accroche en question
+   au présent sur le visage, 32 s, fin qui boucle sur la 1re phrase"}]`.
+5. **Ne copie jamais** leur texte, leur titre, leurs images ni leurs personnages : c'est la recette qu'on reprend.
+
+Sans clé YouTube ou si l'API échoue, le rapport le dit : cherche alors toi-même (WebSearch) les Shorts les plus vus
+de la niche ce mois-ci, et fais de même avec ce que tu trouves.
+
 ## 1. Choisir l'affaire
 
 - **Jour pour jour d'abord.** Lis la date du jour (`date +%F` ; si aucune affaire n'est imposée). Cherche d'abord une affaire de la ligne de la chaîne

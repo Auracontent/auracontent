@@ -37,3 +37,6 @@ episodes/finance/*/out/
 episodes/finance/essais/*/voice/
 episodes/finance/essais/*/build/
 episodes/finance/essais/*/out/
+
+# Tendances YouTube lues par le réalisateur (refaites à chaque run)
+.tendances/
