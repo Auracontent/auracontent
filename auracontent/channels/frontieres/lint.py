@@ -51,6 +51,7 @@ STRUCTURES = ("enquête", "portrait", "objet", "bataille", "trajet", "procès", 
               "lettre", "lieu")
 STRUCTURE_GAP = 2
 JOURNAL_MAX_WORDS = 30
+JOURNAL_YEAR_MAX = 1960            # presse d'époque : de la période précoloniale et coloniale aux indépendances
 # Termes de la presse coloniale qu'on n'affiche jamais à l'écran (cherchés sans accents ni majuscules).
 JOURNAL_BANNED = ("negre", "negresse", "negrillon", "sauvage", "barbare", "cannibale", "anthropophage", "indigene",
                   "moricaud", "macaque", "race inferieure", "races inferieures")
@@ -169,9 +170,14 @@ def check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> t
         if q and len(q.split()) > JOURNAL_MAX_WORDS:
             err("journal", f"plan {k} : extrait de journal de {len(q.split())} mots (maximum {JOURNAL_MAX_WORDS}, "
                            "il doit se lire pendant qu'on l'entend)")
-        if q and not re.search(r"\b1[6-9]\d\d\b|\b20\d\d\b", s.get("source", "")):
+        years = [int(y) for y in re.findall(r"\b(1[6-9]\d\d|20\d\d)\b", s.get("source", ""))]
+        if q and not years:
             err("journal", f"plan {k} : extrait sans « source » datée (journal et date, ex. "
                            "« Le Petit Journal, 20 novembre 1892 »)")
+        elif q and (min(years) > JOURNAL_YEAR_MAX or re.search(r"(?i)exposition|panneau|cartel|musée|site", s["source"])):
+            err("journal", f"plan {k} : « {s['source']} » n'est pas un journal d'époque : le plan journal montre la "
+                           f"presse du temps des faits (jusqu'à {JOURNAL_YEAR_MAX}) ; un panneau ou un site récent "
+                           "se cite dans la voix ou en étiquette")
         low = _norm(q)
         bad = [w for w in JOURNAL_BANNED if w in low]
         if bad:

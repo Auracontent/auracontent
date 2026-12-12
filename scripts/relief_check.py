@@ -17,12 +17,19 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from auracontent.channels.mystery import depth  # noqa: E402
-from auracontent.channels.mystery.frames import Renderer  # noqa: E402
-from auracontent.channels.mystery.timeline import load  # noqa: E402
+import importlib  # noqa: E402
 
 
-def keyed_frame(r: Renderer, s: dict, u: float, with_depth: bool) -> np.ndarray:
+def _engine(ep: Path):
+    """Moteur de la chaîne de l'épisode (episodes/<chaîne>/...) : chaque chaîne a le sien (frontieres, mystery)."""
+    parts = ep.resolve().parts
+    ch = parts[parts.index("episodes") + 1] if "episodes" in parts[:-1] else "mystery"
+    pkg = f"auracontent.channels.{ch}"
+    return (importlib.import_module(f"{pkg}.depth"), importlib.import_module(f"{pkg}.frames").Renderer,
+            importlib.import_module(f"{pkg}.timeline").load)
+
+
+def keyed_frame(r, s: dict, u: float, with_depth: bool) -> np.ndarray:
     t = s["t0"] + u * (s["t1"] - s["t0"]) * 0.999
     if with_depth:
         return r.shot_frame(s, t)
@@ -35,6 +42,8 @@ def keyed_frame(r: Renderer, s: dict, u: float, with_depth: bool) -> np.ndarray:
 
 
 def main(ep: Path) -> int:
+    global depth
+    depth, Renderer, load = _engine(ep)
     r = Renderer(ep, load(ep))
     out = ep / "relief_check"
     out.mkdir(exist_ok=True)

@@ -100,6 +100,8 @@ def test_extraits_de_journaux():
     assert any("[journal]" in e and "40 mots" in e for e in errs)
     assert any("source" in e for e in lint.check(plan, j("Le roi refuse.", source="Le Petit Journal"))[0])
     assert any("raciste" in e for e in lint.check(plan, j("Les sauvages du Dahomey résistent."))[0])
+    assert any("pas un journal d'époque" in e
+               for e in lint.check(plan, j("Le général entre dans Abomey.", "Panneau de l'exposition de Cotonou, 2021"))[0])
 
 
 def test_page_de_journal_reste_plate():
