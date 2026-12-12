@@ -1,0 +1,479 @@
+{
+ "slug": "van-gogh-chambre-vide",
+ "title": "Van Gogh a peint 74 tableaux dans une chambre que personne n'ose louer",
+ "caption": "En 70 jours à Auvers-sur-Oise (Val-d'Oise), Van Gogh a peint 74 tableaux dans 7 m² sous les toits. Depuis sa mort, la chambre n'a plus jamais été louée. Tu connaissais cette histoire ? #histoire #vangogh #valdoise",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Auberge_Ravoux",
+  "https://en.wikipedia.org/wiki/Auberge_Ravoux",
+  "https://fr.wikipedia.org/wiki/Vincent_van_Gogh",
+  "https://maisondevangogh.fr/en/chambre-van-gogh.php"
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, hushed and incredulous, like revealing a room nobody dares to enter. Brisk and admiring on the paintings, slow and low on the death, a long silence before the last revelation.",
+  "tempo": 0.97,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Il peint 74 tableaux en 70 jours, dans une chambre de 7 m².",
+   "say": "Il peint soixante-quatorze tableaux en soixante-dix jours, dans une chambre de sept mètres carrés.",
+   "pause": 0.45,
+   "direction": "Incredulous, firm."
+  },
+  {
+   "text": "Cette chambre est vide depuis plus de 130 ans. Pourquoi ?",
+   "say": "Cette chambre est vide depuis plus de cent trente ans. Pourquoi ?",
+   "pause": 0.5
+  },
+  {
+   "text": "En mai 1890, Van Gogh arrive à Auvers-sur-Oise, dans le Val-d'Oise.",
+   "pause": 0.35
+  },
+  {
+   "text": "Il loue la chambre numéro 5, sous les toits de l'auberge Ravoux.",
+   "pause": 0.35
+  },
+  {
+   "text": "Il y peint l'église du village, le docteur Gachet, les champs de blé.",
+   "pause": 0.4
+  },
+  {
+   "text": "Le 29 juillet 1890, il meurt dans cette chambre, à 37 ans.",
+   "say": "Le vingt-neuf juillet mille huit cent quatre-vingt-dix, il meurt dans cette chambre, à trente-sept ans.",
+   "pause": 0.8,
+   "direction": "Low, slow, almost a whisper."
+  },
+  {
+   "text": "Pour les clients, c'est désormais la chambre du suicidé.",
+   "pause": 0.7
+  },
+  {
+   "text": "Personne ne la louera plus jamais.",
+   "pause": 0.5
+  },
+  {
+   "text": "Aujourd'hui, elle se visite : une chaise, une vitrine, rien d'autre.",
+   "pause": 0.5
+  },
+  {
+   "text": "Sept mètres carrés vides, où un homme a peint 74 tableaux.",
+   "say": "Sept mètres carrés vides, où un homme a peint soixante-quatorze tableaux.",
+   "pause": 0.4,
+   "direction": "Slow, final."
+  }
+ ],
+ "keywords": [
+  "van",
+  "gogh",
+  "auvers-sur-oise",
+  "val-d'oise",
+  "ravoux",
+  "gachet",
+  "chambre",
+  "suicidé",
+  "jamais",
+  "vide",
+  "vitrine",
+  "tableaux"
+ ],
+ "hook": [
+  "74 TABLEAUX EN 70 JOURS",
+  "DANS 7 M²",
+  "ET PERSONNE N'Y DORT"
+ ],
+ "header": "VAN GOGH À AUVERS · 1890",
+ "end_title": "LA CHAMBRE DE VAN GOGH",
+ "images": {
+  "sp": "File:Vincent van Gogh - Self-Portrait - Google Art Project.jpg",
+  "church": "File:Vincent van Gogh - The Church in Auvers-sur-Oise, View from the Chevet - Google Art Project.jpg",
+  "gachet": "File:Vincent van Gogh - Dr Paul Gachet - Google Art Project.jpg",
+  "wheat": "File:Vincent van Gogh - Wheatfield with crows - Google Art Project.jpg",
+  "auberge": "File:Auberge Ravoux.jpg",
+  "card": "File:Auvers sur Oise carte postale vers 1900.jpg",
+  "houses": "File:Vincent van Gogh - Houses at Auvers - Google Art Project.jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L0@0.55",
+   "image": "sp",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.55
+    ],
+    [
+     1,
+     0.5,
+     0.36,
+     0.45
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -5.5,
+    9.8,
+    41.0,
+    51.3
+   ],
+   "from": "L0@0.55",
+   "to": "L1+0.5",
+   "names": [
+    {
+     "text": "FRANCE",
+     "lon": 2.5,
+     "lat": 46.5,
+     "size": 64
+    }
+   ],
+   "cam": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     0.5,
+     0.5,
+     0.3,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.2,
+     0.3
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 2.17,
+     "lat": 49.07,
+     "label": "AUVERS · VAL-D'OISE",
+     "at": "L0@0.7"
+    }
+   ]
+  },
+  {
+   "from": "L1+0.5",
+   "to": "L2",
+   "image": "auberge",
+   "keys": [
+    [
+     0,
+     0.62,
+     0.2,
+     0.5
+    ],
+    [
+     1,
+     0.62,
+     0.12,
+     0.42
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "card",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L3@0.5",
+   "image": "auberge",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L3@0.5",
+   "to": "L4",
+   "image": "houses",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L4@0.35",
+   "image": "church",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.8
+    ]
+   ]
+  },
+  {
+   "from": "L4@0.35",
+   "to": "L4@0.65",
+   "image": "gachet",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.85
+    ]
+   ]
+  },
+  {
+   "from": "L4@0.65",
+   "to": "L5",
+   "image": "wheat",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.6,
+     0.5,
+     0.7
+    ]
+   ]
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "church",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.7
+    ]
+   ],
+   "fx": {
+    "gray": 1,
+    "dark": 0.2
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "wheat",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.8
+    ],
+    [
+     1,
+     0.7,
+     0.4,
+     0.55
+    ]
+   ],
+   "fx": {
+    "dark": 0.3
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "type": "fog"
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "houses",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ]
+  },
+  {
+   "from": "L9",
+   "to": "fin",
+   "image": "sp",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.36,
+     0.45
+    ]
+   ]
+  }
+ ],
+ "stamps": [
+  {
+   "text": "JAMAIS RELOUÉE",
+   "at": "w:jamais@L7",
+   "until": "L8",
+   "size": 110,
+   "y": 900
+  }
+ ],
+ "labels": [
+  {
+   "text": "MAI 1890 · AUVERS-SUR-OISE",
+   "from": "L2+0.3",
+   "to": "L3-0.2"
+  },
+  {
+   "text": "AUBERGE RAVOUX · CHAMBRE 5",
+   "from": "L3+0.3",
+   "to": "L4-0.2"
+  },
+  {
+   "text": "29 JUILLET 1890",
+   "from": "L5+0.3",
+   "to": "L6-0.2"
+  }
+ ],
+ "flash": [
+  "L6"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L5",
+    "Am",
+    4.5
+   ],
+   [
+    "L5",
+    "L8",
+    "Dm",
+    3.5
+   ],
+   [
+    "L8",
+    "fin",
+    "Dmaj",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L2",
+    "L5",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L4",
+    "L5"
+   ]
+  ],
+  "drone": [
+   [
+    "L5",
+    "L8"
+   ]
+  ],
+  "hits": [
+   [
+    "L6-0.03",
+    0.9
+   ],
+   [
+    "w:jamais@L7",
+    0.6
+   ]
+  ]
+ },
+ "grade": "clair"
+}
