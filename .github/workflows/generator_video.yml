@@ -252,8 +252,9 @@ jobs:
         continue-on-error: true
         run: |
           uv venv "$HOME/.chatterbox" --python 3.12
-          uv pip install --python "$HOME/.chatterbox/bin/python" --torch-backend cpu "chatterbox-tts==0.1.7"
-          "$HOME/.chatterbox/bin/python" -c "from chatterbox.mtl_tts import ChatterboxMultilingualTTS; print('Chatterbox prêt')"
+          # setuptools < 81 : le filigrane audio de Chatterbox (resemble-perth) utilise pkg_resources, retiré ensuite
+          uv pip install --python "$HOME/.chatterbox/bin/python" --torch-backend cpu "chatterbox-tts==0.1.7" "setuptools<81"
+          "$HOME/.chatterbox/bin/python" -c "import perth; assert perth.PerthImplicitWatermarker, 'filigrane Perth absent'; from chatterbox.mtl_tts import ChatterboxMultilingualTTS; print('Chatterbox prêt')"
           echo "CHATTERBOX_PYTHON=$HOME/.chatterbox/bin/python" >> "$GITHUB_ENV"
 
       - name: Dossier de l'épisode

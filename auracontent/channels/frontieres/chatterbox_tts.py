@@ -19,9 +19,13 @@ from pathlib import Path
 
 
 def main(job_path: str) -> None:
+    import perth
     import torch
     import torchaudio as ta
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+
+    if perth.PerthImplicitWatermarker is None:   # import raté en silence (pkg_resources absent : setuptools >= 81)
+        raise SystemExit("filigrane audio Perth indisponible : installer setuptools<81 dans l'environnement Chatterbox")
 
     job = json.loads(Path(job_path).read_text(encoding="utf-8"))
     out = Path(job["out_dir"])
