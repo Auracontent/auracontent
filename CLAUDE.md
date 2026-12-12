@@ -42,6 +42,8 @@ seulement, planche obligatoire, PROBLEME.md si ça bloque). Modèle : `episodes/
 (filigrane, noir, blanc et rouge façon Nota Bene, médaillon de l'Afrique, titres en Archivo ; carton final sans « abonne-toi ») vient de `config/channels/frontieres.yaml`.
 Voix : Gemini Orus (modèle 3.8, dirigé comme un comédien, souffle de pièce), Chatterbox contrôlé en secours pour tout
 l'épisode si Gemini ne répond pas (`voice/moteur.json`).
+Format long : un récit continu sans cartons de chapitre, voix très grave et proche (doc section 12) ; deux vidéos ne se
+ressemblent jamais (`"structure"` différente des 2 précédentes, musique qui change, doc section 13).
 
 ## Shorts « expliqué par un bonhomme » (chaîne finance)
 Quand on te demande un short « bonhomme » pour Le Fric en Clair (tâche `finance` du workflow `generator_video.yml`,

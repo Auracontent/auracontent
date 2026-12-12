@@ -41,11 +41,15 @@ MAX_IMAGE_USES = 2
 RELIEF_MIN_H = 0.85      # plan en relief : cadrage assez large pour voir le fond (sauf le 1er plan)
 MAX_TITLE = 70
 WORDS_MIN, WORDS_MAX = 85, 115   # mots prononcés (`say` s'il existe) : 30 à 40 s avec Orus
-# Format long (`"format": "long"`, 8 à 20 min) : autres bornes, pas de boucle, carte dans la 1re minute,
-# chapitres annoncés par des cartons (`"chapitre": true`), musique seulement aux moments forts.
+# Format long (`"format": "long"`, 8 à 20 min) : un récit continu, sans cartons de chapitre (12/12 : « comme La
+# Folle Histoire ») ; autres bornes, pas de boucle, carte dans la 1re minute, musique aux moments forts seulement.
 LONG_WORDS_MIN, LONG_WORDS_MAX = 1100, 3200
 LONG_MAP_BEFORE = 60.0
-LONG_MIN_CHAPTERS = 3
+# Deux vidéos de suite ne se ressemblent pas : chaque épisode choisit sa construction (`"structure"`) et ne reprend
+# ni celle des 2 précédents, ni la même suite de modes musicaux que le précédent.
+STRUCTURES = ("enquête", "portrait", "objet", "bataille", "trajet", "procès", "compte à rebours", "double destin",
+              "lettre", "lieu")
+STRUCTURE_GAP = 2
 JOURNAL_MAX_WORDS = 30
 # Termes de la presse coloniale qu'on n'affiche jamais à l'écran (cherchés sans accents ni majuscules).
 JOURNAL_BANNED = ("negre", "negresse", "negrillon", "sauvage", "barbare", "cannibale", "anthropophage", "indigene",
@@ -102,6 +106,25 @@ def opens_on_date(text: str) -> bool:
     return bool(DATE_OPENING.match(head))
 
 
+def sameness(plan: dict, history: list[dict]) -> list[str]:
+    """Ce qui ferait ressembler l'épisode aux précédents : même construction, même musique."""
+    out = []
+    st = (plan.get("structure") or "").strip().lower()
+    if st not in STRUCTURES:
+        out.append(f"« structure » manquante ou inconnue ({st or 'vide'}) : choisis la construction du récit parmi "
+                   f"{', '.join(STRUCTURES)}")
+    else:
+        recent = [(h.get("structure") or "").lower() for h in history[-STRUCTURE_GAP:]]
+        if st in recent:
+            out.append(f"construction « {st} » déjà prise par un des {STRUCTURE_GAP} épisodes précédents : "
+                       "change d'angle pour que les vidéos ne se ressemblent pas")
+    def modes(p):
+        return [tuple(sec[2:3]) + tuple(sec[4:5]) for sec in (p.get("music") or {}).get("sections", [])]
+    if history and modes(plan) and modes(plan) == modes(history[-1]):
+        out.append("même suite de modes et d'intensités musicales que l'épisode précédent : varie la musique")
+    return out
+
+
 def check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> tuple[list[str], list[str]]:
     """(erreurs, avertissements) pour un plan dont les plans `shots` ont leurs temps `t0`/`t1` résolus.
 
@@ -135,11 +158,9 @@ def check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> t
         if not maps or maps[0]["t0"] > map_before:
             when = f"à {maps[0]['t0']:.1f} s" if maps else "absente"
             err("map", f"carte {when} : il faut un plan `map` qui situe le lieu avant {map_before:g} s")
-        if long:
-            chapters = [x for x in shots if x.get("type") == "card" and x.get("chapitre")]
-            if len(chapters) < LONG_MIN_CHAPTERS:
-                err("chapitres", f"{len(chapters)} carton(s) de chapitre : il en faut au moins {LONG_MIN_CHAPTERS} "
-                                 "(plans `card` avec \"chapitre\": true) ; ils font les chapitres YouTube")
+        if long and any(x.get("type") == "card" and x.get("chapitre") for x in shots):
+            err("chapitres", "carton de chapitre à l'écran : le format long est un récit continu ; marque les "
+                             "repères YouTube sur les phrases (\"repere\": \"titre\"), sans rien afficher")
 
     for k, s in enumerate(shots):
         if s.get("type") != "journal":
@@ -193,6 +214,9 @@ def check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> t
                                       "élargis (h de 0,95 à 0,88 par exemple) ou mets \"depth\": 0 pour un gros plan")
 
     new = history is not None                     # règles du 12/12/2026 : nouveaux épisodes seulement
+    if new and lines:
+        for m in sameness(plan, history):
+            err("ressemble", m)
     if long:
         n_words = sum(len(re.findall(r"[\wÀ-ÿ'’-]+", ln.get("say") or ln.get("text", ""))) for ln in lines)  # noqa: RUF001
         if n_words and not LONG_WORDS_MIN <= n_words <= LONG_WORDS_MAX:

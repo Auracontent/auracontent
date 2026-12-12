@@ -166,9 +166,14 @@ def write_subtitles(tl, path: Path) -> Path:
 
 
 def write_chapters(r: Renderer, tl, path: Path) -> Path:
-    """Chapitres YouTube (à coller dans la description) : les cartons `"chapitre": true`, le premier à 0:00."""
+    """Repères YouTube (à coller dans la description ; rien ne s'affiche dans la vidéo) : les phrases marquées
+    `"repere": "titre"` (et d'anciens cartons `"chapitre": true`), le premier à 0:00."""
     chaps = [(s["t0"], s.get("title") or s.get("sub") or "Chapitre") for s in r.shots
              if s.get("type") == "card" and s.get("chapitre")]
+    for (a, _, _), ln in zip(tl.lines, tl.plan.get("lines", [])):
+        if isinstance(ln.get("repere"), str) and ln["repere"].strip():
+            chaps.append((a, ln["repere"].strip()))
+    chaps.sort()
     if not chaps or chaps[0][0] > 0.5:
         chaps.insert(0, (0.0, tl.plan.get("intro_title", "Introduction")))
     path.write_text("".join(f"{_ts(t, srt=False)} {title.capitalize() if title.isupper() else title}\n"

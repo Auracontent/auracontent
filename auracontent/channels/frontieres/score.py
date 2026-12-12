@@ -56,10 +56,25 @@ def hz(m: float) -> float:
     return 440 * 2 ** ((m - 69) / 12)
 
 
+TONIQUES = {"ré": 0, "mi": 2, "fa": 3, "sol": 5, "la": 7, "do": -2}
+_root = ROOT
+
+
+def episode_key(plan: dict) -> tuple[int, int]:
+    """(tonique, décalage des ostinatos) de l'épisode : `music.tonique` (« ré », « sol »…) ou tirés du titre, pour
+    que deux vidéos ne jouent pas la même musique."""
+    import zlib
+    seed = zlib.crc32((plan.get("title") or plan.get("end_title") or "").encode("utf-8"))
+    ton = (plan.get("music") or {}).get("tonique")
+    offs = sorted(TONIQUES.values())
+    root = ROOT + (TONIQUES[ton] if ton in TONIQUES else offs[seed % len(offs)])
+    return root, seed % 3
+
+
 def note(mode: str, degree: int, octave: int = 0) -> int:
     sc = MODES[mode]
     o, d = divmod(degree, len(sc))
-    return ROOT + 12 * (octave + o) + sc[d]
+    return _root + 12 * (octave + o) + sc[d]
 
 
 class Synth:
@@ -129,6 +144,8 @@ class Synth:
 
 def compose(tl: Timeline, shot_starts: list[float], stamp_times: list[float]) -> tuple[np.ndarray, np.ndarray]:
     """(musique, bruitages) mono 44,1 kHz sur toute la durée de la vidéo."""
+    global _root
+    _root, shift = episode_key(tl.plan)
     sy = Synth()
     D = tl.dur; n = int(SR * D); t = np.arange(n) / SR
     mus, sfx, gate = np.zeros(n), np.zeros(n), np.zeros(n)
@@ -140,7 +157,7 @@ def compose(tl: Timeline, shot_starts: list[float], stamp_times: list[float]) ->
 
     M = tl.plan.get("music", {})
     for si, sec in enumerate(M.get("sections", [["0", "fin", "mineur", 4.0, 1]])):
-        kora = KORAS[si % len(KORAS)]
+        kora = KORAS[(si + shift) % len(KORAS)]
         a, b, mode, step = sec[:4]
         level = int(sec[4]) if len(sec) > 4 else 1
         mode = ALIAS.get(mode, mode if mode in MODES else "mineur")
@@ -180,7 +197,7 @@ def compose(tl: Timeline, shot_starts: list[float], stamp_times: list[float]) ->
             put(mus, tk, sy.drum("x", 0.03 + 0.06 * u))
     for a, b in M.get("drone", []):
         gate[int(tl.t(a) * SR):int(tl.t(b) * SR)] = 1
-        put(mus, tl.t(a), sy.bass(hz(ROOT - 24), tl.t(b) - tl.t(a), 0.09, att=2))
+        put(mus, tl.t(a), sy.bass(hz(_root - 24), tl.t(b) - tl.t(a), 0.09, att=2))
     breaths = []
     for a, amp in M.get("hits", []):
         put(sfx, tl.t(a), sy.hit(32, 4.5, float(amp))); put(sfx, tl.t(a), sy.tama(hz(43), 0.4 * float(amp), dur=1.2))

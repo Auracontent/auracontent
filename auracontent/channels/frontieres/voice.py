@@ -33,6 +33,12 @@ AUDIO_PROFILE = ("AUDIO PROFILE: A French historian in his forties who tells sto
                  "close to the microphone. He knows the story by heart and is still a little amazed by it.")
 SCENE = ("THE SCENE: A quiet study at night, one lamp on. He is telling this true story to one friend sitting "
          "across the table, not reading it. He breathes naturally between sentences.")
+# Format long : la voix des grands documentaires d'histoire de YouTube, très grave, très basse, tout près du micro.
+AUDIO_PROFILE_LONG = ("AUDIO PROFILE: A French documentary narrator with a very deep, low, resonant voice. He speaks "
+                      "quietly, very close to the microphone, almost confiding; grave and calm, never theatrical, "
+                      "never loud.")
+SCENE_LONG = ("THE SCENE: Late at night in a dark, quiet sound booth. He narrates a long true story for a film and "
+              "holds the listener with calm, low tone and silences rather than volume.")
 DEFAULT_STYLE = ("Natural, unhurried storytelling, like real speech, never like an announcer or a reading. "
                  "Let sentences land; a short breath before a reveal. Respectful and sober: just the facts.")
 ROOM_TONE_DB = -64       # « silence de pièce » sous toute la voix : jamais de silence numérique absolu
@@ -73,7 +79,8 @@ def prompt_for(plan: dict, texts: list[str]) -> tuple[str, dict]:
     notes = [DEFAULT_STYLE] + ([v["style"]] if v.get("style") else [])
     notes += [f"When he says « {plan['lines'][i]['text'][:60]} », {ln['direction']}"
               for i, ln in enumerate(plan["lines"]) if ln.get("direction")]
-    header = [AUDIO_PROFILE, SCENE, "DIRECTOR'S NOTES:\n" + "\n".join(f"- {n}" for n in notes),
+    long = plan.get("format") == "long"
+    header = [AUDIO_PROFILE_LONG if long else AUDIO_PROFILE, SCENE_LONG if long else SCENE, "DIRECTOR'S NOTES:\n" + "\n".join(f"- {n}" for n in notes),
               "Speak only the French transcript below, nothing else. Pause briefly at the end of each line."]
     body = "\n".join(texts)
     speech = {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": v.get("name") or DEFAULT_VOICE}}}
@@ -283,7 +290,7 @@ def blocks(plan: dict, texts: list[str]) -> list[range]:
     si un chapitre commence dans les 6 phrases qui suivent la limite, le bloc va jusqu'à lui (30 % de marge)."""
     lines = plan["lines"]
     n_words = [len(x.split()) for x in texts]
-    chapter = [bool(lines[i].get("chapitre")) for i in range(len(texts))]
+    chapter = [bool(lines[i].get("chapitre") or lines[i].get("repere")) for i in range(len(texts))]
     out, start, words = [], 0, 0
     i = 0
     while i < len(texts):

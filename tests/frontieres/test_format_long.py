@@ -26,20 +26,38 @@ def _plan(words_per_line=10, n_lines=150, chapters=3):
     return {"format": "long", "title": "Le roi requin d'Abomey et ses trésors", "lines": lines}
 
 
-def _shots(chapters=3, with_map=True):
+def _shots(cards=0, with_map=True):
     shots = [{"type": "image", "image": "a", "keys": [[0, .5, .5, .6]], "t0": 0, "t1": 10}]
     if with_map:
         shots.append({"type": "map", "t0": 10, "t1": 20})
-    shots += [{"type": "card", "chapitre": True, "t0": 30 + 10 * k, "t1": 33 + 10 * k} for k in range(chapters)]
+    shots += [{"type": "card", "chapitre": True, "t0": 30 + 10 * k, "t1": 33 + 10 * k} for k in range(cards)]
     return shots
 
 
 def test_regles_du_format_long():
     errors, _ = lint.check(_plan(), _shots(), [])
-    assert errors == []                           # 1 500 mots, carte à 10 s, 3 chapitres, pas de boucle exigée
-    errors, _ = lint.check(_plan(n_lines=30), _shots(chapters=2, with_map=False), [])
+    assert not [e for e in errors if "[ressemble]" not in e]   # 1 500 mots, carte à 10 s, récit continu
+    errors, _ = lint.check(_plan(n_lines=30), _shots(cards=2, with_map=False))
     rules = {e.split("]")[0][1:] for e in errors}
-    assert {"longueur", "chapitres", "map"} <= rules
+    assert {"longueur", "chapitres", "map"} <= rules          # trop court, cartons de chapitre, pas de carte
+
+
+def test_videos_qui_ne_se_ressemblent_pas():
+    def p(structure, modes=("mineur", "majeur")):
+        return {"title": "x", "structure": structure, "lines": [{"text": "Une phrase."}],
+                "music": {"sections": [[0, "L1", m, 4.0, 1] for m in modes]}}
+    hist = [p("portrait"), p("enquête")]
+    assert lint.sameness(p("objet", ("sauta",)), hist) == []
+    assert any("déjà prise" in m for m in lint.sameness(p("enquête", ("sauta",)), hist))
+    assert any("manquante" in m for m in lint.sameness(p(""), hist))
+    assert any("musique" in m for m in lint.sameness(p("objet"), hist))   # mêmes modes que le précédent
+
+
+def test_musique_change_d_un_episode_a_l_autre():
+    from auracontent.channels.frontieres import score
+    keys = {score.episode_key({"title": t}) for t in ("Abomey", "Mansa Moussa", "Adoua", "Nzinga", "Zimbabwe", "Kongo")}
+    assert len({k[0] for k in keys}) >= 3                       # plusieurs tonalités
+    assert score.episode_key({"title": "x", "music": {"tonique": "sol"}})[0] == score.ROOT + 5
 
 
 def test_voix_par_blocs_coupes_aux_chapitres():
@@ -65,10 +83,10 @@ def test_sous_titres_et_chapitres(tmp_path: Path):
     assert srt.startswith("1\n00:00:01,000 --> 00:00:04,000\nUne phrase.")
 
     class R:
-        shots = [{"type": "card", "chapitre": True, "t0": 65.0, "title": "LE ROI REQUIN"},
-                 {"type": "card", "chapitre": True, "t0": 312.4, "title": "Le retour"}]
+        shots = [{"type": "card", "chapitre": True, "t0": 65.0, "title": "LE ROI REQUIN"}]
+    tl.plan["lines"] = [{"text": "Une phrase."}, {"text": long_line, "repere": "Le palais brûle"}]
     chap = cli.write_chapters(R, tl, tmp_path / "chapitres.txt").read_text().splitlines()
-    assert chap == ["0:00 Introduction", "1:05 Le roi requin", "5:12 Le retour"]
+    assert chap == ["0:00 Introduction", "0:05 Le palais brûle", "1:05 Le roi requin"]
 
 
 def test_extraits_de_journaux():
