@@ -9,7 +9,7 @@ habillage et ses épisodes : elle ne dépend d'aucune autre chaîne, et aucune a
 ```
 episodes/frontieres/<AAAA-MM-JJ>-<slug>/          (essais hors série : episodes/frontieres/essais/<slug>/)
   plan.json            écrit par le réalisateur (versionné)
-  img/<clé>.jpg        archives Commons (téléchargées, non versionnées) + img/credits.json (versionné)
+  img/<clé>.jpg        archives (Commons, The Met, Library of Congress ; non versionnées) + img/credits.json
   voice/voice.wav      voix recomposée (non versionnée) + voice/timing.json (versionné)
   stills.jpg           planche de contrôle (versionnée)
   out/<slug>.mp4       vidéo finale (non versionnée, envoyée sur Hugging Face)
@@ -43,7 +43,7 @@ seconde, la miniature (`<id>.jpg`) et, quand YouTube la donne, la transcription 
    **formule du titre** (longueur, mot connu en tête, paradoxe).
 3. **Fais pareil** sur ton sujet : même type d'accroche, même longueur, même rythme, même fin. Si la recette des plus
    vus contredit une règle de cette doc (durée, structure), suis les plus vus et dis-le dans `"inspiration"`, sauf pour
-   les règles qui protègent la chaîne (faits vérifiés et sourcés, archives libres de Commons, aucune image d'IA, ton
+   les règles qui protègent la chaîne (faits vérifiés et sourcés, archives libres (section 6), aucune image d'IA, ton
    de la section 2, pas de tic d'écriture).
 4. Écris ce que tu reprends dans `plan.json` :
    `"inspiration": [{"url": "https://www.youtube.com/shorts/…", "vues": 1200000, "reprend": "accroche en question
@@ -70,7 +70,7 @@ de la niche ce mois-ci, et fais de même avec ce que tu trouves.
   histoire dont **l'anniversaire tombe aujourd'hui** (même jour, même mois, n'importe quelle année), sinon dans les 3
   jours qui viennent, sinon une histoire hors calendrier. Écris-le dans `plan.json` : `"anniversaire": "MM-JJ"`. Le
   jour même, la légende peut commencer par « Il y a 132 ans jour pour jour… » ; jamais la 1re phrase de la voix.
-- Il faut **au moins 6 archives libres** sur Wikimedia Commons (photos d'objets de musée, gravures, portraits,
+- Il faut **au moins 6 archives libres** (section 6 : Commons, The Met, Library of Congress) (photos d'objets de musée, gravures, portraits,
   photos anciennes des lieux, cartes anciennes). Vérifie-le AVANT d'écrire. Sans archives, change de sujet : pas
   d'image IA, pas de banque d'images.
 - **Varie** les régions (Afrique de l'Ouest, du Nord, de l'Est, centrale, australe) et les époques (de l'Égypte et
@@ -159,7 +159,20 @@ Clé Gemini : `GEMINI_API_KEY_FRONTIERES` si elle existe (quota à part), sinon 
 
 ## 6. Choisir et cadrer les archives
 
-- `"images"` : `{"<clé>": "File:<nom exact sur Commons>"}`. Licences libres uniquement (le téléchargement vérifie).
+- **Trois sources d'archives, toutes utilisables sur une chaîne monétisée** (la licence est vérifiée au
+  téléchargement ; un document non libre bloque l'épisode) :
+  - **Wikimedia Commons** : `"File:<nom exact>"` (domaine public, CC0, CC BY, CC BY-SA) ;
+  - **The Met** (Metropolitan Museum of Art, Open Access, CC0) : `"met:<numéro de l'objet>"` ; le meilleur fonds
+    pour les objets royaux, sculptures, bronzes et tissus africains ;
+  - **Library of Congress** : `"loc:<identifiant>"` (seulement « No known restrictions » ou domaine public) ;
+    photos anciennes, gravures, cartes, presse illustrée.
+- **Cherche dans les trois d'un coup** : `uv run python -m auracontent.channels.frontieres.sources "Dahomey"`
+  (identifiant, titre, licence, aperçu ; ⛔ = pas libre, interdit). Essaie plusieurs mots (français et anglais : « Dahomey »,
+  « Fon », « Abomey », « Behanzin »).
+- **Jamais directement depuis Gallica** (BnF) ni Retronews : la BnF fait payer toute utilisation commerciale, même d'un
+  document du domaine public. Un scan de Gallica repris sur Commons y est classé domaine public, mais la BnF revendique
+  quand même une redevance : quand une autre version existe (autre scan, The Met, Library of Congress), prends-la.
+- `"images"` : `{"<clé>": "File:…" | "met:…" | "loc:…"}`.
   Les meilleures sources : photos d'objets de musée (statues, trônes, masques, manuscrits, souvent CC BY-SA),
   gravures de presse du XIXe siècle, portraits, photos anciennes des lieux, cartes anciennes.
 - Après `fetch`, **regarde chaque image** (Read sur `img/<clé>.jpg`) et note où sont les visages, l'objet, le détail
@@ -297,7 +310,7 @@ Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits i
 Lancé avec `frontieres_format: long` : dossier `episodes/frontieres/longs/<date>-<slug>/`, `"format": "long"` dans
 `plan.json`. La référence, ce sont les grandes chaînes d'histoire racontée de YouTube (millions d'abonnés) : **une
 seule histoire racontée d'un bout à l'autre, comme un film**, sans sommaire, sans cartons « chapitre 1 », sans
-« dans cette vidéo nous allons voir ». Même méthode que le Short pour le reste (faits sourcés, archives Commons,
+« dans cette vidéo nous allons voir ». Même méthode que le Short pour le reste (faits sourcés, archives libres,
 planche contrôlée, ton de la section 2).
 
 **Écriture** (1 100 à 3 200 mots, soit 8 à 20 min ; `lint` refuse hors de ces bornes) :

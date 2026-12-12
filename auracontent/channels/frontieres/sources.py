@@ -1,0 +1,156 @@
+"""Autres sources d'archives libres que Wikimedia Commons, utilisables sur une chaîne monétisée.
+
+Dans plan.json, "images" accepte, à côté de "File:…" (Commons) :
+  "met:<numéro>"   The Metropolitan Museum of Art (New York), Open Access : œuvres du domaine public sous CC0,
+                   usage libre et sans restriction. Riche en art africain (sculptures, objets royaux, bronzes).
+  "loc:<identifiant>"  Library of Congress (Washington) : seulement les documents sans restriction connue
+                   (« No known restrictions », domaine public) ; photos, gravures, cartes anciennes.
+La licence est vérifiée à chaque téléchargement : un document qui n'est pas libre est refusé.
+
+Pas de Gallica (BnF) : la BnF fait payer toute utilisation commerciale, même d'un document du domaine public.
+
+Chercher dans les trois sources d'un coup (pour le réalisateur) :
+    uv run python -m auracontent.channels.frontieres.sources "Dahomey" [--n 8]
+"""
+from __future__ import annotations
+
+import argparse
+import re
+
+import requests
+
+from .commons import API as COMMONS_API
+from .commons import FREE as COMMONS_FREE
+from .commons import UA
+
+MET = "https://collectionapi.metmuseum.org/public/collection/v1"
+LOC = "https://www.loc.gov"
+LOC_FREE = re.compile(r"no known restrictions|no known copyright|public domain|domaine public|free to use", re.I)
+
+
+class NotFree(RuntimeError):
+    """Le document n'est pas libre pour un usage commercial."""
+
+
+def is_external(title: str) -> bool:
+    return title.split(":", 1)[0] in ("met", "loc")
+
+
+def met_info(object_id: str) -> dict:
+    r = requests.get(f"{MET}/objects/{object_id}", headers=UA, timeout=60)
+    r.raise_for_status()
+    o = r.json()
+    if not o.get("isPublicDomain"):
+        raise NotFree(f"The Met n°{object_id} n'est pas en Open Access (domaine public)")
+    url = o.get("primaryImage") or o.get("primaryImageSmall")
+    if not url:
+        raise NotFree(f"The Met n°{object_id} n'a pas d'image téléchargeable")
+    who = o.get("artistDisplayName") or o.get("culture") or "The Metropolitan Museum of Art"
+    return {"url": url, "page": o.get("objectURL") or f"https://www.metmuseum.org/art/collection/search/{object_id}",
+            "license": "CC0 (The Met Open Access)", "author": who[:120],
+            "title": f"{o.get('title', '')} ({o.get('objectDate', '')})".strip()}
+
+
+def _strings(x) -> list[str]:
+    if isinstance(x, str):
+        return [x]
+    if isinstance(x, list):
+        return [s for v in x for s in _strings(v)]
+    return []
+
+
+def loc_info(item_id: str) -> dict:
+    item_id = item_id.strip("/").split("/")[-1]
+    r = requests.get(f"{LOC}/item/{item_id}/", params={"fo": "json"}, headers=UA, timeout=60)
+    r.raise_for_status()
+    d = r.json()
+    item = d.get("item", {})
+    rights = " ".join(_strings(item.get("rights_advisory")) + _strings(item.get("rights")) + _strings(d.get("rights")))
+    if not LOC_FREE.search(rights):
+        raise NotFree(f"Library of Congress {item_id} : droits non libres ou inconnus (« {rights[:120] or 'aucune mention'} »)")
+    urls = [u.split("#")[0] for u in _strings(item.get("image_url")) + _strings(d.get("image_url")) if u.startswith("http")]
+    if not urls:
+        raise NotFree(f"Library of Congress {item_id} : pas d'image")
+    who = ", ".join(_strings(item.get("contributor_names"))[:2]) or "Library of Congress"
+    return {"url": urls[-1], "page": f"{LOC}/item/{item_id}/", "license": "Library of Congress : " + rights[:80],
+            "author": who[:120], "title": item.get("title", "")}
+
+
+def info(title: str) -> dict:
+    """Métadonnées d'un document « met:… » ou « loc:… » (NotFree si non libre)."""
+    kind, ident = title.split(":", 1)
+    return met_info(ident.strip()) if kind == "met" else loc_info(ident.strip())
+
+
+# ---------- recherche ----------
+def search_commons(q: str, n: int) -> list[dict]:
+    r = requests.get(COMMONS_API, headers=UA, timeout=60, params={
+        "action": "query", "format": "json", "generator": "search", "gsrsearch": f"{q} filetype:bitmap",
+        "gsrnamespace": 6, "gsrlimit": n, "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": 400})
+    r.raise_for_status()
+    out = []
+    for p in (r.json().get("query", {}).get("pages") or {}).values():
+        ii = (p.get("imageinfo") or [{}])[0]
+        lic = re.sub(r"<[^>]+>", "", ii.get("extmetadata", {}).get("LicenseShortName", {}).get("value", ""))
+        out.append({"source": "Commons", "id": p["title"], "title": p["title"][5:], "license": lic,
+                    "free": bool(COMMONS_FREE.search(lic)), "preview": ii.get("thumburl")})
+    return out
+
+
+def search_met(q: str, n: int) -> list[dict]:
+    r = requests.get(f"{MET}/search", params={"q": q, "hasImages": "true"}, headers=UA, timeout=60)
+    r.raise_for_status()
+    out = []
+    for oid in (r.json().get("objectIDs") or [])[: n * 3]:
+        try:
+            m = met_info(str(oid))
+        except (NotFree, requests.RequestException):
+            continue
+        out.append({"source": "The Met", "id": f"met:{oid}", "title": m["title"], "license": m["license"], "free": True,
+                    "preview": m["url"]})
+        if len(out) >= n:
+            break
+    return out
+
+
+def search_loc(q: str, n: int) -> list[dict]:
+    r = requests.get(f"{LOC}/photos/", params={"q": q, "fo": "json", "c": n * 2}, headers=UA, timeout=60)
+    r.raise_for_status()
+    out = []
+    for it in r.json().get("results", []):
+        ident = (it.get("id") or "").rstrip("/").split("/")[-1]
+        rights = " ".join(_strings(it.get("rights_advisory")) + _strings(it.get("rights")))
+        imgs = [u.split("#")[0] for u in _strings(it.get("image_url")) if u.startswith("http")]
+        if not ident or not imgs:
+            continue
+        out.append({"source": "Library of Congress", "id": f"loc:{ident}", "title": it.get("title", ""),
+                    "license": rights[:80] or "à vérifier", "free": bool(LOC_FREE.search(rights)), "preview": imgs[0]})
+        if len(out) >= n:
+            break
+    return out
+
+
+def search(q: str, n: int = 8) -> list[dict]:
+    res = []
+    for fn in (search_commons, search_met, search_loc):
+        try:
+            res += fn(q, n)
+        except requests.RequestException as e:
+            print(f"   {fn.__name__} indisponible : {type(e).__name__}")
+    return res
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="Chercher des archives libres (Commons, The Met, Library of Congress)")
+    ap.add_argument("query")
+    ap.add_argument("--n", type=int, default=8)
+    a = ap.parse_args(argv)
+    for r in search(a.query, a.n):
+        mark = "✅" if r["free"] else "⛔"
+        print(f"{mark} [{r['source']}] {r['id']}\n     {r['title'][:110]}\n     licence : {r['license']}  aperçu : {r['preview']}")
+    print("\nÀ mettre dans plan.json \"images\" : l'identifiant (File:…, met:…, loc:…). ⛔ = pas libre : interdit.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
