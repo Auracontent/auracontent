@@ -1,0 +1,485 @@
+{
+ "slug": "nostradamus-os-disperses",
+ "title": "Nostradamus prédisait l'avenir, pas le sort de ses os à Salon",
+ "caption": "Né un 14 décembre, Nostradamus a vu sa tombe profanée pendant la Révolution : ses os dispersés, un maire qui sauve ce qu'il peut. Il est aujourd'hui à Salon-de-Provence. Tu connaissais cette histoire ? #histoire #nostradamus #provence",
+ "anniversaire": "12-14",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Nostradamus",
+  "https://en.wikipedia.org/wiki/Nostradamus",
+  "https://fr.wikipedia.org/wiki/Coll%C3%A9giale_Saint-Laurent_de_Salon-de-Provence",
+  "https://commons.wikimedia.org/wiki/File:Nostradamus_epitaph.jpg"
+ ],
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/nqpz-nYL_ck",
+   "vues": 339000,
+   "reprend": "titre paradoxe dont le héros est connu de tous (une banque qui signe sans lire), 60 s chez eux mais chez nous 35 s : accroche paradoxale en une phrase, chute qui répond à la question"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/lxiKl8xDsmE",
+   "vues": 447000,
+   "reprend": "24 s seulement, sujet compris sans le son dès la 1re image (le trophée, ici le visage de Nostradamus en gros plan), texte d'accroche court en haut"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/nL7nsVfIzlY",
+   "vues": 616000,
+   "reprend": "carte de France/Europe dès le début avec un repère, personnage célèbre (Napoléon, ici Nostradamus) comme accroche, un fait nouveau toutes les 2-3 s"
+  }
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, dry and quietly ironic. Calm and measured on the biography, slower and lower on the desecration, a clear beat of silence before the mayor; the last line almost a smile.",
+  "tempo": 0.97,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Il prédit l'avenir du monde, mais pas le sort de ses propres os.",
+   "pause": 0.5
+  },
+  {
+   "text": "Nostradamus naît le 14 décembre 1503, à Saint-Rémy-de-Provence."
+  },
+  {
+   "text": "En 1555, ses Prophéties paraissent à Lyon : 353 quatrains."
+  },
+  {
+   "text": "Catherine de Médicis le fait venir à Paris."
+  },
+  {
+   "text": "Il meurt à Salon-de-Provence, le 2 juillet 1566.",
+   "pause": 0.5
+  },
+  {
+   "text": "Il aurait prévenu son secrétaire : pas vivant au lever du soleil."
+  },
+  {
+   "text": "On l'enterre chez les Cordeliers, à Salon."
+  },
+  {
+   "text": "Sous la Révolution, des sans-culottes ouvrent sa tombe.",
+   "pause": 0.5
+  },
+  {
+   "text": "Ses ossements sont pillés, dispersés.",
+   "pause": 0.7,
+   "direction": "Slow and low, almost a whisper."
+  },
+  {
+   "text": "Un Marseillais, dit-on, aurait bu dans son crâne.",
+   "pause": 0.7
+  },
+  {
+   "text": "Le maire David ramasse ce qu'il peut sauver."
+  },
+  {
+   "text": "Les reliques entrent dans la collégiale Saint-Laurent.",
+   "pause": 0.4
+  },
+  {
+   "text": "Le prophète n'avait pas vu venir le sort de ses os."
+  }
+ ],
+ "keywords": [
+  "nostradamus",
+  "prophéties",
+  "353",
+  "quatrains",
+  "catherine",
+  "médicis",
+  "salon",
+  "cordeliers",
+  "sans-culottes",
+  "ossements",
+  "crâne",
+  "maire",
+  "david",
+  "saint-laurent",
+  "os",
+  "avenir"
+ ],
+ "hook": [
+  "IL PRÉDIT L'AVENIR",
+  "DU MONDE ENTIER…",
+  "SAUF LE SORT DE SES OS"
+ ],
+ "header": "NOSTRADAMUS · 1566",
+ "end_title": "LES OS DE NOSTRADAMUS",
+ "images": {
+  "cesar": "File:Nostradamus by Cesar.jpg",
+  "calvet": "File:Nostradamus-Musée Calvet.jpg",
+  "preface": "File:Nostradamus preface1555.jpg",
+  "catherine": "File:Catherine de Médicis et Marie Stuart chez Nostradamus.jpg",
+  "maison": "File:Nostradamuss house at Salon-de-Provence.jpg",
+  "tombeau": "File:Tombeau de Nostradamus.jpg",
+  "epitaphe": "File:Nostradamus epitaph.jpg",
+  "sansculotte": "File:La Liberté menacée par les Royalistes et les Sans-Culottes. G.26858.jpg",
+  "eglise": "File:Salon-de-Provence - Eglise Saint-Laurent 1.jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L0.end-1.2",
+   "image": "cesar",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.4,
+     0.55
+    ],
+    [
+     1,
+     0.45,
+     0.37,
+     0.5
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -5.5,
+    9.8,
+    41.0,
+    51.3
+   ],
+   "from": "L0.end-1.2",
+   "to": "L2",
+   "names": [
+    {
+     "text": "FRANCE",
+     "lon": 2.5,
+     "lat": 46.5,
+     "size": 64
+    }
+   ],
+   "cam": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.675,
+     0.73,
+     0.35
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 4.83,
+     "lat": 43.79,
+     "label": "SAINT-RÉMY-DE-PROVENCE",
+     "at": "w:Saint-Rémy-de-Provence@L1"
+    }
+   ]
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "preface",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.38,
+     0.7
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.6
+    ]
+   ]
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "catherine",
+   "keys": [
+    [
+     0,
+     0.35,
+     0.45,
+     0.95
+    ],
+    [
+     1,
+     0.4,
+     0.45,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "maison",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "calvet",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.82
+    ]
+   ],
+   "fx": {
+    "gray": 1,
+    "depth": 0
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "type": "card",
+   "title": "CHEZ LES CORDELIERS",
+   "sub": "Salon-de-Provence"
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "sansculotte",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.55,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.6,
+     0.88
+    ]
+   ],
+   "fx": {
+    "dark": 0.2
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "calvet",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.85
+    ]
+   ],
+   "fx": {
+    "gray": 1,
+    "dark": 0.3,
+    "depth": 0
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "type": "fog"
+  },
+  {
+   "from": "L10",
+   "to": "L11",
+   "image": "tombeau",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L11",
+   "to": "L11@0.5",
+   "image": "eglise",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L11@0.5",
+   "to": "L12",
+   "image": "epitaphe",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.9
+    ]
+   ]
+  },
+  {
+   "from": "L12",
+   "to": "fin",
+   "image": "cesar",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.4,
+     0.55
+    ],
+    [
+     1,
+     0.45,
+     0.37,
+     0.5
+    ]
+   ]
+  }
+ ],
+ "stamps": [
+  {
+   "text": "OSSEMENTS DISPERSÉS",
+   "at": "w:dispersés@L8",
+   "until": "L9",
+   "size": 100,
+   "y": 900
+  }
+ ],
+ "labels": [
+  {
+   "text": "LES PROPHÉTIES · 1555",
+   "from": "L2+0.3",
+   "to": "L3-0.2"
+  },
+  {
+   "text": "SALON-DE-PROVENCE · 1566",
+   "from": "L4+0.3",
+   "to": "L5-0.2"
+  },
+  {
+   "text": "COLLÉGIALE SAINT-LAURENT",
+   "from": "L11+0.3",
+   "to": "L12-0.2"
+  }
+ ],
+ "flash": [
+  "L8"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L7",
+    "Am",
+    4.0
+   ],
+   [
+    "L7",
+    "L11",
+    "Dm",
+    4.0
+   ],
+   [
+    "L11",
+    "fin",
+    "Dmaj",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L5",
+    "L8",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L6",
+    "L8"
+   ]
+  ],
+  "drone": [
+   [
+    "L8",
+    "L11"
+   ]
+  ],
+  "hits": [
+   [
+    "L8-0.03",
+    0.9
+   ]
+  ]
+ },
+ "grade": "clair"
+}
