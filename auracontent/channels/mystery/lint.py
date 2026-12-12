@@ -16,6 +16,10 @@ centaines de milliers de vues (docs/mystery.md, sections 3, 6 et 10) :
   chaque vidéo comme le même script écrit par une IA. Les formules de retournement toutes faites sont refusées, et une
   phrase courte (4 mots au plus) déjà dite dans 2 des 8 épisodes précédents aussi : le retournement passe par les faits.
 
+- court et bouclé (épisodes à partir du 12/12/2026) : la Joconde (11/12, 49 s, 1 100 vues) n'était regardée que
+  12 s en moyenne et 47 % balayaient tout de suite ; YouTube a cessé de la proposer au bout de 12 h. La voix fait
+  90 à 115 mots (30 à 40 s), et la dernière archive est celle du début (la fin renvoie à la 1re image : on revoit).
+
 `errors` bloque la planche (le réalisateur corrige plan.json) ; `warnings` est affiché pour qu'il juge.
 Une exception justifiée s'écrit dans plan.json : `"lint_ok": {"map": "raison", ...}` (clé = règle).
 """
@@ -36,6 +40,7 @@ FIRST_SHOT_MAX_H = 0.65   # part de l'image visible au premier instant (1 = imag
 MAX_IMAGE_USES = 2
 RELIEF_MIN_H = 0.85      # plan en relief : cadrage assez large pour voir le fond (sauf le 1er plan)
 MAX_TITLE = 70
+WORDS_MIN, WORDS_MAX = 85, 115   # mots prononcés (`say` s'il existe) : 30 à 40 s avec Orus
 BANNED_TITLE = ("secret", "découvrez", "decouvrez", "mystère", "mystere", "caché", "cache ", "dévoil", "devoil",
                 "incroyable", "hallucinant")
 
@@ -155,8 +160,20 @@ def check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> t
                                       f"{RELIEF_MIN_H}) : le fond ne se voit pas, le relief passe pour un panoramique ; "
                                       "élargis (h de 0,95 à 0,88 par exemple) ou mets \"depth\": 0 pour un gros plan")
 
+    new = history is not None                     # règles du 12/12/2026 : nouveaux épisodes seulement
+    if new:
+        n_words = sum(len(re.findall(r"[\wÀ-ÿ'’-]+", ln.get("say") or ln.get("text", ""))) for ln in lines)  # noqa: RUF001
+        if n_words > WORDS_MAX:
+            err("longueur", f"voix de {n_words} mots (maximum {WORDS_MAX}, 30 à 40 s) : la Joconde était regardée "
+                            "12 s sur 49 ; coupe ce qui plante le décor, garde une info nouvelle toutes les 2 à 3 s")
+        elif n_words < WORDS_MIN:
+            warnings.append(f"[longueur] voix de {n_words} mots seulement (visé : {WORDS_MIN} à {WORDS_MAX})")
     img_shots = [s for s in shots if s.get("image")]
     if len(img_shots) > 1 and img_shots[-1]["image"] != img_shots[0]["image"]:
-        warnings.append("[boucle] la dernière archive n'est pas celle du début : une fin qui renvoie à la 1re image "
-                        "donne envie de revoir")
+        msg = ("la dernière archive n'est pas celle du début : une fin qui renvoie à la 1re image donne envie de "
+               "revoir (les revisionnages comptent énormément pour un Short)")
+        if new:
+            err("boucle", msg)
+        else:
+            warnings.append(f"[boucle] {msg}")
     return errors, warnings

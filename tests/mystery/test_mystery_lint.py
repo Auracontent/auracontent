@@ -114,3 +114,11 @@ def test_tics_phrase_courte_qui_revient():
     errors, _ = lint.check(plan, _shots(), history=hist)
     tic = [e for e in errors if e.startswith("[tic]")]
     assert len(tic) == 1 and "Rien" in tic[0]
+
+
+def test_nouvel_episode_court_et_boucle():
+    plan = _plan()
+    plan["lines"] = [{"text": "mot " * 12}] * 11                    # 132 mots : trop long
+    errors, _ = lint.check(plan, _shots(), history=[])
+    assert any(e.startswith("[longueur]") for e in errors)
+    assert not any(e.startswith("[longueur]") for e in lint.check(plan, _shots())[0])   # ancien épisode : pas contrôlé

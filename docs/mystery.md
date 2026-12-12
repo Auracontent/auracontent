@@ -42,6 +42,9 @@ Modèle complet : `episodes/mystery/_exemple/plan.json`.
   Louis XIV, Marie Curie…), un grand événement (Révolution, Grande Guerre…) ou un monument connu ; un lieu local est
   le décor, pas l'accroche. Mesuré sur la chaîne : « 11 novembre 1918, 10 h 45 » (Grande Guerre + un village) part bien,
   un village inconnu seul ne retient pas dans le flux.
+  Vues au 12/12/2026 : Joconde 986 (11,8 fois la moyenne), mètre trop court 818, Déclaration des droits 774,
+  contre 7 pour la Fête des lumières de Lyon (fête locale, accroche moins nette). Un objet ou un monument que
+  **tout le monde connaît** + un paradoxe dessus, c'est ce qui marche ; un sujet local reste un décor.
 - Il faut une **vraie histoire** : un paradoxe ou un retournement qu'on peut dire en une phrase
   (« La France a fêté une victoire qui n'a jamais eu lieu »). Une simple curiosité ne suffit pas.
 - Il faut **au moins 6 archives libres** sur Wikimedia Commons : photos anciennes, cartes postales, gravures, unes de journaux,
@@ -57,13 +60,23 @@ Modèle complet : `episodes/mystery/_exemple/plan.json`.
 
 ## 3. Écrire la voix (`"lines"`)
 
-- **130 à 160 mots**, 45 à 60 s. Une entrée de `lines` = une phrase de 6 à 15 mots (une phrase très courte est permise
+- **90 à 115 mots, 30 à 40 s** (refusé au-delà de 115 : `[longueur]`). Mesuré sur la chaîne : la Joconde (49 s,
+  1 100 vues, la meilleure) n'était regardée que **12 s en moyenne**, 47 % balayaient dès le début, et YouTube a
+  cessé de la proposer au bout de 12 h. Un Short court est vu jusqu'au bout et revu : c'est ce qui le fait pousser.
+  Une entrée de `lines` = une phrase de 6 à 15 mots (une phrase très courte est permise
   quand elle porte un fait : « Rien. », « Personne ne bouge. », « Le pont tient. »).
+- **Une info nouvelle toutes les 2 à 3 s.** Rien qui plante seulement le décor (« le lundi, le Louvre est fermé ; un
+  vitrier entre… ») : chaque phrase apporte un fait qui fait avancer l'histoire ou monter la question.
+- **Une question ouverte dès l'accroche, résolue à la fin seulement** : le spectateur reste pour la réponse
+  (« Pourquoi le voleur l'a-t-il gardée deux ans sous son lit ? »). Elle peut être posée par l'accroche elle-même
+  ou par la phrase 1, jamais résolue avant la chute.
+- **Fin qui boucle** (refusée sinon : `[boucle]`) : la dernière archive est celle du début, et la dernière phrase
+  renvoie à la première, si bien qu'on enchaîne sur le début sans s'en rendre compte.
 - **La phrase 0 ne commence jamais par une date** (« Le 11 novembre 1918, … », « En 1420, … ») : mesuré sur la chaîne,
   l'ouverture datée garde 60 % des gens, le paradoxe 73 %. Elle dit le paradoxe en 9 à 14 mots, au présent
   (« Il meurt quinze minutes avant la fin de la guerre. Et l'armée change sa date. ») ; la date vient en phrase 1 ou 2.
-- Structure : **accroche** paradoxale (phrase 0) → 2 ou 3 détails qui montent → **retournement** sur sa propre ligne
-  → conséquence → **chute** courte au dernier mot.
+- Structure : **accroche** paradoxale qui ouvre la question (phrase 0) → 2 ou 3 faits qui montent →
+  **retournement** sur sa propre ligne → **chute** courte qui répond à la question et renvoie à la 1re phrase.
 - **Le retournement n'a pas de formule.** « Sauf que… » revenait dans 16 épisodes sur 19 : le public entend venir le
   même script d'une vidéo à l'autre, et ça sonne « écrit par une IA ». Le retournement est un **fait**, dit sec, que le
   silence d'avant (`pause` 0,6 à 0,9 s) suffit à annoncer : une date qui tombe (« Trois jours plus tard, le pont
@@ -123,7 +136,9 @@ Règles :
 - Un plan par phrase en général, deux pour une phrase longue. Jamais plus de 4 s d'image sans mouvement.
 - Le premier plan est l'archive la plus forte, sous l'accroche. **Règle des chaînes d'histoire qui font des centaines de milliers
   de vues** (relevé du 2/12/2026 sur « histoire de France ») : on comprend le sujet **sans le son, en moins d'une seconde**.
-  - Plan 0 : l'élément que tout le monde reconnaît (portrait du personnage célèbre, monument connu, une de journal) remplit
+  - Plan 0 : **l'objet ou le visage lui-même** (la Joconde, le portrait du personnage, le monument), compris en une
+    demi-seconde sur un téléphone ; une une de journal chargée (Joconde, 11/12 : 47 % ont balayé) seulement si son gros
+    titre se lit d'un coup d'œil. Le sujet remplit
     **au moins la moitié de l'écran** (`h` ≤ 0,6 sur le sujet) et **bouge dès la première image** (`keys` qui partent tout de suite).
     Jamais un paysage large, un village vu de loin ou une façade inconnue en ouverture.
   - Dans les 4 premières secondes : un plan `map` de la France qui zoome sur le lieu, avec un `pin` posé sur le nom du lieu
@@ -173,7 +188,9 @@ archive revient plus de 2 fois, si un plan en relief zoome trop (écart de `h` >
 ou est cadré trop serré (`h` < 0,85, sauf le 1er plan), ou si le titre contient une date
 en tête, « secret », un emoji ou un hashtag. Corrige
 `plan.json`. Une exception vraiment justifiée (pas de carte possible pour une affaire en mer, par exemple) s'écrit
-`"lint_ok": {"map": "raison"}`. Les avertissements (`bandeau`, `boucle`) sont à juger, pas à ignorer.
+`"lint_ok": {"map": "raison"}`. Depuis le 12/12/2026, aussi refusés : une voix de plus de 115 mots
+(`longueur`), une fin qui ne revient pas à la 1re archive (`boucle`), un tic d'écriture (`tic`).
+Les avertissements (`bandeau`) sont à juger, pas à ignorer.
 
 Après `stills`, lis `stills.jpg` (temps des images dans `stills_times.json`) et corrige le plan puis recommence, tant qu'il reste :
 - un tampon, une étiquette ou un sous-titre sur un visage ;
