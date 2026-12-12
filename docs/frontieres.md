@@ -292,34 +292,58 @@ Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits i
   connaissais cette histoire ? », « On t'en avait parlé à l'école ? »), puis **2 ou 3 hashtags** au plus :
   `#histoire` + le royaume ou le pays. Le hashtag de marque `#avantlesfrontieres` est ajouté à l'upload.
 
-## 12. Le format long (8 à 20 min, 16:9)
+## 12. Le format long (8 à 20 min, 16:9) : un récit continu
 
 Lancé avec `frontieres_format: long` : dossier `episodes/frontieres/longs/<date>-<slug>/`, `"format": "long"` dans
-`plan.json`. Même méthode que le Short (faits sourcés, archives Commons, planche contrôlée, ton de la section 2),
-mais une autre écriture : on raconte une histoire entière, pas un paradoxe.
+`plan.json`. La référence, ce sont les grandes chaînes d'histoire racontée de YouTube (millions d'abonnés) : **une
+seule histoire racontée d'un bout à l'autre, comme un film**, sans sommaire, sans cartons « chapitre 1 », sans
+« dans cette vidéo nous allons voir ». Même méthode que le Short pour le reste (faits sourcés, archives Commons,
+planche contrôlée, ton de la section 2).
 
-**Structure** (1 100 à 3 200 mots, soit 8 à 20 min ; `lint` refuse hors de ces bornes) :
-1. **Ouverture (30 à 60 s)** : la scène la plus forte de l'histoire, au présent, sans date en première phrase, puis
-   la promesse de l'épisode (« ce que cette statue a vu, et pourquoi elle est revenue »). Musique.
-2. **3 à 6 chapitres**, chacun annoncé par un carton : plan `card` avec `"chapitre": true`, `title` (« CHAPITRE 2 »)
-   et `sub` (« LE ROI REQUIN »), 3 à 4 s, pendant un silence de la voix. Ils deviennent les chapitres YouTube
-   (`out/chapitres.txt`). Mets aussi `"chapitre": true` sur la 1re phrase de chaque chapitre (la voix est lue par
-   blocs coupés là).
-3. Chaque chapitre ouvre une **question** et la ferme sur un **fait nouveau** qui relance vers le suivant.
-4. **Fin** : retour sur l'image d'ouverture, ce que l'histoire dit aujourd'hui, puis la question aux spectateurs.
+**Écriture** (1 100 à 3 200 mots, soit 8 à 20 min ; `lint` refuse hors de ces bornes) :
+- **Ouverture (30 à 60 s)** : on entre au milieu de la scène la plus forte, au présent (« La nuit du 16 novembre 1892,
+  le palais d'Abomey brûle. Et c'est le roi lui-même qui a donné l'ordre. »), puis on remonte le temps. Pas de
+  présentation, pas de promesse en liste.
+- **Un fil, des relances** : chaque partie se termine sur un fait qui ouvre la suivante ; les passages se font par
+  l'image, la musique ou une phrase-pont, jamais par un titre à l'écran.
+- **La construction** change à chaque vidéo (`"structure"`, section ci-dessous).
+- **Fin** : retour sur l'image et la scène d'ouverture, ce que l'histoire dit aujourd'hui, puis une question simple.
+- **Repères YouTube invisibles** : sur la 1re phrase de chaque grande partie, `"repere": "Le palais brûle"`. Rien ne
+  s'affiche ; le moteur en fait `out/chapitres.txt` (à coller dans la description) et coupe la voix en blocs à ces
+  endroits. `lint` refuse les cartons `"chapitre": true` à l'écran.
 
 **Image** : une archive toutes les 5 à 10 s (80 à 150 plans pour 12 min) ; une carte dans la 1re minute qui part de
 l'Afrique entière, puis une carte à chaque changement de lieu ; `labels` (nom, titre, date) en bas à gauche quand
-une personne ou un lieu apparaît ; `stamps` rares (2 ou 3 sur tout l'épisode). `hook` facultatif (titre au centre
-pendant 5 s). Pas de sous-titres incrustés : le moteur écrit `out/<slug>.srt` pour YouTube.
+une personne ou un lieu apparaît ; 3 à 6 extraits de journaux (section 7) ; `stamps` très rares. Pas de `hook` ni de
+sous-titres incrustés : le moteur écrit `out/<slug>.srt` pour YouTube.
 
-**Musique** : **seulement aux moments forts** : l'ouverture, chaque carton de chapitre (entrée sur le carton, sortie
-quelques phrases après), le sommet de l'histoire, la fin. L'exposé se raconte sur la voix seule (et le souffle de
-pièce) : en tout, pas plus de la moitié de l'épisode sous musique. Varie les modes et l'intensité d'une section à
-l'autre (section 9).
+**Voix** : Orus, **très grave, très basse, tout près du micro** (le moteur la dirige ainsi d'office en format long) ;
+ton posé de conteur, jamais d'emphase. Phrases de 8 à 25 mots, plus amples que dans un Short ; des silences
+(`pause` 0,8 à 1,5 s) avant une révélation. Lue par blocs d'environ 380 mots.
 
-**Voix** : Orus, lue par blocs d'environ 380 mots (un bloc = une requête Gemini) ; `voice` ne relit que les blocs
-manquants s'il est relancé dans le même lancement. Phrases de 8 à 25 mots, plus amples que dans un Short.
+**Musique** : seulement aux moments forts (l'ouverture, les grands tournants, le sommet de l'histoire, la fin) ;
+l'exposé se raconte sur la voix seule et le souffle de pièce. Pas plus de la moitié de l'épisode sous musique.
 
-**Sorties** (artefact du workflow) : `out/<slug>.mp4` (1920 x 1080), `out/<slug>.srt` (sous-titres à envoyer sur
-YouTube), `out/chapitres.txt` (à coller dans la description), `stills.jpg`.
+**Sorties** (artefact du workflow) : `out/<slug>.mp4` (1920 x 1080), `out/<slug>.srt`, `out/chapitres.txt`,
+`stills.jpg`.
+
+## 13. Deux vidéos ne se ressemblent jamais
+
+Une chaîne dont toutes les vidéos ont la même forme lasse vite. Pour chaque épisode (Short ou long) :
+- **`"structure"`** : la construction du récit, différente des **2 épisodes précédents** (`lint` : `[ressemble]`) :
+  - `enquête` : on part d'une énigme, on remonte les indices ;
+  - `portrait` : une vie, de la naissance à la trace laissée ;
+  - `objet` : un objet raconte son histoire (Abomey) ;
+  - `bataille` : avant, pendant, après un affrontement ;
+  - `trajet` : un voyage (Mansa Moussa vers La Mecque), étape par étape sur la carte ;
+  - `procès` : une accusation, des témoins, un verdict ;
+  - `compte à rebours` : les jours ou heures qui mènent à un basculement ;
+  - `double destin` : deux personnes que l'histoire oppose ou relie ;
+  - `lettre` : une lettre ou un discours d'époque, lu et remis dans son contexte ;
+  - `lieu` : une ville ou un monument à travers les siècles.
+- **Musique** : le moteur change d'office la tonalité et les mélodies de kora d'un épisode à l'autre ; varie aussi
+  les modes et les intensités (`lint` refuse la même suite que l'épisode précédent). `music.tonique` (« ré », « mi »,
+  « fa », « sol », « la », « do ») force une tonalité.
+- **Ouverture** : ne reprends pas le même type d'ouverture que l'épisode précédent (un visage, un objet, une carte,
+  un document, un lieu vide…), ni la même formule de première phrase.
+- **Image** : alterne les rythmes (lent et contemplatif, ou serré), la place des cartes et des journaux.
