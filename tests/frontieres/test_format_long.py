@@ -60,7 +60,8 @@ def test_musique_change_d_un_episode_a_l_autre():
     assert score.episode_key({"title": "x", "music": {"tonique": "sol"}})[0] == score.ROOT + 5
 
 
-def test_voix_par_blocs_coupes_aux_chapitres():
+def test_voix_par_blocs_coupes_aux_chapitres(monkeypatch):
+    monkeypatch.setattr(voice, "BLOCK_WORDS", 380); monkeypatch.setattr(voice, "BLOCK_LINES", 28)
     plan = _plan(words_per_line=12, n_lines=120, chapters=4)
     texts = [ln["text"] for ln in plan["lines"]]
     parts = voice.blocks(plan, texts)
@@ -134,3 +135,10 @@ def test_encodage_a_la_taille_du_format(tmp_path: Path):
         probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
                                 "stream=width,height", "-of", "csv=p=0", str(out)], capture_output=True, text=True)
         assert probe.stdout.strip() == size
+
+
+def test_episode_de_10_minutes_en_2_requetes():
+    """Quota gratuit de Gemini : quelques requêtes par jour ; un épisode de ~1 500 mots tient en 2 blocs."""
+    plan = _plan(words_per_line=20, n_lines=78, chapters=9)          # ~1 560 mots, comme le pilote d'Abomey
+    parts = voice.blocks(plan, [ln["text"] for ln in plan["lines"]])
+    assert len(parts) <= 2

@@ -33,6 +33,7 @@ def test_reponse_sans_audio_reessayee(tmp_path, monkeypatch):
 
 
 def test_episode_long_un_seul_modele_et_blocs_gardes(tmp_path, monkeypatch):
+    monkeypatch.setattr(voice, "BLOCK_WORDS", 380); monkeypatch.setattr(voice, "BLOCK_LINES", 28)
     plan = {"format": "long", "voice": {"name": "Orus"},
             "lines": [{"text": " ".join(["mot"] * 30) + " fin.", **({"repere": "x"} if i % 10 == 0 else {})}
                       for i in range(40)]}
