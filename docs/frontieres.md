@@ -295,8 +295,21 @@ basse grave en bourdon. Elle est adoucie et creusée autour de 2,8 kHz pour lais
   changements de chapitre, le sommet de l'histoire, la fin ; l'exposé se raconte sans musique.
 - `pulse` : battement grave de tama ; `rise` : kora qui monte et s'accélère, shekere qui roule (jusqu'au choc) ;
   `drone` : bourdon grave après un choc ; `hits` : impacts (retournement, révélation), doublés d'un coup de tama.
-- Le moteur ajoute un coup de tama sur chaque tampon, un souffle à chaque coupe et un impact final, puis mixe à
-  -14 LUFS, la musique compressée par la voix.
+- Le moteur ajoute un coup de tama sur chaque tampon, un souffle à chaque coupe (Short ; format long : seulement aux
+  passages par le noir) et un impact final, puis mixe à -14 LUFS, la musique compressée par la voix.
+- **La palette suit la région de l'histoire** (`palettes.py`) : une vidéo sur le Mali ne sonne pas comme une vidéo
+  sur l'Éthiopie. Région devinée d'après le titre et le texte, ou imposée par `"music": {"region": "…"}` :
+  - `sahel` (Mali, Songhaï, Ghana ancien, Sénégal) : kora, ngoni, djembé, balafon, 12/8 ;
+  - `golfe` (Dahomey, Yoruba, Ashanti) : cloche gankogui qui tient le cycle, tambours, marimba, gamme pentatonique ;
+  - `ethiopie` (Aksoum, Abyssinie) : krar, masenqo (vièle), kebero, gammes qenet (tezeta, ambassel, anchihoye) ;
+  - `australe` (Grand Zimbabwe, Mutapa, Zoulous, Ndongo) : mbira en figures imbriquées, marimba, hosho ;
+  - `madagascar` : valiha (cithare en bambou), hochets, ternaire ;
+  - `nord` (Carthage, Maghreb, Égypte, Nubie) : oud, vièle, bendir et darbuka en maqsum, gamme hijaz, 4/4 ;
+  - `centre` (Kongo, Kuba, Luba, Bamoun) : likembe, tambours à fente, 3 contre 2 ;
+  - `swahili` (Kilwa, Zanzibar, Buganda) : oud, arpèges de cithare, ngoma, 4/4.
+  Les modes `mineur`, `majeur`, `sauta` prennent la gamme propre à la région. La tonalité et les figures changent
+  aussi d'un épisode à l'autre : deux vidéos ne jouent jamais la même musique.
+- Musique en **stéréo** (pouce à gauche, index à droite, 2e voix et percussions placées) avec une acoustique de salle.
 
 ## 10. Contrôle de la planche (obligatoire)
 
@@ -364,6 +377,17 @@ l'exposé se raconte sur la voix seule et le souffle de pièce. Pas plus de la m
 
 **Sorties** (artefact du workflow) : `out/<slug>.mp4` (1920 x 1080), `out/<slug>.srt`, `out/chapitres.txt`,
 `stills.jpg`.
+
+### Le montage du format long
+
+- **Transitions** (le moteur les choisit, `"transition"` sur un plan pour forcer `cut`, `fondu`, `noir`, `flash`) :
+  passage par le noir à chaque repère YouTube (changement de partie), coupe franche sur un impact musical, fondu de
+  0,7 s autour d'une carte, d'un journal ou d'un film, enchaîné de 0,4 s entre deux archives. Jamais le même effet
+  70 fois de suite.
+- **Aucune image figée** : une archive de plus de 5 s dont le cadrage ne bouge presque pas reçoit une lente poussée
+  vers l'avant (6 à 10 %) ; `"fx": {"fixe": 1}` l'empêche (document à lire, par exemple). Au-delà de 12 s, `lint`
+  avertit (`[rythme]`) : coupe en deux cadrages du même document, ou change de document.
+- Grain de film discret (le scintillement « vieux film » des Shorts fatiguerait sur 10 minutes).
 
 ## 13. Deux vidéos ne se ressemblent jamais
 

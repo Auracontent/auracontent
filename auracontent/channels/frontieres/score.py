@@ -1,5 +1,9 @@
 """Musique composée, bruitages et mixage d'un short d'archives d'« Avant les Frontières ».
 
+13/12/2026 : la palette d'instruments suit la région de l'épisode (palettes.py : Sahel, Golfe de Guinée, Éthiopie,
+Afrique australe, Madagascar, Afrique du Nord, Afrique centrale, côte swahilie) ; musique en stéréo avec une acoustique
+de salle (reverb). La description ci-dessous est celle de la palette « sahel » (par défaut).
+
 La musique est inspirée des musiques d'Afrique de l'Ouest, entièrement synthétisée ici (aucun enregistrement, aucun
 droit d'auteur) : kora (harpe à 21 cordes, ostinato en boucle), balafon (xylophone de bois et son bourdonnement),
 djembé et shekere (calebasse) sur une mesure à 12/8, tama (tambour parlant) pour le battement et les transitions,
@@ -142,62 +146,103 @@ class Synth:
         return amp * self.lp(self.rng.normal(0, 1, m), 14) * np.sin(np.linspace(0, np.pi, m)) ** 2
 
 
-def compose(tl: Timeline, shot_starts: list[float], stamp_times: list[float]) -> tuple[np.ndarray, np.ndarray]:
-    """(musique, bruitages) mono 44,1 kHz sur toute la durée de la vidéo."""
+def _pan(x: np.ndarray, pan: float) -> np.ndarray:
+    """Mono -> stéréo à puissance constante ; pan de -1 (gauche) à 1 (droite)."""
+    a = (pan + 1) * np.pi / 4
+    return np.stack([x * np.cos(a), x * np.sin(a)], axis=1)
+
+
+def compose(tl: Timeline, shot_starts: list[float], stamp_times: list[float],
+            swooshes: list[float] | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """(musique stéréo [n, 2], bruitages mono) à 44,1 kHz sur toute la durée de la vidéo.
+
+    La palette d'instruments est celle de la région de l'épisode (palettes.py : `music.region`, ou devinée d'après le
+    texte) ; la tonalité et les figures changent d'un épisode à l'autre (episode_key). `swooshes` : instants des
+    transitions marquées (noir, flash) qui reçoivent un souffle ; None = à chaque changement de plan (Shorts)."""
+    from . import palettes
     global _root
     _root, shift = episode_key(tl.plan)
+    pal = palettes.get(palettes.infer_region(tl.plan))
+    ins = palettes.Instruments()
     sy = Synth()
     D = tl.dur; n = int(SR * D); t = np.arange(n) / SR
-    mus, sfx, gate = np.zeros(n), np.zeros(n), np.zeros(n)
+    mus, sfx, gate = np.zeros((n, 2)), np.zeros(n), np.zeros(n)
 
-    def put(b, t0, s):
-        i = int(t0 * SR); a = max(0, -i); j = min(n, i + len(s))
-        if j > max(0, i):
-            b[max(0, i):j] += s[a:a + j - max(0, i)]
+    def put(buf, t0, x, pan=None):
+        i = int(t0 * SR); a = max(0, -i); j = min(n, i + len(x))
+        if j <= max(0, i):
+            return
+        seg = x[a:a + j - max(0, i)]
+        if buf.ndim == 2:
+            seg = _pan(seg, 0.0 if pan is None else pan)
+        buf[max(0, i):j] += seg
 
+    def deg(scale, d, octave=0):
+        o, k = divmod(d, len(scale))
+        return _root + 12 * (octave + o) + scale[k]
+
+    def drum(ch, amp):
+        meth, kw = pal.drums[ch]
+        return getattr(ins, meth)(amp=amp, **kw)
+
+    lead, accomp, accent = getattr(ins, pal.lead), getattr(ins, pal.accomp), getattr(ins, pal.accent)
     M = tl.plan.get("music", {})
+    lo, hi = pal.pans["lead"]
     for si, sec in enumerate(M.get("sections", [["0", "fin", "mineur", 4.0, 1]])):
-        kora = KORAS[(si + shift) % len(KORAS)]
+        fig = pal.leads[(si + shift) % len(pal.leads)]
         a, b, mode, step = sec[:4]
         level = int(sec[4]) if len(sec) > 4 else 1
-        mode = ALIAS.get(mode, mode if mode in MODES else "mineur")
+        mode = ALIAS.get(mode, mode if mode in pal.scales else "mineur")
+        scale = pal.scales[mode]
         t0, t1 = tl.t(a), tl.t(b)
-        i0, i1 = int(t0 * SR), int(min(D, t1) * SR)
-        gate[i0:i1] = 1
-        bar = float(step) / 2; tick = bar / 12; k = 0; tt = t0
+        gate[int(t0 * SR):int(min(D, t1) * SR)] = 1
+        bar = float(step) / 2; tick = bar / pal.ticks; k = 0; tt = t0
         while tt < t1 - 0.2:
             cyc = k % 2
-            put(mus, tt, sy.bass(hz(note(mode, kora[cyc][0], -1)), bar + 0.6, 0.05, att=0.4))
-            for j in range(12):
+            first = next((d for d in fig[cyc] if d is not None), 0)
+            put(mus, tt, ins.bass(hz(deg(scale, first, -1)), bar + 0.6, 0.05, att=0.4), pal.pans["bass"])
+            for j in range(pal.ticks):
                 tj = tt + j * tick
                 if tj >= t1 - 0.15:
                     break
-                deg = kora[cyc][j]
-                put(mus, tj, sy.kora(hz(note(mode, deg, 1 if j % 3 else 0)), 0.05 if j % 3 else 0.065))
-                if level >= 1 and SHEKERE[j] == "x":
-                    put(mus, tj, sy.drum("x", 0.05 + 0.02 * (j % 3 == 0)))
-                if level >= 2 and DJEMBE[j] != ".":
-                    put(mus, tj, sy.drum(DJEMBE[j], 0.09))
-                if level >= 3 and BALAFON[cyc][j] is not None:
-                    put(mus, tj, sy.balafon(hz(note(mode, BALAFON[cyc][j], 1)), 0.05))
+                d = fig[cyc][j % len(fig[cyc])]
+                if d is not None:                       # pouce grave à gauche, index aigu à droite
+                    up = 1 if j % 3 else 0
+                    put(mus, tj, lead(hz(deg(scale, d, pal.octave + up)), 0.05 if up else 0.065),
+                        hi if up else lo)
+                for lv, pat in sorted(pal.perc.items()):
+                    if level >= lv and j < len(pat) and pat[j] != ".":
+                        amp = {0: 0.04, 1: 0.05, 2: 0.09}.get(lv, 0.06) + 0.015 * (j % 3 == 0)
+                        put(mus, tj, drum(pat[j], amp), (-0.25, 0.3, 0.0)[lv % 3])
+                if level >= 3:
+                    ad = pal.accomps[cyc][j % len(pal.accomps[cyc])]
+                    if ad is not None:
+                        put(mus, tj, accomp(hz(deg(scale, ad, 1)), 0.045), pal.pans["accomp"])
             if level >= 3 and cyc == 1:
-                put(mus, tt + 9 * tick, sy.tama(hz(55), 0.07, bend=0.5))
+                hit_t = tt + int(pal.ticks * 0.75) * tick
+                if pal.accent == "talking":
+                    put(mus, hit_t, ins.talking(hz(55), 0.07, bend=0.5), 0.1)
+                elif pal.accent == "frame_snare":
+                    put(mus, hit_t, ins.frame_snare(0.08), 0.1)
+                else:
+                    put(mus, hit_t, ins.skin(60, 0.09, 0.6, 0.3, 7), 0.1)
             tt += bar; k += 1
+    scale0 = pal.scales["mineur"]
     for a, b, per, midi in M.get("pulse", []):
         gate[int(tl.t(a) * SR):int(tl.t(b) * SR)] = 1
         for tb in np.arange(tl.t(a), tl.t(b), per):
-            put(mus, tb, sy.tama(hz(midi + 12), 0.1)); put(mus, tb + 0.22, sy.tama(hz(midi + 12), 0.055, dur=0.4))
+            put(mus, tb, ins.talking(hz(midi + 12), 0.1), 0.0); put(mus, tb + 0.22, ins.talking(hz(midi + 12), 0.055, dur=0.4), 0.0)
     for a, b in M.get("rise", []):
         t0, t1 = tl.t(a), tl.t(b); sp = max(0.5, t1 - t0)
         gate[int(t0 * SR):int(t1 * SR)] = 1
         m = max(6, int(sp * 6))
-        for k in range(m):                      # kora qui monte et s'accélère, shekere qui roule
+        for k in range(m):                      # la figure monte et s'accélère, les hochets roulent
             u = k / m; tk = t0 + sp * (1 - (1 - u) ** 1.6)
-            put(mus, tk, sy.kora(hz(note("mineur", k % 14, 1)), 0.03 + 0.04 * u, dur=1.2))
-            put(mus, tk, sy.drum("x", 0.03 + 0.06 * u))
+            put(mus, tk, lead(hz(deg(scale0, k % (2 * len(scale0)), 1)), 0.03 + 0.04 * u), lo + (hi - lo) * u)
+            put(mus, tk, ins.shaker(0.03 + 0.06 * u), -0.2)
     for a, b in M.get("drone", []):
         gate[int(tl.t(a) * SR):int(tl.t(b) * SR)] = 1
-        put(mus, tl.t(a), sy.bass(hz(_root - 24), tl.t(b) - tl.t(a), 0.09, att=2))
+        put(mus, tl.t(a), ins.bass(hz(_root - 24), tl.t(b) - tl.t(a), 0.09, att=2), 0.0)
     breaths = []
     for a, amp in M.get("hits", []):
         put(sfx, tl.t(a), sy.hit(32, 4.5, float(amp))); put(sfx, tl.t(a), sy.tama(hz(43), 0.4 * float(amp), dur=1.2))
@@ -206,7 +251,7 @@ def compose(tl: Timeline, shot_starts: list[float], stamp_times: list[float]) ->
     put(sfx, tl.vo_end - 0.1, sy.hit(36, 4, 0.8))
     for s0 in stamp_times:
         put(sfx, s0, sy.tama(hz(50), 0.45, dur=0.6, bend=0.6))
-    for s0 in shot_starts[1:]:
+    for s0 in (shot_starts[1:] if swooshes is None else swooshes):
         put(sfx, s0 - 0.35, sy.whoosh())
     # entrées et sorties de musique en fondu (1,2 s) : jamais de coupure sèche, et rien hors des sections
     k = int(1.2 * SR)
@@ -216,12 +261,36 @@ def compose(tl: Timeline, shot_starts: list[float], stamp_times: list[float]) ->
         env[max(0, a0):max(0, a1)] *= 0.0
         k2 = int(0.25 * SR)
         env = np.convolve(env, np.ones(k2) / k2, mode="same") if k2 else env
-    mus *= env * np.clip(t / 0.3, 0, 1) * np.clip((D - t) / 1.5, 0, 1)
-    return mus, sfx
+    env = env * np.clip(t / 0.3, 0, 1) * np.clip((D - t) / 1.5, 0, 1)
+    mus *= env[:, None]
+    return reverb(mus), sfx
 
 
-def build(episode: Path, tl: Timeline, shot_starts: list[float], stamp_times: list[float]) -> Path:
-    mus, sfx = compose(tl, shot_starts, stamp_times)
+def reverb(x: np.ndarray, rt60: float = 1.7, wet: float = 0.22, predelay: float = 0.018, seed: int = 9) -> np.ndarray:
+    """Acoustique d'une salle (bruit décorrélé à décroissance exponentielle, différent à gauche et à droite) : la
+    musique ne sonne plus « sortie d'un ordinateur ». Convolution par blocs (FFT)."""
+    rng = np.random.default_rng(seed)
+    m = int(rt60 * SR); tt = np.arange(m) / SR
+    decay = np.exp(-6.91 * tt / rt60)
+    ir = rng.normal(0, 1, (m, 2)) * decay[:, None]
+    for c in range(2):                                  # plus sombre en fin de queue (l'air absorbe les aigus)
+        ir[:, c] = np.convolve(ir[:, c], np.ones(6) / 6, mode="same")
+    ir = np.concatenate([np.zeros((int(predelay * SR), 2)), ir])
+    ir /= np.sqrt((ir ** 2).sum(axis=0, keepdims=True)) + 1e-12
+    n, L = len(x), len(ir)
+    B = 1 << 16; F = 1 << int(np.ceil(np.log2(B + L - 1)))
+    out = np.zeros((n + L, 2))
+    H = np.fft.rfft(ir, F, axis=0)
+    for i in range(0, n, B):
+        blk = x[i:i + B]
+        y = np.fft.irfft(np.fft.rfft(blk, F, axis=0) * H, F, axis=0)[: len(blk) + L - 1]
+        out[i:i + len(y)] += y
+    return x + wet * out[:n]
+
+
+def build(episode: Path, tl: Timeline, shot_starts: list[float], stamp_times: list[float],
+          swooshes: list[float] | None = None) -> Path:
+    mus, sfx = compose(tl, shot_starts, stamp_times, swooshes)
     D = tl.dur
 
     def norm(x, p): return x / max(1e-9, np.abs(x).max()) * p
@@ -229,7 +298,8 @@ def build(episode: Path, tl: Timeline, shot_starts: list[float], stamp_times: li
     work = episode / "build"; work.mkdir(exist_ok=True)
     for name, x in [("music", mus), ("sfx", sfx)]:
         with wave.open(str(work / f"{name}.wav"), "wb") as w:
-            w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x * 32767).astype(np.int16).tobytes())
+            w.setnchannels(2 if x.ndim == 2 else 1); w.setsampwidth(2); w.setframerate(SR)
+            w.writeframes((x * 32767).astype(np.int16).tobytes())
     mix = work / "mix.wav"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(episode / "voice" / "voice.wav"), "-i", str(work / "music.wav"),
                     "-i", str(work / "sfx.wav"), "-filter_complex",
