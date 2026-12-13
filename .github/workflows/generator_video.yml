@@ -32,9 +32,9 @@ on:
         type: boolean
         default: false
       frontieres_format:
-        description: "frontieres : short (Short vertical) ou long (épisode de 8 à ~40 min, 16:9, dans episodes/frontieres/longs/)"
+        description: "frontieres : short (Short vertical), long (épisode de 8 à ~40 min, 16:9, dans episodes/frontieres/longs/) ou shorts (seulement les 2 Shorts d'un épisode long déjà fait : frontieres_episode)"
         type: choice
-        options: [short, long]
+        options: [short, long, shorts]
         default: short
       bonhomme_upload:
         description: "finance : déposer sur Hugging Face pour le Publisher (décocher pour un essai)"
@@ -220,12 +220,13 @@ jobs:
       group: director-frontieres
       cancel-in-progress: false
     runs-on: ubuntu-26.04
-    timeout-minutes: ${{ (inputs.frontieres_auto && 'long' || inputs.frontieres_format || 'short') == 'long' && 355 || 150 }}   # long : jusqu'à ~5 h de rendu pour 40 min
+    timeout-minutes: ${{ (inputs.frontieres_auto && 'long' || (inputs.frontieres_format == 'shorts' && 'long') || inputs.frontieres_format || 'short') == 'long' && 355 || 150 }}   # long : jusqu'à ~5 h de rendu pour 40 min
     permissions:
       contents: write
       id-token: write
     env:
-      FORMAT: ${{ inputs.frontieres_auto && 'long' || inputs.frontieres_format || 'short' }}
+      FORMAT: ${{ inputs.frontieres_auto && 'long' || (inputs.frontieres_format == 'shorts' && 'long') || inputs.frontieres_format || 'short' }}
+      SHORTS_SEULS: ${{ inputs.frontieres_format == 'shorts' && 'true' || 'false' }}
       AUTO: ${{ inputs.frontieres_auto && 'true' || 'false' }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_FRONTIERES || secrets.GEMINI_API_KEY }}   # quota à part si GEMINI_API_KEY_FRONTIERES existe
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
@@ -266,6 +267,11 @@ jobs:
             [ -n "$R" ] && echo "Épisode de la semaine en cours : $R"
           fi
           echo "episode=$R" >> "$GITHUB_OUTPUT"
+          if [ "$SHORTS_SEULS" = true ]; then                # seulement les Shorts d'un épisode long déjà fait
+            [ -n "$R" ] && [ -f "$R/plan.json" ] || { echo "::error::frontieres_format=shorts demande frontieres_episode (un épisode long déjà fait)"; exit 1; }
+            echo "action=shorts" >> "$GITHUB_OUTPUT"; echo "director=false" >> "$GITHUB_OUTPUT"
+            echo "Shorts seulement de $R : la vidéo longue n'est ni refaite ni redéposée"; exit 0
+          fi
           # Reprise d'un épisode déjà écrit et sans PROBLEME.md : pas besoin du réalisateur, le workflow avance seul
           # (archives, voix, planche, rendu) ; avec PROBLEME.md, le réalisateur reprend la main.
           if [ -n "$R" ] && [ -f "$R/plan.json" ] && [ ! -f "$R/PROBLEME.md" ]; then
@@ -339,6 +345,7 @@ jobs:
           set +e; uv run python -m auracontent.channels.frontieres.cli "$E" voice; rc=$?; set -e
           if [ "$rc" = 75 ]; then echo "Voix à finir demain : pas de planche ni de rendu aujourd'hui."; exit 0; fi
           [ "$rc" = 0 ] || exit "$rc"
+          if [ "$SHORTS_SEULS" = true ]; then exit 0; fi   # pas de planche de la vidéo longue : seulement ses Shorts
           if ! uv run python -m auracontent.channels.frontieres.cli "$E" stills > "$RUNNER_TEMP/stills.log" 2>&1; then
             cat "$RUNNER_TEMP/stills.log"
             # la voix est complète mais le plan ne passe pas les règles : le réalisateur corrigera au prochain lancement
@@ -379,7 +386,7 @@ jobs:
             ouverte, fin, titre) et fais pareil ; note-le dans plan.json, champ "inspiration". Ne copie ni texte, ni titre,
             ni image : ton histoire, tes faits sourcés, tes archives Commons.
             ${{ github.event.inputs.topic != '' && format('Affaire imposée : « {0} ».', github.event.inputs.topic) || 'Choisis toi-même l''histoire (docs/frontieres.md, section 1), sans reprendre un sujet de episodes/frontieres/.' }}
-            ${{ (inputs.frontieres_auto && 'long' || inputs.frontieres_format || 'short') == 'long' && 'FORMAT LONG : les commandes fetch, voice et stills peuvent durer 10 à 40 min : lance-les au premier plan avec un délai long et ATTENDS leur fin (jamais en arrière-plan), puis continue. Ne termine jamais ta session avant le commit final. Ce n''est PAS un Short. Suis la section 12 de docs/frontieres.md (épisode en 16:9 de 8 à ~40 min : TU choisis la durée selon la matière, section 12, "format": "long", repères, musique seulement aux moments forts, pas de sous-titres incrustés). La section 0 (tendances) vaut pour les Shorts : ici, inspire-toi de la structure des documentaires d''histoire. Dans tout ce qui suit, « le short » veut dire cet épisode long.' || '' }}
+            ${{ (inputs.frontieres_auto && 'long' || (inputs.frontieres_format == 'shorts' && 'long') || inputs.frontieres_format || 'short') == 'long' && 'FORMAT LONG : les commandes fetch, voice et stills peuvent durer 10 à 40 min : lance-les au premier plan avec un délai long et ATTENDS leur fin (jamais en arrière-plan), puis continue. Ne termine jamais ta session avant le commit final. Ce n''est PAS un Short. Suis la section 12 de docs/frontieres.md (épisode en 16:9 de 8 à ~40 min : TU choisis la durée selon la matière, section 12, "format": "long", repères, musique seulement aux moments forts, pas de sous-titres incrustés). La section 0 (tendances) vaut pour les Shorts : ici, inspire-toi de la structure des documentaires d''histoire. Dans tout ce qui suit, « le short » veut dire cet épisode long.' || '' }}
 
             Crée le dossier ${{ steps.ep.outputs.base }}/${{ steps.ep.outputs.date }}-<slug court>/ et réalise le short :
             recherche et vérification des faits (WebSearch, WebFetch), plan.json complet (voix, archives Commons, plans,
@@ -453,12 +460,12 @@ jobs:
           fi
 
       - name: Rendu
-        if: ${{ steps.ep.outputs.action != 'rien' && steps.done.outputs.complete == 'true' }}
+        if: ${{ steps.ep.outputs.action != 'rien' && steps.done.outputs.complete == 'true' && steps.ep.outputs.action != 'shorts' }}
         run: uv run python -m auracontent.channels.frontieres.cli "${{ steps.done.outputs.dir }}" render
 
       # Première voix Gemini réussie : 10 s d'Orus gardées pour que le secours Chatterbox clone la même voix
       - name: Garder la voix de référence du secours
-        if: ${{ steps.ep.outputs.action != 'rien' && steps.done.outputs.complete == 'true' }}
+        if: ${{ steps.ep.outputs.action != 'rien' && steps.done.outputs.complete == 'true' && steps.ep.outputs.action != 'shorts' }}
         continue-on-error: true
         run: |
           R=assets/frontieres/voix/orus_reference.wav
@@ -468,19 +475,19 @@ jobs:
           git add "$R" && git commit -m "chore(frontieres): voix de référence du secours (extrait d'Orus)" && git pull --rebase && git push
 
       - name: Contrôler le relief (Depth Anything)
-        if: ${{ steps.ep.outputs.action != 'rien' && steps.done.outputs.complete == 'true' }}
+        if: ${{ steps.ep.outputs.action != 'rien' && steps.done.outputs.complete == 'true' && steps.ep.outputs.action != 'shorts' }}
         continue-on-error: true
         run: uv run python scripts/relief_check.py "${{ steps.done.outputs.dir }}"
 
       - name: Vérifier le niveau sonore
-        if: ${{ steps.ep.outputs.action != 'rien' && steps.done.outputs.complete == 'true' }}
+        if: ${{ steps.ep.outputs.action != 'rien' && steps.done.outputs.complete == 'true' && steps.ep.outputs.action != 'shorts' }}
         run: |
           V=$(ls "${{ steps.done.outputs.dir }}"/out/*.mp4 | head -n 1)
           ffmpeg -i "$V" -af ebur128 -f null - 2>&1 | grep -A1 "Integrated" | tail -n 1
 
       # Dépôt sauf essai manuel (case frontieres_upload décochée) ; le cron et `trigger-videos` déposent toujours
       - name: Déposer sur Hugging Face
-        if: ${{ steps.ep.outputs.action != 'rien' && (github.event_name != 'workflow_dispatch' || inputs.frontieres_upload != false) && steps.done.outputs.complete == 'true' }}
+        if: ${{ steps.ep.outputs.action != 'rien' && (github.event_name != 'workflow_dispatch' || inputs.frontieres_upload != false) && steps.done.outputs.complete == 'true' && steps.ep.outputs.action != 'shorts' }}
         run: |
           E="${{ steps.done.outputs.dir }}"
           uv run python -m auracontent.channels.frontieres.cli "$E" upload --channel frontieres
@@ -512,7 +519,7 @@ jobs:
 
       # Aperçu animé du README : quelques secondes de la vraie vidéo, remplacé à chaque dépôt (scripts/apercu_gif.py)
       - name: Aperçu du README
-        if: ${{ steps.ep.outputs.action != 'rien' && (github.event_name != 'workflow_dispatch' || inputs.frontieres_upload != false) && steps.done.outputs.complete == 'true' }}
+        if: ${{ steps.ep.outputs.action != 'rien' && (github.event_name != 'workflow_dispatch' || inputs.frontieres_upload != false) && steps.done.outputs.complete == 'true' && steps.ep.outputs.action != 'shorts' }}
         continue-on-error: true
         run: |
           V=$(ls "${{ steps.done.outputs.dir }}"/out/*.mp4 | head -n 1)

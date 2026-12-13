@@ -2509,5 +2509,25 @@
     0.6
    ]
   ]
- }
+ },
+ "shorts": [
+  {
+   "de": "L0",
+   "a": "L5",
+   "accroche": [
+    "CE ROI BRÛLE",
+    "SON PROPRE PALAIS"
+   ],
+   "titre": "Pourquoi ce roi a brûlé son propre palais ?"
+  },
+  {
+   "de": "L65",
+   "a": "L74",
+   "accroche": [
+    "129 ANS À PARIS",
+    "LES TRÉSORS DU DAHOMEY RENTRENT"
+   ],
+   "titre": "129 ans à Paris : les trésors du Dahomey rentrent au Bénin"
+  }
+ ]
 }
