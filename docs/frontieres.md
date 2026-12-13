@@ -365,6 +365,16 @@ l'exposé se raconte sur la voix seule et le souffle de pièce. Pas plus de la m
 **Sorties** (artefact du workflow) : `out/<slug>.mp4` (1920 x 1080), `out/<slug>.srt`, `out/chapitres.txt`,
 `stills.jpg`.
 
+### Le rythme : un épisode par semaine
+
+- **Jeudi 10 h 17** (Paris) : le cron de `generator_video.yml` lance le réalisateur en format long. L'épisode est
+  écrit, monté et déposé sur Hugging Face avec son titre complet et sa description YouTube
+  (`description.py` : accroche, chapitres, sources, crédits des archives regroupés par auteur).
+- **Dimanche 17 h 07** : `publisher.yml` le publie sur YouTube (catégorie Éducation, voix déclarée « contenu
+  synthétique »). Une vidéo de plus de 4 jours n'est jamais publiée : si le jeudi a échoué, rien ne part.
+- Entre les deux, l'épisode peut être regardé (artifact du run) ; s'il ne va pas, supprimer la vidéo de la semaine
+  sur Hugging Face (`frontieres/`) empêche la publication.
+
 ## 13. Deux vidéos ne se ressemblent jamais
 
 Une chaîne dont toutes les vidéos ont la même forme lasse vite. Pour chaque épisode (Short ou long) :

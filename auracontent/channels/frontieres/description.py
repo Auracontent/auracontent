@@ -1,0 +1,81 @@
+"""Description YouTube d'un épisode (format long surtout) : accroche, chapitres, sources, crédits des archives.
+
+Même forme que la description validée à la main pour Béhanzin le 13/12 : courte (YouTube refusait la version longue
+avec toutes les adresses), chapitres en tête de ligne (0:00 …) que YouTube reconnaît seul, crédits Creative Commons
+regroupés par auteur (chaque auteur et chaque licence cités, comme l'exigent CC BY et CC BY-SA).
+"""
+from __future__ import annotations
+
+import json
+import re
+import urllib.parse
+from collections import defaultdict
+from pathlib import Path
+
+MAX_CHARS = 4500
+SIGNATURE = "Avant les Frontières : l'histoire de l'Afrique, un roi, un objet, un royaume."
+
+
+def _source_name(s: str) -> str | None:
+    m = re.match(r"https?://(\S+)", s.strip())
+    if not m:
+        return None
+    url = "https://" + m.group(1)
+    host = urllib.parse.urlparse(url).netloc.removeprefix("www.")
+    path = urllib.parse.unquote(urllib.parse.urlparse(url).path)
+    if "wikipedia" in host or host.endswith("wikipedia.com"):
+        return "Wikipédia (" + path.rsplit("/", 1)[-1].replace("_", " ") + ")"
+    if "commons.wikimedia" in host:
+        return None                                    # une archive, déjà dans les crédits
+    return host
+
+
+def sources_line(plan: dict) -> str:
+    names = []
+    for s in plan.get("sources", []):
+        n = _source_name(s)
+        if n and n not in names:
+            names.append(n)
+    wiki = [n[len("Wikipédia ("):-1] for n in names if n.startswith("Wikipédia (")]
+    other = [n for n in names if not n.startswith("Wikipédia (")]
+    parts = ([f"Wikipédia ({', '.join(wiki)})"] if wiki else []) + other
+    return "Sources : " + ", ".join(parts) + "." if parts else ""
+
+
+def _author(a: str | None) -> str:
+    a = re.sub(r"(?i)anonymous\s*unknown author|unknown author|auteur inconnu", "", a or "").strip(" ,;")
+    return a or "auteur inconnu"
+
+
+def credits_line(credits: dict) -> str:
+    free = 0
+    by_author: dict[str, set] = defaultdict(set)
+    for c in credits.values():
+        lic = (c.get("license") or "").strip()
+        if re.search(r"(?i)public domain|domaine public|cc0|^pd|no known restrictions|met open access", lic):
+            free += 1
+            continue
+        by_author[_author(c.get("author"))].add(re.sub(r"(?i)\bigo\b", "IGO", lic))
+    parts = [f"{a} ({', '.join(sorted(ls))})" for a, ls in sorted(by_author.items(), key=lambda x: x[0].lower())]
+    head = f"Images : Wikimedia Commons, The Met, Library of Congress. {free} archives du domaine public ou CC0."
+    return head + (" Sous licence Creative Commons : " + ", ".join(parts) + "." if parts else "")
+
+
+def chapters(episode: Path) -> list[str]:
+    f = episode / "out" / "chapitres.txt"
+    return [ln for ln in f.read_text(encoding="utf-8").splitlines() if ln.strip()] if f.exists() else []
+
+
+def build(episode: Path, extra_hashtags: str = "") -> str:
+    plan = json.loads((episode / "plan.json").read_text(encoding="utf-8"))
+    cred_f = episode / "img" / "credits.json"
+    credits = json.loads(cred_f.read_text(encoding="utf-8")) if cred_f.exists() else {}
+    caption = plan.get("caption") or plan.get("title", "")
+    tags = " ".join(dict.fromkeys(re.findall(r"#\w+", caption) + re.findall(r"#\w+", extra_hashtags)))
+    hook = re.sub(r"\s*#\w+", "", caption).strip()
+    blocks = [hook, "\n".join(chapters(episode)), sources_line(plan), credits_line(credits), SIGNATURE, tags]
+    text = "\n\n".join(b for b in blocks if b)
+    if len(text) > MAX_CHARS:                       # trop long : les sources détaillées sautent, jamais les crédits
+        blocks[2] = "Sources : voir les références citées dans la vidéo."
+        text = "\n\n".join(b for b in blocks if b)
+    return text

@@ -40,6 +40,17 @@ def _fetch_caption(caption_url: str, fallback: str) -> str:
     return fallback
 
 
+def _fetch_title(title_url: str, fallback: str) -> str:
+    """Titre complet déposé à côté de la vidéo (`.title`) ; sinon celui tiré du nom de fichier (coupé, sans ponctuation)."""
+    try:
+        r = requests.get(title_url, timeout=15)
+        if r.status_code == 200 and r.text.strip():
+            return r.text.strip()[:100]
+    except requests.RequestException:
+        pass
+    return fallback
+
+
 def publish_channel(channel: str) -> bool:
     if not channel_enabled(channel):
         print(f"⏭️ {channel} : désactivée (`enabled: false` dans config/channels/{channel}.yaml), rien n'est publié.")
@@ -50,12 +61,13 @@ def publish_channel(channel: str) -> bool:
         return True
 
     print(f"\n📣 Publication de la chaîne : {channel.upper()}")
-    video = get_latest_video(cfg["hf_repo"], cfg.get("hf_folder", channel))
+    video = get_latest_video(cfg["hf_repo"], cfg.get("hf_folder", channel), max_age_days=int(cfg.get("age_max_jours", 0)))
     check_audio_loudness(video.url, report_path=f"loudness_report_{channel}.txt")
 
     api_key = _require_env(cfg["zernio_key_env"])
     platforms = [(p["platform"], _require_env(p["account_env"])) for p in cfg["platforms"]]
-    caption = _fetch_caption(video.caption_url, f"{video.title} {cfg.get('fallback_hashtags', '')}".strip())
+    title = _fetch_title(video.title_url, video.title)
+    caption = _fetch_caption(video.caption_url, f"{title} {cfg.get('fallback_hashtags', '')}".strip())
     # légende générée avant le changement de nom : on retire l'ancien hashtag au moment de publier
     caption = apply_hashtag_rules(apply_caption_footer(caption, cfg.get("caption_footer")),
                                   cfg.get("brand_hashtag"), cfg.get("banned_hashtags", ()))
@@ -68,11 +80,11 @@ def publish_channel(channel: str) -> bool:
         if i:
             print(f"⏳ Pause de {delay}s...")
             time.sleep(delay)
-        ok = publish_to_platform(platform, account_id, video.url, video.title, caption, api_key,
-                                 first_comment=first_comment)
+        ok = publish_to_platform(platform, account_id, video.url, title, caption, api_key,
+                                 first_comment=first_comment, youtube=cfg.get("youtube"))
         if not ok and platform == "tiktok":
             time.sleep(10)
-            ok = publish_to_platform(platform, account_id, video.url, video.title, caption, api_key, draft=True)
+            ok = publish_to_platform(platform, account_id, video.url, title, caption, api_key, draft=True)
         all_ok &= ok
 
     print(f"\n🏁 {channel} : publication terminée.")
