@@ -142,3 +142,13 @@ def test_episode_de_10_minutes_en_2_requetes():
     plan = _plan(words_per_line=20, n_lines=78, chapters=9)          # ~1 560 mots, comme le pilote d'Abomey
     parts = voice.blocks(plan, [ln["text"] for ln in plan["lines"]])
     assert len(parts) <= 2
+
+
+def test_sous_titres_sans_mot_orphelin():
+    """Une phrase longue est coupée en morceaux équilibrés : jamais un mot seul affiché une fraction de seconde."""
+    class TL:
+        lines = [(0.0, 8.5, "Abomey, novembre 1892. Dans la nuit, le roi Béhanzin fait mettre le feu à son propre palais."),
+                 (9.0, 15.0, "Les Fon le fondent vers 1600, sur le plateau d'Abomey, dans le sud de l'actuel Bénin.")]
+    cues = cli.subtitle_cues(TL())
+    assert all(b - a >= 1.5 and len(t.split()) >= 3 for a, b, t in cues)
+    assert " ".join(t for _, _, t in cues[:-1]).startswith("Abomey, novembre 1892.")
