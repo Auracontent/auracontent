@@ -10,7 +10,7 @@ import requests
 ZERNIO_POSTS_URL = "https://zernio.com/api/v1/posts"
 
 
-def _platform_data(platform: str, title: str, first_comment: str | None) -> dict:
+def _platform_data(platform: str, title: str, first_comment: str | None, extra: dict | None = None) -> dict:
     """Champs propres à la plateforme, dans `platforms[].platformSpecificData` (format documenté par Zernio).
 
     YouTube : sans `title` ici, Zernio prend la 1re ligne de la légende comme titre (d'où des titres qui
@@ -20,6 +20,7 @@ def _platform_data(platform: str, title: str, first_comment: str | None) -> dict
     data = {"title": (title or "").strip()[:100]}
     if first_comment and first_comment.strip():
         data["firstComment"] = first_comment.strip()[:10000]
+    data.update(extra or {})   # section `publish.youtube` du YAML : categoryId, containsSyntheticMedia…
     return {"platformSpecificData": data}
 
 
@@ -51,13 +52,14 @@ def publish_to_platform(
     api_key: str,
     draft: bool = False,
     first_comment: str | None = None,
+    youtube: dict | None = None,
 ) -> bool:
     """Publie une vidéo (par URL) sur une plateforme. True si publiée ou doublon."""
     print(f"\n🚀 Publication sur {platform.upper()}{' (brouillon)' if draft else ''}...")
     payload = {
         "content": caption,
         "mediaItems": [{"type": "video", "url": video_url}],
-        "platforms": [{"platform": platform, "accountId": account_id, **_platform_data(platform, title, first_comment)}],
+        "platforms": [{"platform": platform, "accountId": account_id, **_platform_data(platform, title, first_comment, youtube)}],
         "publishNow": True,
         **_platform_settings(platform, title, draft),
     }

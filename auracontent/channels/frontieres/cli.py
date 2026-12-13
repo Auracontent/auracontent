@@ -215,9 +215,14 @@ def upload(episode: Path, channel: str) -> str:
     if not videos:
         raise RuntimeError("aucune vidéo dans out/ : lancer render d'abord")
     cfg = load_channel_config(channel).get("publish", {})
-    caption = plan.get("caption") or f"{plan.get('title', '')} {cfg.get('fallback_hashtags', '')}".strip()
+    if plan.get("format") == "long":                 # description YouTube complète : chapitres, sources, crédits
+        from . import description
+        caption = description.build(episode, cfg.get("fallback_hashtags", ""))
+    else:
+        caption = plan.get("caption") or f"{plan.get('title', '')} {cfg.get('fallback_hashtags', '')}".strip()
     caption = apply_hashtag_rules(caption, cfg.get("brand_hashtag"), cfg.get("banned_hashtags", ()))
-    return upload_video(str(videos[-1]), plan.get("title") or episode.name, cfg["hf_repo"], cfg.get("hf_folder", channel), caption)
+    title = plan.get("title") or episode.name
+    return upload_video(str(videos[-1]), title, cfg["hf_repo"], cfg.get("hf_folder", channel), caption, title=title)
 
 
 def main(argv=None) -> int:

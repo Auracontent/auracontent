@@ -33,6 +33,10 @@ class StoredVideo:
         return filename.removesuffix(".mp4")[TIMESTAMP_LENGTH:].replace("_", " ")
 
     @property
+    def title_url(self) -> str:
+        return self.url.removesuffix(".mp4") + ".title"
+
+    @property
     def date(self) -> str:
         return self.path_in_repo.rsplit("/", 1)[-1][:8]
 
@@ -47,6 +51,7 @@ def upload_video(
     repo_id: str,
     folder: str,
     caption: str | None = None,
+    title: str | None = None,
 ) -> str:
     """Envoie la vidéo (et sa légende) sur le dataset. Retourne le chemin dans le dépôt."""
     token = os.getenv("HF_TOKEN")
@@ -62,6 +67,9 @@ def upload_video(
 
     _upload_with_retry(api, video_path, path_in_repo, repo_id, f"Add generated short: {safe_topic}")
     print(f"✅ Vidéo uploadée sur Hugging Face : {repo_id}/{path_in_repo}")
+    if title:   # titre complet (le nom de fichier est coupé à 50 caractères, sans ponctuation)
+        _upload_with_retry(api, title.strip().encode("utf-8"), path_in_repo.removesuffix(".mp4") + ".title",
+                           repo_id, f"Add title for: {safe_topic}")
     if caption:
         caption_path = path_in_repo.removesuffix(".mp4") + ".txt"
         _upload_with_retry(api, caption.encode("utf-8"), caption_path, repo_id, f"Add caption for: {safe_topic}")
@@ -90,8 +98,9 @@ def _upload_with_retry(api: HfApi, content, path_in_repo: str, repo_id: str, mes
             raise
 
 
-def get_latest_video(repo_id: str, folder: str, require_today: bool = True) -> StoredVideo:
-    """Dernière vidéo du dossier. Refuse une vidéo qui n'est pas du jour (générateur en échec)."""
+def get_latest_video(repo_id: str, folder: str, require_today: bool = True, max_age_days: int = 0) -> StoredVideo:
+    """Dernière vidéo du dossier. Refuse une vidéo trop ancienne (générateur en échec) : du jour par défaut, ou d'au
+    plus `max_age_days` jours (chaîne hebdomadaire : générée le jeudi, publiée le dimanche)."""
     api = HfApi(token=os.getenv("HF_TOKEN"))
     files = api.list_repo_files(repo_id=repo_id, repo_type="dataset")
     videos = sorted(f for f in files if f.startswith(f"{folder}/") and f.endswith(".mp4"))
@@ -105,10 +114,12 @@ def get_latest_video(repo_id: str, folder: str, require_today: bool = True) -> S
         caption_url=_direct_url(repo_id, latest.removesuffix(".mp4") + ".txt"),
     )
 
-    today = datetime.now(timezone.utc).strftime("%Y%m%d")
-    if require_today and video.date != today:
+    now = datetime.now(timezone.utc)
+    today = now.strftime("%Y%m%d")
+    age = (now.date() - datetime.strptime(video.date, "%Y%m%d").date()).days
+    if require_today and age > max_age_days:
         raise RuntimeError(
-            f"🛑 La dernière vidéo date du {video.date}, nous sommes le {today}. "
+            f"🛑 La dernière vidéo date du {video.date}, nous sommes le {today} (au plus {max_age_days} jour(s) d'écart). "
             "Le générateur a probablement échoué : publication annulée."
         )
     print(f"🎯 Vidéo du jour : {latest}")
