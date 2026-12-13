@@ -145,22 +145,40 @@ def _ts(x: float, srt: bool = True) -> str:
 
 
 def subtitle_cues(tl, max_chars: int = 84) -> list[tuple[float, float, str]]:
-    """Sous-titres pour YouTube (fichier .srt, pas incrustés) : une phrase par sous-titre, coupée en deux ou plus
-    si elle dépasse ~2 lignes, le temps partagé au prorata des caractères."""
+    """Sous-titres pour YouTube (fichier .srt, pas incrustés) : une phrase par sous-titre ; une phrase trop longue
+    (plus de ~2 lignes) est coupée en morceaux ÉQUILIBRÉS, de préférence après une ponctuation, jamais en laissant
+    un mot seul affiché une fraction de seconde (« palais. » 0,3 s sur le pilote du 12/12). Le temps est partagé au
+    prorata des caractères."""
+    import math
     cues = []
     for a, b, text in tl.lines:
-        words, chunks, cur = text.split(), [], ""
-        for w in words:
-            if cur and len(cur) + 1 + len(w) > max_chars:
-                chunks.append(cur); cur = w
-            else:
-                cur = f"{cur} {w}".strip()
-        chunks.append(cur)
+        words = text.split()
+        n = max(1, math.ceil(len(text) / max_chars))
+        chunks = [text] if n == 1 else _balanced(words, n)
         total = sum(len(c) for c in chunks) or 1; t0 = a
         for c in chunks:
             t1 = t0 + (b - a) * len(c) / total
             cues.append((t0, t1, c)); t0 = t1
     return cues
+
+
+def _balanced(words: list[str], n: int) -> list[str]:
+    """Coupe une phrase en n morceaux de longueurs proches ; une coupure après une virgule, un point ou deux-points
+    est préférée si elle ne déséquilibre pas trop."""
+    target = len(" ".join(words)) / n
+    chunks, cur = [], []
+    for i, w in enumerate(words):
+        cur.append(w)
+        left = n - len(chunks) - 1
+        if left == 0 or i == len(words) - 1:
+            continue
+        cl = len(" ".join(cur))
+        nxt = len(" ".join(cur + [words[i + 1]]))
+        punct = w[-1] in ",;:.!?»"
+        if (punct and cl >= 0.7 * target) or (abs(cl - target) <= abs(nxt - target) and cl >= 0.5 * target):
+            chunks.append(" ".join(cur)); cur = []
+    chunks.append(" ".join(cur))
+    return chunks
 
 
 def write_subtitles(tl, path: Path) -> Path:
