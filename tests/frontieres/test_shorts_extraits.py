@@ -106,3 +106,13 @@ def test_file_vide_rien_a_publier_sans_erreur(monkeypatch):
     monkeypatch.setattr(hf_storage, "HfApi", lambda token=None: _Api([]))
     monkeypatch.setattr(publish, "check_audio_loudness", lambda *a, **k: (_ for _ in ()).throw(AssertionError("rien à vérifier")))
     assert publish.publish_channel("frontieres_shorts") is True
+
+
+def test_behanzin_a_ses_deux_shorts_et_mode_shorts_seuls():
+    import yaml
+    plan = json.loads((BEHANZIN / "plan.json").read_text())
+    assert shorts.problems(plan, timeline.load(BEHANZIN)) == []                     # 2 passages valides
+    wf = yaml.safe_load((ROOT / ".github/workflows/generator_video.yml").read_text())
+    assert "shorts" in wf[True]["workflow_dispatch"]["inputs"]["frontieres_format"]["options"]
+    rendu = next(s for s in wf["jobs"]["frontieres"]["steps"] if s.get("name") == "Rendu")
+    assert "action != 'shorts'" in rendu["if"]                                       # la vidéo longue n'est pas refaite
