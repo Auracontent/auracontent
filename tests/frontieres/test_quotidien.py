@@ -78,3 +78,23 @@ def test_duree_meritee_par_la_matiere(words, archives, ok):
     errors, _ = lint.check({"format": "long", "title": "Un titre", "lines": lines}, shots)
     bad = [e for e in errors if e.startswith(("[densite]", "[longueur]"))]
     assert (not bad) == ok, bad
+
+
+
+def test_reprise_manuelle_lit_l_entree_du_lancement():
+    """13/12 : le programme du jour lisait sa propre sortie au lieu de frontieres_episode (reprise manuelle impossible)."""
+    wf = yaml.safe_load((ROOT / ".github/workflows/generator_video.yml").read_text())
+    steps = {s.get("name"): s for s in wf["jobs"]["frontieres"]["steps"]}
+    assert steps["Dossier de l'épisode"]["env"]["REDO"] == "${{ inputs.frontieres_episode }}"
+    assert steps["Retrouver l'épisode réalisé"]["env"]["REDO"] == "${{ steps.ep.outputs.episode }}"
+
+
+def test_mode_shorts_seuls(tmp_path):
+    base = tmp_path / "episodes/frontieres/longs"; d = base / "2026-12-12-behanzin"; d.mkdir(parents=True)
+    (d / "plan.json").write_text("{}")
+    out = tmp_path / "out.txt"; out.write_text("")
+    env = dict(os.environ, FORMAT="long", GEMINI_API_KEY="k", AUTO="false", SHORTS_SEULS="true",
+               REDO="episodes/frontieres/longs/2026-12-12-behanzin", GITHUB_OUTPUT=str(out), RUNNER_TEMP=str(tmp_path))
+    subprocess.run(["bash", "-e", "-c", _programme_script()], cwd=tmp_path, env=env, check=True, capture_output=True)
+    o = dict(line.split("=", 1) for line in out.read_text().splitlines() if "=" in line)
+    assert o["action"] == "shorts" and o["episode"].endswith("2026-12-12-behanzin")
