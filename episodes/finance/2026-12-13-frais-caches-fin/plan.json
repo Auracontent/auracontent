@@ -1,0 +1,317 @@
+{
+ "slug": "frais-caches-fin",
+ "format": "vertical",
+ "theme": "blanc",
+ "sous_titres": true,
+ "suite_de": "2026-12-12-prix-barre-ancrage",
+ "title": "Pourquoi les frais arrivent à la fin de ta commande",
+ "caption": "Les frais cachés arrivent à la fin pour une raison : quand tu y es, tu paies. #finance #argent #psychologie #fraiscaches #lefricenclair",
+ "mood": "calme",
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/nGXRFhvTx4Q",
+   "vues": 450000,
+   "reprend": "1re image = un objet d'argent concret, visage/yeux qui réagissent, paradoxe en titre, ~54 s ; transcriptions indisponibles (YouTube les refuse), jugé sur titres et miniatures"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/SxsXZ5nTI1c",
+   "vues": 390000,
+   "reprend": "sous-titres mot à mot gros au centre de l'image et adresse directe « ta/ton » ; 62 s, je reste plus court (~50 s) pour une fin qui tient la promesse"
+  }
+ ],
+ "sources": {
+  "blake": {
+   "name": "Blake, Moshary, Sweeney & Tadelis (2021), « Price Salience and Product Choice », Marketing Science 40(4), 619-636 : expérience StubHub, frais montrés seulement à la fin = environ 21 % de dépenses en plus et 14 % d'achats en plus (chiffres du résumé UC Berkeley / Phys.org)",
+   "url": "https://phys.org/news/2021-02-massive-ticket-sellers-last-second-fees.html"
+  },
+  "sp": {
+   "name": "Service-public.gouv.fr, « Affichage des prix : règles à respecter » : frais supplémentaires connus à l'avance à annoncer au client",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34344"
+  }
+ },
+ "voice": {
+  "engine": "gemini",
+  "name": "Achird",
+  "pause": 0.2,
+  "tempo": 1.03,
+  "style": "Casual, warm, slightly indignant but amused French voice, like a big brother venting about checkout fees over coffee. Natural conversational rhythm, not a radio announcer: relaxed, a smile in the voice, a bit faster on the list of fees, a tiny pause before the twist, then land the numbers clearly."
+ },
+ "lines": [
+  {
+   "text": "Le prix affiché n'est jamais le prix que tu paies."
+  },
+  {
+   "text": "Imagine un billet de concert à 60 €.",
+   "say": "Imagine un billet de concert à soixante euros.",
+   "exemple": true,
+   "direction": "Setting the scene, upbeat."
+  },
+  {
+   "text": "Tu cliques. Tu remplis tes infos. Tu valides presque."
+  },
+  {
+   "text": "Et là : frais de service, frais de dossier, frais de livraison.",
+   "direction": "Quick list, getting annoyed."
+  },
+  {
+   "text": "Ton billet à 60 € coûte soudain 78 €.",
+   "say": "Ton billet à soixante euros coûte soudain soixante-dix-huit euros.",
+   "exemple": true
+  },
+  {
+   "text": "Tu fermes la page ? Non. Tu paies."
+  },
+  {
+   "text": "Parce que t'as déjà passé du temps dessus."
+  },
+  {
+   "text": "Ça s'appelle le prix en cascade."
+  },
+  {
+   "text": "Une étude sur une grosse billetterie en ligne : une moitié voyait les frais dès le début, l'autre à la fin."
+  },
+  {
+   "text": "Ceux qui les découvraient à la fin ont dépensé environ 21 % de plus.",
+   "say": "Ceux qui les découvraient à la fin ont dépensé environ vingt et un pour cent de plus.",
+   "source": "blake"
+  },
+  {
+   "text": "Et ils achetaient 14 % plus souvent.",
+   "say": "Et ils achetaient quatorze pour cent plus souvent.",
+   "source": "blake",
+   "direction": "Slower, a bit amazed."
+  },
+  {
+   "text": "Tu ne paies pas plus parce que t'es naïf.",
+   "direction": "Matter-of-fact."
+  },
+  {
+   "text": "Tu paies plus parce que t'es déjà engagé.",
+   "direction": "Dry, a hint of irony."
+  },
+  {
+   "text": "Les frais connus d'avance, le vendeur doit te les annoncer avant."
+  },
+  {
+   "text": "L'astuce : avant de remplir quoi que ce soit, cherche le prix final."
+  },
+  {
+   "text": "La suite : pourquoi une case déjà cochée décide à ta place."
+  }
+ ],
+ "scenes": [
+  {
+   "type": "objets",
+   "from": 0,
+   "items": [
+    {"objet": "ordi", "at": 0, "pos": [600, 290], "taille": 380, "prix": "60 €", "yeux": "choc"}
+   ],
+   "fleches": {"at": "w:jamais@L0", "n": 3, "pos": [880, 470], "hauteur": 300},
+   "bonhomme": {
+    "expr": "choc",
+    "arms": "tete",
+    "taille": 0.62,
+    "reactions": [{"at": "w:jamais@L0", "expr": "stresse", "hop": true}]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L1",
+   "items": [
+    {"objet": "billets", "at": "w:billet@L1", "pos": [600, 300], "taille": 330, "prix": "60 €", "yeux": "content"}
+   ],
+   "persos": [
+    {"perso": "vendeuse", "at": "w:concert@L1", "pos": [180, 560], "taille": 0.5, "expr": "content", "arms": "montre", "bulle": "60 €, une affaire !", "bulle_at": "w:60@L1"}
+   ],
+   "bonhomme": {"cache": true}
+  },
+  {
+   "type": "objets",
+   "from": "L2",
+   "items": [
+    {"objet": "telephone", "at": "L2", "pos": [620, 290], "taille": 340, "label": "je valide...", "yeux": "content"}
+   ],
+   "bonhomme": {
+    "expr": "content",
+    "arms": "pouce",
+    "taille": 0.6,
+    "reactions": [{"at": "w:valides@L2", "expr": "pense", "arms": "menton"}]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L3",
+   "items": [
+    {"objet": "factures", "at": "w:service@L3", "pos": [340, 330], "taille": 200, "prix": true, "yeux": "mechant"},
+    {"objet": "factures", "at": "w:dossier@L3", "pos": [620, 300], "taille": 200, "prix": true, "yeux": "mechant"},
+    {"objet": "factures", "at": "w:livraison@L3", "pos": [880, 330], "taille": 200, "prix": true, "yeux": "mechant"}
+   ],
+   "bonhomme": {
+    "expr": "choc",
+    "arms": "tete",
+    "taille": 0.55,
+    "reactions": [{"at": "w:dossier@L3", "expr": "stresse", "hop": true}]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L4",
+   "chiffre": "78 €",
+   "chiffre_at": "w:soudain@L4",
+   "chiffre_pos": [560, 70],
+   "items": [
+    {"objet": "billets", "at": "L4", "pos": [450, 350], "taille": 260, "prix": "60 €", "yeux": "triste"}
+   ],
+   "fleches": {"at": "w:soudain@L4", "n": 3, "pos": [850, 470], "hauteur": 300},
+   "bonhomme": {
+    "expr": "stresse",
+    "arms": "tete",
+    "taille": 0.55,
+    "reactions": [{"at": "w:soudain@L4", "expr": "choc", "hop": true}]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L5",
+   "items": [
+    {"objet": "ordi", "at": "L5", "pos": [640, 300], "taille": 340, "label": "fermer la page ?", "yeux": "triste"}
+   ],
+   "persos": [
+    {"perso": "banquier", "at": "w:paies@L5", "pos": [180, 560], "taille": 0.5, "expr": "malin", "arms": "hanches", "bulle": "paie, paie !", "bulle_at": "w:paies@L5"}
+   ],
+   "bonhomme": {"cache": true}
+  },
+  {
+   "type": "objets",
+   "from": "L6",
+   "items": [
+    {"objet": "calendrier", "at": "w:temps@L6", "pos": [640, 270], "taille": 300}
+   ],
+   "persos": [
+    {"perso": "etudiant", "at": "L6", "pos": [180, 560], "taille": 0.5, "expr": "triste", "arms": "bas", "reactions": [{"at": "w:temps@L6", "expr": "stresse", "arms": "tete"}]}
+   ],
+   "bonhomme": {"cache": true}
+  },
+  {
+   "type": "objets",
+   "from": "L7",
+   "items": [
+    {"objet": "tableau", "at": "L7", "pos": [660, 280], "taille": 560, "texte": "PRIX EN CASCADE", "texte_at": "w:cascade@L7"}
+   ],
+   "bonhomme": {
+    "expr": "malin",
+    "arms": "montre",
+    "taille": 0.6,
+    "reactions": [{"at": "w:cascade@L7", "expr": "pense", "arms": "menton"}]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L8",
+   "items": [
+    {"objet": "graphique", "at": "L8", "pos": [640, 290], "taille": 340, "label": "frais au début / à la fin", "yeux": "neutre"}
+   ],
+   "persos": [
+    {"perso": "narrateur", "at": "w:étude@L8", "pos": [180, 560], "taille": 0.5, "expr": "pense", "arms": "montre"}
+   ],
+   "bonhomme": {"cache": true}
+  },
+  {
+   "type": "objets",
+   "from": "L9",
+   "chiffre": "+21 %",
+   "chiffre_at": "w:21@L9",
+   "chiffre_pos": [560, 70],
+   "items": [
+    {"objet": "billets", "at": "L9", "pos": [620, 350], "taille": 300, "prix": "+21 %", "yeux": "choc"}
+   ],
+   "fleches": {"at": "w:21@L9", "n": 4, "pos": [880, 470], "hauteur": 330},
+   "bonhomme": {
+    "expr": "choc",
+    "arms": "tete",
+    "taille": 0.55,
+    "reactions": [{"at": "w:21@L9", "expr": "choc", "hop": true}]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L10",
+   "items": [
+    {"objet": "ordi", "at": "L10", "pos": [620, 300], "taille": 330, "prix": "+14 %", "yeux": "content"}
+   ],
+   "persos": [
+    {"perso": "patron", "at": "w:achetaient@L10", "pos": [180, 560], "taille": 0.5, "expr": "malin", "arms": "montre", "bulle": "ils reviennent !", "bulle_at": "w:14@L10"}
+   ],
+   "bonhomme": {"cache": true}
+  },
+  {
+   "type": "objets",
+   "from": "L11",
+   "items": [
+    {"objet": "tirelire", "at": "L11", "pos": [620, 300], "taille": 320, "label": "pas naïf", "yeux": "neutre"}
+   ],
+   "bonhomme": {
+    "expr": "neutre",
+    "arms": "hanches",
+    "taille": 0.6,
+    "reactions": [{"at": "w:naïf@L11", "expr": "colere", "hop": true}]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L12",
+   "items": [
+    {"objet": "tableau", "at": "L12", "pos": [660, 280], "taille": 560, "texte": "DÉJÀ ENGAGÉ", "texte_at": "w:engagé@L12"}
+   ],
+   "bonhomme": {
+    "expr": "pense",
+    "arms": "montre",
+    "taille": 0.6,
+    "reactions": [{"at": "w:engagé@L12", "expr": "malin"}]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L13",
+   "citation": {
+    "texte": "Le professionnel doit également informer le client de tous les frais supplémentaires connus à l'avance.",
+    "surligne": "tous les frais supplémentaires connus à l'avance",
+    "source": "service-public.gouv.fr",
+    "at": "L13",
+    "surligne_at": "w:annoncer@L13",
+    "y": 20
+   },
+   "items": [
+    {"objet": "bureau", "at": "L13", "pos": [175, 470], "taille": 270, "devant": true}
+   ],
+   "persos": [
+    {"perso": "etat", "at": "w:vendeur@L13", "pos": [820, 560], "taille": 0.5, "expr": "malin", "arms": "hanches"}
+   ],
+   "bonhomme": {
+    "expr": "pense",
+    "arms": "bas",
+    "taille": 0.5,
+    "reactions": [{"at": "w:annoncer@L13", "expr": "content", "arms": "pouce"}]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L14",
+   "items": [
+    {"objet": "ordi", "at": "L14", "pos": [640, 300], "taille": 340, "label": "prix final ?", "yeux": "neutre", "reactions": [{"at": "w:final@L14", "yeux": "content"}]}
+   ],
+   "bonhomme": {
+    "expr": "malin",
+    "arms": "montre",
+    "taille": 0.6,
+    "reactions": [{"at": "w:final@L14", "expr": "fier", "arms": "piece"}]
+   }
+  },
+  {
+   "type": "fin",
+   "from": "L15",
+   "kicker": "la suite :",
+   "next": "pourquoi une case déjà cochée décide à ta place"
+  }
+ ]
+}
