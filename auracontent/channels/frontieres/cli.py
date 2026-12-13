@@ -111,7 +111,7 @@ def render(episode: Path, workers: int | None = None) -> Path:
     tl = load(episode); r = Renderer(episode, tl)
     prepare_depth(r)          # déjà faites par `stills` en général : seules les cartes manquantes sont calculées
     work = episode / "build"; work.mkdir(exist_ok=True)
-    mix = score.build(episode, tl, [s["t0"] for s in r.shots], [x[1] for x in r.stamps])
+    mix = score.build(episode, tl, [s["t0"] for s in r.shots], [x[1] for x in r.stamps], r.swooshes())
     workers = workers or max(1, min(4, (os.cpu_count() or 2)))
     n = tl.nframes; q = (n + workers - 1) // workers
     jobs = [(str(episode), i * q, (i + 1) * q, str(work / f"part{i}.mp4")) for i in range(workers)]

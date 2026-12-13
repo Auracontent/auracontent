@@ -218,6 +218,7 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_FRONTIERES || secrets.GEMINI_API_KEY }}   # quota à part si GEMINI_API_KEY_FRONTIERES existe
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       WIKIMEDIA_CONTACT: ${{ secrets.WIKIMEDIA_CONTACT }}
+      FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}   # vrais sons libres (CC0 / CC BY) : sons.py
       TOPIC: ${{ github.event.inputs.topic || '' }}
     steps:
       - uses: actions/checkout@v7
@@ -378,6 +379,18 @@ jobs:
             uv run python -m auracontent.channels.frontieres.cli "$E" stills
           fi
           echo "dir=$E" >> "$GITHUB_OUTPUT"
+
+      # Vrais instruments et bruitages enregistrés (Freesound, CC0 et CC BY seulement) : les emplacements manquants de
+      # la bibliothèque sont remplis puis versionnés ; sans clé, le moteur garde les sons calculés.
+      - name: Sons libres (Freesound)
+        continue-on-error: true
+        run: |
+          uv run python -m auracontent.channels.frontieres.sons fetch
+          uv run python -m auracontent.channels.frontieres.sons liste
+          git add assets/frontieres/sons 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -q -m "chore(frontieres): bibliothèque de sons libres (Freesound)" && (git pull -q --rebase && git push -q || echo "::warning::sons non poussés")
+          fi
 
       - name: Rendu
         run: uv run python -m auracontent.channels.frontieres.cli "${{ steps.done.outputs.dir }}" render

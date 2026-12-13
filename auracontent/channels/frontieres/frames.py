@@ -14,6 +14,10 @@ Types de plans (clé "type", "image" par défaut) :
   journal  page de journal d'époque : {"image": clé (scan de la page), "keys": [[u, cx, cy, h], ...] (la caméra va
          vers l'article), "quote": "extrait mot pour mot", "source": "Le Petit Journal, 20 novembre 1892",
          "quote_at": 0.25 (moment du plan où l'extrait apparaît, 0..1)}
+Transitions (clé "transition" sur le plan qui arrive, facultative) : "cut" (coupe franche), "fondu" (enchaîné),
+"noir" (passage par le noir, changement de partie), "flash" (éclair blanc, choc). Sans clé : Short = fondu court
+(0,22 s) ; format long = choisie selon le contexte (transitions() : noir à chaque repère YouTube, coupe franche sur un
+impact musical, fondu plus long autour d'une carte, d'un journal ou d'un film, enchaîné de 0,4 s sinon).
   film   film d'archive libre (films.py) : {"film": clé, "start": secondes dans le film, "speed": 1,
          "keys": [[u, cx, cy, h], ...] (facultatif), "cadre": "plein" | "entier", "fx": {"gray": 1, "dark": 0.2}}
 """
@@ -129,6 +133,9 @@ class Renderer:
             d = dict(s); d["t0"], d["t1"] = tl.t(s["from"]), tl.t(s["to"]); self.shots.append(d)
         self.shots.sort(key=lambda s: s["t0"])
         self._check_shots()
+        self.trans = self.transitions()
+        if self.fmt == "long":
+            self._ensure_motion()
         self.keywords = {k.lower() for k in self.plan.get("keywords", [])}
         self.stamps = [(self._stamp(s["text"], int(s.get("size", 150))), tl.t(s["at"]), tl.t(s.get("until", "fin")),
                         int(s.get("y", STAMP_Y))) for s in self.plan.get("stamps", [])]
@@ -153,6 +160,57 @@ class Renderer:
         self.grain = [cv2.GaussianBlur(self.rng.normal(0, 8, (H, W)).astype(np.float32), (0, 0), 0.8)[..., None] for _ in range(6)]
         fog = cv2.GaussianBlur(self.rng.normal(0, 1, (900, 2400)).astype(np.float32), (0, 0), 40)
         self.fog_tex = (fog - fog.min()) / (fog.max() - fog.min())
+
+    # ---------- montage ----------
+    KINDS = {"cut": 0.0, "fondu": 0.4, "noir": 0.9, "flash": 0.25}
+
+    def transitions(self) -> list[tuple[str, float]]:
+        """(type, durée) de l'entrée de chaque plan. Format long : un vocabulaire qui suit le récit, pas un fondu
+        identique 70 fois (pilote Béhanzin du 12/12 : même fondu et même souffle à chaque plan, effet « gabarit »)."""
+        out = [("cut", 0.0)]
+        if not self.shots:
+            return out
+        reperes = [a for (a, _, _), ln in zip(self.tl.lines, self.plan.get("lines", []))
+                   if isinstance(ln.get("repere"), str) and ln["repere"].strip()]
+        hits = [self.tl.t(h[0]) for h in (self.plan.get("music") or {}).get("hits", []) if float(h[1]) >= 0.7]
+        soft = {"map", "journal", "card", "film", "split"}
+        for prev, s in zip(self.shots, self.shots[1:]):
+            want = s.get("transition")
+            if want in self.KINDS:
+                d = float(s.get("transition_s", self.KINDS[want] if self.fmt == "long" else min(0.22, self.KINDS[want])))
+                out.append((want, d)); continue
+            if self.fmt != "long":
+                out.append(("fondu", 0.22)); continue
+            if any(abs(s["t0"] - r) < 0.6 for r in reperes):
+                out.append(("noir", 0.9))
+            elif any(abs(s["t0"] - h) < 0.2 for h in hits):
+                out.append(("cut", 0.0))
+            elif prev.get("type", "image") in soft or s.get("type", "image") in soft:
+                out.append(("fondu", 0.7))
+            else:
+                out.append(("fondu", 0.4))
+        return out
+
+    def swooshes(self) -> list[float] | None:
+        """Souffles des bruitages : Short = à chaque plan (comme avant) ; long = seulement aux passages par le noir
+        et aux éclairs (ailleurs, le silence entre deux plans fait plus « documentaire »)."""
+        if self.fmt != "long":
+            return None
+        return [s["t0"] for s, (k, _) in zip(self.shots, self.trans) if k in ("noir", "flash")]
+
+    def _ensure_motion(self) -> None:
+        """Format long : une image fixe de plus de 5 s doit bouger un peu (une archive figée 10 s fait diaporama).
+        Si le cadrage demandé ne bouge presque pas, une lente poussée vers l'avant est ajoutée (6 à 10 %)."""
+        for s in self.shots:
+            if s.get("type", "image") != "image" or len(s.get("keys") or []) < 2 or s.get("fx", {}).get("fixe"):
+                continue
+            d = s["t1"] - s["t0"]
+            k0, k1 = s["keys"][0], s["keys"][-1]
+            amp = abs(k1[3] - k0[3]) + abs(k1[1] - k0[1]) + abs(k1[2] - k0[2])
+            if d >= 5 and amp < 0.05:
+                push = 0.9 if d >= 10 else 0.94
+                s["keys"] = [list(k) for k in s["keys"]]
+                s["keys"][-1][3] = float(k0[3]) * push
 
     # ---------- vérifications ----------
     def _check_shots(self):
@@ -562,13 +620,22 @@ class Renderer:
         t = fi / FPS; tl = self.tl
         cur = next((s for s in self.shots if s["t0"] <= t < s["t1"]), self.shots[-1])
         fr = self.shot_frame(cur, t)
-        nxt = [s for s in self.shots if 0 < s["t0"] - t < 0.22]
-        if nxt:
-            v = 1 - (nxt[0]["t0"] - t) / 0.22; fr = fr * (1 - v) + self.shot_frame(nxt[0], nxt[0]["t0"]) * v
+        ci = self.shots.index(cur)
+        if ci + 1 < len(self.shots):                    # sortie du plan, selon l'entrée du suivant
+            nxt = self.shots[ci + 1]; kind, d = self.trans[ci + 1]; left = nxt["t0"] - t
+            if kind == "fondu" and 0 < left < d:
+                v = ease(1 - left / d); fr = fr * (1 - v) + self.shot_frame(nxt, nxt["t0"]) * v
+            elif kind == "noir" and 0 < left < d / 2:
+                fr = fr * ease(left / (d / 2))
+        kind, d = self.trans[ci]
+        if kind == "noir" and 0 <= t - cur["t0"] < d / 2:   # entrée du plan après le noir
+            fr = fr * ease((t - cur["t0"]) / (d / 2))
+        elif kind == "flash" and 0 <= t - cur["t0"] < d:
+            fr = fr + (255 - fr) * (1 - (t - cur["t0"]) / d) * 0.8
         for fl in self.flashes:
             if fl - 0.05 <= t < fl + 0.2:
                 fr = fr + (255 - fr) * (1 - (t - fl + 0.05) / 0.25) * 0.85
-        flick = 1 + 0.025 * math.sin(t * 61) * math.sin(t * 13)
+        flick = 1 + (0.025 if self.fmt == "short" else 0.008) * math.sin(t * 61) * math.sin(t * 13)   # long : plus discret
         fr = fr * self.vig * self.grad * flick + self.grain[fi % len(self.grain)]
         out = max(0.0, (t - tl.vo_end + 0.4) / 1.4)
         if out > 0:

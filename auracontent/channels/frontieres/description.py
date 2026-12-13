@@ -73,7 +73,10 @@ def build(episode: Path, extra_hashtags: str = "") -> str:
     caption = plan.get("caption") or plan.get("title", "")
     tags = " ".join(dict.fromkeys(re.findall(r"#\w+", caption) + re.findall(r"#\w+", extra_hashtags)))
     hook = re.sub(r"\s*#\w+", "", caption).strip()
-    blocks = [hook, "\n".join(chapters(episode)), sources_line(plan), credits_line(credits), SIGNATURE, tags]
+    sons_f = episode / "build" / "sons.json"
+    sons_cred = json.loads(sons_f.read_text(encoding="utf-8")).get("credits", []) if sons_f.exists() else []
+    sound_line = ("Sons : Freesound. Sous licence Creative Commons : " + ", ".join(sons_cred) + ".") if sons_cred else ""
+    blocks = [hook, "\n".join(chapters(episode)), sources_line(plan), credits_line(credits), sound_line, SIGNATURE, tags]
     text = "\n\n".join(b for b in blocks if b)
     if len(text) > MAX_CHARS:                       # trop long : les sources détaillées sautent, jamais les crédits
         blocks[2] = "Sources : voir les références citées dans la vidéo."
