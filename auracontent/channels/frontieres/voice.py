@@ -309,6 +309,16 @@ def blocks(plan: dict, texts: list[str]) -> list[range]:
     return out
 
 
+class VoixIncomplete(RuntimeError):
+    """Format long lu sur plusieurs jours : le quota Gemini du jour est épuisé, les blocs déjà lus sont gardés
+    (voice/blocs) et le lancement du lendemain reprend la suite. Ce n'est pas une panne."""
+
+    def __init__(self, done: int, total: int, why: str = ""):
+        self.done, self.total = done, total
+        super().__init__(f"voix lue à {done}/{total} blocs (quota Gemini du jour atteint{' : ' + why if why else ''}) ; "
+                         "la suite sera lue au prochain lancement, après la remise à zéro du quota (vers 9 h)")
+
+
 def generate_lines(plan: dict, out: Path, attempts: int = 2) -> list[np.ndarray]:
     """Voix Gemini, bloc par bloc (un seul pour un Short), découpée en phrases. Chaque bloc réussi est gardé dans
     voice/blocs/ : relancer après un quota épuisé ne relit que les blocs manquants. Erreur sans voix de secours."""
@@ -344,9 +354,8 @@ def generate_lines(plan: dict, out: Path, attempts: int = 2) -> list[np.ndarray]
             try:
                 eng._gemini_request(prompt, speech, full)
             except RuntimeError as e:
-                if len(parts) > 1 and bi > 0:
-                    raise RuntimeError(f"bloc {bi + 1}/{len(parts)} impossible ({e}) : les {bi} premiers blocs sont "
-                                       "gardés ; relance l'épisode quand le quota Gemini est revenu (vers 9 h)") from e
+                if len(parts) > 1:                  # format long : on garde les blocs lus et on reprend demain
+                    raise VoixIncomplete(bi, len(parts), str(e)[:160]) from e
                 raise
             if len(parts) > 1 and not pinned.exists():
                 pinned.write_text(eng.last_model, encoding="utf-8")
@@ -416,6 +425,8 @@ def synthesize(plan: dict, out: Path) -> list[np.ndarray]:
             (out / "moteur.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
             print(f"   voix retenue : {engine}" + (f" (après : {'; '.join(errors)})" if errors else ""))
             return pieces
+        except VoixIncomplete:
+            raise                                 # pas une panne : la lecture continue au prochain lancement
         except Exception as e:                    # noqa: BLE001 : toute panne d'un moteur passe au suivant
             errors.append(f"{engine} : {type(e).__name__}: {str(e)[:200]}")
             print(f"   ⚠️ voix {engine} impossible ({type(e).__name__}: {str(e)[:160]})")

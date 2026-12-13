@@ -52,7 +52,7 @@ def test_episode_long_un_seul_modele_et_blocs_gardes(tmp_path, monkeypatch):
     monkeypatch.setattr(voice, "split_take", lambda eng, full, total, texts, out: [i + 1.0 for i in range(len(texts) - 1)])
     monkeypatch.setattr(audio, "audio_duration", lambda p: 60.0)
     monkeypatch.setattr(voice, "_read", lambda p: np.zeros(24000 * 60, np.float32))
-    with pytest.raises(RuntimeError, match="premiers blocs sont gardés"):
+    with pytest.raises(voice.VoixIncomplete, match="voix lue à 2/4 blocs"):           # quota : la suite demain
         voice.generate_lines(plan, out)
     assert calls[1] == [calls[0][0]]                                # 2e bloc : le modèle du 1er, et lui seul
     assert (out / "blocs" / "modele.txt").read_text() == voice.GEMINI_MODELS[0]

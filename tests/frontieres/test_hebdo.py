@@ -43,13 +43,12 @@ def test_config_hebdo():
     assert cfg["enabled"] is True
     pub = cfg["publish"]
     assert [p["platform"] for p in pub["platforms"]] == ["youtube"]
-    assert pub["youtube"] == {"categoryId": "27", "containsSyntheticMedia": True} and pub["age_max_jours"] == 4
+    assert pub["youtube"] == {"categoryId": "27", "containsSyntheticMedia": True} and pub["age_max_jours"] == 6
     gen = yaml.safe_load((ROOT / ".github/workflows/generator_video.yml").read_text())
     pub_wf = yaml.safe_load((ROOT / ".github/workflows/publisher.yml").read_text())
-    assert gen[True]["schedule"] == [{"cron": "17 9 * * 4"}]          # jeudi
-    assert pub_wf[True]["schedule"] == [{"cron": "7 16 * * 0"}]       # dimanche
-    assert "github.event_name != 'schedule'" in gen["jobs"]["mystery"]["if"]
-    assert "github.event_name != 'schedule'" in gen["jobs"]["finance"]["if"]
+    assert "schedule" not in gen[True] and "schedule" not in pub_wf[True]     # les horaires sont sur cron-job
+    assert gen[True]["workflow_dispatch"]["inputs"]["frontieres_auto"]["type"] == "boolean"
+    assert "frontieres_auto" in gen["jobs"]["frontieres"]["env"]["FORMAT"]
 
 
 def test_description_longue(tmp_path):
