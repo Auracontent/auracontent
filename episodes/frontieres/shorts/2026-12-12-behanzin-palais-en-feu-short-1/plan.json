@@ -1,0 +1,305 @@
+{
+ "slug": "behanzin-palais-en-feu-short-1",
+ "format": "short",
+ "extrait_de": "behanzin-palais-en-feu",
+ "titre_long": "Béhanzin a brûlé son palais : ses trésors ont fait 129 ans à Paris",
+ "title": "Pourquoi ce roi a brûlé son propre palais ?",
+ "hook": [
+  "CE ROI BRÛLE",
+  "SON PROPRE PALAIS"
+ ],
+ "hook_seconds": 3.0,
+ "header": "",
+ "end_title": "L'HISTOIRE COMPLÈTE SUR LA CHAÎNE",
+ "end_sub": [],
+ "grade": "clair",
+ "voice": {
+  "name": "Orus",
+  "style": "French history documentary narrator, very deep and low, close to the microphone, calm storyteller at his desk. Sober: just the facts, no pity, no militancy. Slower and lower on the night of the fire, on the death of the king and on the return of the treasures; warm and quiet on the last lines.",
+  "pause": 0.4
+ },
+ "images": {
+  "shark": "File:Statue royale mi-homme mi-requin du roi Béhanzin, Musée du quai Branly.jpg",
+  "wall": "File:Abomey royal palace wall.jpg",
+  "ruins": "File:Ruins of Palace Walls - Abomey - Benin - 01.jpg",
+  "exp_portes": "File:Art du Bénin d'hier à aujourd'hui 11 - Portes du palais royal d'Abomey.jpg"
+ },
+ "films": {},
+ "lines": [
+  {
+   "text": "Abomey, novembre 1892. Dans la nuit, le roi Béhanzin fait mettre le feu à son propre palais.",
+   "say": "Abomey, novembre mille huit cent quatre-vingt-douze. Dans la nuit, le roi Béhanzin fait mettre le feu à son propre palais.",
+   "pause": 0.7,
+   "direction": "Low, calm and dry, like a held breath. Close to the microphone."
+  },
+  {
+   "text": "Ces murs de terre rouge, ses ancêtres les bâtissent depuis plus de deux siècles.",
+   "pause": 0.5
+  },
+  {
+   "text": "Ce n'est pas un accident. C'est un ordre, donné avant l'arrivée de l'ennemi.",
+   "pause": 1.0
+  },
+  {
+   "text": "Au matin du 17 novembre, la colonne du général Alfred Dodds entre dans une ville vide, et dresse son bivouac au milieu des ruines qui fument encore.",
+   "say": "Au matin du dix-sept novembre, la colonne du général Alfred Dodds entre dans une ville vide, et dresse son bivouac au milieu des ruines qui fument encore.",
+   "pause": 0.8
+  },
+  {
+   "text": "Dans les mois qui suivent, des statues de rois, des portes de palais et des trônes prennent la route de la France.",
+   "pause": 1.0
+  },
+  {
+   "text": "Ils y resteront 129 ans.",
+   "say": "Ils y resteront cent vingt-neuf ans.",
+   "pause": 1.3,
+   "direction": "Quiet, slow, final."
+  }
+ ],
+ "shots": [
+  {
+   "image": "shark",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.55
+    ],
+    [
+     1,
+     0.5,
+     0.22,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   },
+   "from": 0,
+   "to": "L0@0.600"
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -48,
+    82,
+    -36,
+    38
+   ],
+   "names": [
+    {
+     "text": "AFRIQUE",
+     "lon": 20,
+     "lat": 2,
+     "size": 34
+    },
+    {
+     "text": "OCÉAN ATLANTIQUE",
+     "lon": -22,
+     "lat": -6,
+     "size": 20
+    },
+    {
+     "text": "OCÉAN INDIEN",
+     "lon": 62,
+     "lat": -10,
+     "size": 20
+    },
+    {
+     "text": "MÉDITERRANÉE",
+     "lon": 14,
+     "lat": 34,
+     "size": 18
+    }
+   ],
+   "cam": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.39,
+     0.43,
+     0.55
+    ]
+   ],
+   "from": "L0@0.600",
+   "to": "L2@0.000"
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -3,
+    9,
+    3,
+    13
+   ],
+   "names": [
+    {
+     "text": "BÉNIN",
+     "lon": 2.3,
+     "lat": 9.4,
+     "size": 70
+    },
+    {
+     "text": "NIGERIA",
+     "lon": 6.6,
+     "lat": 8.6,
+     "size": 52
+    },
+    {
+     "text": "TOGO",
+     "lon": 0.9,
+     "lat": 8.4,
+     "size": 46
+    },
+    {
+     "text": "GHANA",
+     "lon": -1.2,
+     "lat": 7.6,
+     "size": 52
+    },
+    {
+     "text": "GOLFE DE GUINÉE",
+     "lon": 3.0,
+     "lat": 4.2,
+     "size": 56
+    }
+   ],
+   "cam": [
+    [
+     0,
+     0.5,
+     0.58,
+     0.67
+    ],
+    [
+     1,
+     0.43,
+     0.6,
+     0.56
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 1.99,
+     "lat": 7.18,
+     "label": "ABOMEY",
+     "at": "L1@0.000"
+    }
+   ],
+   "from": "L2@0.000",
+   "to": "L3@0.000"
+  },
+  {
+   "image": "ruins",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.55,
+     0.45,
+     0.8
+    ]
+   ],
+   "from": "L3@0.000",
+   "to": "L4@0.000"
+  },
+  {
+   "image": "wall",
+   "keys": [
+    [
+     0,
+     0.3,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.7,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L4@0.000",
+   "to": "L5@0.000"
+  },
+  {
+   "image": "exp_portes",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.8
+    ]
+   ],
+   "from": "L5@0.000",
+   "to": "end"
+  },
+  {
+   "type": "fog",
+   "from": "end",
+   "to": "fin"
+  }
+ ],
+ "labels": [
+  {
+   "text": "ABOMEY · RUINES D'UN MUR",
+   "from": "L3@0.042",
+   "to": "L3.end+0.50"
+  }
+ ],
+ "stamps": [
+  {
+   "text": "129 ANS",
+   "at": "L5@0.413",
+   "until": "end"
+  }
+ ],
+ "flash": [],
+ "bruitages": [],
+ "music": {
+  "sections": [
+   [
+    0,
+    "fin",
+    "mineur",
+    3.8,
+    2
+   ]
+  ],
+  "hits": [],
+  "region": "golfe"
+ },
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Béhanzin (naissance 1845, Glélé † 28 déc. 1889, couronnement 6 janv. 1890, nom et emblème, Cotonou 19 fév. 1890, traité 3 oct. 1890 et rente de 20 000 F, reddition le 15 janv. 1894 à Goho devant le capitaine Privé, traité du 29 janv. 1894, embarquement le 11 fév. 1894 sur Le Second, Martinique 30 mars 1894, Bordeaux 17 avril 1906, mort à Alger en déc. 1906, restes à Djimè le 9 mars 1928)",
+  "https://en.wikipedia.org/wiki/Second_Franco-Dahomean_War (blocus 15 juin 1892, bombardement 4 juil., Dogba 19 sept., Poguessa 4 oct., Adégon 6 oct., Cana 2-4 nov., mission de trêve 5 nov., marche sur Abomey 16-17 nov. 1892, pertes : Dahomey env. 1 753 tués et 2 680 blessés, France 85 tués, 440 blessés, 205 morts de maladie ; fusils Mannlicher et Winchester contre Lebel)",
+  "https://en.wikipedia.org/wiki/Alfred-Amédée_Dodds et https://wikipedia.com/wiki/Alfred_Dodds (né le 6 fév. 1842 à Saint-Louis du Sénégal, père négociant d'ascendance métisse, Saint-Cyr 1862, Tonkin 1886-87, commandant au Sénégal depuis 1888, 26 objets donnés au Trocadéro en 1893 et 1895)",
+  "https://cabinetmagazine.org/issues/58/lucas.php (troupes à Abomey le 16 nov. 1892, entrée le matin du 17, bivouac parmi les ruines fumantes, pillage dès que le drapeau français est hissé)",
+  "https://archive.spectator.co.uk/article/26th-november-1892/3/the-french-have-been-for-the-moment-baffled-in-dah (presse britannique de l'époque : entrée à Abomey le 17 nov., roi et population déjà partis)",
+  "https://fr.euronews.com/2021/11/11/effervescence-au-benin-pour-le-retour-des-26-uvres-restituees-par-la-france (arrivée à Cotonou le 10 nov. 2021, trône de Ghézo, citation de Patrice Talon, six pays demandeurs depuis 2019)",
+  "https://www.elysee.fr/emmanuel-macron/2021/11/14/les-26-oeuvres-des-tresors-royaux-dabomey-sont-revenues-au-benin (26 œuvres, loi du 24 décembre 2020, acte signé le 9 novembre 2021)",
+  "https://afrique.le360.ma/autres-pays/culture/2022/05/23/38147-benin-200000-visiteurs-lexposition-des-tresors-restitues-par-la-france-38147/ (près de 200 000 visiteurs selon le gouvernement béninois)",
+  "https://commons.wikimedia.org/wiki/File:Exposition_des_trésors_royaux_restitués_et_des_œuvres_contemporaines_du_Bénin_03.jpg (panneau de l'exposition de Cotonou, texte cité mot pour mot)",
+  "https://fr.wikipedia.org/wiki/Royaume_du_Dahomey et https://en.wikipedia.org/wiki/Kingdom_of_Dahomey (fondation vers 1600, Agadja 1711-1740, Ghézo 1818-1858 et victoire sur Oyo en 1823, traite et blocus britanniques des années 1850, Agojié)",
+  "Légendes des scans de presse : Le Petit Journal, supplément illustré, 27 mai 1893 (« Le retour du général Dodds (remise de la médaille du Dahomey) ») ; Le Monde illustré, 28 janvier 1893 (légende « Le général Dodds, malade, est porté en hamac », transcrite par la description Commons du scan)",
+  "Calcul : 1892 -> 2021 = 129 ans ; 10 décembre 1906 -> 10 décembre 2026 = 120 ans"
+ ],
+ "caption": "Pourquoi ce roi a brûlé son propre palais ?\n\n▶ L'histoire complète : « Béhanzin a brûlé son palais : ses trésors ont fait 129 ans à Paris », sur la chaîne.\n\nImages : Wikimedia Commons, The Met, Library of Congress. 1 archives du domaine public ou CC0. Sous licence Creative Commons : Adam Jones, Ph.D. (CC BY-SA 3.0), Fawaz.tairou (CC BY-SA 4.0), Willem Heerbaart (CC BY 2.0).\n\n#histoire #benin #abomey #shorts"
+}

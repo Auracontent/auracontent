@@ -1,0 +1,50 @@
+{
+ "shark": {
+  "title": "File:Statue royale mi-homme mi-requin du roi Béhanzin, Musée du quai Branly.jpg",
+  "author": "AnonymousUnknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Statue_royale_mi-homme_mi-requin_du_roi_B%C3%A9hanzin,_Mus%C3%A9e_du_quai_Branly.jpg"
+ },
+ "shark3": {
+  "title": "File:Homme-requin Dahomey.jpg",
+  "author": "Sossa Dede",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Homme-requin_Dahomey.jpg"
+ },
+ "musee_g": {
+  "title": "File:Palais du roi Guezo abritant le musée historique d'Abomey - Site des Palais royaux d'Abomey.jpg",
+  "author": "Fawaz.tairou",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Palais_du_roi_Guezo_abritant_le_mus%C3%A9e_historique_d%27Abomey_-_Site_des_Palais_royaux_d%27Abomey.jpg"
+ },
+ "ruins": {
+  "title": "File:Ruins of Palace Walls - Abomey - Benin - 01.jpg",
+  "author": "Adam Jones, Ph.D.",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ruins_of_Palace_Walls_-_Abomey_-_Benin_-_01.jpg"
+ },
+ "exp_portes": {
+  "title": "File:Art du Bénin d'hier à aujourd'hui 11 - Portes du palais royal d'Abomey.jpg",
+  "author": "Fawaz.tairou",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Art_du_B%C3%A9nin_d%27hier_%C3%A0_aujourd%27hui_11_-_Portes_du_palais_royal_d%27Abomey.jpg"
+ },
+ "exp_trone": {
+  "title": "File:Expo Arts du Benin, Trone. Palais de la Marina, Cotonou.jpg",
+  "author": "Esso 6260",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Expo_Arts_du_Benin,_Trone._Palais_de_la_Marina,_Cotonou.jpg"
+ },
+ "exp_sculpt": {
+  "title": "File:Sculpture, expo Arts du Benin, palais de la Marina, Cotonou.jpg",
+  "author": "Esso 6260",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sculpture,_expo_Arts_du_Benin,_palais_de_la_Marina,_Cotonou.jpg"
+ },
+ "marina": {
+  "title": "File:Palais de la Marina ou Présidence de la République du Bénin 01.jpg",
+  "author": "Adoscam",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Palais_de_la_Marina_ou_Pr%C3%A9sidence_de_la_R%C3%A9publique_du_B%C3%A9nin_01.jpg"
+ }
+}

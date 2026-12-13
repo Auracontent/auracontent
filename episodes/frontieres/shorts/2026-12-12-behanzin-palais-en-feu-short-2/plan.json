@@ -1,0 +1,382 @@
+{
+ "slug": "behanzin-palais-en-feu-short-2",
+ "format": "short",
+ "extrait_de": "behanzin-palais-en-feu",
+ "titre_long": "Béhanzin a brûlé son palais : ses trésors ont fait 129 ans à Paris",
+ "title": "129 ans à Paris : les trésors du Dahomey rentrent au Bénin",
+ "hook": [
+  "129 ANS À PARIS",
+  "LES TRÉSORS DU DAHOMEY RENTRENT"
+ ],
+ "hook_seconds": 3.0,
+ "header": "",
+ "end_title": "L'HISTOIRE COMPLÈTE SUR LA CHAÎNE",
+ "end_sub": [],
+ "grade": "clair",
+ "voice": {
+  "name": "Orus",
+  "style": "French history documentary narrator, very deep and low, close to the microphone, calm storyteller at his desk. Sober: just the facts, no pity, no militancy. Slower and lower on the night of the fire, on the death of the king and on the return of the treasures; warm and quiet on the last lines.",
+  "pause": 0.4
+ },
+ "images": {
+  "shark": "File:Statue royale mi-homme mi-requin du roi Béhanzin, Musée du quai Branly.jpg",
+  "shark3": "File:Homme-requin Dahomey.jpg",
+  "musee_g": "File:Palais du roi Guezo abritant le musée historique d'Abomey - Site des Palais royaux d'Abomey.jpg",
+  "ruins": "File:Ruins of Palace Walls - Abomey - Benin - 01.jpg",
+  "exp_portes": "File:Art du Bénin d'hier à aujourd'hui 11 - Portes du palais royal d'Abomey.jpg",
+  "exp_trone": "File:Expo Arts du Benin, Trone. Palais de la Marina, Cotonou.jpg",
+  "exp_sculpt": "File:Sculpture, expo Arts du Benin, palais de la Marina, Cotonou.jpg",
+  "marina": "File:Palais de la Marina ou Présidence de la République du Bénin 01.jpg"
+ },
+ "films": {},
+ "lines": [
+  {
+   "text": "Le 9 novembre 2021, l'acte de restitution est signé à l'Élysée.",
+   "say": "Le neuf novembre deux mille vingt et un, l'acte de restitution est signé à l'Élysée.",
+   "pause": 0.8
+  },
+  {
+   "text": "Le lendemain, 10 novembre, les vingt-six œuvres arrivent à Cotonou, en milieu d'après-midi.",
+   "say": "Le lendemain, dix novembre, les vingt-six œuvres arrivent à Cotonou, en milieu d'après-midi.",
+   "pause": 1.0
+  },
+  {
+   "text": "Des centaines de personnes bordent les rues. On joue du tambour. Certains se couchent au sol, front contre terre.",
+   "pause": 0.8
+  },
+  {
+   "text": "Le trône de Ghézo est descendu sur un tapis rouge, et des danses de l'ancien royaume l'entourent.",
+   "pause": 0.8
+  },
+  {
+   "text": "Le président Patrice Talon parle d'un « symbole du retour au Bénin de notre âme ».",
+   "pause": 0.9
+  },
+  {
+   "text": "Les œuvres sont exposées au palais de la Présidence, avec des créations de trente-quatre artistes contemporains.",
+   "pause": 0.7
+  },
+  {
+   "text": "Selon le gouvernement béninois, près de 200 000 personnes viennent les voir. Un musée est prévu à Abomey.",
+   "say": "Selon le gouvernement béninois, près de deux cents mille personnes viennent les voir. Un musée est prévu à Abomey.",
+   "pause": 1.2
+  },
+  {
+   "text": "Revenons à la nuit de novembre 1892, au palais d'Abomey en flammes.",
+   "say": "Revenons à la nuit de novembre mille huit cent quatre-vingt-douze, au palais d'Abomey en flammes.",
+   "pause": 0.8
+  },
+  {
+   "text": "Un roi fait brûler son palais plutôt que de le livrer. Les Français entrent quand même, et rapportent à Paris les statues de ses ancêtres, et la sienne.",
+   "pause": 1.0
+  },
+  {
+   "text": "Le requin est resté 129 ans derrière une vitrine. Puis il est rentré.",
+   "say": "Le requin est resté cent vingt-neuf ans derrière une vitrine. Puis il est rentré.",
+   "pause": 1.5,
+   "direction": "Warm, slow, almost a whisper."
+  }
+ ],
+ "shots": [
+  {
+   "type": "map",
+   "bbox": [
+    -48,
+    56,
+    2,
+    58
+   ],
+   "names": [
+    {
+     "text": "FRANCE",
+     "lon": 2.4,
+     "lat": 44.5,
+     "size": 30
+    },
+    {
+     "text": "BÉNIN",
+     "lon": 2.4,
+     "lat": 10.5,
+     "size": 30
+    },
+    {
+     "text": "SAHARA",
+     "lon": 8,
+     "lat": 24,
+     "size": 30
+    },
+    {
+     "text": "MÉDITERRANÉE",
+     "lon": 14,
+     "lat": 36.5,
+     "size": 20
+    }
+   ],
+   "cam": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.91
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.91
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 2.35,
+     "lat": 48.86,
+     "label": "PARIS",
+     "at": 0
+    },
+    {
+     "lon": 2.43,
+     "lat": 6.37,
+     "label": "COTONOU",
+     "at": "L1@0.600"
+    }
+   ],
+   "route": {
+    "from": [
+     2.35,
+     48.86
+    ],
+    "to": [
+     2.43,
+     6.37
+    ],
+    "at": "L0@0.500",
+    "until": "L1@0.600",
+    "cross": false,
+    "bend": 0.0
+   },
+   "from": 0,
+   "to": "L2@0.000"
+  },
+  {
+   "image": "marina",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.8
+    ]
+   ],
+   "from": "L2@0.000",
+   "to": "L3@0.000"
+  },
+  {
+   "image": "exp_trone",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.5
+    ]
+   ],
+   "from": "L3@0.000",
+   "to": "L4@0.000"
+  },
+  {
+   "image": "exp_sculpt",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.58,
+     0.5
+    ]
+   ],
+   "from": "L4@0.000",
+   "to": "L5@0.000"
+  },
+  {
+   "image": "exp_portes",
+   "keys": [
+    [
+     0,
+     0.3,
+     0.5,
+     0.7
+    ],
+    [
+     1,
+     0.7,
+     0.5,
+     0.7
+    ]
+   ],
+   "from": "L5@0.000",
+   "to": "L6@0.000"
+  },
+  {
+   "image": "musee_g",
+   "keys": [
+    [
+     0,
+     0.3,
+     0.55,
+     0.7
+    ],
+    [
+     1,
+     0.6,
+     0.5,
+     0.6
+    ]
+   ],
+   "from": "L6@0.000",
+   "to": "L7@0.000"
+  },
+  {
+   "image": "shark",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.22,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.32,
+     0.5
+    ]
+   ],
+   "from": "L7@0.000",
+   "to": "L8@0.000"
+  },
+  {
+   "image": "ruins",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.45,
+     0.8
+    ],
+    [
+     1,
+     0.45,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L8@0.000",
+   "to": "L9@0.000"
+  },
+  {
+   "image": "shark3",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.33,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.5
+    ]
+   ],
+   "from": "L9@0.000",
+   "to": "end"
+  },
+  {
+   "type": "fog",
+   "from": "end",
+   "to": "fin"
+  }
+ ],
+ "labels": [
+  {
+   "text": "LA PRÉSIDENCE · COTONOU",
+   "from": "L2@0.079",
+   "to": "L2.end+0.50"
+  },
+  {
+   "text": "TRÔNE · EXPOSITION DE COTONOU",
+   "from": "L3@0.093",
+   "to": "L3.end+0.50"
+  },
+  {
+   "text": "PORTES DU PALAIS ROYAL D'ABOMEY",
+   "from": "L5@0.082",
+   "to": "L5.end+0.40"
+  },
+  {
+   "text": "MUSÉE HISTORIQUE D'ABOMEY",
+   "from": "L6@0.074",
+   "to": "L6.end+0.90"
+  }
+ ],
+ "stamps": [
+  {
+   "text": "RESTITUÉS",
+   "at": "L1@0.500",
+   "until": "L1@1.000"
+  }
+ ],
+ "flash": [],
+ "bruitages": [],
+ "music": {
+  "sections": [
+   [
+    0,
+    "fin",
+    "majeur",
+    3.8,
+    2
+   ]
+  ],
+  "hits": [
+   [
+    "L1@0.000",
+    0.6
+   ]
+  ],
+  "region": "golfe"
+ },
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Béhanzin (naissance 1845, Glélé † 28 déc. 1889, couronnement 6 janv. 1890, nom et emblème, Cotonou 19 fév. 1890, traité 3 oct. 1890 et rente de 20 000 F, reddition le 15 janv. 1894 à Goho devant le capitaine Privé, traité du 29 janv. 1894, embarquement le 11 fév. 1894 sur Le Second, Martinique 30 mars 1894, Bordeaux 17 avril 1906, mort à Alger en déc. 1906, restes à Djimè le 9 mars 1928)",
+  "https://en.wikipedia.org/wiki/Second_Franco-Dahomean_War (blocus 15 juin 1892, bombardement 4 juil., Dogba 19 sept., Poguessa 4 oct., Adégon 6 oct., Cana 2-4 nov., mission de trêve 5 nov., marche sur Abomey 16-17 nov. 1892, pertes : Dahomey env. 1 753 tués et 2 680 blessés, France 85 tués, 440 blessés, 205 morts de maladie ; fusils Mannlicher et Winchester contre Lebel)",
+  "https://en.wikipedia.org/wiki/Alfred-Amédée_Dodds et https://wikipedia.com/wiki/Alfred_Dodds (né le 6 fév. 1842 à Saint-Louis du Sénégal, père négociant d'ascendance métisse, Saint-Cyr 1862, Tonkin 1886-87, commandant au Sénégal depuis 1888, 26 objets donnés au Trocadéro en 1893 et 1895)",
+  "https://cabinetmagazine.org/issues/58/lucas.php (troupes à Abomey le 16 nov. 1892, entrée le matin du 17, bivouac parmi les ruines fumantes, pillage dès que le drapeau français est hissé)",
+  "https://archive.spectator.co.uk/article/26th-november-1892/3/the-french-have-been-for-the-moment-baffled-in-dah (presse britannique de l'époque : entrée à Abomey le 17 nov., roi et population déjà partis)",
+  "https://fr.euronews.com/2021/11/11/effervescence-au-benin-pour-le-retour-des-26-uvres-restituees-par-la-france (arrivée à Cotonou le 10 nov. 2021, trône de Ghézo, citation de Patrice Talon, six pays demandeurs depuis 2019)",
+  "https://www.elysee.fr/emmanuel-macron/2021/11/14/les-26-oeuvres-des-tresors-royaux-dabomey-sont-revenues-au-benin (26 œuvres, loi du 24 décembre 2020, acte signé le 9 novembre 2021)",
+  "https://afrique.le360.ma/autres-pays/culture/2022/05/23/38147-benin-200000-visiteurs-lexposition-des-tresors-restitues-par-la-france-38147/ (près de 200 000 visiteurs selon le gouvernement béninois)",
+  "https://commons.wikimedia.org/wiki/File:Exposition_des_trésors_royaux_restitués_et_des_œuvres_contemporaines_du_Bénin_03.jpg (panneau de l'exposition de Cotonou, texte cité mot pour mot)",
+  "https://fr.wikipedia.org/wiki/Royaume_du_Dahomey et https://en.wikipedia.org/wiki/Kingdom_of_Dahomey (fondation vers 1600, Agadja 1711-1740, Ghézo 1818-1858 et victoire sur Oyo en 1823, traite et blocus britanniques des années 1850, Agojié)",
+  "Légendes des scans de presse : Le Petit Journal, supplément illustré, 27 mai 1893 (« Le retour du général Dodds (remise de la médaille du Dahomey) ») ; Le Monde illustré, 28 janvier 1893 (légende « Le général Dodds, malade, est porté en hamac », transcrite par la description Commons du scan)",
+  "Calcul : 1892 -> 2021 = 129 ans ; 10 décembre 1906 -> 10 décembre 2026 = 120 ans"
+ ],
+ "caption": "129 ans à Paris : les trésors du Dahomey rentrent au Bénin\n\n▶ L'histoire complète : « Béhanzin a brûlé son palais : ses trésors ont fait 129 ans à Paris », sur la chaîne.\n\nImages : Wikimedia Commons, The Met, Library of Congress. 3 archives du domaine public ou CC0. Sous licence Creative Commons : Adam Jones, Ph.D. (CC BY-SA 3.0), Adoscam (CC BY-SA 4.0), Fawaz.tairou (CC BY-SA 4.0), Sossa Dede (CC BY-SA 3.0).\n\n#histoire #benin #abomey #shorts"
+}
