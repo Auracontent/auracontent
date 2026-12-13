@@ -10,7 +10,7 @@ Style : à plat, comme une identité de studio (aucun dégradé, aucun halo), fa
   #C82626. Contour de l'Afrique : assets/frontieres/afrique.json (Natural Earth 1:50m, domaine public, simplifié).
 - fichiers : avant_les_frontieres_logo.png (fond sombre, transparent), avant_les_frontieres_logo_clair.png (fond
   clair), avant_les_frontieres_avatar.png (800, le médaillon), avant_les_frontieres_banniere.png (2560 x 1440, zone
-  sûre 1546 x 423 au centre), avant_les_frontieres_watermark.png (filigrane des vidéos, contour sombre).
+  sûre 1546 x 423 au centre ; « Votre Griot présente », logo en bloc avec l'Afrique rouge), avant_les_frontieres_watermark.png (filigrane des vidéos, contour sombre).
 """
 from __future__ import annotations
 
@@ -104,23 +104,93 @@ def avatar(size: int = 800) -> Image.Image:
     return im.resize((size, size), Image.LANCZOS)
 
 
-def banner(w: int = 2560, h: int = 1440) -> Image.Image:
-    """Bannière : logotype + promesse côte à côte, le tout dans la zone sûre de 1546 x 423 au centre."""
-    im = paper(w, h, BLACK)
-    lg = fit(wordmark(2), 860)
-    fs = font(40, 700)
-    lines = [("HISTOIRE", RED, " DE L'AFRIQUE"), ("UN ROI, UN OBJET, UN ROYAUME", GREY, "")]
-    tag_w = max(fs.getlength(a + b) for a, _, b in lines)
-    gap = 80
-    x0 = int((w - (lg.width + gap + tag_w)) // 2)
-    im.paste(lg, (x0, (h - lg.height) // 2), lg)
+def _cap(f) -> float:
+    return -f.getbbox("H", anchor="ls")[1]
+
+
+def _tracked_w(text: str, f, tr: float) -> float:
+    return sum(f.getlength(c) for c in text) + tr * (len(text) - 1)
+
+
+def _tracked(d: ImageDraw.ImageDraw, x: float, base: float, text: str, f, fill, tr: float) -> None:
+    for c in text:
+        d.text((x, base), c, font=f, fill=fill, anchor="ls")
+        x += f.getlength(c) + tr
+
+
+def _africa(d: ImageDraw.ImageDraw, x0: float, y0: float, h: float, fill: tuple) -> float:
+    xs = [x for p in AFRIQUE for x, _ in p]; ys = [y for p in AFRIQUE for _, y in p]
+    k = h / (max(ys) - min(ys))
+    for p in AFRIQUE:
+        d.polygon([(x0 + (x - min(xs)) * k, y0 + (max(ys) - y) * k) for x, y in p], fill=fill)
+    return (max(xs) - min(xs)) * k
+
+
+def stacked(S: int = 4) -> Image.Image:
+    """Logo en bloc de la bannière : l'Afrique rouge contre « AVANT / LES », « FRONTIÈRES » dessous, l'accent du È
+    en rouge ; AVANT finit exactement au bord de FRONTIÈRES (un rectangle net). Transparent, dessiné en S x."""
+    WD = 68                                             # chasse étroite d'Archivo, la même partout
+    big = font(230 * S, 900, WD)
+    W = big.getlength("FRONTIÈRES"); cb = _cap(big)
+    acc = -big.getbbox("È", anchor="ls")[1] - cb        # hauteur de l'accent au-dessus des capitales
+    row_gap = int(cb * 0.16)
+    xs = [x for p in AFRIQUE for x, _ in p]; ys = [y for p in AFRIQUE for _, y in p]
+    asp = (max(xs) - min(xs)) / (max(ys) - min(ys))
+    c = cb * 0.8
+    for _ in range(40):                                 # capitale de AVANT / LES qui remplit la place restante
+        f = font(int(230 * S * c / cb), 900, WD)
+        avail = W - asp * (2 * c + row_gap) - 0.09 * cb
+        c *= (avail / (f.getlength("AVANT") + 0.12 * c)) ** 0.5
+    f = font(int(230 * S * c / cb), 900, WD); c = _cap(f); top_h = 2 * c + row_gap
+    im = Image.new("RGBA", (int(W) + 40 * S, int(top_h + row_gap + acc + cb) + 60 * S), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    tx, ty = x0 + lg.width + gap, h // 2 - 30
-    for i, (a, ca, b) in enumerate(lines):
-        y = ty + i * 58
-        d.text((tx, y), a, font=fs, fill=ca)
-        d.text((tx + fs.getlength(a), y), b, font=fs, fill=WHITE)
-    return im
+    ox = oy = 20 * S
+    x1 = ox + _africa(d, ox, oy, top_h, RED) + 0.09 * cb
+    tr = (ox + W - x1 - f.getlength("AVANT")) / 4
+    _tracked(d, x1, oy + c, "AVANT", f, WHITE, tr)
+    _tracked(d, x1, oy + top_h, "LES", f, WHITE, tr)
+    base = oy + top_h + row_gap + acc + cb              # l'accent du È loge dans l'interligne, sans toucher LES
+    x = ox
+    for ch in "FRONTIÈRES":
+        d.text((x, base), "E" if ch == "È" else ch, font=big, fill=WHITE, anchor="ls")
+        if ch == "È":
+            m = Image.new("L", im.size, 0); md = ImageDraw.Draw(m)
+            md.text((x, base), "È", font=big, fill=255, anchor="ls")
+            md.rectangle([0, base - cb - S, im.width, im.height], fill=0)
+            im.paste(Image.new("RGBA", im.size, RED + (255,)), (0, 0), m)
+        x += big.getlength(ch)
+    return im.crop(im.getbbox())
+
+
+def banner(w: int = 2560, h: int = 1440) -> Image.Image:
+    """Bannière (composition façon Nota Bene, identité à nous) : « VOTRE GRIOT / PRÉSENTE » à gauche, le logo en bloc
+    au centre, « HISTOIRE DE L'AFRIQUE / UN ROI, UN OBJET, UN ROYAUME » à droite ; fond noir uni ; le tout dans la
+    zone sûre de 1546 x 423 au centre."""
+    S = 4
+    ink = (12, 12, 12)
+    im = Image.new("RGB", (w * S, h * S), ink)
+    lg = stacked(S)
+    k = 310 * S / lg.height
+    lg = lg.resize((int(lg.width * k), int(lg.height * k)), Image.LANCZOS)
+    d = ImageDraw.Draw(im)
+    small = font(100, 800); small = font(int(100 * 19 * S / _cap(small)), 800)
+    sub = font(100, 600); sub = font(int(100 * 14 * S / _cap(sub)), 600)
+    tr = 0.32 * _cap(small); lead = 1.75 * _cap(small); gap = 44 * S
+    left = ["VOTRE GRIOT", "PRÉSENTE"]
+    lw = max(_tracked_w(t, small, tr) for t in left)
+    rw = _tracked_w("HISTOIRE DE L'AFRIQUE", small, tr)
+    x0 = (w * S - (lw + gap + lg.width + gap + rw)) / 2; y0 = (h * S - lg.height) // 2
+    lx = x0 + lw + gap
+    im.paste(lg, (int(lx), y0), lg)
+    top = y0 + 0.30 * lg.height                         # à hauteur de « AVANT LES »
+    for i, t in enumerate(left):
+        _tracked(d, x0 + lw - _tracked_w(t, small, tr), top + _cap(small) / 2 + (i - 0.5) * lead, t, small, WHITE, tr)
+    rx = lx + lg.width + gap; base = y0 + lg.height - lead   # au pied de « FRONTIÈRES »
+    _tracked(d, rx, base, "HISTOIRE", small, RED, tr)
+    _tracked(d, rx + _tracked_w("HISTOIRE ", small, tr) + tr, base, "DE L'AFRIQUE", small, WHITE, tr)
+    s_text = "UN ROI, UN OBJET, UN ROYAUME"
+    _tracked(d, rx, base + lead, s_text, sub, GREY, (rw - sum(sub.getlength(c) for c in s_text)) / (len(s_text) - 1))
+    return im.resize((w, h), Image.LANCZOS)
 
 
 def main() -> None:
