@@ -98,3 +98,17 @@ def test_mode_shorts_seuls(tmp_path):
     subprocess.run(["bash", "-e", "-c", _programme_script()], cwd=tmp_path, env=env, check=True, capture_output=True)
     o = dict(line.split("=", 1) for line in out.read_text().splitlines() if "=" in line)
     assert o["action"] == "shorts" and o["episode"].endswith("2026-12-12-behanzin")
+
+
+def test_rarete_demandee_pour_un_nouvel_episode_long():
+    from auracontent.channels.frontieres import rarete
+    lines = [{"text": " ".join(["mot"] * 99) + " fin."} for _ in range(15)]
+    shots = [{"type": "image", "image": f"a{i}", "keys": [[0, .5, .5, .6]], "t0": i, "t1": i + 1} for i in range(60)]
+    shots.insert(1, {"type": "map", "t0": 0.5, "t1": 0.9})
+    plan = {"format": "long", "title": "Un titre", "lines": lines}
+    assert any(e.startswith("[rarete]") for e in lint.check(plan, shots, [])[0])          # nouvel épisode : exigée
+    assert not any(e.startswith("[rarete]") for e in lint.check(plan, shots, None)[0])    # ancien épisode : non
+    plan["rarete"] = {"recherche": "x", "verdict": "rare", "angle": "y"}
+    assert not any(e.startswith("[rarete]") for e in lint.check(plan, shots, [])[0])
+    vids = [{"vues": 900_000}, {"vues": 120_000}, {"vues": 60_000}]
+    assert rarete.verdict(vids) == "saturé" and rarete.verdict(vids[1:2]) == "traité" and rarete.verdict([{"vues": 4000}]) == "rare"
