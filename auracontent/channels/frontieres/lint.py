@@ -185,6 +185,10 @@ def check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> t
                            "choisis un autre passage, ou dis dans la voix ce qu'écrivait la presse sans l'afficher")
 
     err_films(plan, shots, err)
+    from .sons import BRUITAGES
+    for b in plan.get("bruitages", []):
+        if b.get("son") not in BRUITAGES:
+            err("bruitage", f"bruitage « {b.get('son')} » inconnu (au choix : {', '.join(BRUITAGES)})")
     if long:                                        # un plan d'image très long fait diaporama : à couper
         for k, s in enumerate(shots):
             if s.get("type", "image") == "image" and s["t1"] - s["t0"] > 12:

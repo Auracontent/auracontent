@@ -310,6 +310,16 @@ basse grave en bourdon. Elle est adoucie et creusée autour de 2,8 kHz pour lais
   Les modes `mineur`, `majeur`, `sauta` prennent la gamme propre à la région. La tonalité et les figures changent
   aussi d'un épisode à l'autre : deux vidéos ne jouent jamais la même musique.
 - Musique en **stéréo** (pouce à gauche, index à droite, 2e voix et percussions placées) avec une acoustique de salle.
+- **Vrais instruments enregistrés** (`sons.py`, Freesound) : les frappes de djembé, doundoun, shekere, cloche, tambour
+  parlant, darbuka, bendir et les notes de kora, balafon, mbira, oud, marimba, ngoni, krar, valiha sont de vrais
+  enregistrements libres (CC0 ou CC BY, jamais « non commercial »), accordés à la note voulue ; le son calculé ne sert
+  plus que si un instrument manque. La bibliothèque est remplie par le workflow (secret `FREESOUND_API_KEY`) et
+  versionnée dans `assets/frontieres/sons/` ; `choix.json` y impose des sons précis. Les auteurs CC BY sont crédités
+  tout seuls dans la description.
+- **Bruitages** (`"bruitages"`) : de vrais sons d'ambiance sous la voix, aux moments où ils racontent quelque chose
+  (le palais qui brûle, l'armée en marche, le port) ; jamais en continu. Au choix : `feu`, `foule`, `chevaux`,
+  `canon`, `fusils`, `vent`, `pluie`, `mer`, `marche` (marché), `nuit`, `pas` (troupes), `bateau`.
+  `[{"son": "feu", "de": "L71", "a": "L73", "niveau": 0.25}]` (niveau 0,15 à 0,35 : on le sent plus qu'on ne l'entend).
 
 ## 10. Contrôle de la planche (obligatoire)
 

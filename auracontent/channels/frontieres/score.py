@@ -153,7 +153,7 @@ def _pan(x: np.ndarray, pan: float) -> np.ndarray:
 
 
 def compose(tl: Timeline, shot_starts: list[float], stamp_times: list[float],
-            swooshes: list[float] | None = None) -> tuple[np.ndarray, np.ndarray]:
+            swooshes: list[float] | None = None, library=None) -> tuple[np.ndarray, np.ndarray]:
     """(musique stéréo [n, 2], bruitages mono) à 44,1 kHz sur toute la durée de la vidéo.
 
     La palette d'instruments est celle de la région de l'épisode (palettes.py : `music.region`, ou devinée d'après le
@@ -162,8 +162,10 @@ def compose(tl: Timeline, shot_starts: list[float], stamp_times: list[float],
     from . import palettes
     global _root
     _root, shift = episode_key(tl.plan)
+    from . import sons
     pal = palettes.get(palettes.infer_region(tl.plan))
     ins = palettes.Instruments()
+    lib = library if library is not None else sons.Library()
     sy = Synth()
     D = tl.dur; n = int(SR * D); t = np.arange(n) / SR
     mus, sfx, gate = np.zeros((n, 2)), np.zeros(n), np.zeros(n)
@@ -182,10 +184,20 @@ def compose(tl: Timeline, shot_starts: list[float], stamp_times: list[float],
         return _root + 12 * (octave + o) + scale[k]
 
     def drum(ch, amp):
-        meth, kw = pal.drums[ch]
-        return getattr(ins, meth)(amp=amp, **kw)
+        meth, kw, *slot = pal.drums[ch]
+        real = lib.hit(slot[0], amp * 2.2) if slot else None      # vrai son enregistré (sons.py) s'il existe
+        return real if real is not None else getattr(ins, meth)(amp=amp, **kw)
 
-    lead, accomp, accent = getattr(ins, pal.lead), getattr(ins, pal.accomp), getattr(ins, pal.accent)
+    def voice(name):
+        """Instrument accordé : vraie note enregistrée accordée à la fréquence voulue, sinon synthèse."""
+        synth = getattr(ins, name); slot = palettes.REAL.get(name)
+
+        def play(f, amp, **kw):
+            real = lib.note(slot, f, amp * 2.0) if slot and lib.has(slot) else None
+            return real if real is not None else synth(f, amp, **kw)
+        return play
+
+    lead, accomp, accent = voice(pal.lead), voice(pal.accomp), getattr(ins, pal.accent)
     M = tl.plan.get("music", {})
     lo, hi = pal.pans["lead"]
     for si, sec in enumerate(M.get("sections", [["0", "fin", "mineur", 4.0, 1]])):
@@ -220,7 +232,10 @@ def compose(tl: Timeline, shot_starts: list[float], stamp_times: list[float],
                         put(mus, tj, accomp(hz(deg(scale, ad, 1)), 0.045), pal.pans["accomp"])
             if level >= 3 and cyc == 1:
                 hit_t = tt + int(pal.ticks * 0.75) * tick
-                if pal.accent == "talking":
+                real = lib.hit(palettes.REAL[pal.accent], 0.16)
+                if real is not None:
+                    put(mus, hit_t, real, 0.1)
+                elif pal.accent == "talking":
                     put(mus, hit_t, ins.talking(hz(55), 0.07, bend=0.5), 0.1)
                 elif pal.accent == "frame_snare":
                     put(mus, hit_t, ins.frame_snare(0.08), 0.1)
@@ -249,6 +264,12 @@ def compose(tl: Timeline, shot_starts: list[float], stamp_times: list[float],
         if float(amp) >= 0.7:                   # la musique se tait juste avant un retournement, puis repart
             breaths.append(tl.t(a))
     put(sfx, tl.vo_end - 0.1, sy.hit(36, 4, 0.8))
+    for b in tl.plan.get("bruitages", []):           # vrais bruitages (sons.py) : feu, foule, chevaux, canon…
+        t0 = tl.t(b.get("de", b.get("at", 0))); t1 = tl.t(b.get("a", b.get("to", t0 + 6)))
+        amb = lib.ambience(b["son"], max(0.5, t1 - t0), float(b.get("niveau", 0.25)))
+        if amb is not None:
+            put(sfx, t0, amb)
+    compose.used = lib
     for s0 in stamp_times:
         put(sfx, s0, sy.tama(hz(50), 0.45, dur=0.6, bend=0.6))
     for s0 in (shot_starts[1:] if swooshes is None else swooshes):
@@ -290,7 +311,12 @@ def reverb(x: np.ndarray, rt60: float = 1.7, wet: float = 0.22, predelay: float 
 
 def build(episode: Path, tl: Timeline, shot_starts: list[float], stamp_times: list[float],
           swooshes: list[float] | None = None) -> Path:
+    import json
     mus, sfx = compose(tl, shot_starts, stamp_times, swooshes)
+    lib = getattr(compose, "used", None)
+    (episode / "build").mkdir(exist_ok=True)
+    (episode / "build" / "sons.json").write_text(json.dumps(          # crédits des vrais sons (description.py)
+        {"credits": lib.credits() if lib else [], "sons": sorted(lib.used) if lib else []}, ensure_ascii=False))
     D = tl.dur
 
     def norm(x, p): return x / max(1e-9, np.abs(x).max()) * p

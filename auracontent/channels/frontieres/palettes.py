@@ -162,8 +162,15 @@ class Palette:
 
 
 S12 = "x.xx.xx.xx.x"
-WEST = {"B": ("skin", dict(f=85, drop=0.35, decay=11)), "T": ("skin", dict(f=300, drop=0.05, decay=24, snap=0.12)),
-        "S": ("slap", dict(bright=1.0)), "x": ("shaker", dict()), "k": ("bell", dict(f=880, dur=0.5))}
+# lettre -> (son calculé, paramètres, emplacement du vrai son dans sons.py) : le vrai son est joué s'il existe
+WEST = {"B": ("skin", dict(f=85, drop=0.35, decay=11), "djembe_basse"),
+        "T": ("skin", dict(f=300, drop=0.05, decay=24, snap=0.12), "djembe_ton"),
+        "S": ("slap", dict(bright=1.0), "djembe_claque"), "x": ("shaker", dict(), "shekere"),
+        "k": ("bell", dict(f=880, dur=0.5), "cloche")}
+# instrument calculé -> vrai son (sons.py) ; absent = toujours calculé (vièle, tambour à fente)
+REAL = {"kora": "kora", "ngoni": "ngoni", "krar": "krar", "valiha": "valiha", "oud": "oud", "mbira": "mbira",
+        "balafon": "balafon", "marimba": "marimba", "talking": "tambour_parlant", "frame_snare": "bendir",
+        "skin": "doundoun"}
 
 PALETTES = {
     "sahel": Palette(
@@ -184,7 +191,7 @@ PALETTES = {
         accomps=[[0, None, None, 2, None, None, 4, None, None, 2, None, None],
                  [-1, None, None, 1, None, None, 3, None, None, 1, None, None]],
         perc={0: "k.k.kk.k.k.k", 1: "k.kxkkxk.kxk", 2: "B..T.SB.T.TS"},     # la cloche tient le cycle (6/8 standard)
-        drums={**WEST, "B": ("skin", dict(f=70, drop=0.3, decay=8)), "k": ("bell", dict(f=990, dur=0.6))},
+        drums={**WEST, "B": ("skin", dict(f=70, drop=0.3, decay=8), "doundoun"), "k": ("bell", dict(f=990, dur=0.6), "cloche")},
         pans={"lead": (-0.25, 0.25), "accomp": -0.4, "bass": 0.0}),
     "ethiopie": Palette(
         "ethiopie", "Corne de l'Afrique (Éthiopie, Aksoum) : krar, masenqo, kebero, gammes qenet",
@@ -195,7 +202,8 @@ PALETTES = {
         accomps=[[4, None, None, None, None, None, 3, None, None, None, None, None],
                  [2, None, None, None, None, None, 1, None, None, None, None, None]],
         perc={1: "x..x.xx..x.x", 2: "B.TB.TB.T.TT"},                       # 6/8 « chik-chika »
-        drums={**WEST, "B": ("skin", dict(f=75, drop=0.25, decay=9)), "T": ("skin", dict(f=220, drop=0.1, decay=20, snap=0.08))},
+        drums={**WEST, "B": ("skin", dict(f=75, drop=0.25, decay=9), "doundoun"),
+               "T": ("skin", dict(f=220, drop=0.1, decay=20, snap=0.08), "djembe_ton"), "x": ("shaker", dict(), "hochet")},
         pans={"lead": (-0.3, 0.3), "accomp": 0.5, "bass": 0.0}),
     "australe": Palette(
         "australe", "Afrique australe (Grand Zimbabwe, Mutapa, Zoulous) : mbira en figures imbriquées, marimba, hosho",
@@ -205,7 +213,7 @@ PALETTES = {
                [[2, 6, 4, 6, 1, 5, 3, 5, 0, 4, 2, 4], [2, 6, 4, 6, 0, 4, 2, 4, -1, 3, 1, 3]]],
         accomps=[[0, None, 4, None, 2, None, 0, None, 5, None, 2, None], [-1, None, 3, None, 1, None, -1, None, 4, None, 1, None]],
         perc={1: "x.xx.xx.xx.x", 2: "B..x.xB.xx.x"},                       # hosho (hochets) en 12/8
-        drums={**WEST, "x": ("shaker", dict(grain=3)), "B": ("skin", dict(f=65, drop=0.3, decay=7))},
+        drums={**WEST, "x": ("shaker", dict(grain=3), "hochet"), "B": ("skin", dict(f=65, drop=0.3, decay=7), "doundoun")},
         pans={"lead": (-0.4, 0.4), "accomp": 0.3, "bass": 0.0}, octave=1),
     "madagascar": Palette(
         "madagascar", "Madagascar (Merina, Sakalava) : valiha, kabosy, hochets kaiamba, rythme ternaire",
@@ -215,7 +223,7 @@ PALETTES = {
                [[7, 5, 4, 2, 4, 5, 6, 4, 3, 1, 3, 4], [5, 4, 2, 0, 2, 4, 4, 2, 0, -1, 0, 2]]],
         accomps=[[0, None, 2, 0, None, 2, 1, None, 3, 1, None, 3], [2, None, 4, 2, None, 4, 0, None, 2, 0, None, 2]],
         perc={1: "xxxxxxxxxxxx", 2: "B.xT.xB.xT.x"},
-        drums={**WEST, "x": ("shaker", dict(grain=2))},
+        drums={**WEST, "x": ("shaker", dict(grain=2), "hochet")},
         pans={"lead": (-0.3, 0.3), "accomp": -0.45, "bass": 0.0}),
     "nord": Palette(
         "nord", "Afrique du Nord (Carthage, Maghreb, Égypte, Nubie) : oud, bendir, darbuka, gamme hijaz",
@@ -225,8 +233,8 @@ PALETTES = {
                [[4, 5, 4, 3, 2, None, 3, 2, 1, None, 2, 1, 0, None, None, None], [2, 3, 2, 1, 0, None, 1, 0, -1, None, 0, 1, 0, None, None, None]]],
         accomps=[[0] + [None] * 7 + [4] + [None] * 7, [3] + [None] * 7 + [0] + [None] * 7],
         perc={1: "F...F...F...F...", 2: "D..T..T.D...T..."},                # maqsum : doum, tek
-        drums={"F": ("frame_snare", dict()), "D": ("skin", dict(f=90, drop=0.3, decay=10)),
-               "T": ("slap", dict(bright=1.5)), "x": ("shaker", dict())},
+        drums={"F": ("frame_snare", dict(), "bendir"), "D": ("skin", dict(f=90, drop=0.3, decay=10), "darbuka_doum"),
+               "T": ("slap", dict(bright=1.5), "darbuka_tek"), "x": ("shaker", dict(), "hochet")},
         pans={"lead": (-0.2, 0.2), "accomp": 0.45, "bass": 0.0}, octave=0),
     "centre": Palette(
         "centre", "Afrique centrale (Kongo, Kuba, Luba, Lunda) : likembe, tambours à fente, polyrythmie",
@@ -236,7 +244,7 @@ PALETTES = {
                [[4, 3, 2, None, 3, 2, 1, None, 2, 1, 0, None], [3, 2, 1, None, 2, 1, 0, None, 1, 0, -1, None]]],
         accomps=[[0, None, None, 2, None, 0, None, None, 2, None, 1, None], [1, None, None, 3, None, 1, None, None, 2, None, 0, None]],
         perc={1: "x.x.xx.x.x.x", 2: "B.x.T.Bx.T.x"},                       # 3 contre 2 sous la figure
-        drums={**WEST, "B": ("skin", dict(f=60, drop=0.3, decay=8))},
+        drums={**WEST, "B": ("skin", dict(f=60, drop=0.3, decay=8), "doundoun"), "x": ("shaker", dict(), "hochet")},
         pans={"lead": (-0.35, 0.35), "accomp": 0.4, "bass": 0.0}),
     "swahili": Palette(
         "swahili", "Côte swahilie (Kilwa, Zanzibar, Mombasa) : oud, qanun en arpèges, ngoma, hochets",
@@ -246,7 +254,7 @@ PALETTES = {
                [[2, 3, 4, None, 4, 3, 2, None, 1, 2, 3, None, 3, 2, 0, None], [0, 1, 2, None, 2, 1, 0, None, -1, 0, 1, None, 0, None, None, None]]],
         accomps=[[0, None, 4, None, 7, None, 4, None] * 2, [-1, None, 3, None, 6, None, 3, None] * 2],
         perc={1: "x.x.x.x.x.x.x.x.", 2: "B..xT.x.B.xxT.x."},
-        drums={**WEST, "B": ("skin", dict(f=80, drop=0.3, decay=10))},
+        drums={**WEST, "B": ("skin", dict(f=80, drop=0.3, decay=10), "doundoun"), "x": ("shaker", dict(), "hochet")},
         pans={"lead": (-0.2, 0.2), "accomp": -0.5, "bass": 0.0}, octave=0),
 }
 DEFAULT = "sahel"
