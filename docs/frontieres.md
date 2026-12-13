@@ -60,14 +60,20 @@ de la niche ce mois-ci, et fais de même avec ce que tu trouves.
 2. Sinon, **le premier sujet non coché de `episodes/frontieres/sujets.md`** (la liste du créateur ; les séries s'y
    suivent dans l'ordre). Après le commit de l'épisode, coche la ligne et note le dossier :
    `- [x] Soundiata Keïta … → 2026-12-21-soundiata-kirina`. Si le sujet est impossible (pas assez d'archives,
-   faits invérifiables), écris pourquoi sous la ligne (`  - reporté : …`) et prends le suivant.
+   faits invérifiables), écris pourquoi sous la ligne (`  - reporté : …`) et prends le suivant. Lis aussi l'angle
+   après le tiret long et les lignes ↳ en dessous (recoupement, doublon : coche alors les deux lignes avec le même
+   dossier), et respecte les **principes** écrits en tête de `sujets.md`.
 3. Sinon, choisis toi-même, avec les règles ci-dessous.
 
-**Raconter ce que YouTube n'a pas encore raconté.** Avant de te décider, cherche le sujet :
+**Raconter ce que YouTube n'a pas encore raconté, ou le raconter autrement.** Les règles de lecture de la liste
+(un sujet = une histoire concrète, angles à vérifier, lignes ↳, sujets sensibles, sujets proposés) sont en tête de
+`sujets.md`. Avant de te décider, cherche le sujet :
 `uv run python -m auracontent.channels.frontieres.rarete "<sujet>"` (vidéos françaises, toutes durées, les plus vues
-d'abord). Verdict « rare » : fonce. « Traité » : garde le sujet mais prends **un autre angle** (un autre personnage,
-un objet, un témoin, une source peu connue : un récit d'al-Umari plutôt que l'histoire de Mansa Moussa que tout le
-monde a vue). « Saturé » : autre sujet, sauf angle vraiment neuf. Note-le dans `plan.json` :
+d'abord). Verdict « rare » : fonce. « Traité » ou « saturé » : **garde le sujet** (un sujet de `sujets.md` ne
+s'écarte jamais parce que des documentaires existent déjà), mais prends **un angle neuf** : un autre personnage,
+un objet, un témoin, une source peu connue (un récit d'al-Umari plutôt que l'histoire de Mansa Moussa que tout le
+monde a vue), un fait que les vidéos existantes ne disent pas. Hors liste, un sujet « saturé » sans angle neuf se
+remplace. Note-le dans `plan.json` :
 `"rarete": {"recherche": "…", "verdict": "rare", "videos": ["https://…"], "angle": "ce que les autres ne racontent pas"}`
 (`lint` le demande pour chaque nouvel épisode long). Un sujet rare se mérite par ses sources : traditions orales et
 épopées se disent comme telles (« selon l'épopée de Soundiata », « les griots racontent »), jamais comme des faits.
