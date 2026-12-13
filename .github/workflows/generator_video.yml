@@ -487,6 +487,29 @@ jobs:
           git add "$E/publication.json" && git commit -q -m "chore(frontieres): $(basename "$E") déposé pour publication" \
             && (git pull -q --rebase && git push -q || echo "::warning::marqueur de dépôt non poussé")
 
+      # Shorts tirés de l'épisode long (2 au plus, shorts.py) : voix déjà lue, archives déjà là ; déposés dans
+      # frontieres-shorts/ et publiés un par un après la vidéo longue (config/channels/frontieres_shorts.yaml).
+      # Non bloquant : un Short raté n'empêche jamais l'épisode de la semaine.
+      - name: Shorts de l'épisode
+        if: ${{ steps.ep.outputs.action != 'rien' && (github.event_name != 'workflow_dispatch' || inputs.frontieres_upload != false) && steps.done.outputs.complete == 'true' }}
+        continue-on-error: true
+        run: |
+          E="${{ steps.done.outputs.dir }}"
+          uv run python -m auracontent.channels.frontieres.cli "$E" shorts
+          for d in episodes/frontieres/shorts/$(basename "$E")-short-*/; do
+            d="${d%/}"; [ -f "$d/plan.json" ] || continue
+            if uv run python -m auracontent.channels.frontieres.cli "$d" stills \
+               && uv run python -m auracontent.channels.frontieres.cli "$d" render \
+               && uv run python -m auracontent.channels.frontieres.cli "$d" upload --channel frontieres_shorts; then
+              echo "Short déposé : $d"
+            else
+              echo "::warning::Short non fait : $d"
+            fi
+          done
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add episodes/frontieres/shorts 2>/dev/null || true
+          git diff --cached --quiet || (git commit -q -m "chore(frontieres): shorts de $(basename "$E")" && (git pull -q --rebase && git push -q || echo "::warning::shorts non poussés"))
+
       # Aperçu animé du README : quelques secondes de la vraie vidéo, remplacé à chaque dépôt (scripts/apercu_gif.py)
       - name: Aperçu du README
         if: ${{ steps.ep.outputs.action != 'rien' && (github.event_name != 'workflow_dispatch' || inputs.frontieres_upload != false) && steps.done.outputs.complete == 'true' }}
@@ -513,6 +536,7 @@ jobs:
           name: frontieres-${{ github.run_id }}
           path: |
             episodes/frontieres/*/out/*.mp4
+            episodes/frontieres/shorts/*/out/*.mp4
             episodes/frontieres/*/stills.jpg
             episodes/frontieres/essais/*/out/*.mp4
             episodes/frontieres/essais/*/stills.jpg

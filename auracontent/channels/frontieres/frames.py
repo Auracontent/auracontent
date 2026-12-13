@@ -230,7 +230,7 @@ class Renderer:
                 if not seg.exists():
                     raise ValueError(f"plan.json : extrait de film « {seg.name} » absent de film/ (plan film {s['from']}) : "
                                      "lancer fetch")
-                need = (s["t1"] - s["t0"]) * float(s.get("speed", 1.0))
+                need = (s["t1"] - s["t0"]) * float(s.get("speed", 1.0)) + float(s.get("decale", 0))
                 have = films.probe_frames(seg) / films.FPS
                 if need > have + 0.05:
                     raise ValueError(f"plan.json : le plan film {s['from']} dure {need:.1f} s, l'extrait n'a que "
@@ -268,7 +268,7 @@ class Renderer:
         rd = self.readers.get(seg.name)
         if rd is None:
             rd = self.readers[seg.name] = films.Reader(seg)
-        idx = int(round((t - s["t0"]) * float(s.get("speed", 1.0)) * films.FPS))
+        idx = int(round(((t - s["t0"]) * float(s.get("speed", 1.0)) + float(s.get("decale", 0))) * films.FPS))
         src = self.grade(rd.frame(idx))
         cx, cy, h = keyed(s.get("keys") or [[0, .5, .5, 1.0], [1, .5, .5, .94]], u)
         if s.get("cadre") == "entier":

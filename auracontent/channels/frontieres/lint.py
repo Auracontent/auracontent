@@ -127,7 +127,21 @@ def sameness(plan: dict, history: list[dict]) -> list[str]:
     return out
 
 
+EXTRAIT_SKIP = ("map", "ouverture", "longueur", "boucle", "date", "tic", "ressemble", "densite", "chapitres", "rythme")
+
+
 def check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> tuple[list[str], list[str]]:
+    """Voir _check ; un Short tiré d'un épisode long (`extrait_de`) garde les règles des documents (journal, film,
+    bruitage, répétition, titre) mais pas celles d'écriture d'un Short original (le texte vient de l'épisode long)."""
+    errors, warnings = _check(plan, shots, history)
+    if plan.get("extrait_de"):
+        skip = tuple(f"[{r}]" for r in EXTRAIT_SKIP)
+        errors = [e for e in errors if not e.startswith(skip)]
+        warnings = [w for w in warnings if not w.startswith(skip)]
+    return errors, warnings
+
+
+def _check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> tuple[list[str], list[str]]:
     """(erreurs, avertissements) pour un plan dont les plans `shots` ont leurs temps `t0`/`t1` résolus.
 
     `history` : les plans des épisodes précédents (du plus ancien au plus récent) ; None = pas de contrôle des tics
@@ -275,6 +289,8 @@ TEXT_RULES = ("tic", "date", "longueur", "titre")
 def text_errors(plan: dict, history: list[dict] | None = None) -> list[str]:
     """Règles qui ne dépendent que du texte : vérifiées AVANT la voix, pour ne pas dépenser le quota Gemini sur une
     voix que la planche refusera ensuite (Abomey, 12/12 : 119 mots refusés après génération, quota épuisé)."""
+    if plan.get("extrait_de"):
+        return []                                   # texte et voix repris de l'épisode long
     errors, _ = check(plan, [], history)
     return [e for e in errors if e.startswith(tuple(f"[{r}]" for r in TEXT_RULES))]
 

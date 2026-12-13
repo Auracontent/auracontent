@@ -1,0 +1,22 @@
+# Shorts tirés des épisodes longs d'« Avant les Frontières » (auracontent/channels/frontieres/shorts.py) : 2 au plus par
+# épisode, déposés avec l'épisode long dans un dossier à part, publiés UN par lancement, du plus ancien au plus récent
+# (cron-job : publisher.yml avec channels=frontieres_shorts, le lundi et le mardi après la vidéo longue du dimanche).
+# Même chaîne YouTube et mêmes secrets qu'Avant les Frontières. Uniquement des NOMS de variables, jamais de secret.
+channel_name: "frontieres_shorts"
+enabled: true
+
+publish:
+  hf_repo: "soradata/AIShortvideos"
+  hf_folder: "frontieres-shorts"
+  ordre: "file"                # la plus ancienne vidéo pas encore publiée (marque .publie sur Hugging Face)
+  age_max_jours: 14
+  zernio_key_env: "ZERNIO_API_KEY_FRONTIERES"
+  platforms:                   # TikTok quand le compte existera : {platform: tiktok, account_env: TIKTOK_ACCOUNT_ID_FRONTIERES}
+    - {platform: youtube, account_env: YOUTUBE_ACCOUNT_ID_FRONTIERES}
+  youtube:
+    categoryId: "27"
+    containsSyntheticMedia: true
+  delay_between_platforms: 15
+  first_comment: "▶ L'histoire complète est sur la chaîne, en vidéo longue. Quel roi, quel royaume veux-tu voir ensuite ?"
+  fallback_hashtags: "#histoire #afrique #histoireafricaine #avantlesfrontieres #shorts"
+  brand_hashtag: "#avantlesfrontieres"

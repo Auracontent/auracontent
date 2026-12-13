@@ -71,5 +71,10 @@ episodes/frontieres/longs/*/voice/blocs/
 episodes/frontieres/longs/*/build/
 episodes/frontieres/longs/*/out/
 episodes/frontieres/**/film/
+episodes/frontieres/shorts/*/img/*.jpg
+episodes/frontieres/shorts/*/img/*.depth.png
+episodes/frontieres/shorts/*/voice/*.wav
+episodes/frontieres/shorts/*/build/
+episodes/frontieres/shorts/*/out/
 episodes/frontieres/essais/*/build/
 episodes/frontieres/essais/*/out/

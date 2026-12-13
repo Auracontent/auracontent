@@ -76,6 +76,9 @@ def _history(ep: Path) -> list[dict] | None:
 def check_plan(r: Renderer) -> None:
     """Règles éditoriales (lint.py) : les avertissements s'affichent, les erreurs bloquent la planche."""
     errors, warnings = lint.check(r.plan, r.shots, _history(r.ep))
+    if r.plan.get("format") == "long" and r.plan.get("shorts"):   # passages choisis pour les Shorts (shorts.py)
+        from . import shorts as _shorts
+        errors += [f"[shorts] {m}" for m in _shorts.problems(r.plan, r.tl)]
     for w in warnings:
         print(f"   ⚠️ {w}")
     if errors:
@@ -231,7 +234,7 @@ VOIX_INCOMPLETE = 75   # code de sortie : voix à finir au prochain lancement (l
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("episode", type=Path)
-    ap.add_argument("step", choices=["fetch", "voice", "stills", "render", "all", "upload"])
+    ap.add_argument("step", choices=["fetch", "voice", "stills", "render", "all", "upload", "shorts"])
     ap.add_argument("--workers", type=int, default=None)
     ap.add_argument("--channel", default="frontieres", help="chaîne dont la section publish sert à l'upload")
     a = ap.parse_args(argv)
@@ -257,6 +260,10 @@ def main(argv=None) -> int:
                 return VOIX_INCOMPLETE
         elif s == "stills":
             stills(ep)
+        elif s == "shorts":                          # Shorts tirés de l'épisode long (shorts.py)
+            from . import shorts as _shorts
+            for d in _shorts.make(ep):
+                print(f"   ▶ {d}")
         elif s == "upload":
             path = upload(ep, a.channel)
             (ep / "publication.json").write_text(json.dumps(    # marqueur : l'épisode est déposé, à publier
