@@ -64,7 +64,11 @@ def publish_channel(channel: str) -> bool:
     queue = cfg.get("ordre") == "file"          # Shorts tirés d'un épisode long : un par lancement, dans l'ordre
     if queue:
         from auracontent.services.publishing.hf_storage import get_next_waiting
-        video = get_next_waiting(cfg["hf_repo"], cfg.get("hf_folder", channel), int(cfg.get("age_max_jours", 14)))
+        try:
+            video = get_next_waiting(cfg["hf_repo"], cfg.get("hf_folder", channel), int(cfg.get("age_max_jours", 14)))
+        except RuntimeError as e:                 # file vide (Shorts pas encore faits cette semaine) : pas une panne
+            print(f"⏭️ {channel} : {e}")
+            return True
     else:
         video = get_latest_video(cfg["hf_repo"], cfg.get("hf_folder", channel), max_age_days=int(cfg.get("age_max_jours", 0)))
     check_audio_loudness(video.url, report_path=f"loudness_report_{channel}.txt")

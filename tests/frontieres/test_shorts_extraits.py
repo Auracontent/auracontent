@@ -99,3 +99,10 @@ def test_shorts_sur_youtube_et_tiktok_long_sur_youtube():
     wf = yaml.safe_load((ROOT / ".github/workflows/publisher.yml").read_text())
     env = next(s for s in wf["jobs"]["publier_video"]["steps"] if s.get("name", "").endswith("Publier"))["env"]
     assert "TIKTOK_ACCOUNT_ID_FRONTIERES" in env
+
+
+def test_file_vide_rien_a_publier_sans_erreur(monkeypatch):
+    from auracontent.cli import publish
+    monkeypatch.setattr(hf_storage, "HfApi", lambda token=None: _Api([]))
+    monkeypatch.setattr(publish, "check_audio_loudness", lambda *a, **k: (_ for _ in ()).throw(AssertionError("rien à vérifier")))
+    assert publish.publish_channel("frontieres_shorts") is True
