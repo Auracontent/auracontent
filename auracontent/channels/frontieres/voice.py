@@ -453,7 +453,18 @@ def build(episode: Path) -> dict:
         pause = float(ln.get("pause", default_pause))
         if ln is not plan["lines"][-1]:
             seq.append(np.zeros(int(pause * SR))); t += pause
-    _write(out / "voice.wav", polish(np.concatenate(seq)))
+    raw = np.concatenate(seq)
+    from auracontent.services.audios.audio import crackles
+    bursts = crackles(raw, SR)
+    if bursts:                                     # grésillements restants : signalés avec leur instant, puis effacés
+        print("   ⚠️ grésillement(s) dans la voix, effacé(s) : " + ", ".join(f"{a:.1f}-{b:.1f} s" for a, b in bursts))
+        for a, b in bursts:
+            i, j = int(a * SR), int(b * SR)
+            raw[i:j] = 0
+            f = min(int(0.01 * SR), i, len(raw) - j)
+            if f:
+                raw[i - f:i] *= np.linspace(1, 0, f); raw[j:j + f] *= np.linspace(0, 1, f)
+    _write(out / "voice.wav", polish(raw))
     timing = {"duration": round(t, 3), "lines": lines}
     (out / "timing.json").write_text(json.dumps(timing, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"   voix : {len(lines)} phrases, {t:.1f} s")
