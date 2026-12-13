@@ -48,6 +48,7 @@ jobs:
           # frontieres (Avant les Frontières)
           ZERNIO_API_KEY_FRONTIERES: ${{ secrets.ZERNIO_API_KEY_FRONTIERES }}
           YOUTUBE_ACCOUNT_ID_FRONTIERES: ${{ secrets.YOUTUBE_ACCOUNT_ID_FRONTIERES }}
+          TIKTOK_ACCOUNT_ID_FRONTIERES: ${{ secrets.TIKTOK_ACCOUNT_ID_FRONTIERES }}   # Shorts tirés des épisodes longs
         run: uv run python -m auracontent.cli.publish $CHANNELS
 
       - name: 💾 Sauvegarder les rapports de loudness

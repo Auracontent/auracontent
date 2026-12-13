@@ -88,3 +88,14 @@ def test_file_de_publication(monkeypatch):
     files.append(f"frontieres-shorts/{d}_090100_B.publie")
     with pytest.raises(RuntimeError, match="Aucune vidéo en attente"):
         hf_storage.get_next_waiting("r", "frontieres-shorts")
+
+
+def test_shorts_sur_youtube_et_tiktok_long_sur_youtube():
+    from auracontent.channels.config import load_channel_config
+    import yaml
+    shorts_cfg = load_channel_config("frontieres_shorts")["publish"]
+    assert [x["platform"] for x in shorts_cfg["platforms"]] == ["youtube", "tiktok"]
+    assert [x["platform"] for x in load_channel_config("frontieres")["publish"]["platforms"]] == ["youtube"]
+    wf = yaml.safe_load((ROOT / ".github/workflows/publisher.yml").read_text())
+    env = next(s for s in wf["jobs"]["publier_video"]["steps"] if s.get("name", "").endswith("Publier"))["env"]
+    assert "TIKTOK_ACCOUNT_ID_FRONTIERES" in env
