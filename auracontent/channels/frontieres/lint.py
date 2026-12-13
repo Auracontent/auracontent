@@ -184,6 +184,8 @@ def check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> t
             err("journal", f"plan {k} : l'extrait contient un terme raciste de la presse coloniale (« {bad[0]} ») : "
                            "choisis un autre passage, ou dis dans la voix ce qu'écrivait la presse sans l'afficher")
 
+    err_films(plan, shots, err)
+
     uses = Counter(s.get("image") for s in shots if s.get("image"))
     for key, n in uses.items():
         if n > MAX_IMAGE_USES:
@@ -255,3 +257,36 @@ def text_errors(plan: dict, history: list[dict] | None = None) -> list[str]:
     voix que la planche refusera ensuite (Abomey, 12/12 : 119 mots refusés après génération, quota épuisé)."""
     errors, _ = check(plan, [], history)
     return [e for e in errors if e.startswith(tuple(f"[{r}]" for r in TEXT_RULES))]
+
+
+def err_films(plan: dict, shots: list[dict], err) -> None:
+    """Films d'archives (films.py) : courts, jamais accélérés, une ponctuation et pas le fond de la vidéo."""
+    from . import films
+    fs = [s for s in shots if s.get("type") == "film"]
+    if not fs:
+        return
+    declared = plan.get("films") or {}
+    seen = Counter()
+    for k, s in enumerate(shots):
+        if s.get("type") != "film":
+            continue
+        d = s["t1"] - s["t0"]
+        if s.get("film") not in declared:
+            err("film", f"plan {k} : film « {s.get('film')} » absent de \"films\"")
+        if d > films.MAX_SECONDS + 0.05:
+            err("film", f"plan {k} : film de {d:.1f} s (maximum {films.MAX_SECONDS:g} s) : coupe plus tôt ou "
+                        "reprends un autre passage du film plus loin")
+        if d < films.MIN_SECONDS - 0.05:
+            err("film", f"plan {k} : film de {d:.1f} s (minimum {films.MIN_SECONDS:g} s) : un plan filmé doit se voir")
+        sp = float(s.get("speed", 1.0))
+        if not 0.5 <= sp <= 1.0:
+            err("film", f"plan {k} : vitesse {sp:g} : de 0,5 (ralenti) à 1 ; jamais accéléré (effet comique)")
+        seen[(s.get("film"), films.parse_start(s.get("start", 0)))] += 1
+    for (key, st), n in seen.items():
+        if n > 1:
+            err("film", f"le passage {st:g} s du film « {key} » revient {n} fois : chaque plan filmé est unique")
+    total = sum(s["t1"] - s["t0"] for s in fs)
+    dur = max(s["t1"] for s in shots) or 1
+    if total > films.MAX_SHARE * dur:
+        err("film", f"{total:.0f} s de films sur {dur:.0f} s ({100 * total / dur:.0f} %, maximum "
+                    f"{100 * films.MAX_SHARE:.0f} %) : les films ponctuent, les archives fixes racontent")

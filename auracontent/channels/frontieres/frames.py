@@ -14,6 +14,8 @@ Types de plans (clé "type", "image" par défaut) :
   journal  page de journal d'époque : {"image": clé (scan de la page), "keys": [[u, cx, cy, h], ...] (la caméra va
          vers l'article), "quote": "extrait mot pour mot", "source": "Le Petit Journal, 20 novembre 1892",
          "quote_at": 0.25 (moment du plan où l'extrait apparaît, 0..1)}
+  film   film d'archive libre (films.py) : {"film": clé, "start": secondes dans le film, "speed": 1,
+         "keys": [[u, cx, cy, h], ...] (facultatif), "cadre": "plein" | "entier", "fx": {"gray": 1, "dark": 0.2}}
 """
 from __future__ import annotations
 
@@ -28,7 +30,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from config.settings import ASSETS_DIR
 
-from . import depth
+from . import depth, films
 from .timeline import FPS, H, W, Timeline
 
 FONTS = ASSETS_DIR / "frontieres" / "fonts"
@@ -121,6 +123,7 @@ class Renderer:
         self.rng = np.random.default_rng(3)
         self.images: dict[str, np.ndarray] = {}
         self.depths: dict[str, np.ndarray | None] = {}
+        self.readers: dict[str, films.Reader] = {}
         self.shots = []
         for s in self.plan["shots"]:
             d = dict(s); d["t0"], d["t1"] = tl.t(s["from"]), tl.t(s["to"]); self.shots.append(d)
@@ -164,6 +167,16 @@ class Renderer:
             raise ValueError("plan.json : le dernier plan doit aller jusqu'à \"fin\"")
         for s in self.shots:
             kind = s.get("type", "image")
+            if kind == "film":
+                seg = self.film_path(s)
+                if not seg.exists():
+                    raise ValueError(f"plan.json : extrait de film « {seg.name} » absent de film/ (plan film {s['from']}) : "
+                                     "lancer fetch")
+                need = (s["t1"] - s["t0"]) * float(s.get("speed", 1.0))
+                have = films.probe_frames(seg) / films.FPS
+                if need > have + 0.05:
+                    raise ValueError(f"plan.json : le plan film {s['from']} dure {need:.1f} s, l'extrait n'a que "
+                                     f"{have:.1f} s (fin du film ?) : avance « start » ou raccourcis le plan")
             for key in [s.get("image"), s.get("background"), (s.get("top") or {}).get("image"), (s.get("bottom") or {}).get("image")]:
                 if key and not (self.ep / "img" / f"{key}.jpg").exists():
                     raise ValueError(f"plan.json : image « {key} » absente de img/ (plan {kind} {s['from']})")
@@ -171,17 +184,49 @@ class Renderer:
     # ---------- sources ----------
     def img(self, key: str) -> np.ndarray:
         if key not in self.images:
-            a = cv2.imread(str(self.ep / "img" / f"{key}.jpg"), cv2.IMREAD_COLOR)[..., ::-1].astype(np.float32)
-            g = a.mean(axis=2, keepdims=True)
-            grade = self.plan.get("grade", "clair")
-            if grade == "sepia":     # ancien rendu : sépia marqué, sombre
-                a = 0.35 * a + 0.65 * np.concatenate([g * 1.07, g * 0.98, g * 0.84], axis=2)
-            elif grade == "clair":   # défaut (2/12/2026) : teinte chaude légère et image éclaircie, pour le flux Shorts
-                a = 0.6 * a + 0.4 * np.concatenate([g * 1.06, g * 1.0, g * 0.9], axis=2)
-                a = 255 * (np.clip(a, 0, 255) / 255) ** 0.82
-            a = (a - a.mean()) * 1.18 + a.mean()
-            self.images[key] = np.clip(a, 0, 255).astype(np.uint8)
+            self.images[key] = self.grade(cv2.imread(str(self.ep / "img" / f"{key}.jpg"), cv2.IMREAD_COLOR)[..., ::-1])
         return self.images[key]
+
+    def grade(self, rgb: np.ndarray) -> np.ndarray:
+        """Étalonnage de la chaîne, le même pour les images et les films (un film ne doit pas « sauter » à l'œil)."""
+        a = rgb.astype(np.float32)
+        g = a.mean(axis=2, keepdims=True)
+        grade = self.plan.get("grade", "clair")
+        if grade == "sepia":     # ancien rendu : sépia marqué, sombre
+            a = 0.35 * a + 0.65 * np.concatenate([g * 1.07, g * 0.98, g * 0.84], axis=2)
+        elif grade == "clair":   # défaut (2/12/2026) : teinte chaude légère et image éclaircie, pour le flux Shorts
+            a = 0.6 * a + 0.4 * np.concatenate([g * 1.06, g * 1.0, g * 0.9], axis=2)
+            a = 255 * (np.clip(a, 0, 255) / 255) ** 0.82
+        a = (a - a.mean()) * 1.18 + a.mean()
+        return np.clip(a, 0, 255).astype(np.uint8)
+
+    def film_path(self, s: dict) -> Path:
+        return self.ep / "film" / films.segment_name(s["film"], films.parse_start(s.get("start", 0)))
+
+    def film_frame(self, s: dict, t: float, u: float) -> np.ndarray:
+        """Plan filmé : l'image du film au bon instant, étalonnée comme les archives, cadrée (plein écran par défaut,
+        ou film entier sur fond flou), légère poussée de caméra si aucun cadrage n'est donné."""
+        seg = self.film_path(s)
+        rd = self.readers.get(seg.name)
+        if rd is None:
+            rd = self.readers[seg.name] = films.Reader(seg)
+        idx = int(round((t - s["t0"]) * float(s.get("speed", 1.0)) * films.FPS))
+        src = self.grade(rd.frame(idx))
+        cx, cy, h = keyed(s.get("keys") or [[0, .5, .5, 1.0], [1, .5, .5, .94]], u)
+        if s.get("cadre") == "entier":
+            ih, iw = src.shape[:2]; sc = min(W / iw, H / ih) * (1 / max(h, 0.5))
+            fit = cv2.resize(src, (max(2, int(iw * sc)), max(2, int(ih * sc))), interpolation=cv2.INTER_LINEAR)
+            back = cv2.GaussianBlur(self.crop(None, .5, .5, 1.0, src=cv2.resize(src, (iw // 4, ih // 4))), (0, 0), 12)
+            fr = back.astype(np.float32) * 0.35
+            paste(fr, np.dstack([fit, np.full(fit.shape[:2], 255, np.uint8)]), W / 2, H / 2)
+        else:
+            fr = self.crop(None, cx, cy, h, src=src).astype(np.float32)
+        fx = s.get("fx", {})
+        if fx.get("gray"):
+            fr[:] = fr.mean(axis=2, keepdims=True)
+        if fx.get("dark"):
+            fr *= 1 - float(fx["dark"])
+        return fr
 
     def crop(self, key, cx, cy, h, ow=None, oh=None, src: np.ndarray | None = None) -> np.ndarray:
         ow, oh = ow or W, oh or H               # taille du format choisi (pas celle connue au chargement du module)
@@ -339,6 +384,8 @@ class Renderer:
             return self.sign_frame(s, u)
         if kind == "journal":
             return self.journal_frame(s, u)
+        if kind == "film":
+            return self.film_frame(s, t, u)
         if kind == "card":
             fr = self.blurred(s.get("background")).copy() if s.get("background") else self.fog(t)
             v = ease(u * 4)

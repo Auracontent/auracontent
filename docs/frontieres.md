@@ -234,6 +234,29 @@ illustré », « L'Illustration », « Le Journal illustré »). Un ou deux extr
   tyran sanguinaire » pour montrer comment on le voyait, sans le reprendre à ton compte (section 2).
 - Pas de tampon, d'étiquette ni de sous-titre par-dessus l'extrait.
 
+### Les films d'archives (`"type": "film"`)
+
+Quelques secondes de vrai film d'époque (une colonne en marche, un port, une cérémonie filmée en 1930) font plus vrai
+que n'importe quelle image fixe. **Seulement des films libres et de qualité professionnelle** :
+- **Source : Wikimedia Commons uniquement** (catégories « Films of Africa », « Documentary films », fonds NARA,
+  Archives nationales, ECPAD versés sur Commons…). Jamais YouTube, Internet Archive, British Pathé, INA, Gaumont
+  Pathé : licence douteuse ou payante.
+- Chercher : `uv run python -m auracontent.channels.frontieres.sources "Dahomey" --films` (✅ = libre, réel et net ;
+  ⛔ = refusé, avec la raison). `fetch` vérifie à nouveau la licence (domaine public, CC0, CC BY, CC BY-SA), refuse
+  toute vidéo **générée, recolorisée ou « améliorée » par IA** et toute source de moins de 360 lignes.
+- Dans `plan.json` : `"films": {"colonne": "File:Nom du film.webm"}` puis le plan
+  `{"type": "film", "film": "colonne", "start": "1:23.5", "from": …, "to": …}`. Facultatif : `"speed": 0.7`
+  (ralenti, de 0,5 à 1 ; jamais accéléré), `"keys"` (cadrage dans le film, comme une image), `"cadre": "entier"`
+  (film entier sur fond flou, si le plein cadre coupe le sujet), `"fx": {"gray": 1}`.
+- **Le passage se choisit en regardant le film** (sa page Commons) : un plan stable, net, sans carton de titre, sans
+  logo ni texte incrusté, qui montre ce que dit la phrase. Un film tourné ailleurs ou plus tard ne sert jamais
+  d'« illustration » : il montre le lieu et l'époque dont parle la voix, sinon une étiquette dit ce qu'on voit
+  (« FILM DE 1931 · PORTO-NOVO »).
+- 2 à 12 s par plan, au plus 30 % de la vidéo en films (`lint`), chaque passage une seule fois. Short : 0 à 2 plans
+  filmés ; épisode long : 3 à 8, aux moments forts. Le son du film n'est jamais repris (la voix et la musique restent).
+- Les crédits (titre, auteur, licence, page) vont dans `img/credits.json` (clé `film:<clé>`) : les citer dans la
+  description comme les images.
+
 ## 8. L'habillage
 
 Couleurs, polices et filigrane sont ceux de la chaîne (moteur, et section `marque` de
@@ -292,6 +315,8 @@ qu'il reste :
 - un texte coupé au bord, une carte dont le repère sort de l'écran ;
 - deux images de suite presque identiques ;
 - une image qui contredit la section 2 (photo humiliante, cliché).
+- un plan filmé avec un logo, un texte incrusté, un carton de titre, une image floue ou noire, ou qui montre autre
+  chose que la phrase (change `start` ou retire le film).
 
 Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits invérifiables), écris le problème dans
 `PROBLEME.md` dans le dossier de l'épisode, commite et arrête-toi : ne publie jamais un short au rabais.

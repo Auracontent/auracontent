@@ -11,6 +11,8 @@ Pas de Gallica (BnF) : la BnF fait payer toute utilisation commerciale, même d'
 
 Chercher dans les trois sources d'un coup (pour le réalisateur) :
     uv run python -m auracontent.channels.frontieres.sources "Dahomey" [--n 8]
+Films d'archives libres (Commons, contrôlés par films.py) :
+    uv run python -m auracontent.channels.frontieres.sources "Dahomey" --films
 """
 from __future__ import annotations
 
@@ -130,6 +132,28 @@ def search_loc(q: str, n: int) -> list[dict]:
     return out
 
 
+def search_films(q: str, n: int) -> list[dict]:
+    """Films d'archives sur Commons, avec les contrôles de films.py (licence, IA, définition)."""
+    from . import films
+    r = requests.get(COMMONS_API, headers=UA, timeout=60, params={
+        "action": "query", "format": "json", "list": "search", "srsearch": f"{q} filetype:video",
+        "srnamespace": 6, "srlimit": n * 2})
+    r.raise_for_status()
+    titles = [x["title"] for x in r.json().get("query", {}).get("search", [])]
+    meta = films.info(titles) if titles else {}
+    out = []
+    for t in titles:
+        m = meta.get(t, {})
+        why = films.check(t, m)
+        out.append({"source": "Commons (film)", "id": t, "title": t[5:], "license": m.get("license", ""),
+                    "free": not why, "preview": m.get("page"),
+                    "detail": f"{films.best_height(m)} lignes, {float(m.get('duration') or 0):.0f} s"
+                              + (f" ; refusé : {why[0].split(' : ', 1)[-1]}" if why else "")})
+        if len(out) >= n:
+            break
+    return out
+
+
 def search(q: str, n: int = 8) -> list[dict]:
     res = []
     for fn in (search_commons, search_met, search_loc):
@@ -144,7 +168,18 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Chercher des archives libres (Commons, The Met, Library of Congress)")
     ap.add_argument("query")
     ap.add_argument("--n", type=int, default=8)
+    ap.add_argument("--films", action="store_true", help="films d'archives libres (Commons) au lieu des images")
     a = ap.parse_args(argv)
+    if a.films:
+        try:
+            res = search_films(a.query, a.n)
+        except requests.RequestException as e:
+            print(f"   recherche de films indisponible : {type(e).__name__}"); return 1
+        for r in res:
+            print(f"{'✅' if r['free'] else '⛔'} {r['id']}\n     {r['detail']}\n     licence : {r['license']}  page : {r['preview']}")
+        print("\nÀ mettre dans plan.json \"films\" : l'identifiant File:… ✅ seulement ; regarde le passage choisi sur sa page "
+              "(pas de logo incrusté, image nette).")
+        return 0
     for r in search(a.query, a.n):
         mark = "✅" if r["free"] else "⛔"
         print(f"{mark} [{r['source']}] {r['id']}\n     {r['title'][:110]}\n     licence : {r['license']}  aperçu : {r['preview']}")
