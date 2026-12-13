@@ -27,6 +27,10 @@ on:
         description: "frontieres : reprendre ou refaire un épisode, ex. episodes/frontieres/essais/abomey-tresors-royaux"
         required: false
         default: ""
+      frontieres_auto:
+        description: "frontieres : mode automatique, appel quotidien de cron-job (10 h 17) : écrit l'épisode de la semaine le lundi, avance la voix chaque jour, monte et dépose quand elle est complète"
+        type: boolean
+        default: false
       frontieres_format:
         description: "frontieres : short (Short vertical) ou long (épisode de 8 à ~40 min, 16:9, dans episodes/frontieres/longs/)"
         type: choice
@@ -42,12 +46,6 @@ on:
         default: ""
   repository_dispatch:
     types: [trigger-videos]
-  # Avant les Frontières : un lancement CHAQUE JOUR à 10 h 17 (Paris, heure d'hiver ; 11 h 17 l'été), après la remise à
-  # zéro du quota Gemini (~9 h). Le lundi, le réalisateur écrit l'épisode de la semaine (durée choisie selon la
-  # matière, jusqu'à ~40 min) ; chaque jour, la voix avance de ce que permet le quota ; dès qu'elle est complète :
-  # montage et dépôt. Publication le dimanche par publisher.yml. Ce cron ne lance que frontieres.
-  schedule:
-    - cron: "17 9 * * *"
 
 # Un seul workflow pour les deux chaînes, lancé par le cron (workflow_dispatch) ou par `trigger-videos` :
 # - mystery : « C'est arrivé ici », short d'archives réalisé par Claude (docs/mystery.md) ;
@@ -57,8 +55,7 @@ on:
 jobs:
   mystery:
     if: >-
-      ${{ github.event_name != 'schedule'
-       && contains(fromJSON('["all","mystery"]'), github.event.inputs.channel || github.event.client_payload.channel || 'all')
+      ${{ contains(fromJSON('["all","mystery"]'), github.event.inputs.channel || github.event.client_payload.channel || 'all')
        && (inputs.bonhomme_episode == '' || inputs.bonhomme_episode == null) }}
     concurrency:
       group: director-mystery
@@ -203,20 +200,22 @@ jobs:
           if-no-files-found: warn
 
   # Réalisateur frontieres : « Avant les Frontières », moteur à elle (auracontent/channels/frontieres/, docs/frontieres.md). Lancé
-  # par le cron du jeudi (épisode long, déposé pour la publication du dimanche) ou à la main avec channel=frontieres.
+  # chaque jour par cron-job (channel=frontieres, frontieres_auto=true : épisode de la semaine construit jour après
+  # jour, docs section 12 « Le rythme ») ou à la main avec channel=frontieres.
   frontieres:
     if: >-
-      ${{ github.event_name == 'schedule' || (github.event.inputs.channel || github.event.client_payload.channel) == 'frontieres' }}
+      ${{ (github.event.inputs.channel || github.event.client_payload.channel) == 'frontieres' }}
     concurrency:
       group: director-frontieres
       cancel-in-progress: false
     runs-on: ubuntu-26.04
-    timeout-minutes: ${{ (inputs.frontieres_format || (github.event_name == 'schedule' && 'long' || 'short')) == 'long' && 355 || 150 }}   # long : jusqu'à ~5 h de rendu pour 40 min
+    timeout-minutes: ${{ (inputs.frontieres_auto && 'long' || inputs.frontieres_format || 'short') == 'long' && 355 || 150 }}   # long : jusqu'à ~5 h de rendu pour 40 min
     permissions:
       contents: write
       id-token: write
     env:
-      FORMAT: ${{ inputs.frontieres_format || (github.event_name == 'schedule' && 'long' || 'short') }}
+      FORMAT: ${{ inputs.frontieres_auto && 'long' || inputs.frontieres_format || 'short' }}
+      AUTO: ${{ inputs.frontieres_auto && 'true' || 'false' }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_FRONTIERES || secrets.GEMINI_API_KEY }}   # quota à part si GEMINI_API_KEY_FRONTIERES existe
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       WIKIMEDIA_CONTACT: ${{ secrets.WIKIMEDIA_CONTACT }}
@@ -225,7 +224,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Programme du jour. À la main : nouvel épisode, ou reprise de frontieres_episode. Par le cron quotidien : reprise de
+      # Programme du jour. À la main : nouvel épisode, ou reprise de frontieres_episode. En mode auto (cron-job) : reprise de
       # l'épisode de la semaine pas encore déposé (publication.json absent, moins de 8 jours) ; sinon, le lundi (ou si
       # le dernier épisode a plus de 6 jours), le réalisateur en écrit un nouveau ; sinon, rien à faire aujourd'hui.
       - name: Dossier de l'épisode
@@ -241,7 +240,7 @@ jobs:
           ls -d $B/$D-*/ 2>/dev/null | sort > "$RUNNER_TEMP/episodes_avant.txt" || true   # épisodes du jour déjà là (2e lancement)
           if [ -z "$GEMINI_API_KEY" ]; then echo "::error::Secret GEMINI_API_KEY_FRONTIERES ou GEMINI_API_KEY absent : pas de voix."; exit 1; fi
           R="${REDO%/}"
-          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+          if [ "$AUTO" = true ]; then
             now=$(date -u +%s); last=""
             for d in $(ls -d $B/20[0-9][0-9]-*/ 2>/dev/null | sort -r); do
               d=${d%/}; n=$(basename "$d"); age=$(( (now - $(date -u -d "${n:0:10}" +%s)) / 86400 ))
@@ -369,7 +368,7 @@ jobs:
             ouverte, fin, titre) et fais pareil ; note-le dans plan.json, champ "inspiration". Ne copie ni texte, ni titre,
             ni image : ton histoire, tes faits sourcés, tes archives Commons.
             ${{ github.event.inputs.topic != '' && format('Affaire imposée : « {0} ».', github.event.inputs.topic) || 'Choisis toi-même l''histoire (docs/frontieres.md, section 1), sans reprendre un sujet de episodes/frontieres/.' }}
-            ${{ (inputs.frontieres_format || (github.event_name == 'schedule' && 'long' || 'short')) == 'long' && 'FORMAT LONG : les commandes fetch, voice et stills peuvent durer 10 à 40 min : lance-les au premier plan avec un délai long et ATTENDS leur fin (jamais en arrière-plan), puis continue. Ne termine jamais ta session avant le commit final. Ce n''est PAS un Short. Suis la section 12 de docs/frontieres.md (épisode en 16:9 de 8 à ~40 min : TU choisis la durée selon la matière, section 12, "format": "long", repères, musique seulement aux moments forts, pas de sous-titres incrustés). La section 0 (tendances) vaut pour les Shorts : ici, inspire-toi de la structure des documentaires d''histoire. Dans tout ce qui suit, « le short » veut dire cet épisode long.' || '' }}
+            ${{ (inputs.frontieres_auto && 'long' || inputs.frontieres_format || 'short') == 'long' && 'FORMAT LONG : les commandes fetch, voice et stills peuvent durer 10 à 40 min : lance-les au premier plan avec un délai long et ATTENDS leur fin (jamais en arrière-plan), puis continue. Ne termine jamais ta session avant le commit final. Ce n''est PAS un Short. Suis la section 12 de docs/frontieres.md (épisode en 16:9 de 8 à ~40 min : TU choisis la durée selon la matière, section 12, "format": "long", repères, musique seulement aux moments forts, pas de sous-titres incrustés). La section 0 (tendances) vaut pour les Shorts : ici, inspire-toi de la structure des documentaires d''histoire. Dans tout ce qui suit, « le short » veut dire cet épisode long.' || '' }}
 
             Crée le dossier ${{ steps.ep.outputs.base }}/${{ steps.ep.outputs.date }}-<slug court>/ et réalise le short :
             recherche et vérification des faits (WebSearch, WebFetch), plan.json complet (voix, archives Commons, plans,
@@ -512,8 +511,7 @@ jobs:
   # puis la vidéo est rendue et déposée sur Hugging Face ; le Publisher la publie comme d'habitude.
   finance:
     if: >-
-      ${{ github.event_name != 'schedule'
-       && contains(fromJSON('["all","finance"]'), github.event.inputs.channel || github.event.client_payload.channel || 'all') }}
+      ${{ contains(fromJSON('["all","finance"]'), github.event.inputs.channel || github.event.client_payload.channel || 'all') }}
     concurrency:
       group: director-finance
       cancel-in-progress: false

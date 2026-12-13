@@ -408,7 +408,8 @@ l'exposé se raconte sur la voix seule et le souffle de pièce. Pas plus de la m
 
 ### Le rythme : un épisode par semaine, construit jour après jour
 
-- **Chaque jour à 10 h 17** (Paris, après la remise à zéro du quota Gemini) : le cron de `generator_video.yml`
+- **Chaque jour à 10 h 17** (Paris, après la remise à zéro du quota Gemini) : cron-job lance `generator_video.yml`
+  avec `channel=frontieres` et `frontieres_auto=true` (les horaires sont sur cron-job, pas dans les workflows), qui
   avance l'épisode de la semaine.
   - **Lundi** : le réalisateur choisit l'histoire, sa durée, écrit tout le plan, cherche archives et films et lance
     la voix. Le quota gratuit ne lit que 2 blocs (~1 600 mots) par jour : `voice` s'arrête alors avec « voix lue à
@@ -419,7 +420,7 @@ l'exposé se raconte sur la voix seule et le souffle de pièce. Pas plus de la m
     écrit et le réalisateur corrige au lancement suivant), sons, montage, dépôt sur Hugging Face avec le titre et la
     description (`description.py`), puis `publication.json` dans le dossier : l'épisode est prêt, les lancements
     suivants ne font plus rien jusqu'au lundi.
-- **Dimanche 17 h 07** : `publisher.yml` le publie sur YouTube (catégorie Éducation, voix déclarée « contenu
+- **Dimanche 17 h 07** : cron-job lance `publisher.yml` avec `channels=frontieres`, qui le publie sur YouTube (catégorie Éducation, voix déclarée « contenu
   synthétique »). Une vidéo de plus de 6 jours n'est jamais publiée : si la semaine a échoué, rien ne part.
 - Entre les deux, l'épisode peut être regardé (artifact du run) ; s'il ne va pas, supprimer la vidéo de la semaine
   sur Hugging Face (`frontieres/`) empêche la publication.

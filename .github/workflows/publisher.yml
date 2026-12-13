@@ -7,17 +7,13 @@ on:
         description: "Chaînes à publier, séparées par des espaces (ex : mystery finance)"
         required: false
         default: "mystery finance"
-  # Avant les Frontières : publication de l'épisode de la semaine le dimanche à 17 h 07 (Paris, heure d'hiver ;
-  # 18 h 07 l'été). Généré le jeudi par generator_video.yml ; refusé s'il a plus de `age_max_jours` (YAML).
-  schedule:
-    - cron: "7 16 * * 0"
 
 jobs:
   publier_video:
     runs-on: ubuntu-26.04
     timeout-minutes: 40   # épisode long d'Avant les Frontières : ~350 Mo à transmettre
     env:
-      CHANNELS: ${{ github.event_name == 'schedule' && 'frontieres' || github.event.inputs.channels || 'mystery finance' }}
+      CHANNELS: ${{ github.event.inputs.channels || 'mystery finance' }}   # cron-job : channels=frontieres le dimanche 17 h 07
     steps:
       - name: 📥 Récupérer le code
         uses: actions/checkout@v7

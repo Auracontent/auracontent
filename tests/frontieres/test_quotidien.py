@@ -19,7 +19,7 @@ def _programme_script() -> str:
     return step["run"]
 
 
-def _run(tmp_path, episodes, event="schedule", redo=""):
+def _run(tmp_path, episodes, auto=True, redo=""):
     base = tmp_path / "episodes/frontieres/longs"; base.mkdir(parents=True, exist_ok=True)
     today = datetime.now(timezone.utc).date()
     for days_ago, name, files in episodes:
@@ -27,7 +27,7 @@ def _run(tmp_path, episodes, event="schedule", redo=""):
         for f in files:
             (d / f).write_text("{}")
     out = tmp_path / "out.txt"; out.write_text("")
-    env = dict(os.environ, FORMAT="long", GEMINI_API_KEY="k", GITHUB_EVENT_NAME=event, REDO=redo,
+    env = dict(os.environ, FORMAT="long", GEMINI_API_KEY="k", AUTO="true" if auto else "false", REDO=redo,
                GITHUB_OUTPUT=str(out), RUNNER_TEMP=str(tmp_path))
     subprocess.run(["bash", "-e", "-c", _programme_script()], cwd=tmp_path, env=env, check=True, capture_output=True)
     return dict(line.split("=", 1) for line in out.read_text().splitlines() if "=" in line), today
@@ -54,7 +54,7 @@ def test_semaine_sans_episode_recent_nouvel_episode(tmp_path):
 
 
 def test_lancement_manuel_inchange(tmp_path):
-    o, _ = _run(tmp_path, [(2, "kongo", ["plan.json"])], event="workflow_dispatch")
+    o, _ = _run(tmp_path, [(2, "kongo", ["plan.json"])], auto=False)
     assert o["action"] == "realisateur" and o["episode"] == ""
 
 
