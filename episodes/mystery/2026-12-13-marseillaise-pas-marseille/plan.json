@@ -1,0 +1,509 @@
+{
+ "slug": "marseillaise-pas-marseille",
+ "title": "La Marseillaise n'a pas été écrite à Marseille mais à Strasbourg",
+ "caption": "Il y a 45 ans ce week-end, Serge Gainsbourg achetait un manuscrit de l'hymne à Versailles. Mais pourquoi l'appelle-t-on la Marseillaise ? Tu connaissais cette histoire ? #histoire #marseillaise #strasbourg",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/La_Marseillaise",
+  "https://fr.wikipedia.org/wiki/Claude_Joseph_Rouget_de_Lisle",
+  "https://fr.wikipedia.org/wiki/Philippe-Fr%C3%A9d%C3%A9ric_de_Dietrich",
+  "https://bibliotheques-numeriques.defense.gouv.fr/impression/document/25d7a8ff-903a-4fd1-abf6-72e594b9bef6",
+  "https://www.histoiredeschansons.com/aux-armes-et-caetera-serge-gainsbourg/",
+  "https://fr.wikipedia.org/wiki/Aux_armes_et_c%C3%A6tera_(chanson)"
+ ],
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/lxiKl8xDsmE",
+   "vues": 447000,
+   "reprend": "24 s, sujet national connu de tous (France), titre-slogan en gros sur l'image la plus forte, une seule idée"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/smgotFzYxZE",
+   "vues": 993000,
+   "reprend": "accroche en chiffre/paradoxe lisible sans le son (« 6 pays à la fois »), personnage mondialement connu, miniature à gros titre"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/nL7nsVfIzlY",
+   "vues": 620000,
+   "reprend": "la carte d'Europe/France comme image dominante, chiffres dits et montrés, fin qui compare passé et présent"
+  }
+ ],
+ "anniversaire": "12-13",
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, firm and a little incredulous, like unmasking a famous misnomer. Brisk and clear through the 1792 facts, a held breath before the volunteers enter Paris, dry smile on the Gainsbourg line, flat and final on the last sentence.",
+  "tempo": 1.0,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "La Marseillaise n'a pas été écrite à Marseille.",
+   "pause": 0.45
+  },
+  {
+   "text": "Elle naît à Strasbourg, dans la nuit du 25 au 26 avril 1792.",
+   "pause": 0.3
+  },
+  {
+   "text": "Le maire, Dietrich, réclame un chant de guerre.",
+   "pause": 0.3
+  },
+  {
+   "text": "Un capitaine du génie, Rouget de Lisle, l'écrit en une nuit.",
+   "pause": 0.35
+  },
+  {
+   "text": "Son titre : Chant de guerre pour l'armée du Rhin.",
+   "pause": 0.8
+  },
+  {
+   "text": "Le 30 juillet 1792, des volontaires marseillais entrent dans Paris en le chantant.",
+   "pause": 0.4
+  },
+  {
+   "text": "La foule leur donne raison : ce sera la Marseillaise.",
+   "pause": 0.35
+  },
+  {
+   "text": "Le 14 juillet 1795, la Convention en fait l'hymne national.",
+   "pause": 0.35
+  },
+  {
+   "text": "En décembre 1981, à Versailles, Serge Gainsbourg en achète un manuscrit.",
+   "say": "En décembre mille neuf cent quatre-vingt-un, à Versailles, Serge Gainsbourg en achète un manuscrit.",
+   "pause": 0.35
+  },
+  {
+   "text": "Prix : 135 000 francs.",
+   "say": "Prix : cent trente-cinq mille francs.",
+   "pause": 0.7
+  },
+  {
+   "text": "La Marseillaise n'est toujours pas de Marseille.",
+   "pause": 0.3,
+   "direction": "Flat, final, almost amused."
+  }
+ ],
+ "keywords": [
+  "strasbourg",
+  "marseille",
+  "dietrich",
+  "rouget",
+  "lisle",
+  "marseillais",
+  "marseillaise",
+  "gainsbourg",
+  "versailles",
+  "convention",
+  "hymne",
+  "manuscrit",
+  "nuit",
+  "rhin"
+ ],
+ "hook": [
+  "L'HYMNE DE LA FRANCE",
+  "N'A PAS ÉTÉ ÉCRIT",
+  "À MARSEILLE"
+ ],
+ "header": "NÉE À STRASBOURG · 1792",
+ "end_title": "LA MARSEILLAISE",
+ "images": {
+  "pils": "File:Pils - Rouget de Lisle chantant la Marseillaise.jpg",
+  "portrait": "File:Claude-Joseph Rouget de Lisle MET SF2007 161 2 img1.jpg",
+  "score": "File:Chant de guerre pour l'armée du Rhin, dédié au Maréchal Lukner - bpt6k91307877 (2 of 7).jpg",
+  "marseillais": "File:Révolution française Journée du 30 juillet 1792 Bagarre entre les Marseillais et des Gardes nationaux, au jardin roya, G.28506.jpg",
+  "buste": "File:Bust of Rouget de Lisle f4834305.jpg",
+  "dietrich": "File:Rouget de l'Isle chantant pour la première fois la Marseillaise chez Dietrich, maire de Strasbourg - btv1b10218060r.jpg",
+  "score2": "File:Chant de guerre pour l'armée du Rhin, dédié au Maréchal Lukner - bpt6k91307877 (3 of 7).jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "pils",
+   "keys": [
+    [
+     0,
+     0.37,
+     0.33,
+     0.5
+    ],
+    [
+     1,
+     0.36,
+     0.3,
+     0.42
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -5.5,
+    9.8,
+    41.0,
+    51.3
+   ],
+   "from": "L1",
+   "to": "L2",
+   "names": [
+    {
+     "text": "FRANCE",
+     "lon": 2.5,
+     "lat": 46.5,
+     "size": 64
+    }
+   ],
+   "cam": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.8,
+     0.27,
+     0.45
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 7.75,
+     "lat": 48.58,
+     "label": "STRASBOURG",
+     "at": "w:Strasbourg@L1"
+    }
+   ]
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "dietrich",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.45,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.42,
+     0.5
+    ]
+   ]
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "portrait",
+   "keys": [
+    [
+     0,
+     0.62,
+     0.6,
+     1.0
+    ],
+    [
+     1,
+     0.62,
+     0.57,
+     0.95
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "score",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.25,
+     0.55
+    ],
+    [
+     1,
+     0.5,
+     0.62,
+     0.5
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -5.5,
+    9.8,
+    41.0,
+    51.3
+   ],
+   "from": "L5",
+   "to": "L6",
+   "names": [
+    {
+     "text": "FRANCE",
+     "lon": 2.5,
+     "lat": 46.5,
+     "size": 64
+    }
+   ],
+   "cam": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.6,
+     0.52,
+     0.7
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 5.37,
+     "lat": 43.3,
+     "label": "MARSEILLE",
+     "at": "w:marseillais@L5"
+    },
+    {
+     "lon": 2.35,
+     "lat": 48.86,
+     "label": "PARIS",
+     "at": "w:Paris@L5"
+    }
+   ],
+   "route": {
+    "from": [
+     5.37,
+     43.3
+    ],
+    "to": [
+     2.35,
+     48.86
+    ],
+    "at": "w:marseillais@L5",
+    "until": "L6-0.2"
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "marseillais",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.55,
+     0.55
+    ],
+    [
+     1,
+     0.7,
+     0.55,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "score2",
+   "keys": [
+    [
+     0,
+     0.2,
+     0.1,
+     0.45
+    ],
+    [
+     1,
+     0.6,
+     0.1,
+     0.45
+    ]
+   ]
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "buste",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.6,
+     0.85
+    ],
+    [
+     1,
+     0.5,
+     0.57,
+     0.78
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "score2",
+   "keys": [
+    [
+     0,
+     0.3,
+     0.78,
+     0.4
+    ],
+    [
+     1,
+     0.75,
+     0.78,
+     0.4
+    ]
+   ]
+  },
+  {
+   "from": "L10",
+   "to": "fin",
+   "image": "pils",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.37,
+     0.33,
+     0.55
+    ]
+   ]
+  }
+ ],
+ "grade": "clair",
+ "stamps": [
+  {
+   "text": "LA MARSEILLAISE",
+   "at": "w:Marseillaise@L6",
+   "until": "L7",
+   "size": 96,
+   "y": 1060
+  },
+  {
+   "text": "135 000 F",
+   "at": "L9+0.3",
+   "until": "L10",
+   "size": 130,
+   "y": 900
+  }
+ ],
+ "labels": [
+  {
+   "text": "25-26 AVRIL 1792 · STRASBOURG",
+   "from": "L1+0.4",
+   "to": "L2-0.1"
+  },
+  {
+   "text": "DIETRICH, MAIRE",
+   "from": "L2+0.3",
+   "to": "L3-0.1"
+  },
+  {
+   "text": "ROUGET DE LISLE",
+   "from": "L3+0.3",
+   "to": "L4-0.1"
+  },
+  {
+   "text": "STRASBOURG · 1792",
+   "from": "L4+0.3",
+   "to": "L5-0.1"
+  },
+  {
+   "text": "30 JUILLET 1792 · PARIS",
+   "from": "L6+0.2",
+   "to": "L7-0.1"
+  },
+  {
+   "text": "LA CONVENTION · 1795",
+   "from": "L7+0.2",
+   "to": "L8-0.1"
+  },
+  {
+   "text": "VERSAILLES · DÉCEMBRE 1981",
+   "from": "L8+0.4",
+   "to": "L9-0.1"
+  }
+ ],
+ "flash": [
+  "L5"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L5",
+    "Am",
+    4.5
+   ],
+   [
+    "L5",
+    "L9",
+    "Dm",
+    4.0
+   ],
+   [
+    "L9",
+    "fin",
+    "Dmaj",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L2",
+    "L5",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L3",
+    "L5"
+   ]
+  ],
+  "drone": [
+   [
+    "L5",
+    "L6+1"
+   ]
+  ],
+  "hits": [
+   [
+    "L5-0.03",
+    0.8
+   ],
+   [
+    "L9+0.02",
+    0.9
+   ]
+  ]
+ }
+}
