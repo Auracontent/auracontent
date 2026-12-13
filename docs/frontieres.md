@@ -353,7 +353,7 @@ Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits i
   connaissais cette histoire ? », « On t'en avait parlé à l'école ? »), puis **2 ou 3 hashtags** au plus :
   `#histoire` + le royaume ou le pays. Le hashtag de marque `#avantlesfrontieres` est ajouté à l'upload.
 
-## 12. Le format long (8 à 20 min, 16:9) : un récit continu
+## 12. Le format long (8 à ~40 min, 16:9) : un récit continu
 
 Lancé avec `frontieres_format: long` : dossier `episodes/frontieres/longs/<date>-<slug>/`, `"format": "long"` dans
 `plan.json`. La référence, ce sont les grandes chaînes d'histoire racontée de YouTube (millions d'abonnés) : **une
@@ -361,7 +361,14 @@ seule histoire racontée d'un bout à l'autre, comme un film**, sans sommaire, s
 « dans cette vidéo nous allons voir ». Même méthode que le Short pour le reste (faits sourcés, archives libres,
 planche contrôlée, ton de la section 2).
 
-**Écriture** (1 100 à 3 200 mots, soit 8 à 20 min ; `lint` refuse hors de ces bornes) :
+**La durée, c'est toi qui la choisis, selon la matière** (1 100 à 6 000 mots, soit 8 à ~40 min ; `lint` refuse
+hors de ces bornes). Un sujet riche (sources nombreuses, beaucoup d'archives, des films d'époque, plusieurs
+personnages et retournements) peut dépasser 30 minutes ; un sujet qui tient en trois faits et vingt images reste
+autour de 10 minutes. Jamais de remplissage : une longue vidéo qui répète les mêmes images décroche le public.
+`lint` vérifie la densité (`[densite]`) : au moins une archive différente pour ~32 mots de voix (6 000 mots demandent
+~190 archives). Avant d'écrire long, cherche d'abord les archives ; écris ensuite à leur mesure.
+
+**Écriture** :
 - **Ouverture (30 à 60 s)** : on entre au milieu de la scène la plus forte, au présent (« La nuit du 16 novembre 1892,
   le palais d'Abomey brûle. Et c'est le roi lui-même qui a donné l'ordre. »), puis on remonte le temps. Pas de
   présentation, pas de promesse en liste.
@@ -399,13 +406,21 @@ l'exposé se raconte sur la voix seule et le souffle de pièce. Pas plus de la m
   avertit (`[rythme]`) : coupe en deux cadrages du même document, ou change de document.
 - Grain de film discret (le scintillement « vieux film » des Shorts fatiguerait sur 10 minutes).
 
-### Le rythme : un épisode par semaine
+### Le rythme : un épisode par semaine, construit jour après jour
 
-- **Jeudi 10 h 17** (Paris) : le cron de `generator_video.yml` lance le réalisateur en format long. L'épisode est
-  écrit, monté et déposé sur Hugging Face avec son titre complet et sa description YouTube
-  (`description.py` : accroche, chapitres, sources, crédits des archives regroupés par auteur).
+- **Chaque jour à 10 h 17** (Paris, après la remise à zéro du quota Gemini) : le cron de `generator_video.yml`
+  avance l'épisode de la semaine.
+  - **Lundi** : le réalisateur choisit l'histoire, sa durée, écrit tout le plan, cherche archives et films et lance
+    la voix. Le quota gratuit ne lit que 2 blocs (~1 600 mots) par jour : `voice` s'arrête alors avec « voix lue à
+    k/n blocs » (code 75). Ce n'est pas un problème : on commite, sans PROBLEME.md.
+  - **Jours suivants** : sans réalisateur, la voix reprend là où elle s'était arrêtée (mêmes blocs gardés, même
+    modèle, même timbre).
+  - **Dès que la voix est complète** : planche (règles vérifiées ; si elles refusent le plan, un PROBLEME.md est
+    écrit et le réalisateur corrige au lancement suivant), sons, montage, dépôt sur Hugging Face avec le titre et la
+    description (`description.py`), puis `publication.json` dans le dossier : l'épisode est prêt, les lancements
+    suivants ne font plus rien jusqu'au lundi.
 - **Dimanche 17 h 07** : `publisher.yml` le publie sur YouTube (catégorie Éducation, voix déclarée « contenu
-  synthétique »). Une vidéo de plus de 4 jours n'est jamais publiée : si le jeudi a échoué, rien ne part.
+  synthétique »). Une vidéo de plus de 6 jours n'est jamais publiée : si la semaine a échoué, rien ne part.
 - Entre les deux, l'épisode peut être regardé (artifact du run) ; s'il ne va pas, supprimer la vidéo de la semaine
   sur Hugging Face (`frontieres/`) empêche la publication.
 

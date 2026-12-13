@@ -28,7 +28,7 @@ on:
         required: false
         default: ""
       frontieres_format:
-        description: "frontieres : short (Short vertical) ou long (épisode de 8 à 20 min, 16:9, dans episodes/frontieres/longs/)"
+        description: "frontieres : short (Short vertical) ou long (épisode de 8 à ~40 min, 16:9, dans episodes/frontieres/longs/)"
         type: choice
         options: [short, long]
         default: short
@@ -42,10 +42,12 @@ on:
         default: ""
   repository_dispatch:
     types: [trigger-videos]
-  # Avant les Frontières : un épisode long chaque jeudi à 10 h 17 (Paris, heure d'hiver ; 11 h 17 l'été), après la
-  # remise à zéro du quota Gemini (~9 h), publié le dimanche par publisher.yml. Ce cron ne lance que frontieres.
+  # Avant les Frontières : un lancement CHAQUE JOUR à 10 h 17 (Paris, heure d'hiver ; 11 h 17 l'été), après la remise à
+  # zéro du quota Gemini (~9 h). Le lundi, le réalisateur écrit l'épisode de la semaine (durée choisie selon la
+  # matière, jusqu'à ~40 min) ; chaque jour, la voix avance de ce que permet le quota ; dès qu'elle est complète :
+  # montage et dépôt. Publication le dimanche par publisher.yml. Ce cron ne lance que frontieres.
   schedule:
-    - cron: "17 9 * * 4"
+    - cron: "17 9 * * *"
 
 # Un seul workflow pour les deux chaînes, lancé par le cron (workflow_dispatch) ou par `trigger-videos` :
 # - mystery : « C'est arrivé ici », short d'archives réalisé par Claude (docs/mystery.md) ;
@@ -209,7 +211,7 @@ jobs:
       group: director-frontieres
       cancel-in-progress: false
     runs-on: ubuntu-26.04
-    timeout-minutes: ${{ (inputs.frontieres_format || (github.event_name == 'schedule' && 'long' || 'short')) == 'long' && 340 || 150 }}   # long : ~45 min de rendu, voix en plusieurs blocs
+    timeout-minutes: ${{ (inputs.frontieres_format || (github.event_name == 'schedule' && 'long' || 'short')) == 'long' && 355 || 150 }}   # long : jusqu'à ~5 h de rendu pour 40 min
     permissions:
       contents: write
       id-token: write
@@ -223,20 +225,63 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Programme du jour. À la main : nouvel épisode, ou reprise de frontieres_episode. Par le cron quotidien : reprise de
+      # l'épisode de la semaine pas encore déposé (publication.json absent, moins de 8 jours) ; sinon, le lundi (ou si
+      # le dernier épisode a plus de 6 jours), le réalisateur en écrit un nouveau ; sinon, rien à faire aujourd'hui.
+      - name: Dossier de l'épisode
+        id: ep
+        env:
+          REDO: ${{ steps.ep.outputs.episode }}
+        run: |
+          D=$(date -u +%Y-%m-%d)
+          B=episodes/frontieres; [ "$FORMAT" = long ] && B=episodes/frontieres/longs
+          echo "base=$B" >> "$GITHUB_OUTPUT"
+          echo "dir=$B/$D-a-nommer" >> "$GITHUB_OUTPUT"
+          echo "date=$D" >> "$GITHUB_OUTPUT"
+          ls -d $B/$D-*/ 2>/dev/null | sort > "$RUNNER_TEMP/episodes_avant.txt" || true   # épisodes du jour déjà là (2e lancement)
+          if [ -z "$GEMINI_API_KEY" ]; then echo "::error::Secret GEMINI_API_KEY_FRONTIERES ou GEMINI_API_KEY absent : pas de voix."; exit 1; fi
+          R="${REDO%/}"
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            now=$(date -u +%s); last=""
+            for d in $(ls -d $B/20[0-9][0-9]-*/ 2>/dev/null | sort -r); do
+              d=${d%/}; n=$(basename "$d"); age=$(( (now - $(date -u -d "${n:0:10}" +%s)) / 86400 ))
+              [ -z "$last" ] && last=$age
+              [ "$age" -le 7 ] || break
+              if [ -f "$d/plan.json" ] && [ ! -f "$d/publication.json" ]; then R=$d; break; fi
+            done
+            if [ -z "$R" ] && [ "$(date -u +%u)" != 1 ] && [ -n "$last" ] && [ "$last" -lt 6 ]; then
+              echo "action=rien" >> "$GITHUB_OUTPUT"
+              echo "Rien à faire aujourd'hui : l'épisode de la semaine est déposé, le prochain s'écrit lundi."; exit 0
+            fi
+            [ -n "$R" ] && echo "Épisode de la semaine en cours : $R"
+          fi
+          echo "episode=$R" >> "$GITHUB_OUTPUT"
+          # Reprise d'un épisode déjà écrit et sans PROBLEME.md : pas besoin du réalisateur, le workflow avance seul
+          # (archives, voix, planche, rendu) ; avec PROBLEME.md, le réalisateur reprend la main.
+          if [ -n "$R" ] && [ -f "$R/plan.json" ] && [ ! -f "$R/PROBLEME.md" ]; then
+            echo "action=reprise" >> "$GITHUB_OUTPUT"; echo "director=false" >> "$GITHUB_OUTPUT"; echo "Reprise directe de $R (sans réalisateur)"
+          else
+            echo "action=realisateur" >> "$GITHUB_OUTPUT"; echo "director=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Paquets système et Python
+        if: ${{ steps.ep.outputs.action != 'rien' }}
         run: |
           sudo apt-get update -qq
           grep -vE '^\s*(#|$)' packages.txt | xargs sudo apt-get install -y -qq
       - uses: astral-sh/setup-uv@v10.4.2
+        if: ${{ steps.ep.outputs.action != 'rien' }}
         with:
           enable-cache: true
           cache-dependency-glob: "uv.lock"
-      - run: uv python install 3.12 && uv sync --locked --group default --group media
+      - if: ${{ steps.ep.outputs.action != 'rien' }}
+        run: uv python install 3.12 && uv sync --locked --group default --group media
 
       # IA des shorts d'archives : WhisperX (alignement mot à mot de la voix, archive/align.py) et Depth Anything small
       # (relief des archives, archive/depth.py). PyTorch CPU, WhisperX sans sa partie transcription. Non bloquant :
       # sans ces paquets, la voix est découpée aux silences et les plans restent plats, comme avant.
       - name: Cache des modèles IA
+        if: ${{ steps.ep.outputs.action != 'rien' }}
         uses: actions/cache@v4
         with:
           path: |
@@ -245,6 +290,7 @@ jobs:
             ~/nltk_data
           key: ia-modeles-frontieres-v2   # + modèle Chatterbox (~2 Go)
       - name: Dépendances IA (CPU)
+        if: ${{ steps.ep.outputs.action != 'rien' }}
         continue-on-error: true
         run: |
           uv pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.8.*" "torchaudio==2.8.*" "torchvision==0.23.*"
@@ -255,6 +301,7 @@ jobs:
       # Voix de secours : Chatterbox Multilingual (MIT), dans SON environnement (il impose torch 2.6, le moteur 2.8).
       # Sert seulement si Gemini (voix principale) ne répond pas. Non bloquant : sans lui, pas de secours.
       - name: Voix Chatterbox (CPU)
+        if: ${{ steps.ep.outputs.action != 'rien' }}
         continue-on-error: true
         run: |
           uv venv "$HOME/.chatterbox" --python 3.12
@@ -263,56 +310,46 @@ jobs:
           "$HOME/.chatterbox/bin/python" -c "import perth; assert perth.PerthImplicitWatermarker, 'filigrane Perth absent'; from chatterbox.mtl_tts import ChatterboxMultilingualTTS; print('Chatterbox prêt')"
           echo "CHATTERBOX_PYTHON=$HOME/.chatterbox/bin/python" >> "$GITHUB_ENV"
 
-      - name: Dossier de l'épisode
-        id: ep
-        run: |
-          D=$(date -u +%Y-%m-%d)
-          B=episodes/frontieres; [ "$FORMAT" = long ] && B=episodes/frontieres/longs
-          echo "base=$B" >> "$GITHUB_OUTPUT"
-          echo "dir=$B/$D-a-nommer" >> "$GITHUB_OUTPUT"
-          echo "date=$D" >> "$GITHUB_OUTPUT"
-          ls -d $B/$D-*/ 2>/dev/null | sort > "$RUNNER_TEMP/episodes_avant.txt" || true   # épisodes du jour déjà là (2e lancement)
-          if [ -z "$GEMINI_API_KEY" ]; then echo "::error::Secret GEMINI_API_KEY_FRONTIERES ou GEMINI_API_KEY absent : pas de voix."; exit 1; fi
-          # Reprise d'un épisode déjà écrit et sans PROBLEME.md : pas besoin du réalisateur, le workflow refait seul
-          # archives, voix, planche et rendu (le 12/12, le réalisateur relancé n'a rien refait en 24 s).
-          R="${REDO%/}"
-          if [ -n "$R" ] && [ -f "$R/plan.json" ] && [ ! -f "$R/PROBLEME.md" ]; then
-            echo "director=false" >> "$GITHUB_OUTPUT"; echo "Reprise directe de $R (sans réalisateur)"
-          else
-            echo "director=true" >> "$GITHUB_OUTPUT"
-          fi
-        env:
-          REDO: ${{ inputs.frontieres_episode }}
-
       # Blocs de voix déjà lus (format long) : gardés d'un lancement à l'autre, pour ne pas relire après un quota épuisé
       - name: Blocs de voix déjà lus
-        if: ${{ inputs.frontieres_episode != '' && inputs.frontieres_episode != null }}
+        if: ${{ steps.ep.outputs.action != 'rien' && (steps.ep.outputs.episode != '') }}
         uses: actions/cache/restore@v4
         with:
           path: episodes/frontieres/**/voice/blocs
-          key: voix-blocs-${{ inputs.frontieres_episode }}-${{ github.run_id }}
-          restore-keys: voix-blocs-${{ inputs.frontieres_episode }}-
+          key: voix-blocs-${{ steps.ep.outputs.episode }}-${{ github.run_id }}
+          restore-keys: voix-blocs-${{ steps.ep.outputs.episode }}-
 
       - name: Reprise directe (archives, voix, planche)
-        if: ${{ steps.ep.outputs.director == 'false' }}
+        if: ${{ steps.ep.outputs.action != 'rien' && (steps.ep.outputs.director == 'false') }}
         env:
-          E: ${{ inputs.frontieres_episode }}
+          E: ${{ steps.ep.outputs.episode }}
         run: |
           E="${E%/}"
           uv run python -m auracontent.channels.frontieres.cli "$E" fetch
-          uv run python -m auracontent.channels.frontieres.cli "$E" voice
-          uv run python -m auracontent.channels.frontieres.cli "$E" stills
+          set +e; uv run python -m auracontent.channels.frontieres.cli "$E" voice; rc=$?; set -e
+          if [ "$rc" = 75 ]; then echo "Voix à finir demain : pas de planche ni de rendu aujourd'hui."; exit 0; fi
+          [ "$rc" = 0 ] || exit "$rc"
+          if ! uv run python -m auracontent.channels.frontieres.cli "$E" stills > "$RUNNER_TEMP/stills.log" 2>&1; then
+            cat "$RUNNER_TEMP/stills.log"
+            # la voix est complète mais le plan ne passe pas les règles : le réalisateur corrigera au prochain lancement
+            { echo "# La planche refuse le plan (voix complète, montage en attente)"; echo; echo '```'; tail -n 40 "$RUNNER_TEMP/stills.log"; echo '```';
+              echo; echo "Corrige plan.json sans toucher aux phrases (la voix est lue), relance stills jusqu'à une planche propre, supprime ce fichier."; } > "$E/PROBLEME.md"
+            git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add "$E" && git commit -q -m "chore(frontieres): $(basename "$E") à corriger (planche refusée)" && (git pull -q --rebase && git push -q || true)
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/stills.log"
 
       # Ce qui marche sur YouTube : les Shorts récents les plus vus de la niche, lus par le réalisateur (docs/frontieres.md, section 0)
       - name: Ce qui marche sur YouTube
-        if: ${{ steps.ep.outputs.director != 'false' }}
+        if: ${{ steps.ep.outputs.action != 'rien' && (steps.ep.outputs.director != 'false') }}
         continue-on-error: true
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: uv run python -m auracontent.services.tendances frontieres --out .tendances/frontieres
 
       - name: Claude réalise le short
-        if: ${{ steps.ep.outputs.director != 'false' }}
+        if: ${{ steps.ep.outputs.action != 'rien' && (steps.ep.outputs.director != 'false') }}
         uses: anthropics/claude-code-action@v1
         env:
           BASH_DEFAULT_TIMEOUT_MS: "3300000"   # le secours Chatterbox sur processeur peut prendre jusqu'à 45 min
@@ -322,7 +359,7 @@ jobs:
           allowed_bots: "github-actions,github-actions[bot]"
           claude_args: "--max-turns 400 --allowedTools Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
           prompt: |
-            ${{ inputs.frontieres_episode != '' && inputs.frontieres_episode != null && format('REPRISE : ne crée PAS de nouvel épisode. Reprends {0} : lis son PROBLEME.md s''il existe et fais ce qu''il demande ; lance fetch, voice (une seule fois), stills, et corrige jusqu''à une planche propre ; supprime PROBLEME.md, puis git add {0} ; git commit ; git pull --rebase ; git push. Les consignes de création plus bas ne valent que pour la qualité du plan.', inputs.frontieres_episode) || '' }}
+            ${{ steps.ep.outputs.episode != '' && format('REPRISE : ne crée PAS de nouvel épisode. Reprends {0} : lis son PROBLEME.md s''il existe et fais ce qu''il demande ; lance fetch, voice (une seule fois), stills, et corrige jusqu''à une planche propre ; supprime PROBLEME.md, puis git add {0} ; git commit ; git pull --rebase ; git push. Les consignes de création plus bas ne valent que pour la qualité du plan.', steps.ep.outputs.episode) || '' }}
             Tu es le réalisateur de la chaîne « Avant les Frontières » (histoire de l'Afrique). Lis CLAUDE.md, docs/frontieres.md
             en entier (la méthode complète de la chaîne), et le modèle
             episodes/frontieres/essais/abomey-tresors-royaux/plan.json.
@@ -332,7 +369,7 @@ jobs:
             ouverte, fin, titre) et fais pareil ; note-le dans plan.json, champ "inspiration". Ne copie ni texte, ni titre,
             ni image : ton histoire, tes faits sourcés, tes archives Commons.
             ${{ github.event.inputs.topic != '' && format('Affaire imposée : « {0} ».', github.event.inputs.topic) || 'Choisis toi-même l''histoire (docs/frontieres.md, section 1), sans reprendre un sujet de episodes/frontieres/.' }}
-            ${{ (inputs.frontieres_format || (github.event_name == 'schedule' && 'long' || 'short')) == 'long' && 'FORMAT LONG : les commandes fetch, voice et stills peuvent durer 10 à 40 min : lance-les au premier plan avec un délai long et ATTENDS leur fin (jamais en arrière-plan), puis continue. Ne termine jamais ta session avant le commit final. Ce n''est PAS un Short. Suis la section 12 de docs/frontieres.md (épisode de 8 à 20 min en 16:9, "format": "long", chapitres, musique seulement aux moments forts, pas de sous-titres incrustés). La section 0 (tendances) vaut pour les Shorts : ici, inspire-toi de la structure des documentaires d''histoire. Dans tout ce qui suit, « le short » veut dire cet épisode long.' || '' }}
+            ${{ (inputs.frontieres_format || (github.event_name == 'schedule' && 'long' || 'short')) == 'long' && 'FORMAT LONG : les commandes fetch, voice et stills peuvent durer 10 à 40 min : lance-les au premier plan avec un délai long et ATTENDS leur fin (jamais en arrière-plan), puis continue. Ne termine jamais ta session avant le commit final. Ce n''est PAS un Short. Suis la section 12 de docs/frontieres.md (épisode en 16:9 de 8 à ~40 min : TU choisis la durée selon la matière, section 12, "format": "long", repères, musique seulement aux moments forts, pas de sous-titres incrustés). La section 0 (tendances) vaut pour les Shorts : ici, inspire-toi de la structure des documentaires d''histoire. Dans tout ce qui suit, « le short » veut dire cet épisode long.' || '' }}
 
             Crée le dossier ${{ steps.ep.outputs.base }}/${{ steps.ep.outputs.date }}-<slug court>/ et réalise le short :
             recherche et vérification des faits (WebSearch, WebFetch), plan.json complet (voix, archives Commons, plans,
@@ -343,6 +380,10 @@ jobs:
               Gemini Orus, ou le secours Chatterbox tout seul si Gemini ne répond pas : jusqu'à 45 min, laisse-la
               finir. voice/moteur.json dit quelle voix a été retenue et pourquoi)
               uv run python -m auracontent.channels.frontieres.cli <dossier> stills
+            FORMAT LONG : si voice s'arrête avec « voix lue à k/n blocs » (code 75 : quota Gemini du jour atteint), ce
+            n'est PAS un problème. Saute stills (la planche demande la voix complète), commite et termine normalement,
+            SANS PROBLEME.md : le workflow lit la suite de la voix les jours suivants, puis fait la planche (règles
+            vérifiées), le montage et le dépôt. Vérifie donc bien cadrages et règles (section 10) avant de commiter.
             Lis stills.jpg, corrige plan.json et relance stills jusqu'à ce que la planche soit propre (section 9).
             Ne relance « voice » que si tu as changé le texte d'une phrase.
             Ne lance PAS « render » ni « upload » : l'étape suivante du workflow s'en charge.
@@ -350,9 +391,10 @@ jobs:
             Si quelque chose bloque, écris <dossier>/PROBLEME.md, commite-le et arrête-toi.
 
       - name: Retrouver l'épisode réalisé
+        if: ${{ steps.ep.outputs.action != 'rien' }}
         id: done
         env:
-          REDO: ${{ inputs.frontieres_episode }}
+          REDO: ${{ steps.ep.outputs.episode }}
         run: |
           git pull -q --rebase || git pull -q
           if [ -n "$REDO" ]; then
@@ -371,6 +413,13 @@ jobs:
             git commit -q -m "chore(frontieres): travail du réalisateur sauvé ($(basename "$E"))" && (git pull -q --rebase && git push -q || echo "::warning::sauvegarde non poussée")
           fi
           if [ -f "$E/PROBLEME.md" ]; then echo "::error::Le réalisateur s'est arrêté :"; cat "$E/PROBLEME.md"; exit 1; fi
+          echo "dir=$E" >> "$GITHUB_OUTPUT"
+          if [ -f "$E/voice/incomplet.json" ]; then
+            echo "complete=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Voix lue en partie ($(cat "$E/voice/incomplet.json")) : la suite au prochain lancement, puis montage."
+            exit 0
+          fi
+          echo "complete=true" >> "$GITHUB_OUTPUT"
           for f in plan.json voice/timing.json voice/voice.wav; do
             [ -f "$E/$f" ] || { echo "::error::manque $E/$f (reprendre avec frontieres_episode=$E)"; exit 1; }
           done
@@ -383,6 +432,7 @@ jobs:
       # Vrais instruments et bruitages enregistrés (Freesound, CC0 et CC BY seulement) : les emplacements manquants de
       # la bibliothèque sont remplis puis versionnés ; sans clé, le moteur garde les sons calculés.
       - name: Sons libres (Freesound)
+        if: ${{ steps.ep.outputs.action != 'rien' && steps.done.outputs.complete == 'true' }}
         continue-on-error: true
         run: |
           uv run python -m auracontent.channels.frontieres.sons fetch
@@ -393,10 +443,12 @@ jobs:
           fi
 
       - name: Rendu
+        if: ${{ steps.ep.outputs.action != 'rien' && steps.done.outputs.complete == 'true' }}
         run: uv run python -m auracontent.channels.frontieres.cli "${{ steps.done.outputs.dir }}" render
 
       # Première voix Gemini réussie : 10 s d'Orus gardées pour que le secours Chatterbox clone la même voix
       - name: Garder la voix de référence du secours
+        if: ${{ steps.ep.outputs.action != 'rien' && steps.done.outputs.complete == 'true' }}
         continue-on-error: true
         run: |
           R=assets/frontieres/voix/orus_reference.wav
@@ -406,29 +458,35 @@ jobs:
           git add "$R" && git commit -m "chore(frontieres): voix de référence du secours (extrait d'Orus)" && git pull --rebase && git push
 
       - name: Contrôler le relief (Depth Anything)
+        if: ${{ steps.ep.outputs.action != 'rien' && steps.done.outputs.complete == 'true' }}
         continue-on-error: true
         run: uv run python scripts/relief_check.py "${{ steps.done.outputs.dir }}"
 
       - name: Vérifier le niveau sonore
+        if: ${{ steps.ep.outputs.action != 'rien' && steps.done.outputs.complete == 'true' }}
         run: |
           V=$(ls "${{ steps.done.outputs.dir }}"/out/*.mp4 | head -n 1)
           ffmpeg -i "$V" -af ebur128 -f null - 2>&1 | grep -A1 "Integrated" | tail -n 1
 
       # Dépôt sauf essai manuel (case frontieres_upload décochée) ; le cron et `trigger-videos` déposent toujours
       - name: Déposer sur Hugging Face
-        if: ${{ github.event_name != 'workflow_dispatch' || inputs.frontieres_upload != false }}
-        run: uv run python -m auracontent.channels.frontieres.cli "${{ steps.done.outputs.dir }}" upload --channel frontieres
+        if: ${{ steps.ep.outputs.action != 'rien' && (github.event_name != 'workflow_dispatch' || inputs.frontieres_upload != false) && steps.done.outputs.complete == 'true' }}
+        run: |
+          E="${{ steps.done.outputs.dir }}"
+          uv run python -m auracontent.channels.frontieres.cli "$E" upload --channel frontieres
+          git add "$E/publication.json" && git commit -q -m "chore(frontieres): $(basename "$E") déposé pour publication" \
+            && (git pull -q --rebase && git push -q || echo "::warning::marqueur de dépôt non poussé")
 
       - name: Garder les blocs de voix lus
-        if: always()
+        if: ${{ always() && steps.ep.outputs.action != 'rien' }}
         continue-on-error: true
         uses: actions/cache/save@v4
         with:
           path: episodes/frontieres/**/voice/blocs
-          key: voix-blocs-${{ inputs.frontieres_episode || steps.done.outputs.dir }}-${{ github.run_id }}
+          key: voix-blocs-${{ steps.ep.outputs.episode || steps.done.outputs.dir }}-${{ github.run_id }}
 
       - name: Sauvegarder la vidéo
-        if: always()
+        if: ${{ always() && steps.ep.outputs.action != 'rien' }}
         uses: actions/upload-artifact@v7
         with:
           name: frontieres-${{ github.run_id }}

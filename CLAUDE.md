@@ -2,7 +2,8 @@
 
 Shorts / TikTok sans visage, en français, réalisés par Claude. Trois chaînes : `mystery` (« C'est arrivé ici », patrimoine
 français), `finance` (« Le Fric en Clair », ex-« Capital Simple ») et `frontieres` (« Avant les Frontières », histoire de l'Afrique,
-un épisode long par semaine : généré le jeudi, publié sur YouTube le dimanche). Voir README.md pour l'architecture.
+un épisode long par semaine, de 8 à ~40 min selon la matière : écrit le lundi, voix lue au fil des jours,
+publié sur YouTube le dimanche). Voir README.md pour l'architecture.
 
 ## Rangement : tout est classé par chaîne
 - Code : un moteur par chaîne, **indépendants** (aucune chaîne n'importe le code d'une autre ; si une chaîne a besoin

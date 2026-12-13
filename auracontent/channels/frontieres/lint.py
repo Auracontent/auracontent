@@ -43,7 +43,8 @@ MAX_TITLE = 70
 WORDS_MIN, WORDS_MAX = 85, 115   # mots prononcés (`say` s'il existe) : 30 à 40 s avec Orus
 # Format long (`"format": "long"`, 8 à 20 min) : un récit continu, sans cartons de chapitre (12/12 : « comme La
 # Folle Histoire ») ; autres bornes, pas de boucle, carte dans la 1re minute, musique aux moments forts seulement.
-LONG_WORDS_MIN, LONG_WORDS_MAX = 1100, 3200
+LONG_WORDS_MIN, LONG_WORDS_MAX = 1100, 6000   # 8 à ~40 min : le réalisateur choisit selon la matière (section 12)
+WORDS_PER_ARCHIVE = 32                         # au plus ~32 mots de voix par archive différente (Béhanzin : 28, Blood River : 29)
 LONG_MAP_BEFORE = 60.0
 # Deux vidéos de suite ne se ressemblent pas : chaque épisode choisit sa construction (`"structure"`) et ne reprend
 # ni celle des 2 précédents, ni la même suite de modes musicaux que le précédent.
@@ -238,7 +239,17 @@ def check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> t
         n_words = sum(len(re.findall(r"[\wÀ-ÿ'’-]+", ln.get("say") or ln.get("text", ""))) for ln in lines)  # noqa: RUF001
         if n_words and not LONG_WORDS_MIN <= n_words <= LONG_WORDS_MAX:
             err("longueur", f"voix de {n_words} mots : un épisode long en fait {LONG_WORDS_MIN} à {LONG_WORDS_MAX} "
-                            "(8 à 20 min)")
+                            "(8 à 40 min)")
+        if shots and n_words:                     # une vidéo longue avec peu d'images répète tout : refusée
+            docs = {s.get("image") or s.get("film") for s in shots if s.get("image") or s.get("film")}
+            docs |= {(s.get("top") or {}).get("image") for s in shots} - {None}
+            docs |= {(s.get("bottom") or {}).get("image") for s in shots} - {None}
+            docs |= {f"film:{s.get('film')}:{s.get('start')}" for s in shots if s.get("type") == "film"}
+            need = n_words / WORDS_PER_ARCHIVE
+            if len(docs) < need:
+                err("densite", f"{n_words} mots pour {len(docs)} archives différentes : il en faut au moins "
+                               f"{need:.0f} (une pour ~{WORDS_PER_ARCHIVE} mots). Trouve d'autres archives ou "
+                               "raccourcis le récit : la longueur se mérite par la matière, pas par le texte")
         return errors, warnings                   # pas de boucle ni de limite de Short en format long
     if new:
         n_words = sum(len(re.findall(r"[\wÀ-ÿ'’-]+", ln.get("say") or ln.get("text", ""))) for ln in lines)  # noqa: RUF001

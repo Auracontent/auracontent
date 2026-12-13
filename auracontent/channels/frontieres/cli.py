@@ -225,6 +225,9 @@ def upload(episode: Path, channel: str) -> str:
     return upload_video(str(videos[-1]), title, cfg["hf_repo"], cfg.get("hf_folder", channel), caption, title=title)
 
 
+VOIX_INCOMPLETE = 75   # code de sortie : voix à finir au prochain lancement (le workflow ne monte pas, sans erreur)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("episode", type=Path)
@@ -245,11 +248,19 @@ def main(argv=None) -> int:
             if errs:                                # avant Gemini : une voix refusée ensuite gâche le quota du jour
                 raise SystemExit("texte refusé avant la voix (docs/frontieres.md) :\n" + "\n".join(f"   ❌ {e}" for e in errs)
                                  + "\nCorrige les phrases de plan.json et relance voice.")
-            voice.build(ep)
+            try:
+                voice.build(ep)
+                (ep / "voice" / "incomplet.json").unlink(missing_ok=True)
+            except voice.VoixIncomplete as e:       # format long lu sur plusieurs jours : rien d'anormal
+                (ep / "voice" / "incomplet.json").write_text(json.dumps({"blocs_lus": e.done, "blocs": e.total}))
+                print(f"   ⏸️ {e}")
+                return VOIX_INCOMPLETE
         elif s == "stills":
             stills(ep)
         elif s == "upload":
-            upload(ep, a.channel)
+            path = upload(ep, a.channel)
+            (ep / "publication.json").write_text(json.dumps(    # marqueur : l'épisode est déposé, à publier
+                {"hf": path, "date": __import__("datetime").date.today().isoformat()}, ensure_ascii=False))
         else:
             render(ep, a.workers)
     return 0

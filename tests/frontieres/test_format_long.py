@@ -36,7 +36,7 @@ def _shots(cards=0, with_map=True):
 
 def test_regles_du_format_long():
     errors, _ = lint.check(_plan(), _shots(), [])
-    assert not [e for e in errors if "[ressemble]" not in e]   # 1 500 mots, carte à 10 s, récit continu
+    assert not [e for e in errors if not e.startswith(("[ressemble]", "[densite]"))]   # 1 500 mots, carte à 10 s, récit continu (densité : test_quotidien.py)
     errors, _ = lint.check(_plan(n_lines=30), _shots(cards=2, with_map=False))
     rules = {e.split("]")[0][1:] for e in errors}
     assert {"longueur", "chapitres", "map"} <= rules          # trop court, cartons de chapitre, pas de carte

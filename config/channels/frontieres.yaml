@@ -1,11 +1,11 @@
 # Chaîne frontieres (« Avant les Frontières ») : publication, habillage et tendances YouTube. Même moteur d'archives que mystery.
 # Uniquement des NOMS de variables d'environnement, jamais de secret.
 channel_name: "frontieres"
-# Ouverte le 13/12/2026 : un épisode long par semaine, généré le jeudi et publié le dimanche (cron des workflows
-# generator_video.yml et publisher.yml). Publication via Zernio : secrets ZERNIO_API_KEY_FRONTIERES et
+# Ouverte le 13/12/2026 : un épisode long par semaine, écrit le lundi, voix lue au fil des jours (quota Gemini), monté
+# dès que la voix est complète, publié le dimanche (cron des workflows generator_video.yml et publisher.yml). Publication via Zernio : secrets ZERNIO_API_KEY_FRONTIERES et
 # YOUTUBE_ACCOUNT_ID_FRONTIERES.
 enabled: true
-description: "Avant les Frontières : l'Afrique d'avant les cartes coloniales. Un roi, un objet, un royaume, une histoire vraie racontée en 8 à 20 minutes."
+description: "Avant les Frontières : l'Afrique d'avant les cartes coloniales. Un roi, un objet, un royaume, une histoire vraie racontée de 8 à 40 minutes."
 
 # Habillage des vidéos (lu par le moteur d'archives : auracontent/channels/mystery/timeline.py, with_brand)
 marque:
@@ -38,13 +38,13 @@ publish:
   hf_repo: "soradata/AIShortvideos"   # même dataset que les autres chaînes
   hf_folder: "frontieres"
   zernio_key_env: "ZERNIO_API_KEY_FRONTIERES"
-  # épisode long 16:9 de 8 à 20 min : YouTube seulement (TikTok quand la chaîne fera aussi des Shorts)
+  # épisode long 16:9 de 8 à ~40 min : YouTube seulement (TikTok quand la chaîne fera aussi des Shorts)
   platforms:
     - {platform: youtube, account_env: YOUTUBE_ACCOUNT_ID_FRONTIERES}
   youtube:                     # champs YouTube envoyés à Zernio (platformSpecificData)
     categoryId: "27"           # Éducation
     containsSyntheticMedia: true   # voix off générée (Gemini) : déclaration YouTube « contenu modifié ou synthétique »
-  age_max_jours: 4             # vidéo générée le jeudi, publiée le dimanche : refusée si elle a plus de 4 jours
+  age_max_jours: 6             # épisode de la semaine déposé du lundi au samedi, publié le dimanche ; plus vieux : refusé
   delay_between_platforms: 15
   first_comment: "🗺️ Quel royaume, quel roi, quel objet veux-tu voir dans la prochaine vidéo ? Dis-le en commentaire."
   stats:
