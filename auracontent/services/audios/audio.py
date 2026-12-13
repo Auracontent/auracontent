@@ -35,30 +35,75 @@ _PROVENANCE_MARKERS = (b"c2pa", b"jumb", b"Generative AI", b"trainedAlgorithmicM
 
 def _strip_provenance(pcm: bytes, sr: int = 24000) -> bytes:
     """Gemini TTS appends its provenance metadata (C2PA / SynthID, « Created by Google Generative AI ») after the audio.
-    Written as PCM it plays as ~0.2 s of loud crackle at the end of every clip. Replace that block with silence
-    (same length, so timings do not move). Acts only when the markers are present and the end is a short loud block
-    after a silence: real speech is never touched."""
+    Written as PCM it plays as a burst of loud crackle at the end of every clip. Replace that block with silence (same
+    length, so timings do not move).
+
+    The block is located from the metadata itself: it starts a little before the first marker found in the tail
+    (box header), and the cut moves back over the frames that look like data, not speech (loud and very high
+    zero-crossing rate, or runs of zero bytes), at most 0.25 s. Before 13/12, the cut needed a clear silence before a
+    block of at most 0.5 s : on long clips read in one go (format long), the crackle stayed in."""
     pcm = pcm[: len(pcm) // 2 * 2]
-    if not any(m in pcm[-65536:] for m in _PROVENANCE_MARKERS):
+    tail = 1 << 20                                           # 1 Mo : ~22 s de PCM, le bloc est bien plus court
+    zone = pcm[-tail:]
+    hits = [zone.find(m) for m in _PROVENANCE_MARKERS]
+    hits = [h for h in hits if h >= 0]
+    if not hits:
         return pcm
     import numpy as np
+    first = len(pcm) - len(zone) + min(hits)                 # premier marqueur (octets)
+    start = max(0, first - 64) // 2                          # en échantillons, en-tête de boîte compris
     x = np.frombuffer(pcm, np.int16).astype(np.float32) / 32767
+    n = int(0.01 * sr)
+
+    def looks_like_data(i: int) -> bool:
+        f = x[i:i + n]
+        return len(f) == n and bool(_data_frames(f[None, :])[0])
+    back = int(0.25 * sr)
+    i = start
+    while i - n >= max(0, start - back) and looks_like_data(i - n):
+        i -= n
+    start = i
+    head = np.frombuffer(pcm[: start * 2], np.int16).astype(np.float32)
+    f = min(int(0.005 * sr), len(head))                     # 5 ms de fondu : la coupe ne claque pas
+    if f:
+        head[-f:] *= np.linspace(1, 0, f)
+    return head.astype(np.int16).tobytes() + bytes(len(pcm) - start * 2)
+
+
+def _data_frames(f, zeros: bool = True):
+    """Fenêtres (lignes de `f`, 10 ms) qui sont des données lues comme du son, pas de la voix :
+    - texte (ASCII) : octets < 0x80, donc échantillons tous positifs et forts -> gros décalage continu ;
+    - binaire : bruit blanc très fort (une voix forte est une voyelle, au taux de passage par zéro bas ; un « s » est
+      bien moins fort) ;
+    - longues suites d'octets nuls."""
+    import numpy as np
+    level = 20 * np.log10(np.sqrt((f ** 2).mean(1)) + 1e-9)
+    zcr = np.abs(np.diff(np.signbit(f).astype(np.int8), axis=1)).mean(1)
+    dc = np.abs(f.mean(1))
+    loud = ((dc > 0.08) & (level > -25)) | ((level > -11) & (zcr > 0.3))
+    return loud | ((f == 0).mean(1) > 0.3) if zeros else loud
+
+
+def crackles(x, sr: int = 24000, min_ms: int = 30) -> list[tuple[float, float]]:
+    """Passages qui sonnent comme un grésillement (des données lues comme du son), d'au moins `min_ms` :
+    [(début, fin), ...] en secondes. Sert de contrôle après la voix."""
+    import numpy as np
+    x = np.asarray(x, np.float32)
     n = int(0.01 * sr); k = len(x) // n
-    if k < 30:
-        return pcm
-    env = 20 * np.log10(np.sqrt((x[len(x) - k * n:].reshape(k, n) ** 2).mean(1)) + 1e-9)
-    i, lim = k - 1, k - 50                                   # tail of at most 0.5 s
-    while i > lim and (env[i] > -35 or env[i] < -150):      # loud block, with runs of zero bytes inside
-        i -= 1
-    if i == k - 1 or i <= lim:
-        return pcm
-    j, gap = i, 0
-    while j > 0 and env[j] < -45:
-        gap += 1; j -= 1
-    if gap < 12:
-        return pcm
-    start = (len(x) - k * n + (i + 1) * n) * 2
-    return pcm[:start] + bytes(len(pcm) - start)
+    if k == 0:
+        return []
+    bad = _data_frames(x[: k * n].reshape(k, n), zeros=False)     # le silence n'est pas un grésillement
+    out, run = [], None
+    for j, b in enumerate(bad):
+        if b and run is None:
+            run = j
+        if (not b or j == k - 1) and run is not None:
+            end = j + (1 if b else 0)
+            if (end - run) * 10 >= min_ms:
+                out.append((run * n / sr, end * n / sr))
+            run = None
+    return out
+
 
 class AudioEngine:
     GEMINI_MIN_INTERVAL = 12.0
