@@ -36,3 +36,11 @@ def test_tiktok_unchanged(monkeypatch):
     zernio.publish_to_platform("tiktok", "acc", "u", "t", "c", "key", first_comment="ignored")
     assert "platformSpecificData" not in sent["platforms"][0]
     assert sent["tiktokSettings"]["privacy_level"] == "PUBLIC_TO_EVERYONE"
+
+
+def test_youtube_champs_de_la_chaine(monkeypatch):
+    sent = _capture(monkeypatch)
+    zernio.publish_to_platform("youtube", "acc", "u", "Titre", "c", "key",
+                               youtube={"categoryId": "27", "containsSyntheticMedia": True})
+    data = sent["platforms"][0]["platformSpecificData"]
+    assert data["categoryId"] == "27" and data["containsSyntheticMedia"] is True and data["title"] == "Titre"

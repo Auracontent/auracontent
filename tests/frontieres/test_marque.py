@@ -36,5 +36,5 @@ def test_polices_a_elle():
         assert (fonts / name).exists()
 
 
-def test_coupee_tant_que_pas_ouverte():
-    assert load_channel_config("frontieres").get("enabled") is False
+def test_ouverte_en_hebdo():
+    assert load_channel_config("frontieres").get("enabled") is True     # ouverte le 13/12/2026 (tests/frontieres/test_hebdo.py)
