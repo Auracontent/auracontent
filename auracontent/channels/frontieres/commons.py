@@ -1,7 +1,7 @@
 """Téléchargement des archives d'un épisode (Wikimedia Commons, The Met, Library of Congress), avec licence et auteur.
 
 plan.json : "images": {"<clé>": "File:Nom du fichier.jpg" | "met:<numéro>" | "loc:<identifiant>", ...}
-(The Met et la Library of Congress : sources.py)
+(The Met et la Library of Congress : sources.py) ; "films": {"<clé>": "File:Film.webm"} : films.py
 Sortie    : img/<clé>.jpg (1920 px de large au plus) et img/credits.json (titre, auteur, licence, page).
 Seules les licences libres sont acceptées (domaine public, CC0, CC BY, CC BY-SA).
 """
@@ -106,10 +106,12 @@ def fetch(episode: Path) -> dict:
         if m or key not in credits:
             credits[key] = {"title": title, **{k: m.get(k) for k in ("author", "license", "page")},
                             **({"name": m.get("title")} if sources.is_external(title) else {})}
+    from . import films
+    missing += films.fetch(episode, plan, credits)     # films d'archives libres (films.py)
     (out / "credits.json").write_text(json.dumps(credits, ensure_ascii=False, indent=1), encoding="utf-8")
     for line in missing:
         print("   ⚠️ " + line)
-    print(f"   archives : {len(credits)}/{len(wanted)} images")
+    print(f"   archives : {len([k for k in credits if not k.startswith('film:')])}/{len(wanted)} images")
     if missing:
         raise RuntimeError("archives manquantes : " + "; ".join(missing))
     return credits
