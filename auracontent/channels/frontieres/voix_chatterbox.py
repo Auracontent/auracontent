@@ -132,6 +132,8 @@ def alignment_check(wav: Path, text: str, cfg: dict) -> tuple[list[str], float |
     words = align.align_words(wav, [align.clean_for_alignment(text)])
     if words is None:
         return [], None, None
+    # seulement les vrais mots : un signe de ponctuation seul (« . ») n'a pas de son, son score bas ne veut rien dire
+    words = [w for w in words if re.search(r"\w", w.get("word", ""))]
     scores = [w["score"] for w in words if isinstance(w.get("score"), (int, float))]
     if not scores:
         return [], None, None

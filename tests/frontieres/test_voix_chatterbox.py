@@ -155,3 +155,13 @@ def test_consigne_continue():
     assert "AUDIO PROFILE" in prompt and "DIRECTOR'S NOTES" in prompt and "Grave." in prompt
     assert prompt.endswith("TRANSCRIPT:\nUne.\nDeux.") and "1." not in prompt.split("TRANSCRIPT:")[1]
     assert speech_cfg["voiceConfig"]["prebuiltVoiceConfig"]["voiceName"] == "Orus"
+
+
+def test_ponctuation_pas_un_mot_inaudible(monkeypatch, tmp_path):
+    """Essai long du 13/12 : « mot(s) inaudible(s) : . » refusait une phrase propre."""
+    from auracontent.channels.frontieres import align
+    monkeypatch.setattr(align, "align_words", lambda wav, texts: [
+        {"word": "Le", "score": 0.9, "end": 0.3}, {"word": "roi", "score": 0.8, "end": 0.7},
+        {"word": ".", "score": 0.01, "end": 0.8}])
+    probs, mean, last = cbx.alignment_check(tmp_path / "x.wav", "Le roi.", cbx.DEFAULTS)
+    assert probs == [] and mean > 0.8 and last == 0.7
