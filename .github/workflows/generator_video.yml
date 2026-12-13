@@ -232,6 +232,7 @@ jobs:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       WIKIMEDIA_CONTACT: ${{ secrets.WIKIMEDIA_CONTACT }}
       FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}   # vrais sons libres (CC0 / CC BY) : sons.py
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}       # rareté d'un sujet (rarete.py) et tendances
       TOPIC: ${{ github.event.inputs.topic || '' }}
     steps:
       - uses: actions/checkout@v7
@@ -385,7 +386,7 @@ jobs:
             que font les plus vus (accroche des 2 premières secondes, première image, durée et mots par seconde, question
             ouverte, fin, titre) et fais pareil ; note-le dans plan.json, champ "inspiration". Ne copie ni texte, ni titre,
             ni image : ton histoire, tes faits sourcés, tes archives Commons.
-            ${{ github.event.inputs.topic != '' && format('Affaire imposée : « {0} ».', github.event.inputs.topic) || 'Choisis toi-même l''histoire (docs/frontieres.md, section 1), sans reprendre un sujet de episodes/frontieres/.' }}
+            ${{ github.event.inputs.topic != '' && format('Affaire imposée : « {0} ».', github.event.inputs.topic) || 'Sujet : le premier non coché de episodes/frontieres/sujets.md (la liste du créateur, séries dans l''ordre) ; liste vide : choisis toi-même (docs/frontieres.md, section 1), sans reprendre un sujet de episodes/frontieres/. Dans tous les cas, vérifie la rareté sur YouTube (rarete.py) et note "rarete" dans plan.json ; coche ensuite la ligne de sujets.md et commite-la avec l''épisode.' }}
             ${{ (inputs.frontieres_auto && 'long' || (inputs.frontieres_format == 'shorts' && 'long') || inputs.frontieres_format || 'short') == 'long' && 'FORMAT LONG : les commandes fetch, voice et stills peuvent durer 10 à 40 min : lance-les au premier plan avec un délai long et ATTENDS leur fin (jamais en arrière-plan), puis continue. Ne termine jamais ta session avant le commit final. Ce n''est PAS un Short. Suis la section 12 de docs/frontieres.md (épisode en 16:9 de 8 à ~40 min : TU choisis la durée selon la matière, section 12, "format": "long", repères, musique seulement aux moments forts, pas de sous-titres incrustés). La section 0 (tendances) vaut pour les Shorts : ici, inspire-toi de la structure des documentaires d''histoire. Dans tout ce qui suit, « le short » veut dire cet épisode long.' || '' }}
 
             Crée le dossier ${{ steps.ep.outputs.base }}/${{ steps.ep.outputs.date }}-<slug court>/ et réalise le short :
@@ -506,6 +507,7 @@ jobs:
           uv run python -m auracontent.channels.frontieres.cli "$E" shorts
           for d in episodes/frontieres/shorts/$(basename "$E")-short-*/; do
             d="${d%/}"; [ -f "$d/plan.json" ] || continue
+            [ -f "$d/publication.json" ] && { echo "Déjà déposé : $d"; continue; }
             if uv run python -m auracontent.channels.frontieres.cli "$d" stills \
                && uv run python -m auracontent.channels.frontieres.cli "$d" render \
                && uv run python -m auracontent.channels.frontieres.cli "$d" upload --channel frontieres_shorts; then

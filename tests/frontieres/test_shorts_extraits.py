@@ -116,3 +116,10 @@ def test_behanzin_a_ses_deux_shorts_et_mode_shorts_seuls():
     assert "shorts" in wf[True]["workflow_dispatch"]["inputs"]["frontieres_format"]["options"]
     rendu = next(s for s in wf["jobs"]["frontieres"]["steps"] if s.get("name") == "Rendu")
     assert "action != 'shorts'" in rendu["if"]                                       # la vidéo longue n'est pas refaite
+
+
+def test_short_deja_depose_pas_refait(long_ep):
+    first = shorts.make(long_ep)
+    (first[0] / "publication.json").write_text("{}")
+    again = shorts.make(long_ep)
+    assert first[0] not in again and (first[0] / "publication.json").exists() and len(again) == 1

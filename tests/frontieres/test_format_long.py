@@ -23,7 +23,8 @@ def _plan(words_per_line=10, n_lines=150, chapters=3):
     lines = [{"text": " ".join(["mot"] * (words_per_line - 1)) + " fin."} for _ in range(n_lines)]
     for k in range(chapters):
         lines[k * (n_lines // chapters)]["chapitre"] = True
-    return {"format": "long", "title": "Le roi requin d'Abomey et ses trésors", "lines": lines}
+    return {"format": "long", "title": "Le roi requin d'Abomey et ses trésors", "lines": lines,
+            "rarete": {"recherche": "roi requin Abomey", "verdict": "rare", "angle": "le retour des trésors"}}
 
 
 def _shots(cards=0, with_map=True):

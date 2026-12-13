@@ -55,6 +55,32 @@ de la niche ce mois-ci, et fais de même avec ce que tu trouves.
 
 ## 1. Choisir l'histoire
 
+**Dans cet ordre :**
+1. **Un sujet imposé** au lancement (`topic`) passe avant tout.
+2. Sinon, **le premier sujet non coché de `episodes/frontieres/sujets.md`** (la liste du créateur ; les séries s'y
+   suivent dans l'ordre). Après le commit de l'épisode, coche la ligne et note le dossier :
+   `- [x] Soundiata Keïta … → 2026-12-21-soundiata-kirina`. Si le sujet est impossible (pas assez d'archives,
+   faits invérifiables), écris pourquoi sous la ligne (`  - reporté : …`) et prends le suivant.
+3. Sinon, choisis toi-même, avec les règles ci-dessous.
+
+**Raconter ce que YouTube n'a pas encore raconté.** Avant de te décider, cherche le sujet :
+`uv run python -m auracontent.channels.frontieres.rarete "<sujet>"` (vidéos françaises, toutes durées, les plus vues
+d'abord). Verdict « rare » : fonce. « Traité » : garde le sujet mais prends **un autre angle** (un autre personnage,
+un objet, un témoin, une source peu connue : un récit d'al-Umari plutôt que l'histoire de Mansa Moussa que tout le
+monde a vue). « Saturé » : autre sujet, sauf angle vraiment neuf. Note-le dans `plan.json` :
+`"rarete": {"recherche": "…", "verdict": "rare", "videos": ["https://…"], "angle": "ce que les autres ne racontent pas"}`
+(`lint` le demande pour chaque nouvel épisode long). Un sujet rare se mérite par ses sources : traditions orales et
+épopées se disent comme telles (« selon l'épopée de Soundiata », « les griots racontent »), jamais comme des faits.
+
+**Séries.** Un sujet d'une série de `sujets.md` porte `"serie": {"nom": "Le Mali, du Mandé à l'empire", "numero": 2,
+"suivant": "Soundiata Keïta et la bataille de Kirina"}`. L'épisode se comprend seul (on ne suppose jamais que le
+spectateur a vu le précédent : une phrase de rappel suffit) et **l'avant-dernière phrase annonce le suivant** sans en
+dévoiler la fin (« La semaine prochaine : l'enfant qui ne marchait pas, et qui allait battre le roi forgeron. ») ; la
+description le rappelle. Pour les périodes anciennes, peu d'images d'époque : cartes anciennes, objets de musée,
+manuscrits, lieux d'aujourd'hui, gravures plus tardives présentées comme telles (étiquette « GRAVURE DE 1890 ») ; la
+durée suit la matière.
+
+
 - **La promesse du nom** : l'Afrique d'avant les frontières tracées en 1884-1885 à Berlin (royaumes, empires, cités,
   routes, savoirs). Ce qui s'est passé après (conquête, objets emportés, objets rendus, indépendances) a sa place
   quand il part de ce monde d'avant. Le spectateur doit sentir qu'il découvre ce que l'école ne lui a pas appris.

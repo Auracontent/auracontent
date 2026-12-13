@@ -245,6 +245,9 @@ def make(episode: Path) -> list[Path]:
             print(f"   ⚠️ Short {k} : passage de {p.duration:.0f} s, ignoré (de {MIN_S:.0f} à {MAX_S:.0f} s)")
             continue
         d = root / f"{episode.name}-short-{k}"
+        if (d / "publication.json").exists():       # déjà déposé : jamais refait ni redéposé (doublon en file)
+            print(f"   Short {k} : déjà déposé ({d.name}), gardé tel quel")
+            continue
         if d.exists():
             shutil.rmtree(d)
         (d / "voice").mkdir(parents=True)

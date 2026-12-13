@@ -249,6 +249,9 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> 
     if new and lines:
         for m in sameness(plan, history):
             err("ressemble", m)
+    if long and new and not (plan.get("rarete") or {}).get("angle"):
+        err("rarete", "pas de \"rarete\" : cherche d'abord le sujet sur YouTube (rarete.py, section 1) et note le "
+                      "verdict et l'angle que les autres vidéos n'ont pas")
     if long:
         n_words = sum(len(re.findall(r"[\wÀ-ÿ'’-]+", ln.get("say") or ln.get("text", ""))) for ln in lines)  # noqa: RUF001
         if n_words and not LONG_WORDS_MIN <= n_words <= LONG_WORDS_MAX:
