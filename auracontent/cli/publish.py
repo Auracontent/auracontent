@@ -61,7 +61,16 @@ def publish_channel(channel: str) -> bool:
         return True
 
     print(f"\n📣 Publication de la chaîne : {channel.upper()}")
-    video = get_latest_video(cfg["hf_repo"], cfg.get("hf_folder", channel), max_age_days=int(cfg.get("age_max_jours", 0)))
+    queue = cfg.get("ordre") == "file"          # Shorts tirés d'un épisode long : un par lancement, dans l'ordre
+    if queue:
+        from auracontent.services.publishing.hf_storage import get_next_waiting
+        try:
+            video = get_next_waiting(cfg["hf_repo"], cfg.get("hf_folder", channel), int(cfg.get("age_max_jours", 14)))
+        except RuntimeError as e:                 # file vide (Shorts pas encore faits cette semaine) : pas une panne
+            print(f"⏭️ {channel} : {e}")
+            return True
+    else:
+        video = get_latest_video(cfg["hf_repo"], cfg.get("hf_folder", channel), max_age_days=int(cfg.get("age_max_jours", 0)))
     check_audio_loudness(video.url, report_path=f"loudness_report_{channel}.txt")
 
     api_key = _require_env(cfg["zernio_key_env"])
@@ -87,6 +96,9 @@ def publish_channel(channel: str) -> bool:
             ok = publish_to_platform(platform, account_id, video.url, title, caption, api_key, draft=True)
         all_ok &= ok
 
+    if queue and all_ok:
+        from auracontent.services.publishing.hf_storage import mark_published
+        mark_published(cfg["hf_repo"], video)
     print(f"\n🏁 {channel} : publication terminée.")
     return all_ok
 

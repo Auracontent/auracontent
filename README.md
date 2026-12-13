@@ -79,6 +79,7 @@ aucun horaire dans les workflows.
 | Génération Avant les Frontières | chaque jour, 10 h 17 | `generator_video.yml` · `{"ref":"main","inputs":{"channel":"frontieres","frontieres_auto":"true"}}` |
 | Publication C'est arrivé ici + Le Fric en Clair | chaque jour | `publisher.yml` · `{"ref":"main"}` |
 | Publication Avant les Frontières | dimanche, 17 h 07 | `publisher.yml` · `{"ref":"main","inputs":{"channels":"frontieres"}}` |
+| Publication des 2 Shorts tirés de l'épisode | lundi et mardi, 17 h 07 | `publisher.yml` · `{"ref":"main","inputs":{"channels":"frontieres_shorts"}}` |
 
 **Avant les Frontières se construit dans la semaine.** Le lundi, le réalisateur écrit l'épisode. La voix Gemini est
 ensuite lue au fil des jours, selon le quota, et reprend chaque matin là où elle s'est arrêtée. Dès qu'elle est

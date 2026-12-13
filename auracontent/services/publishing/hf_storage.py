@@ -126,6 +126,31 @@ def get_latest_video(repo_id: str, folder: str, require_today: bool = True, max_
     return video
 
 
+def get_next_waiting(repo_id: str, folder: str, max_age_days: int = 14) -> StoredVideo:
+    """File d'attente (Shorts tirés d'un épisode long) : la PLUS ANCIENNE vidéo du dossier pas encore publiée
+    (pas de `<vidéo>.publie` à côté), déposée il y a `max_age_days` jours au plus."""
+    api = HfApi(token=os.getenv("HF_TOKEN"))
+    files = set(api.list_repo_files(repo_id=repo_id, repo_type="dataset"))
+    now = datetime.now(timezone.utc).date()
+    for f in sorted(x for x in files if x.startswith(f"{folder}/") and x.endswith(".mp4")):
+        if f.removesuffix(".mp4") + ".publie" in files:
+            continue
+        v = StoredVideo(path_in_repo=f, url=_direct_url(repo_id, f), caption_url=_direct_url(repo_id, f.removesuffix(".mp4") + ".txt"))
+        if (now - datetime.strptime(v.date, "%Y%m%d").date()).days > max_age_days:
+            continue
+        print(f"🎯 Prochaine vidéo de la file : {f}")
+        return v
+    raise RuntimeError(f"🛑 Aucune vidéo en attente dans {repo_id}/{folder} : rien à publier.")
+
+
+def mark_published(repo_id: str, video: StoredVideo, note: str = "") -> None:
+    """Marque la vidéo publiée (`<vidéo>.publie`) : la file passe à la suivante, jamais deux fois la même."""
+    api = HfApi(token=os.getenv("HF_TOKEN"))
+    stamp = datetime.now(timezone.utc).isoformat() + (f" {note}" if note else "")
+    _upload_with_retry(api, stamp.encode("utf-8"), video.path_in_repo.removesuffix(".mp4") + ".publie", repo_id,
+                       f"Published: {video.path_in_repo}")
+
+
 if __name__ == "__main__":
     from auracontent.channels.config import load_channel_config
 

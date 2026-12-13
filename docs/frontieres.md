@@ -395,6 +395,33 @@ l'exposé se raconte sur la voix seule et le souffle de pièce. Pas plus de la m
 **Sorties** (artefact du workflow) : `out/<slug>.mp4` (1920 x 1080), `out/<slug>.srt`, `out/chapitres.txt`,
 `stills.jpg`.
 
+### Les 2 Shorts tirés de l'épisode long
+
+Chaque épisode long donne **2 Shorts au plus** (`shorts.py`), fabriqués dès que l'épisode est déposé et publiés un par
+un le lundi et le mardi suivants : ils amènent sur la chaîne des gens qui ne la connaissent pas encore et renvoient vers
+la vidéo longue. Rien à lire en plus : la voix est découpée dans celle de l'épisode, les archives sont les mêmes.
+C'est **toi qui choisis les passages**, dans `plan.json` de l'épisode long :
+
+```json
+"shorts": [
+  {"de": "L34", "a": "L40", "accroche": ["IL BRÛLE SON PALAIS", "AVANT L'ENNEMI"],
+   "titre": "Pourquoi ce roi a brûlé son propre palais"},
+  {"de": "L70", "a": "L77", "accroche": ["LE REQUIN EST RESTÉ", "129 ANS À PARIS"],
+   "titre": "Le roi requin d'Abomey rentre au Bénin"}
+]
+```
+
+- **30 à 62 s**, des phrases entières (`de` : 1re phrase, `a` : dernière), un passage qui **se comprend seul** : la
+  première phrase pose la situation sans renvoyer à ce qui précède (« il », « ce jour-là » sans nom : non), la
+  dernière est une révélation ou une chute, pas une transition.
+- Les meilleurs : l'ouverture, le grand retournement, une révélation chiffrée, un personnage étonnant ; pas deux
+  passages qui racontent la même chose.
+- `accroche` : 2 ou 3 lignes courtes en capitales, affichées les 3 premières secondes (le paradoxe du passage, comme
+  l'accroche d'un Short) ; `titre` : le titre YouTube du Short (100 caractères au plus).
+- Le Short se termine sur « L'histoire complète sur la chaîne » ; sa légende renvoie vers la vidéo longue et crédite
+  les archives du passage. Sans `"shorts"`, l'ouverture de l'épisode sert d'extrait.
+- `stills` vérifie les passages (`[shorts]`) : 2 au plus, durée, accroche.
+
 ### Le montage du format long
 
 - **Transitions** (le moteur les choisit, `"transition"` sur un plan pour forcer `cut`, `fondu`, `noir`, `flash`) :
