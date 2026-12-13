@@ -242,7 +242,7 @@ jobs:
       - name: Dossier de l'épisode
         id: ep
         env:
-          REDO: ${{ steps.ep.outputs.episode }}
+          REDO: ${{ inputs.frontieres_episode }}   # l'épisode à reprendre, tapé au lancement manuel
         run: |
           D=$(date -u +%Y-%m-%d)
           B=episodes/frontieres; [ "$FORMAT" = long ] && B=episodes/frontieres/longs
