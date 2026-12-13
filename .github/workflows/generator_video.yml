@@ -185,6 +185,17 @@ jobs:
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.archive_upload != false }}
         run: uv run python -m auracontent.channels.mystery.cli "${{ steps.done.outputs.dir }}" upload --channel mystery
 
+      # Aperçu animé du README : quelques secondes de la vraie vidéo, remplacé à chaque dépôt (scripts/apercu_gif.py)
+      - name: Aperçu du README
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.archive_upload != false }}
+        continue-on-error: true
+        run: |
+          V=$(ls "${{ steps.done.outputs.dir }}"/out/*.mp4 | head -n 1)
+          uv run python scripts/apercu_gif.py video "$V" docs/img/mystery-apercu.gif --start 0 --duree 6 --largeur 270
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/img/mystery-apercu.gif && git commit -q -m "docs: aperçu animé de mystery ($(basename "${{ steps.done.outputs.dir }}"))" \
+            && (git pull -q --rebase && git push -q || echo "::warning::aperçu non poussé")
+
       - name: Sauvegarder la vidéo
         if: always()
         uses: actions/upload-artifact@v7
@@ -475,6 +486,17 @@ jobs:
           uv run python -m auracontent.channels.frontieres.cli "$E" upload --channel frontieres
           git add "$E/publication.json" && git commit -q -m "chore(frontieres): $(basename "$E") déposé pour publication" \
             && (git pull -q --rebase && git push -q || echo "::warning::marqueur de dépôt non poussé")
+
+      # Aperçu animé du README : quelques secondes de la vraie vidéo, remplacé à chaque dépôt (scripts/apercu_gif.py)
+      - name: Aperçu du README
+        if: ${{ steps.ep.outputs.action != 'rien' && (github.event_name != 'workflow_dispatch' || inputs.frontieres_upload != false) && steps.done.outputs.complete == 'true' }}
+        continue-on-error: true
+        run: |
+          V=$(ls "${{ steps.done.outputs.dir }}"/out/*.mp4 | head -n 1)
+          uv run python scripts/apercu_gif.py video "$V" docs/img/frontieres-apercu.gif --start 0 --duree 7 --largeur 480
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/img/frontieres-apercu.gif && git commit -q -m "docs: aperçu animé de frontieres ($(basename "${{ steps.done.outputs.dir }}"))" \
+            && (git pull -q --rebase && git push -q || echo "::warning::aperçu non poussé")
 
       - name: Garder les blocs de voix lus
         if: ${{ always() && steps.ep.outputs.action != 'rien' }}
