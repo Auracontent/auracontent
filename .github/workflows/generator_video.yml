@@ -429,7 +429,8 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -q -m "chore(frontieres): travail du réalisateur sauvé ($(basename "$E"))" && (git pull -q --rebase && git push -q || echo "::warning::sauvegarde non poussée")
           fi
-          if [ -f "$E/PROBLEME.md" ]; then echo "::error::Le réalisateur s'est arrêté :"; cat "$E/PROBLEME.md"; exit 1; fi
+          # Shorts seulement : l'épisode long est fini, un PROBLEME.md (retouche demandée) n'empêche pas ses Shorts
+          if [ -f "$E/PROBLEME.md" ] && [ "$SHORTS_SEULS" != true ]; then echo "::error::Le réalisateur s'est arrêté :"; cat "$E/PROBLEME.md"; exit 1; fi
           echo "dir=$E" >> "$GITHUB_OUTPUT"
           if [ -f "$E/voice/incomplet.json" ]; then
             echo "complete=false" >> "$GITHUB_OUTPUT"
