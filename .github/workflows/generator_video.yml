@@ -429,7 +429,8 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -q -m "chore(frontieres): travail du réalisateur sauvé ($(basename "$E"))" && (git pull -q --rebase && git push -q || echo "::warning::sauvegarde non poussée")
           fi
-          if [ -f "$E/PROBLEME.md" ]; then echo "::error::Le réalisateur s'est arrêté :"; cat "$E/PROBLEME.md"; exit 1; fi
+          # Shorts seulement : l'épisode long est fini, un PROBLEME.md (retouche demandée) n'empêche pas ses Shorts
+          if [ -f "$E/PROBLEME.md" ] && [ "$SHORTS_SEULS" != true ]; then echo "::error::Le réalisateur s'est arrêté :"; cat "$E/PROBLEME.md"; exit 1; fi
           echo "dir=$E" >> "$GITHUB_OUTPUT"
           if [ -f "$E/voice/incomplet.json" ]; then
             echo "complete=false" >> "$GITHUB_OUTPUT"
@@ -516,17 +517,6 @@ jobs:
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
           git add episodes/frontieres/shorts 2>/dev/null || true
           git diff --cached --quiet || (git commit -q -m "chore(frontieres): shorts de $(basename "$E")" && (git pull -q --rebase && git push -q || echo "::warning::shorts non poussés"))
-
-      # Aperçu animé du README : quelques secondes de la vraie vidéo, remplacé à chaque dépôt (scripts/apercu_gif.py)
-      - name: Aperçu du README
-        if: ${{ steps.ep.outputs.action != 'rien' && (github.event_name != 'workflow_dispatch' || inputs.frontieres_upload != false) && steps.done.outputs.complete == 'true' && steps.ep.outputs.action != 'shorts' }}
-        continue-on-error: true
-        run: |
-          V=$(ls "${{ steps.done.outputs.dir }}"/out/*.mp4 | head -n 1)
-          uv run python scripts/apercu_gif.py video "$V" docs/img/frontieres-apercu.gif --start 0 --duree 7 --largeur 480
-          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/img/frontieres-apercu.gif && git commit -q -m "docs: aperçu animé de frontieres ($(basename "${{ steps.done.outputs.dir }}"))" \
-            && (git pull -q --rebase && git push -q || echo "::warning::aperçu non poussé")
 
       - name: Garder les blocs de voix lus
         if: ${{ always() && steps.ep.outputs.action != 'rien' }}
