@@ -1,0 +1,56 @@
+{
+ "idrisi": {
+  "title": "File:The map of al-Idrisi dates from 1154.jpg",
+  "author": "al-Idrisi",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:The_map_of_al-Idrisi_dates_from_1154.jpg"
+ },
+ "idrisi2": {
+  "title": "File:Reproducció d'un mapa d'Edrisi de la part d'Àfrica i Àsia.jpeg",
+  "author": "AnonymousUnknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Reproducci%C3%B3_d%27un_mapa_d%27Edrisi_de_la_part_d%27%C3%80frica_i_%C3%80sia.jpeg"
+ },
+ "hawqal": {
+  "title": "File:Ibn Howqal World map.jpg",
+  "author": "Extracted (scanned) by Zereshk",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ibn_Howqal_World_map.jpg"
+ },
+ "hawqal_mag": {
+  "title": "File:Mapa do Magreb, Ibn Hawqal (c. 950).jpg",
+  "author": "Ibn Hawqal",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mapa_do_Magreb,_Ibn_Hawqal_(c._950).jpg"
+ },
+ "atlas": {
+  "title": "File:1375 Atlas Catalan Abraham Cresques.jpg",
+  "author": "Cresques Abraham",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:1375_Atlas_Catalan_Abraham_Cresques.jpg"
+ },
+ "cordoba1": {
+  "title": "File:Mezquita-catedral de Córdoba interior 20.jpg",
+  "author": "kallerna",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mezquita-catedral_de_C%C3%B3rdoba_interior_20.jpg"
+ },
+ "cordoba2": {
+  "title": "File:Mirhab mezquita cordoba.jpg",
+  "author": "Jebulon",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mirhab_mezquita_cordoba.jpg"
+ },
+ "cordoba3": {
+  "title": "File:Mosque of Cordoba Spain.jpg",
+  "author": "Steven J. Dunlop, Nerstrand, MN",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mosque_of_Cordoba_Spain.jpg"
+ },
+ "caravanier": {
+  "title": "File:SarrakholaisCaravanier.jpg",
+  "author": "composition de M. le capitaine Philippe",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:SarrakholaisCaravanier.jpg"
+ }
+}

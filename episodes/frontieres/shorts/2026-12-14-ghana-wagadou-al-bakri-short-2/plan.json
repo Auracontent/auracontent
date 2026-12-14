@@ -1,0 +1,428 @@
+{
+ "slug": "ghana-wagadou-al-bakri-short-2",
+ "format": "short",
+ "extrait_de": "ghana-wagadou-al-bakri",
+ "titre_long": "L'empire du Ghana : décrit par un homme qui n'y est jamais allé",
+ "title": "Le roi du Ghana gardait toutes les pépites d'or du pays",
+ "hook": [
+  "DES CHIENS AVEC",
+  "DES COLLIERS D'OR"
+ ],
+ "hook_seconds": 3.0,
+ "header": "",
+ "end_title": "L'HISTOIRE COMPLÈTE SUR LA CHAÎNE",
+ "end_sub": [],
+ "grade": "clair",
+ "voice": {
+  "name": "Orus",
+  "style": "French history documentary narrator, very deep and low, close to the microphone, calm storyteller at his desk. Opening line almost a whisper, like a held breath. Sober: just the facts, no triumph, no pity. Dry and slow when saying the historian never went there, and on the conquest that historians dispute; quiet and warm on the last lines.",
+  "pause": 0.4
+ },
+ "images": {
+  "cordoba3": "File:Mosque of Cordoba Spain.jpg",
+  "site_plan": "File:Archaeological site of Koumbi Saleh.jpg",
+  "necropole": "File:Satellite view of part of the western necropolis of Koumbi Saleh showing the density of funerary structures.jpg",
+  "oualata1": "File:View of Oualata 1.jpg",
+  "oualata_door": "File:Oualata Decorative Entrance 1.jpg",
+  "oualata_mosque": "File:Oualata Mosque.jpg",
+  "men_camels": "File:Men with camels at the Moorish Chinguetti.jpg",
+  "guerriers": "File:GuerriersSarrakholais.jpg",
+  "pepite": "File:GoldNugget.jpg",
+  "kaya": "File:ASC Leiden - F. van der Kraaij Collection - 01 - 051 - Femmes Sarakolé (Soninké ou Marka) souriantes vannent le mil - Région de Kayes, Mali, 1972.tif"
+ },
+ "films": {},
+ "lines": [
+  {
+   "text": "Selon al-Bakri, la capitale du Ghana se compose de deux villes, posées dans une plaine.",
+   "pause": 0.4
+  },
+  {
+   "text": "L'une est celle des musulmans : douze mosquées, dont une pour la prière du vendredi.",
+   "pause": 0.4
+  },
+  {
+   "text": "L'autre s'appelle El-Ghaba, la forêt. C'est la ville du roi, à dix kilomètres de la première, six milles dans le texte.",
+   "say": "L'autre s'appelle El-Ghaba, la forêt. C'est la ville du roi, à dix kilomètres de la première, six milles dans le texte.",
+   "pause": 0.4
+  },
+  {
+   "text": "Entre les deux, les maisons se touchent. Autour du roi, un pavillon à dôme, dix chevaux couverts de tissus brodés d'or, dix pages portant des boucliers et des épées décorés d'or.",
+   "pause": 0.5
+  },
+  {
+   "text": "Ses chiens de garde ont des colliers d'or et d'argent, ornés de boules du même métal.",
+   "pause": 0.7
+  },
+  {
+   "text": "Le roi garde pour lui toutes les pépites d'or du pays. Au peuple, il ne laisse que la poudre.",
+   "pause": 1.2,
+   "direction": "Slow and flat, just the fact."
+  }
+ ],
+ "shots": [
+  {
+   "type": "map",
+   "bbox": [
+    -16,
+    2,
+    8,
+    24
+   ],
+   "names": [
+    {
+     "text": "MAURITANIE",
+     "lon": -10.5,
+     "lat": 20,
+     "size": 34
+    },
+    {
+     "text": "MALI",
+     "lon": -3.5,
+     "lat": 17,
+     "size": 40
+    },
+    {
+     "text": "SÉNÉGAL",
+     "lon": -13.5,
+     "lat": 15,
+     "size": 22
+    },
+    {
+     "text": "ALGÉRIE",
+     "lon": -1,
+     "lat": 23,
+     "size": 28
+    },
+    {
+     "text": "HODH EL-CHARGUI",
+     "lon": -7.5,
+     "lat": 16.9,
+     "size": 18
+    }
+   ],
+   "cam": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.7
+    ]
+   ],
+   "pins": [
+    {
+     "lon": -7.98,
+     "lat": 15.77,
+     "label": "KOUMBI SALEH",
+     "at": "L0@0.500"
+    }
+   ],
+   "from": 0,
+   "to": "L1@0.000"
+  },
+  {
+   "image": "oualata_mosque",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.75
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.95
+    ]
+   ],
+   "from": "L1@0.000",
+   "to": "L1@0.500"
+  },
+  {
+   "image": "oualata1",
+   "keys": [
+    [
+     0,
+     0.4,
+     0.5,
+     0.6
+    ],
+    [
+     1,
+     0.55,
+     0.5,
+     0.8
+    ]
+   ],
+   "from": "L1@0.500",
+   "to": "L2@0.000"
+  },
+  {
+   "image": "site_plan",
+   "keys": [
+    [
+     0,
+     0.4,
+     0.5,
+     0.6
+    ],
+    [
+     1,
+     0.55,
+     0.5,
+     0.8
+    ]
+   ],
+   "from": "L2@0.000",
+   "to": "L2@0.500"
+  },
+  {
+   "image": "necropole",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.58,
+     0.5,
+     0.62
+    ]
+   ],
+   "from": "L2@0.500",
+   "to": "L3@0.000"
+  },
+  {
+   "image": "guerriers",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.5
+    ]
+   ],
+   "from": "L3@0.000",
+   "to": "L3@0.330"
+  },
+  {
+   "image": "oualata_door",
+   "keys": [
+    [
+     0,
+     0.6,
+     0.5,
+     0.8
+    ],
+    [
+     1,
+     0.4,
+     0.5,
+     0.6
+    ]
+   ],
+   "from": "L3@0.330",
+   "to": "L3@0.670"
+  },
+  {
+   "image": "cordoba3",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.75
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.95
+    ]
+   ],
+   "from": "L3@0.670",
+   "to": "L4@0.000"
+  },
+  {
+   "image": "men_camels",
+   "keys": [
+    [
+     0,
+     0.6,
+     0.5,
+     0.8
+    ],
+    [
+     1,
+     0.4,
+     0.5,
+     0.6
+    ]
+   ],
+   "from": "L4@0.000",
+   "to": "L4@0.500"
+  },
+  {
+   "image": "pepite",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.5
+    ]
+   ],
+   "from": "L4@0.500",
+   "to": "L5@0.000"
+  },
+  {
+   "image": "pepite",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.5
+    ]
+   ],
+   "from": "L5@0.000",
+   "to": "L5@0.500"
+  },
+  {
+   "image": "kaya",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.48,
+     0.4
+    ]
+   ],
+   "from": "L5@0.500",
+   "to": "end"
+  },
+  {
+   "type": "fog",
+   "from": "end",
+   "to": "fin"
+  }
+ ],
+ "labels": [
+  {
+   "text": "OUALATA · MOSQUÉE",
+   "from": "L1@0.131",
+   "to": "L1@0.421"
+  },
+  {
+   "text": "OUALATA · MAURITANIE",
+   "from": "L1@0.631",
+   "to": "L1.end+0.10"
+  },
+  {
+   "text": "KOUMBI SALEH · PLAN DU SITE",
+   "from": "L2@0.077",
+   "to": "L2@0.454"
+  },
+  {
+   "text": "NÉCROPOLE DE KOUMBI SALEH · VUE SATELLITE",
+   "from": "L2@0.577",
+   "to": "L2.end+0.10"
+  },
+  {
+   "text": "GUERRIERS SONINKÉS · GRAVURE DU XIXE S.",
+   "from": "L3@0.051",
+   "to": "L3@0.300"
+  },
+  {
+   "text": "OUALATA · PORTE DÉCORÉE",
+   "from": "L3@0.381",
+   "to": "L3@0.640"
+  },
+  {
+   "text": "CORDOUE · AUJOURD'HUI",
+   "from": "L3@0.721",
+   "to": "L3.end+0.20"
+  },
+  {
+   "text": "CARAVANE · CHINGUETTI",
+   "from": "L4@0.151",
+   "to": "L4@0.410"
+  },
+  {
+   "text": "PÉPITE D'OR · MUSÉE",
+   "from": "L4@0.651",
+   "to": "L4.end+0.40"
+  },
+  {
+   "text": "PÉPITE D'OR · MUSÉE",
+   "from": "L5@0.124",
+   "to": "L5@0.426"
+  },
+  {
+   "text": "FEMMES SONINKÉS · KAYES, 1972",
+   "from": "L5@0.624",
+   "to": "end"
+  }
+ ],
+ "stamps": [],
+ "flash": [],
+ "bruitages": [],
+ "music": {
+  "region": "sahel",
+  "sections": [
+   [
+    0,
+    "fin",
+    "mineur",
+    3.8,
+    2
+   ]
+  ],
+  "hits": []
+ },
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Empire_du_Ghana (nom, Wagadou, titre kaya maga, deux villes, douze mosquées, chiens à colliers d'or, Ibn Hawqal, 1054 Aoudaghost, 1076 contesté, Sosso 1203, Mali vers 1240, fouilles 1914/1939/1960, Unesco 2001, Tichitt IIIe-IIe millénaire av. J.-C.)",
+  "https://en.wikipedia.org/wiki/Ghana_Empire (Corpus de Levtzion et Hopkins : pavillon à dôme, dix chevaux, pages, pépites réservées au roi, taxes du sel 1 dinar à l'entrée et 2 à la sortie, villes à 10 km / 6 milles, al-Fazari 788-793 « pays de l'or », Conrad et Fisher 1982, Ibn Khaldun, Sosso 1203)",
+  "https://fr.wikipedia.org/wiki/Al-Bakri (Cordoue puis Séville, Livre des routes et des royaumes écrit en 1068, à peine sorti des grandes villes d'al-Andalus, informateurs marchands et envoyés)",
+  "https://fr.wikipedia.org/wiki/Ghana (Nkrumah, 6 mars 1957, hommage à l'empire du Ghana, aucun lien géographique ou historique direct)",
+  "https://fr.wikipedia.org/wiki/Koumbi_Saleh (Hodh El Chargui, 1914 Bonnel de Mézières, 1939 Thomassey Mauny, 1979-1982 Serge Robert, mosquée 46 m x 23 m en pierre sèche, ardoises peintes, nécropole, ~30 000 habitants, conquête de 1076 non confirmée par l'archéologie, Unesco 2001)",
+  "https://fr.wikipedia.org/wiki/Bambouk (entre la Falémé et le Bafing, un des principaux centres de production d'or du XIIe au XIXe siècle)",
+  "https://fr.wikipedia.org/wiki/Bida_(mythologie) (Dinga, Dyabé, pacte avec Bida, jeune fille annuelle, version soninké, sept ans de sécheresse, tête devenue mines du Bambouk et du Bouré)",
+  "https://fr.wikipedia.org/wiki/Manden (Mandé entre le sud du Mali et l'est de la Guinée, d'où est parti l'empire du Mali ; Camara venus du Wagadou à cause de la sécheresse selon la tradition)",
+  "Distances (Cordoue-Koumbi Saleh environ 2 700 km ; Koumbi Saleh-Accra environ 1 400 km) calculées d'après les coordonnées des deux villes."
+ ],
+ "caption": "Le roi du Ghana gardait toutes les pépites d'or du pays\n\n▶ L'histoire complète : « L'empire du Ghana : décrit par un homme qui n'y est jamais allé », sur la chaîne.\n\nImages : Wikimedia Commons, The Met, Library of Congress. 1 archives du domaine public ou CC0. Sous licence Creative Commons : Chloé Capel (CC BY-SA 4.0), Dr. Ondřej Havelka (cestovatel) (CC BY-SA 4.0), Fred van der Kraaij (CC BY-SA 4.0), Kowloonese (talk · contribs) (CC BY-SA 3.0), Kurt Dundy at English Wikipedia (CC BY 3.0), Steven J. Dunlop, Nerstrand, MN (CC BY-SA 3.0).\n\n#histoire #wagadou #ghana #shorts"
+}

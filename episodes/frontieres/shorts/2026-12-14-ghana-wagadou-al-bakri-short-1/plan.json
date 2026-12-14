@@ -1,0 +1,313 @@
+{
+ "slug": "ghana-wagadou-al-bakri-short-1",
+ "format": "short",
+ "extrait_de": "ghana-wagadou-al-bakri",
+ "titre_long": "L'empire du Ghana : décrit par un homme qui n'y est jamais allé",
+ "title": "Le seul homme qui a décrit l'empire du Ghana n'y est jamais allé",
+ "hook": [
+  "UN EMPIRE D'AFRIQUE",
+  "DÉCRIT DEPUIS CORDOUE"
+ ],
+ "hook_seconds": 3.0,
+ "header": "",
+ "end_title": "L'HISTOIRE COMPLÈTE SUR LA CHAÎNE",
+ "end_sub": [],
+ "grade": "clair",
+ "voice": {
+  "name": "Orus",
+  "style": "French history documentary narrator, very deep and low, close to the microphone, calm storyteller at his desk. Opening line almost a whisper, like a held breath. Sober: just the facts, no triumph, no pity. Dry and slow when saying the historian never went there, and on the conquest that historians dispute; quiet and warm on the last lines.",
+  "pause": 0.4
+ },
+ "images": {
+  "idrisi": "File:The map of al-Idrisi dates from 1154.jpg",
+  "idrisi2": "File:Reproducció d'un mapa d'Edrisi de la part d'Àfrica i Àsia.jpeg",
+  "hawqal": "File:Ibn Howqal World map.jpg",
+  "hawqal_mag": "File:Mapa do Magreb, Ibn Hawqal (c. 950).jpg",
+  "atlas": "File:1375 Atlas Catalan Abraham Cresques.jpg",
+  "cordoba1": "File:Mezquita-catedral de Córdoba interior 20.jpg",
+  "cordoba2": "File:Mirhab mezquita cordoba.jpg",
+  "cordoba3": "File:Mosque of Cordoba Spain.jpg",
+  "caravanier": "File:SarrakholaisCaravanier.jpg"
+ },
+ "films": {},
+ "lines": [
+  {
+   "text": "Abou Oubayd al-Bakri écrit en 1068, à Cordoue, à plus de 2 500 kilomètres du Ghana.",
+   "say": "Abou Oubayd al-Bakri écrit en mille soixante-huit, à Cordoue, à plus de deux mille cinq cents kilomètres du Ghana.",
+   "pause": 0.5
+  },
+  {
+   "text": "Son livre s'appelle le Livre des routes et des royaumes. Il y décrit le monde connu de son temps.",
+   "pause": 0.5
+  },
+  {
+   "text": "Mais il n'a pas écrit en voyageant. Il a à peine quitté les grandes villes d'Andalousie.",
+   "pause": 0.5
+  },
+  {
+   "text": "Ses informations viennent de marchands, de marins, d'envoyés, de documents plus anciens. Le Ghana, il l'a appris par d'autres.",
+   "pause": 0.8
+  },
+  {
+   "text": "Un savant de Cordoue décrit un roi d'Afrique qu'il n'a jamais vu. Voilà notre fenêtre sur le Ghana : un récit de seconde main.",
+   "pause": 1.2,
+   "direction": "Quiet, dry, a held pause before the last sentence."
+  }
+ ],
+ "shots": [
+  {
+   "image": "cordoba1",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.58,
+     0.5,
+     0.62
+    ]
+   ],
+   "from": 0,
+   "to": "L1@0.000",
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "image": "cordoba2",
+   "keys": [
+    [
+     0,
+     0.6,
+     0.5,
+     0.8
+    ],
+    [
+     1,
+     0.4,
+     0.5,
+     0.6
+    ]
+   ],
+   "from": "L1@0.000",
+   "to": "L1@0.500"
+  },
+  {
+   "image": "hawqal",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.75
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.95
+    ]
+   ],
+   "from": "L1@0.500",
+   "to": "L2@0.000"
+  },
+  {
+   "image": "cordoba3",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.75
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.95
+    ]
+   ],
+   "from": "L2@0.000",
+   "to": "L2@0.500"
+  },
+  {
+   "image": "idrisi",
+   "keys": [
+    [
+     0,
+     0.4,
+     0.5,
+     0.6
+    ],
+    [
+     1,
+     0.55,
+     0.5,
+     0.8
+    ]
+   ],
+   "from": "L2@0.500",
+   "to": "L3@0.000"
+  },
+  {
+   "image": "idrisi2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.35,
+     0.42
+    ]
+   ],
+   "from": "L3@0.000",
+   "to": "L3@0.500"
+  },
+  {
+   "image": "caravanier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.7
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.55
+    ]
+   ],
+   "from": "L3@0.500",
+   "to": "L4@0.000"
+  },
+  {
+   "image": "hawqal_mag",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.58,
+     0.5,
+     0.62
+    ]
+   ],
+   "from": "L4@0.000",
+   "to": "L4@0.500"
+  },
+  {
+   "image": "atlas",
+   "keys": [
+    [
+     0,
+     0.6,
+     0.5,
+     0.8
+    ],
+    [
+     1,
+     0.4,
+     0.5,
+     0.6
+    ]
+   ],
+   "from": "L4@0.500",
+   "to": "end"
+  },
+  {
+   "type": "fog",
+   "from": "end",
+   "to": "fin"
+  }
+ ],
+ "labels": [
+  {
+   "text": "LA MOSQUÉE DE CORDOUE",
+   "from": 3.4,
+   "to": "L0.end+0.20"
+  },
+  {
+   "text": "MIHRAB DE LA MOSQUÉE DE CORDOUE",
+   "from": "L1@0.098",
+   "to": "L1@0.441"
+  },
+  {
+   "text": "CARTE D'IBN HAWQAL · XE SIÈCLE",
+   "from": "L1@0.598",
+   "to": "L1.end+0.20"
+  },
+  {
+   "text": "CORDOUE · AUJOURD'HUI",
+   "from": "L2@0.127",
+   "to": "L2@0.424"
+  },
+  {
+   "text": "CARTE D'AL-IDRISI · 1154",
+   "from": "L2@0.627",
+   "to": "L2.end+0.20"
+  },
+  {
+   "text": "COPIE D'UNE CARTE D'AL-IDRISI",
+   "from": "L3@0.081",
+   "to": "L3@0.451"
+  },
+  {
+   "text": "CARAVANIER SOONINKÉ · GRAVURE",
+   "from": "L3@0.581",
+   "to": "L3.end+0.50"
+  },
+  {
+   "text": "LE MAGHREB · IBN HAWQAL, VERS 950",
+   "from": "L4@0.073",
+   "to": "L4@0.456"
+  },
+  {
+   "text": "ATLAS CATALAN · 1375",
+   "from": "L4@0.573",
+   "to": "end"
+  }
+ ],
+ "stamps": [],
+ "flash": [],
+ "bruitages": [],
+ "music": {
+  "region": "sahel",
+  "sections": [
+   [
+    0,
+    "fin",
+    "mineur",
+    3.8,
+    2
+   ]
+  ],
+  "hits": []
+ },
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Empire_du_Ghana (nom, Wagadou, titre kaya maga, deux villes, douze mosquées, chiens à colliers d'or, Ibn Hawqal, 1054 Aoudaghost, 1076 contesté, Sosso 1203, Mali vers 1240, fouilles 1914/1939/1960, Unesco 2001, Tichitt IIIe-IIe millénaire av. J.-C.)",
+  "https://en.wikipedia.org/wiki/Ghana_Empire (Corpus de Levtzion et Hopkins : pavillon à dôme, dix chevaux, pages, pépites réservées au roi, taxes du sel 1 dinar à l'entrée et 2 à la sortie, villes à 10 km / 6 milles, al-Fazari 788-793 « pays de l'or », Conrad et Fisher 1982, Ibn Khaldun, Sosso 1203)",
+  "https://fr.wikipedia.org/wiki/Al-Bakri (Cordoue puis Séville, Livre des routes et des royaumes écrit en 1068, à peine sorti des grandes villes d'al-Andalus, informateurs marchands et envoyés)",
+  "https://fr.wikipedia.org/wiki/Ghana (Nkrumah, 6 mars 1957, hommage à l'empire du Ghana, aucun lien géographique ou historique direct)",
+  "https://fr.wikipedia.org/wiki/Koumbi_Saleh (Hodh El Chargui, 1914 Bonnel de Mézières, 1939 Thomassey Mauny, 1979-1982 Serge Robert, mosquée 46 m x 23 m en pierre sèche, ardoises peintes, nécropole, ~30 000 habitants, conquête de 1076 non confirmée par l'archéologie, Unesco 2001)",
+  "https://fr.wikipedia.org/wiki/Bambouk (entre la Falémé et le Bafing, un des principaux centres de production d'or du XIIe au XIXe siècle)",
+  "https://fr.wikipedia.org/wiki/Bida_(mythologie) (Dinga, Dyabé, pacte avec Bida, jeune fille annuelle, version soninké, sept ans de sécheresse, tête devenue mines du Bambouk et du Bouré)",
+  "https://fr.wikipedia.org/wiki/Manden (Mandé entre le sud du Mali et l'est de la Guinée, d'où est parti l'empire du Mali ; Camara venus du Wagadou à cause de la sécheresse selon la tradition)",
+  "Distances (Cordoue-Koumbi Saleh environ 2 700 km ; Koumbi Saleh-Accra environ 1 400 km) calculées d'après les coordonnées des deux villes."
+ ],
+ "caption": "Le seul homme qui a décrit l'empire du Ghana n'y est jamais allé\n\n▶ L'histoire complète : « L'empire du Ghana : décrit par un homme qui n'y est jamais allé », sur la chaîne.\n\nImages : Wikimedia Commons, The Met, Library of Congress. 6 archives du domaine public ou CC0. Sous licence Creative Commons : Extracted (scanned) by Zereshk (CC BY-SA 3.0), kallerna (CC BY-SA 4.0), Steven J. Dunlop, Nerstrand, MN (CC BY-SA 3.0).\n\n#histoire #wagadou #ghana #shorts"
+}
