@@ -49,7 +49,7 @@ def test_episode_long_un_seul_modele_et_blocs_gardes(tmp_path, monkeypatch):
 
     monkeypatch.setenv("GEMINI_API_KEY", "x")
     monkeypatch.setattr(audio.AudioEngine, "_gemini_request", fake_request)
-    monkeypatch.setattr(voice, "split_take", lambda eng, full, total, texts, out: [i + 1.0 for i in range(len(texts) - 1)])
+    monkeypatch.setattr(voice, "split_take", lambda eng, full, total, texts, out: [60.0 * (i + 1) / len(texts) for i in range(len(texts) - 1)])
     monkeypatch.setattr(audio, "audio_duration", lambda p: 60.0)
     monkeypatch.setattr(voice, "_read", lambda p: np.zeros(24000 * 60, np.float32))
     with pytest.raises(voice.VoixIncomplete, match="voix lue à 2/4 blocs"):           # quota : la suite demain

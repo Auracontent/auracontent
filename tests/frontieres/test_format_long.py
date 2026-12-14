@@ -138,11 +138,12 @@ def test_encodage_a_la_taille_du_format(tmp_path: Path):
         assert probe.stdout.strip() == size
 
 
-def test_episode_de_10_minutes_en_2_requetes():
-    """Quota gratuit de Gemini : quelques requêtes par jour ; un épisode de ~1 500 mots tient en 2 blocs."""
+def test_episode_de_10_minutes_en_4_requetes():
+    """Blocs de ~400 mots (~2 min 30) : au-delà, Gemini dérive (Soumaoro, 14/12). Un épisode de ~1 500 mots tient en
+    4 requêtes ; si le quota du jour ne suffit pas, la lecture reprend le lendemain (VoixIncomplete)."""
     plan = _plan(words_per_line=20, n_lines=78, chapters=9)          # ~1 560 mots, comme le pilote d'Abomey
     parts = voice.blocks(plan, [ln["text"] for ln in plan["lines"]])
-    assert len(parts) <= 2
+    assert len(parts) <= 4
 
 
 def test_sous_titres_sans_mot_orphelin():

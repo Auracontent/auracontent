@@ -151,6 +151,28 @@ def mark_published(repo_id: str, video: StoredVideo, note: str = "") -> None:
                        f"Published: {video.path_in_repo}")
 
 
+def is_published(repo_id: str, path_in_repo: str) -> bool:
+    """La vidéo a-t-elle déjà été publiée (marque `.publie` à côté) ?"""
+    files = HfApi(token=os.getenv("HF_TOKEN")).list_repo_files(repo_id=repo_id, repo_type="dataset")
+    return path_in_repo.removesuffix(".mp4") + ".publie" in files
+
+
+def withdraw_video(repo_id: str, path_in_repo: str) -> bool:
+    """Retire une vidéo déposée mais PAS encore publiée (vidéo, légende, titre) : un épisode raté ne doit jamais
+    partir sur YouTube. False si elle est déjà publiée (marque `.publie`) ou absente : rien n'est supprimé."""
+    api = HfApi(token=os.getenv("HF_TOKEN"))
+    files = set(api.list_repo_files(repo_id=repo_id, repo_type="dataset"))
+    stem = path_in_repo.removesuffix(".mp4")
+    if stem + ".publie" in files:
+        print(f"⚠️ {path_in_repo} est déjà publiée : laissée en place")
+        return False
+    gone = [f for f in (path_in_repo, stem + ".txt", stem + ".title") if f in files]
+    for f in gone:
+        api.delete_file(f, repo_id=repo_id, repo_type="dataset", commit_message=f"Withdraw: {f}")
+    print(f"🗑️ retiré de Hugging Face : {', '.join(gone) or 'rien (déjà absent)'}")
+    return bool(gone)
+
+
 if __name__ == "__main__":
     from auracontent.channels.config import load_channel_config
 
