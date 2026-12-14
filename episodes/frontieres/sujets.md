@@ -37,7 +37,7 @@ Les **séries** se suivent dans l'ordre : chaque épisode se suffit à lui-même
 
 Des débuts de l'histoire mandingue à la fin de l'empire du Mali. Faits à vérifier dans deux sources, traditions orales (épopée de Soundiata, récits des griots) dites comme telles : « selon l'épopée », « les griots racontent ».
 
-- [ ] Avant l'empire : le Mandé, ses clans et l'empire du Ghana (Wagadou) — l'or de Bambouk, la chute de Koumbi Saleh
+- [x] Avant l'empire : le Mandé, ses clans et l'empire du Ghana (Wagadou) — l'or de Bambouk, la chute de Koumbi Saleh → 2026-12-14-ghana-wagadou-al-bakri
 - [ ] Soumaoro Kanté, le roi forgeron du Sosso — le balafon sacré Sosso-Bala, gardé jusqu'à aujourd'hui (UNESCO)
 - [ ] Soundiata Keïta : l'enfant qui ne marchait pas et la bataille de Kirina — l'épopée des griots, Balla Fasséké
   ↳ recoupe la série 4 (Sundiata Keïta) : ici le récit de l'épopée, là-bas ce que l'on peut vérifier
