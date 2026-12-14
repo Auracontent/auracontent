@@ -420,7 +420,10 @@ sous-titres incrustés : le moteur écrit `out/<slug>.srt` pour YouTube.
 
 **Voix** : Orus, **très grave, très basse, tout près du micro** (le moteur la dirige ainsi d'office en format long) ;
 ton posé de conteur, jamais d'emphase. Phrases de 8 à 25 mots, plus amples que dans un Short ; des silences
-(`pause` 0,8 à 1,5 s) avant une révélation. Lue par blocs d'environ 800 mots (2 requêtes Gemini pour 10 min).
+(`pause` 0,8 à 1,5 s) avant une révélation. Lue par blocs d'environ 400 mots (~2 min 30, 4 requêtes Gemini pour
+10 min) : au-delà, Gemini dérive (autre langue, phrases sautées, arrêt). Chaque prise est contrôlée avant d'être
+découpée : un mot étiré sur des secondes, un long silence dans une phrase ou une phrase au débit anormal la font
+refuser et relire (3 essais). Ne jamais « réparer » une prise refusée en changeant les seuils.
 
 **Musique** : seulement aux moments forts (l'ouverture, les grands tournants, le sommet de l'histoire, la fin) ;
 l'exposé se raconte sur la voix seule et le souffle de pièce. Pas plus de la moitié de l'épisode sous musique.
@@ -472,7 +475,7 @@ C'est **toi qui choisis les passages**, dans `plan.json` de l'épisode long :
   avec `channel=frontieres` et `frontieres_auto=true` (les horaires sont sur cron-job, pas dans les workflows), qui
   avance l'épisode de la semaine.
   - **Lundi** : le réalisateur choisit l'histoire, sa durée, écrit tout le plan, cherche archives et films et lance
-    la voix. Le quota gratuit ne lit que 2 blocs (~1 600 mots) par jour : `voice` s'arrête alors avec « voix lue à
+    la voix. Si le quota gratuit du jour ne suffit pas : `voice` s'arrête alors avec « voix lue à
     k/n blocs » (code 75). Ce n'est pas un problème : on commite, sans PROBLEME.md.
   - **Jours suivants** : sans réalisateur, la voix reprend là où elle s'était arrêtée (mêmes blocs gardés, même
     modèle, même timbre).
@@ -482,8 +485,10 @@ C'est **toi qui choisis les passages**, dans `plan.json` de l'épisode long :
     suivants ne font plus rien jusqu'au lundi.
 - **Dimanche 17 h 07** : cron-job lance `publisher.yml` avec `channels=frontieres`, qui le publie sur YouTube (catégorie Éducation, voix déclarée « contenu
   synthétique »). Une vidéo de plus de 6 jours n'est jamais publiée : si la semaine a échoué, rien ne part.
-- Entre les deux, l'épisode peut être regardé (artifact du run) ; s'il ne va pas, supprimer la vidéo de la semaine
-  sur Hugging Face (`frontieres/`) empêche la publication.
+- Entre les deux, l'épisode peut être regardé (artifact du run). **Voix ratée** : relancer `generator_video.yml`
+  avec `channel=frontieres`, `frontieres_episode=<dossier>` et `frontieres_refaire_voix` coché. La vidéo et ses
+  Shorts pas encore publiés sont retirés de Hugging Face, la voix est effacée puis relue, et l'épisode est remonté
+  et redéposé (étape `retirer` de `cli.py` ; refusé si la vidéo longue est déjà en ligne).
 
 ## 13. Deux vidéos ne se ressemblent jamais
 

@@ -114,6 +114,36 @@ def cuts(wav: Path, texts: list[str]) -> tuple[list[float], list[dict]] | None:
     return c, words
 
 
+# Contrôle du CONTENU de la prise. L'alignement forcé place toujours le texte attendu, même si Gemini a dit autre
+# chose : dans ce cas il étire un mot sur ce qui a été dit à la place. Soumaoro (14/12) : au bloc 2, « mille » sur
+# 4,2 s, « Soumaoro » sur 9,7 s (Gemini parlait une autre langue), puis toutes les phrases suivantes décalées.
+STRETCH_MIN = 2.2       # un mot ne dure jamais plus de max(2,2 s, 0,3 s + 0,14 s par lettre)
+STRETCH_LAST = 3.0      # le dernier mot d'une phrase garde le souffle de fin (« Paris. » 2,4 s, Abomey)
+STRETCH_PER_CHAR = 0.14
+INNER_GAP = 2.5         # silence de plus de 2,5 s DANS une phrase : la voix s'est arrêtée
+
+
+def take_problems(words: list[dict], texts: list[str]) -> list[str]:
+    """Signes qu'une prise ne dit pas son texte : un mot étiré sur des secondes (paroles en trop, autre langue) ou un
+    long silence au milieu d'une phrase (voix arrêtée). Le débit par phrase n'est pas jugé ici : les pauses voulues
+    (« Aucun lien direct, ni de territoire, ni d'histoire. ») le faussent ; voice.odd_pieces le juge après découpage.
+    Liste vide : la prise suit le texte."""
+    out: list[str] = []
+    by: dict[int, list[dict]] = {}
+    for w in words:
+        by.setdefault(w["line"], []).append(w)
+    for line, ws in sorted(by.items()):
+        for k, w in enumerate(ws):
+            d = w["end"] - w["start"]
+            limit = max(STRETCH_LAST if k == len(ws) - 1 else STRETCH_MIN, 0.3 + STRETCH_PER_CHAR * len(_norm(w["word"])))
+            if d > limit:
+                out.append(f"phrase {line + 1} : « {w['word']} » dure {d:.1f} s (paroles qui ne sont pas dans le texte ?)")
+        for a, b in zip(ws, ws[1:]):
+            if b["start"] - a["end"] > INNER_GAP:
+                out.append(f"phrase {line + 1} : silence de {b['start'] - a['end']:.1f} s après « {a['word']} »")
+    return out
+
+
 def clean_for_alignment(text: str) -> str:
     """Texte tel qu'il est prononcé, sans les signes que le modèle de phonèmes ne connaît pas (« … », « : »)."""
     text = re.sub(r"[«»“”\"…:;!?()\[\]]", " ", text)

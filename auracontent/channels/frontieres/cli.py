@@ -6,6 +6,7 @@
     uv run python -m auracontent.channels.frontieres.cli <épisode> render    # vidéo -> out/<slug>.mp4
     uv run python -m auracontent.channels.frontieres.cli <épisode> all       # fetch + voice + stills + render
     uv run python -m auracontent.channels.frontieres.cli <épisode> upload    # vidéo + légende -> Hugging Face (publisher)
+    uv run python -m auracontent.channels.frontieres.cli <épisode> retirer   # retire le dépôt (et ses Shorts), efface la voix
 
 <épisode> est un dossier contenant plan.json (voir docs/frontieres.md et episodes/frontieres/_exemple/).
 """
@@ -228,13 +229,57 @@ def upload(episode: Path, channel: str) -> str:
     return upload_video(str(videos[-1]), title, cfg["hf_repo"], cfg.get("hf_folder", channel), caption, title=title)
 
 
+VOIX_FILES = ("voice.wav", "timing.json", "words.json", "words_raw.json", "moteur.json", "incomplet.json")
+
+
+def withdraw(episode: Path) -> None:
+    """Refaire un épisode déposé mais raté (voix fausse, Soumaoro du 14/12) : retire de Hugging Face la vidéo et ses
+    Shorts pas encore publiés, efface leurs dossiers de Shorts, la voix (blocs compris), la planche et le rendu. Le
+    plan et les archives restent : la reprise relit la voix, refait planche, montage, dépôt et Shorts. Refusé si la
+    vidéo longue est déjà publiée (on ne remplace pas une vidéo en ligne)."""
+    import shutil
+    from auracontent.channels.config import load_channel_config
+    from auracontent.services.publishing.hf_storage import is_published, withdraw_video
+
+    def repo(channel: str) -> str:
+        return load_channel_config(channel)["publish"]["hf_repo"]
+
+    pub = episode / "publication.json"
+    if pub.exists():
+        path = json.loads(pub.read_text(encoding="utf-8"))["hf"]
+        if is_published(repo("frontieres"), path):
+            raise SystemExit(f"{path} est déjà publiée sur YouTube : on ne la remplace pas. Rien n'a été retiré.")
+        withdraw_video(repo("frontieres"), path)
+        pub.unlink()
+    for d in sorted(episode.parent.parent.glob(f"shorts/{episode.name}-short-*")):
+        sp = d / "publication.json"
+        if sp.exists():
+            sh = json.loads(sp.read_text(encoding="utf-8"))["hf"]
+            if is_published(repo("frontieres_shorts"), sh):
+                print(f"   Short déjà publié, gardé : {d.name}")
+                continue
+            withdraw_video(repo("frontieres_shorts"), sh)
+        shutil.rmtree(d)
+        print(f"   Short effacé : {d.name}")
+    v = episode / "voice"
+    for f in VOIX_FILES:
+        (v / f).unlink(missing_ok=True)
+    for g in list(v.glob("gemini_*.wav")):
+        g.unlink()
+    shutil.rmtree(v / "blocs", ignore_errors=True)
+    shutil.rmtree(episode / "out", ignore_errors=True)
+    for f in ("stills.jpg", "stills_times.json"):
+        (episode / f).unlink(missing_ok=True)
+    print(f"   {episode.name} : voix, planche et rendu effacés ; le plan et les archives restent")
+
+
 VOIX_INCOMPLETE = 75   # code de sortie : voix à finir au prochain lancement (le workflow ne monte pas, sans erreur)
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("episode", type=Path)
-    ap.add_argument("step", choices=["fetch", "voice", "stills", "render", "all", "upload", "shorts"])
+    ap.add_argument("step", choices=["fetch", "voice", "stills", "render", "all", "upload", "shorts", "retirer"])
     ap.add_argument("--workers", type=int, default=None)
     ap.add_argument("--channel", default="frontieres", help="chaîne dont la section publish sert à l'upload")
     a = ap.parse_args(argv)
@@ -264,6 +309,8 @@ def main(argv=None) -> int:
             from . import shorts as _shorts
             for d in _shorts.make(ep):
                 print(f"   ▶ {d}")
+        elif s == "retirer":
+            withdraw(ep)
         elif s == "upload":
             path = upload(ep, a.channel)
             (ep / "publication.json").write_text(json.dumps(    # marqueur : l'épisode est déposé, à publier

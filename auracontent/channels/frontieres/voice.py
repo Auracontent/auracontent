@@ -81,7 +81,9 @@ def prompt_for(plan: dict, texts: list[str]) -> tuple[str, dict]:
               for i, ln in enumerate(plan["lines"]) if ln.get("direction")]
     long = plan.get("format") == "long"
     header = [AUDIO_PROFILE_LONG if long else AUDIO_PROFILE, SCENE_LONG if long else SCENE, "DIRECTOR'S NOTES:\n" + "\n".join(f"- {n}" for n in notes),
-              "Speak only the French transcript below, nothing else. Pause briefly at the end of each line."]
+              "Speak only the French transcript below, nothing else. Every word is French: never translate, never "
+              "switch language, never add, skip or repeat a line. Read every line exactly once, in order, up to the "
+              "very last one. Pause briefly at the end of each line."]
     body = "\n".join(texts)
     speech = {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": v.get("name") or DEFAULT_VOICE}}}
     return "\n\n".join(header) + "\n\nTRANSCRIPT:\n" + body, speech
@@ -256,10 +258,15 @@ def split_take(eng, full: Path, total: float, texts: list[str], out: Path) -> li
     env = envelope(_read(full))
     silences = eng.detect_silences(str(full), noise_db=-35, min_silence=0.12) if eng is not None else []
     candidates = []
-    res = align.cuts(full, [align.clean_for_alignment(t) for t in texts])
+    clean = [align.clean_for_alignment(t) for t in texts]
+    res = align.cuts(full, clean)
     if res is not None:
         cuts, words = res
         (out / "words_raw.json").write_text(json.dumps(words, ensure_ascii=False), encoding="utf-8")
+        problems = align.take_problems(words, clean)
+        if problems:                    # Gemini n'a pas dit le texte : on ne découpe pas une prise fausse
+            print("   ❌ la prise ne suit pas le texte :\n" + "\n".join(f"      {p}" for p in problems[:8]))
+            return None
         candidates.append(("alignement WhisperX", cuts))
     sil = cut_points(eng, full, total, weights, [inner_pauses(t) for t in texts])
     if sil is not None:
@@ -281,12 +288,15 @@ def split_take(eng, full: Path, total: float, texts: list[str], out: Path) -> li
     return None
 
 
-BLOCK_WORDS, BLOCK_LINES = 800, 60      # une requête Gemini lit au plus ce bloc (~5 min de voix ; quota gratuit : peu de requêtes par jour)
+# une requête Gemini lit au plus ce bloc (~2 min 30 de voix). 800 mots (~5 min) : Gemini dérivait en fin de prise
+# (autre langue, phrases sautées, arrêt ; Soumaoro, 14/12). Plus de requêtes, mais le format long se lit sur
+# plusieurs jours si le quota du jour est épuisé (VoixIncomplete).
+BLOCK_WORDS, BLOCK_LINES = 400, 30
 
 
 def blocks(plan: dict, texts: list[str]) -> list[range]:
     """Découpe la narration en blocs lus chacun d'une traite : un seul bloc pour un Short ; pour un épisode long,
-    des blocs d'environ 380 mots, coupés de préférence à un début de chapitre (`"chapitre": true` sur la phrase) :
+    des blocs d'environ 400 mots, coupés de préférence à un début de chapitre (`"chapitre": true` sur la phrase) :
     si un chapitre commence dans les 6 phrases qui suivent la limite, le bloc va jusqu'à lui (30 % de marge)."""
     lines = plan["lines"]
     n_words = [len(x.split()) for x in texts]
@@ -309,6 +319,23 @@ def blocks(plan: dict, texts: list[str]) -> list[range]:
     return out
 
 
+PIECE_RATE_RANGE = (0.45, 1.9)   # débit d'une phrase découpée, rapporté au débit médian du bloc
+
+
+def odd_pieces(pieces: list[np.ndarray], texts: list[str], lines: list[dict] | None = None) -> list[int]:
+    """Phrases découpées dont le débit (caractères par seconde) s'écarte trop de celui du bloc : le découpage a
+    décalé le texte sur la voix (chaque morceau porte la fin de la phrase d'avant). Dernier filet, après l'alignement
+    ou le découpage par silences : Soumaoro (14/12) avait deux phrases à 0,47 et 0,43 fois le débit du bloc. Une
+    phrase avec une indication de jeu (`direction` : « plus lent, un silence avant… ») peut être lente."""
+    if len(pieces) < 3:
+        return []
+    rates = [len(t) / max(0.2, len(x) / SR) for t, x in zip(texts, pieces)]
+    med = sorted(rates)[len(rates) // 2]
+    lo, hi = PIECE_RATE_RANGE
+    slow_ok = [bool(lines and i < len(lines) and lines[i].get("direction")) for i in range(len(rates))]
+    return [i for i, r in enumerate(rates) if r / med > hi or (r / med < lo and not slow_ok[i])]
+
+
 class VoixIncomplete(RuntimeError):
     """Format long lu sur plusieurs jours : le quota Gemini du jour est épuisé, les blocs déjà lus sont gardés
     (voice/blocs) et le lancement du lendemain reprend la suite. Ce n'est pas une panne."""
@@ -319,7 +346,7 @@ class VoixIncomplete(RuntimeError):
                          "la suite sera lue au prochain lancement, après la remise à zéro du quota (vers 9 h)")
 
 
-def generate_lines(plan: dict, out: Path, attempts: int = 2) -> list[np.ndarray]:
+def generate_lines(plan: dict, out: Path, attempts: int = 3) -> list[np.ndarray]:
     """Voix Gemini, bloc par bloc (un seul pour un Short), découpée en phrases. Chaque bloc réussi est gardé dans
     voice/blocs/ : relancer après un quota épuisé ne relit que les blocs manquants. Erreur sans voix de secours."""
     from auracontent.services.audios.audio import AudioEngine, audio_duration
@@ -366,7 +393,11 @@ def generate_lines(plan: dict, out: Path, attempts: int = 2) -> list[np.ndarray]
                 x = _read(full)
                 bounds = [0.0] + cuts + [total]
                 got = [trim(x[int(a * SR):int(b * SR)]) for a, b in zip(bounds, bounds[1:])]
-                break
+                bad = odd_pieces(got, sub_texts, sub["lines"])
+                if not bad:
+                    break
+                print(f"   ❌ phrases au débit anormal après découpage : {', '.join(str(i + 1) for i in bad)}")
+                got = None
             print(f"   bloc {bi + 1}/{len(parts)} : découpage impossible (essai {k + 1}/{attempts})")
         if got is None:
             raise RuntimeError("la voix Gemini ne se découpe pas en phrases : relancer, ou raccourcir les phrases.")

@@ -27,6 +27,10 @@ on:
         description: "frontieres : reprendre ou refaire un épisode, ex. episodes/frontieres/essais/abomey-tresors-royaux"
         required: false
         default: ""
+      frontieres_refaire_voix:
+        description: "frontieres : avec frontieres_episode, retire la vidéo déposée (et ses Shorts pas encore publiés) de Hugging Face, efface la voix et la relit, puis remonte et redépose"
+        type: boolean
+        default: false
       frontieres_auto:
         description: "frontieres : mode automatique, appel quotidien de cron-job (10 h 17) : écrit l'épisode de la semaine le lundi, avance la voix chaque jour, monte et dépose quand elle est complète"
         type: boolean
@@ -327,9 +331,23 @@ jobs:
           "$HOME/.chatterbox/bin/python" -c "import perth; assert perth.PerthImplicitWatermarker, 'filigrane Perth absent'; from chatterbox.mtl_tts import ChatterboxMultilingualTTS; print('Chatterbox prêt')"
           echo "CHATTERBOX_PYTHON=$HOME/.chatterbox/bin/python" >> "$GITHUB_ENV"
 
+      # Voix ratée sur un épisode déjà déposé : on retire le dépôt (et ses Shorts) avant qu'il parte sur YouTube,
+      # on efface la voix et les blocs, et la reprise directe relit tout (Soumaoro, 14/12)
+      - name: Refaire la voix (retrait du dépôt)
+        if: ${{ steps.ep.outputs.action != 'rien' && inputs.frontieres_refaire_voix == true && steps.ep.outputs.episode != '' }}
+        env:
+          E: ${{ steps.ep.outputs.episode }}
+        run: |
+          E="${E%/}"
+          uv run python -m auracontent.channels.frontieres.cli "$E" retirer
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A "$E" episodes/frontieres/shorts
+          git diff --cached --quiet || (git commit -q -m "chore(frontieres): $(basename "$E") retiré, voix à refaire" && git pull -q --rebase && git push -q)
+
       # Blocs de voix déjà lus (format long) : gardés d'un lancement à l'autre, pour ne pas relire après un quota épuisé
+      # (sauf voix à refaire : les anciens blocs sont justement ceux qui sont faux)
       - name: Blocs de voix déjà lus
-        if: ${{ steps.ep.outputs.action != 'rien' && (steps.ep.outputs.episode != '') }}
+        if: ${{ steps.ep.outputs.action != 'rien' && (steps.ep.outputs.episode != '') && inputs.frontieres_refaire_voix != true }}
         uses: actions/cache/restore@v4
         with:
           path: episodes/frontieres/**/voice/blocs
