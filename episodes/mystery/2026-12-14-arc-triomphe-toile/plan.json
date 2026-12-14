@@ -1,0 +1,436 @@
+{
+ "slug": "arc-triomphe-toile",
+ "title": "Napoléon n'a jamais vu son Arc de Triomphe terminé",
+ "caption": "Pour son mariage en 1810, Napoléon défile sous un arc de toile peinte. Le vrai, il ne le traversera qu'en cercueil, le 15 décembre 1840, il y a 186 ans demain. Tu connaissais cette histoire ? #histoire #arcdetriomphe #napoleonicietla",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Arc_de_triomphe_de_l%27%C3%89toile",
+  "https://en.wikipedia.org/wiki/Arc_de_Triomphe",
+  "https://fr.wikipedia.org/wiki/Retour_des_cendres"
+ ],
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/smgotFzYxZE",
+   "vues": 1100000,
+   "reprend": "Napoléon en vedette, accroche chiffrée/paradoxe lisible sans le son et gros titre en 3 lignes, rythme serré"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/lxiKl8xDsmE",
+   "vues": 448000,
+   "reprend": "24 s : une seule idée, sujet national connu de tous, titre-slogan sur l'image la plus forte"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/nL7nsVfIzlY",
+   "vues": 623000,
+   "reprend": "la carte de France/Europe dès le début, avant/après (toile puis pierre) ; ici durée ~35 s (règle de la doc) plutôt que 60 s"
+  }
+ ],
+ "anniversaire": "12-15",
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, dry and a little ironic, unmasking a famous monument. Brisk through the dates, a held breath before 'Napoléon est mort depuis quinze ans', then low and almost gentle on the coffin and the last line.",
+  "tempo": 1.0,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Napoléon ne verra jamais son Arc de Triomphe terminé.",
+   "pause": 0.4
+  },
+  {
+   "text": "Il l'ordonne le 18 février 1806, après Austerlitz.",
+   "pause": 0.3
+  },
+  {
+   "text": "En 1810, pour son mariage, les piliers dépassent à peine le sol.",
+   "pause": 0.35
+  },
+  {
+   "text": "Alors Chalgrin bâtit un arc factice : charpente, stuc, toiles peintes.",
+   "pause": 0.35
+  },
+  {
+   "text": "Napoléon et Marie-Louise défilent dessous.",
+   "pause": 0.35
+  },
+  {
+   "text": "Il tombe en 1814. Le chantier s'arrête.",
+   "pause": 0.35
+  },
+  {
+   "text": "L'arc est inauguré le 29 juillet 1836, discrètement, à sept heures du matin.",
+   "say": "L'arc est inauguré le vingt-neuf juillet mille huit cent trente-six, discrètement, à sept heures du matin.",
+   "pause": 0.4
+  },
+  {
+   "text": "Napoléon est mort depuis quinze ans.",
+   "pause": 0.85
+  },
+  {
+   "text": "Le 15 décembre 1840, il passe enfin sous la pierre.",
+   "pause": 0.7
+  },
+  {
+   "text": "Dans son cercueil.",
+   "pause": 0.7,
+   "direction": "Almost whispered, flat, final."
+  },
+  {
+   "text": "Sous la toile vivant, sous la pierre mort : il ne l'a jamais vu terminé.",
+   "pause": 0.3
+  }
+ ],
+ "keywords": [
+  "napoléon",
+  "jamais",
+  "terminé",
+  "austerlitz",
+  "chalgrin",
+  "factice",
+  "toiles",
+  "marie-louise",
+  "inauguré",
+  "discrètement",
+  "mort",
+  "cercueil",
+  "toile",
+  "pierre",
+  "arc"
+ ],
+ "hook": [
+  "IL N'A JAMAIS VU",
+  "SON ARC DE TRIOMPHE",
+  "TERMINÉ"
+ ],
+ "header": "NAPOLÉON EST PASSÉ PAR LÀ · 1840",
+ "end_title": "L'ARC DE TRIOMPHE",
+ "images": {
+  "nap": "File:Ingres, Napoleon on his Imperial throne crop.jpg",
+  "chalgrin": "File:Arc de Triomphe de l'Etoile - Projet Chalgrin - 01.jpg",
+  "entree": "File:Entree-napoleon-marie-louise(fontaine).jpg",
+  "projet": "File:Projet d'achèvement de l'arc de triomphe de l'Etoile, 1828. D.6777.jpg",
+  "inaug": "File:1836 Medal - Inauguration of the Arc de Triomphe (48978232002).jpg",
+  "vue": "File:Arc de Triomphe, vue du côté de l'Avenue de la Grande Armée. Paris Musées 20230607170753.jpg",
+  "cortege": "File:Cérémonie funèbre pour la translation des cendres de l'Empereur Napoléon Ier. Le cortège passant sous l'Arc de triomphe, 15 décembre 1840 - dessin - btv1b103030657.jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "nap",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.24,
+     0.45
+    ],
+    [
+     1,
+     0.5,
+     0.21,
+     0.36
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -5.5,
+    9.8,
+    41.0,
+    51.3
+   ],
+   "from": "L1",
+   "to": "L2",
+   "names": [
+    {
+     "text": "FRANCE",
+     "lon": 2.5,
+     "lat": 46.0,
+     "size": 64
+    }
+   ],
+   "cam": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.513,
+     0.24,
+     0.4
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 2.295,
+     "lat": 48.874,
+     "label": "ARC DE TRIOMPHE",
+     "at": "L1"
+    }
+   ]
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "chalgrin",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.35,
+     0.7
+    ],
+    [
+     1,
+     0.5,
+     0.6,
+     0.65
+    ]
+   ]
+  },
+  {
+   "from": "L3",
+   "to": "L5",
+   "image": "entree",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.4,
+     0.55,
+     0.7
+    ],
+    [
+     1,
+     0.35,
+     0.6,
+     0.55
+    ]
+   ]
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "projet",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.7
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.6
+    ]
+   ]
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "inaug",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.73,
+     0.5,
+     0.72
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "vue",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1,
+    "gray": 1
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L10",
+   "image": "cortege",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.8
+    ],
+    [
+     0.6,
+     0.5,
+     0.45,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.42,
+     0.5
+    ]
+   ]
+  },
+  {
+   "from": "L10",
+   "to": "fin",
+   "image": "nap",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.22,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  }
+ ],
+ "grade": "clair",
+ "stamps": [
+  {
+   "text": "FAUX",
+   "at": "w:factice@L3",
+   "until": "L4",
+   "size": 130,
+   "y": 1000
+  },
+  {
+   "text": "1840",
+   "at": "L8+0.3",
+   "until": "L9",
+   "size": 130,
+   "y": 1000
+  }
+ ],
+ "labels": [
+  {
+   "text": "18 FÉVRIER 1806 · PARIS",
+   "from": "L1+0.4",
+   "to": "L2-0.1"
+  },
+  {
+   "text": "PROJET DE CHALGRIN",
+   "from": "L2+0.3",
+   "to": "L3-0.1"
+  },
+  {
+   "text": "1810 · ARC EN TOILE PEINTE",
+   "from": "L3+0.3",
+   "to": "L5-0.1"
+  },
+  {
+   "text": "CHANTIER ARRÊTÉ",
+   "from": "L5+0.3",
+   "to": "L6-0.1"
+  },
+  {
+   "text": "29 JUILLET 1836",
+   "from": "L6+0.3",
+   "to": "L7-0.1"
+  },
+  {
+   "text": "15 DÉCEMBRE 1840",
+   "from": "L8+0.3",
+   "to": "L10-0.1"
+  }
+ ],
+ "flash": [
+  "L8"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L7",
+    "Am",
+    4.5
+   ],
+   [
+    "L7",
+    "L10",
+    "Dm",
+    4.0
+   ],
+   [
+    "L10",
+    "fin",
+    "Dmaj",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L2",
+    "L7",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L5",
+    "L8"
+   ]
+  ],
+  "drone": [
+   [
+    "L7",
+    "L9+1"
+   ]
+  ],
+  "hits": [
+   [
+    "L8-0.03",
+    0.9
+   ],
+   [
+    "L9+0.02",
+    0.7
+   ]
+  ]
+ }
+}
