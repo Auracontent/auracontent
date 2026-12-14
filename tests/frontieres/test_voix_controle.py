@@ -92,3 +92,41 @@ def test_retrait_refuse_si_deja_publie(monkeypatch, tmp_path):
     with pytest.raises(SystemExit):
         cli.withdraw(ep)
     assert (ep / "publication.json").exists()
+
+
+def test_consigne_sans_francais_hors_du_texte_ni_chuchotement():
+    """Soumaoro, 2e essai : aucune phrase française citée dans les notes, pas de chuchotement en format long."""
+    plan = {"format": "long", "voice": {"name": "Orus", "style": "Opening line almost a whisper, like a held breath."},
+            "lines": [{"text": "Dans le village de Niagassola.", "direction": "Opening line almost a whisper."},
+                      {"text": "Voici donc son procès.", "direction": "Slower and lower."}]}
+    texts = [ln["text"] for ln in plan["lines"]]
+    prompt, _ = voice.prompt_for(plan, texts)
+    head = prompt.split("TRANSCRIPT:")[0]
+    assert "Niagassola" not in head and "procès" not in head
+    assert "whisper" not in head.lower() and "held breath" not in head.lower()
+    assert "- Line 2 of the transcript: Slower and lower." in head
+    plain, _ = voice.prompt_for(plan, texts, plain=True)
+    assert "DIRECTOR'S NOTES" not in plain and plain.endswith("TRANSCRIPT:\n" + "\n".join(texts))
+
+
+def test_short_garde_le_chuchotement():
+    plan = {"voice": {}, "lines": [{"text": "Un.", "direction": "Whisper."}]}
+    assert "Whisper." in voice.prompt_for(plan, ["Un."])[0]
+
+
+def test_dernier_essai_consigne_minimale(monkeypatch, tmp_path):
+    from auracontent.services.audios import audio
+    prompts = []
+
+    def fake_request(self, prompt, speech, path):
+        prompts.append(prompt); self.last_model = "m"; path.write_bytes(b"")
+
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    monkeypatch.setattr(audio.AudioEngine, "_gemini_request", fake_request)
+    monkeypatch.setattr(audio, "audio_duration", lambda p: 6.0)
+    monkeypatch.setattr(voice, "split_take", lambda *a: None)
+    plan = {"voice": {"style": "Calm."}, "lines": [{"text": "Un mot."}, {"text": "Deux mots."}]}
+    with pytest.raises(RuntimeError):
+        voice.generate_lines(plan, tmp_path)
+    assert len(prompts) == 3 and all("DIRECTOR'S NOTES" in p for p in prompts[:2])
+    assert "DIRECTOR'S NOTES" not in prompts[2]
