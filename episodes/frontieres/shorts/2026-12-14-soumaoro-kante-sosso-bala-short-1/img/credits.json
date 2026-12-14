@@ -1,0 +1,51 @@
+{
+ "bala_met": {
+  "title": "met:501109",
+  "author": "Malinke",
+  "license": "CC0 (The Met Open Access)",
+  "page": "https://www.metmuseum.org/art/collection/search/501109",
+  "name": "Bala (19th century)"
+ },
+ "ur_balafon": {
+  "title": "File:Ur-Balafon mit Balafon-Wächter 2017.jpg",
+  "author": "Ursula Branscheid",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ur-Balafon_mit_Balafon-W%C3%A4chter_2017.jpg"
+ },
+ "balafon_sacre": {
+  "title": "File:Balafon Sacré.png",
+  "author": "Fatoumata D",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Balafon_Sacr%C3%A9.png"
+ },
+ "griots": {
+  "title": "File:GriotsSambala.jpg",
+  "author": "Pierre-Georges Jeanniot (gravure)[1]\nM. Barbier (photograph from which gravure was made) probably Joannès Barbier (Jean ",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:GriotsSambala.jpg"
+ },
+ "susu_griot": {
+  "title": "File:Susu Griot, circa 1910, Conakry, Guinea.jpg",
+  "author": "unknown photographer, c. 1910",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Susu_Griot,_circa_1910,_Conakry,_Guinea.jpg"
+ },
+ "griot_soussou": {
+  "title": "File:Griot Soussou (Guinée).jpg",
+  "author": "François-Edmond Fortier (1862-1928)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Griot_Soussou_(Guin%C3%A9e).jpg"
+ },
+ "mamadou_diabate": {
+  "title": "File:Mamadou Diabate balafon player.jpg",
+  "author": "Farafince",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mamadou_Diabate_balafon_player.jpg"
+ },
+ "balafon_danse": {
+  "title": "File:Balafon danse.jpg",
+  "author": "Olivier EPRON Olivierkeita",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Balafon_danse.jpg"
+ }
+}
