@@ -393,10 +393,11 @@ seule histoire racontée d'un bout à l'autre, comme un film**, sans sommaire, s
 « dans cette vidéo nous allons voir ». Même méthode que le Short pour le reste (faits sourcés, archives libres,
 planche contrôlée, ton de la section 2).
 
-**La durée, c'est toi qui la choisis, selon la matière** (1 100 à 6 000 mots, soit 8 à ~40 min ; `lint` refuse
+**La durée, c'est toi qui la choisis, selon la matière** (1 100 à 6 000 mots, soit ~6 à ~40 min ; `lint` refuse
 hors de ces bornes). Un sujet riche (sources nombreuses, beaucoup d'archives, des films d'époque, plusieurs
-personnages et retournements) peut dépasser 30 minutes ; un sujet qui tient en trois faits et vingt images reste
-autour de 10 minutes. Jamais de remplissage : une longue vidéo qui répète les mêmes images décroche le public.
+personnages et retournements) peut dépasser 30 minutes ; un sujet ancien, avec peu d'images, reste court
+(6 à 10 minutes) : **la qualité passe avant la durée**, une vidéo courte et dense vaut mieux qu'une longue qui
+tourne en rond. Jamais de remplissage : une longue vidéo qui répète les mêmes images décroche le public.
 `lint` vérifie la densité (`[densite]`) : au moins une archive différente pour ~32 mots de voix (6 000 mots demandent
 ~190 archives). Avant d'écrire long, cherche d'abord les archives ; écris ensuite à leur mesure.
 
