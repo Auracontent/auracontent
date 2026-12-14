@@ -91,7 +91,7 @@ jobs:
       # (relief des archives, archive/depth.py). PyTorch CPU, WhisperX sans sa partie transcription. Non bloquant :
       # sans ces paquets, la voix est découpée aux silences et les plans restent plats, comme avant.
       - name: Cache des modèles IA
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cache/torch
@@ -303,7 +303,7 @@ jobs:
       # sans ces paquets, la voix est découpée aux silences et les plans restent plats, comme avant.
       - name: Cache des modèles IA
         if: ${{ steps.ep.outputs.action != 'rien' }}
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cache/torch
@@ -348,7 +348,7 @@ jobs:
       # (sauf voix à refaire : les anciens blocs sont justement ceux qui sont faux)
       - name: Blocs de voix déjà lus
         if: ${{ steps.ep.outputs.action != 'rien' && (steps.ep.outputs.episode != '') && inputs.frontieres_refaire_voix != true }}
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: episodes/frontieres/**/voice/blocs
           key: voix-blocs-${{ steps.ep.outputs.episode }}-${{ github.run_id }}
@@ -541,7 +541,7 @@ jobs:
       - name: Garder les blocs de voix lus
         if: ${{ always() && steps.ep.outputs.action != 'rien' }}
         continue-on-error: true
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: episodes/frontieres/**/voice/blocs
           key: voix-blocs-${{ steps.ep.outputs.episode || steps.done.outputs.dir }}-${{ github.run_id }}
