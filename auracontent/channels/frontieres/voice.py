@@ -72,18 +72,36 @@ def trim(x: np.ndarray, pad: float = 0.06, floor_db: float = -38) -> np.ndarray:
     return x[a:b]
 
 
-def prompt_for(plan: dict, texts: list[str]) -> tuple[str, dict]:
+# Format long : jamais de chuchotement. Un chuchotement s'aligne mal et Gemini en fait des souffles et des silences
+# (Soumaoro, 14/12 : « Opening line almost a whisper », les 3 prises refusées dès la première phrase).
+_WHISPER = re.compile(r"(almost |nearly )?(a )?(whisper(ed|ing)?|chuchot\w*|held breath)", re.I)
+QUIET = "very quiet but every word clearly voiced"
+
+
+def _no_whisper(text: str) -> str:
+    return _WHISPER.sub(QUIET, text)
+
+
+def prompt_for(plan: dict, texts: list[str], plain: bool = False) -> tuple[str, dict]:
     """Consigne façon comédien et texte CONTINU (une phrase par ligne, sans numéros) : une liste numérotée avec des
-    silences imposés donnait un rythme récité. Les phrases sont recoupées ensuite (alignement mot à mot)."""
+    silences imposés donnait un rythme récité. Les phrases sont recoupées ensuite (alignement mot à mot).
+
+    Les indications de jeu désignent une ligne par son rang (« line 4 »), jamais en citant son texte : une phrase
+    française hors du TRANSCRIPT risque d'être lue en plus. `plain` : consigne minimale, sans notes ni style (dernier
+    essai quand les prises dirigées ne suivent pas le texte)."""
     v = plan.get("voice", {})
-    notes = [DEFAULT_STYLE] + ([v["style"]] if v.get("style") else [])
-    notes += [f"When he says « {plan['lines'][i]['text'][:60]} », {ln['direction']}"
-              for i, ln in enumerate(plan["lines"]) if ln.get("direction")]
     long = plan.get("format") == "long"
-    header = [AUDIO_PROFILE_LONG if long else AUDIO_PROFILE, SCENE_LONG if long else SCENE, "DIRECTOR'S NOTES:\n" + "\n".join(f"- {n}" for n in notes),
-              "Speak only the French transcript below, nothing else. Every word is French: never translate, never "
-              "switch language, never add, skip or repeat a line. Read every line exactly once, in order, up to the "
-              "very last one. Pause briefly at the end of each line."]
+    fix = _no_whisper if long else (lambda t: t)
+    rule = ("Read the French transcript below exactly as written, in French, every line once and in order, up to the "
+            "very last line. Say nothing else. Pause briefly at the end of each line.")
+    if plain:
+        header = [AUDIO_PROFILE_LONG if long else AUDIO_PROFILE, rule]
+    else:
+        notes = [DEFAULT_STYLE] + ([fix(v["style"])] if v.get("style") else [])
+        notes += [f"Line {i + 1} of the transcript: {fix(ln['direction'])}"
+                  for i, ln in enumerate(plan["lines"]) if ln.get("direction")]
+        header = [AUDIO_PROFILE_LONG if long else AUDIO_PROFILE, SCENE_LONG if long else SCENE,
+                  "DIRECTOR'S NOTES:\n" + "\n".join(f"- {n}" for n in notes), rule]
     body = "\n".join(texts)
     speech = {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": v.get("name") or DEFAULT_VOICE}}}
     return "\n\n".join(header) + "\n\nTRANSCRIPT:\n" + body, speech
@@ -374,9 +392,12 @@ def generate_lines(plan: dict, out: Path, attempts: int = 3) -> list[np.ndarray]
             continue
         sub = dict(plan, lines=[plan["lines"][i] for i in rg])
         sub_texts = [texts[i] for i in rg]
-        prompt, speech = prompt_for(sub, sub_texts)
         got = None
         for k in range(attempts):
+            plain = attempts > 1 and k == attempts - 1          # dernier essai : sans notes de jeu
+            prompt, speech = prompt_for(sub, sub_texts, plain=plain)
+            if plain:
+                print(f"   bloc {bi + 1}/{len(parts)} : dernier essai avec une consigne minimale")
             full = out / f"gemini_{bi:02d}_{k}.wav"
             try:
                 eng._gemini_request(prompt, speech, full)

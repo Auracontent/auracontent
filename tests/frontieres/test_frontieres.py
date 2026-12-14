@@ -60,7 +60,8 @@ def test_prompt_continu_garde_les_directions():
     plan = {"voice": {"name": "Orus", "style": "Calm."},
             "lines": [{"text": "Un."}, {"text": "Deux.", "direction": "Whisper."}]}
     prompt, speech = voice.prompt_for(plan, ["Un.", "Deux."])
-    assert prompt.endswith("TRANSCRIPT:\nUn.\nDeux.") and "« Deux. », Whisper." in prompt and "- Calm." in prompt
+    assert prompt.endswith("TRANSCRIPT:\nUn.\nDeux.") and "- Line 2 of the transcript: Whisper." in prompt
+    assert "- Calm." in prompt
     assert speech["voiceConfig"]["prebuiltVoiceConfig"]["voiceName"] == "Orus"
 
 

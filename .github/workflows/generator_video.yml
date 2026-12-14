@@ -564,6 +564,9 @@ jobs:
             episodes/frontieres/*/img/*.depth.png
             episodes/frontieres/*/relief_check/*.jpg
             episodes/frontieres/longs/*/out/*
+            episodes/frontieres/longs/*/voice/voice.wav
+            episodes/frontieres/longs/*/voice/moteur.json
+            episodes/frontieres/longs/*/voice/gemini_*.wav
             episodes/frontieres/longs/*/stills.jpg
             episodes/frontieres/longs/*/voice/voice.wav
             episodes/frontieres/longs/*/voice/moteur.json
