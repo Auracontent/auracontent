@@ -75,8 +75,8 @@ De la préhistoire aux grandes puissances de l'Antiquité africaine.
 
 Explorer les grandes puissances politiques, économiques et militaires de toutes les régions du continent.
 
-- [ ] Le royaume du Ghana (Wagadou) : l'empire qui contrôlait le commerce de l'or — Koumbi Saleh décrite par al-Bakri (1068)
-  ↳ recoupe la série 1 (Avant l'empire) : si elle est faite, rester sur la ville et le récit d'al-Bakri
+- [x] Le royaume du Ghana (Wagadou) : l'empire qui contrôlait le commerce de l'or — Koumbi Saleh décrite par al-Bakri (1068) → 2026-12-14-ghana-wagadou-al-bakri
+  ↳ traité avec la série 1 (Avant l'empire) dans le même épisode
 - [ ] L'empire Songhaï : comment Gao devint le centre d'une puissance africaine — la chute : Tondibi (1591), les fusils marocains
   ↳ recoupe la série 1 (Sonni Ali) et Askia Mohammed (série 4)
 - [ ] Le Kanem-Bornou : l'empire africain qui traversa près d'un millénaire — la girafe offerte au sultan de Tunis (XIIIe siècle)
