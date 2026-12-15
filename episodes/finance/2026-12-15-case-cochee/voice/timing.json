@@ -1,0 +1,91 @@
+{
+ "duration": 45.234,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 2.41,
+   "text": "Cette case est déjà cochée. Et tu la laisses."
+  },
+  {
+   "t0": 2.61,
+   "t1": 4.717,
+   "text": "Imagine un billet de train à 45 €."
+  },
+  {
+   "t0": 4.917,
+   "t1": 7.977,
+   "text": "Dernière page : option annulation, 9 €, case cochée."
+  },
+  {
+   "t0": 8.177,
+   "t1": 9.94,
+   "text": "Tu ne l'as pas demandée. Tu ne la décoches pas."
+  },
+  {
+   "t0": 10.14,
+   "t1": 12.982,
+   "text": "Pourquoi ? Décocher, ça demande un petit effort."
+  },
+  {
+   "t0": 13.182,
+   "t1": 14.984,
+   "text": "Laisser faire, ça ne coûte rien au cerveau."
+  },
+  {
+   "t0": 15.184,
+   "t1": 16.716,
+   "text": "Ça s'appelle l'effet de défaut."
+  },
+  {
+   "t0": 16.916,
+   "t1": 20.515,
+   "text": "Une grande entreprise américaine rend l'inscription à l'épargne retraite automatique."
+  },
+  {
+   "t0": 20.715,
+   "t1": 23.166,
+   "text": "Avant, 37 % des nouveaux salariés s'inscrivaient."
+  },
+  {
+   "t0": 23.366,
+   "t1": 25.773,
+   "text": "Après : 86 % d'inscrits !"
+  },
+  {
+   "t0": 25.973,
+   "t1": 28.733,
+   "text": "Même plan, mêmes règles. Juste la case par défaut."
+  },
+  {
+   "t0": 28.933,
+   "t1": 30.852,
+   "text": "Ton cerveau prend le défaut pour un conseil."
+  },
+  {
+   "t0": 31.052,
+   "t1": 33.642,
+   "text": "En France, un paiement en plus exige ton accord exprès."
+  },
+  {
+   "t0": 33.842,
+   "t1": 35.767,
+   "text": "Une case cochée d'avance, ce n'est pas un accord."
+  },
+  {
+   "t0": 35.967,
+   "t1": 38.34,
+   "text": "Si tu t'es fait avoir, tu peux exiger un remboursement."
+  },
+  {
+   "t0": 38.54,
+   "t1": 41.892,
+   "text": "L'astuce : sur chaque page de paiement, relis chaque case."
+  },
+  {
+   "t0": 42.092,
+   "t1": 45.234,
+   "text": "La suite : pourquoi « plus que deux en stock » te presse d'acheter."
+  }
+ ],
+ "source": "gemini"
+}

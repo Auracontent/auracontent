@@ -1,0 +1,231 @@
+{
+ "slug": "case-cochee",
+ "format": "vertical",
+ "theme": "blanc",
+ "sous_titres": true,
+ "suite_de": "2026-12-13-frais-caches-fin",
+ "title": "Pourquoi une case déjà cochée décide à ta place",
+ "caption": "Ce qui est coché par défaut, tu le gardes. Et les vendeurs le savent. #finance #argent #psychologie #effetdedefaut #lefricenclair",
+ "mood": "calme",
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/QW-Kq5GhAd4",
+   "vues": 441000,
+   "reprend": "titre-promesse « économiser beaucoup d'argent » et 1re image = un objet concret en gros plan ; ~55 s ; transcriptions indisponibles (YouTube les refuse), jugé sur titres et miniatures"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/O25xueo0Lf4",
+   "vues": 333000,
+   "reprend": "un montant énorme et lisible au centre de la 1re image, sous-titres gros au centre, adresse directe « tu » ; je reste à ~55 s au lieu de 90 s pour tenir la suite promise (les 6 plus vus parlent de jeu vidéo : non transposable, on garde seulement la recette)"
+  }
+ ],
+ "sources": {
+  "nber": {
+   "name": "NBER Reporter 2024 n°3, « Influencing Retirement Savings Decisions with Automatic Enrollment » : avec l'inscription automatique (étude Madrian & Shea), la participation au 401(k) des salariés aux mois 3 à 15 d'ancienneté passe de 37 % à 86 %",
+   "url": "https://nber.org/reporter/2024number3/influencing-retirement-savings-decisions-automatic-enrollment-and-related-tools"
+  },
+  "inc": {
+   "name": "INC, « Vous refusez de payer des frais supplémentaires que vous n'aviez pas préalablement acceptés » : art. L. 121-17 du Code de la consommation, consentement exprès avant tout paiement supplémentaire, remboursement possible (art. L. 132-22 : amende)",
+   "url": "https://www.inc-conso.fr/content/vous-refusez-de-payer-des-frais-supplementaires-que-vous-naviez-pas-prealablement-acceptes"
+  }
+ },
+ "voice": {
+  "engine": "gemini",
+  "name": "Achird",
+  "pause": 0.2,
+  "tempo": 1.03,
+  "style": "Casual, warm, slightly mischievous French voice, like a big brother pointing out a sneaky trick over coffee. Natural conversational rhythm, not a radio announcer: relaxed, a smile in the voice, a bit faster on the checkout scene, a tiny pause before the twist, then land the percentages clearly."
+ },
+ "lines": [
+  {"text": "Cette case est déjà cochée. Et tu la laisses."},
+  {"text": "Imagine un billet de train à 45 €.", "say": "Imagine un billet de train à quarante-cinq euros.", "exemple": true, "direction": "Setting the scene, upbeat."},
+  {"text": "Dernière page : option annulation, 9 €, case cochée.", "say": "Dernière page : option annulation, neuf euros, case cochée.", "exemple": true, "direction": "Quick, ticking through a checkout."},
+  {"text": "Tu ne l'as pas demandée. Tu ne la décoches pas."},
+  {"text": "Pourquoi ? Décocher, ça demande un petit effort."},
+  {"text": "Laisser faire, ça ne coûte rien au cerveau.", "direction": "Matter-of-fact, a little dry."},
+  {"text": "Ça s'appelle l'effet de défaut."},
+  {"text": "Une grande entreprise américaine rend l'inscription à l'épargne retraite automatique."},
+  {"text": "Avant, 37 % des nouveaux salariés s'inscrivaient.", "say": "Avant, trente-sept pour cent des nouveaux salariés s'inscrivaient.", "source": "nber"},
+  {"text": "Après : 86 % d'inscrits !", "say": "Après : quatre-vingt-six pour cent d'inscrits !", "source": "nber", "direction": "Slower, amazed."},
+  {"text": "Même plan, mêmes règles. Juste la case par défaut."},
+  {"text": "Ton cerveau prend le défaut pour un conseil.", "direction": "Slower, the twist, a hint of irony."},
+  {"text": "En France, un paiement en plus exige ton accord exprès.", "source": "inc"},
+  {"text": "Une case cochée d'avance, ce n'est pas un accord.", "source": "inc"},
+  {"text": "Si tu t'es fait avoir, tu peux exiger un remboursement.", "source": "inc"},
+  {"text": "L'astuce : sur chaque page de paiement, relis chaque case."},
+  {"text": "La suite : pourquoi « plus que deux en stock » te presse d'acheter."}
+ ],
+ "scenes": [
+  {
+   "type": "objets",
+   "from": 0,
+   "items": [
+    {"objet": "ordi", "at": 0, "pos": [600, 290], "taille": 380, "prix": "9 €", "label": "case cochée", "yeux": "choc"}
+   ],
+   "fleches": {"at": "w:laisses@L0", "n": 3, "pos": [880, 470], "hauteur": 300},
+   "bonhomme": {"expr": "choc", "arms": "tete", "taille": 0.62, "reactions": [{"at": "w:laisses@L0", "expr": "stresse", "hop": true}]}
+  },
+  {
+   "type": "objets",
+   "from": "L1",
+   "items": [
+    {"objet": "billets", "at": "w:billet@L1", "pos": [600, 300], "taille": 330, "prix": "45 €", "yeux": "content"}
+   ],
+   "persos": [
+    {"perso": "vendeuse", "at": "w:train@L1", "pos": [180, 560], "taille": 0.5, "expr": "content", "arms": "montre", "bulle": "45 €, une affaire !", "bulle_at": "w:45@L1"}
+   ],
+   "bonhomme": {"cache": true}
+  },
+  {
+   "type": "objets",
+   "from": "L2",
+   "items": [
+    {"objet": "ordi", "at": "w:option@L2", "pos": [640, 300], "taille": 340, "prix": "9 €", "label": "option annulation", "yeux": "mechant", "reactions": [{"at": "w:cochée@L2", "yeux": "content"}]}
+   ],
+   "bonhomme": {"expr": "pense", "arms": "menton", "taille": 0.55, "reactions": [{"at": "w:9@L2", "expr": "choc", "hop": true}]}
+  },
+  {
+   "type": "objets",
+   "from": "L3",
+   "items": [
+    {"objet": "telephone", "at": "L3", "pos": [620, 290], "taille": 340, "label": "je valide...", "yeux": "content"}
+   ],
+   "bonhomme": {"expr": "content", "arms": "pouce", "taille": 0.6, "reactions": [{"at": "w:décoches@L3", "expr": "stresse", "arms": "tete"}]}
+  },
+  {
+   "type": "objets",
+   "from": "L4",
+   "items": [
+    {"objet": "tableau", "at": "L4", "pos": [660, 280], "taille": 560, "texte": "DÉCOCHER = EFFORT", "texte_at": "w:effort@L4"}
+   ],
+   "persos": [
+    {"perso": "etudiant", "at": "w:Décocher@L4", "pos": [180, 560], "taille": 0.5, "expr": "triste", "arms": "bas", "reactions": [{"at": "w:effort@L4", "expr": "stresse", "arms": "tete"}]}
+   ],
+   "bonhomme": {"cache": true}
+  },
+  {
+   "type": "objets",
+   "from": "L5",
+   "items": [
+    {"objet": "cafe", "at": "L5", "pos": [640, 300], "taille": 300, "label": "ça roule tout seul", "yeux": "content"}
+   ],
+   "bonhomme": {"expr": "content", "arms": "bas", "taille": 0.6, "reactions": [{"at": "w:rien@L5", "expr": "malin", "arms": "montre"}]}
+  },
+  {
+   "type": "objets",
+   "from": "L6",
+   "items": [
+    {"objet": "tableau", "at": "L6", "pos": [660, 280], "taille": 560, "texte": "EFFET DE DÉFAUT", "texte_at": "w:défaut@L6"}
+   ],
+   "bonhomme": {"expr": "malin", "arms": "montre", "taille": 0.6, "reactions": [{"at": "w:défaut@L6", "expr": "pense", "arms": "menton"}]}
+  },
+  {
+   "type": "objets",
+   "from": "L7",
+   "items": [
+    {"objet": "salaire", "at": "w:inscription@L7", "pos": [620, 300], "taille": 300, "label": "inscription auto", "yeux": "neutre"}
+   ],
+   "persos": [
+    {"perso": "patron", "at": "w:entreprise@L7", "pos": [180, 560], "taille": 0.55, "expr": "malin", "arms": "montre", "bulle": "c'est déjà fait !", "bulle_at": "w:automatique@L7"}
+   ],
+   "bonhomme": {"cache": true}
+  },
+  {
+   "type": "objets",
+   "from": "L8",
+   "chiffre": "37 %",
+   "chiffre_at": "w:37@L8",
+   "chiffre_pos": [560, 70],
+   "items": [
+    {"objet": "graphique", "at": "L8", "pos": [620, 350], "taille": 300, "label": "avant", "yeux": "triste"}
+   ],
+   "persos": [
+    {"perso": "etudiant", "at": "L8", "pos": [180, 560], "taille": 0.5, "expr": "neutre", "arms": "bas", "reactions": [{"at": "w:37@L8", "expr": "pense"}]}
+   ],
+   "bonhomme": {"cache": true}
+  },
+  {
+   "type": "objets",
+   "from": "L9",
+   "chiffre": "86 %",
+   "chiffre_at": "w:86@L9",
+   "chiffre_pos": [560, 70],
+   "items": [
+    {"objet": "graphique", "at": "L9", "pos": [620, 350], "taille": 300, "prix": "+49 pts", "label": "après", "yeux": "choc"}
+   ],
+   "fleches": {"at": "w:86@L9", "n": 4, "pos": [880, 470], "hauteur": 330},
+   "bonhomme": {"expr": "choc", "arms": "tete", "taille": 0.55, "reactions": [{"at": "w:86@L9", "expr": "choc", "hop": true}]}
+  },
+  {
+   "type": "objets",
+   "from": "L10",
+   "items": [
+    {"objet": "tableau", "at": "L10", "pos": [660, 280], "taille": 560, "texte": "MÊME PLAN, AUTRE CASE", "texte_at": "w:défaut@L10"}
+   ],
+   "bonhomme": {"expr": "pense", "arms": "montre", "taille": 0.6, "reactions": [{"at": "w:défaut@L10", "expr": "malin"}]}
+  },
+  {
+   "type": "objets",
+   "from": "L11",
+   "items": [
+    {"objet": "tirelire", "at": "L11", "pos": [620, 300], "taille": 320, "label": "un conseil ?", "yeux": "neutre", "reactions": [{"at": "w:conseil@L11", "yeux": "mechant"}]}
+   ],
+   "bonhomme": {"expr": "neutre", "arms": "hanches", "taille": 0.6, "reactions": [{"at": "w:conseil@L11", "expr": "colere", "hop": true}]}
+  },
+  {
+   "type": "objets",
+   "from": "L12",
+   "citation": {
+    "texte": "Il ne peut vous les imposer par défaut en attendant une opposition expresse de votre part.",
+    "surligne": "par défaut",
+    "source": "INC, art. L. 121-17 du Code de la consommation",
+    "at": "L12",
+    "surligne_at": "w:accord@L12",
+    "y": 20
+   },
+   "items": [
+    {"objet": "bureau", "at": "L12", "pos": [175, 470], "taille": 270, "devant": true}
+   ],
+   "persos": [
+    {"perso": "etat", "at": "w:France@L12", "pos": [820, 560], "taille": 0.5, "expr": "malin", "arms": "hanches"}
+   ],
+   "bonhomme": {"expr": "pense", "arms": "bas", "taille": 0.5, "reactions": [{"at": "w:exprès@L12", "expr": "content", "arms": "pouce"}]}
+  },
+  {
+   "type": "objets",
+   "from": "L13",
+   "items": [
+    {"objet": "ordi", "at": "L13", "pos": [640, 300], "taille": 340, "label": "pas un accord", "yeux": "mechant"}
+   ],
+   "persos": [
+    {"perso": "vendeuse", "at": "w:cochée@L13", "pos": [180, 560], "taille": 0.5, "expr": "malin", "arms": "hanches", "bulle": "tu as dit oui !", "bulle_at": "w:accord@L13"}
+   ],
+   "bonhomme": {"cache": true}
+  },
+  {
+   "type": "objets",
+   "from": "L14",
+   "items": [
+    {"objet": "billets", "at": "w:remboursement@L14", "pos": [620, 320], "taille": 300, "label": "remboursé", "yeux": "content"}
+   ],
+   "persos": [
+    {"perso": "mamie", "at": "L14", "pos": [180, 560], "taille": 0.5, "expr": "triste", "arms": "bas", "reactions": [{"at": "w:exiger@L14", "expr": "content", "arms": "pouce", "hop": true}]}
+   ],
+   "bonhomme": {"cache": true}
+  },
+  {
+   "type": "objets",
+   "from": "L15",
+   "items": [
+    {"objet": "ordi", "at": "L15", "pos": [640, 300], "taille": 340, "label": "relis chaque case", "yeux": "neutre", "reactions": [{"at": "w:case@L15", "yeux": "content"}]}
+   ],
+   "bonhomme": {"expr": "malin", "arms": "montre", "taille": 0.6, "reactions": [{"at": "w:case@L15", "expr": "fier", "arms": "piece"}]}
+  },
+  {
+   "type": "fin",
+   "from": "L16",
+   "kicker": "la suite :",
+   "next": "pourquoi « plus que deux en stock » te presse d'acheter"
+  }
+ ]
+}
