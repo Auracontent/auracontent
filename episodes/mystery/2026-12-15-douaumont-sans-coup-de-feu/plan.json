@@ -1,0 +1,478 @@
+{
+ "slug": "douaumont-sans-coup-de-feu",
+ "title": "Le plus grand fort de Verdun est tombé sans un seul coup de feu",
+ "caption": "Il y a 110 ans, le 18 décembre 1916, s'achevait la bataille de Verdun. Mais le fort de Douaumont, lui, était tombé sans combat dès février. Tu connaissais cette histoire ? #histoire #verdun #grandeguerreici",
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/lxiKl8xDsmE",
+   "vues": 450000,
+   "reprend": "24 s, sujet national connu de tous, titre-slogan lisible sans le son, une seule idée"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/smgotFzYxZE",
+   "vues": 1200000,
+   "reprend": "accroche en paradoxe chiffré lisible sans le son (« 6 pays à la fois » -> « sans un seul coup de feu »), gros mot rouge sur la miniature"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/nL7nsVfIzlY",
+   "vues": 624000,
+   "reprend": "la carte comme image dominante tôt, chiffres dits et montrés, rythme serré"
+  }
+ ],
+ "anniversaire": "12-18",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Fort_de_Douaumont",
+  "https://en.wikipedia.org/wiki/Fort_Douaumont",
+  "https://fr.wikipedia.org/wiki/Bataille_de_Verdun",
+  "https://www.herodote.net/21_fevrier_1916_18_decembre_1916-evenement-19160221.php",
+  "https://www.cheminsdememoire.gouv.fr/en/la-bataille-de-verdun"
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, grave and incredulous, unfolding a military absurdity. Level and quiet through the 1916 facts, a held silence before the 1915 answer, dry and final on the last line.",
+  "tempo": 1.0,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Le plus grand fort de Verdun tombe sans un seul coup de feu.",
+   "pause": 0.45
+  },
+  {
+   "text": "Comment une forteresse tombe-t-elle sans combat ?",
+   "pause": 0.35
+  },
+  {
+   "text": "Le 25 février 1916, il n'abrite qu'une poignée de réservistes.",
+   "say": "Le vingt-cinq février mille neuf cent seize, il n'abrite qu'une poignée de réservistes.",
+   "pause": 0.3
+  },
+  {
+   "text": "Le sergent allemand Kunze se glisse seul par une meurtrière.",
+   "pause": 0.3
+  },
+  {
+   "text": "Il trouve des artilleurs français et les enferme.",
+   "pause": 0.35
+  },
+  {
+   "text": "Au soir, 98 Allemands tiennent Douaumont.",
+   "say": "Au soir, quatre-vingt-dix-huit Allemands tiennent Douaumont.",
+   "pause": 0.8
+  },
+  {
+   "text": "La réponse date d'août 1915 : on retire les canons des forts de Verdun.",
+   "say": "La réponse date d'août mille neuf cent quinze : on retire les canons des forts de Verdun.",
+   "pause": 0.4,
+   "direction": "Slow, almost murmured, the quiet shock of an absurd order."
+  },
+  {
+   "text": "Le 24 octobre 1916, les Français le reprennent en quatre heures.",
+   "say": "Le vingt-quatre octobre mille neuf cent seize, les Français le reprennent en quatre heures.",
+   "pause": 0.35
+  },
+  {
+   "text": "Huit mois pour reprendre ce que personne n'avait défendu.",
+   "pause": 0.5
+  },
+  {
+   "text": "Le 18 décembre, Verdun s'achève, autour d'un fort pris sans un coup de feu.",
+   "say": "Le dix-huit décembre, Verdun s'achève, autour d'un fort pris sans un coup de feu.",
+   "pause": 0.3,
+   "direction": "Flat, final."
+  }
+ ],
+ "keywords": [
+  "fort",
+  "verdun",
+  "coup",
+  "feu",
+  "douaumont",
+  "kunze",
+  "canons",
+  "réservistes",
+  "août",
+  "quatre",
+  "heures",
+  "huit",
+  "mois",
+  "personne",
+  "défendu",
+  "décembre"
+ ],
+ "hook": [
+  "UN FORT DE VERDUN",
+  "TOMBE SANS COMBAT",
+  "SANS UN COUP DE FEU"
+ ],
+ "header": "LA GRANDE GUERRE PRÈS DE CHEZ TOI · 1916",
+ "end_title": "LE FORT DE DOUAUMONT",
+ "images": {
+  "entree": "File:Eingang Fort Douaumont.jpg",
+  "cour": "File:Fort Douaumont Innenhof 1916.jpg",
+  "anfang": "File:Fort Douaumont Anfang 1916.jpg",
+  "lagrange": "File:Le commandant Lagrange au fort de Douaumont - début 1916.jpg",
+  "reprise": "File:La reprise de Douaumont, le 24 octobre 1916.PNG",
+  "obus": "File:Fort de Douaumont - Fort de Douaumont, trou d'obus de 400 - Douaumont - Médiathèque de l'architecture et du patrimoine - APZ0002327B.jpg",
+  "ende": "File:Fort Douaumont Ende 1916.jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L0@0.6",
+   "image": "anfang",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.42,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -5.5,
+    9.8,
+    41.0,
+    51.3
+   ],
+   "from": "L0@0.6",
+   "to": "L1",
+   "names": [
+    {
+     "text": "FRANCE",
+     "lon": 2.5,
+     "lat": 46.5,
+     "size": 64
+    }
+   ],
+   "cam": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.71,
+     0.14,
+     0.5
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 5.39,
+     "lat": 49.16,
+     "label": "VERDUN",
+     "at": "w:Verdun@L0"
+    }
+   ]
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "lagrange",
+   "keys": [
+    [
+     0,
+     0.33,
+     0.3,
+     0.6
+    ],
+    [
+     1,
+     0.4,
+     0.45,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "cour",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "entree",
+   "keys": [
+    [
+     0,
+     0.2,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.35,
+     0.6,
+     0.55
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "cour",
+   "keys": [
+    [
+     0,
+     0.2,
+     0.4,
+     0.6
+    ],
+    [
+     1,
+     0.75,
+     0.4,
+     0.55
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "lagrange",
+   "keys": [
+    [
+     0,
+     0.72,
+     0.5,
+     0.6
+    ],
+    [
+     1,
+     0.72,
+     0.42,
+     0.4
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "ende",
+   "keys": [
+    [
+     0,
+     0.3,
+     0.7,
+     0.8
+    ],
+    [
+     1,
+     0.6,
+     0.5,
+     0.6
+    ]
+   ],
+   "fx": {
+    "gray": 1,
+    "depth": 0
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "reprise",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.35,
+     0.7
+    ],
+    [
+     1,
+     0.55,
+     0.45,
+     0.55
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "obus",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.3,
+     0.65
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L9",
+   "to": "fin",
+   "image": "anfang",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.6
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  }
+ ],
+ "grade": "clair",
+ "stamps": [
+  {
+   "text": "98 ALLEMANDS",
+   "at": "w:98@L5",
+   "until": "L5.end",
+   "size": 100,
+   "y": 1150
+  },
+  {
+   "text": "CANONS RETIRÉS",
+   "at": "w:canons@L6",
+   "until": "L6.end",
+   "size": 100,
+   "y": 1000
+  },
+  {
+   "text": "4 HEURES",
+   "at": "w:quatre@L7",
+   "until": "L7.end",
+   "size": 120,
+   "y": 1000
+  }
+ ],
+ "labels": [
+  {
+   "text": "25 FÉVRIER 1916 · DOUAUMONT",
+   "from": "L2+0.2",
+   "to": "L3-0.1"
+  },
+  {
+   "text": "AOÛT 1915 · VERDUN",
+   "from": "L6+0.2",
+   "to": "L7-0.1"
+  },
+  {
+   "text": "24 OCTOBRE 1916",
+   "from": "L7+0.3",
+   "to": "L8-0.1"
+  },
+  {
+   "text": "VERDUN · 18 DÉCEMBRE 1916",
+   "from": "L9+0.3",
+   "to": "fin-1"
+  }
+ ],
+ "flash": [
+  "L6"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L6",
+    "Am",
+    4.5
+   ],
+   [
+    "L6",
+    "fin",
+    "Dm",
+    3.8
+   ]
+  ],
+  "pulse": [
+   [
+    "L2",
+    "L6",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L3",
+    "L6"
+   ]
+  ],
+  "drone": [
+   [
+    "L6",
+    "L7+1"
+   ]
+  ],
+  "hits": [
+   [
+    "L6-0.03",
+    0.9
+   ],
+   [
+    "L9+0.02",
+    0.8
+   ]
+  ]
+ }
+}

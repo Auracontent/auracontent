@@ -1,0 +1,55 @@
+{
+ "duration": 41.96,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 3.75,
+   "text": "Le plus grand fort de Verdun tombe sans un seul coup de feu."
+  },
+  {
+   "t0": 4.2,
+   "t1": 6.56,
+   "text": "Comment une forteresse tombe-t-elle sans combat ?"
+  },
+  {
+   "t0": 6.91,
+   "t1": 11.4,
+   "text": "Le 25 février 1916, il n'abrite qu'une poignée de réservistes."
+  },
+  {
+   "t0": 11.7,
+   "t1": 15.33,
+   "text": "Le sergent allemand Kunze se glisse seul par une meurtrière."
+  },
+  {
+   "t0": 15.63,
+   "t1": 20.86,
+   "text": "Il trouve des artilleurs français et les enferme."
+  },
+  {
+   "t0": 21.21,
+   "t1": 23.28,
+   "text": "Au soir, 98 Allemands tiennent Douaumont."
+  },
+  {
+   "t0": 24.08,
+   "t1": 28.89,
+   "text": "La réponse date d'août 1915 : on retire les canons des forts de Verdun."
+  },
+  {
+   "t0": 29.29,
+   "t1": 33.29,
+   "text": "Le 24 octobre 1916, les Français le reprennent en quatre heures."
+  },
+  {
+   "t0": 33.64,
+   "t1": 36.69,
+   "text": "Huit mois pour reprendre ce que personne n'avait défendu."
+  },
+  {
+   "t0": 37.19,
+   "t1": 41.96,
+   "text": "Le 18 décembre, Verdun s'achève, autour d'un fort pris sans un coup de feu."
+  }
+ ]
+}
