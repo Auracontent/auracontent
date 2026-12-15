@@ -1,0 +1,279 @@
+{
+ "slug": "soumaoro-kante-sosso-bala-short-2",
+ "format": "short",
+ "extrait_de": "soumaoro-kante-sosso-bala",
+ "titre_long": "Soumaoro Kanté n'a jamais parlé : ses ennemis ont raconté sa vie",
+ "title": "Le roi forgeron du Sosso n'avait qu'un point faible : un ergot de coq",
+ "hook": [
+  "UNE FLÈCHE, UN COQ BLANC",
+  "ET LE ROI DISPARAÎT"
+ ],
+ "hook_seconds": 3.0,
+ "header": "",
+ "end_title": "L'HISTOIRE COMPLÈTE SUR LA CHAÎNE",
+ "end_sub": [],
+ "grade": "clair",
+ "voice": {
+  "name": "Orus",
+  "style": "French history documentary narrator, very deep and low, close to the microphone, calm storyteller at his desk. Opening line almost a whisper, like a held breath. Sober, a judge reading evidence: no triumph, no pity. Dry and slow on what the epic claims, careful and a little lower when saying historians doubt; quiet and warm on the last lines.",
+  "pause": 0.5
+ },
+ "images": {
+  "sido": "File:SIDO DE KIRINA.jpg",
+  "nianan": "File:Nianankoulou.JPG",
+  "koulikoro1": "File:Koulikoro et le Niger (AOF).jpg",
+  "koulikoro2": "File:Koulikoro vu du Niger (AOF).jpg",
+  "koulikoro3": "File:Bords du Niger de Koulikoro à Tombouctou (AOF).jpg",
+  "koulikoro_view": "File:View over Kulikoro.jpg",
+  "coq": "File:Coq blanc.jpg"
+ },
+ "films": {},
+ "lines": [
+  {
+   "text": "Dans l'épopée de Soundiata, une seule arme peut blesser Soumaoro Kanté, le roi forgeron du Sosso : une flèche dont la pointe est un ergot de coq blanc.",
+   "say": "Dans l'épopée de Soun-dia-ta, une seule arme peut blesser Sou-ma-o-ro Kan-té, le roi forgeron du Sosso : une flèche dont la pointe est un ergot de coq blanc.",
+   "pause": 1.0
+  },
+  {
+   "text": "La flèche l'atteint. Soumaoro s'enfuit vers les montagnes de Koulikoro, et disparaît dans une fissure de la roche.",
+   "say": "La flèche l'atteint. Sou-ma-o-ro s'enfuit vers les montagnes de Kou-li-ko-ro, et disparaît dans une fissure de la roche.",
+   "pause": 1.4,
+   "direction": "Almost whispered on the last words."
+  },
+  {
+   "text": "Aujourd'hui, au pied de la falaise de Nianankoulou, une plaque porte ces mots : « Ici disparut Soumangourou Kanté en 1235 ».",
+   "say": "Aujourd'hui, au pied de la falaise de Nia-nan-kou-lou, une plaque porte ces mots : « Ici disparut Sou-man-gou-rou Kan-té en mille deux cent trente-cinq ».",
+   "pause": 0.9
+  },
+  {
+   "text": "Dans un récit rapporté en 1898 par la mission Hourst, il n'a pas disparu : il a été changé en pierre, avec son cheval et son griot préféré.",
+   "say": "Dans un récit rapporté en mille huit cent quatre-vingt-dix-huit par la mission Hourst, il n'a pas disparu : il a été changé en pierre, avec son cheval et son griot préféré.",
+   "pause": 1.1
+  }
+ ],
+ "shots": [
+  {
+   "image": "coq",
+   "keys": [
+    [
+     0,
+     0.75,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.75,
+     0.55,
+     0.55
+    ]
+   ],
+   "from": 0,
+   "to": "L0@0.500",
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "image": "sido",
+   "keys": [
+    [
+     0,
+     0.65,
+     0.45,
+     0.85
+    ],
+    [
+     1,
+     0.7,
+     0.5,
+     0.7
+    ]
+   ],
+   "from": "L0@0.500",
+   "to": "L1@0.000"
+  },
+  {
+   "image": "koulikoro_view",
+   "keys": [
+    [
+     0,
+     0.6,
+     0.4,
+     0.9
+    ],
+    [
+     1,
+     0.6,
+     0.45,
+     0.7
+    ]
+   ],
+   "from": "L1@0.000",
+   "to": "L1@0.500"
+  },
+  {
+   "image": "koulikoro2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.45,
+     0.45,
+     0.75
+    ]
+   ],
+   "from": "L1@0.500",
+   "to": "L2@0.000"
+  },
+  {
+   "image": "nianan",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.9
+    ],
+    [
+     1,
+     0.8,
+     0.72,
+     0.4
+    ]
+   ],
+   "from": "L2@0.000",
+   "to": "L3@0.000"
+  },
+  {
+   "image": "koulikoro1",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.45,
+     0.5,
+     0.7
+    ]
+   ],
+   "from": "L3@0.000",
+   "to": "L3@0.500"
+  },
+  {
+   "image": "koulikoro3",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.55,
+     0.45,
+     0.7
+    ]
+   ],
+   "from": "L3@0.500",
+   "to": "end"
+  },
+  {
+   "type": "fog",
+   "from": "end",
+   "to": "fin"
+  }
+ ],
+ "labels": [
+  {
+   "text": "COQ BLANC",
+   "from": 3.4,
+   "to": "L0@0.468"
+  },
+  {
+   "text": "KIRINA · RITUEL D'AUJOURD'HUI",
+   "from": "L0@0.554",
+   "to": "L0.end+0.70"
+  },
+  {
+   "text": "KOULIKORO · AUJOURD'HUI",
+   "from": "L1@0.091",
+   "to": "L1@0.446"
+  },
+  {
+   "text": "KOULIKORO · CARTE POSTALE ANCIENNE",
+   "from": "L1@0.591",
+   "to": "L1.end+1.10"
+  },
+  {
+   "text": "NIANANKOULOU · KOULIKORO",
+   "from": "L2@0.059",
+   "to": "L2.end+0.60"
+  },
+  {
+   "text": "KOULIKORO · VERS 1900",
+   "from": "L3@0.053",
+   "to": "L3@0.468"
+  },
+  {
+   "text": "BORDS DU NIGER · VERS 1900",
+   "from": "L3@0.553",
+   "to": "end"
+  }
+ ],
+ "stamps": [],
+ "flash": [],
+ "bruitages": [
+  {
+   "son": "vent",
+   "de": "L1@0.000",
+   "a": "L2@0.000",
+   "niveau": 0.15
+  }
+ ],
+ "music": {
+  "region": "sahel",
+  "sections": [
+   [
+    0,
+    "fin",
+    "mineur",
+    3.8,
+    2
+   ]
+  ],
+  "hits": [
+   [
+    "L0@1.000",
+    0.8
+   ],
+   [
+    "L1@0.000",
+    0.6
+   ]
+  ]
+ },
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Soumaoro_Kanté (Sosso, Diarrasso, Niane 1960 / Laye 1978 / Cissé et Kamissoko 1988, Wagadou, Diaghan, Mandé, Dankaran Touman, Nâna Triban, Fakoli, Balla Fasséké, Kirina 1235, ergot de coq blanc, Koulikoro, mission Hourst 1898, 63 totems, fusil de cuivre)",
+  "https://en.wikipedia.org/wiki/Sumanguru_Kante (Koumbi Saleh, historicité débattue, Conrad 1984, Lansiné Diabaté, balafon volé par Fasséké, Magbaily Fyle, Kouyaté de Niagassola)",
+  "https://en.wikipedia.org/wiki/Sundiata_Keita (Mari Djata selon Ibn Khaldun, Kirina vers 1235, Delafosse, Diara Kanté 1180, réfutation par Monteil et Cornevin)",
+  "https://en.wikipedia.org/wiki/Sosso_Empire (Kaniaga, 1203 selon Barth, mémoire orale d'un nom unique, Delafosse sans preuve)",
+  "https://ich.unesco.org/en/RL/cultural-space-of-the-sosso-bala-00009 (Niagassola, famille Dökala/Kouyaté, Balatigui, origine fabriqué par le roi ou offert par un djinn, symbole de liberté et cohésion, 2001)",
+  "https://en.wikipedia.org/wiki/Kouyate_family (Sosso-Bala donné à Fasséké, joué chaque année par le chef de la famille)",
+  "https://www.metmuseum.org/art/collection/search/501109 (bala malinké, Eric Charry : ressemblance avec le Susu Bala)",
+  "https://en.wikipedia.org/wiki/Nyamakala (numu forgerons, jeli griots, groupes endogames qui héritent du métier)",
+  "https://www.cambridge.org/core/journals/history-in-africa/article/abs/oral-sources-on-links-between-great-states-sumanguru-servile-lineage-the-jariso-and-kaniaga/803B1C1BC0016E2AF6A98B28C0DF6D9D (Conrad, Sumanguru, lignée servile, Jariso, Kaniaga)",
+  "https://www.arts.gov/honors/heritage/balla-kouyate (Sosso-Bala à Niagassola, village du père de Balla Kouyaté)"
+ ],
+ "caption": "Le roi forgeron du Sosso n'avait qu'un point faible : un ergot de coq\n\n▶ L'histoire complète : « Soumaoro Kanté n'a jamais parlé : ses ennemis ont raconté sa vie », sur la chaîne.\n\nImages : Wikimedia Commons, The Met, Library of Congress. 3 archives du domaine public ou CC0. Sous licence Creative Commons : auteur inconnu (CC BY-SA 3.0), Bindaba (CC BY-SA 3.0), Deniev Dagun (CC BY 4.0), Souleymane DIARRA (CC BY-SA 4.0).\n\n#histoire #mali #soumaoro #shorts"
+}
