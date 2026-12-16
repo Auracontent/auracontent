@@ -2,9 +2,10 @@
 
     uv run python scripts/frontieres_banniere.py      # -> assets/frontieres/images/avant_les_frontieres_banniere.png
 
-Idée : l'Afrique d'un seul tenant, dessinée comme une carte ancienne ; les frontières actuelles (pointillé indigo)
-n'apparaissent que progressivement, d'ouest en est : à gauche, le continent d'avant le découpage ; à droite, celui
-d'aujourd'hui. Le nom en Fraunces, la devise en Archivo étroite, la promesse en IBM Plex Mono.
+Idée : une petite carte de l'Afrique d'un seul tenant où les frontières actuelles (pointillé indigo) n'apparaissent
+que progressivement, d'ouest en est ; à côté, le nom en Fraunces, la devise en Archivo étroite, la promesse en IBM Plex
+Mono. Composition centrée et compacte, fond uni (16/12/2026 : la version avec une grande carte s'affichait mal dans
+l'éditeur de bannière de YouTube).
 
 Zones YouTube (2560 x 1440) : télévision = tout ; ordinateur = bande centrale 2560 x 423 ; mobile et zone sûre =
 1546 x 423 au centre. Tout le texte tient dans la zone sûre.
@@ -17,7 +18,7 @@ import json
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 FONTS = ROOT / "assets" / "frontieres" / "fonts"
@@ -90,52 +91,47 @@ def dashed(d: ImageDraw.ImageDraw, pts, color, width: int, dash: float, gap: flo
 
 
 def build() -> Image.Image:
-    img = Image.new("RGB", (W * S, H * S), ENCRE)
-    proj = projector(1930 * S, 720 * S, 1000 * S)
-
-    # lumière chaude, très douce, derrière le continent (aucun halo visible : un simple éclaircissement de l'encre)
-    yy, xx = np.mgrid[0:H, 0:W]
-    glow = np.exp(-(((xx - 1880) / 900.0) ** 2 + ((yy - 720) / 650.0) ** 2))
-    base = np.array(ENCRE, float)[None, None, :] + glow[..., None] * np.array([16, 11, 6], float)[None, None, :]
-    img = Image.fromarray(base.clip(0, 255).astype(np.uint8)).resize((W * S, H * S), Image.BICUBIC)
+    """Composition centrée et compacte (comme l'ancienne bannière, qui s'affichait bien dans l'éditeur de YouTube) :
+    à gauche la carte de l'Afrique où les frontières apparaissent d'ouest en est, à droite le nom et la devise ;
+    le tout au centre de l'image, dans la zone visible sur tous les appareils."""
+    img = Image.new("RGBA", (W * S, H * S), ENCRE + (255,))
+    map_h = 340
+    lat0, lat1, lon0, lon1 = -35.0, 37.6, -17.6, 51.5
+    map_w = map_h * (lon1 - lon0) / (lat1 - lat0)
+    title = fraunces(84 * S)
+    probe = ImageDraw.Draw(Image.new("L", (1, 1)))
+    text_w = probe.textlength("Avant les Frontières", font=title) / S
+    gap = 70
+    x_map = W / 2 - (map_w + gap + text_w) / 2
+    x_txt = x_map + map_w + gap
+    cy = (SAFE[1] + SAFE[3]) / 2
+    proj = projector((x_map + map_w / 2) * S, cy * S, map_h * S)
 
     layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
-
-    # graticule de carte ancienne (tous les 10°), presque invisible
-    for lon in range(-30, 70, 10):
-        d.line([proj(lon, -60), proj(lon, 70)], fill=PARCHEMIN + (14,), width=2 * S // 2)
-    for lat in range(-50, 70, 10):
-        d.line([proj(-60, lat), proj(90, lat)], fill=PARCHEMIN + (14,), width=2 * S // 2)
-
-    # la terre, d'un seul tenant
     for part in COAST:
         d.polygon([proj(x, y) for x, y in part], fill=TERRE + (255,))
+    x_a, x_b = x_map + 0.30 * map_w, x_map + 0.85 * map_w
 
-    # frontières actuelles : absentes à l'ouest, de plus en plus nettes vers l'est
     def ramp(x: float) -> float:
-        return float(np.clip((x - 1560) / (2180 - 1560), 0, 1)) * 0.85
+        return float(np.clip((x - x_a) / (x_b - x_a), 0, 1)) * 0.9
     for line in BORDERS:
-        dashed(d, [proj(x, y) for x, y in line], INDIGO_CLAIR, 3 * S, 9 * S, 7 * S, ramp)
-
-    # les côtes, en parchemin, par-dessus
+        dashed(d, [proj(x, y) for x, y in line], INDIGO_CLAIR, 2 * S, 5 * S, 4 * S, ramp)
     for part in COAST:
         pts = [proj(x, y) for x, y in part]
-        d.line(pts + pts[:1], fill=PARCHEMIN + (150,), width=3 * S, joint="curve")
+        d.line(pts + pts[:1], fill=PARCHEMIN + (210,), width=2 * S, joint="curve")
+    img = Image.alpha_composite(img, layer)
 
-    img = Image.alpha_composite(img.convert("RGBA"), layer)
-
-    # textes : un bloc compact, centré verticalement dans la zone sûre, avec de la marge (rien ne touche les bords)
     t = Image.new("RGBA", img.size, (0, 0, 0, 0))
     td = ImageDraw.Draw(t)
-    x0 = 640 * S
-    kick, ft, tag, prom = mono(20 * S), fraunces(78 * S), archivo(30 * S), mono(18 * S)
-    asc = -ft.getbbox("H", anchor="ls")[1]
+    x0 = x_txt * S
+    kick, tag, prom = mono(20 * S), archivo(30 * S), mono(18 * S)
+    asc = -title.getbbox("H", anchor="ls")[1]
     block = 20 * S + 34 * S + asc + 26 * S + 4 * S + 24 * S + 30 * S + 22 * S + 18 * S
-    y = (SAFE[1] + SAFE[3]) / 2 * S - block / 2
+    y = cy * S - block / 2
     tracked(td, x0, y, "HISTOIRE DE L'AFRIQUE", kick, PARCHEMIN + (175,), 6 * S)
     y += 20 * S + 34 * S + asc
-    td.text((x0 - 4 * S, y), "Avant les Frontières", font=ft, fill=PARCHEMIN + (255,), anchor="ls")
+    td.text((x0 - 4 * S, y), "Avant les Frontières", font=title, fill=PARCHEMIN + (255,), anchor="ls")
     y += 26 * S
     td.rectangle([x0, y, x0 + 80 * S, y + 4 * S], fill=LATERITE + (255,))
     y += 4 * S + 24 * S
@@ -144,9 +140,8 @@ def build() -> Image.Image:
     tracked(td, x0, y, "Un documentaire chaque dimanche", prom, PARCHEMIN + (150,), 1 * S)
     img = Image.alpha_composite(img, t).convert("RGB").resize((W, H), Image.LANCZOS)
 
-    # grain de film fin
-    rng = np.random.default_rng(16)
-    a = np.asarray(img).astype(np.int16) + rng.normal(0, 3.2, (H, W, 1)).astype(np.int16)
+    rng = np.random.default_rng(16)                          # grain de film fin
+    a = np.asarray(img).astype(np.int16) + rng.normal(0, 2.5, (H, W, 1)).astype(np.int16)
     return Image.fromarray(a.clip(0, 255).astype(np.uint8))
 
 
