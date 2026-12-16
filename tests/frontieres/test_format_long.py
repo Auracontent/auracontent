@@ -157,12 +157,14 @@ def test_sous_titres_sans_mot_orphelin():
 
 
 def test_ouverture_du_format_long_montre_ce_que_dit_la_voix():
-    """Béhanzin (12/12) : statue 0,6 s puis 19 s de cartes pendant l'accroche ; 35 % des spectateurs restaient à 0:31."""
-    behanzin = [{"type": "image", "image": "shark", "keys": [[0, .5, .3, .55]], "t0": 0, "t1": 0.6},
-                {"type": "map", "t0": 0.6, "t1": 14.25}, {"type": "map", "t0": 14.25, "t1": 20}]
+    """Béhanzin (12/12) : statue 5,1 s puis 15 s de cartes pendant l'accroche ; 35 % des spectateurs restaient à 0:31."""
+    behanzin = [{"type": "image", "image": "shark", "keys": [[0, .5, .3, .55]], "t0": 0, "t1": 5.1},
+                {"type": "map", "t0": 5.1, "t1": 14.25}, {"type": "map", "t0": 14.25, "t1": 20}]
     errors, _ = lint.check(_plan(), behanzin, [])
-    assert any(e.startswith("[ouverture]") and "0.6 s" in e for e in errors)
+    assert not [e for e in errors if e.startswith("[ouverture]")]       # la statue se voit assez longtemps
     assert any(e.startswith("[map]") and "après 15 s" in e for e in errors)
+    behanzin[0]["t1"] = behanzin[1]["t0"] = 2.0
+    assert any(e.startswith("[ouverture]") for e in lint.check(_plan(), behanzin, [])[0])
     errors, _ = lint.check(_plan(), _shots(), [])
     assert not [e for e in errors if e.startswith(("[ouverture]", "[map]"))]
 

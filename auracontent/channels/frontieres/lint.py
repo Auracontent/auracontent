@@ -50,11 +50,13 @@ LONG_WORDS_MIN, LONG_WORDS_MAX = 1100, 6000   # 8 à ~40 min : le réalisateur c
 WORDS_PER_ARCHIVE = 32                         # au plus ~32 mots de voix par archive différente (Béhanzin : 28, Blood River : 29)
 LONG_MAP_BEFORE = 60.0
 # Ouverture : le 1er plan (le sujet de la phrase 0) reste à l'écran assez longtemps pour être vu, et en format long la
-# carte vient après l'accroche. Béhanzin (12/12, long) : statue 0,6 s puis 19 s de cartes pendant « le roi fait mettre
-# le feu à son propre palais » ; il restait 58 % des spectateurs à 0:15 et 35 % à 0:31. Le Short tiré de la même
-# ouverture : 67 % ont balayé. Le spectateur doit voir ce que dit la voix (et ce que promet la miniature).
+# carte vient après l'accroche. Béhanzin (12/12, long) : statue 5 s, puis 15 s de cartes pendant « le roi fait mettre
+# le feu à son propre palais… ce n'est pas un accident », puis une rue d'Abomey d'aujourd'hui ; il restait 58 % des
+# spectateurs à 0:15 et 35 % à 0:31. Le Short tiré de la même ouverture : 67 % ont balayé. Le spectateur doit voir ce
+# que dit la voix (et ce que promet la miniature). (16/12 : une première lecture avait pris « L0@0.6 », 60 % de la
+# phrase 0, pour 0,6 s ; les 1ers plans des 4 premiers épisodes durent en fait 4 à 6 s.)
 FIRST_SHOT_MIN = 1.5          # secondes (Short : la carte reste avant 4 s)
-LONG_FIRST_SHOT_MIN = 5.0     # secondes (format long)
+LONG_FIRST_SHOT_MIN = 4.0     # secondes (format long)
 LONG_MAP_AFTER = 15.0         # format long : pas de carte pendant l'accroche
 # Phrases d'annonce qui arrêtent le récit au moment où le spectateur décide de rester (format long, 1re minute).
 ANNONCES = re.compile(r"(?i)\b(?:il faut (?:d'abord )?remonter|remontons|faire connaissance avec|"
@@ -181,7 +183,7 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> 
         first_min = LONG_FIRST_SHOT_MIN if long else FIRST_SHOT_MIN
         if s0.get("type", "image") != "map" and s0["t1"] - s0["t0"] < first_min:
             err("ouverture", f"1er plan de {s0['t1'] - s0['t0']:.1f} s (minimum {first_min:g} s) : le sujet de la "
-                             "1re phrase reste à l'écran le temps qu'on le voie (Béhanzin : 0,6 s, puis une carte)")
+                             "1re phrase reste à l'écran le temps qu'on le voie")
         if s0.get("type", "image") == "image" and s0.get("keys"):
             h = float(s0["keys"][0][3])
             if h > FIRST_SHOT_MAX_H:
