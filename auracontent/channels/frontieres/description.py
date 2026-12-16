@@ -61,6 +61,20 @@ def credits_line(credits: dict) -> str:
     return head + (" Sous licence Creative Commons : " + ", ".join(parts) + "." if parts else "")
 
 
+def reconstitutions_line(episode: Path, plan: dict) -> str:
+    """Rubrique « Reconstitutions » : les images générées, séparées des archives (docs, « Images »)."""
+    fiches = plan.get("reconstitutions") or {}
+    used = {s.get("image") for s in plan.get("shots", []) if s.get("type") == "reconstitution"}
+    sujets = [f.get("sujet", k) for k, f in fiches.items() if k in used]
+    if not sujets:
+        return ""
+    reg_f = episode / "img" / "reconstitutions.json"
+    reg = json.loads(reg_f.read_text(encoding="utf-8")) if reg_f.exists() else {}
+    model = next((r.get("licence") for r in reg.values() if r.get("licence")), "modèle FLUX.1 [schnell]")
+    return ("Reconstitutions (images générées par IA d'après les sources, signalées « RECONSTITUTION » à l'écran ; "
+            f"ce ne sont pas des archives) : {' ; '.join(sujets)}. Modèle : {model}.")
+
+
 def chapters(episode: Path) -> list[str]:
     f = episode / "out" / "chapitres.txt"
     return [ln for ln in f.read_text(encoding="utf-8").splitlines() if ln.strip()] if f.exists() else []
@@ -76,7 +90,8 @@ def build(episode: Path, extra_hashtags: str = "") -> str:
     sons_f = episode / "build" / "sons.json"
     sons_cred = json.loads(sons_f.read_text(encoding="utf-8")).get("credits", []) if sons_f.exists() else []
     sound_line = ("Sons : Freesound. Sous licence Creative Commons : " + ", ".join(sons_cred) + ".") if sons_cred else ""
-    blocks = [hook, "\n".join(chapters(episode)), sources_line(plan), credits_line(credits), sound_line, SIGNATURE, tags]
+    blocks = [hook, "\n".join(chapters(episode)), sources_line(plan), credits_line(credits),
+              reconstitutions_line(episode, plan), sound_line, SIGNATURE, tags]
     text = "\n\n".join(b for b in blocks if b)
     if len(text) > MAX_CHARS:                       # trop long : les sources détaillées sautent, jamais les crédits
         blocks[2] = "Sources : voir les références citées dans la vidéo."

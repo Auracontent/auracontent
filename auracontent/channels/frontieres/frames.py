@@ -20,6 +20,12 @@ Transitions (clé "transition" sur le plan qui arrive, facultative) : "cut" (cou
 impact musical, fondu plus long autour d'une carte, d'un journal ou d'un film, enchaîné de 0,4 s sinon).
   film   film d'archive libre (films.py) : {"film": clé, "start": secondes dans le film, "speed": 1,
          "keys": [[u, cx, cy, h], ...] (facultatif), "cadre": "plein" | "entier", "fx": {"gray": 1, "dark": 0.2}}
+  reconstitution  image générée avec sa fiche (reconstitutions.py, plan["reconstitutions"]) : mêmes clés que
+         « image » ; l'étiquette « RECONSTITUTION » reste à l'écran tant que le plan dure.
+Ambiances (fx.atmo, plans image, reconstitution et film) : "fumee" (fumée qui monte), "braises" (étincelles et
+lueur de feu qui vacille), "poussiere" (poussière dans la lumière), "lueur" (lumière chaude qui vacille) ;
+fx.atmo_force 0,3 à 1,5 (1 par défaut). Sur une archive, fumée et braises seulement si le document montre déjà un
+feu ou une fumée (fx.atmo_source le dit, lint.py) : on n'ajoute pas un incendie à une photo.
 """
 from __future__ import annotations
 
@@ -39,6 +45,9 @@ from .timeline import FPS, H, W, Timeline
 
 FONTS = ASSETS_DIR / "frontieres" / "fonts"
 ARCHIVO, MONT, SERIF = FONTS / "Archivo-Variable.ttf", FONTS / "Montserrat-Variable.ttf", FONTS / "Caladea-Bold.ttf"
+MONO = FONTS / "IBMPlexMono-Medium.ttf"      # étiquettes de sources et « RECONSTITUTION » (charte du 16/12/2026)
+PARCHEMIN, ENCRE = (237, 227, 207), (21, 17, 14)
+ATMOS = ("fumee", "braises", "poussiere", "lueur")
 ARCHIVO_VAR = (900, 75)                      # Archivo : graisse 900, chasse étroite 75 (comme le logo)
 RED = (200, 38, 38); WHITE = (255, 255, 255); INK = (20, 14, 12)   # noir, blanc, rouge du médaillon : jamais de jaune
 # Mise en page par format. Short : sous-titres incrustés (y 1344, au-dessus de la zone basse couverte par les
@@ -202,7 +211,8 @@ class Renderer:
         """Format long : une image fixe de plus de 5 s doit bouger un peu (une archive figée 10 s fait diaporama).
         Si le cadrage demandé ne bouge presque pas, une lente poussée vers l'avant est ajoutée (6 à 10 %)."""
         for s in self.shots:
-            if s.get("type", "image") != "image" or len(s.get("keys") or []) < 2 or s.get("fx", {}).get("fixe"):
+            if s.get("type", "image") not in ("image", "reconstitution") or len(s.get("keys") or []) < 2 \
+                    or s.get("fx", {}).get("fixe"):
                 continue
             d = s["t1"] - s["t0"]
             k0, k1 = s["keys"][0], s["keys"][-1]
@@ -443,7 +453,7 @@ class Renderer:
         if kind == "journal":
             return self.journal_frame(s, u)
         if kind == "film":
-            return self.film_frame(s, t, u)
+            return self.atmo(self.film_frame(s, t, u), s, t)
         if kind == "card":
             fr = self.blurred(s.get("background")).copy() if s.get("background") else self.fog(t)
             v = ease(u * 4)
@@ -463,7 +473,79 @@ class Renderer:
             fr[:] = fr.mean(axis=2, keepdims=True)
         if fx.get("dark"):
             fr *= 1 - float(fx["dark"])
-        return fr
+        return self.atmo(fr, s, t)
+
+    # ---------- ambiances (fx.atmo) ----------
+    def atmo(self, fr: np.ndarray, s: dict, t: float) -> np.ndarray:
+        """Fumée, braises, poussière ou lueur par-dessus le plan (float32, H x W x 3). Déterministe : la même image à
+        chaque rendu. Les calques larges sont calculés au quart de la taille puis agrandis."""
+        fx = s.get("fx", {}); kind = fx.get("atmo")
+        if kind not in ATMOS:
+            return fr
+        k = float(fx.get("atmo_force", 1.0))
+        flick = 0.5 + 0.5 * math.sin(t * 9.1) * math.sin(t * 3.7 + 1.3)          # vacillement d'un feu
+        if kind == "lueur":
+            warm = self._warm_mask() * (0.10 + 0.08 * flick) * k
+            return fr * (1 + warm * np.array([1.0, 0.55, 0.2], np.float32))
+        if kind == "fumee":
+            sm = np.clip(self._smoke(t) * 0.75 * k, 0, 0.85)                       # plus dense en bas du cadre
+            return fr * (1 - sm) + np.array([118, 112, 106], np.float32) * sm
+        layer = self._particles(kind, t)                                           # braises / poussière : additif
+        if kind == "braises":
+            warm = self._warm_mask() * (0.08 + 0.10 * flick) * k
+            fr = fr * (1 + warm * np.array([1.0, 0.5, 0.15], np.float32))
+            return fr + layer * np.array([255, 150, 60], np.float32) * k
+        return fr + layer * np.array([235, 222, 196], np.float32) * 0.6 * k
+
+    def _warm_mask(self) -> np.ndarray:
+        if not hasattr(self, "_warm"):
+            yy = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
+            self._warm = np.clip((yy - 0.35) / 0.65, 0, 1) ** 1.5                  # chaleur venue du bas du cadre
+        return self._warm
+
+    def _smoke(self, t: float) -> np.ndarray:
+        """Volutes qui montent et dérivent : la texture de brouillard défile vers le haut, masquée vers le bas."""
+        th, tw = self.fog_tex.shape
+        y = int(t * 55) % (th - 225); x = int(200 + 30 * math.sin(t * 0.4)) % (tw - 400)
+        f = cv2.resize(self.fog_tex[y:y + 225, x:x + 400], (W, H), interpolation=cv2.INTER_LINEAR)
+        f = np.clip((f - 0.3) / 0.4, 0, 1) ** 0.8
+        yy = np.linspace(0, 1, H, dtype=np.float32)[:, None]
+        return (f * (0.25 + 0.75 * yy))[..., None]
+
+    def _particles(self, kind: str, t: float) -> np.ndarray:
+        """Calque 0..1 (H x W x 1) de braises qui montent ou de poussière qui flotte, dessiné au quart de la taille."""
+        if not hasattr(self, "_parts"):
+            g = np.random.default_rng(11)
+            self._parts = {"braises": g.random((90, 5)), "poussiere": g.random((140, 5))}
+        P = self._parts[kind]; qw, qh = W // 4, H // 4
+        lay = np.zeros((qh, qw), np.float32)
+        for x0, ph, sp, sz, br in P:
+            if kind == "braises":
+                v = (t * (0.08 + 0.12 * sp) + ph) % 1.0                            # monte du bas vers le haut
+                x = (x0 + 0.04 * math.sin(t * (1 + 2 * sp) + ph * 9)) * qw; y = (1.05 - 1.1 * v) * qh
+                a = (0.5 + 0.5 * br) * min(1.0, (1 - v) * 3) * (0.6 + 0.4 * math.sin(t * 13 * (0.5 + sp) + ph * 20))
+                r = 0.6 + 1.2 * sz
+            else:
+                x = ((x0 + t * 0.006 * (sp - 0.5)) % 1.0) * qw
+                y = ((ph + t * 0.004 * (0.5 + sz) + 0.02 * math.sin(t * 0.5 + x0 * 7)) % 1.0) * qh
+                a = 0.25 + 0.35 * br * (0.5 + 0.5 * math.sin(t * 0.8 + ph * 11)); r = 0.5 + 0.9 * sz
+            cv2.circle(lay, (int(x * 16), int(y * 16)), max(1, int(r * 16)), float(a), -1, cv2.LINE_AA, 4)
+        glow = cv2.GaussianBlur(lay, (0, 0), 2.2 if kind == "braises" else 1.2)
+        lay = np.maximum(lay, glow * 1.6)
+        return cv2.resize(lay, (W, H), interpolation=cv2.INTER_LINEAR)[..., None]
+
+    def _recon_badge(self) -> np.ndarray:
+        """« RECONSTITUTION » : IBM Plex Mono, parchemin sur bandeau encre, en bas à gauche (en haut à gauche en Short,
+        le bas étant couvert par l'interface des plateformes)."""
+        if not hasattr(self, "_badge"):
+            size = 30 if self.fmt == "long" else 34
+            f = ImageFont.truetype(str(MONO), size)
+            txt = "RECONSTITUTION"
+            bb = f.getbbox(txt); w, h = bb[2] + 36, bb[3] + 22
+            im = Image.new("RGBA", (w, h), ENCRE + (190,)); d = ImageDraw.Draw(im)
+            d.text((18, 9), txt, font=f, fill=PARCHEMIN + (255,))
+            self._badge = np.array(im)
+        return self._badge
 
     @lru_cache(maxsize=32)
     def _label_cached(self, txt):
@@ -659,6 +741,11 @@ class Renderer:
                     break
         if t >= tl.vo_end - 0.1:
             v = min(1.0, (t - tl.vo_end + 0.1) / 0.5); paste(fr, self.endcard, W / 2, L["END_Y"], v, 0.92 + 0.08 * v)
+        if cur.get("type") == "reconstitution":     # tant que la reconstitution est à l'écran, sans exception
+            b = self._recon_badge(); v = min(1.0, (t - cur["t0"]) / 0.2 + 0.5)
+            x = 60 + b.shape[1] / 2
+            y = H - 40 - b.shape[0] / 2 if self.fmt == "long" else L["HEADER_Y"] + 110
+            paste(fr, b, x, y, v)
         if self.wm:
             spr, op, x, y = self.wm; paste(fr, spr, x + spr.shape[1] / 2, y + spr.shape[0] / 2, op)
         return np.clip(fr, 0, 255).astype(np.uint8)

@@ -74,6 +74,8 @@ lancé la chaîne).
      descriptions d'époque) ; même fiche, mêmes règles.
   4. **Cartes et documents** : dessinés à partir de sources vérifiables (tracés Natural Earth pour les frontières
      actuelles, cartes anciennes et travaux d'historiens pour les territoires anciens, citées dans la fiche).
+  - **Fabrication** : générées pendant `fetch` par Cloudflare Workers AI (FLUX.1 schnell, gratuit), en style
+    gravure, à partir de la fiche (section 7, « Les reconstitutions »).
   - **Signalement** : dans la vidéo, toute reconstitution porte l'étiquette « RECONSTITUTION » (IBM Plex Mono, en
     bas à gauche) tant qu'elle est à l'écran ; la description a une rubrique « Images » qui sépare archives et
     reconstitutions ; dès qu'une reconstitution réaliste apparaît (vidéo ou miniature), la case YouTube « contenu
@@ -284,7 +286,8 @@ Clé Gemini : `GEMINI_API_KEY_FRONTIERES` si elle existe (quota à part), sinon 
 - **Un document qu'on doit lire se montre en entier** (cadrage `h` ≥ 0,9, sans zoom qui coupe le texte) ; un arbre
   généalogique ou un texte trop dense se recompose plutôt en carton (`card`) qui cite sa source.
 - **Pas d'illustration moderne de style bande dessinée** (portraits imaginaires dessinés, affiches) : elles cassent le
-  ton documentaire. Une œuvre réelle et située (fresque de Kouroukan Fouga, peinture d'un musée) reste possible, avec
+  ton documentaire. Quand aucune archive n'existe, une **reconstitution** avec sa fiche (section 7), pas une image
+  trouvée sur le web. Une œuvre réelle et située (fresque de Kouroukan Fouga, peinture d'un musée) reste possible, avec
   son étiquette.
   Les meilleures sources : photos d'objets de musée (statues, trônes, masques, manuscrits, souvent CC BY-SA),
   gravures de presse du XIXe siècle, portraits, photos anciennes des lieux, cartes anciennes.
@@ -312,6 +315,7 @@ Bornes en références de temps : `0`, `"L3"`, `"L3@0.5"`, `"L3.end"`, `"w:mot@L
 | `fog` | brouillard : disparition, océan, ellipse |
 | `sign` | plaque ou inscription : `lines` |
 | `card` | carton daté : `title`, `sub` |
+| `reconstitution` | image générée avec sa fiche (« Les reconstitutions » ci-dessous) : mêmes clés que `image` ; l'étiquette « RECONSTITUTION » s'affiche seule tant que le plan dure |
 
 Règles :
 - Un plan par phrase en général, deux pour une phrase longue. Jamais plus de 4 s d'image sans mouvement.
@@ -332,6 +336,53 @@ Règles :
   l'écrit. **Sur un plan en relief, cadrage presque fixe** (`h` varie de 0,1 au plus) **et large** (`h` ≥ 0,85, sauf
   le 1er plan). Pour un gros plan sur un visage, mets `"depth": 0`.
 - Une image ne revient pas deux fois de suite. Les cadrages extrêmes (`h` < 0,35) floutent les petites images.
+- **Ambiances (`fx.atmo`)**, pour que les archives vivent sans rien inventer dedans : `"lueur"` (lumière chaude qui
+  vacille : intérieur, nuit, feu hors champ), `"poussiere"` (poussière dans la lumière : palais, salle, désert),
+  `"fumee"` (volutes qui montent), `"braises"` (étincelles et lueur de feu) ; `"atmo_force"` de 0,3 à 1,5. Avec le
+  relief (`depth`), une gravure prend de la profondeur et de l'air. **Fumée et braises sur une archive seulement si le
+  document montre déjà un feu ou une fumée**, dit dans `"atmo_source"` (« la gravure montre le palais en flammes ») :
+  on n'ajoute pas un incendie à une photo d'un lieu intact (`lint` : `[atmo]`). Sur une reconstitution, libre.
+  Une ou deux ambiances par minute au plus : c'est un accent, pas un filtre.
+
+### Les reconstitutions (`"type": "reconstitution"`)
+
+Quand **aucune archive ne montre ce que dit la voix** (le palais d'Abomey en feu en 1892, la bataille de Kirina, une
+caravane de sel sans gravure d'époque), une image est **générée automatiquement** par Cloudflare Workers AI (modèle
+FLUX.1 schnell, Apache-2.0, quota gratuit d'environ 100 images par jour ; secrets `CLOUDFLARE_ACCOUNT_ID` et
+`CLOUDFLARE_API_TOKEN`) pendant `fetch`, à partir d'une fiche (`reconstitutions.py`) :
+
+```json
+"reconstitutions": {
+  "abomey_feu": {
+    "sujet": "Le palais d'Abomey incendié, nuit du 16 au 17 novembre 1892",
+    "prompt": "the royal palace compound of Abomey burning at night, long low walls of red earth with bas-reliefs, thatched roofs on fire, smoke rising over the town, small figures in the distance",
+    "connu": "Béhanzin fait incendier les palais avant de quitter Abomey (sources : …) ; murs de terre rouge, toits de chaume, bas-reliefs (UNESCO)",
+    "invente": "l'angle de vue, la nuit, les silhouettes, l'étendue exacte du feu",
+    "sources": ["https://whc.unesco.org/fr/list/323/", "…"]
+  }
+}
+```
+puis le plan `{"type": "reconstitution", "image": "abomey_feu", "keys": […], "fx": {"atmo": "braises", "depth": 1}}`.
+
+- **D'abord les archives** : une reconstitution complète les documents, elle ne les remplace pas (au plus **25 %** de
+  la durée, `lint` : `[reconstitution]`). Cherche toujours dans les cinq sources avant d'en écrire une.
+- **Le prompt en anglais**, concret et sourcé : matériaux, architecture, vêtements, objets, paysage, lumière, tels que
+  les décrivent les sources de la fiche. Ce qui n'est pas attesté reste générique ou dans l'ombre. **Jamais** « photo »,
+  « realistic », « cinematic » : le style **gravure du XIXe siècle** (traits croisés, ocres, latérite, sépia) est ajouté
+  seul, pour qu'aucune reconstitution ne passe pour une photographie d'archive.
+- **Une personne réelle sans portrait authentique** (Soundiata, Soumaoro, Mansa Moussa) : `"personnage": "Soundiata"` ;
+  elle est montrée de dos, en silhouette ou dans l'ombre (ajouté seul au prompt), jamais un visage inventé en gros
+  plan. Jamais de caricature ni d'exotisme décoratif.
+- **Fiche complète obligatoire** : `sujet`, `prompt`, `connu`, `invente`, `sources` (au moins une). `lint` refuse une
+  fiche incomplète, une reconstitution montrée sans l'étiquette, une clé qui est aussi une archive.
+- **Regarde chaque image générée** (Read sur `img/<clé>.jpg`) puis la planche : une image fausse (anachronisme,
+  architecture d'ailleurs, texte inventé, mains ou visages ratés, scène gênante) se refait en changeant le prompt ou la
+  graine (`"seed": 2`, `3`…) ; supprime `img/<clé>.jpg` et relance `fetch`. Trois tirages ratés : garde une archive.
+- Si Cloudflare ne répond pas ou si le quota du jour est épuisé, `fetch` s'arrête et le dit : remplace ces plans par
+  des archives (avec une ambiance) ou relance le lendemain ; jamais d'image d'une autre source.
+- La description reçoit seule une rubrique « Reconstitutions » séparée des crédits d'archives
+  (`img/reconstitutions.json`). Reconstitution réaliste dans la vidéo ou la miniature : case YouTube « contenu
+  modifié ou synthétique » cochée (elle l'est déjà pour la voix).
 
 ### Les extraits de journaux (`"type": "journal"`)
 
