@@ -68,3 +68,27 @@ def test_fetch_melange_les_sources(tmp_path, monkeypatch):
     assert (ep / "img" / "statue.jpg").exists() and (ep / "img" / "photo.jpg").exists()
     assert credits["statue"]["name"].startswith("Figure royale") and "CC0" in credits["statue"]["license"]
     assert not (ep / "img" / "refus.jpg").exists()
+
+
+CMA_OK = {"data": {"id": 7, "share_license_status": "CC0", "title": "Tabouret royal", "creation_date": "1800s",
+                   "culture": ["Chokwe"], "url": "https://www.clevelandart.org/art/1",
+                   "images": {"web": {"url": "https://cma/w.jpg"}, "print": {"url": "https://cma/p.jpg"}}}}
+CMA_NO = {"data": {**CMA_OK["data"], "share_license_status": "Copyrighted"}}
+AIC_OK = {"data": {"id": 9, "is_public_domain": True, "image_id": "abc", "title": "Masque", "date_display": "1900",
+                   "place_of_origin": "Mali"}}
+AIC_NO = {"data": {**AIC_OK["data"], "is_public_domain": False}}
+
+
+def test_cleveland_et_chicago_licence_verifiee(monkeypatch):
+    monkeypatch.setattr(sources.requests, "get", fake_get({"artworks/7": Resp(data=CMA_OK), "artworks/8": Resp(data=CMA_NO),
+                                                            "v1/artworks/9": Resp(data=AIC_OK),
+                                                            "v1/artworks/10": Resp(data=AIC_NO)}))
+    c = sources.info("cma:7")
+    assert c["url"] == "https://cma/p.jpg" and "CC0" in c["license"] and c["author"] == "Chokwe"
+    a = sources.info("aic:9")
+    assert a["url"].startswith("https://www.artic.edu/iiif/2/abc/full/") and a["author"] == "Mali"
+    with pytest.raises(sources.NotFree):
+        sources.info("cma:8")
+    with pytest.raises(sources.NotFree):
+        sources.info("aic:10")
+    assert all(sources.is_external(x) for x in ("cma:7", "aic:9"))

@@ -241,8 +241,28 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> 
 
     uses = Counter(s.get("image") for s in shots if s.get("image"))
     for key, n in uses.items():
-        if n > MAX_IMAGE_USES:
+        if n > MAX_IMAGE_USES and not long:            # format long : règle des passages, juste en dessous
             err("repetition", f"l'archive « {key} » revient {n} fois (maximum {MAX_IMAGE_USES})")
+    if long and shots:
+        # Format long : une archive ne revient pas (Soumaoro, 16/12 : 29 archives montrées deux fois en 7 min, ça se
+        # voit). Deux cadrages qui se suivent du même document comptent pour un passage ; seule l'image d'ouverture
+        # peut revenir dans le dernier sixième (la fin revient sur l'ouverture, section 12).
+        end = max(s["t1"] for s in shots)
+        first = shots[0].get("image")
+        runs: dict[str, list[float]] = {}
+        prev = None
+        for s in shots:
+            key = s.get("image")
+            if key and key != prev:
+                runs.setdefault(key, []).append(s["t0"])
+            prev = key
+        for key, starts in runs.items():
+            again = starts[1:]
+            if key == first:
+                again = [t for t in again if t < end * 5 / 6]
+            if again:
+                err("repetition", f"l'archive « {key} » revient à {', '.join(f'{t:.0f} s' for t in again)} : en format "
+                                  "long, chaque document ne passe qu'une fois (cherche-en un autre : sources.py)")
 
     title = plan.get("title", "")
     low = title.lower()

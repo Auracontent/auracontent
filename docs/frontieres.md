@@ -260,20 +260,34 @@ Clé Gemini : `GEMINI_API_KEY_FRONTIERES` si elle existe (quota à part), sinon 
 
 ## 6. Choisir et cadrer les archives
 
-- **Trois sources d'archives, toutes utilisables sur une chaîne monétisée** (la licence est vérifiée au
+- **Cinq sources d'archives, toutes utilisables sur une chaîne monétisée** (la licence est vérifiée au
   téléchargement ; un document non libre bloque l'épisode) :
   - **Wikimedia Commons** : `"File:<nom exact>"` (domaine public, CC0, CC BY, CC BY-SA) ;
   - **The Met** (Metropolitan Museum of Art, Open Access, CC0) : `"met:<numéro de l'objet>"` ; le meilleur fonds
     pour les objets royaux, sculptures, bronzes et tissus africains ;
   - **Library of Congress** : `"loc:<identifiant>"` (seulement « No known restrictions » ou domaine public) ;
-    photos anciennes, gravures, cartes, presse illustrée.
-- **Cherche dans les trois d'un coup** : `uv run python -m auracontent.channels.frontieres.sources "Dahomey"`
+    photos anciennes, gravures, cartes, presse illustrée ;
+  - **Cleveland Museum of Art** (Open Access, CC0 seulement) : `"cma:<numéro>"` ; très riche en art africain
+    (objets royaux, textiles, sculptures, poids à peser l'or) ;
+  - **Art Institute of Chicago** (domaine public, images CC0) : `"aic:<numéro>"`.
+- **Cherche dans les cinq d'un coup** : `uv run python -m auracontent.channels.frontieres.sources "Dahomey"`
   (identifiant, titre, licence, aperçu ; ⛔ = pas libre, interdit). Essaie plusieurs mots (français et anglais : « Dahomey »,
   « Fon », « Abomey », « Behanzin »).
 - **Jamais directement depuis Gallica** (BnF) ni Retronews : la BnF fait payer toute utilisation commerciale, même d'un
   document du domaine public. Un scan de Gallica repris sur Commons y est classé domaine public, mais la BnF revendique
   quand même une redevance : quand une autre version existe (autre scan, The Met, Library of Congress), prends-la.
-- `"images"` : `{"<clé>": "File:…" | "met:…" | "loc:…"}`.
+- `"images"` : `{"<clé>": "File:…" | "met:…" | "loc:…" | "cma:…" | "aic:…"}`.
+- **Format long : chaque document ne passe qu'une fois** (`lint` : `[repetition]`). Deux cadrages qui se suivent du
+  même document comptent pour un passage ; seule l'image d'ouverture peut revenir à la fin. Soumaoro (16/12) montrait
+  29 archives deux fois en 7 minutes : le spectateur le voit. Manque de documents ? Cherche dans les cinq sources, en
+  français et en anglais, des objets, des lieux, des gravures, des photos anciennes ; sinon raccourcis le passage.
+- **Cartes : seulement le plan `map` du moteur** (fond papier, noms en français, pins, trajets). Pas de carte moderne
+  téléchargée : leurs styles se mélangent et beaucoup sont en anglais (« ANCIENT GHANA », « ATLANTIC OCEAN »).
+- **Un document qu'on doit lire se montre en entier** (cadrage `h` ≥ 0,9, sans zoom qui coupe le texte) ; un arbre
+  généalogique ou un texte trop dense se recompose plutôt en carton (`card`) qui cite sa source.
+- **Pas d'illustration moderne de style bande dessinée** (portraits imaginaires dessinés, affiches) : elles cassent le
+  ton documentaire. Une œuvre réelle et située (fresque de Kouroukan Fouga, peinture d'un musée) reste possible, avec
+  son étiquette.
   Les meilleures sources : photos d'objets de musée (statues, trônes, masques, manuscrits, souvent CC BY-SA),
   gravures de presse du XIXe siècle, portraits, photos anciennes des lieux, cartes anciennes.
 - Après `fetch`, **regarde chaque image** (Read sur `img/<clé>.jpg`) et note où sont les visages, l'objet, le détail
