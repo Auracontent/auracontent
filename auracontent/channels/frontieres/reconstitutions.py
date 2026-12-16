@@ -82,7 +82,7 @@ def generate_one(prompt: str, seed: int, timeout: int = 120) -> bytes:
     for wait in (5, 20, None):
         try:
             r = requests.post(url, headers={"Authorization": f"Bearer {tok}"},
-                              json={"prompt": prompt, "steps": STEPS, "seed": seed}, timeout=timeout)
+                              json={"prompt": prompt, "steps": STEPS}, timeout=timeout)
         except requests.RequestException as e:
             if wait is None:
                 raise Indisponible(f"Cloudflare injoignable ({type(e).__name__})") from e

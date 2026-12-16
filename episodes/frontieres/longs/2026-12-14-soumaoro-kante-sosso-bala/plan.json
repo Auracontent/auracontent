@@ -53,45 +53,23 @@
  "end_title": "SOUMAORO KANTÉ · LE SOSSO-BALA",
  "grade": "clair",
  "images": {
-  "ghana_map": "File:Ghana empire map-fr.png",
-  "ancient_map": "File:Ancient Ghana map.png",
-  "states_map": "File:Map of ancient and Medieval Sub-Saharan states zoomed in.jpg",
   "site_plan": "File:Archaeological site of Koumbi Saleh.jpg",
   "necropole": "File:Satellite view of part of the western necropolis of Koumbi Saleh showing the density of funerary structures.jpg",
   "column": "File:Central Mausoleum of the Column Tomb.jpg",
-  "coran": "File:A nine-century-old Koran in the Mauritanian library of Chinguetti.jpg",
   "manuscrit": "File:Chinguetti-Manuscrit (3).jpg",
   "guerriers": "File:GuerriersSarrakholais.jpg",
-  "caravanier": "File:SarrakholaisCaravanier.jpg",
   "prince": "File:Soninke Prince Folding His Arms.jpg",
-  "caravane_erg": "File:Camel caravan in the Amatlich erg, Sahara, Mauritania (49211446447).jpg",
-  "pepite": "File:GoldNugget.jpg",
-  "bambouk": "File:MandingueBambouk.jpg",
-  "faleme": "File:Faleme.jpg",
   "chasseur": "File:Chasseur bambara.jpg",
-  "djenne": "File:Great Mosque of Djenné 1.jpg",
-  "kaya": "File:ASC Leiden - F. van der Kraaij Collection - 01 - 051 - Femmes Sarakolé (Soninké ou Marka) souriantes vannent le mil - Région de Kayes, Mali, 1972.tif",
-  "niger": "File:Senegalnigerrivers.jpg",
   "oualata1": "File:View of Oualata 1.jpg",
   "ouadane": "File:OuadaneOldTown1.jpg",
-  "tichitt": "File:Dhar Tichitt and Town.jpg",
-  "sel_tombouctou": "File:Tombouctou-Arrivée d'une caravane de sel (AOF).jpg",
-  "cordoba1": "File:Mezquita-catedral de Córdoba interior 20.jpg",
-  "dinar1": "File:Almoravid dinar ali ben yusuf 17263.jpg",
-  "koubba": "File:The Almoravid Koubba. 03.jpg",
-  "almo_map": "File:Almoravid Empire-en.jpg",
   "lamtuni": "File:Depiction of Abu Bakr ibn Umar al-Lamtuni (Catalan Atlas) (1).jpg",
-  "sijil": "File:1886608-the ruins of Sijilmassa-Rissani.jpg",
   "bala_met": "met:501109",
   "ur_balafon": "File:Ur-Balafon mit Balafon-Wächter 2017.jpg",
   "balafon_sacre": "File:Balafon Sacré.png",
-  "kirina_bataille": "File:Soundjata bataille de Kirina.jpg",
   "sido": "File:SIDO DE KIRINA.jpg",
   "kirina_danse": "File:Danseuses de calebasse à Kirina.jpg",
   "gen_niane": "File:Soundiata généalogie Keïta selon Niane 1960.png",
   "gen_laye": "File:Soundiata généalogie royaume de Sosso Laye 1978.png",
-  "founder": "File:Founderofthemali.jpg",
-  "sundiata": "File:Sundiata.jpg",
   "nianan": "File:Nianankoulou.JPG",
   "kurukan": "File:Kurukan Fuga's imperial Coronation place.jpg",
   "griots": "File:GriotsSambala.jpg",
@@ -104,8 +82,6 @@
   "lance": "File:Lance anthropomorphe.jpg",
   "baton": "File:Bâton avec figure équestre-Bamana (Mali) (1).jpg",
   "archer": "File:Djenne Terracotta Archer (13th-15th cent).jpg",
-  "mali_carte": "File:Empire du Mali carte Fr.png",
-  "mali_map2": "File:The Mali Empire.jpg",
   "sogolon": "File:Place sogolon Bamako 3.jpg",
   "kangaba": "File:Entrance to Kangaba.jpg",
   "kangaba_land": "File:Landscape of Kangaba.jpg",
@@ -128,7 +104,24 @@
   "balafon_danse": "File:Balafon danse.jpg",
   "dogon_sculpt": "File:Raccolte Extraeuropee - Passaré 00224 - Statua Dogon - Mali (2).jpg",
   "balafon2": "File:Un balafon 2.jpg",
-  "balafon_aly": "File:Balafon (Aly Keita) Unterfahrt 2010-03-11-001.jpg"
+  "balafon_aly": "File:Balafon (Aly Keita) Unterfahrt 2010-03-11-001.jpg",
+  "olifan": "File:Mandinka culture. Trumpet or olifan. Muséum de Toulouse. ETH.AF.001.2.3.jpg",
+  "mandinka_lib": "File:Mandinka liberia 3b09659r.jpg",
+  "kora": "cma:98653",
+  "hobbyhorse": "cma:115160",
+  "ngonzon": "cma:138434",
+  "staff": "cma:160752",
+  "helmet_bamana": "cma:169324",
+  "djenne_fig": "cma:152343",
+  "helmet_malinke": "cma:163542",
+  "dogon_mask": "cma:148152",
+  "chiwara2": "cma:138379",
+  "chiwara": "cma:141744",
+  "t_math": "File:Timbuktu-manuscripts-astronomy-mathematics.jpg",
+  "t_manu": "File:Timbuktu Manuscript (48522180467).jpg",
+  "senufo_helmet": "cma:148153",
+  "senufo_helmet2": "cma:146937",
+  "senufo_bird": "cma:147843"
  },
  "lines": [
   {
@@ -413,25 +406,6 @@
     ]
    ],
    "from": "L0@0.50",
-   "to": "L1"
-  },
-  {
-   "image": "bala_met",
-   "keys": [
-    [
-     0,
-     0.5,
-     0.5,
-     0.95
-    ],
-    [
-     1,
-     0.6,
-     0.45,
-     0.6
-    ]
-   ],
-   "from": "L1",
    "to": "L1@0.50"
   },
   {
@@ -613,23 +587,75 @@
    "to": "L5"
   },
   {
-   "image": "ghana_map",
-   "keys": [
+   "type": "map",
+   "from": "L5",
+   "to": "L5@0.50",
+   "bbox": [
+    -14,
+    0,
+    7,
+    18
+   ],
+   "names": [
+    {
+     "text": "MALI",
+     "lon": -4.5,
+     "lat": 15.5,
+     "size": 40
+    },
+    {
+     "text": "MAURITANIE",
+     "lon": -10.5,
+     "lat": 17.2,
+     "size": 22
+    },
+    {
+     "text": "SÉNÉGAL",
+     "lon": -13,
+     "lat": 14.2,
+     "size": 16
+    },
+    {
+     "text": "GUINÉE",
+     "lon": -10.5,
+     "lat": 9.6,
+     "size": 22
+    },
+    {
+     "text": "FLEUVE NIGER",
+     "lon": -5.5,
+     "lat": 12.8,
+     "size": 16
+    }
+   ],
+   "cam": [
     [
      0,
-     0.3,
      0.5,
-     0.9
+     0.5,
+     1.0
     ],
     [
      1,
-     0.28,
-     0.52,
-     0.6
+     0.4,
+     0.4,
+     0.7
     ]
    ],
-   "from": "L5",
-   "to": "L5@0.50"
+   "pins": [
+    {
+     "lon": -7.98,
+     "lat": 15.77,
+     "label": "KOUMBI SALEH",
+     "at": "L5+0.4"
+    },
+    {
+     "lon": -9.6,
+     "lat": 15.2,
+     "label": "KANIAGA",
+     "at": "L5@0.30"
+    }
+   ]
   },
   {
    "image": "column",
@@ -732,56 +758,39 @@
     [
      0,
      0.5,
-     0.22,
-     0.5
+     0.5,
+     1.0
     ],
     [
      1,
      0.5,
-     0.75,
-     0.5
+     0.5,
+     0.95
     ]
    ],
    "from": "L8",
-   "to": "L8@0.50"
-  },
-  {
-   "image": "kirina_bataille",
-   "keys": [
-    [
-     0,
-     0.5,
-     0.3,
-     0.9
-    ],
-    [
-     1,
-     0.5,
-     0.65,
-     0.8
-    ]
-   ],
-   "from": "L8@0.50",
-   "to": "L9"
+   "to": "L9",
+   "cadre": "entier"
   },
   {
    "image": "gen_laye",
    "keys": [
     [
      0,
-     0.3,
-     0.35,
-     0.55
+     0.5,
+     0.5,
+     1.0
     ],
     [
      1,
-     0.6,
      0.5,
-     0.55
+     0.5,
+     0.95
     ]
    ],
    "from": "L9",
-   "to": "L9@0.50"
+   "to": "L9@0.50",
+   "cadre": "entier"
   },
   {
    "image": "forge_trad",
@@ -879,13 +888,53 @@
    "to": "L12"
   },
   {
-   "image": "mali_map2",
-   "keys": [
+   "type": "map",
+   "from": "L12",
+   "to": "L12@0.50",
+   "bbox": [
+    -14,
+    0,
+    7,
+    18
+   ],
+   "names": [
+    {
+     "text": "MALI",
+     "lon": -4.5,
+     "lat": 15.5,
+     "size": 40
+    },
+    {
+     "text": "MAURITANIE",
+     "lon": -10.5,
+     "lat": 17.2,
+     "size": 22
+    },
+    {
+     "text": "SÉNÉGAL",
+     "lon": -13,
+     "lat": 14.2,
+     "size": 16
+    },
+    {
+     "text": "GUINÉE",
+     "lon": -10.5,
+     "lat": 9.6,
+     "size": 22
+    },
+    {
+     "text": "FLEUVE NIGER",
+     "lon": -5.5,
+     "lat": 12.8,
+     "size": 16
+    }
+   ],
+   "cam": [
     [
      0,
-     0.45,
-     0.45,
-     0.9
+     0.5,
+     0.5,
+     1.0
     ],
     [
      1,
@@ -894,8 +943,20 @@
      0.65
     ]
    ],
-   "from": "L12",
-   "to": "L12@0.50"
+   "pins": [
+    {
+     "lon": -7.98,
+     "lat": 15.77,
+     "label": "KOUMBI SALEH",
+     "at": "L12+0.3"
+    },
+    {
+     "lon": -8.41,
+     "lat": 11.94,
+     "label": "KANGABA",
+     "at": "L12+1.8"
+    }
+   ]
   },
   {
    "image": "kurukan",
@@ -955,23 +1016,27 @@
    "to": "L14"
   },
   {
-   "image": "sundiata",
+   "type": "reconstitution",
+   "image": "soundiata_exil",
    "keys": [
     [
      0,
      0.5,
-     0.45,
-     0.95
+     0.5,
+     0.9
     ],
     [
      1,
+     0.55,
      0.5,
-     0.5,
-     0.8
+     0.7
     ]
    ],
    "from": "L14",
-   "to": "L14@0.50"
+   "to": "L14@0.50",
+   "fx": {
+    "depth": 0
+   }
   },
   {
    "image": "niger_river",
@@ -1031,61 +1096,43 @@
    "to": "L16"
   },
   {
-   "image": "balafon_griot",
+   "image": "olifan",
    "keys": [
     [
      0,
      0.5,
-     0.35,
-     0.9
+     0.5,
+     0.95
     ],
     [
      1,
      0.5,
-     0.6,
-     0.9
+     0.5,
+     0.8
     ]
    ],
    "from": "L16",
-   "to": "L16@0.50"
-  },
-  {
-   "image": "balafon_sacre",
-   "keys": [
-    [
-     0,
-     0.4,
-     0.6,
-     0.7
-    ],
-    [
-     1,
-     0.65,
-     0.65,
-     0.6
-    ]
-   ],
-   "from": "L16@0.50",
    "to": "L17"
   },
   {
-   "image": "mamadou_diabate",
+   "image": "mandinka_lib",
    "keys": [
     [
      0,
      0.5,
-     0.7,
-     0.8
+     0.5,
+     1.0
     ],
     [
      1,
-     0.4,
-     0.55,
-     0.6
+     0.5,
+     0.5,
+     0.95
     ]
    ],
    "from": "L17",
-   "to": "L17@0.50"
+   "to": "L17@0.50",
+   "cadre": "entier"
   },
   {
    "image": "susu_guerriers",
@@ -1384,45 +1431,31 @@
     ]
    ],
    "from": "L24@0.50",
-   "to": "L25"
-  },
-  {
-   "image": "griots",
-   "keys": [
-    [
-     0,
-     0.3,
-     0.5,
-     0.7
-    ],
-    [
-     1,
-     0.7,
-     0.55,
-     0.7
-    ]
-   ],
-   "from": "L25",
    "to": "L25@0.50"
   },
   {
-   "image": "kirina_bataille",
+   "type": "reconstitution",
+   "image": "veillee_griot",
    "keys": [
     [
      0,
-     0.5,
-     0.65,
-     0.9
+     0.4,
+     0.55,
+     0.95
     ],
     [
      1,
+     0.55,
      0.5,
-     0.35,
-     0.8
+     0.75
     ]
    ],
    "from": "L25@0.50",
-   "to": "L26"
+   "to": "L26",
+   "fx": {
+    "depth": 0,
+    "atmo": "braises"
+   }
   },
   {
    "image": "smid1",
@@ -1501,80 +1534,84 @@
    "to": "L28"
   },
   {
-   "image": "forge_dogon",
+   "image": "hobbyhorse",
    "keys": [
     [
      0,
-     0.45,
      0.5,
-     0.9
+     0.5,
+     1.0
     ],
     [
      1,
-     0.55,
-     0.55,
-     0.7
+     0.5,
+     0.5,
+     0.95
     ]
    ],
    "from": "L28",
-   "to": "L28@0.50"
+   "to": "L28@0.50",
+   "cadre": "entier"
   },
   {
-   "image": "gen_laye",
+   "image": "ngonzon",
    "keys": [
     [
      0,
-     0.55,
-     0.65,
-     0.5
+     0.5,
+     0.5,
+     1.0
     ],
     [
      1,
-     0.3,
-     0.45,
-     0.5
+     0.5,
+     0.5,
+     0.95
     ]
    ],
    "from": "L28@0.50",
-   "to": "L29"
+   "to": "L29",
+   "cadre": "entier"
   },
   {
-   "image": "baton",
+   "image": "staff",
    "keys": [
     [
      0,
      0.5,
-     0.7,
-     0.9
+     0.5,
+     1.0
     ],
     [
      1,
      0.5,
-     0.4,
-     0.8
+     0.5,
+     0.95
     ]
    ],
    "from": "L29",
-   "to": "L29@0.50"
+   "to": "L29@0.50",
+   "cadre": "entier"
   },
   {
-   "image": "komo",
+   "image": "helmet_bamana",
    "keys": [
     [
      0,
-     0.45,
-     0.45,
-     0.9
+     0.5,
+     0.5,
+     1.0
     ],
     [
      1,
-     0.55,
      0.5,
-     0.7
+     0.5,
+     0.95
     ]
    ],
    "from": "L29@0.50",
-   "to": "L30"
+   "to": "L30",
+   "cadre": "entier"
   },
   {
    "image": "manuscrit",
@@ -1615,26 +1652,7 @@
    "to": "L31"
   },
   {
-   "image": "gen_niane",
-   "keys": [
-    [
-     0,
-     0.35,
-     0.7,
-     0.5
-    ],
-    [
-     1,
-     0.7,
-     0.45,
-     0.5
-    ]
-   ],
-   "from": "L31",
-   "to": "L31@0.50"
-  },
-  {
-   "image": "sido",
+   "image": "t_math",
    "keys": [
     [
      0,
@@ -1645,8 +1663,27 @@
     [
      1,
      0.5,
-     0.45,
-     0.7
+     0.5,
+     0.75
+    ]
+   ],
+   "from": "L31",
+   "to": "L31@0.50"
+  },
+  {
+   "image": "t_manu",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.75
     ]
    ],
    "from": "L31@0.50",
@@ -1672,61 +1709,95 @@
    "to": "L32@0.50"
   },
   {
-   "image": "guerriers",
+   "image": "djenne_fig",
    "keys": [
     [
      0,
      0.5,
      0.5,
-     0.9
+     1.0
     ],
     [
      1,
      0.5,
-     0.35,
-     0.9
+     0.5,
+     0.95
     ]
    ],
    "from": "L32@0.50",
-   "to": "L33"
+   "to": "L33",
+   "cadre": "entier"
   },
   {
-   "image": "ancient_map",
-   "keys": [
-    [
-     0,
-     0.55,
-     0.5,
-     0.9
-    ],
-    [
-     1,
-     0.5,
-     0.52,
-     0.6
-    ]
-   ],
+   "type": "map",
    "from": "L33",
-   "to": "L33@0.50"
-  },
-  {
-   "image": "mali_carte",
-   "keys": [
+   "to": "L34",
+   "bbox": [
+    -14,
+    0,
+    7,
+    18
+   ],
+   "names": [
+    {
+     "text": "MALI",
+     "lon": -4.5,
+     "lat": 15.5,
+     "size": 40
+    },
+    {
+     "text": "MAURITANIE",
+     "lon": -10.5,
+     "lat": 17.2,
+     "size": 22
+    },
+    {
+     "text": "SÉNÉGAL",
+     "lon": -13,
+     "lat": 14.2,
+     "size": 16
+    },
+    {
+     "text": "GUINÉE",
+     "lon": -10.5,
+     "lat": 9.6,
+     "size": 22
+    },
+    {
+     "text": "FLEUVE NIGER",
+     "lon": -5.5,
+     "lat": 12.8,
+     "size": 16
+    }
+   ],
+   "cam": [
     [
      0,
-     0.35,
      0.5,
-     0.9
+     0.5,
+     1.0
     ],
     [
      1,
-     0.3,
-     0.5,
+     0.35,
+     0.35,
      0.6
     ]
    ],
-   "from": "L33@0.50",
-   "to": "L34"
+   "pins": [
+    {
+     "lon": -9.6,
+     "lat": 15.2,
+     "label": "KANIAGA",
+     "at": "L33@0.30"
+    },
+    {
+     "lon": -7.98,
+     "lat": 15.77,
+     "label": "KOUMBI SALEH",
+     "at": "L33@0.75"
+    }
+   ]
   },
   {
    "image": "ouadane",
@@ -1805,80 +1876,84 @@
    "to": "L36"
   },
   {
-   "image": "koulikoro2",
+   "image": "helmet_malinke",
    "keys": [
     [
      0,
-     0.55,
-     0.45,
-     0.9
+     0.5,
+     0.5,
+     1.0
     ],
     [
      1,
-     0.5,
-     0.55,
-     0.75
-    ]
-   ],
-   "from": "L36",
-   "to": "L36@0.50"
-  },
-  {
-   "image": "koulikoro3",
-   "keys": [
-    [
-     0,
-     0.5,
-     0.5,
-     0.9
-    ],
-    [
-     1,
-     0.45,
-     0.45,
-     0.7
-    ]
-   ],
-   "from": "L36@0.50",
-   "to": "L37"
-  },
-  {
-   "image": "kurukan",
-   "keys": [
-    [
-     0,
      0.5,
      0.5,
      0.95
-    ],
-    [
-     1,
-     0.5,
-     0.45,
-     0.75
     ]
    ],
-   "from": "L37",
-   "to": "L37@0.50"
+   "from": "L36",
+   "to": "L36@0.50",
+   "cadre": "entier"
   },
   {
-   "image": "kirina_danse",
+   "image": "dogon_mask",
    "keys": [
     [
      0,
      0.5,
      0.5,
-     0.9
+     1.0
     ],
     [
      1,
      0.5,
-     0.55,
-     0.7
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L36@0.50",
+   "to": "L37",
+   "cadre": "entier"
+  },
+  {
+   "image": "senufo_helmet2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L37",
+   "to": "L37@0.50",
+   "cadre": "entier"
+  },
+  {
+   "image": "chiwara2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
     ]
    ],
    "from": "L37@0.50",
-   "to": "L38"
+   "to": "L38",
+   "cadre": "entier"
   },
   {
    "type": "map",
@@ -1956,83 +2031,27 @@
     ]
    ],
    "from": "L38@0.50",
-   "to": "L39"
-  },
-  {
-   "image": "balafon2",
-   "keys": [
-    [
-     0,
-     0.45,
-     0.6,
-     0.9
-    ],
-    [
-     1,
-     0.4,
-     0.65,
-     0.7
-    ]
-   ],
-   "from": "L39",
    "to": "L39@0.50"
   },
   {
-   "image": "susu_balafon",
+   "image": "senufo_helmet",
    "keys": [
     [
      0,
      0.5,
-     0.6,
-     0.9
+     0.5,
+     1.0
     ],
     [
      1,
-     0.4,
-     0.6,
-     0.7
+     0.5,
+     0.5,
+     0.95
     ]
    ],
    "from": "L39@0.50",
-   "to": "L40"
-  },
-  {
-   "image": "donsos",
-   "keys": [
-    [
-     0,
-     0.45,
-     0.5,
-     0.85
-    ],
-    [
-     1,
-     0.5,
-     0.5,
-     0.7
-    ]
-   ],
-   "from": "L40",
-   "to": "L40@0.50"
-  },
-  {
-   "image": "kangaba",
-   "keys": [
-    [
-     0,
-     0.5,
-     0.6,
-     0.9
-    ],
-    [
-     1,
-     0.5,
-     0.45,
-     0.75
-    ]
-   ],
-   "from": "L40@0.50",
-   "to": "L41"
+   "to": "L41",
+   "cadre": "entier"
   },
   {
    "image": "bala_met",
@@ -2054,127 +2073,93 @@
    "to": "L42"
   },
   {
-   "image": "griot_soussou",
+   "image": "kora",
    "keys": [
     [
      0,
      0.5,
-     0.7,
-     0.9
+     0.5,
+     1.0
     ],
     [
      1,
      0.5,
-     0.35,
-     0.8
+     0.5,
+     0.95
     ]
    ],
    "from": "L42",
-   "to": "L42@0.50"
+   "to": "L43",
+   "cadre": "entier"
   },
   {
-   "image": "balafon_aly",
+   "image": "chiwara",
    "keys": [
     [
      0,
-     0.6,
-     0.45,
-     0.9
-    ],
-    [
-     1,
-     0.6,
      0.5,
-     0.7
-    ]
-   ],
-   "from": "L42@0.50",
-   "to": "L43"
-  },
-  {
-   "image": "nianan",
-   "keys": [
-    [
-     0,
-     0.8,
-     0.72,
-     0.45
+     0.5,
+     1.0
     ],
     [
      1,
      0.5,
-     0.4,
-     0.9
+     0.5,
+     0.95
     ]
    ],
    "from": "L43",
-   "to": "L43@0.50"
+   "to": "L44",
+   "cadre": "entier"
   },
   {
-   "image": "koulikoro_view",
+   "image": "senufo_bird",
    "keys": [
     [
      0,
-     0.6,
-     0.45,
-     0.8
+     0.5,
+     0.5,
+     1.0
     ],
     [
      1,
-     0.6,
-     0.4,
-     0.9
-    ]
-   ],
-   "from": "L43@0.50",
-   "to": "L44"
-  },
-  {
-   "image": "balafon_danse",
-   "keys": [
-    [
-     0,
-     0.7,
-     0.7,
-     0.8
-    ],
-    [
-     1,
-     0.7,
-     0.6,
-     0.9
+     0.5,
+     0.5,
+     0.95
     ]
    ],
    "from": "L44",
-   "to": "L45"
+   "to": "L45",
+   "cadre": "entier"
   },
   {
-   "image": "sundiata",
+   "image": "archer",
    "keys": [
     [
      0,
      0.5,
      0.5,
-     0.8
+     1.0
     ],
     [
      1,
      0.5,
-     0.45,
+     0.5,
      0.95
     ]
    ],
    "from": "L45",
-   "to": "L45@0.50"
+   "to": "L45@0.50",
+   "cadre": "entier"
   },
   {
-   "image": "sogolon",
+   "image": "dogon_sculpt",
    "keys": [
     [
      0,
      0.5,
      0.5,
-     0.8
+     1.0
     ],
     [
      1,
@@ -2184,7 +2169,8 @@
     ]
    ],
    "from": "L45@0.50",
-   "to": "L46"
+   "to": "L46",
+   "cadre": "entier"
   },
   {
    "image": "ur_balafon",
@@ -2215,11 +2201,6 @@
   {
    "text": "BALAFONS · CÉRÉMONIE",
    "from": "L0@0.50+0.5",
-   "to": "L1-0.3"
-  },
-  {
-   "text": "BALA MALINKÉ · METROPOLITAN MUSEUM",
-   "from": "L1+0.5",
    "to": "L1@0.50-0.3"
   },
   {
@@ -2246,11 +2227,6 @@
    "text": "GRIOT SOUSSOU · GUINÉE",
    "from": "L3@0.50+0.5",
    "to": "L4-0.3"
-  },
-  {
-   "text": "LE GHANA ANCIEN · CARTE MODERNE",
-   "from": "L5+0.5",
-   "to": "L5@0.50-0.3"
   },
   {
    "text": "KOUMBI SALEH · FOUILLES",
@@ -2280,11 +2256,6 @@
   {
    "text": "GÉNÉALOGIE DES KEÏTA · VERSION KOUYATÉ",
    "from": "L8+0.5",
-   "to": "L8@0.50-0.3"
-  },
-  {
-   "text": "ILLUSTRATION MODERNE · KIRINA",
-   "from": "L8@0.50+0.5",
    "to": "L9-0.3"
   },
   {
@@ -2318,11 +2289,6 @@
    "to": "L12-0.3"
   },
   {
-   "text": "CARTE DU MALI ULTÉRIEUR",
-   "from": "L12+0.5",
-   "to": "L12@0.50-0.3"
-  },
-  {
    "text": "PEINTURE · KOUROUKAN FOUGA",
    "from": "L12@0.50+0.5",
    "to": "L13-0.3"
@@ -2336,11 +2302,6 @@
    "text": "PLACE SOGOLON · BAMAKO",
    "from": "L13@0.50+0.5",
    "to": "L14-0.3"
-  },
-  {
-   "text": "SOUNDIATA · ILLUSTRATION MODERNE",
-   "from": "L14+0.5",
-   "to": "L14@0.50-0.3"
   },
   {
    "text": "LE NIGER · AUJOURD'HUI",
@@ -2358,17 +2319,12 @@
    "to": "L16-0.3"
   },
   {
-   "text": "UN GRIOT BALAFONISTE",
+   "text": "TROMPE EN IVOIRE · CULTURE MANDINGUE",
    "from": "L16+0.5",
-   "to": "L16@0.50-0.3"
-  },
-  {
-   "text": "BALAFON · CÉRÉMONIE",
-   "from": "L16@0.50+0.5",
    "to": "L17-0.3"
   },
   {
-   "text": "BALAFONISTE · AUJOURD'HUI",
+   "text": "MANDINGUES · PHOTO ANCIENNE",
    "from": "L17+0.5",
    "to": "L17@0.50-0.3"
   },
@@ -2430,17 +2386,7 @@
   {
    "text": "BORDS DU NIGER · VERS 1900",
    "from": "L24@0.50+0.5",
-   "to": "L25-0.3"
-  },
-  {
-   "text": "GRIOTS · GRAVURE D'ÉPOQUE",
-   "from": "L25+0.5",
    "to": "L25@0.50-0.3"
-  },
-  {
-   "text": "ILLUSTRATION MODERNE · KIRINA",
-   "from": "L25@0.50+0.5",
-   "to": "L26-0.3"
   },
   {
    "text": "FORGERONS · AFRIQUE DE L'OUEST",
@@ -2463,22 +2409,22 @@
    "to": "L28-0.3"
   },
   {
-   "text": "SOUFFLET DE FORGE · DOGON",
+   "text": "TÊTE DE CHEVAL · FORGERON BAMANA",
    "from": "L28+0.5",
    "to": "L28@0.50-0.3"
   },
   {
-   "text": "LA FAMILLE DE SOUMAORO · VERSION LAYE",
+   "text": "COIFFE N'GONZON · FORGERON BAMANA",
    "from": "L28@0.50+0.5",
    "to": "L29-0.3"
   },
   {
-   "text": "BÂTON BAMANA · MALI",
+   "text": "BÂTON · FORGERON BAMANA",
    "from": "L29+0.5",
    "to": "L29@0.50-0.3"
   },
   {
-   "text": "MASQUE KOMO · BAMANA",
+   "text": "MASQUE-CASQUE · BAMANA",
    "from": "L29@0.50+0.5",
    "to": "L30-0.3"
   },
@@ -2493,12 +2439,12 @@
    "to": "L31-0.3"
   },
   {
-   "text": "UNE GÉNÉALOGIE TIRÉE DE L'ÉPOPÉE",
+   "text": "MANUSCRIT DE TOMBOUCTOU",
    "from": "L31+0.5",
    "to": "L31@0.50-0.3"
   },
   {
-   "text": "KIRINA · RITUEL D'AUJOURD'HUI",
+   "text": "MANUSCRIT DE TOMBOUCTOU",
    "from": "L31@0.50+0.5",
    "to": "L32-0.3"
   },
@@ -2508,19 +2454,9 @@
    "to": "L32@0.50-0.3"
   },
   {
-   "text": "GUERRIERS SARAKOLÉS · GRAVURE",
+   "text": "FIGURE DE DJENNÉ · MALI",
    "from": "L32@0.50+0.5",
    "to": "L33-0.3"
-  },
-  {
-   "text": "LE GHANA ANCIEN · CARTE MODERNE",
-   "from": "L33+0.5",
-   "to": "L33@0.50-0.3"
-  },
-  {
-   "text": "L'EMPIRE DU MALI · CARTE MODERNE",
-   "from": "L33@0.50+0.5",
-   "to": "L34-0.3"
   },
   {
    "text": "OUADANE · MAURITANIE",
@@ -2543,49 +2479,29 @@
    "to": "L36-0.3"
   },
   {
-   "text": "KOULIKORO · CARTE POSTALE ANCIENNE",
+   "text": "MASQUE-CASQUE · MALINKÉ",
    "from": "L36+0.5",
    "to": "L36@0.50-0.3"
   },
   {
-   "text": "BORDS DU NIGER · VERS 1900",
+   "text": "MASQUE · DOGON",
    "from": "L36@0.50+0.5",
    "to": "L37-0.3"
   },
   {
-   "text": "PEINTURE · KOUROUKAN FOUGA",
+   "text": "MASQUE-CASQUE · SÉNOUFO",
    "from": "L37+0.5",
    "to": "L37@0.50-0.3"
   },
   {
-   "text": "KIRINA · AUJOURD'HUI",
+   "text": "COIFFE CHI WARA · BAMANA",
    "from": "L37@0.50+0.5",
    "to": "L38-0.3"
   },
   {
    "text": "BALAFON · AUJOURD'HUI",
    "from": "L38@0.50+0.5",
-   "to": "L39-0.3"
-  },
-  {
-   "text": "BALAFON · AUJOURD'HUI",
-   "from": "L39+0.5",
    "to": "L39@0.50-0.3"
-  },
-  {
-   "text": "BALAFON ET TAMBOUR · VERS 1900",
-   "from": "L39@0.50+0.5",
-   "to": "L40-0.3"
-  },
-  {
-   "text": "DONSOS · CHASSEURS DU MANDÉ",
-   "from": "L40+0.5",
-   "to": "L40@0.50-0.3"
-  },
-  {
-   "text": "KANGABA · VIEILLE CITÉ DU MANDÉ",
-   "from": "L40@0.50+0.5",
-   "to": "L41-0.3"
   },
   {
    "text": "BALA MALINKÉ · METROPOLITAN MUSEUM",
@@ -2593,39 +2509,34 @@
    "to": "L42-0.3"
   },
   {
-   "text": "GRIOT SOUSSOU · GUINÉE",
+   "text": "KORA · INSTRUMENT DE GRIOT",
    "from": "L42+0.5",
-   "to": "L42@0.50-0.3"
-  },
-  {
-   "text": "BALAFONISTE · CONCERT",
-   "from": "L42@0.50+0.5",
    "to": "L43-0.3"
   },
   {
-   "text": "NIANANKOULOU · KOULIKORO",
+   "text": "COIFFE CHI WARA · BAMANA",
    "from": "L43+0.5",
-   "to": "L43@0.50-0.3"
-  },
-  {
-   "text": "KOULIKORO · AUJOURD'HUI",
-   "from": "L43@0.50+0.5",
    "to": "L44-0.3"
   },
   {
-   "text": "BALAFON · AUJOURD'HUI",
+   "text": "OISEAU RITUEL · SÉNOUFO",
    "from": "L44+0.5",
    "to": "L45-0.3"
   },
   {
-   "text": "SOUNDIATA · ILLUSTRATION MODERNE",
+   "text": "ARCHER · TERRE CUITE DE DJENNÉ",
    "from": "L45+0.5",
    "to": "L45@0.50-0.3"
   },
   {
-   "text": "PLACE SOGOLON · BAMAKO",
+   "text": "STATUE DOGON · MALI",
    "from": "L45@0.50+0.5",
    "to": "L46-0.3"
+  },
+  {
+   "text": "MASQUE-CASQUE · SÉNOUFO",
+   "from": "L39@0.50+0.5",
+   "to": "L41-0.3"
   }
  ],
  "flash": [],
@@ -2717,5 +2628,26 @@
    "a": "L27",
    "niveau": 0.15
   }
- ]
+ ],
+ "reconstitutions": {
+  "soundiata_exil": {
+   "sujet": "Soundiata Keïta en exil, vu de dos",
+   "prompt": "a lone young man seen from behind, bare-headed, long plain tunic, a wooden bow on his back, walking away along a dusty track beside a wide slow river at dusk, bare savanna trees and low round mud huts in the distance, no text",
+   "connu": "Selon l'épopée, Soundiata vit en exil loin du Mandé avant de revenir ; paysage de savane et de fleuve, cases en terre, tenue de chasseur (Niane 1960)",
+   "invente": "l'angle de vue, la silhouette, le lieu précis, la lumière du soir",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sundiata_Keita"
+   ],
+   "personnage": "Soundiata"
+  },
+  "veillee_griot": {
+   "sujet": "Un griot raconte l'épopée à la veillée",
+   "prompt": "night in a West African savanna village, a circle of seated listeners around a low fire seen from behind, one elder storyteller gesturing, round mud huts with thatched roofs far behind, sparks rising, dark sky, no text, no modern objects",
+   "connu": "L'épopée est dite par un griot devant un auditoire, de nuit, dans un village mandingue (récits recueillis par Niane et Cissé)",
+   "invente": "les personnes, le village, la disposition de la scène",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Epic_of_Sundiata"
+   ]
+  }
+ }
 }

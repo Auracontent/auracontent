@@ -462,6 +462,15 @@ class Renderer:
         cx, cy, h = keyed(s["keys"], u); fx = s.get("fx", {})
         if fx.get("shake"):
             cx += 0.004 * math.sin(t * 37) + 0.003 * math.sin(t * 23); cy += 0.004 * math.sin(t * 29)
+        if s.get("cadre") == "entier":          # document ou objet en hauteur montré en entier, fond flou sur les côtés
+            a = self.img(s["image"]); ih, iw = a.shape[:2]; sc = min(W / iw, H / ih) / max(h, 0.5)
+            fit = cv2.resize(a, (max(2, int(iw * sc)), max(2, int(ih * sc))), interpolation=cv2.INTER_AREA)
+            fr = self.blurred(s["image"]).copy()
+            paste(fr, np.dstack([fit, np.full(fit.shape[:2], 255, np.uint8)]), W / 2, H / 2)
+            fr = fr.astype(np.float32)
+            if fx.get("gray"):
+                fr[:] = fr.mean(axis=2, keepdims=True)
+            return fr
         fr = self.crop(s["image"], cx, cy, h)
         k = self.depth_strength(s)
         dmap = self.depth_of(s["image"]) if k > 0 else None

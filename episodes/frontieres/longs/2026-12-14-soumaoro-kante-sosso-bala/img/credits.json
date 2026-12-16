@@ -461,5 +461,132 @@
   "author": "OhWeh",
   "license": "CC BY-SA 2.5",
   "page": "https://commons.wikimedia.org/wiki/File:Balafon_(Aly_Keita)_Unterfahrt_2010-03-11-001.jpg"
+ },
+ "olifan": {
+  "title": "File:Mandinka culture. Trumpet or olifan. Muséum de Toulouse. ETH.AF.001.2.3.jpg",
+  "author": "Ismoon (talk) 17:56, 8 November 2019 (UTC)",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mandinka_culture._Trumpet_or_olifan._Mus%C3%A9um_de_Toulouse._ETH.AF.001.2.3.jpg"
+ },
+ "mandinka_lib": {
+  "title": "File:Mandinka liberia 3b09659r.jpg",
+  "author": "Unknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mandinka_liberia_3b09659r.jpg"
+ },
+ "kora": {
+  "title": "cma:98653",
+  "author": "Africa, unknown maker",
+  "license": "CC0 (Cleveland Museum of Art Open Access)",
+  "page": "https://clevelandart.org/art/1918.352",
+  "name": "Kora (before 1918)"
+ },
+ "hobbyhorse": {
+  "title": "cma:115160",
+  "author": "Africa, West Africa, Mali, Bamana blacksmith",
+  "license": "CC0 (Cleveland Museum of Art Open Access)",
+  "page": "https://clevelandart.org/art/1935.307",
+  "name": "Head of a Hobbyhorse (korèdugaso) (late 1800s–early 1900s)"
+ },
+ "ngonzon": {
+  "title": "cma:138434",
+  "author": "Africa, West Africa, Mali, Bamana-style blacksmith-carver",
+  "license": "CC0 (Cleveland Museum of Art Open Access)",
+  "page": "https://clevelandart.org/art/1962.353",
+  "name": "Double-Headed Headdress (N'gonzon Koun) (1900s)"
+ },
+ "staff": {
+  "title": "cma:160752",
+  "author": "Africa, West Africa, Mali, Bamana-style blacksmith-carver",
+  "license": "CC0 (Cleveland Museum of Art Open Access)",
+  "page": "https://clevelandart.org/art/1998.86",
+  "name": "Staff (1900s)"
+ },
+ "helmet_bamana": {
+  "title": "cma:169324",
+  "author": "Africa, West Africa, Mali, Bamana-style blacksmith-carver",
+  "license": "CC0 (Cleveland Museum of Art Open Access)",
+  "page": "https://clevelandart.org/art/2011.196",
+  "name": "Helmet Mask (possibly early to mid-1900s)"
+ },
+ "djenne_fig": {
+  "title": "cma:152343",
+  "author": "Africa, West Africa, Mali, probably Djenné-Djenno, Inland Niger Delta culture-style maker",
+  "license": "CC0 (Cleveland Museum of Art Open Access)",
+  "page": "https://clevelandart.org/art/1985.199",
+  "name": "Male Figure (possibly 1300s–1600s)"
+ },
+ "helmet_malinke": {
+  "title": "cma:163542",
+  "author": "Africa, West Africa, Mali, Malinke-style blacksmith-carver",
+  "license": "CC0 (Cleveland Museum of Art Open Access)",
+  "page": "https://clevelandart.org/art/2004.84",
+  "name": "Helmet Mask (mid- to late 1800s)"
+ },
+ "dogon_mask": {
+  "title": "cma:148152",
+  "author": "Africa, West Africa, Mali, Dogon-style blacksmith-carver",
+  "license": "CC0 (Cleveland Museum of Art Open Access)",
+  "page": "https://clevelandart.org/art/1975.151",
+  "name": "Mask (Omono or Tana Wurum Bogoro) (early 1900s)"
+ },
+ "chiwara2": {
+  "title": "cma:138379",
+  "author": "Africa, West Africa, Mali, Bamana-style blacksmith-carver",
+  "license": "CC0 (Cleveland Museum of Art Open Access)",
+  "page": "https://clevelandart.org/art/1962.307",
+  "name": "Headdress (chi wara) (early 1900s)"
+ },
+ "chiwara": {
+  "title": "cma:141744",
+  "author": "Africa, West Africa, Mali, Bamana-style blacksmith-carver",
+  "license": "CC0 (Cleveland Museum of Art Open Access)",
+  "page": "https://clevelandart.org/art/1965.325",
+  "name": "Headdress (chi wara) (early to mid-1900s)"
+ },
+ "t_math": {
+  "title": "File:Timbuktu-manuscripts-astronomy-mathematics.jpg",
+  "author": "Elias Altmimi",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Timbuktu-manuscripts-astronomy-mathematics.jpg"
+ },
+ "t_manu": {
+  "title": "File:Timbuktu Manuscript (48522180467).jpg",
+  "author": "Mark Fischer",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Timbuktu_Manuscript_(48522180467).jpg"
+ },
+ "t_139068": {
+  "title": "File:Timbuktu-139068.jpg",
+  "author": "UNESCO Bureau of Mali",
+  "license": "CC BY-SA 3.0 igo",
+  "page": "https://commons.wikimedia.org/wiki/File:Timbuktu-139068.jpg"
+ },
+ "t_139076": {
+  "title": "File:Timbuktu-139076.jpg",
+  "author": "UNESCO Bureau of Mali",
+  "license": "CC BY-SA 3.0 igo",
+  "page": "https://commons.wikimedia.org/wiki/File:Timbuktu-139076.jpg"
+ },
+ "senufo_helmet": {
+  "title": "cma:148153",
+  "author": "Africa, West Africa, Côte d'Ivoire, Senufo-style carver",
+  "license": "CC0 (Cleveland Museum of Art Open Access)",
+  "page": "https://clevelandart.org/art/1975.152",
+  "name": "Helmet Mask (early to mid-1900s)"
+ },
+ "senufo_helmet2": {
+  "title": "cma:146937",
+  "author": "Western Sudan, Ivory Coast, Senufo, 20th century",
+  "license": "CC0 (Cleveland Museum of Art Open Access)",
+  "page": "https://clevelandart.org/art/1972.336",
+  "name": "Helmet Mask (early to mid-1900s)"
+ },
+ "senufo_bird": {
+  "title": "cma:147843",
+  "author": "Africa, West Africa, Côte d'Ivoire, Senufo-style carver",
+  "license": "CC0 (Cleveland Museum of Art Open Access)",
+  "page": "https://clevelandart.org/art/1974.204",
+  "name": "Bird Standard (early to mid-1900s)"
  }
 }

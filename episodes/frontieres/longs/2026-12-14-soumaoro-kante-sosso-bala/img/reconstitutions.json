@@ -1,0 +1,18 @@
+{
+ "soundiata_exil": {
+  "sujet": "Soundiata Keïta en exil, vu de dos",
+  "model": "@cf/black-forest-labs/flux-1-schnell",
+  "licence": "FLUX.1 [schnell], Black Forest Labs, Apache-2.0",
+  "prompt": "a lone young man seen from behind, bare-headed, long plain tunic, a wooden bow on his back, walking away along a dusty track beside a wide slow river at dusk, bare savanna trees and low round mud huts in the distance, no text, the person seen from behind or in silhouette, face in shadow, no close-up portrait. 19th-century engraving style historical illustration, fine cross-hatching, hand-drawn ink lines, muted earth tones of ochre, laterite red and sepia, documentary history painting, respectful depiction, no text, no letters, no watermark, not a photograph",
+  "seed": 251254252,
+  "date": "2026-12-16"
+ },
+ "veillee_griot": {
+  "sujet": "Un griot raconte l'épopée à la veillée",
+  "model": "@cf/black-forest-labs/flux-1-schnell",
+  "licence": "FLUX.1 [schnell], Black Forest Labs, Apache-2.0",
+  "prompt": "night in a West African savanna village, a circle of seated listeners around a low fire seen from behind, one elder storyteller gesturing, round mud huts with thatched roofs far behind, sparks rising, dark sky, no text, no modern objects. 19th-century engraving style historical illustration, fine cross-hatching, hand-drawn ink lines, muted earth tones of ochre, laterite red and sepia, documentary history painting, respectful depiction, no text, no letters, no watermark, not a photograph",
+  "seed": 234438483,
+  "date": "2026-12-16"
+ }
+}
