@@ -28,6 +28,73 @@ uv run python -m auracontent.channels.frontieres.cli episodes/frontieres/<épiso
 Modèle complet : `episodes/frontieres/essais/abomey-tresors-royaux/plan.json` (le roi-requin d'Abomey, l'essai qui a
 lancé la chaîne).
 
+## Positionnement de la chaîne (validé par le créateur le 16/12/2026 ; prime sur le reste de ce document)
+
+- **Positionnement** : Avant les Frontières raconte l'Afrique d'avant le découpage actuel, à travers un roi, un objet
+  ou un royaume, et montre à chaque fois **ce qu'on en sait, comment on le sait, et ce qu'il en reste sur la carte
+  d'aujourd'hui**. Devise : « Un roi, un objet, un royaume ».
+- **Promesse** : chaque dimanche, une histoire vraie de l'Afrique, racontée comme un documentaire, avec ses preuves.
+- **Rythme** : **un seul épisode long publié par semaine**, même quand un épisode est lancé à la main : la qualité
+  (recherche, ouverture, titre, miniature) passe avant le nombre. Les Shorts sont tirés de l'épisode long et y mènent
+  (« Vidéo associée » réglée à la main dans YouTube Studio).
+- **Trois signatures**, présentes dans chaque épisode sous une forme différente :
+  1. **on entre par la scène** : la 1re phrase et la 1re image montrent ce que promet le titre (section 12) ;
+  2. **les preuves à l'écran** : à chaque fait clé, on voit d'où il vient (chroniqueur, griot, archive coloniale,
+     objet de musée, fouille), et on dit quand les sources se contredisent ;
+  3. **la carte d'avant sur la carte d'aujourd'hui** : une fois par épisode, le territoire du royaume dessiné sur les
+     frontières actuelles, au moment où le récit en a besoin, jamais dans l'accroche.
+- **Ce qui change d'un épisode à l'autre** : la construction du récit (`"structure"`, section 13), la musique, le
+  rythme. Les signatures sont la marque ; la forme est propre à chaque histoire (règle YouTube sur les contenus
+  « produits en série » : aucune vidéo ne doit sembler faite avec le même gabarit que la précédente).
+- **Ce que la chaîne n'est pas** : ni l'« Afrique glorieuse » mythifiée (on dit aussi ce qui dérange, comme la traite
+  pratiquée par le Dahomey), ni une chaîne d'opinion ou d'actualité, ni une fiche Wikipédia (jamais « né en…,
+  règne de…, mort en… » comme fil du récit).
+- **Public** : francophones de 18 à 45 ans de la diaspora africaine (France, Belgique, Canada) et d'Afrique
+  francophone, puis les amateurs d'histoire qui connaissent peu l'Afrique. Ils attendent des noms **bien
+  prononcés**, des archives authentiques et des reconstitutions **toujours signalées comme telles**, du respect sans misérabilisme et des sources vérifiables.
+- **Collections** (playlists) : **Empires et royaumes**, **Souverains**, **Batailles et résistances**, **Ce que
+  disent les sources** (la collection signature : Ghana d'après al-Bakri, Soumaoro raconté par ses ennemis), plus une
+  série suivie quand un fil s'y prête (« Le Mali, du Mandé à l'empire »). « La naissance de l'Afrique contemporaine »
+  viendra quand les quatre premières seront remplies. Chaque épisode note sa collection dans `plan.json`
+  (`"collection"`).
+- **Images : archives et reconstitutions** (validé le 16/12/2026). Quatre familles, toujours distinguées :
+  1. **Archives authentiques** (photographies, portraits, gravures, manuscrits, objets de musée, lieux) : en priorité
+     dès qu'elles existent et sont pertinentes. Chacune a sa fiche : institution et numéro d'inventaire, auteur,
+     date, **ce qu'elle représente vraiment** (« photographie de 1894 », « vision européenne de 1836 », « figure
+     symbolique de l'Atlas catalan »), licence compatible avec un usage commercial (domaine public, CC0, CC BY,
+     CC BY-SA ; jamais NC ni ND), crédit à citer.
+  2. **Reconstitutions de personnages** (ex. Mansa Moussa, Soundiata Keïta : aucun portrait authentique) : images
+     générées autorisées **seulement avec une fiche de reconstitution** qui source chaque élément (vêtements,
+     coiffe, bijoux, armes, objets tenus, architecture, paysage) dans des textes, des fouilles ou des objets
+     conservés, et note ce qui est incertain. Rien d'inventé arbitrairement : un élément sans source est retiré,
+     rendu générique ou laissé dans l'ombre. Quand presque rien n'est connu (Soundiata : seulement l'épopée orale),
+     le personnage est montré de dos, en silhouette ou dans la pénombre plutôt qu'avec un visage inventé. Jamais
+     de caricature, jamais d'exotisme décoratif. **Jamais présentées comme des portraits authentiques.**
+  3. **Reconstitutions de lieux et de scènes** : autorisées si elles suivent l'état des connaissances (fouilles,
+     descriptions d'époque) ; même fiche, mêmes règles.
+  4. **Cartes et documents** : dessinés à partir de sources vérifiables (tracés Natural Earth pour les frontières
+     actuelles, cartes anciennes et travaux d'historiens pour les territoires anciens, citées dans la fiche).
+  - **Signalement** : dans la vidéo, toute reconstitution porte l'étiquette « RECONSTITUTION » (IBM Plex Mono, en
+    bas à gauche) tant qu'elle est à l'écran ; la description a une rubrique « Images » qui sépare archives et
+    reconstitutions ; dès qu'une reconstitution réaliste apparaît (vidéo ou miniature), la case YouTube « contenu
+    modifié ou synthétique » est cochée (elle l'est déjà pour la voix). Sur la miniature, une petite mention
+    « reconstitution » discrète.
+  - **Jamais** : retoucher ou « améliorer » une archive par IA (un visage agrandi par IA invente des traits), ni
+    mélanger archive et éléments générés dans une même image sans le dire.
+  - **Miniatures** : deux variantes en 1280 x 720 par épisode (pour « Tester et comparer »), avec leurs fiches,
+    les crédits pour la description et, si possible, une version modifiable dans Canva.
+- **Charte** (validée le 16/12/2026) : encre #15110E, parchemin #EDE3CF, latérite #B4432A (un seul élément par
+  image), bronze #C6953F (discret : repères de sources et détails du logo), indigo #2A3A5E (le présent : frontières
+  actuelles) ; Fraunces (logo, titres), Archivo étroite (mots des miniatures, noms à l'écran), IBM Plex Mono
+  (étiquettes de sources, « RECONSTITUTION ») ; les documents gardent leurs couleurs d'origine, les photos actuelles
+  sont réglées image par image ; un seul motif graphique, le trait de frontière en pointillé. Miniatures : sujet
+  dominant à droite et texte à gauche comme base, mais la mise en page s'adapte au sujet (portrait, objet, carte,
+  face-à-face) pour être reconnaissable sans être répétitive.
+- **Description de la chaîne** (validée le 16/12/2026) : `assets/frontieres/description_chaine.txt`, à coller dans
+  YouTube Studio (Personnalisation → Profil). Elle dit que la narration utilise une voix de synthèse.
+- **Identité** : la chaîne a sa propre identité visuelle (charte en cours de définition) ; elle ne reprend plus les
+  codes d'une autre chaîne et ne se présente pas comme un griot (la voix est synthétique et déclarée comme telle).
+
 ---
 
 ## 0. Regarder ce qui marche sur YouTube (avant d'écrire)
@@ -43,7 +110,7 @@ seconde, la miniature (`<id>.jpg`) et, quand YouTube la donne, la transcription 
    **formule du titre** (longueur, mot connu en tête, paradoxe).
 3. **Fais pareil** sur ton sujet : même type d'accroche, même longueur, même rythme, même fin. Si la recette des plus
    vus contredit une règle de cette doc (durée, structure), suis les plus vus et dis-le dans `"inspiration"`, sauf pour
-   les règles qui protègent la chaîne (faits vérifiés et sourcés, archives libres (section 6), aucune image d'IA, ton
+   les règles qui protègent la chaîne (faits vérifiés et sourcés, archives libres (section 6), aucune image d'IA présentée comme une archive, ton
    de la section 2, pas de tic d'écriture).
 4. Écris ce que tu reprends dans `plan.json` :
    `"inspiration": [{"url": "https://www.youtube.com/shorts/…", "vues": 1200000, "reprend": "accroche en question
@@ -103,8 +170,8 @@ durée suit la matière.
   jours qui viennent, sinon une histoire hors calendrier. Écris-le dans `plan.json` : `"anniversaire": "MM-JJ"`. Le
   jour même, la légende peut commencer par « Il y a 132 ans jour pour jour… » ; jamais la 1re phrase de la voix.
 - Il faut **au moins 6 archives libres** (section 6 : Commons, The Met, Library of Congress) (photos d'objets de musée, gravures, portraits,
-  photos anciennes des lieux, cartes anciennes). Vérifie-le AVANT d'écrire. Sans archives, change de sujet : pas
-  d'image IA, pas de banque d'images.
+  photos anciennes des lieux, cartes anciennes). Vérifie-le AVANT d'écrire. Sans archives, change de sujet : une
+  reconstitution (section « Images ») complète des archives, elle ne les remplace pas ; pas de banque d'images.
 - **Varie** les régions (Afrique de l'Ouest, du Nord, de l'Est, centrale, australe) et les époques (de l'Égypte et
   Koush aux indépendances) : lis les `plan.json` de `episodes/frontieres/` et ne reprends ni le même royaume, ni la
   même région, ni la même époque que les 3 derniers épisodes.
@@ -295,8 +362,8 @@ que n'importe quelle image fixe. **Seulement des films libres et de qualité pro
 ## 8. L'habillage
 
 Couleurs, polices et filigrane sont ceux de la chaîne (moteur, et section `marque` de
-`config/channels/frontieres.yaml`) : rien à écrire dans `plan.json`. Noir, blanc et rouge, façon Nota Bene (jamais de
-jaune) : mots clés en blanc sur bandeau rouge, titres en Archivo étroite comme le logo, filigrane « Avant les
+`config/channels/frontieres.yaml`) : rien à écrire dans `plan.json`. Noir, blanc et rouge (jamais de
+jaune ; charte propre à la chaîne en cours de définition, voir « Positionnement ») : mots clés en blanc sur bandeau rouge, titres en Archivo étroite comme le logo, filigrane « Avant les
 Frontières » en haut à gauche. Le carton final ne montre que le titre de l'histoire (`end_title`), sans « abonne-toi ».
 
 - `"hook"` : 2 ou 3 lignes de 22 caractères au plus, affichées 3,6 s ; la dernière (en rouge) est le retournement.

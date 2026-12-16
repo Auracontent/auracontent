@@ -5,7 +5,8 @@ channel_name: "frontieres"
 # dès que la voix est complète, publié le dimanche (horaires sur cron-job : generator_video.yml chaque jour, publisher.yml le dimanche). Publication via Zernio : secrets ZERNIO_API_KEY_FRONTIERES et
 # YOUTUBE_ACCOUNT_ID_FRONTIERES.
 enabled: true
-description: "Avant les Frontières : l'Afrique d'avant les cartes coloniales. Un roi, un objet, un royaume, une histoire vraie racontée de 8 à 40 minutes."
+# Positionnement validé le 16/12/2026 (docs/frontieres.md) : un seul épisode long publié par semaine.
+description: "Avant les Frontières : l'Afrique d'avant le découpage actuel. Un roi, un objet, un royaume : chaque dimanche, une histoire vraie racontée comme un documentaire, avec ses preuves."
 
 # Habillage des vidéos (lu par le moteur d'archives : auracontent/channels/mystery/timeline.py, with_brand)
 marque:
@@ -14,7 +15,7 @@ marque:
     watermark_width: 230
     accent: [200, 38, 38]        # rouge du médaillon, la seule couleur (jamais le jaune de « C'est arrivé ici »)
     texte: [255, 255, 255]
-    surligne: true               # mots clés : texte blanc sur bandeau rouge, façon Nota Bene
+    surligne: true               # mots clés : texte blanc sur bandeau rouge (charte propre à la chaîne en cours, 16/12/2026)
     titre_font: "frontieres/fonts/Archivo-Variable.ttf"
     titre_var: [900, 75]          # Archivo : graisse 900, chasse étroite 75 (comme le logo)
   fin: []   # carton final : le titre de l'histoire seul (12/12 : plus de « Abonne-toi : un royaume oublié chaque jour »)

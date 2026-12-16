@@ -41,9 +41,15 @@ Shorts d'archives, moteur à elle (`auracontent/channels/frontieres/`, CLI `pyth
 suis **docs/frontieres.md** à la lettre (complet à lui seul). Mêmes règles d'or que mystery (faits sourcés,
 archives libres seulement : Commons, The Met, Library of Congress, jamais Gallica ; films d'archives libres de Commons
 (jamais générés ou retouchés par IA, section 7 de la doc) ; planche obligatoire, PROBLEME.md si ça bloque). Modèle : `episodes/frontieres/essais/abomey-tresors-royaux/plan.json`. L'habillage
-(filigrane, noir, blanc et rouge façon Nota Bene, médaillon de l'Afrique, titres en Archivo ; carton final sans « abonne-toi ») vient de `config/channels/frontieres.yaml`.
+(filigrane, noir, blanc et rouge, médaillon de l'Afrique, titres en Archivo ; carton final sans « abonne-toi » ; charte propre en cours, sans référence à une autre chaîne) vient de `config/channels/frontieres.yaml`.
 Voix : Gemini Orus (modèle 3.8, dirigé comme un comédien, souffle de pièce), Chatterbox contrôlé en secours pour tout
 l'épisode si Gemini ne répond pas (`voice/moteur.json`).
+Positionnement validé le 16/12/2026 (section « Positionnement » de la doc, prime sur le reste) : un seul épisode
+long publié par semaine, trois signatures (la scène d'abord, les preuves à l'écran, la carte d'avant sur celle
+d'aujourd'hui), quatre collections.
+Images : archives d'abord ; reconstitutions générées (personnages sans portrait authentique, lieux, scènes) permises
+seulement avec une fiche de reconstitution sourcée, toujours signalées « RECONSTITUTION », jamais présentées comme
+des archives (section « Positionnement » de la doc).
 Format long : un récit continu sans cartons de chapitre, voix très grave et proche (doc section 12) ; deux vidéos ne se
 ressemblent jamais (`"structure"` différente des 2 précédentes, musique qui change, doc section 13).
 
