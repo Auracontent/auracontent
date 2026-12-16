@@ -49,7 +49,9 @@ long publié par semaine, trois signatures (la scène d'abord, les preuves à l'
 d'aujourd'hui), quatre collections.
 Images : archives d'abord ; reconstitutions générées (personnages sans portrait authentique, lieux, scènes) permises
 seulement avec une fiche de reconstitution sourcée, toujours signalées « RECONSTITUTION », jamais présentées comme
-des archives (section « Positionnement » de la doc).
+des archives (section « Positionnement » de la doc). Elles sont générées pendant `fetch` par Cloudflare Workers AI
+(FLUX.1 schnell, gratuit, style gravure ; `reconstitutions.py`, plan `"type": "reconstitution"`, doc section 7) ;
+les archives s'animent avec le relief et les ambiances `fx.atmo` (fumée, braises, poussière, lueur).
 Format long : un récit continu sans cartons de chapitre, voix très grave et proche (doc section 12) ; deux vidéos ne se
 ressemblent jamais (`"structure"` différente des 2 précédentes, musique qui change, doc section 13).
 

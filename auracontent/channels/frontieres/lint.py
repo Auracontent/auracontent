@@ -55,6 +55,7 @@ LONG_MAP_BEFORE = 60.0
 # spectateurs à 0:15 et 35 % à 0:31. Le Short tiré de la même ouverture : 67 % ont balayé. Le spectateur doit voir ce
 # que dit la voix (et ce que promet la miniature). (16/12 : une première lecture avait pris « L0@0.6 », 60 % de la
 # phrase 0, pour 0,6 s ; les 1ers plans des 4 premiers épisodes durent en fait 4 à 6 s.)
+RECON_MAX_SHARE = 0.25        # reconstitutions : au plus un quart de la durée (elles complètent les archives)
 FIRST_SHOT_MIN = 1.5          # secondes (Short : la carte reste avant 4 s)
 LONG_FIRST_SHOT_MIN = 4.0     # secondes (format long)
 LONG_MAP_AFTER = 15.0         # format long : pas de carte pendant l'accroche
@@ -229,13 +230,14 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> 
                            "choisis un autre passage, ou dis dans la voix ce qu'écrivait la presse sans l'afficher")
 
     err_films(plan, shots, err)
+    err_reconstitutions(plan, shots, err)
     from .sons import BRUITAGES
     for b in plan.get("bruitages", []):
         if b.get("son") not in BRUITAGES:
             err("bruitage", f"bruitage « {b.get('son')} » inconnu (au choix : {', '.join(BRUITAGES)})")
     if long:                                        # un plan d'image très long fait diaporama : à couper
         for k, s in enumerate(shots):
-            if s.get("type", "image") == "image" and s["t1"] - s["t0"] > 12:
+            if s.get("type", "image") in ("image", "reconstitution") and s["t1"] - s["t0"] > 12:
                 warnings.append(f"[rythme] plan {k} : image fixe de {s['t1'] - s['t0']:.0f} s : coupe-le en deux "
                                 "cadrages ou remplace une partie par un autre document")
 
@@ -345,6 +347,53 @@ def text_errors(plan: dict, history: list[dict] | None = None) -> list[str]:
         return []                                   # texte et voix repris de l'épisode long
     errors, _ = check(plan, [], history)
     return [e for e in errors if e.startswith(tuple(f"[{r}]" for r in TEXT_RULES))]
+
+
+def err_reconstitutions(plan: dict, shots: list[dict], err) -> None:
+    """Images générées (reconstitutions.py) : une fiche complète, l'étiquette à l'écran, jamais une fausse photo,
+    jamais plus d'un quart de la durée ; ambiances (fx.atmo) honnêtes sur les archives."""
+    from .frames import ATMOS
+    from .reconstitutions import FIELDS, PHOTO_WORDS
+    fiches = plan.get("reconstitutions") or {}
+    archives = set(plan.get("images") or {})
+    for key, f in fiches.items():
+        if key in archives:
+            err("reconstitution", f"« {key} » est à la fois une archive et une reconstitution : deux clés différentes")
+        manque = [x for x in FIELDS if not f.get(x)]
+        if manque:
+            err("reconstitution", f"fiche « {key} » incomplète ({', '.join(manque)}) : sujet, prompt, ce qui est "
+                                  "connu, ce qui est inventé et au moins une source")
+        low = (f.get("prompt") or "").lower()
+        photo = [w for w in PHOTO_WORDS if re.search(rf"\b{re.escape(w)}", low)]
+        if photo:
+            err("reconstitution", f"fiche « {key} » : « {photo[0]} » dans le prompt ; une reconstitution ne doit "
+                                  "jamais imiter une photographie (le style gravure est ajouté seul)")
+        if f.get("personnage") and re.search(r"\b(portrait|close-up|face|visage)\b", low):
+            err("reconstitution", f"fiche « {key} » : {f['personnage']} n'a pas de portrait authentique ; pas de "
+                                  "visage inventé en gros plan (de dos, en silhouette, dans l'ombre)")
+    total = sum(s["t1"] - s["t0"] for s in shots) or 1.0
+    recon = 0.0
+    for k, s in enumerate(shots):
+        kind = s.get("type", "image")
+        key = s.get("image")
+        if kind == "reconstitution":
+            recon += s["t1"] - s["t0"]
+            if key not in fiches:
+                err("reconstitution", f"plan {k} : « {key} » n'a pas de fiche dans \"reconstitutions\"")
+        elif key in fiches:
+            err("reconstitution", f"plan {k} : la reconstitution « {key} » est montrée en plan « {kind} », sans "
+                                  "l'étiquette ; mets \"type\": \"reconstitution\"")
+        atmo = s.get("fx", {}).get("atmo")
+        if atmo is None:
+            continue
+        if atmo not in ATMOS:
+            err("atmo", f"plan {k} : ambiance « {atmo} » inconnue (au choix : {', '.join(ATMOS)})")
+        elif atmo in ("fumee", "braises") and kind != "reconstitution" and not s["fx"].get("atmo_source"):
+            err("atmo", f"plan {k} : {atmo} sur une archive ; seulement si le document montre déjà un feu ou une "
+                        "fumée, dit dans fx.atmo_source (sinon : une reconstitution, ou \"lueur\" / \"poussiere\")")
+    if recon / total > RECON_MAX_SHARE:
+        err("reconstitution", f"reconstitutions à l'écran {recon / total:.0%} du temps (maximum "
+                              f"{RECON_MAX_SHARE:.0%}) : elles complètent les archives, elles ne les remplacent pas")
 
 
 def err_films(plan: dict, shots: list[dict], err) -> None:

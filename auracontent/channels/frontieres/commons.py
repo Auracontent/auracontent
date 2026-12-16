@@ -106,8 +106,13 @@ def fetch(episode: Path) -> dict:
         if m or key not in credits:
             credits[key] = {"title": title, **{k: m.get(k) for k in ("author", "license", "page")},
                             **({"name": m.get("title")} if sources.is_external(title) else {})}
-    from . import films
+    from . import films, reconstitutions
     missing += films.fetch(episode, plan, credits)     # films d'archives libres (films.py)
+    if plan.get("reconstitutions"):                    # images générées avec leur fiche (reconstitutions.py)
+        try:
+            reconstitutions.generate(episode, plan)
+        except reconstitutions.Indisponible as e:
+            missing.append(f"{e} : remplace ces plans par des archives, ou relance plus tard")
     (out / "credits.json").write_text(json.dumps(credits, ensure_ascii=False, indent=1), encoding="utf-8")
     for line in missing:
         print("   ⚠️ " + line)

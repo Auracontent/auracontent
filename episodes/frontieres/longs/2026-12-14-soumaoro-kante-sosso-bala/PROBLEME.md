@@ -21,5 +21,8 @@ La voix est lue et bonne : **ne change aucune phrase** (`lines`), seulement `ima
 3. **Généalogies coupées** (`gen_niane`, `gen_laye`) : le texte déborde du cadre. Cadre-les en entier (`h` ≥ 0,9,
    sans zoom) le temps qu'on les lise, une seule fois chacune.
 4. **Illustrations de style bande dessinée** : retire `sundiata` (« Soundiata · illustration moderne ») et
-   `kirina_bataille` (« Illustration moderne · Kirina »). Garde les œuvres réelles et situées.
+   `kirina_bataille` (« Illustration moderne · Kirina »). Garde les œuvres réelles et situées. Si aucune archive ne
+   montre la bataille de Kirina ou Soundiata, une **reconstitution** avec sa fiche (docs section 7, « Les
+   reconstitutions ») : Soundiata en `"personnage"` (de dos ou en silhouette), sources de la fiche = celles de
+   l'épisode (Niane, épopée orale), au plus 25 % de la durée.
 5. L'ouverture (Niagassola, le Sosso-Bala) reste telle quelle : elle montre ce que dit la voix.
