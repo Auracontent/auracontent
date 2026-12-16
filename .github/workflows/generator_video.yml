@@ -458,6 +458,18 @@ jobs:
             echo "::notice::Voix lue en partie ($(cat "$E/voice/incomplet.json")) : la suite au prochain lancement, puis montage."
             exit 0
           fi
+          # Reprise par le réalisateur : voice.wav n'est pas versionné ; il se réassemble à partir des blocs déjà lus
+          # (restaurés du cache), sans nouvel appel à Gemini si le texte n'a pas changé (Soumaoro, 16/12/2026)
+          if [ ! -f "$E/voice/voice.wav" ] && [ "$SHORTS_SEULS" != true ]; then
+            echo "voice.wav absent : réassemblage à partir des blocs lus"
+            set +e; uv run python -m auracontent.channels.frontieres.cli "$E" voice; rc=$?; set -e
+            if [ "$rc" = 75 ]; then
+              echo "complete=false" >> "$GITHUB_OUTPUT"
+              echo "::notice::Voix à finir au prochain lancement (blocs manquants), puis montage."
+              exit 0
+            fi
+            [ "$rc" = 0 ] || exit "$rc"
+          fi
           echo "complete=true" >> "$GITHUB_OUTPUT"
           for f in plan.json voice/timing.json voice/voice.wav; do
             [ -f "$E/$f" ] || { echo "::error::manque $E/$f (reprendre avec frontieres_episode=$E)"; exit 1; }
