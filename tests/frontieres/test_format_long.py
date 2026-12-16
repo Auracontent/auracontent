@@ -177,3 +177,17 @@ def test_annonce_dans_la_premiere_minute():
     assert any(w.startswith("[annonce]") and "phrase 6" in w for w in warnings)
     plan["lines"][6] = {"text": "Ce royaume s'appelle le Danxomè. Les Français écriront Dahomey."}
     assert not [w for w in lint.check(plan, _shots(), [])[1] if w.startswith("[annonce]")]
+
+
+def test_format_long_une_archive_ne_revient_pas():
+    """Soumaoro (16/12) : 29 archives montrées deux fois en 7 min."""
+    sh = [{"type": "image", "image": "a", "keys": [[0, .5, .5, .6]], "t0": 0, "t1": 20},
+          {"type": "map", "t0": 20, "t1": 28},
+          {"type": "image", "image": "b", "keys": [[0, .5, .5, .8]], "t0": 28, "t1": 34},
+          {"type": "image", "image": "b", "keys": [[0, .4, .5, .5]], "t0": 34, "t1": 40},    # 2 cadrages qui se suivent : permis
+          {"type": "image", "image": "c", "keys": [[0, .5, .5, .8]], "t0": 40, "t1": 300},
+          {"type": "image", "image": "a", "keys": [[0, .5, .5, .8]], "t0": 300, "t1": 330}]   # retour sur l'ouverture : permis
+    rep = lambda shots: [e for e in lint.check(_plan(), shots, [])[0] if e.startswith("[repetition]")]
+    assert rep(sh) == []
+    sh.append({"type": "image", "image": "b", "keys": [[0, .5, .5, .8]], "t0": 330, "t1": 340})
+    assert len(rep(sh)) == 1 and "« b »" in rep(sh)[0]

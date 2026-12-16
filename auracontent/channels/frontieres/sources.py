@@ -5,11 +5,14 @@ Dans plan.json, "images" accepte, à côté de "File:…" (Commons) :
                    usage libre et sans restriction. Riche en art africain (sculptures, objets royaux, bronzes).
   "loc:<identifiant>"  Library of Congress (Washington) : seulement les documents sans restriction connue
                    (« No known restrictions », domaine public) ; photos, gravures, cartes anciennes.
+  "cma:<numéro>"   Cleveland Museum of Art, Open Access : seulement les œuvres marquées CC0 ; très riche en art
+                   africain (objets royaux, textiles, sculptures), sans clé d'API.
+  "aic:<numéro>"   Art Institute of Chicago : seulement les œuvres du domaine public (images CC0), sans clé d'API.
 La licence est vérifiée à chaque téléchargement : un document qui n'est pas libre est refusé.
 
 Pas de Gallica (BnF) : la BnF fait payer toute utilisation commerciale, même d'un document du domaine public.
 
-Chercher dans les trois sources d'un coup (pour le réalisateur) :
+Chercher dans les cinq sources d'un coup (pour le réalisateur) :
     uv run python -m auracontent.channels.frontieres.sources "Dahomey" [--n 8]
 Films d'archives libres (Commons, contrôlés par films.py) :
     uv run python -m auracontent.channels.frontieres.sources "Dahomey" --films
@@ -27,6 +30,9 @@ from .commons import UA
 
 MET = "https://collectionapi.metmuseum.org/public/collection/v1"
 LOC = "https://www.loc.gov"
+CMA = "https://openaccess-api.clevelandart.org/api/artworks"
+AIC = "https://api.artic.edu/api/v1/artworks"
+AIC_IIIF = "https://www.artic.edu/iiif/2"
 LOC_FREE = re.compile(r"no known restrictions|no known copyright|public domain|domaine public|free to use", re.I)
 
 
@@ -35,7 +41,7 @@ class NotFree(RuntimeError):
 
 
 def is_external(title: str) -> bool:
-    return title.split(":", 1)[0] in ("met", "loc")
+    return title.split(":", 1)[0] in ("met", "loc", "cma", "aic")
 
 
 def met_info(object_id: str) -> dict:
@@ -78,10 +84,41 @@ def loc_info(item_id: str) -> dict:
             "author": who[:120], "title": item.get("title", "")}
 
 
+def cma_info(object_id: str) -> dict:
+    r = requests.get(f"{CMA}/{object_id}", headers=UA, timeout=60)
+    r.raise_for_status()
+    o = r.json().get("data") or {}
+    if str(o.get("share_license_status", "")).upper() != "CC0":
+        raise NotFree(f"Cleveland Museum of Art n°{object_id} n'est pas en CC0 (« {o.get('share_license_status')} »)")
+    imgs = o.get("images") or {}
+    url = next((imgs[k]["url"] for k in ("print", "full", "web") if (imgs.get(k) or {}).get("url")), None)
+    if not url:
+        raise NotFree(f"Cleveland Museum of Art n°{object_id} n'a pas d'image téléchargeable")
+    who = (o.get("culture") or [None])[0] if isinstance(o.get("culture"), list) else o.get("culture")
+    return {"url": url, "page": o.get("url") or f"https://www.clevelandart.org/art/{o.get('accession_number', '')}",
+            "license": "CC0 (Cleveland Museum of Art Open Access)", "author": (who or "Cleveland Museum of Art")[:120],
+            "title": f"{o.get('title', '')} ({o.get('creation_date', '')})".strip()}
+
+
+def aic_info(object_id: str) -> dict:
+    r = requests.get(f"{AIC}/{object_id}", params={
+        "fields": "id,title,image_id,is_public_domain,date_display,place_of_origin,artist_display"}, headers=UA, timeout=60)
+    r.raise_for_status()
+    o = r.json().get("data") or {}
+    if not o.get("is_public_domain"):
+        raise NotFree(f"Art Institute of Chicago n°{object_id} n'est pas dans le domaine public")
+    if not o.get("image_id"):
+        raise NotFree(f"Art Institute of Chicago n°{object_id} n'a pas d'image")
+    who = o.get("place_of_origin") or (o.get("artist_display") or "").split("\n")[0] or "Art Institute of Chicago"
+    return {"url": f"{AIC_IIIF}/{o['image_id']}/full/1686,/0/default.jpg",
+            "page": f"https://www.artic.edu/artworks/{object_id}", "license": "CC0 (Art Institute of Chicago, domaine public)",
+            "author": who[:120], "title": f"{o.get('title', '')} ({o.get('date_display', '')})".strip()}
+
+
 def info(title: str) -> dict:
-    """Métadonnées d'un document « met:… » ou « loc:… » (NotFree si non libre)."""
+    """Métadonnées d'un document « met:… », « loc:… », « cma:… » ou « aic:… » (NotFree si non libre)."""
     kind, ident = title.split(":", 1)
-    return met_info(ident.strip()) if kind == "met" else loc_info(ident.strip())
+    return {"met": met_info, "loc": loc_info, "cma": cma_info, "aic": aic_info}[kind](ident.strip())
 
 
 # ---------- recherche ----------
@@ -132,6 +169,39 @@ def search_loc(q: str, n: int) -> list[dict]:
     return out
 
 
+def search_cma(q: str, n: int) -> list[dict]:
+    r = requests.get(CMA, params={"q": q, "cc0": 1, "has_image": 1, "limit": n}, headers=UA, timeout=60)
+    r.raise_for_status()
+    out = []
+    for o in r.json().get("data") or []:
+        url = ((o.get("images") or {}).get("web") or {}).get("url")
+        if not url:
+            continue
+        out.append({"source": "Cleveland Museum of Art", "id": f"cma:{o['id']}",
+                    "title": f"{o.get('title', '')} ({o.get('creation_date', '')}, {', '.join(o.get('culture') or [])})",
+                    "license": o.get("share_license_status", ""), "free": str(o.get("share_license_status")).upper() == "CC0",
+                    "preview": url})
+    return out[:n]
+
+
+def search_aic(q: str, n: int) -> list[dict]:
+    r = requests.get(f"{AIC}/search", params={"q": q, "limit": n * 2, "query[term][is_public_domain]": "true",
+                                               "fields": "id,title,image_id,is_public_domain,date_display,place_of_origin"},
+                     headers=UA, timeout=60)
+    r.raise_for_status()
+    out = []
+    for o in r.json().get("data") or []:
+        if not o.get("image_id"):
+            continue
+        out.append({"source": "Art Institute of Chicago", "id": f"aic:{o['id']}",
+                    "title": f"{o.get('title', '')} ({o.get('date_display', '')}, {o.get('place_of_origin', '')})",
+                    "license": "domaine public" if o.get("is_public_domain") else "non libre",
+                    "free": bool(o.get("is_public_domain")), "preview": f"{AIC_IIIF}/{o['image_id']}/full/400,/0/default.jpg"})
+        if len(out) >= n:
+            break
+    return out
+
+
 def search_films(q: str, n: int) -> list[dict]:
     """Films d'archives sur Commons, avec les contrôles de films.py (licence, IA, définition)."""
     from . import films
@@ -156,7 +226,7 @@ def search_films(q: str, n: int) -> list[dict]:
 
 def search(q: str, n: int = 8) -> list[dict]:
     res = []
-    for fn in (search_commons, search_met, search_loc):
+    for fn in (search_commons, search_met, search_loc, search_cma, search_aic):
         try:
             res += fn(q, n)
         except requests.RequestException as e:
@@ -165,7 +235,7 @@ def search(q: str, n: int = 8) -> list[dict]:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="Chercher des archives libres (Commons, The Met, Library of Congress)")
+    ap = argparse.ArgumentParser(description="Chercher des archives libres (Commons, The Met, Library of Congress, Cleveland, Chicago)")
     ap.add_argument("query")
     ap.add_argument("--n", type=int, default=8)
     ap.add_argument("--films", action="store_true", help="films d'archives libres (Commons) au lieu des images")
@@ -183,7 +253,7 @@ def main(argv=None) -> int:
     for r in search(a.query, a.n):
         mark = "✅" if r["free"] else "⛔"
         print(f"{mark} [{r['source']}] {r['id']}\n     {r['title'][:110]}\n     licence : {r['license']}  aperçu : {r['preview']}")
-    print("\nÀ mettre dans plan.json \"images\" : l'identifiant (File:…, met:…, loc:…). ⛔ = pas libre : interdit.")
+    print("\nÀ mettre dans plan.json \"images\" : l'identifiant (File:…, met:…, loc:…, cma:…, aic:…). ⛔ = pas libre : interdit.")
     return 0
 
 
