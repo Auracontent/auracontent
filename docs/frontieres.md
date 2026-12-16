@@ -28,6 +28,38 @@ uv run python -m auracontent.channels.frontieres.cli episodes/frontieres/<épiso
 Modèle complet : `episodes/frontieres/essais/abomey-tresors-royaux/plan.json` (le roi-requin d'Abomey, l'essai qui a
 lancé la chaîne).
 
+## Positionnement de la chaîne (validé par le créateur le 16/12/2026 ; prime sur le reste de ce document)
+
+- **Positionnement** : Avant les Frontières raconte l'Afrique d'avant le découpage actuel, à travers un roi, un objet
+  ou un royaume, et montre à chaque fois **ce qu'on en sait, comment on le sait, et ce qu'il en reste sur la carte
+  d'aujourd'hui**. Devise : « Un roi, un objet, un royaume ».
+- **Promesse** : chaque dimanche, une histoire vraie de l'Afrique, racontée comme un documentaire, avec ses preuves.
+- **Rythme** : **un seul épisode long publié par semaine**, même quand un épisode est lancé à la main : la qualité
+  (recherche, ouverture, titre, miniature) passe avant le nombre. Les Shorts sont tirés de l'épisode long et y mènent
+  (« Vidéo associée » réglée à la main dans YouTube Studio).
+- **Trois signatures**, présentes dans chaque épisode sous une forme différente :
+  1. **on entre par la scène** : la 1re phrase et la 1re image montrent ce que promet le titre (section 12) ;
+  2. **les preuves à l'écran** : à chaque fait clé, on voit d'où il vient (chroniqueur, griot, archive coloniale,
+     objet de musée, fouille), et on dit quand les sources se contredisent ;
+  3. **la carte d'avant sur la carte d'aujourd'hui** : une fois par épisode, le territoire du royaume dessiné sur les
+     frontières actuelles, au moment où le récit en a besoin, jamais dans l'accroche.
+- **Ce qui change d'un épisode à l'autre** : la construction du récit (`"structure"`, section 13), la musique, le
+  rythme. Les signatures sont la marque ; la forme est propre à chaque histoire (règle YouTube sur les contenus
+  « produits en série » : aucune vidéo ne doit sembler faite avec le même gabarit que la précédente).
+- **Ce que la chaîne n'est pas** : ni l'« Afrique glorieuse » mythifiée (on dit aussi ce qui dérange, comme la traite
+  pratiquée par le Dahomey), ni une chaîne d'opinion ou d'actualité, ni une fiche Wikipédia (jamais « né en…,
+  règne de…, mort en… » comme fil du récit).
+- **Public** : francophones de 18 à 45 ans de la diaspora africaine (France, Belgique, Canada) et d'Afrique
+  francophone, puis les amateurs d'histoire qui connaissent peu l'Afrique. Ils attendent des noms **bien
+  prononcés**, des images authentiques (jamais d'IA), du respect sans misérabilisme et des sources vérifiables.
+- **Collections** (playlists) : **Empires et royaumes**, **Souverains**, **Batailles et résistances**, **Ce que
+  disent les sources** (la collection signature : Ghana d'après al-Bakri, Soumaoro raconté par ses ennemis), plus une
+  série suivie quand un fil s'y prête (« Le Mali, du Mandé à l'empire »). « La naissance de l'Afrique contemporaine »
+  viendra quand les quatre premières seront remplies. Chaque épisode note sa collection dans `plan.json`
+  (`"collection"`).
+- **Identité** : la chaîne a sa propre identité visuelle (charte en cours de définition) ; elle ne reprend plus les
+  codes d'une autre chaîne et ne se présente pas comme un griot (la voix est synthétique et déclarée comme telle).
+
 ---
 
 ## 0. Regarder ce qui marche sur YouTube (avant d'écrire)
@@ -292,8 +324,8 @@ que n'importe quelle image fixe. **Seulement des films libres et de qualité pro
 ## 8. L'habillage
 
 Couleurs, polices et filigrane sont ceux de la chaîne (moteur, et section `marque` de
-`config/channels/frontieres.yaml`) : rien à écrire dans `plan.json`. Noir, blanc et rouge, façon Nota Bene (jamais de
-jaune) : mots clés en blanc sur bandeau rouge, titres en Archivo étroite comme le logo, filigrane « Avant les
+`config/channels/frontieres.yaml`) : rien à écrire dans `plan.json`. Noir, blanc et rouge (jamais de
+jaune ; charte propre à la chaîne en cours de définition, voir « Positionnement ») : mots clés en blanc sur bandeau rouge, titres en Archivo étroite comme le logo, filigrane « Avant les
 Frontières » en haut à gauche. Le carton final ne montre que le titre de l'histoire (`end_title`), sans « abonne-toi ».
 
 - `"hook"` : 2 ou 3 lignes de 22 caractères au plus, affichées 3,6 s ; la dernière (en rouge) est le retournement.
