@@ -90,6 +90,8 @@ lancé la chaîne).
   sont réglées image par image ; un seul motif graphique, le trait de frontière en pointillé. Miniatures : sujet
   dominant à droite et texte à gauche comme base, mais la mise en page s'adapte au sujet (portrait, objet, carte,
   face-à-face) pour être reconnaissable sans être répétitive.
+- **Description de la chaîne** (validée le 16/12/2026) : `assets/frontieres/description_chaine.txt`, à coller dans
+  YouTube Studio (Personnalisation → Profil). Elle dit que la narration utilise une voix de synthèse.
 - **Identité** : la chaîne a sa propre identité visuelle (charte en cours de définition) ; elle ne reprend plus les
   codes d'une autre chaîne et ne se présente pas comme un griot (la voix est synthétique et déclarée comme telle).
 
