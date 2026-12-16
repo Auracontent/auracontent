@@ -47,6 +47,9 @@ l'épisode si Gemini ne répond pas (`voice/moteur.json`).
 Positionnement validé le 16/12/2026 (section « Positionnement » de la doc, prime sur le reste) : un seul épisode
 long publié par semaine, trois signatures (la scène d'abord, les preuves à l'écran, la carte d'avant sur celle
 d'aujourd'hui), quatre collections.
+Images : archives d'abord ; reconstitutions générées (personnages sans portrait authentique, lieux, scènes) permises
+seulement avec une fiche de reconstitution sourcée, toujours signalées « RECONSTITUTION », jamais présentées comme
+des archives (section « Positionnement » de la doc).
 Format long : un récit continu sans cartons de chapitre, voix très grave et proche (doc section 12) ; deux vidéos ne se
 ressemblent jamais (`"structure"` différente des 2 précédentes, musique qui change, doc section 13).
 

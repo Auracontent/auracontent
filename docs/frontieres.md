@@ -51,12 +51,45 @@ lancé la chaîne).
   règne de…, mort en… » comme fil du récit).
 - **Public** : francophones de 18 à 45 ans de la diaspora africaine (France, Belgique, Canada) et d'Afrique
   francophone, puis les amateurs d'histoire qui connaissent peu l'Afrique. Ils attendent des noms **bien
-  prononcés**, des images authentiques (jamais d'IA), du respect sans misérabilisme et des sources vérifiables.
+  prononcés**, des archives authentiques et des reconstitutions **toujours signalées comme telles**, du respect sans misérabilisme et des sources vérifiables.
 - **Collections** (playlists) : **Empires et royaumes**, **Souverains**, **Batailles et résistances**, **Ce que
   disent les sources** (la collection signature : Ghana d'après al-Bakri, Soumaoro raconté par ses ennemis), plus une
   série suivie quand un fil s'y prête (« Le Mali, du Mandé à l'empire »). « La naissance de l'Afrique contemporaine »
   viendra quand les quatre premières seront remplies. Chaque épisode note sa collection dans `plan.json`
   (`"collection"`).
+- **Images : archives et reconstitutions** (validé le 16/12/2026). Quatre familles, toujours distinguées :
+  1. **Archives authentiques** (photographies, portraits, gravures, manuscrits, objets de musée, lieux) : en priorité
+     dès qu'elles existent et sont pertinentes. Chacune a sa fiche : institution et numéro d'inventaire, auteur,
+     date, **ce qu'elle représente vraiment** (« photographie de 1894 », « vision européenne de 1836 », « figure
+     symbolique de l'Atlas catalan »), licence compatible avec un usage commercial (domaine public, CC0, CC BY,
+     CC BY-SA ; jamais NC ni ND), crédit à citer.
+  2. **Reconstitutions de personnages** (ex. Mansa Moussa, Soundiata Keïta : aucun portrait authentique) : images
+     générées autorisées **seulement avec une fiche de reconstitution** qui source chaque élément (vêtements,
+     coiffe, bijoux, armes, objets tenus, architecture, paysage) dans des textes, des fouilles ou des objets
+     conservés, et note ce qui est incertain. Rien d'inventé arbitrairement : un élément sans source est retiré,
+     rendu générique ou laissé dans l'ombre. Quand presque rien n'est connu (Soundiata : seulement l'épopée orale),
+     le personnage est montré de dos, en silhouette ou dans la pénombre plutôt qu'avec un visage inventé. Jamais
+     de caricature, jamais d'exotisme décoratif. **Jamais présentées comme des portraits authentiques.**
+  3. **Reconstitutions de lieux et de scènes** : autorisées si elles suivent l'état des connaissances (fouilles,
+     descriptions d'époque) ; même fiche, mêmes règles.
+  4. **Cartes et documents** : dessinés à partir de sources vérifiables (tracés Natural Earth pour les frontières
+     actuelles, cartes anciennes et travaux d'historiens pour les territoires anciens, citées dans la fiche).
+  - **Signalement** : dans la vidéo, toute reconstitution porte l'étiquette « RECONSTITUTION » (IBM Plex Mono, en
+    bas à gauche) tant qu'elle est à l'écran ; la description a une rubrique « Images » qui sépare archives et
+    reconstitutions ; dès qu'une reconstitution réaliste apparaît (vidéo ou miniature), la case YouTube « contenu
+    modifié ou synthétique » est cochée (elle l'est déjà pour la voix). Sur la miniature, une petite mention
+    « reconstitution » discrète.
+  - **Jamais** : retoucher ou « améliorer » une archive par IA (un visage agrandi par IA invente des traits), ni
+    mélanger archive et éléments générés dans une même image sans le dire.
+  - **Miniatures** : deux variantes en 1280 x 720 par épisode (pour « Tester et comparer »), avec leurs fiches,
+    les crédits pour la description et, si possible, une version modifiable dans Canva.
+- **Charte** (validée le 16/12/2026) : encre #15110E, parchemin #EDE3CF, latérite #B4432A (un seul élément par
+  image), bronze #C6953F (discret : repères de sources et détails du logo), indigo #2A3A5E (le présent : frontières
+  actuelles) ; Fraunces (logo, titres), Archivo étroite (mots des miniatures, noms à l'écran), IBM Plex Mono
+  (étiquettes de sources, « RECONSTITUTION ») ; les documents gardent leurs couleurs d'origine, les photos actuelles
+  sont réglées image par image ; un seul motif graphique, le trait de frontière en pointillé. Miniatures : sujet
+  dominant à droite et texte à gauche comme base, mais la mise en page s'adapte au sujet (portrait, objet, carte,
+  face-à-face) pour être reconnaissable sans être répétitive.
 - **Identité** : la chaîne a sa propre identité visuelle (charte en cours de définition) ; elle ne reprend plus les
   codes d'une autre chaîne et ne se présente pas comme un griot (la voix est synthétique et déclarée comme telle).
 
@@ -75,7 +108,7 @@ seconde, la miniature (`<id>.jpg`) et, quand YouTube la donne, la transcription 
    **formule du titre** (longueur, mot connu en tête, paradoxe).
 3. **Fais pareil** sur ton sujet : même type d'accroche, même longueur, même rythme, même fin. Si la recette des plus
    vus contredit une règle de cette doc (durée, structure), suis les plus vus et dis-le dans `"inspiration"`, sauf pour
-   les règles qui protègent la chaîne (faits vérifiés et sourcés, archives libres (section 6), aucune image d'IA, ton
+   les règles qui protègent la chaîne (faits vérifiés et sourcés, archives libres (section 6), aucune image d'IA présentée comme une archive, ton
    de la section 2, pas de tic d'écriture).
 4. Écris ce que tu reprends dans `plan.json` :
    `"inspiration": [{"url": "https://www.youtube.com/shorts/…", "vues": 1200000, "reprend": "accroche en question
@@ -135,8 +168,8 @@ durée suit la matière.
   jours qui viennent, sinon une histoire hors calendrier. Écris-le dans `plan.json` : `"anniversaire": "MM-JJ"`. Le
   jour même, la légende peut commencer par « Il y a 132 ans jour pour jour… » ; jamais la 1re phrase de la voix.
 - Il faut **au moins 6 archives libres** (section 6 : Commons, The Met, Library of Congress) (photos d'objets de musée, gravures, portraits,
-  photos anciennes des lieux, cartes anciennes). Vérifie-le AVANT d'écrire. Sans archives, change de sujet : pas
-  d'image IA, pas de banque d'images.
+  photos anciennes des lieux, cartes anciennes). Vérifie-le AVANT d'écrire. Sans archives, change de sujet : une
+  reconstitution (section « Images ») complète des archives, elle ne les remplace pas ; pas de banque d'images.
 - **Varie** les régions (Afrique de l'Ouest, du Nord, de l'Est, centrale, australe) et les époques (de l'Égypte et
   Koush aux indépendances) : lis les `plan.json` de `episodes/frontieres/` et ne reprends ni le même royaume, ni la
   même région, ni la même époque que les 3 derniers épisodes.
