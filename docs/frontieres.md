@@ -236,11 +236,14 @@ Règles :
 - Un plan par phrase en général, deux pour une phrase longue. Jamais plus de 4 s d'image sans mouvement.
 - **On comprend le sujet sans le son, en moins d'une seconde.** Plan 0 : **l'objet ou le visage lui-même** (la statue
   du roi-requin a ouvert l'essai Abomey), qui remplit **au moins la moitié de l'écran** (`h` ≤ 0,6 sur le sujet) et
-  **bouge dès la première image**. Jamais un paysage large ou une façade inconnue en ouverture.
+  **bouge dès la première image**, et **reste à l'écran au moins 1,5 s** (Short) ou **5 s** (format long) : `lint`
+  refuse un 1er plan plus court (`[ouverture]` ; Béhanzin, 12/12 : la statue n'est restée que 0,6 s avant la carte).
+  Jamais un paysage large ou une façade inconnue en ouverture.
 - **La carte** : dans les 4 premières secondes, un plan `map` qui **part de l'Afrique entière et zoome sur le pays
   d'aujourd'hui**, avec un `pin` sur la ville et, dans `names`, le pays, les voisins et la mer ou le fleuve : une carte
   sans nom paraît vide (essai Abomey, 12/12 : seulement « Bénin » et « golfe de Guinée »). Le spectateur doit pouvoir
-  dire « c'est au Bénin, à côté du Nigeria » : c'est la promesse de la chaîne.
+  dire « c'est au Bénin, à côté du Nigeria » : c'est la promesse de la chaîne. Cette règle des 4 secondes vaut pour
+  les **Shorts** ; en format long, la carte vient **après l'accroche** (section 12).
 - L'accroche (`hook`) dit le paradoxe, pas le lieu.
 - **Relief (`fx.depth`)** : une carte de profondeur fait glisser le premier plan de la photo un peu plus que le fond.
   Le **premier plan l'a d'office** (1) ; ajoute `"depth": 1` aux plans de personnes, d'objets en volume, de
@@ -413,7 +416,19 @@ tourne en rond. Jamais de remplissage : une longue vidéo qui répète les même
   s'affiche ; le moteur en fait `out/chapitres.txt` (à coller dans la description) et coupe la voix en blocs à ces
   endroits. `lint` refuse les cartons `"chapitre": true` à l'écran.
 
-**Image** : une archive toutes les 5 à 10 s (80 à 150 plans pour 12 min) ; une carte dans la 1re minute qui part de
+**Ouverture à l'image (mesuré sur Béhanzin, 12/12)** : pendant que la voix dit la scène la plus forte, l'écran **montre
+cette scène** : le personnage, l'objet, le lieu de l'action, comme la miniature l'a promis. Béhanzin s'ouvrait sur
+« le roi fait mettre le feu à son propre palais » avec 0,6 s de statue puis 19 s de cartes, puis une rue d'Abomey
+d'aujourd'hui : il restait 58 % des spectateurs à 0:15 et 35 % à 0:31 (durée moyenne 1 min 14 sur 8 min 28), alors que
+ceux qui passaient la 1re minute restaient jusqu'au bout. Donc :
+- **pas de carte avant 15 s** (`lint` : `[map]`) ; elle arrive quand le récit situe le lieu (« Ce royaume s'appelle le
+  Danxomè… dans le sud de l'actuel Bénin ») ;
+- **pas de photo d'aujourd'hui** (ruines, rue, musée) pendant une scène du passé : elles servent à la fin, pour « ce
+  qu'il en reste » ;
+- **pas d'annonce** dans la 1re minute (« il faut remonter le temps », « faisons connaissance avec… », « pour comprendre
+  cette nuit… ») : on entre dans le passé par un fait ou une image (`lint` : avertissement `[annonce]`).
+
+**Image** : une archive toutes les 5 à 10 s (80 à 150 plans pour 12 min) ; une carte dans la 1re minute (après 15 s) qui part de
 l'Afrique entière, puis une carte à chaque changement de lieu ; `labels` (nom, titre, date) en bas à gauche quand
 une personne ou un lieu apparaît ; 3 à 6 extraits de journaux (section 7) ; `stamps` très rares. Pas de `hook` ni de
 sous-titres incrustés : le moteur écrit `out/<slug>.srt` pour YouTube.

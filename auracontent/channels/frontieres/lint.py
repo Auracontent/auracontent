@@ -5,7 +5,8 @@ centaines de milliers de vues (docs/frontieres.md, sections 3, 6 et 10) :
 - ouvrir sur une date fait partir les gens (« 11 novembre 1918, 10 h 45 » : 60,6 % ont continué ; le paradoxe
   « La France a fêté une victoire qui n'a jamais existé » : 72,8 %) ;
 - la première image doit se comprendre sans le son : un sujet en gros plan, pas un paysage lointain ;
-- une carte dans les 4 premières secondes : le spectateur cherche si c'est près de chez lui ;
+- une carte dans les 4 premières secondes (Short) : le spectateur cherche si c'est près de chez lui ; en format long,
+  la carte vient après l'accroche (15 s) et le 1er plan dure au moins 5 s (Béhanzin, 16/12 : 35 % restaient à 0:31) ;
 - une même archive pas plus de deux fois ;
 - titre sans « secret », sans emoji ni hashtag (YouTube : 36 % pour « Découvrez le secret… ») ;
 - un plan en relief garde un cadrage presque fixe : un fort zoom écrase le relief (Colonne Vendôme, 2/12) ;
@@ -32,8 +33,10 @@ from collections import Counter
 MONTHS = ("janvier", "février", "fevrier", "mars", "avril", "mai", "juin", "juillet", "août", "aout", "septembre",
           "octobre", "novembre", "décembre", "decembre")
 # « Le 11 novembre 1918, … », « En 1420, … », « 1789. », « Au printemps 1940, … », « Dans les années 1930, … »
+# « Abomey, novembre 1892. » : un lieu (1 à 3 mots, majuscule) suivi d'une virgule ne cache pas la date (Béhanzin, 16/12).
 DATE_OPENING = re.compile(
-    r"^\s*(?:(?:le|en|au|à|a|dans|vers|depuis|dès|des)\b[^,.:]{0,25}?)?(?:\d{1,2}(?:er)?\s+(?:" + "|".join(MONTHS)
+    r"^\s*(?:[A-ZÀ-Ý][\w'’-]*(?:\s+[\w'’-]+){0,2},\s*)?"
+    r"(?:(?:le|en|au|à|a|dans|vers|depuis|dès|des)\b[^,.:]{0,25}?)?(?:\d{1,2}(?:er)?\s+(?:" + "|".join(MONTHS)
     + r")\b|\b\d{3,4}\b|\b(?:" + "|".join(MONTHS) + r")\b)", re.IGNORECASE)
 MAP_BEFORE = 4.0          # secondes
 FIRST_SHOT_MAX_H = 0.65   # part de l'image visible au premier instant (1 = image entière)
@@ -46,6 +49,16 @@ WORDS_MIN, WORDS_MAX = 85, 115   # mots prononcés (`say` s'il existe) : 30 à 4
 LONG_WORDS_MIN, LONG_WORDS_MAX = 1100, 6000   # 8 à ~40 min : le réalisateur choisit selon la matière (section 12)
 WORDS_PER_ARCHIVE = 32                         # au plus ~32 mots de voix par archive différente (Béhanzin : 28, Blood River : 29)
 LONG_MAP_BEFORE = 60.0
+# Ouverture : le 1er plan (le sujet de la phrase 0) reste à l'écran assez longtemps pour être vu, et en format long la
+# carte vient après l'accroche. Béhanzin (12/12, long) : statue 0,6 s puis 19 s de cartes pendant « le roi fait mettre
+# le feu à son propre palais » ; il restait 58 % des spectateurs à 0:15 et 35 % à 0:31. Le Short tiré de la même
+# ouverture : 67 % ont balayé. Le spectateur doit voir ce que dit la voix (et ce que promet la miniature).
+FIRST_SHOT_MIN = 1.5          # secondes (Short : la carte reste avant 4 s)
+LONG_FIRST_SHOT_MIN = 5.0     # secondes (format long)
+LONG_MAP_AFTER = 15.0         # format long : pas de carte pendant l'accroche
+# Phrases d'annonce qui arrêtent le récit au moment où le spectateur décide de rester (format long, 1re minute).
+ANNONCES = re.compile(r"(?i)\b(?:il faut (?:d'abord )?remonter|remontons|faire connaissance avec|"
+                      r"pour comprendre (?:cette|cet|ce|ces|cela|ça|l'|la |le |les ))")
 # Deux vidéos de suite ne se ressemblent pas : chaque épisode choisit sa construction (`"structure"`) et ne reprend
 # ni celle des 2 précédents, ni la même suite de modes musicaux que le précédent.
 STRUCTURES = ("enquête", "portrait", "objet", "bataille", "trajet", "procès", "compte à rebours", "double destin",
@@ -165,6 +178,10 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> 
     map_before = LONG_MAP_BEFORE if long else MAP_BEFORE
     if shots:
         s0 = shots[0]
+        first_min = LONG_FIRST_SHOT_MIN if long else FIRST_SHOT_MIN
+        if s0.get("type", "image") != "map" and s0["t1"] - s0["t0"] < first_min:
+            err("ouverture", f"1er plan de {s0['t1'] - s0['t0']:.1f} s (minimum {first_min:g} s) : le sujet de la "
+                             "1re phrase reste à l'écran le temps qu'on le voie (Béhanzin : 0,6 s, puis une carte)")
         if s0.get("type", "image") == "image" and s0.get("keys"):
             h = float(s0["keys"][0][3])
             if h > FIRST_SHOT_MAX_H:
@@ -174,6 +191,16 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> 
         if not maps or maps[0]["t0"] > map_before:
             when = f"à {maps[0]['t0']:.1f} s" if maps else "absente"
             err("map", f"carte {when} : il faut un plan `map` qui situe le lieu avant {map_before:g} s")
+        elif long and maps[0]["t0"] < LONG_MAP_AFTER:
+            err("map", f"carte à {maps[0]['t0']:.1f} s : en format long, l'accroche montre ce que dit la voix (le "
+                       f"personnage, l'objet, la scène) ; la carte vient après {LONG_MAP_AFTER:g} s, quand le récit "
+                       "situe le lieu")
+        if long:
+            for i, ln in enumerate(lines[:15]):
+                if ANNONCES.search(ln.get("text", "")):
+                    warnings.append(f"[annonce] phrase {i} (« {ln['text'][:60]} ») : une annonce (« il faut remonter "
+                                    "le temps », « faire connaissance avec… ») arrête le récit dans la 1re minute ; "
+                                    "entre dans le passé par un fait ou une image")
         if long and any(x.get("type") == "card" and x.get("chapitre") for x in shots):
             err("chapitres", "carton de chapitre à l'écran : le format long est un récit continu ; marque les "
                              "repères YouTube sur les phrases (\"repere\": \"titre\"), sans rien afficher")

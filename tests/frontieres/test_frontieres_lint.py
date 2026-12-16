@@ -12,6 +12,8 @@ from auracontent.channels.frontieres import lint
     "Au printemps 1940, un berger trouve une grotte.",
     "Dans les années 1930, un journal disparaît.",
     "Novembre 1918 : la guerre finit.",
+    "Abomey, novembre 1892. Dans la nuit, le roi Béhanzin fait mettre le feu à son propre palais.",
+    "Saint-Louis du Sénégal, le 6 février 1842, naît un futur général.",
 ])
 def test_date_openings_are_caught(text):
     assert lint.opens_on_date(text)
@@ -129,3 +131,11 @@ def test_texte_controle_avant_la_voix():
     plan["lines"] = plan["lines"] + [{"text": "Sauf que…"}]
     assert any(e.startswith("[tic]") for e in lint.text_errors(plan, []))
     assert lint.text_errors(_plan(), []) == [] or all(not e.startswith("[tic]") for e in lint.text_errors(_plan(), []))
+
+
+def test_premier_plan_trop_court():
+    """Le sujet de la 1re phrase doit se voir : 0,6 s de statue avant la carte ne suffit pas (Béhanzin, 12/12)."""
+    shots = _shots(map_at=0.6)
+    errors, _ = lint.check(_plan(), shots)
+    assert any(e.startswith("[ouverture]") and "0.6 s" in e for e in errors)
+    assert not [e for e in lint.check(_plan(), _shots(map_at=2.5))[0] if e.startswith("[ouverture]")]

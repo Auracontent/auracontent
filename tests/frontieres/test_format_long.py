@@ -28,16 +28,16 @@ def _plan(words_per_line=10, n_lines=150, chapters=3):
 
 
 def _shots(cards=0, with_map=True):
-    shots = [{"type": "image", "image": "a", "keys": [[0, .5, .5, .6]], "t0": 0, "t1": 10}]
+    shots = [{"type": "image", "image": "a", "keys": [[0, .5, .5, .6]], "t0": 0, "t1": 20}]
     if with_map:
-        shots.append({"type": "map", "t0": 10, "t1": 20})
+        shots.append({"type": "map", "t0": 20, "t1": 28})
     shots += [{"type": "card", "chapitre": True, "t0": 30 + 10 * k, "t1": 33 + 10 * k} for k in range(cards)]
     return shots
 
 
 def test_regles_du_format_long():
     errors, _ = lint.check(_plan(), _shots(), [])
-    assert not [e for e in errors if not e.startswith(("[ressemble]", "[densite]"))]   # 1 500 mots, carte à 10 s, récit continu (densité : test_quotidien.py)
+    assert not [e for e in errors if not e.startswith(("[ressemble]", "[densite]"))]   # 1 500 mots, carte à 20 s, récit continu (densité : test_quotidien.py)
     errors, _ = lint.check(_plan(n_lines=30), _shots(cards=2, with_map=False))
     rules = {e.split("]")[0][1:] for e in errors}
     assert {"longueur", "chapitres", "map"} <= rules          # trop court, cartons de chapitre, pas de carte
@@ -154,3 +154,24 @@ def test_sous_titres_sans_mot_orphelin():
     cues = cli.subtitle_cues(TL())
     assert all(b - a >= 1.5 and len(t.split()) >= 3 for a, b, t in cues)
     assert " ".join(t for _, _, t in cues[:-1]).startswith("Abomey, novembre 1892.")
+
+
+def test_ouverture_du_format_long_montre_ce_que_dit_la_voix():
+    """Béhanzin (12/12) : statue 0,6 s puis 19 s de cartes pendant l'accroche ; 35 % des spectateurs restaient à 0:31."""
+    behanzin = [{"type": "image", "image": "shark", "keys": [[0, .5, .3, .55]], "t0": 0, "t1": 0.6},
+                {"type": "map", "t0": 0.6, "t1": 14.25}, {"type": "map", "t0": 14.25, "t1": 20}]
+    errors, _ = lint.check(_plan(), behanzin, [])
+    assert any(e.startswith("[ouverture]") and "0.6 s" in e for e in errors)
+    assert any(e.startswith("[map]") and "après 15 s" in e for e in errors)
+    errors, _ = lint.check(_plan(), _shots(), [])
+    assert not [e for e in errors if e.startswith(("[ouverture]", "[map]"))]
+
+
+def test_annonce_dans_la_premiere_minute():
+    plan = _plan()
+    plan["lines"][6] = {"text": "Pour comprendre cette nuit, il faut remonter le temps, et d'abord faire connaissance "
+                                "avec le royaume."}
+    _, warnings = lint.check(plan, _shots(), [])
+    assert any(w.startswith("[annonce]") and "phrase 6" in w for w in warnings)
+    plan["lines"][6] = {"text": "Ce royaume s'appelle le Danxomè. Les Français écriront Dahomey."}
+    assert not [w for w in lint.check(plan, _shots(), [])[1] if w.startswith("[annonce]")]
