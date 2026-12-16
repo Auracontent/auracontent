@@ -91,11 +91,11 @@ def dashed(d: ImageDraw.ImageDraw, pts, color, width: int, dash: float, gap: flo
 
 def build() -> Image.Image:
     img = Image.new("RGB", (W * S, H * S), ENCRE)
-    proj = projector(1760 * S, 720 * S, 1150 * S)
+    proj = projector(1930 * S, 720 * S, 1000 * S)
 
     # lumière chaude, très douce, derrière le continent (aucun halo visible : un simple éclaircissement de l'encre)
     yy, xx = np.mgrid[0:H, 0:W]
-    glow = np.exp(-(((xx - 1700) / 900.0) ** 2 + ((yy - 720) / 650.0) ** 2))
+    glow = np.exp(-(((xx - 1880) / 900.0) ** 2 + ((yy - 720) / 650.0) ** 2))
     base = np.array(ENCRE, float)[None, None, :] + glow[..., None] * np.array([16, 11, 6], float)[None, None, :]
     img = Image.fromarray(base.clip(0, 255).astype(np.uint8)).resize((W * S, H * S), Image.BICUBIC)
 
@@ -114,7 +114,7 @@ def build() -> Image.Image:
 
     # frontières actuelles : absentes à l'ouest, de plus en plus nettes vers l'est
     def ramp(x: float) -> float:
-        return float(np.clip((x - 1330) / (2000 - 1330), 0, 1)) * 0.85
+        return float(np.clip((x - 1560) / (2180 - 1560), 0, 1)) * 0.85
     for line in BORDERS:
         dashed(d, [proj(x, y) for x, y in line], INDIGO_CLAIR, 3 * S, 9 * S, 7 * S, ramp)
 
@@ -125,23 +125,23 @@ def build() -> Image.Image:
 
     img = Image.alpha_composite(img.convert("RGBA"), layer)
 
-    # textes (dans la zone sûre, à gauche)
+    # textes : un bloc compact, centré verticalement dans la zone sûre, avec de la marge (rien ne touche les bords)
     t = Image.new("RGBA", img.size, (0, 0, 0, 0))
     td = ImageDraw.Draw(t)
-    x0 = 600 * S
-    y = 540 * S
-    tracked(td, x0, y, "HISTOIRE DE L'AFRIQUE", mono(24 * S), PARCHEMIN + (175,), 7 * S)
-    y += 46 * S
-    ft = fraunces(104 * S)
-    for line in ("Avant les", "Frontières"):
-        td.text((x0 - 6 * S, y), line, font=ft, fill=PARCHEMIN + (255,))
-        y += 100 * S
-    y += 18 * S
-    td.rectangle([x0, y, x0 + 92 * S, y + 5 * S], fill=LATERITE + (255,))
-    y += 24 * S
-    tracked(td, x0, y, "UN ROI, UN OBJET, UN ROYAUME", archivo(38 * S), PARCHEMIN + (255,), 3 * S)
-    y += 54 * S
-    tracked(td, x0, y, "Un documentaire chaque dimanche", mono(22 * S), PARCHEMIN + (150,), 1 * S)
+    x0 = 640 * S
+    kick, ft, tag, prom = mono(20 * S), fraunces(78 * S), archivo(30 * S), mono(18 * S)
+    asc = -ft.getbbox("H", anchor="ls")[1]
+    block = 20 * S + 34 * S + asc + 26 * S + 4 * S + 24 * S + 30 * S + 22 * S + 18 * S
+    y = (SAFE[1] + SAFE[3]) / 2 * S - block / 2
+    tracked(td, x0, y, "HISTOIRE DE L'AFRIQUE", kick, PARCHEMIN + (175,), 6 * S)
+    y += 20 * S + 34 * S + asc
+    td.text((x0 - 4 * S, y), "Avant les Frontières", font=ft, fill=PARCHEMIN + (255,), anchor="ls")
+    y += 26 * S
+    td.rectangle([x0, y, x0 + 80 * S, y + 4 * S], fill=LATERITE + (255,))
+    y += 4 * S + 24 * S
+    tracked(td, x0, y, "UN ROI, UN OBJET, UN ROYAUME", tag, PARCHEMIN + (255,), 3 * S)
+    y += 30 * S + 22 * S
+    tracked(td, x0, y, "Un documentaire chaque dimanche", prom, PARCHEMIN + (150,), 1 * S)
     img = Image.alpha_composite(img, t).convert("RGB").resize((W, H), Image.LANCZOS)
 
     # grain de film fin
