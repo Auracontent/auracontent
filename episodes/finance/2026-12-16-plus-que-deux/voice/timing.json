@@ -1,0 +1,91 @@
+{
+ "duration": 42.976,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 1.303,
+   "text": "Ce « plus que deux » est parfois du bluff."
+  },
+  {
+   "t0": 1.503,
+   "t1": 4.132,
+   "text": "Une alerte rouge clignote : plus que 2 !"
+  },
+  {
+   "t0": 4.332,
+   "t1": 7.809,
+   "text": "Ton cœur s'accélère. Tu cliques, vite, avant les autres."
+  },
+  {
+   "t0": 8.008,
+   "t1": 9.922,
+   "text": "Ça s'appelle le biais de rareté."
+  },
+  {
+   "t0": 10.122,
+   "t1": 13.987,
+   "text": "En 1975, des étudiantes notent des cookies identiques."
+  },
+  {
+   "t0": 14.187,
+   "t1": 16.842,
+   "text": "Ceux du pot presque vide sont jugés plus désirables."
+  },
+  {
+   "t0": 17.042,
+   "t1": 19.117,
+   "text": "Même cookie. Seule la quantité change."
+  },
+  {
+   "t0": 19.317,
+   "t1": 21.326,
+   "text": "Ton cerveau prend le rare pour du bon."
+  },
+  {
+   "t0": 21.526,
+   "t1": 22.56,
+   "text": "Et les sites le savent."
+  },
+  {
+   "t0": 22.76,
+   "t1": 26.161,
+   "text": "En 2026, l'Europe contrôle 314 sites marchands."
+  },
+  {
+   "t0": 26.361,
+   "t1": 29.385,
+   "text": "18 % mettent la pression : stock qui fond, compte à rebours."
+  },
+  {
+   "t0": 29.585,
+   "t1": 31.372,
+   "text": "Plus de la moitié de ces cas sont trompeurs."
+  },
+  {
+   "t0": 31.572,
+   "t1": 33.738,
+   "text": "Parfois, la rareté annoncée est carrément fausse."
+  },
+  {
+   "t0": 33.938,
+   "t1": 35.637,
+   "text": "Et toi, tu ne peux pas vérifier le stock."
+  },
+  {
+   "t0": 35.837,
+   "t1": 38.06,
+   "text": "L'astuce : attends une nuit avant de cliquer."
+  },
+  {
+   "t0": 38.26,
+   "t1": 40.195,
+   "text": "Si l'envie reste demain, c'est une vraie envie."
+  },
+  {
+   "t0": 40.395,
+   "t1": 42.976,
+   "text": "La suite : pourquoi payer en plusieurs fois te fait dépenser plus."
+  }
+ ],
+ "source": "gemini"
+}

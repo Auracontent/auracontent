@@ -1,0 +1,724 @@
+{
+ "slug": "plus-que-deux",
+ "format": "vertical",
+ "theme": "blanc",
+ "sous_titres": true,
+ "suite_de": "2026-12-15-case-cochee",
+ "title": "Pourquoi « plus que 2 en stock » te fait cliquer",
+ "caption": "La rareté te paraît toujours meilleure, et parfois elle est fausse. #finance #argent #psychologie #consommation #lefricenclair",
+ "mood": "tension",
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/O25xueo0Lf4",
+   "vues": 340000,
+   "reprend": "un montant/chiffre énorme et lisible au centre de la 1re image, sous-titres gros au centre, adresse directe « tu » ; ~55 s au lieu de 90 s pour tenir la suite promise ; transcriptions indisponibles (YouTube les refuse), jugé sur titres et miniatures"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/fsikBpGbrvc",
+   "vues": 357000,
+   "reprend": "promesse chiffrée en 2 lignes de gros texte sur la 1re image (« ton premier million ») : ici « plus que 2 ! » en gros sur l'écran ; les 6 plus vus parlent de GTA 6, non transposable, on garde seulement la recette"
+  }
+ ],
+ "sources": {
+  "worchel": {
+   "name": "Worchel, Lee & Adewole (1975), « Effects of supply and demand on ratings of object value », Journal of Personality and Social Psychology 32(5), 906-914 : 200 étudiantes ; les cookies en quantité rare sont jugés plus désirables que ceux en quantité abondante",
+   "url": "https://stafforini.com/works/worchel-1975-effects-supply-demand/"
+  },
+  "commission": {
+   "name": "Commission européenne, 26 mars 2026 : sur 314 professionnels contrôlés, 18 % utilisent des techniques de pression (produit bientôt épuisé, compte à rebours) ; plus de la moitié de ces cas étaient trompeurs, par exemple quand la rareté annoncée était fausse",
+   "url": "https://commission.europa.eu/news-and-media/news/eu-check-reveals-misleading-sales-practices-online-2026-03-26_en"
+  }
+ },
+ "voice": {
+  "engine": "gemini",
+  "name": "Achird",
+  "pause": 0.2,
+  "tempo": 1.03,
+  "style": "Casual, warm, slightly mischievous French voice, like a big brother exposing a shop's sneaky trick over coffee. Natural conversational rhythm, not a radio announcer: relaxed, a smile in the voice, a bit faster on the alert and the countdown, a tiny pause before the twist, then land the numbers clearly."
+ },
+ "lines": [
+  {
+   "text": "Ce « plus que deux » est parfois du bluff."
+  },
+  {
+   "text": "Une alerte rouge clignote : plus que 2 !",
+   "say": "Une alerte rouge clignote : plus que deux !",
+   "exemple": true,
+   "direction": "Quick, a bit dramatic, like pointing at the screen."
+  },
+  {
+   "text": "Ton cœur s'accélère. Tu cliques, vite, avant les autres."
+  },
+  {
+   "text": "Ça s'appelle le biais de rareté."
+  },
+  {
+   "text": "En 1975, des étudiantes notent des cookies identiques.",
+   "say": "En mille neuf cent soixante-quinze, des étudiantes notent des cookies identiques.",
+   "source": "worchel"
+  },
+  {
+   "text": "Ceux du pot presque vide sont jugés plus désirables.",
+   "source": "worchel",
+   "direction": "Slower, amused."
+  },
+  {
+   "text": "Même cookie. Seule la quantité change."
+  },
+  {
+   "text": "Ton cerveau prend le rare pour du bon.",
+   "direction": "Slower, the twist, a hint of irony."
+  },
+  {
+   "text": "Et les sites le savent."
+  },
+  {
+   "text": "En 2026, l'Europe contrôle 314 sites marchands.",
+   "say": "En deux mille vingt-six, l'Europe contrôle trois cent quatorze sites marchands.",
+   "source": "commission"
+  },
+  {
+   "text": "18 % mettent la pression : stock qui fond, compte à rebours.",
+   "say": "Dix-huit pour cent mettent la pression : stock qui fond, compte à rebours.",
+   "source": "commission"
+  },
+  {
+   "text": "Plus de la moitié de ces cas sont trompeurs.",
+   "source": "commission",
+   "direction": "Matter-of-fact, a little dry."
+  },
+  {
+   "text": "Parfois, la rareté annoncée est carrément fausse.",
+   "source": "commission"
+  },
+  {
+   "text": "Et toi, tu ne peux pas vérifier le stock."
+  },
+  {
+   "text": "L'astuce : attends une nuit avant de cliquer."
+  },
+  {
+   "text": "Si l'envie reste demain, c'est une vraie envie."
+  },
+  {
+   "text": "La suite : pourquoi payer en plusieurs fois te fait dépenser plus."
+  }
+ ],
+ "scenes": [
+  {
+   "type": "objets",
+   "from": 0,
+   "items": [
+    {
+     "objet": "telephone",
+     "at": 0,
+     "pos": [
+      600,
+      290
+     ],
+     "taille": 380,
+     "prix": "2 !",
+     "label": "plus que 2 en stock",
+     "yeux": "choc"
+    }
+   ],
+   "fleches": {
+    "at": "w:bluff@L0",
+    "n": 3,
+    "pos": [
+     880,
+     470
+    ],
+    "hauteur": 300
+   },
+   "bonhomme": {
+    "expr": "choc",
+    "arms": "tete",
+    "taille": 0.62,
+    "reactions": [
+     {
+      "at": "w:bluff@L0",
+      "expr": "stresse",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L1",
+   "items": [
+    {
+     "objet": "telephone",
+     "at": "L1",
+     "pos": [
+      560,
+      290
+     ],
+     "taille": 340,
+     "prix": "2 !",
+     "yeux": "choc"
+    },
+    {
+     "objet": "courses",
+     "at": "w:alerte@L1",
+     "pos": [
+      860,
+      330
+     ],
+     "taille": 250,
+     "label": "stock : 2",
+     "yeux": "triste"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "vendeuse",
+     "at": "w:clignote@L1",
+     "pos": [
+      170,
+      560
+     ],
+     "expr": "malin",
+     "arms": "montre",
+     "bulle": "plus que 2 !",
+     "bulle_at": "w:plus@L1"
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L2",
+   "items": [
+    {
+     "objet": "telephone",
+     "at": "L2",
+     "pos": [
+      620,
+      300
+     ],
+     "taille": 330,
+     "prix": "vite !",
+     "yeux": "choc"
+    }
+   ],
+   "bonhomme": {
+    "expr": "stresse",
+    "arms": "tete",
+    "taille": 0.62,
+    "reactions": [
+     {
+      "at": "w:cliques@L2",
+      "expr": "choc",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L3",
+   "items": [
+    {
+     "objet": "courses",
+     "at": "w:rareté@L3",
+     "pos": [
+      650,
+      300
+     ],
+     "taille": 340,
+     "label": "rare = mieux ?",
+     "yeux": "mechant"
+    }
+   ],
+   "bonhomme": {
+    "expr": "pense",
+    "arms": "montre",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:rareté@L3",
+      "expr": "choc",
+      "arms": "tete",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L4",
+   "items": [
+    {
+     "objet": "bureau",
+     "at": "L4",
+     "pos": [
+      175,
+      470
+     ],
+     "taille": 270,
+     "devant": true
+    }
+   ],
+   "persos": [
+    {
+     "perso": "etudiant",
+     "at": "L4",
+     "pos": [
+      820,
+      560
+     ],
+     "taille": 0.5,
+     "expr": "pense",
+     "arms": "menton",
+     "bulle": "mmh, bon !",
+     "bulle_at": "w:cookies@L4"
+    }
+   ],
+   "citation": {
+    "texte": "Cookies in scarce supply were rated as more desirable than cookies in abundant supply.",
+    "surligne": "scarce supply were rated as more desirable",
+    "source": "Worchel, Lee & Adewole, JPSP, 1975",
+    "at": "w:notent@L4",
+    "surligne_at": "L5",
+    "y": 20
+   },
+   "bonhomme": {
+    "expr": "pense",
+    "arms": "bas",
+    "taille": 0.5,
+    "reactions": [
+     {
+      "at": "w:cookies@L4",
+      "expr": "content"
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L5",
+   "items": [
+    {
+     "objet": "tableau",
+     "at": "L5",
+     "pos": [
+      660,
+      280
+     ],
+     "taille": 560,
+     "texte": "pot presque vide = plus désirable",
+     "texte_at": "w:plus@L5"
+    }
+   ],
+   "bonhomme": {
+    "expr": "pense",
+    "arms": "montre",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:désirables@L5",
+      "expr": "choc",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L6",
+   "items": [
+    {
+     "objet": "billets",
+     "at": "L6",
+     "pos": [
+      480,
+      300
+     ],
+     "taille": 240,
+     "label": "même cookie",
+     "yeux": "neutre"
+    },
+    {
+     "objet": "billets",
+     "at": "w:quantité@L6",
+     "pos": [
+      830,
+      300
+     ],
+     "taille": 240,
+     "label": "même cookie",
+     "yeux": "content"
+    }
+   ],
+   "bonhomme": {
+    "expr": "malin",
+    "arms": "montre",
+    "taille": 0.55,
+    "reactions": [
+     {
+      "at": "w:quantité@L6",
+      "expr": "choc"
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L7",
+   "items": [
+    {
+     "objet": "tirelire",
+     "at": "L7",
+     "pos": [
+      640,
+      300
+     ],
+     "taille": 320,
+     "label": "rare = bon ?",
+     "yeux": "content",
+     "reactions": [
+      {
+       "at": "w:bon@L7",
+       "yeux": "mechant"
+      }
+     ]
+    }
+   ],
+   "bonhomme": {
+    "expr": "pense",
+    "arms": "menton",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:rare@L7",
+      "expr": "choc",
+      "arms": "tete"
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L8",
+   "items": [
+    {
+     "objet": "ordi",
+     "at": "L8",
+     "pos": [
+      640,
+      300
+     ],
+     "taille": 330,
+     "prix": "2 !",
+     "yeux": "mechant"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "patron",
+     "at": "w:sites@L8",
+     "pos": [
+      170,
+      560
+     ],
+     "expr": "malin",
+     "arms": "hanches",
+     "bulle": "je sais.",
+     "bulle_at": "w:savent@L8"
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L9",
+   "chiffre": "314",
+   "chiffre_at": "w:314@L9",
+   "chiffre_pos": [
+    560,
+    70
+   ],
+   "items": [
+    {
+     "objet": "ordi",
+     "at": "L9",
+     "pos": [
+      560,
+      330
+     ],
+     "taille": 300,
+     "yeux": "neutre"
+    },
+    {
+     "objet": "ordi",
+     "at": "w:sites@L9",
+     "pos": [
+      830,
+      340
+     ],
+     "taille": 240,
+     "yeux": "neutre"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "etat",
+     "at": "w:Europe@L9",
+     "pos": [
+      160,
+      560
+     ],
+     "taille": 0.55,
+     "expr": "malin",
+     "arms": "montre"
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L10",
+   "chiffre": "18 %",
+   "chiffre_at": "w:18@L10",
+   "chiffre_pos": [
+    560,
+    70
+   ],
+   "items": [
+    {
+     "objet": "ordi",
+     "at": "L10",
+     "pos": [
+      520,
+      340
+     ],
+     "taille": 290,
+     "prix": "stock : 2",
+     "yeux": "mechant"
+    },
+    {
+     "objet": "calendrier",
+     "at": "w:compte@L10",
+     "pos": [
+      850,
+      340
+     ],
+     "taille": 250,
+     "label": "00:59",
+     "yeux": "choc"
+    }
+   ],
+   "bonhomme": {
+    "expr": "stresse",
+    "arms": "tete",
+    "taille": 0.5,
+    "reactions": [
+     {
+      "at": "w:compte@L10",
+      "expr": "choc",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L11",
+   "citation": {
+    "texte": "More than half of these cases were misleading, for example, when the claim of scarcity was fake.",
+    "surligne": "More than half",
+    "source": "Commission européenne, 26 mars 2026",
+    "at": "L11",
+    "surligne_at": "w:moitié@L11",
+    "y": 20
+   },
+   "items": [
+    {
+     "objet": "bureau",
+     "at": "L11",
+     "pos": [
+      175,
+      470
+     ],
+     "taille": 270,
+     "devant": true
+    }
+   ],
+   "persos": [
+    {
+     "perso": "etat",
+     "at": "L11",
+     "pos": [
+      820,
+      560
+     ],
+     "taille": 0.5,
+     "expr": "malin",
+     "arms": "hanches"
+    }
+   ],
+   "bonhomme": {
+    "expr": "choc",
+    "arms": "tete",
+    "taille": 0.5,
+    "reactions": [
+     {
+      "at": "w:trompeurs@L11",
+      "expr": "colere",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L12",
+   "items": [
+    {
+     "objet": "courses",
+     "at": "L12",
+     "pos": [
+      640,
+      300
+     ],
+     "taille": 340,
+     "prix": "stock : 2",
+     "yeux": "mechant",
+     "reactions": [
+      {
+       "at": "w:fausse@L12",
+       "yeux": "choc"
+      }
+     ]
+    }
+   ],
+   "fleches": {
+    "at": "w:fausse@L12",
+    "n": 3,
+    "pos": [
+     900,
+     470
+    ],
+    "hauteur": 300
+   },
+   "persos": [
+    {
+     "perso": "vendeuse",
+     "at": "L12",
+     "pos": [
+      170,
+      560
+     ],
+     "expr": "malin",
+     "arms": "montre",
+     "bulle": "il en reste 400 !",
+     "bulle_at": "w:fausse@L12"
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L13",
+   "items": [
+    {
+     "objet": "telephone",
+     "at": "L13",
+     "pos": [
+      640,
+      300
+     ],
+     "taille": 330,
+     "label": "stock réel ?",
+     "yeux": "triste"
+    }
+   ],
+   "bonhomme": {
+    "expr": "pense",
+    "arms": "haut",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:vérifier@L13",
+      "expr": "stresse",
+      "arms": "tete"
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L14",
+   "items": [
+    {
+     "objet": "calendrier",
+     "at": "L14",
+     "pos": [
+      600,
+      290
+     ],
+     "taille": 320,
+     "label": "une nuit",
+     "yeux": "content"
+    }
+   ],
+   "bonhomme": {
+    "expr": "malin",
+    "arms": "montre",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:nuit@L14",
+      "expr": "fier",
+      "arms": "pouce"
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L15",
+   "items": [
+    {
+     "objet": "tirelire",
+     "at": "L15",
+     "pos": [
+      640,
+      300
+     ],
+     "taille": 320,
+     "label": "envie vraie",
+     "yeux": "content"
+    }
+   ],
+   "bonhomme": {
+    "expr": "content",
+    "arms": "piece",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:demain@L15",
+      "expr": "fier",
+      "arms": "piece"
+     }
+    ]
+   }
+  },
+  {
+   "type": "fin",
+   "from": "L16",
+   "kicker": "la suite :",
+   "next": "pourquoi payer en plusieurs fois te fait dépenser plus"
+  }
+ ]
+}
