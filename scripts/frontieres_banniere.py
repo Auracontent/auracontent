@@ -2,7 +2,7 @@
 
     uv run python scripts/frontieres_banniere.py      # -> assets/frontieres/images/avant_les_frontieres_banniere.png
 
-Idée : une petite carte de l'Afrique d'un seul tenant où les frontières actuelles (pointillé indigo) n'apparaissent
+Idée : une petite carte de l'Afrique d'un seul tenant où les frontières actuelles (pointillé clair sur l'Afrique rouge du logo) n'apparaissent
 que progressivement, d'ouest en est ; à côté, le nom en Fraunces, la devise en Archivo étroite, la promesse en IBM Plex
 Mono. Composition centrée et compacte, fond uni (16/12/2026 : la version avec une grande carte s'affichait mal dans
 l'éditeur de bannière de YouTube).
@@ -28,9 +28,7 @@ BORDERS = json.loads((ROOT / "assets" / "frontieres" / "frontieres_actuelles.jso
 
 ENCRE = (21, 17, 14)
 PARCHEMIN = (237, 227, 207)
-LATERITE = (180, 67, 42)
-INDIGO_CLAIR = (112, 131, 180)      # l'indigo de la charte (#2A3A5E), éclairci pour se lire sur l'encre
-TERRE = (33, 26, 21)
+ROUGE = (200, 38, 38)                # le rouge du logo (#C82626), gardé par le créateur le 16/12/2026
 
 W, H = 2560, 1440
 S = 2                                 # dessin à 2x puis réduction : traits nets
@@ -110,13 +108,16 @@ def build() -> Image.Image:
     layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     for part in COAST:
-        d.polygon([proj(x, y) for x, y in part], fill=TERRE + (255,))
+        d.polygon([proj(x, y) for x, y in part], fill=ROUGE + (255,))
     x_a, x_b = x_map + 0.30 * map_w, x_map + 0.85 * map_w
 
     def ramp(x: float) -> float:
         return float(np.clip((x - x_a) / (x_b - x_a), 0, 1)) * 0.9
+    img = Image.alpha_composite(img, layer)
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))         # traits sur un calque à part : un tiret presque
+    d = ImageDraw.Draw(layer)                                    # transparent ne perce pas le rouge
     for line in BORDERS:
-        dashed(d, [proj(x, y) for x, y in line], INDIGO_CLAIR, 2 * S, 5 * S, 4 * S, ramp)
+        dashed(d, [proj(x, y) for x, y in line], PARCHEMIN, 2 * S, 5 * S, 4 * S, ramp)
     for part in COAST:
         pts = [proj(x, y) for x, y in part]
         d.line(pts + pts[:1], fill=PARCHEMIN + (210,), width=2 * S, joint="curve")
@@ -133,7 +134,7 @@ def build() -> Image.Image:
     y += 20 * S + 34 * S + asc
     td.text((x0 - 4 * S, y), "Avant les Frontières", font=title, fill=PARCHEMIN + (255,), anchor="ls")
     y += 26 * S
-    td.rectangle([x0, y, x0 + 80 * S, y + 4 * S], fill=LATERITE + (255,))
+    td.rectangle([x0, y, x0 + 80 * S, y + 4 * S], fill=ROUGE + (255,))
     y += 4 * S + 24 * S
     tracked(td, x0, y, "UN ROI, UN OBJET, UN ROYAUME", tag, PARCHEMIN + (255,), 3 * S)
     y += 30 * S + 22 * S

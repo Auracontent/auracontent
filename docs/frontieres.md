@@ -84,8 +84,10 @@ lancé la chaîne).
   - **Miniatures** : deux variantes en 1280 x 720 par épisode (pour « Tester et comparer »), avec leurs fiches,
     les crédits pour la description et, si possible, une version modifiable dans Canva.
 - **Charte** (validée le 16/12/2026) : encre #15110E, parchemin #EDE3CF, latérite #B4432A (un seul élément par
-  image), bronze #C6953F (discret : repères de sources et détails du logo), indigo #2A3A5E (le présent : frontières
-  actuelles) ; Fraunces (logo, titres), Archivo étroite (mots des miniatures, noms à l'écran), IBM Plex Mono
+  image), bronze #C6953F (discret : repères de sources), indigo #2A3A5E (le présent : frontières
+  actuelles) ; **logo, photo de profil et filigrane : les originaux gardés** (choix du créateur, 16/12/2026 : disque
+  rouge, Afrique blanche, « AVANT LES / FRONTIÈRES » en Archivo, l'Afrique dans le O ; `scripts/frontieres_identite.py`) ;
+  Fraunces (titres, bannière), Archivo étroite (mots des miniatures, noms à l'écran), IBM Plex Mono
   (étiquettes de sources, « RECONSTITUTION ») ; les documents gardent leurs couleurs d'origine, les photos actuelles
   sont réglées image par image ; un seul motif graphique, le trait de frontière en pointillé. Miniatures : sujet
   dominant à droite et texte à gauche comme base, mais la mise en page s'adapte au sujet (portrait, objet, carte,
