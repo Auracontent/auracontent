@@ -1,0 +1,488 @@
+{
+ "slug": "henri-vi-sacre-paris",
+ "title": "Notre-Dame a sacré un roi de France anglais de dix ans",
+ "caption": "Il y a 595 ans jour pour jour, le 16 décembre 1431, un enfant anglais était sacré roi de France à Notre-Dame, sept mois après la mort de Jeanne d'Arc. Tu connaissais cette histoire ? #histoire #notredame #jeannedarc",
+ "anniversaire": "12-16",
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/smgotFzYxZE",
+   "vues": 1300000,
+   "reprend": "accroche en paradoxe chiffré lisible sans le son (« 6 pays à la fois » -> « enfant de dix ans, sacré roi de France »), un seul gros mot sur l'image"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/lxiKl8xDsmE",
+   "vues": 450000,
+   "reprend": "sujet national connu de tous (Notre-Dame, Jeanne d'Arc), une seule idée, ~35 s serrées"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/nL7nsVfIzlY",
+   "vues": 626000,
+   "reprend": "la carte de France tôt, chiffres dits et montrés, rythme serré ; fin qui boucle sur la 1re image"
+  }
+ ],
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Henri_VI_(roi_d%27Angleterre)",
+  "https://en.wikipedia.org/wiki/Henry_VI_of_England",
+  "https://en.wikipedia.org/wiki/Dual_monarchy_of_England_and_France",
+  "https://fr.wikipedia.org/wiki/Sacre_des_rois_de_France",
+  "https://fr.wikipedia.org/wiki/Jeanne_d%27Arc",
+  "https://en.wikipedia.org/wiki/Siege_of_Paris_(1435%E2%80%931436)",
+  "https://www.historytoday.com/archive/coronations-henry-vi"
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, calm and incredulous, unfolding a political trick. Level through the dates, gravity on Joan's death, a held silence before 'Moins de sept mois', dry and final on the last line.",
+  "tempo": 1.0,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Un enfant anglais de dix ans est sacré roi de France.",
+   "pause": 0.45
+  },
+  {
+   "text": "Pourquoi à Paris, et pas à Reims ?",
+   "pause": 0.35
+  },
+  {
+   "text": "Le 16 décembre 1431, il entre à Notre-Dame.",
+   "pause": 0.3
+  },
+  {
+   "text": "Son grand-père Charles VI a déshérité son propre fils.",
+   "say": "Son grand-père Charles Six a déshérité son propre fils.",
+   "pause": 0.3
+  },
+  {
+   "text": "Charles VII, lui, est sacré à Reims, Jeanne d'Arc à ses côtés.",
+   "say": "Charles Sept, lui, est sacré à Reims, Jeanne d'Arc à ses côtés.",
+   "pause": 0.3
+  },
+  {
+   "text": "Jeanne brûle à Rouen le 30 mai 1431.",
+   "pause": 0.8,
+   "direction": "Lower and slower, grave."
+  },
+  {
+   "text": "Moins de sept mois plus tard, l'Angleterre sacre le sien.",
+   "pause": 0.6
+  },
+  {
+   "text": "Un cardinal anglais pose la couronne, pas l'évêque de Paris.",
+   "pause": 0.3
+  },
+  {
+   "text": "Bedford veut annuler la victoire de Jeanne d'Arc.",
+   "pause": 0.4
+  },
+  {
+   "text": "En 1436, Paris ouvre ses portes à Charles VII.",
+   "say": "En 1436, Paris ouvre ses portes à Charles Sept.",
+   "pause": 0.4
+  },
+  {
+   "text": "Le petit roi de Notre-Dame ne reverra jamais la France.",
+   "pause": 0.3,
+   "direction": "Flat, final."
+  }
+ ],
+ "keywords": [
+  "enfant",
+  "anglais",
+  "roi",
+  "france",
+  "paris",
+  "reims",
+  "notre-dame",
+  "trompettes",
+  "déshérité",
+  "charles",
+  "jeanne",
+  "rouen",
+  "sept",
+  "mois",
+  "cardinal",
+  "évêque",
+  "bedford",
+  "victoire",
+  "avril",
+  "portes",
+  "jamais"
+ ],
+ "hook": [
+  "UN ENFANT ANGLAIS",
+  "SACRÉ ROI DE FRANCE",
+  "À PARIS, PAS À REIMS"
+ ],
+ "header": "HENRI VI SACRÉ À PARIS · 1431",
+ "end_title": "LE SACRE DE HENRI VI",
+ "grade": "clair",
+ "images": {
+  "coro": "File:Coronation Henry VI Wavrin Anciennes Chroniques d'Angleterre Vol 5.jpeg",
+  "henri": "File:Portrait of Henry VI, Leathersellers' Hall.jpg",
+  "troyes": "File:Isabeau of Bavaria and Charles VI at the Treaty of Troyes.jpg",
+  "reims": "File:BNF NAF 4811, folio 55 verso - couronnement de Charles VII.jpg",
+  "jeanne": "File:Jeanne d'Arc + 1431.jpg",
+  "beaufort": "File:Cardinal henry beaufort.jpg",
+  "bedford": "File:Duke of Bedford.JPG",
+  "charles": "File:Jean Fouquet, Portrait de Charles VII, musée du Louvre, INV. 9106.jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L0.end",
+   "image": "coro",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.22,
+     0.5
+    ],
+    [
+     1,
+     0.45,
+     0.2,
+     0.4
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -5.5,
+    9.8,
+    41.0,
+    51.3
+   ],
+   "from": "L0.end",
+   "to": "L2",
+   "names": [
+    {
+     "text": "FRANCE",
+     "lon": 2.5,
+     "lat": 46.0,
+     "size": 64
+    }
+   ],
+   "cam": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.51,
+     0.24,
+     0.5
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 2.35,
+     "lat": 48.86,
+     "label": "PARIS",
+     "at": "w:Paris@L1"
+    }
+   ]
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "henri",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.85
+    ],
+    [
+     1,
+     0.45,
+     0.4,
+     0.6
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "troyes",
+   "keys": [
+    [
+     0,
+     0.3,
+     0.5,
+     0.85
+    ],
+    [
+     1,
+     0.88,
+     0.5,
+     0.7
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "reims",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.48,
+     0.38,
+     0.6
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "jeanne",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.35,
+     0.75
+    ]
+   ],
+   "fx": {
+    "gray": 1,
+    "depth": 0
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "henri",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.7,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.6
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "beaufort",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.33,
+     0.7
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "bedford",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.45,
+     0.35,
+     0.75
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "charles",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.3,
+     0.6
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L10",
+   "to": "fin",
+   "image": "coro",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.9
+    ],
+    [
+     1,
+     0.45,
+     0.22,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  }
+ ],
+ "stamps": [
+  {
+   "text": "7 MOIS",
+   "at": "w:sept@L6",
+   "until": "L6.end",
+   "size": 120,
+   "y": 1150
+  },
+  {
+   "text": "PAS L'ÉVÊQUE",
+   "at": "w:évêque@L7",
+   "until": "L7.end",
+   "size": 100,
+   "y": 1150
+  }
+ ],
+ "labels": [
+  {
+   "text": "HENRI VI D'ANGLETERRE",
+   "from": "L2+0.3",
+   "to": "L3-0.1"
+  },
+  {
+   "text": "CHARLES VII · REIMS",
+   "from": "L4+0.3",
+   "to": "L5-0.1"
+  },
+  {
+   "text": "JEANNE D'ARC · 30 MAI 1431",
+   "from": "L5+0.3",
+   "to": "L6-0.1"
+  },
+  {
+   "text": "LE CARDINAL BEAUFORT",
+   "from": "L7+0.3",
+   "to": "L8-0.1"
+  },
+  {
+   "text": "LE RÉGENT BEDFORD",
+   "from": "L8+0.3",
+   "to": "L9-0.1"
+  },
+  {
+   "text": "CHARLES VII",
+   "from": "L9+0.3",
+   "to": "L10-0.1"
+  }
+ ],
+ "flash": [
+  "L6"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L6",
+    "Am",
+    4.5
+   ],
+   [
+    "L6",
+    "fin",
+    "Dm",
+    3.8
+   ]
+  ],
+  "pulse": [
+   [
+    "L2",
+    "L6",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L3",
+    "L6"
+   ]
+  ],
+  "drone": [
+   [
+    "L6",
+    "L7+1"
+   ]
+  ],
+  "hits": [
+   [
+    "L6-0.03",
+    0.9
+   ],
+   [
+    "L10+0.02",
+    0.8
+   ]
+  ]
+ }
+}
