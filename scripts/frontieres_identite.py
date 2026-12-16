@@ -9,8 +9,7 @@ Style : à plat, comme une identité de studio (aucun dégradé, aucun halo), fa
 - noir et blanc + une seule couleur, le rouge (rien du jaune de « C'est arrivé ici ») : noir #111111, blanc, rouge
   #C82626. Contour de l'Afrique : assets/frontieres/afrique.json (Natural Earth 1:50m, domaine public, simplifié).
 - fichiers : avant_les_frontieres_logo.png (fond sombre, transparent), avant_les_frontieres_logo_clair.png (fond
-  clair), avant_les_frontieres_avatar.png (800, le médaillon), avant_les_frontieres_banniere.png (2560 x 1440, zone
-  sûre 1546 x 423 au centre ; « Votre Griot présente », logo en bloc avec l'Afrique rouge), avant_les_frontieres_watermark.png (filigrane des vidéos, contour sombre).
+  clair), avant_les_frontieres_avatar.png (800, le médaillon), (la bannière : scripts/frontieres_banniere.py), avant_les_frontieres_watermark.png (filigrane des vidéos, contour sombre).
 """
 from __future__ import annotations
 
@@ -198,7 +197,7 @@ def main() -> None:
     wordmark(2).save(OUT / f"{NAME}_logo.png")
     wordmark(2, ink=BLACK).save(OUT / f"{NAME}_logo_clair.png")
     avatar().save(OUT / f"{NAME}_avatar.png")
-    banner().save(OUT / f"{NAME}_banniere.png")
+    # la bannière a son propre script depuis la charte du 16/12/2026 : scripts/frontieres_banniere.py
     wordmark(0.7, outline=True).save(OUT / f"{NAME}_watermark.png")
     print("\n".join(f"{p.relative_to(ROOT)}  {Image.open(p).size}" for p in sorted(OUT.iterdir())))
 
