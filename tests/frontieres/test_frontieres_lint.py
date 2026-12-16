@@ -134,7 +134,7 @@ def test_texte_controle_avant_la_voix():
 
 
 def test_premier_plan_trop_court():
-    """Le sujet de la 1re phrase doit se voir : 0,6 s de statue avant la carte ne suffit pas (Béhanzin, 12/12)."""
+    """Le sujet de la 1re phrase doit se voir : 0,6 s avant la carte ne suffit pas."""
     shots = _shots(map_at=0.6)
     errors, _ = lint.check(_plan(), shots)
     assert any(e.startswith("[ouverture]") and "0.6 s" in e for e in errors)

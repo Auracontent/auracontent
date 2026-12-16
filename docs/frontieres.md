@@ -303,8 +303,8 @@ Règles :
 - Un plan par phrase en général, deux pour une phrase longue. Jamais plus de 4 s d'image sans mouvement.
 - **On comprend le sujet sans le son, en moins d'une seconde.** Plan 0 : **l'objet ou le visage lui-même** (la statue
   du roi-requin a ouvert l'essai Abomey), qui remplit **au moins la moitié de l'écran** (`h` ≤ 0,6 sur le sujet) et
-  **bouge dès la première image**, et **reste à l'écran au moins 1,5 s** (Short) ou **5 s** (format long) : `lint`
-  refuse un 1er plan plus court (`[ouverture]` ; Béhanzin, 12/12 : la statue n'est restée que 0,6 s avant la carte).
+  **bouge dès la première image**, et **reste à l'écran au moins 1,5 s** (Short) ou **4 s** (format long) : `lint`
+  refuse un 1er plan plus court (`[ouverture]`).
   Jamais un paysage large ou une façade inconnue en ouverture.
 - **La carte** : dans les 4 premières secondes, un plan `map` qui **part de l'Afrique entière et zoome sur le pays
   d'aujourd'hui**, avec un `pin` sur la ville et, dans `names`, le pays, les voisins et la mer ou le fleuve : une carte
@@ -485,7 +485,7 @@ tourne en rond. Jamais de remplissage : une longue vidéo qui répète les même
 
 **Ouverture à l'image (mesuré sur Béhanzin, 12/12)** : pendant que la voix dit la scène la plus forte, l'écran **montre
 cette scène** : le personnage, l'objet, le lieu de l'action, comme la miniature l'a promis. Béhanzin s'ouvrait sur
-« le roi fait mettre le feu à son propre palais » avec 0,6 s de statue puis 19 s de cartes, puis une rue d'Abomey
+« le roi fait mettre le feu à son propre palais » avec 5 s de statue puis 15 s de cartes, puis une rue d'Abomey
 d'aujourd'hui : il restait 58 % des spectateurs à 0:15 et 35 % à 0:31 (durée moyenne 1 min 14 sur 8 min 28), alors que
 ceux qui passaient la 1re minute restaient jusqu'au bout. Donc :
 - **pas de carte avant 15 s** (`lint` : `[map]`) ; elle arrive quand le récit situe le lieu (« Ce royaume s'appelle le
