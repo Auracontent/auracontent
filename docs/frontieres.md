@@ -87,7 +87,7 @@ lancé la chaîne).
   image), bronze #C6953F (discret : repères de sources), indigo #2A3A5E (le présent : frontières
   actuelles) ; **logo, photo de profil et filigrane : les originaux gardés** (choix du créateur, 16/12/2026 : disque
   rouge, Afrique blanche, « AVANT LES / FRONTIÈRES » en Archivo, l'Afrique dans le O ; `scripts/frontieres_identite.py`) ;
-  Fraunces (titres, bannière), Archivo étroite (mots des miniatures, noms à l'écran), IBM Plex Mono
+  Fraunces (titres des miniatures ; la bannière reprend le logo d’origine et Montserrat), Archivo étroite (mots des miniatures, noms à l'écran), IBM Plex Mono
   (étiquettes de sources, « RECONSTITUTION ») ; les documents gardent leurs couleurs d'origine, les photos actuelles
   sont réglées image par image ; un seul motif graphique, le trait de frontière en pointillé. Miniatures : sujet
   dominant à droite et texte à gauche comme base, mais la mise en page s'adapte au sujet (portrait, objet, carte,
