@@ -1,0 +1,101 @@
+{
+ "duration": 45.524,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 2.692,
+   "text": "Payer en plusieurs fois te fait dépenser plus."
+  },
+  {
+   "t0": 2.892,
+   "t1": 4.758,
+   "text": "Imagine un téléphone à 600 €."
+  },
+  {
+   "t0": 4.958,
+   "t1": 6.276,
+   "text": "Trop cher. Tu hésites."
+  },
+  {
+   "t0": 6.476,
+   "t1": 9.214,
+   "text": "Puis le site affiche : 4 fois 150 €."
+  },
+  {
+   "t0": 9.414,
+   "t1": 10.921,
+   "text": "Soudain, ça passe tout seul."
+  },
+  {
+   "t0": 11.121,
+   "t1": 12.668,
+   "text": "Pourtant, le prix n'a pas bougé."
+  },
+  {
+   "t0": 12.868,
+   "t1": 16.131,
+   "text": "Ton cerveau ne voit plus 600 €. Il voit 150 €."
+  },
+  {
+   "t0": 16.331,
+   "t1": 19.354,
+   "text": "Le problème, ce n'est pas le prix. C'est la douleur de payer."
+  },
+  {
+   "t0": 19.554,
+   "t1": 22.606,
+   "text": "Au MIT, des étudiants enchérissent pour des places de basket."
+  },
+  {
+   "t0": 22.806,
+   "t1": 25.041,
+   "text": "Moitié paient en espèces, moitié par carte."
+  },
+  {
+   "t0": 25.241,
+   "t1": 27.554,
+   "text": "Ceux de la carte enchérissent plus de deux fois plus."
+  },
+  {
+   "t0": 27.754,
+   "t1": 29.521,
+   "text": "Moins de douleur, plus de dépense."
+  },
+  {
+   "t0": 29.721,
+   "t1": 32.409,
+   "text": "Un grand distributeur américain ajoute le paiement fractionné."
+  },
+  {
+   "t0": 32.609,
+   "t1": 34.57,
+   "text": "Les paniers grossissent d'environ 10 %."
+  },
+  {
+   "t0": 34.77,
+   "t1": 36.263,
+   "text": "Surtout chez ceux qui achetaient peu."
+  },
+  {
+   "t0": 36.463,
+   "t1": 39.071,
+   "text": "L'astuce : calcule le prix total, pas la part."
+  },
+  {
+   "t0": 39.271,
+   "t1": 40.952,
+   "text": "Demande-toi : je le paierais d'un coup ?"
+  },
+  {
+   "t0": 41.152,
+   "t1": 42.715,
+   "text": "Si la réponse est non, c'est non."
+  },
+  {
+   "t0": 42.915,
+   "t1": 45.524,
+   "text": "La suite : pourquoi tu restes chez la même banque par habitude."
+  }
+ ],
+ "source": "gemini"
+}
