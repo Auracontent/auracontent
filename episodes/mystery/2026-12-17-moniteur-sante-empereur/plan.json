@@ -1,0 +1,478 @@
+{
+ "slug": "moniteur-sante-empereur",
+ "title": "Napoléon a avoué sa défaite de Russie en jurant qu'il allait bien",
+ "caption": "Il y a 214 ans, le Moniteur publiait le 29e bulletin de la Grande Armée : un aveu de désastre qui se terminait sur la santé de l'Empereur. Le soir du 18 décembre 1812, Napoléon rentrait aux Tuileries, un palais qui n'existe plus. Tu connaissais cette histoire ? #histoire #napoleon #napoleonicietla",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Retraite_de_Russie",
+  "https://fr.wikipedia.org/wiki/Palais_des_Tuileries",
+  "https://fr.wikipedia.org/wiki/Claude_Fran%C3%A7ois_de_Malet",
+  "https://www.napoleon.org/histoire-des-2-empires/articles/29e-bulletin-de-la-grande-armee-molodetchna-3-decembre-1812/",
+  "https://www.napoleon.org/magazine/livres/napoleon-selon-caulaincourt-le-retour-de-russie/",
+  "https://revolution.chnm.org/d/526"
+ ],
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/smgotFzYxZE",
+   "vues": 1400000,
+   "reprend": "paradoxe chiffré lisible sans le son sur Napoléon, un seul gros mot sur l'image, ~35 s au lieu de 60 s"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/nL7nsVfIzlY",
+   "vues": 627000,
+   "reprend": "carte de France tôt, rythme serré, fin qui boucle sur la 1re image"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/lxiKl8xDsmE",
+   "vues": 450000,
+   "reprend": "une seule idée nationale connue de tous, durée courte"
+  }
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, dry and incredulous, reading an official lie. Slow and cold on the quoted last line of the bulletin, a long held silence after it, then quiet irony on the final sentence.",
+  "tempo": 1.0,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Le Moniteur avoue le désastre de Russie, puis jure que l'Empereur va très bien.",
+   "pause": 0.4
+  },
+  {
+   "text": "Pourquoi finir un aveu de défaite sur sa santé ?",
+   "pause": 0.4
+  },
+  {
+   "text": "Le 17 décembre 1812, Paris lit le 29e bulletin de la Grande Armée.",
+   "pause": 0.35
+  },
+  {
+   "text": "Il y admet des pertes, chose rare.",
+   "pause": 0.4
+  },
+  {
+   "text": "Dernière ligne : « La santé de Sa Majesté n'a jamais été meilleure. »",
+   "pause": 0.8,
+   "direction": "Slow, flat, as if reading an official statement."
+  },
+  {
+   "text": "Il a quitté l'armée le 5 décembre, en la laissant à Murat.",
+   "pause": 0.35
+  },
+  {
+   "text": "Il rentre en traîneau et arrive aux Tuileries le 18 décembre.",
+   "pause": 0.7
+  },
+  {
+   "text": "Le palais brûlera en 1871. Ses ruines seront rasées.",
+   "pause": 0.8
+  },
+  {
+   "text": "En octobre, le général Malet avait fait annoncer sa mort à Paris.",
+   "pause": 0.6
+  },
+  {
+   "text": "Le Moniteur peut tout avouer, sauf une chose : l'Empereur va très bien.",
+   "pause": 0.3,
+   "direction": "Quiet, ironic, final."
+  }
+ ],
+ "keywords": [
+  "moniteur",
+  "désastre",
+  "russie",
+  "empereur",
+  "bien",
+  "santé",
+  "bulletin",
+  "murat",
+  "tuileries",
+  "malet",
+  "octobre",
+  "brûlera",
+  "rasées",
+  "traîneau",
+  "jamais",
+  "meilleure"
+ ],
+ "hook": [
+  "UN AVEU DE DÉFAITE",
+  "QUI FINIT SUR",
+  "LA SANTÉ DE L'EMPEREUR"
+ ],
+ "header": "NAPOLÉON EST PASSÉ PAR LÀ · 1812",
+ "end_title": "LE 29e BULLETIN",
+ "images": {
+  "david": "File:Jacques-Louis David - The Emperor Napoleon in His Study at the Tuileries - Google Art Project 2.jpg",
+  "retreat": "File:Napoleons retreat from Moscow by Adolph Northen.jpg",
+  "minard": "File:Minard.png",
+  "charlet": "File:Nicolas Charlet Campagne de Russie Napoléon Bonaparte.jpg",
+  "ruines": "File:Jardin des Tuileries. Ruines du palais incendié en 1871. G.11602.jpg",
+  "ruines2": "File:Vue des Tuileries après l'incendie de 1871, PH82861.jpg"
+ },
+ "anniversaire": "12-18",
+ "grade": "clair",
+ "shots": [
+  {
+   "from": 0,
+   "to": "L0@0.55",
+   "image": "david",
+   "keys": [
+    [
+     0,
+     0.47,
+     0.2,
+     0.5
+    ],
+    [
+     1,
+     0.47,
+     0.17,
+     0.4
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -5.5,
+    9.8,
+    41.0,
+    51.3
+   ],
+   "from": "L0@0.55",
+   "to": "L3",
+   "names": [
+    {
+     "text": "FRANCE",
+     "lon": 2.5,
+     "lat": 46.0,
+     "size": 64
+    }
+   ],
+   "cam": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.51,
+     0.24,
+     0.5
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 2.35,
+     "lat": 48.86,
+     "label": "PARIS",
+     "at": "L1"
+    }
+   ]
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "minard",
+   "keys": [
+    [
+     0,
+     0.85,
+     0.2,
+     0.5
+    ],
+    [
+     1,
+     0.4,
+     0.6,
+     0.45
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "charlet",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.55,
+     0.6
+    ],
+    [
+     1,
+     0.45,
+     0.58,
+     0.5
+    ]
+   ],
+   "fx": {
+    "dark": 0.2,
+    "depth": 0
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "minard",
+   "keys": [
+    [
+     0,
+     0.3,
+     0.6,
+     0.5
+    ],
+    [
+     1,
+     0.27,
+     0.6,
+     0.38
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -4,
+    34,
+    35,
+    63
+   ],
+   "from": "L6",
+   "to": "L7",
+   "names": [
+    {
+     "text": "POLOGNE",
+     "lon": 20,
+     "lat": 52.3,
+     "size": 44
+    },
+    {
+     "text": "ALLEMAGNE",
+     "lon": 10,
+     "lat": 51.0,
+     "size": 44
+    },
+    {
+     "text": "FRANCE",
+     "lon": 2.5,
+     "lat": 46.5,
+     "size": 44
+    }
+   ],
+   "cam": [
+    [
+     0,
+     0.5,
+     0.42,
+     1.4
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 26.4,
+     "lat": 54.5,
+     "label": "SMORGONI",
+     "at": "L6"
+    },
+    {
+     "lon": 2.35,
+     "lat": 48.86,
+     "label": "TUILERIES",
+     "at": "w:Tuileries@L6"
+    }
+   ],
+   "route": {
+    "from": [
+     26.4,
+     54.5
+    ],
+    "to": [
+     2.35,
+     48.86
+    ],
+    "at": "L6",
+    "until": "L6.end"
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L7@0.5",
+   "image": "ruines2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.52,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.48,
+     0.45
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L7@0.5",
+   "to": "L8",
+   "image": "ruines",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.36,
+     0.42
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "retreat",
+   "keys": [
+    [
+     0,
+     0.54,
+     0.45,
+     0.9
+    ],
+    [
+     1,
+     0.54,
+     0.42,
+     0.86
+    ]
+   ],
+   "fx": {
+    "gray": 1,
+    "depth": 1
+   }
+  },
+  {
+   "from": "L9",
+   "to": "fin",
+   "image": "david",
+   "keys": [
+    [
+     0,
+     0.47,
+     0.2,
+     0.45
+    ],
+    [
+     1,
+     0.47,
+     0.17,
+     0.38
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  }
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L7",
+    "Am",
+    4.5
+   ],
+   [
+    "L7",
+    "fin",
+    "Dm",
+    3.8
+   ]
+  ],
+  "pulse": [
+   [
+    "L2",
+    "L7",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L4",
+    "L7"
+   ]
+  ],
+  "drone": [
+   [
+    "L7",
+    "L8+1"
+   ]
+  ],
+  "hits": [
+   [
+    "L4.end",
+    0.6
+   ],
+   [
+    "L7-0.03",
+    0.9
+   ]
+  ]
+ },
+ "stamps": [
+  {
+   "text": "BRÛLÉ EN 1871",
+   "at": "w:brûlera@L7",
+   "until": "L7.end",
+   "size": 100,
+   "y": 1150
+  }
+ ],
+ "labels": [
+  {
+   "text": "29e BULLETIN · 3 DÉC. 1812",
+   "from": "L2",
+   "to": "L3-0.2"
+  },
+  {
+   "text": "SMORGONI · 5 DÉCEMBRE 1812",
+   "from": "L5+0.2",
+   "to": "L6-0.2"
+  },
+  {
+   "text": "PALAIS DES TUILERIES · 1871",
+   "from": "L7+0.3",
+   "to": "L8-0.2"
+  },
+  {
+   "text": "OCTOBRE 1812 · COUP DE MALET",
+   "from": "L8+0.3",
+   "to": "L9-0.2"
+  }
+ ],
+ "flash": [
+  "L7"
+ ]
+}

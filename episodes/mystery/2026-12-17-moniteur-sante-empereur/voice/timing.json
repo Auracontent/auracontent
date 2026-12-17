@@ -1,0 +1,55 @@
+{
+ "duration": 42.34,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 5.11,
+   "text": "Le Moniteur avoue le désastre de Russie, puis jure que l'Empereur va très bien."
+  },
+  {
+   "t0": 5.51,
+   "t1": 8.07,
+   "text": "Pourquoi finir un aveu de défaite sur sa santé ?"
+  },
+  {
+   "t0": 8.47,
+   "t1": 13.44,
+   "text": "Le 17 décembre 1812, Paris lit le 29e bulletin de la Grande Armée."
+  },
+  {
+   "t0": 13.79,
+   "t1": 15.77,
+   "text": "Il y admet des pertes, chose rare."
+  },
+  {
+   "t0": 16.17,
+   "t1": 20.7,
+   "text": "Dernière ligne : « La santé de Sa Majesté n'a jamais été meilleure. »"
+  },
+  {
+   "t0": 21.5,
+   "t1": 24.55,
+   "text": "Il a quitté l'armée le 5 décembre, en la laissant à Murat."
+  },
+  {
+   "t0": 24.9,
+   "t1": 28.07,
+   "text": "Il rentre en traîneau et arrive aux Tuileries le 18 décembre."
+  },
+  {
+   "t0": 28.77,
+   "t1": 32.51,
+   "text": "Le palais brûlera en 1871. Ses ruines seront rasées."
+  },
+  {
+   "t0": 33.31,
+   "t1": 36.7,
+   "text": "En octobre, le général Malet avait fait annoncer sa mort à Paris."
+  },
+  {
+   "t0": 37.3,
+   "t1": 42.34,
+   "text": "Le Moniteur peut tout avouer, sauf une chose : l'Empereur va très bien."
+  }
+ ]
+}
