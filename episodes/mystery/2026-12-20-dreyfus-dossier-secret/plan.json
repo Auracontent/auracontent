@@ -1,0 +1,433 @@
+{
+ "slug": "dreyfus-dossier-secret",
+ "title": "Dreyfus a été condamné sur un dossier que son avocat n'a jamais vu",
+ "caption": "Le 22 décembre 1894, sept officiers condamnent Alfred Dreyfus à l'unanimité, rue du Cherche-Midi, à Paris. Dans le délibéré, une enveloppe scellée circule : la défense ne la verra jamais. Tu connaissais ce détail de l'affaire ? #histoire #dreyfus #affairedreyfus",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Affaire_Dreyfus",
+  "https://fr.wikipedia.org/wiki/Alfred_Dreyfus",
+  "https://en.wikipedia.org/wiki/Dreyfus_affair",
+  "https://famous-trials.com/dreyfus/2612-the-secret-file",
+  "https://www.justice.gouv.fr/actualites/actualite/laffaire-dreyfus"
+ ],
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/FefwaijUFtM",
+   "vues": 723000,
+   "reprend": "affaire française à scandale d'État (Thiaroye), accroche-paradoxe sur l'injustice de l'armée, 3 mots forts sur archive noir et blanc en 1re image, date et lieu après l'accroche"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/smgotFzYxZE",
+   "vues": 1600000,
+   "reprend": "un chiffre/paradoxe lisible sans le son sur un nom que tout le monde connaît, un seul gros mot sur l'image, durée courte (~38 s au lieu de 60 s)"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/XEUsXKWR0cA",
+   "vues": 3100000,
+   "reprend": "21 s, la carte d'Europe sous le portrait : sujet compris sans le son, carte en arrière-plan"
+  }
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, cold and controlled, outraged but never raising his voice. Slow and flat on the sealed envelope, a long held silence before the verdict, then dry, quiet finality on the last sentence.",
+  "tempo": 1.0,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Un capitaine est condamné sur des preuves que son avocat n'a jamais vues.",
+   "pause": 0.4
+  },
+  {
+   "text": "Que contenait le dossier qu'on a caché à la défense ?",
+   "pause": 0.4
+  },
+  {
+   "text": "Le 22 décembre 1894, rue du Cherche-Midi, sept officiers rendent leur verdict.",
+   "pause": 0.35
+  },
+  {
+   "text": "Preuve publique : un bordereau dont l'écriture ressemble à celle d'Alfred Dreyfus.",
+   "pause": 0.4
+  },
+  {
+   "text": "Au début du délibéré, le président reçoit en secret une enveloppe scellée.",
+   "pause": 0.5,
+   "direction": "Slower, lower, almost a whisper."
+  },
+  {
+   "text": "Dedans, un dossier que ni l'accusé ni la défense ne verront.",
+   "pause": 0.9
+  },
+  {
+   "text": "Verdict : coupable, à l'unanimité des sept juges.",
+   "pause": 0.8,
+   "direction": "Flat, final."
+  },
+  {
+   "text": "Le 5 janvier 1895, on brise son sabre dans la cour de l'École militaire.",
+   "pause": 0.5
+  },
+  {
+   "text": "La Cour de cassation l'innocentera le 12 juillet 1906.",
+   "pause": 0.7
+  },
+  {
+   "text": "Le dossier que son avocat n'a jamais vu ne prouvait rien.",
+   "pause": 0.3,
+   "direction": "Quiet, dry, final."
+  }
+ ],
+ "keywords": [
+  "capitaine",
+  "preuves",
+  "avocat",
+  "jamais",
+  "dossier",
+  "caché",
+  "défense",
+  "bordereau",
+  "dreyfus",
+  "secret",
+  "enveloppe",
+  "scellée",
+  "unanimité",
+  "coupable",
+  "sabre",
+  "innocentera",
+  "rien"
+ ],
+ "hook": [
+  "UN CAPITAINE CONDAMNÉ",
+  "SUR UN DOSSIER",
+  "QUE SON AVOCAT N'A JAMAIS VU"
+ ],
+ "header": "DREYFUS · LE PROCÈS · 1894",
+ "end_title": "L'AFFAIRE DREYFUS",
+ "images": {
+  "dreyf": "File:Alfred Dreyfus (1859-1935) - photo originale.jpg",
+  "cherche": "File:1061 PARIS - La Prison Militaire et le Conseil de Guerre, Rue du Cherche-Midi, CP468.jpg",
+  "illus": "File:L'Illustration n° 2704 - 22 décembre 1894 - Procès d'Alfred Dreyfus.jpg",
+  "prison": "File:Prison rue du Cherche Midi en 1910.jpg",
+  "degr": "File:Dégradation d'Alfred Dreyfus - Le Petit Journal (janvier 1895).jpg",
+  "ans": "File:Alfred Dreyfus (1903).jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L0@0.6",
+   "image": "dreyf",
+   "keys": [
+    [
+     0,
+     0.6,
+     0.38,
+     0.55
+    ],
+    [
+     1,
+     0.6,
+     0.36,
+     0.47
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -5.5,
+    9.8,
+    41.0,
+    51.3
+   ],
+   "from": "L0@0.6",
+   "to": "L2",
+   "names": [
+    {
+     "text": "FRANCE",
+     "lon": 2.5,
+     "lat": 46.0,
+     "size": 64
+    }
+   ],
+   "cam": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.51,
+     0.24,
+     0.5
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 2.33,
+     "lat": 48.85,
+     "label": "PARIS",
+     "at": "L1"
+    }
+   ]
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "cherche",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "illus",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.85
+    ],
+    [
+     1,
+     0.27,
+     0.74,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "cherche",
+   "keys": [
+    [
+     0,
+     0.7,
+     0.6,
+     0.95
+    ],
+    [
+     1,
+     0.72,
+     0.62,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1,
+    "dark": 0.2
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "prison",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.9
+    ]
+   ],
+   "fx": {
+    "gray": 1,
+    "dark": 0.3,
+    "depth": 1
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "illus",
+   "keys": [
+    [
+     0,
+     0.25,
+     0.3,
+     0.5
+    ],
+    [
+     1,
+     0.25,
+     0.3,
+     0.4
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "degr",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.55,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.6,
+     0.85
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "ans",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L9",
+   "to": "fin",
+   "image": "dreyf",
+   "keys": [
+    [
+     0,
+     0.6,
+     0.38,
+     0.5
+    ],
+    [
+     1,
+     0.6,
+     0.37,
+     0.42
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  }
+ ],
+ "stamps": [
+  {
+   "text": "DOSSIER SECRET",
+   "at": "w:secret@L4",
+   "until": "L5.end",
+   "size": 100,
+   "y": 1150
+  }
+ ],
+ "labels": [
+  {
+   "text": "CONSEIL DE GUERRE · 22 DÉC. 1894",
+   "from": "L2+0.3",
+   "to": "L3-0.2"
+  },
+  {
+   "text": "LE BORDEREAU",
+   "from": "L3+0.3",
+   "to": "L4-0.2"
+  },
+  {
+   "text": "DÉGRADATION · 5 JANV. 1895",
+   "from": "L7+0.3",
+   "to": "L8-0.2"
+  },
+  {
+   "text": "INNOCENTÉ · 12 JUILLET 1906",
+   "from": "L8+0.3",
+   "to": "L9-0.2"
+  }
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L6",
+    "Dm",
+    4.5
+   ],
+   [
+    "L6",
+    "fin",
+    "Am",
+    3.8
+   ]
+  ],
+  "pulse": [
+   [
+    "L2",
+    "L6",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L4",
+    "L6"
+   ]
+  ],
+  "drone": [
+   [
+    "L6",
+    "L8"
+   ]
+  ],
+  "hits": [
+   [
+    "L6-0.03",
+    0.9
+   ]
+  ]
+ },
+ "flash": [
+  "L6"
+ ],
+ "anniversaire": "12-22",
+ "grade": "clair"
+}
