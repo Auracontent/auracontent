@@ -1,0 +1,3120 @@
+{
+ "slug": "soundiata-trois-morts",
+ "format": "long",
+ "structure": "portrait",
+ "collection": "Ce que disent les sources",
+ "title": "Soundiata Keïta est mort de trois façons, selon qui raconte",
+ "serie": {
+  "nom": "Le Mali, du Mandé à l'empire",
+  "numero": 3,
+  "suivant": "Kouroukan Fouga : la charte du Manden"
+ },
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/OqbVyIfT2Uw",
+   "vues": 493000,
+   "reprend": "une question simple sur un nom connu, ouverte dès l'accroche et reprise à la fin ; ici « que sait-on vraiment de Soundiata, et comment le sait-on ? », close sur une seconde question simple (« quelle fin te paraît la plus juste ? »). Transcription indisponible : jugé sur le titre et la miniature."
+  },
+  {
+   "url": "https://www.youtube.com/shorts/BHOorJ6h0BA",
+   "vues": 802000,
+   "reprend": "une carte nette, nommée en français, qui répond à un « pourquoi ? » ; ici deux cartes placées après la scène d'ouverture (Mandé, puis trajet d'exil et de retour). Transcription indisponible. Les Shorts de la niche durent 20 à 90 s ; l'épisode long suit plutôt la structure des documentaires d'histoire racontée : scène d'ouverture au présent, relances, retour final sur l'image du début."
+  }
+ ],
+ "rarete": {
+  "recherche": "Soundiata Keïta",
+  "verdict": "saturé",
+  "videos": [
+   "https://www.youtube.com/watch?v=HgSWnG9aGGQ",
+   "https://www.youtube.com/watch?v=Et-S0SiRSMM",
+   "https://www.youtube.com/watch?v=pANanbm2WXQ"
+  ],
+  "angle": "Les vidéos existantes (jusqu'à 540 000 vues) racontent l'épopée comme une biographie : l'enfant infirme, l'exil, Kirina, le fondateur. Celle-ci garde l'épopée mais montre à chaque étape qui la dit et ce que les textes arabes (Ibn Battuta, Ibn Khaldun) en confirment : presque rien. Elle finit sur ce que les vidéos laissent de côté : les trois morts incompatibles du roi (noyé, mort de vieillesse, tué d'une flèche) selon Niane, Wa Kamissoko, Delafosse et les Peuls du Wassoulou."
+ },
+ "notes_journaux": "Aucun extrait de journal : le XIIIe siècle précède la presse de plus de six siècles ; l'épisode s'appuie sur des instruments, des cartes, des lieux et des objets de musée étiquetés avec leur vraie nature.",
+ "notes_films": "Aucun film libre d'époque pour le Mandé du XIIIe siècle : un film hors sujet est pire que rien.",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Soundiata_Keïta (Sogolon, Sassouma Bérété, Dankaran Touman, 1218, exil à Mema, Soumaoro et onze fils, Kirina 1235, Kouroukan Fouga, Niane 1960 / Cissé 1988, mort : Sankarani selon Niane, vieillesse à Dakadjalan selon Wa Kamissoko, flèche selon les Peuls du Wassoulou)",
+  "https://en.wikipedia.org/wiki/Sundiata_Keita (naissance vers 1217, Ibn Khaldun « Mari Djata », Ibn Battuta « Sariq Jata », Delafosse 1912 et flèche accidentelle, noyade dans le Sankarani, sépulture tenue secrète, débat Keïta/Konaté, Fage sur la religion)",
+  "https://en.wikipedia.org/wiki/Epic_of_Sundiata (récit : prophétie du chasseur, Sogolon, barre de fer, baobab, exil à Mema ; Niane 1960 d'après Djeli Mamoudou Kouyaté ; Johnson 1986, Conrad 2004 ; aucune version unique ; mise en scène de 1937 à l'école William Ponty)",
+  "https://en.wikipedia.org/wiki/Battle_of_Kirina (Kirina vers 1235 ; Fakoli Koroma, neveu de Soumaoro, passe du côté de Soundiata)",
+  "https://en.wikipedia.org/wiki/Mali_Empire (Niani, capitale discutée ; Ibn Battuta et al-Umari ; Kouroukan Fouga)",
+  "https://fr.wikipedia.org/wiki/Kouroukan_Fouga (charte attribuée au règne de Soundiata, zone de Kangaba ; version écrite de 1998 ; Unesco 2009 ; authenticité discutée : Amselle, Simonis, Jolly)",
+  "https://pvamu.libguides.com/c.php?g=1169977&p=8551326 (Ibn Khaldun : « leur plus grand roi, celui qui a vaincu les Susu… s'appelait Mari Jata » ; vingt-cinq ans de règne)",
+  "https://www.cambridge.org/core/journals/history-in-africa/article/history-oral-transmission-and-structure-in-ibn-khalduns-chronology-of-mali-rulers/239E661192B1E45538B3019A35AA03BF (Austen et Jansen 1996 : ses informateurs n'ont pu lui donner aucune généalogie de Mari Jata ; Levtzion et Hopkins, Corpus, p. 333)",
+  "https://ich.unesco.org/en/RL/septennial-re-roofing-ceremony-of-the-kamablon-sacred-house-of-kangaba-00190 (réfection septennale du toit du Kamablon de Kangaba, inscrite en 2009)",
+  "https://en.wikipedia.org/wiki/Kouyate_family (Balla Fasséké, ancêtre des griots Kouyaté)"
+ ],
+ "caption": "Un enfant qui rampe, une barre de fer qui plie, un baobab arraché : l'épopée de Soundiata se dit depuis huit siècles, mais aucun texte de son temps n'en parle. Ibn Battuta, Ibn Khaldun, les griots Kouyaté et Kamissoko, Delafosse : chacun raconte sa version, et même sa mort change selon qui parle. Laquelle te paraît la plus juste ? #histoire #mali #soundiata",
+ "voice": {
+  "name": "Orus",
+  "style": "French history documentary narrator, very deep and low, close to the microphone, calm storyteller at his desk. Opening line almost a whisper, like a held breath. Sober, a historian laying out evidence: dry and slow when saying what the epic claims, careful and a little lower when saying what the texts do not confirm. Quiet and warm on the last lines.",
+  "pause": 0.5
+ },
+ "end_title": "SOUNDIATA KEÏTA · LA VOIX DES GRIOTS",
+ "grade": "clair",
+ "images": {
+  "baobab_a": "File:Baobab Malì.JPG",
+  "baobab_b": "File:MaliBaobab 02.JPG",
+  "baobab_c": "File:Baobab malien (4389062113).jpg",
+  "baobab_d": "File:196-baobab 2500 ans.JPG",
+  "baobab_e": "File:Sangha Baobab (1990).jpg",
+  "forge1": "File:Forge traditionnelle.jpg",
+  "forge2": "File:Soufflet de forge dogon.jpg",
+  "forge3": "File:ASC Leiden - W.E.A. van Beek Collection - Dogon markets 53 - An open air smithy in Sangha, Mali 1989.jpg",
+  "forge4": "File:COLLECTIE TROPENMUSEUM De smid aan het werk in zijn smederij TMnr 20010619.jpg",
+  "griots": "File:GriotsSambala.jpg",
+  "diabate": "File:Mamadou Diabate balafon player.jpg",
+  "susu_griot": "File:Susu Griot, circa 1910, Conakry, Guinea.jpg",
+  "griot_soussou": "File:Griot Soussou (Guinée).jpg",
+  "balafon_griot": "File:Balafon griot (1).jpg",
+  "balafon_danse": "File:Balafon danse.jpg",
+  "susu_balafon": "File:SoussousGuiembeBalafon.jpg",
+  "kora_c": "File:Kora mandigue.jpg",
+  "kora_d2": "File:Les accords du kora.jpg",
+  "balafon_aly": "File:Balafon (Aly Keita) Unterfahrt 2010-03-11-001.jpg",
+  "kangaba_camp": "File:Le Campement, Kangaba, Mali.png",
+  "kora_cma": "cma:98653",
+  "olifan": "File:Mandinka culture. Trumpet or olifan. Muséum de Toulouse. ETH.AF.001.2.3.jpg",
+  "mandinka_lib": "File:Mandinka liberia 3b09659r.jpg",
+  "tamtam": "File:Tam-tam des environs de Siguiri (Guinée).jpg",
+  "gen_niane": "File:Soundiata généalogie Keïta selon Niane 1960.png",
+  "gen_laye": "File:Soundiata généalogie royaume de Sosso Laye 1978.png",
+  "kangaba": "File:Entrance to Kangaba.jpg",
+  "kangaba_land": "File:Landscape of Kangaba.jpg",
+  "kangaba_niger": "File:Road to the Niger River in Kangaba.jpg",
+  "kangaba_road": "File:Road in Kangaba.jpg",
+  "kangaba05": "File:Kangaba-mali-2005.jpg",
+  "kurukan": "File:Kurukan Fuga's imperial Coronation place.jpg",
+  "sogolon": "File:Place sogolon Bamako 3.jpg",
+  "sido": "File:SIDO DE KIRINA.jpg",
+  "kirina_danse": "File:Danseuses de calebasse à Kirina.jpg",
+  "nianan": "File:Nianankoulou.JPG",
+  "koulikoro1": "File:Koulikoro et le Niger (AOF).jpg",
+  "koulikoro2": "File:Koulikoro vu du Niger (AOF).jpg",
+  "koulikoro3": "File:Bords du Niger de Koulikoro à Tombouctou (AOF).jpg",
+  "koulikoro_v": "File:View over Kulikoro.jpg",
+  "niger_boat": "File:Boat on Niger River.jpg",
+  "niger_river": "File:Niger River.jpg",
+  "sank1": "File:Río Sankarani, Guinea - panoramio.jpg",
+  "sank2": "File:Río Dion, Sankarani, Kantoumanina, Guinea - panoramio.jpg",
+  "sank3": "File:Cruzando el Río Sankarani, kantomanina,Guinea - panoramio.jpg",
+  "selingue": "File:Lac Sélingué2.jpg",
+  "siguiri_v": "File:P046 - siguiri, dans la vallée du niger - Liv4-Ch05.png",
+  "siguiri_m": "File:P361 - le marché à siguiri - Liv4-Ch09.png",
+  "siguiri_marche": "File:Marché de Siguiri (Guinée).jpg",
+  "donsos": "File:Les Donsos (chasseurs du Mandé au mali) (12769118153).jpg",
+  "chasseur": "File:Chasseur bambara.jpg",
+  "archer": "File:Djenne Terracotta Archer (13th-15th cent).jpg",
+  "komo": "File:Masque Komo.jpg",
+  "lance": "File:Lance anthropomorphe.jpg",
+  "baton": "File:Bâton avec figure équestre-Bamana (Mali) (1).jpg",
+  "baton2": "File:Bâton avec figure équestre-Bamana (Mali) (2).jpg",
+  "hobbyhorse": "cma:115160",
+  "ngonzon": "cma:138434",
+  "staff": "cma:160752",
+  "helmet_malinke": "cma:163542",
+  "chiwara": "cma:141744",
+  "djenne_fig": "cma:152343",
+  "dogon_mask": "cma:148152",
+  "senufo_helmet": "cma:148153",
+  "coq": "File:Coq blanc.jpg",
+  "guerriers_sar": "File:GuerriersSarrakholais.jpg",
+  "susu_guerriers": "File:Guerriers de Dubréka.jpg",
+  "dogon_sculpt": "File:Raccolte Extraeuropee - Passaré 00224 - Statua Dogon - Mali (2).jpg",
+  "ibn_bust": "File:Bust of Ibn Khaldun (Casbah of Bejaia, Algeria).jpg",
+  "ibn_bust2": "File:Bust of Ibn Khaldun (Casbah of Bejaia, Algeria with pedestal).jpg",
+  "ibn_auto": "File:Ibn Khaldūn autograph, al-Muqaddima, MS Atıf Efendi 1936, f. 7a.png",
+  "ibn_ms": "File:Ibn khaldun writting-ms.jpg",
+  "t_manu": "File:Timbuktu Manuscript (48522180467).jpg",
+  "t_math": "File:Timbuktu-manuscripts-astronomy-mathematics.jpg",
+  "chinguetti_ms": "File:Chinguetti-Manuscrit (3).jpg",
+  "coran": "File:A nine-century-old Koran in the Mauritanian library of Chinguetti.jpg",
+  "atlas": "File:1375 Atlas Catalan Abraham Cresques.jpg",
+  "lamtuni": "File:Depiction of Abu Bakr ibn Umar al-Lamtuni (Catalan Atlas) (1).jpg",
+  "mali_carte": "File:Empire du Mali carte Fr.png",
+  "mali_carte2": "File:The Mali Empire.jpg",
+  "oualata": "File:View of Oualata 1.jpg",
+  "idrisi": "File:The map of al-Idrisi dates from 1154.jpg",
+  "djenne": "File:Great Mosque of Djenné 1.jpg",
+  "sel_tomb": "File:Tombouctou-Arrivée d'une caravane de sel (AOF).jpg"
+ },
+ "reconstitutions": {
+  "enfant_baobab": {
+   "sujet": "Le jeune Soundiata, vu de dos, se dresse pour la première fois près d'un baobab (scène de l'épopée)",
+   "prompt": "a thin young boy seen from behind wearing a plain short cotton tunic, standing upright for the first time in a dusty village courtyard, a huge baobab tree beside him, a long iron rod planted in the packed earth in front of him, round mud-brick huts with thatched roofs and a low mud wall in the background, a few small figures watching from far away, no faces visible, no text, no signature, no watermark",
+   "connu": "Selon l'épopée (version Niane, 1960), l'enfant de sept ans se lève en s'appuyant sur une barre de fer forgée pour lui, puis arrache un baobab ; cases rondes en terre et toits de chaume, baobab, cour en terre battue, décor du Manden (récit mandingue ; architecture soudanienne documentée)",
+   "invente": "l'angle de vue, la silhouette, la taille de la cour, les spectateurs lointains, la lumière",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Epic_of_Sundiata",
+    "https://fr.wikipedia.org/wiki/Soundiata_Keïta"
+   ],
+   "personnage": "Soundiata",
+   "seed": 2
+  },
+  "griot_veillee": {
+   "sujet": "Un griot dit l'épopée de Soundiata à la veillée, devant un auditoire (scène de transmission orale)",
+   "prompt": "night in a West African savanna village, a circle of seated listeners seen from behind around a low fire, one elder storyteller seated facing them with a small harp-lute across his knees, round mud huts with thatched roofs far behind, sparks rising, dark sky, no text, no modern objects",
+   "connu": "L'épopée est dite par un griot (djéli) devant un auditoire, avec un instrument à cordes ou un balafon, dans un village mandingue (récits recueillis par Niane et Cissé)",
+   "invente": "les personnes, le village, la disposition de la scène",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Epic_of_Sundiata"
+   ]
+  }
+ },
+ "lines": [
+  {
+   "text": "Dans la cour du roi du Manden, un garçon de sept ans se traîne sur le sol. Il n'a jamais marché.",
+   "say": "Dans la cour du roi du Man-den, un garçon de sept ans se traîne sur le sol. Il n'a jamais marché.",
+   "pause": 0.8,
+   "repere": "L'enfant qui rampe",
+   "direction": "Opening line almost a whisper, like a held breath."
+  },
+  {
+   "text": "La seconde épouse du roi se moque de lui et de sa mère. Alors l'enfant réclame une barre de fer.",
+   "pause": 0.7
+  },
+  {
+   "text": "Les forgerons la plantent dans la terre. Il s'appuie dessus, se dresse, et la plie en arc.",
+   "pause": 1.0
+  },
+  {
+   "text": "Puis il arrache un baobab avec ses racines, et le dépose aux pieds de sa mère.",
+   "pause": 1.3,
+   "direction": "Slower, a held pause after the last word."
+  },
+  {
+   "text": "Voilà comment l'épopée mandingue raconte l'enfance de Soundiata Keïta, le fondateur de l'empire du Mali. Les griots la disent encore aujourd'hui.",
+   "say": "Voilà comment l'épopée mandingue raconte l'enfance de Soun-dia-ta Kéï-ta, le fondateur de l'empire du Mali. Les griots la disent encore aujourd'hui.",
+   "pause": 0.9
+  },
+  {
+   "text": "Aucun texte écrit de son vivant ne parle de lui. Les premières mentions, en arabe, datent d'un siècle environ, ou plus, après sa mort.",
+   "pause": 1.4,
+   "direction": "Slower and lower on the last sentence."
+  },
+  {
+   "text": "Le Manden, c'est le haut bassin du Niger, à cheval sur le sud-ouest du Mali et le nord-est de la Guinée d'aujourd'hui.",
+   "say": "Le Man-den, c'est le haut bassin du Niger, à cheval sur le sud-ouest du Mali et le nord-est de la Guinée d'aujourd'hui.",
+   "pause": 0.5,
+   "repere": "Le pays du Manden"
+  },
+  {
+   "text": "Au XIIIe siècle, ce n'est pas un empire, mais des clans de chasseurs, de forgerons et de cultivateurs, souvent rivaux.",
+   "say": "Au treizième siècle, ce n'est pas un empire, mais des clans de chasseurs, de forgerons et de cultivateurs, souvent rivaux.",
+   "pause": 0.5
+  },
+  {
+   "text": "Au nord, le Sosso de Soumaoro Kanté, un roi forgeron, étend sa puissance sur les clans voisins.",
+   "say": "Au nord, le Sosso de Sou-ma-o-ro Kan-té, un roi forgeron, étend sa puissance sur les clans voisins.",
+   "pause": 0.9
+  },
+  {
+   "text": "Premier témoin : les griots. Chez les Mandingues, les djéli gardent la mémoire des familles et des rois, de père en fils.",
+   "say": "Premier témoin : les griots. Chez les Mandingues, les djé-li gardent la mémoire des familles et des rois, de père en fils.",
+   "pause": 0.6,
+   "repere": "Premier témoin : les griots"
+  },
+  {
+   "text": "Ce métier se transmet dans la famille : le griot apprend l'épopée auprès d'un aîné, et la dit lors des mariages, des baptêmes et des grandes cérémonies.",
+   "pause": 0.6
+  },
+  {
+   "text": "Le griot ne récite pas un texte figé : il l'allonge, le raccourcit, y ajoute des chants, selon son public et la circonstance.",
+   "pause": 0.6
+  },
+  {
+   "text": "La version que le monde connaît a été publiée en 1960 par l'historien guinéen Djibril Tamsir Niane, d'après le récit du griot Mamadou Kouyaté.",
+   "say": "La version que le monde connaît a été publiée en mille neuf cent soixante par l'historien guinéen Djibril Tam-sir Nia-né, d'après le récit du griot Ma-ma-dou Kou-ya-té.",
+   "pause": 0.6
+  },
+  {
+   "text": "Elle n'est pas la seule : chaque griot la dit à sa façon, et la version recueillie par Youssouf Tata Cissé, publiée en 1988, est beaucoup plus ample.",
+   "say": "Elle n'est pas la seule : chaque griot la dit à sa façon, et la version recueillie par Yous-souf Ta-ta Cis-sé, publiée en mille neuf cent quatre-vingt-huit, est beaucoup plus ample.",
+   "pause": 1.0
+  },
+  {
+   "text": "Selon les griots, le roi Naré Maghan reçoit un jour la visite d'un chasseur. S'il épouse une femme laide, lui annonce-t-il, il aura un fils extraordinaire.",
+   "say": "Selon les griots, le roi Na-ré Ma-ghan reçoit un jour la visite d'un chasseur. S'il épouse une femme laide, lui annonce-t-il, il aura un fils extraordinaire.",
+   "pause": 0.7,
+   "repere": "La naissance"
+  },
+  {
+   "text": "Cette femme s'appelle Sogolon, et l'épopée la surnomme la femme-buffle. Son fils naît incapable de se tenir debout.",
+   "say": "Cette femme s'appelle So-go-lon, et l'épopée la surnomme la femme-buffle. Son fils naît incapable de se tenir debout.",
+   "pause": 0.8
+  },
+  {
+   "text": "Naré Maghan a déjà une épouse, Sassouma Bérété, mère de Dankaran Touman. C'est lui l'héritier, et il monte sur le trône à la mort du roi, vers 1218.",
+   "say": "Na-ré Ma-ghan a déjà une épouse, Sa-ssou-ma Bé-ré-té, mère de Dan-ka-ran Tou-man. C'est lui l'héritier, et il monte sur le trône à la mort du roi, vers mille deux cent dix-huit.",
+   "pause": 1.0
+  },
+  {
+   "text": "À la cour, il n'y a plus de place pour l'enfant infirme. Avec sa mère et ses sœurs, Soundiata prend le chemin de l'exil.",
+   "say": "À la cour, il n'y a plus de place pour l'enfant infirme. Avec sa mère et ses sœurs, Soun-dia-ta prend le chemin de l'exil.",
+   "pause": 0.7,
+   "repere": "L'exil"
+  },
+  {
+   "text": "Selon la tradition, ils trouvent refuge à Mema, un royaume du Sahel, à l'ouest du Niger, près de l'actuelle Mauritanie.",
+   "say": "Selon la tradition, ils trouvent refuge à Mé-ma, un royaume du Sahel, à l'ouest du Niger, près de l'actuelle Mauritanie.",
+   "pause": 0.6
+  },
+  {
+   "text": "Là, dit l'épopée, le garçon devient un guerrier, et un chef de cavaliers.",
+   "pause": 0.9
+  },
+  {
+   "text": "Pendant ce temps, Soumaoro Kanté attaque le Manden, chasse Dankaran Touman et, d'après la tradition, tue onze fils de Naré Maghan. Un seul lui a échappé.",
+   "say": "Pendant ce temps, Sou-ma-o-ro Kan-té attaque le Man-den, chasse Dan-ka-ran Tou-man et, d'après la tradition, tue onze fils de Na-ré Ma-ghan. Un seul lui a échappé.",
+   "pause": 1.1,
+   "direction": "Dry and low, no triumph."
+  },
+  {
+   "text": "Des messagers partent à la recherche de l'exilé. Il rentre avec les cavaliers de Mema, et les chefs des clans se rangent derrière lui.",
+   "say": "Des messagers partent à la recherche de l'exilé. Il rentre avec les cavaliers de Mé-ma, et les chefs des clans se rangent derrière lui.",
+   "pause": 0.5,
+   "repere": "Le retour"
+  },
+  {
+   "text": "Même un chef du camp adverse, Fakoli, le propre neveu de Soumaoro, change de côté. Le griot Balla Fasséké est à ses côtés, et les Kouyaté se disent ses descendants.",
+   "say": "Même un chef du camp adverse, Fa-ko-li, le propre neveu de Sou-ma-o-ro, change de côté. Le griot Bal-la Fas-sé-ké est à ses côtés, et les Kou-ya-té se disent ses descendants.",
+   "pause": 0.9
+  },
+  {
+   "text": "Vers 1235, à Kirina, près de l'actuelle Koulikoro, les deux armées se rencontrent. Aucun texte arabe ne décrit cette bataille.",
+   "say": "Vers mille deux cent trente-cinq, à Ki-ri-na, près de l'actuelle Kou-li-ko-ro, les deux armées se rencontrent. Aucun texte arabe ne décrit cette bataille.",
+   "pause": 1.0,
+   "repere": "Kirina"
+  },
+  {
+   "text": "Du côté du Sosso, aucun griot n'a gardé la version du vaincu : cette bataille ne nous est connue que par le camp du vainqueur.",
+   "pause": 1.0
+  },
+  {
+   "text": "Dans l'épopée, la flèche à l'ergot de coq blanc touche Soumaoro, qui disparaît dans la montagne. Le Sosso s'effondre.",
+   "say": "Dans l'épopée, la flèche à l'ergot de coq blanc touche Sou-ma-o-ro, qui disparaît dans la montagne. Le Sosso s'effondre.",
+   "pause": 1.4,
+   "direction": "Almost whispered on the last words."
+  },
+  {
+   "text": "Les chefs alliés se réunissent alors à Kouroukan Fouga, près de Kangaba, et proclament Soundiata mansa, le souverain du Mali.",
+   "say": "Les chefs alliés se réunissent alors à Kou-rou-kan Fou-ga, près de Kan-ga-ba, et proclament Soun-dia-ta mansa, le souverain du Mali.",
+   "pause": 0.9,
+   "repere": "Le couronnement"
+  },
+  {
+   "text": "La tradition place sa capitale à Niani, sur le Sankarani. Mais les fouilles n'y ont pas révélé de grande ville de l'apogée de l'empire, et les historiens en discutent.",
+   "say": "La tradition place sa capitale à Nia-ni, sur le San-ka-ra-ni. Mais les fouilles n'y ont pas révélé de grande ville de l'apogée de l'empire, et les historiens en discutent.",
+   "pause": 0.8
+  },
+  {
+   "text": "Environ un siècle plus tard, l'empire qu'il a fondé s'étend de l'Atlantique jusqu'à Gao, sur des terres que se partagent aujourd'hui plusieurs pays.",
+   "say": "Environ un siècle plus tard, l'empire qu'il a fondé s'étend de l'Atlantique jusqu'à Gao, sur des terres que se partagent aujourd'hui plusieurs pays.",
+   "pause": 0.9
+  },
+  {
+   "text": "Deuxième témoin : les voyageurs arabes. En 1352, Ibn Battuta visite le Mali et rapporte le nom d'un ancêtre royal, « Sarik Djata », qu'il dit converti à l'islam.",
+   "say": "Deuxième témoin : les voyageurs arabes. En mille trois cent cinquante-deux, Ibn Bat-tou-ta visite le Mali et rapporte le nom d'un ancêtre royal, « Sa-rik Dja-ta », qu'il dit converti à l'islam.",
+   "pause": 0.7,
+   "repere": "Deuxième témoin : les textes arabes"
+  },
+  {
+   "text": "Certains historiens y reconnaissent Soundiata. D'autres relèvent que l'épopée ne dit rien d'une telle conversion.",
+   "pause": 1.0
+  },
+  {
+   "text": "Troisième témoin : Ibn Khaldun, né à Tunis en 1332, mort au Caire en 1406. Il écrit à la fin du XIVe siècle, et n'est jamais allé au Mandé.",
+   "say": "Troisième témoin : Ibn Khal-doun, né à Tunis en mille trois cent trente-deux, mort au Caire en mille quatre cent six. Il écrit à la fin du quatorzième siècle, et n'est jamais allé au Mandé.",
+   "pause": 0.6,
+   "repere": "Troisième témoin : Ibn Khaldun"
+  },
+  {
+   "text": "Il appelle ce roi Mari Jata, le plus grand des rois du Mali, celui qui a vaincu les Soso et pris leur pays.",
+   "say": "Il appelle ce roi Ma-ri Dja-ta, le plus grand des rois du Mali, celui qui a vaincu les Sos-so et pris leur pays.",
+   "pause": 0.6
+  },
+  {
+   "text": "Il lui donne vingt-cinq ans de règne. Mais ses informateurs n'ont pu lui indiquer ni père, ni grand-père.",
+   "pause": 1.0,
+   "direction": "Careful, a little lower on the last sentence."
+  },
+  {
+   "text": "Ni Sogolon, ni la barre de fer, ni le baobab : le chroniqueur arabe n'en rapporte rien.",
+   "say": "Ni So-go-lon, ni la barre de fer, ni le baobab : le chroniqueur arabe n'en rapporte rien.",
+   "pause": 1.0
+  },
+  {
+   "text": "Même les dates flottent : selon les auteurs, il naît vers 1190 ou vers 1217, et aucun document de son temps ne tranche.",
+   "say": "Même les dates flottent : selon les auteurs, il naît vers onze cent quatre-vingt-dix ou vers douze cent dix-sept, et aucun document de son temps ne tranche.",
+   "pause": 1.4
+  },
+  {
+   "text": "Même son nom de famille fait débat : Keïta, ou Konaté ? Les historiens ne tranchent pas.",
+   "say": "Même son nom de famille fait débat : Kéï-ta, ou Ko-na-té ? Les historiens ne tranchent pas.",
+   "pause": 1.3
+  },
+  {
+   "text": "Aucun portrait de lui n'existe : les images de Soundiata que l'on voit aujourd'hui ont été dessinées bien plus tard, de mémoire.",
+   "pause": 1.0
+  },
+  {
+   "text": "Soundiata Keïta est mort de trois façons différentes, selon qui raconte.",
+   "say": "Soun-dia-ta Kéï-ta est mort de trois façons différentes, selon qui raconte.",
+   "pause": 1.2,
+   "repere": "Trois morts, trois témoins",
+   "direction": "Slow, one beat of silence after."
+  },
+  {
+   "text": "D'après la version de Niane, il se noie dans la rivière Sankarani, et on l'enterre près de l'eau.",
+   "say": "D'après la version de Nia-né, il se noie dans la rivière San-ka-ra-ni, et on l'enterre près de l'eau.",
+   "pause": 0.8
+  },
+  {
+   "text": "D'après Wa Kamissoko, il meurt de vieillesse, dans son palais de Dakadjalan.",
+   "say": "D'après Wa Ka-mis-so-ko, il meurt de vieillesse, dans son palais de Da-kad-dja-lan.",
+   "pause": 0.8
+  },
+  {
+   "text": "Pour Maurice Delafosse, administrateur colonial qui rassemble les traditions et l'écrit en 1912, une flèche le tue par accident, pendant une cérémonie.",
+   "say": "Pour Mau-rice De-la-fosse, administrateur colonial qui rassemble les traditions et l'écrit en mille neuf cent douze, une flèche le tue par accident, pendant une cérémonie.",
+   "pause": 0.7
+  },
+  {
+   "text": "Chez des Peuls du Wassoulou, c'est un archer aveugle qui l'abat. Sa tombe est restée secrète : la coutume mandingue interdit de dire où reposent les grands rois.",
+   "say": "Chez des Peuls du Was-sou-lou, c'est un archer aveugle qui l'abat. Sa tombe est restée secrète : la coutume mandingue interdit de dire où reposent les grands rois.",
+   "pause": 1.4
+  },
+  {
+   "text": "Ce que les textes permettent d'avancer tient en une phrase : un chef nommé Mari Jata, vainqueur des Soso, est à l'origine du royaume du Mali.",
+   "say": "Ce que les textes permettent d'avancer tient en une phrase : un chef nommé Ma-ri Dja-ta, vainqueur des Sos-so, est à l'origine du royaume du Mali.",
+   "pause": 0.9,
+   "repere": "Ce qu'on sait"
+  },
+  {
+   "text": "Tout le reste, la naissance, l'exil, la barre de fer, relève de l'épopée : la mémoire d'un peuple, transmise par la voix, siècle après siècle.",
+   "pause": 0.9
+  },
+  {
+   "text": "Aujourd'hui encore, des griots, dont des Kouyaté, la disent dans tout le Mali et en Guinée, avec la kora ou le balafon, lors des grandes cérémonies.",
+   "pause": 0.9
+  },
+  {
+   "text": "Dès 1937, des élèves de l'école William Ponty en font une pièce de théâtre ; depuis l'indépendance de 1960, le Mali en a fait un récit national. À Kangaba, tous les sept ans, on refait le toit de la case sacrée du Kamablon, et l'Unesco a inscrit cette cérémonie en 2009.",
+   "say": "Dès mille neuf cent trente-sept, des élèves de l'école William Ponty en font une pièce de théâtre ; depuis l'indépendance de mille neuf cent soixante, le Mali en a fait un récit national. À Kan-ga-ba, tous les sept ans, on refait le toit de la case sacrée du Ka-ma-blon, et l'Unesco a inscrit cette cérémonie en deux mille neuf.",
+   "pause": 1.0,
+   "repere": "Ce qu'il en reste"
+  },
+  {
+   "text": "Un garçon qui rampe, une barre de fer qui plie, un baobab arraché : aucune pierre ne porte cette scène.",
+   "pause": 0.8,
+   "direction": "Quiet and warm, slower."
+  },
+  {
+   "text": "Elle tient depuis huit siècles par la seule voix des griots.",
+   "pause": 1.2,
+   "direction": "Quiet and warm, slower."
+  },
+  {
+   "text": "La semaine prochaine : Kouroukan Fouga, la charte que les griots disent proclamée le jour du couronnement, et dont la forme écrite est bien plus récente.",
+   "say": "La semaine prochaine : Kou-rou-kan Fou-ga, la charte que les griots disent proclamée le jour du couronnement, et dont la forme écrite est bien plus récente.",
+   "pause": 1.0
+  },
+  {
+   "text": "Et toi, quelle fin de Soundiata te paraît la plus juste : la rivière, le palais ou la flèche ?",
+   "say": "Et toi, quelle fin de Soun-dia-ta te paraît la plus juste : la rivière, le palais ou la flèche ?",
+   "pause": 1.0,
+   "direction": "Almost whispered, last line, final."
+  }
+ ],
+ "shots": [
+  {
+   "type": "reconstitution",
+   "image": "enfant_baobab",
+   "keys": [
+    [
+     0,
+     0.62,
+     0.62,
+     0.6
+    ],
+    [
+     1,
+     0.6,
+     0.58,
+     0.5
+    ]
+   ],
+   "from": 0,
+   "to": "L0@0.50"
+  },
+  {
+   "image": "baobab_b",
+   "keys": [
+    [
+     0,
+     0.35,
+     0.5,
+     0.82
+    ],
+    [
+     1,
+     0.62,
+     0.5,
+     0.82
+    ]
+   ],
+   "from": "L0@0.50",
+   "to": "L1"
+  },
+  {
+   "image": "forge1",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L1",
+   "to": "L1@0.50",
+   "cadre": "entier",
+   "fx": {
+    "atmo": "braises",
+    "atmo_force": 0.5,
+    "atmo_source": "la photo montre déjà le feu de la forge"
+   }
+  },
+  {
+   "image": "forge2",
+   "keys": [
+    [
+     0,
+     0.65,
+     0.5,
+     0.82
+    ],
+    [
+     1,
+     0.38,
+     0.5,
+     0.82
+    ]
+   ],
+   "from": "L1@0.50",
+   "to": "L2"
+  },
+  {
+   "image": "forge3",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L2",
+   "to": "L2@0.50",
+   "cadre": "entier"
+  },
+  {
+   "image": "forge4",
+   "keys": [
+    [
+     0,
+     0.35,
+     0.5,
+     0.82
+    ],
+    [
+     1,
+     0.62,
+     0.5,
+     0.82
+    ]
+   ],
+   "from": "L2@0.50",
+   "to": "L3"
+  },
+  {
+   "image": "baobab_c",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.78
+    ],
+    [
+     1,
+     0.5,
+     0.52,
+     0.9
+    ]
+   ],
+   "from": "L3",
+   "to": "L3@0.50"
+  },
+  {
+   "image": "baobab_d",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L3@0.50",
+   "to": "L4",
+   "cadre": "entier"
+  },
+  {
+   "image": "griots",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.55,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.78
+    ]
+   ],
+   "from": "L4",
+   "to": "L4@0.50"
+  },
+  {
+   "image": "diabate",
+   "keys": [
+    [
+     0,
+     0.35,
+     0.5,
+     0.82
+    ],
+    [
+     1,
+     0.62,
+     0.5,
+     0.82
+    ]
+   ],
+   "from": "L4@0.50",
+   "to": "L5"
+  },
+  {
+   "image": "ibn_ms",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L5",
+   "to": "L5@0.50",
+   "cadre": "entier"
+  },
+  {
+   "image": "t_manu",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L5@0.50",
+   "to": "L6",
+   "cadre": "entier"
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -26,
+    40,
+    -12,
+    40
+   ],
+   "names": [
+    {
+     "text": "AFRIQUE",
+     "lon": 16,
+     "lat": 0,
+     "size": 34
+    },
+    {
+     "text": "OCÉAN ATLANTIQUE",
+     "lon": -24,
+     "lat": 8,
+     "size": 20
+    },
+    {
+     "text": "MÉDITERRANÉE",
+     "lon": 14,
+     "lat": 35,
+     "size": 18
+    },
+    {
+     "text": "SAHARA",
+     "lon": 12,
+     "lat": 24,
+     "size": 24
+    },
+    {
+     "text": "MALI",
+     "lon": -4,
+     "lat": 17.5,
+     "size": 30
+    },
+    {
+     "text": "GUINÉE",
+     "lon": -12.5,
+     "lat": 9.5,
+     "size": 20
+    },
+    {
+     "text": "SÉNÉGAL",
+     "lon": -15,
+     "lat": 15.5,
+     "size": 16
+    },
+    {
+     "text": "MAURITANIE",
+     "lon": -10,
+     "lat": 20,
+     "size": 18
+    },
+    {
+     "text": "NIGER",
+     "lon": 8,
+     "lat": 17,
+     "size": 22
+    },
+    {
+     "text": "BURKINA FASO",
+     "lon": -2,
+     "lat": 12.8,
+     "size": 14
+    },
+    {
+     "text": "CÔTE D'IVOIRE",
+     "lon": -5.5,
+     "lat": 7.5,
+     "size": 14
+    }
+   ],
+   "from": "L6",
+   "to": "L7@0.50",
+   "cam": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.27,
+     0.5,
+     0.4
+    ]
+   ],
+   "pins": [
+    {
+     "lon": -8.42,
+     "lat": 11.94,
+     "label": "KANGABA · MANDEN",
+     "at": "L6@0.50"
+    }
+   ]
+  },
+  {
+   "image": "donsos",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.55,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.78
+    ]
+   ],
+   "from": "L7@0.50",
+   "to": "L8"
+  },
+  {
+   "image": "komo",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L8",
+   "to": "L8@0.50",
+   "cadre": "entier"
+  },
+  {
+   "image": "lance",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L8@0.50",
+   "to": "L9",
+   "cadre": "entier"
+  },
+  {
+   "image": "griot_soussou",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L9",
+   "to": "L9@0.50",
+   "cadre": "entier"
+  },
+  {
+   "image": "susu_griot",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L9@0.50",
+   "to": "L10",
+   "cadre": "entier"
+  },
+  {
+   "image": "balafon_danse",
+   "keys": [
+    [
+     0,
+     0.35,
+     0.5,
+     0.82
+    ],
+    [
+     1,
+     0.62,
+     0.5,
+     0.82
+    ]
+   ],
+   "from": "L10",
+   "to": "L10@0.50"
+  },
+  {
+   "image": "susu_balafon",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.78
+    ],
+    [
+     1,
+     0.5,
+     0.52,
+     0.9
+    ]
+   ],
+   "from": "L10@0.50",
+   "to": "L11"
+  },
+  {
+   "image": "olifan",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L11",
+   "to": "L12",
+   "cadre": "entier"
+  },
+  {
+   "image": "kora_c",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L12",
+   "to": "L12@0.50",
+   "cadre": "entier"
+  },
+  {
+   "image": "balafon_griot",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L12@0.50",
+   "to": "L13",
+   "cadre": "entier"
+  },
+  {
+   "image": "gen_niane",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L13",
+   "to": "L13@0.50",
+   "cadre": "entier"
+  },
+  {
+   "image": "gen_laye",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L13@0.50",
+   "to": "L14",
+   "cadre": "entier"
+  },
+  {
+   "image": "chasseur",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L14",
+   "to": "L14@0.50",
+   "cadre": "entier"
+  },
+  {
+   "image": "archer",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L14@0.50",
+   "to": "L15",
+   "cadre": "entier"
+  },
+  {
+   "image": "sogolon",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.78
+    ],
+    [
+     1,
+     0.5,
+     0.52,
+     0.9
+    ]
+   ],
+   "from": "L15",
+   "to": "L15@0.50"
+  },
+  {
+   "image": "kangaba05",
+   "keys": [
+    [
+     0,
+     0.65,
+     0.5,
+     0.82
+    ],
+    [
+     1,
+     0.38,
+     0.5,
+     0.82
+    ]
+   ],
+   "from": "L15@0.50",
+   "to": "L16"
+  },
+  {
+   "image": "kangaba",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L16",
+   "to": "L16@0.50",
+   "cadre": "entier"
+  },
+  {
+   "image": "kangaba_land",
+   "keys": [
+    [
+     0,
+     0.35,
+     0.5,
+     0.82
+    ],
+    [
+     1,
+     0.62,
+     0.5,
+     0.82
+    ]
+   ],
+   "from": "L16@0.50",
+   "to": "L17"
+  },
+  {
+   "image": "kangaba_niger",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.78
+    ],
+    [
+     1,
+     0.5,
+     0.52,
+     0.9
+    ]
+   ],
+   "from": "L17",
+   "to": "L17@0.50"
+  },
+  {
+   "image": "niger_boat",
+   "keys": [
+    [
+     0,
+     0.65,
+     0.5,
+     0.82
+    ],
+    [
+     1,
+     0.38,
+     0.5,
+     0.82
+    ]
+   ],
+   "from": "L17@0.50",
+   "to": "L18"
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -26,
+    40,
+    -12,
+    40
+   ],
+   "names": [
+    {
+     "text": "AFRIQUE",
+     "lon": 16,
+     "lat": 0,
+     "size": 34
+    },
+    {
+     "text": "OCÉAN ATLANTIQUE",
+     "lon": -24,
+     "lat": 8,
+     "size": 20
+    },
+    {
+     "text": "MÉDITERRANÉE",
+     "lon": 14,
+     "lat": 35,
+     "size": 18
+    },
+    {
+     "text": "SAHARA",
+     "lon": 12,
+     "lat": 24,
+     "size": 24
+    },
+    {
+     "text": "MALI",
+     "lon": -4,
+     "lat": 17.5,
+     "size": 30
+    },
+    {
+     "text": "GUINÉE",
+     "lon": -12.5,
+     "lat": 9.5,
+     "size": 20
+    },
+    {
+     "text": "SÉNÉGAL",
+     "lon": -15,
+     "lat": 15.5,
+     "size": 16
+    },
+    {
+     "text": "MAURITANIE",
+     "lon": -10,
+     "lat": 20,
+     "size": 18
+    },
+    {
+     "text": "NIGER",
+     "lon": 8,
+     "lat": 17,
+     "size": 22
+    },
+    {
+     "text": "BURKINA FASO",
+     "lon": -2,
+     "lat": 12.8,
+     "size": 14
+    },
+    {
+     "text": "CÔTE D'IVOIRE",
+     "lon": -5.5,
+     "lat": 7.5,
+     "size": 14
+    }
+   ],
+   "from": "L18",
+   "to": "L19",
+   "cam": [
+    [
+     0,
+     0.31,
+     0.5,
+     0.42
+    ],
+    [
+     1,
+     0.285,
+     0.5,
+     0.3
+    ]
+   ],
+   "pins": [
+    {
+     "lon": -8.42,
+     "lat": 11.94,
+     "label": "KANGABA",
+     "at": "L18@0.10"
+    },
+    {
+     "lon": -6.5,
+     "lat": 15.2,
+     "label": "MEMA · SAHEL",
+     "at": "L18@0.60"
+    }
+   ],
+   "route": {
+    "from": [
+     -8.42,
+     11.94
+    ],
+    "to": [
+     -6.5,
+     15.2
+    ],
+    "at": "L18@0.15",
+    "until": "L18@0.60",
+    "bend": 0.2
+   }
+  },
+  {
+   "image": "baton",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L19",
+   "to": "L19@0.50",
+   "cadre": "entier"
+  },
+  {
+   "image": "hobbyhorse",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L19@0.50",
+   "to": "L20",
+   "cadre": "entier"
+  },
+  {
+   "image": "susu_guerriers",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L20",
+   "to": "L20@0.50",
+   "cadre": "entier"
+  },
+  {
+   "image": "guerriers_sar",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L20@0.50",
+   "to": "L21",
+   "cadre": "entier"
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -26,
+    40,
+    -12,
+    40
+   ],
+   "names": [
+    {
+     "text": "AFRIQUE",
+     "lon": 16,
+     "lat": 0,
+     "size": 34
+    },
+    {
+     "text": "OCÉAN ATLANTIQUE",
+     "lon": -24,
+     "lat": 8,
+     "size": 20
+    },
+    {
+     "text": "MÉDITERRANÉE",
+     "lon": 14,
+     "lat": 35,
+     "size": 18
+    },
+    {
+     "text": "SAHARA",
+     "lon": 12,
+     "lat": 24,
+     "size": 24
+    },
+    {
+     "text": "MALI",
+     "lon": -4,
+     "lat": 17.5,
+     "size": 30
+    },
+    {
+     "text": "GUINÉE",
+     "lon": -12.5,
+     "lat": 9.5,
+     "size": 20
+    },
+    {
+     "text": "SÉNÉGAL",
+     "lon": -15,
+     "lat": 15.5,
+     "size": 16
+    },
+    {
+     "text": "MAURITANIE",
+     "lon": -10,
+     "lat": 20,
+     "size": 18
+    },
+    {
+     "text": "NIGER",
+     "lon": 8,
+     "lat": 17,
+     "size": 22
+    },
+    {
+     "text": "BURKINA FASO",
+     "lon": -2,
+     "lat": 12.8,
+     "size": 14
+    },
+    {
+     "text": "CÔTE D'IVOIRE",
+     "lon": -5.5,
+     "lat": 7.5,
+     "size": 14
+    }
+   ],
+   "from": "L21",
+   "to": "L22@0.50",
+   "cam": [
+    [
+     0,
+     0.285,
+     0.5,
+     0.3
+    ],
+    [
+     1,
+     0.29,
+     0.52,
+     0.28
+    ]
+   ],
+   "pins": [
+    {
+     "lon": -6.5,
+     "lat": 15.2,
+     "label": "MEMA",
+     "at": "L21@0.05"
+    },
+    {
+     "lon": -7.56,
+     "lat": 12.86,
+     "label": "KIRINA · PRÈS DE KOULIKORO",
+     "at": "L21@0.85"
+    }
+   ],
+   "route": {
+    "from": [
+     -6.5,
+     15.2
+    ],
+    "to": [
+     -7.56,
+     12.86
+    ],
+    "at": "L21@0.20",
+    "until": "L21@0.85",
+    "cross": true,
+    "bend": -0.15
+   }
+  },
+  {
+   "image": "ngonzon",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L22@0.50",
+   "to": "L23",
+   "cadre": "entier"
+  },
+  {
+   "image": "sido",
+   "keys": [
+    [
+     0,
+     0.35,
+     0.5,
+     0.82
+    ],
+    [
+     1,
+     0.62,
+     0.5,
+     0.82
+    ]
+   ],
+   "from": "L23",
+   "to": "L23@0.50"
+  },
+  {
+   "image": "kirina_danse",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.78
+    ],
+    [
+     1,
+     0.5,
+     0.52,
+     0.9
+    ]
+   ],
+   "from": "L23@0.50",
+   "to": "L24"
+  },
+  {
+   "image": "koulikoro2",
+   "keys": [
+    [
+     0,
+     0.65,
+     0.5,
+     0.82
+    ],
+    [
+     1,
+     0.38,
+     0.5,
+     0.82
+    ]
+   ],
+   "from": "L24",
+   "to": "L24@0.50"
+  },
+  {
+   "image": "koulikoro3",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.55,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.78
+    ]
+   ],
+   "from": "L24@0.50",
+   "to": "L25"
+  },
+  {
+   "image": "coq",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L25",
+   "to": "L25@0.33",
+   "cadre": "entier"
+  },
+  {
+   "image": "nianan",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.78
+    ],
+    [
+     1,
+     0.5,
+     0.52,
+     0.9
+    ]
+   ],
+   "from": "L25@0.33",
+   "to": "L25@0.67"
+  },
+  {
+   "image": "koulikoro_v",
+   "keys": [
+    [
+     0,
+     0.65,
+     0.5,
+     0.82
+    ],
+    [
+     1,
+     0.38,
+     0.5,
+     0.82
+    ]
+   ],
+   "from": "L25@0.67",
+   "to": "L26"
+  },
+  {
+   "image": "kurukan",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L26",
+   "to": "L26@0.50",
+   "cadre": "entier"
+  },
+  {
+   "image": "kangaba_road",
+   "keys": [
+    [
+     0,
+     0.35,
+     0.5,
+     0.82
+    ],
+    [
+     1,
+     0.62,
+     0.5,
+     0.82
+    ]
+   ],
+   "from": "L26@0.50",
+   "to": "L27"
+  },
+  {
+   "image": "niger_river",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.78
+    ],
+    [
+     1,
+     0.5,
+     0.52,
+     0.9
+    ]
+   ],
+   "from": "L27",
+   "to": "L27@0.50"
+  },
+  {
+   "image": "koulikoro1",
+   "keys": [
+    [
+     0,
+     0.65,
+     0.5,
+     0.82
+    ],
+    [
+     1,
+     0.38,
+     0.5,
+     0.82
+    ]
+   ],
+   "from": "L27@0.50",
+   "to": "L28"
+  },
+  {
+   "image": "mali_carte",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L28",
+   "to": "L28@0.50",
+   "cadre": "entier"
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -26,
+    40,
+    -12,
+    40
+   ],
+   "names": [
+    {
+     "text": "AFRIQUE",
+     "lon": 16,
+     "lat": 0,
+     "size": 34
+    },
+    {
+     "text": "OCÉAN ATLANTIQUE",
+     "lon": -24,
+     "lat": 8,
+     "size": 20
+    },
+    {
+     "text": "MÉDITERRANÉE",
+     "lon": 14,
+     "lat": 35,
+     "size": 18
+    },
+    {
+     "text": "SAHARA",
+     "lon": 12,
+     "lat": 24,
+     "size": 24
+    },
+    {
+     "text": "MALI",
+     "lon": -4,
+     "lat": 17.5,
+     "size": 30
+    },
+    {
+     "text": "GUINÉE",
+     "lon": -12.5,
+     "lat": 9.5,
+     "size": 20
+    },
+    {
+     "text": "SÉNÉGAL",
+     "lon": -15,
+     "lat": 15.5,
+     "size": 16
+    },
+    {
+     "text": "MAURITANIE",
+     "lon": -10,
+     "lat": 20,
+     "size": 18
+    },
+    {
+     "text": "NIGER",
+     "lon": 8,
+     "lat": 17,
+     "size": 22
+    },
+    {
+     "text": "BURKINA FASO",
+     "lon": -2,
+     "lat": 12.8,
+     "size": 14
+    },
+    {
+     "text": "CÔTE D'IVOIRE",
+     "lon": -5.5,
+     "lat": 7.5,
+     "size": 14
+    }
+   ],
+   "from": "L28@0.50",
+   "to": "L29",
+   "cam": [
+    [
+     0,
+     0.29,
+     0.5,
+     0.3
+    ],
+    [
+     1,
+     0.3,
+     0.5,
+     0.62
+    ]
+   ],
+   "pins": [
+    {
+     "lon": -0.05,
+     "lat": 16.27,
+     "label": "GAO",
+     "at": "L28@0.85"
+    }
+   ],
+   "route": {
+    "from": [
+     -16.7,
+     13.5
+    ],
+    "to": [
+     -0.05,
+     16.27
+    ],
+    "at": "L28@0.40",
+    "until": "L28@0.85",
+    "bend": 0.12
+   }
+  },
+  {
+   "image": "sel_tomb",
+   "keys": [
+    [
+     0,
+     0.35,
+     0.5,
+     0.82
+    ],
+    [
+     1,
+     0.62,
+     0.5,
+     0.82
+    ]
+   ],
+   "from": "L29",
+   "to": "L29@0.50"
+  },
+  {
+   "image": "djenne",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.78
+    ],
+    [
+     1,
+     0.5,
+     0.52,
+     0.9
+    ]
+   ],
+   "from": "L29@0.50",
+   "to": "L30"
+  },
+  {
+   "image": "oualata",
+   "keys": [
+    [
+     0,
+     0.65,
+     0.5,
+     0.82
+    ],
+    [
+     1,
+     0.38,
+     0.5,
+     0.82
+    ]
+   ],
+   "from": "L30",
+   "to": "L30@0.50"
+  },
+  {
+   "image": "idrisi",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L30@0.50",
+   "to": "L31",
+   "cadre": "entier"
+  },
+  {
+   "image": "ibn_bust",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L31",
+   "to": "L31@0.50",
+   "cadre": "entier"
+  },
+  {
+   "image": "ibn_bust2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L31@0.50",
+   "to": "L32",
+   "cadre": "entier"
+  },
+  {
+   "image": "ibn_auto",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L32",
+   "to": "L32@0.50",
+   "cadre": "entier"
+  },
+  {
+   "image": "atlas",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L32@0.50",
+   "to": "L33",
+   "cadre": "entier"
+  },
+  {
+   "image": "chinguetti_ms",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L33",
+   "to": "L33@0.50",
+   "cadre": "entier"
+  },
+  {
+   "image": "coran",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L33@0.50",
+   "to": "L34",
+   "cadre": "entier"
+  },
+  {
+   "image": "t_math",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L34",
+   "to": "L34@0.50",
+   "cadre": "entier"
+  },
+  {
+   "image": "lamtuni",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L34@0.50",
+   "to": "L35",
+   "cadre": "entier"
+  },
+  {
+   "image": "mandinka_lib",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L35",
+   "to": "L35@0.50",
+   "cadre": "entier"
+  },
+  {
+   "image": "dogon_mask",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L35@0.50",
+   "to": "L36",
+   "cadre": "entier"
+  },
+  {
+   "image": "baton2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L36",
+   "to": "L37",
+   "cadre": "entier"
+  },
+  {
+   "image": "senufo_helmet",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L37",
+   "to": "L38",
+   "cadre": "entier"
+  },
+  {
+   "image": "sank2",
+   "keys": [
+    [
+     0,
+     0.35,
+     0.5,
+     0.82
+    ],
+    [
+     1,
+     0.62,
+     0.5,
+     0.82
+    ]
+   ],
+   "from": "L38",
+   "to": "L39"
+  },
+  {
+   "image": "sank3",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.78
+    ],
+    [
+     1,
+     0.5,
+     0.52,
+     0.9
+    ]
+   ],
+   "from": "L39",
+   "to": "L39@0.50"
+  },
+  {
+   "image": "selingue",
+   "keys": [
+    [
+     0,
+     0.65,
+     0.5,
+     0.82
+    ],
+    [
+     1,
+     0.38,
+     0.5,
+     0.82
+    ]
+   ],
+   "from": "L39@0.50",
+   "to": "L40"
+  },
+  {
+   "image": "siguiri_v",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L40",
+   "to": "L40@0.50",
+   "cadre": "entier"
+  },
+  {
+   "image": "siguiri_marche",
+   "keys": [
+    [
+     0,
+     0.35,
+     0.5,
+     0.82
+    ],
+    [
+     1,
+     0.62,
+     0.5,
+     0.82
+    ]
+   ],
+   "from": "L40@0.50",
+   "to": "L41"
+  },
+  {
+   "image": "staff",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L41",
+   "to": "L41@0.50",
+   "cadre": "entier"
+  },
+  {
+   "image": "tamtam",
+   "keys": [
+    [
+     0,
+     0.65,
+     0.5,
+     0.82
+    ],
+    [
+     1,
+     0.38,
+     0.5,
+     0.82
+    ]
+   ],
+   "from": "L41@0.50",
+   "to": "L42"
+  },
+  {
+   "image": "sank1",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.55,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.78
+    ]
+   ],
+   "from": "L42",
+   "to": "L42@0.50"
+  },
+  {
+   "image": "siguiri_m",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L42@0.50",
+   "to": "L43",
+   "cadre": "entier"
+  },
+  {
+   "image": "mali_carte2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L43",
+   "to": "L43@0.50",
+   "cadre": "entier"
+  },
+  {
+   "image": "dogon_sculpt",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L43@0.50",
+   "to": "L44",
+   "cadre": "entier"
+  },
+  {
+   "type": "reconstitution",
+   "image": "griot_veillee",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.8
+    ]
+   ],
+   "from": "L44",
+   "to": "L44@0.50",
+   "fx": {
+    "atmo": "braises",
+    "depth": 0
+   }
+  },
+  {
+   "image": "kora_cma",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L44@0.50",
+   "to": "L45",
+   "cadre": "entier"
+  },
+  {
+   "image": "balafon_aly",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.78
+    ],
+    [
+     1,
+     0.5,
+     0.52,
+     0.9
+    ]
+   ],
+   "from": "L45",
+   "to": "L45@0.50"
+  },
+  {
+   "image": "kora_d2",
+   "keys": [
+    [
+     0,
+     0.65,
+     0.5,
+     0.82
+    ],
+    [
+     1,
+     0.38,
+     0.5,
+     0.82
+    ]
+   ],
+   "from": "L45@0.50",
+   "to": "L46"
+  },
+  {
+   "image": "kangaba_camp",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.55,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.78
+    ]
+   ],
+   "from": "L46",
+   "to": "L46@0.33"
+  },
+  {
+   "image": "chiwara",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L46@0.33",
+   "to": "L46@0.67",
+   "cadre": "entier"
+  },
+  {
+   "image": "djenne_fig",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L46@0.67",
+   "to": "L47",
+   "cadre": "entier"
+  },
+  {
+   "image": "baobab_e",
+   "keys": [
+    [
+     0,
+     0.65,
+     0.5,
+     0.82
+    ],
+    [
+     1,
+     0.38,
+     0.5,
+     0.82
+    ]
+   ],
+   "from": "L47",
+   "to": "L48"
+  },
+  {
+   "image": "baobab_a",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.66,
+     0.55
+    ],
+    [
+     1,
+     0.45,
+     0.62,
+     0.5
+    ]
+   ],
+   "from": "L48",
+   "to": "L49"
+  },
+  {
+   "image": "helmet_malinke",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "from": "L49",
+   "to": "L50",
+   "cadre": "entier"
+  },
+  {
+   "type": "reconstitution",
+   "image": "enfant_baobab",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.55,
+     0.95
+    ],
+    [
+     1,
+     0.6,
+     0.58,
+     0.72
+    ]
+   ],
+   "from": "L50",
+   "to": "fin"
+  }
+ ],
+ "labels": [
+  {
+   "text": "BAOBAB · MALI · AUJOURD'HUI",
+   "from": "L0@0.50+0.5",
+   "to": "L1-0.3"
+  },
+  {
+   "text": "FORGE TRADITIONNELLE",
+   "from": "L1+0.5",
+   "to": "L1@0.50-0.3"
+  },
+  {
+   "text": "SOUFFLET DE FORGE · DOGON",
+   "from": "L1@0.50+0.5",
+   "to": "L2-0.3"
+  },
+  {
+   "text": "FORGE EN PLEIN AIR · SANGHA · 1989",
+   "from": "L2+0.5",
+   "to": "L2@0.50-0.3"
+  },
+  {
+   "text": "FORGERON AU TRAVAIL",
+   "from": "L2@0.50+0.5",
+   "to": "L3-0.3"
+  },
+  {
+   "text": "BAOBABS · MALI",
+   "from": "L3+0.5",
+   "to": "L3@0.50-0.3"
+  },
+  {
+   "text": "BAOBAB GÉANT · AUJOURD'HUI",
+   "from": "L3@0.50+0.5",
+   "to": "L4-0.3"
+  },
+  {
+   "text": "GRIOTS · GRAVURE DU XIXe SIÈCLE",
+   "from": "L4+0.5",
+   "to": "L4@0.50-0.3"
+  },
+  {
+   "text": "BALAFON · MUSICIEN D'AUJOURD'HUI",
+   "from": "L4@0.50+0.5",
+   "to": "L5-0.3"
+  },
+  {
+   "text": "MUQADDIMA · MANUSCRIT",
+   "from": "L5+0.5",
+   "to": "L5@0.50-0.3"
+  },
+  {
+   "text": "MANUSCRITS DE TOMBOUCTOU",
+   "from": "L5@0.50+0.5",
+   "to": "L6-0.3"
+  },
+  {
+   "text": "DONSOS · CHASSEURS DU MANDÉ",
+   "from": "L7@0.50+0.5",
+   "to": "L8-0.3"
+  },
+  {
+   "text": "MASQUE KOMO · BAMANA",
+   "from": "L8+0.5",
+   "to": "L8@0.50-0.3"
+  },
+  {
+   "text": "LANCE ANTHROPOMORPHE",
+   "from": "L8@0.50+0.5",
+   "to": "L9-0.3"
+  },
+  {
+   "text": "GRIOT SOUSSOU · GUINÉE",
+   "from": "L9+0.5",
+   "to": "L9@0.50-0.3"
+  },
+  {
+   "text": "GRIOTS SOUSSOU · VERS 1910",
+   "from": "L9@0.50+0.5",
+   "to": "L10-0.3"
+  },
+  {
+   "text": "BALAFON · VILLAGE",
+   "from": "L10+0.5",
+   "to": "L10@0.50-0.3"
+  },
+  {
+   "text": "BALAFONISTES · PHOTO ANCIENNE",
+   "from": "L10@0.50+0.5",
+   "to": "L11-0.3"
+  },
+  {
+   "text": "OLIFANT MANDINGUE · MUSÉE DE TOULOUSE",
+   "from": "L11+0.5",
+   "to": "L12-0.3"
+  },
+  {
+   "text": "KORAS · MUSÉE",
+   "from": "L12+0.5",
+   "to": "L12@0.50-0.3"
+  },
+  {
+   "text": "GRIOT AU BALAFON",
+   "from": "L12@0.50+0.5",
+   "to": "L13-0.3"
+  },
+  {
+   "text": "GÉNÉALOGIE DES KEÏTA · VERSION KOUYATÉ",
+   "from": "L13+0.5",
+   "to": "L13@0.50-0.3"
+  },
+  {
+   "text": "LES DIARRASSO · VERSION CAMARA LAYE",
+   "from": "L13@0.50+0.5",
+   "to": "L14-0.3"
+  },
+  {
+   "text": "CHASSEUR BAMBARA",
+   "from": "L14+0.5",
+   "to": "L14@0.50-0.3"
+  },
+  {
+   "text": "ARCHER · TERRE CUITE DE DJENNÉ",
+   "from": "L14@0.50+0.5",
+   "to": "L15-0.3"
+  },
+  {
+   "text": "PLACE SOGOLON · BAMAKO",
+   "from": "L15+0.5",
+   "to": "L15@0.50-0.3"
+  },
+  {
+   "text": "KANGABA · 2005",
+   "from": "L15@0.50+0.5",
+   "to": "L16-0.3"
+  },
+  {
+   "text": "KANGABA · VIEILLE CITÉ DU MANDÉ",
+   "from": "L16+0.5",
+   "to": "L16@0.50-0.3"
+  },
+  {
+   "text": "KANGABA · PAYSAGE",
+   "from": "L16@0.50+0.5",
+   "to": "L17-0.3"
+  },
+  {
+   "text": "KANGABA · ROUTE DU NIGER",
+   "from": "L17+0.5",
+   "to": "L17@0.50-0.3"
+  },
+  {
+   "text": "LE NIGER AU COUCHER DU SOLEIL",
+   "from": "L17@0.50+0.5",
+   "to": "L18-0.3"
+  },
+  {
+   "text": "BÂTON À CAVALIER · BAMANA",
+   "from": "L19+0.5",
+   "to": "L19@0.50-0.3"
+  },
+  {
+   "text": "TÊTE DE CHEVAL · BAMANA",
+   "from": "L19@0.50+0.5",
+   "to": "L20-0.3"
+  },
+  {
+   "text": "GUERRIERS · GRAVURE DU XIXe SIÈCLE",
+   "from": "L20+0.5",
+   "to": "L20@0.50-0.3"
+  },
+  {
+   "text": "GUERRIERS SARAKOLÉS · GRAVURE",
+   "from": "L20@0.50+0.5",
+   "to": "L21-0.3"
+  },
+  {
+   "text": "CIMIER N'GONZON · BAMANA",
+   "from": "L22@0.50+0.5",
+   "to": "L23-0.3"
+  },
+  {
+   "text": "SIDO · FESTIVAL DE KIRINA",
+   "from": "L23+0.5",
+   "to": "L23@0.50-0.3"
+  },
+  {
+   "text": "DANSEUSES DE CALEBASSE · KIRINA",
+   "from": "L23@0.50+0.5",
+   "to": "L24-0.3"
+  },
+  {
+   "text": "KOULIKORO · CARTE POSTALE ANCIENNE",
+   "from": "L24+0.5",
+   "to": "L24@0.50-0.3"
+  },
+  {
+   "text": "LE NIGER À KOULIKORO · ANCIEN",
+   "from": "L24@0.50+0.5",
+   "to": "L25-0.3"
+  },
+  {
+   "text": "COQ BLANC",
+   "from": "L25+0.5",
+   "to": "L25@0.33-0.3"
+  },
+  {
+   "text": "NIANANKOULOU · SITE HISTORIQUE",
+   "from": "L25@0.33+0.5",
+   "to": "L25@0.67-0.3"
+  },
+  {
+   "text": "KOULIKORO · AUJOURD'HUI",
+   "from": "L25@0.67+0.5",
+   "to": "L26-0.3"
+  },
+  {
+   "text": "KOUROUKAN FOUGA · FRESQUE",
+   "from": "L26+0.5",
+   "to": "L26@0.50-0.3"
+  },
+  {
+   "text": "KANGABA · LA ROUTE",
+   "from": "L26@0.50+0.5",
+   "to": "L27-0.3"
+  },
+  {
+   "text": "LE NIGER · PIROGUES",
+   "from": "L27+0.5",
+   "to": "L27@0.50-0.3"
+  },
+  {
+   "text": "LE NIGER À KOULIKORO · CARTE POSTALE",
+   "from": "L27@0.50+0.5",
+   "to": "L28-0.3"
+  },
+  {
+   "text": "L'EMPIRE DU MALI · CARTE MODERNE",
+   "from": "L28+0.5",
+   "to": "L28@0.50-0.3"
+  },
+  {
+   "text": "TOMBOUCTOU · CARAVANE DE SEL · ANCIEN",
+   "from": "L29+0.5",
+   "to": "L29@0.50-0.3"
+  },
+  {
+   "text": "GRANDE MOSQUÉE DE DJENNÉ",
+   "from": "L29@0.50+0.5",
+   "to": "L30-0.3"
+  },
+  {
+   "text": "OUALATA · MAURITANIE",
+   "from": "L30+0.5",
+   "to": "L30@0.50-0.3"
+  },
+  {
+   "text": "CARTE D'AL-IDRISI · 1154",
+   "from": "L30@0.50+0.5",
+   "to": "L31-0.3"
+  },
+  {
+   "text": "IBN KHALDUN · BUSTE · BÉJAÏA",
+   "from": "L31+0.5",
+   "to": "L31@0.50-0.3"
+  },
+  {
+   "text": "IBN KHALDUN · BÉJAÏA",
+   "from": "L31@0.50+0.5",
+   "to": "L32-0.3"
+  },
+  {
+   "text": "AUTOGRAPHE D'IBN KHALDUN",
+   "from": "L32+0.5",
+   "to": "L32@0.50-0.3"
+  },
+  {
+   "text": "ATLAS CATALAN · 1375",
+   "from": "L32@0.50+0.5",
+   "to": "L33-0.3"
+  },
+  {
+   "text": "MANUSCRIT · CHINGUETTI",
+   "from": "L33+0.5",
+   "to": "L33@0.50-0.3"
+  },
+  {
+   "text": "CORAN ANCIEN · CHINGUETTI",
+   "from": "L33@0.50+0.5",
+   "to": "L34-0.3"
+  },
+  {
+   "text": "MANUSCRIT DE TOMBOUCTOU",
+   "from": "L34+0.5",
+   "to": "L34@0.50-0.3"
+  },
+  {
+   "text": "ATLAS CATALAN · CARAVANIER",
+   "from": "L34@0.50+0.5",
+   "to": "L35-0.3"
+  },
+  {
+   "text": "NOTABLES MANDINGUES · LIBÉRIA",
+   "from": "L35+0.5",
+   "to": "L35@0.50-0.3"
+  },
+  {
+   "text": "MASQUE DOGON",
+   "from": "L35@0.50+0.5",
+   "to": "L36-0.3"
+  },
+  {
+   "text": "BÂTON À CAVALIER · BAMANA",
+   "from": "L36+0.5",
+   "to": "L37-0.3"
+  },
+  {
+   "text": "MASQUE SÉNOUFO · MUSÉE",
+   "from": "L37+0.5",
+   "to": "L38-0.3"
+  },
+  {
+   "text": "LE SANKARANI · GUINÉE",
+   "from": "L38+0.5",
+   "to": "L39-0.3"
+  },
+  {
+   "text": "TRAVERSÉE DU SANKARANI",
+   "from": "L39+0.5",
+   "to": "L39@0.50-0.3"
+  },
+  {
+   "text": "LAC DE SÉLINGUÉ · SANKARANI",
+   "from": "L39@0.50+0.5",
+   "to": "L40-0.3"
+  },
+  {
+   "text": "SIGUIRI · HAUT NIGER · ANCIEN",
+   "from": "L40+0.5",
+   "to": "L40@0.50-0.3"
+  },
+  {
+   "text": "MARCHÉ DE SIGUIRI · CARTE POSTALE",
+   "from": "L40@0.50+0.5",
+   "to": "L41-0.3"
+  },
+  {
+   "text": "TAM-TAM · SIGUIRI · PHOTO ANCIENNE",
+   "from": "L41@0.50+0.5",
+   "to": "L42-0.3"
+  },
+  {
+   "text": "LE SANKARANI · GUINÉE",
+   "from": "L42+0.5",
+   "to": "L42@0.50-0.3"
+  },
+  {
+   "text": "MARCHÉ DE SIGUIRI · ANCIEN",
+   "from": "L42@0.50+0.5",
+   "to": "L43-0.3"
+  },
+  {
+   "text": "L'EMPIRE DU MALI · CARTE MODERNE",
+   "from": "L43+0.5",
+   "to": "L43@0.50-0.3"
+  },
+  {
+   "text": "STATUE DOGON · MALI",
+   "from": "L43@0.50+0.5",
+   "to": "L44-0.3"
+  },
+  {
+   "text": "KORA · CLEVELAND MUSEUM OF ART",
+   "from": "L44@0.50+0.5",
+   "to": "L45-0.3"
+  },
+  {
+   "text": "BALAFON · CONCERT 2010",
+   "from": "L45+0.5",
+   "to": "L45@0.50-0.3"
+  },
+  {
+   "text": "KORA · AUJOURD'HUI",
+   "from": "L45@0.50+0.5",
+   "to": "L46-0.3"
+  },
+  {
+   "text": "KANGABA · LE CAMPEMENT",
+   "from": "L46+0.5",
+   "to": "L46@0.33-0.3"
+  },
+  {
+   "text": "CIMIER TCHI WARA",
+   "from": "L46@0.33+0.5",
+   "to": "L46@0.67-0.3"
+  },
+  {
+   "text": "STATUETTE DE DJENNÉ",
+   "from": "L46@0.67+0.5",
+   "to": "L47-0.3"
+  },
+  {
+   "text": "BAOBAB ET VILLAGE · SANGHA · 1990",
+   "from": "L47+0.5",
+   "to": "L48-0.3"
+  },
+  {
+   "text": "BAOBABS · MALI · AUJOURD'HUI",
+   "from": "L48+0.5",
+   "to": "L49-0.3"
+  },
+  {
+   "text": "MASQUE MALINKÉ",
+   "from": "L49+0.5",
+   "to": "L50-0.3"
+  }
+ ],
+ "flash": [],
+ "shorts": [
+  {
+   "de": "L0",
+   "a": "L5",
+   "accroche": [
+    "UN ROI QUI RAMPAIT,",
+    "UN BAOBAB ARRACHÉ"
+   ],
+   "titre": "Soundiata Keïta : l'enfant qui ne marchait pas et le baobab arraché"
+  },
+  {
+   "de": "L38",
+   "a": "L42",
+   "accroche": [
+    "TROIS MORTS POSSIBLES",
+    "POUR UN SEUL ROI"
+   ],
+   "titre": "Soundiata Keïta est mort de trois façons différentes, selon qui raconte"
+  }
+ ],
+ "music": {
+  "region": "sahel",
+  "tonique": "sol",
+  "sections": [
+   [
+    0,
+    "L5.end",
+    "sauta",
+    4.4,
+    1
+   ],
+   [
+    "L23",
+    "L25.end",
+    "majeur",
+    3.7,
+    3
+   ],
+   [
+    "L38",
+    "L42.end",
+    "mineur",
+    4.2,
+    1
+   ],
+   [
+    "L47",
+    "fin",
+    "sauta",
+    4.0,
+    1
+   ]
+  ],
+  "rise": [
+   [
+    "L23",
+    "L24.end"
+   ]
+  ],
+  "drone": [
+   [
+    "L38",
+    "L38.end"
+   ]
+  ],
+  "hits": [
+   [
+    "L25.end",
+    0.8
+   ],
+   [
+    "L38",
+    0.6
+   ]
+  ]
+ },
+ "bruitages": [
+  {
+   "son": "feu",
+   "de": "L1",
+   "a": "L2",
+   "niveau": 0.2
+  },
+  {
+   "son": "chevaux",
+   "de": "L21",
+   "a": "L21",
+   "niveau": 0.2
+  },
+  {
+   "son": "pas",
+   "de": "L23",
+   "a": "L23",
+   "niveau": 0.2
+  },
+  {
+   "son": "vent",
+   "de": "L47",
+   "a": "L47",
+   "niveau": 0.15
+  }
+ ]
+}

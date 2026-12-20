@@ -39,7 +39,7 @@ Des débuts de l'histoire mandingue à la fin de l'empire du Mali. Faits à vér
 
 - [x] Avant l'empire : le Mandé, ses clans et l'empire du Ghana (Wagadou) — l'or de Bambouk, la chute de Koumbi Saleh → 2026-12-14-ghana-wagadou-al-bakri
 - [x] Soumaoro Kanté, le roi forgeron du Sosso — le balafon sacré Sosso-Bala, gardé jusqu'à aujourd'hui (UNESCO) → 2026-12-14-soumaoro-kante-sosso-bala
-- [ ] Soundiata Keïta : l'enfant qui ne marchait pas et la bataille de Kirina — l'épopée des griots, Balla Fasséké
+- [x] Soundiata Keïta : l'enfant qui ne marchait pas et la bataille de Kirina — l'épopée des griots, Balla Fasséké → 2026-12-20-soundiata-trois-morts
   ↳ recoupe la série 4 (Sundiata Keïta) : ici le récit de l'épopée, là-bas ce que l'on peut vérifier
 - [ ] Kouroukan Fouga : la charte du Manden — les traditions relatives à cette charte et sa transmission orale
 - [ ] Abou Bakari II et l'océan — ce que Mansa Moussa aurait raconté au Caire (récit d'al-Umari ; hypothèse à examiner)
