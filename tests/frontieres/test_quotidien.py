@@ -65,7 +65,7 @@ def test_voix_incomplete_n_est_pas_une_panne(tmp_path, monkeypatch):
     def stop(ep):
         raise voice.VoixIncomplete(2, 6, "quota")
     monkeypatch.setattr(cli.voice, "build", stop)
-    monkeypatch.setattr(cli.lint, "text_errors", lambda plan, hist: [])
+    monkeypatch.setattr(cli.lint, "text_errors", lambda plan, hist, *date: [])
     assert cli.main([str(tmp_path), "voice"]) == cli.VOIX_INCOMPLETE
     assert json.loads((tmp_path / "voice/incomplet.json").read_text()) == {"blocs_lus": 2, "blocs": 6}
 

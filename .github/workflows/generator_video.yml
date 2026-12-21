@@ -232,7 +232,9 @@ jobs:
       FORMAT: ${{ inputs.frontieres_auto && 'long' || (inputs.frontieres_format == 'shorts' && 'long') || inputs.frontieres_format || 'short' }}
       SHORTS_SEULS: ${{ inputs.frontieres_format == 'shorts' && 'true' || 'false' }}
       AUTO: ${{ inputs.frontieres_auto && 'true' || 'false' }}
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_FRONTIERES || secrets.GEMINI_API_KEY }}   # quota à part si GEMINI_API_KEY_FRONTIERES existe
+      # quota à part si GEMINI_API_KEY_FRONTIERES existe ; les Shorts natifs prennent GEMINI_API_KEY_FRONTIERES_SHORTS s'il
+      # existe, pour ne pas manger le quota du jour de la voix de l'épisode long (lue bloc par bloc)
+      GEMINI_API_KEY: ${{ (inputs.frontieres_format == 'short' && !inputs.frontieres_auto) && (secrets.GEMINI_API_KEY_FRONTIERES_SHORTS || secrets.GEMINI_API_KEY_FRONTIERES || secrets.GEMINI_API_KEY) || (secrets.GEMINI_API_KEY_FRONTIERES || secrets.GEMINI_API_KEY) }}
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       WIKIMEDIA_CONTACT: ${{ secrets.WIKIMEDIA_CONTACT }}
       FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}   # vrais sons libres (CC0 / CC BY) : sons.py
@@ -409,6 +411,7 @@ jobs:
             ${{ github.event.inputs.topic != '' && format('Affaire imposée : « {0} ».', github.event.inputs.topic) || 'Sujet : le premier non coché de episodes/frontieres/sujets.md (la liste du créateur, séries dans l''ordre) ; liste vide : choisis toi-même (docs/frontieres.md, section 1), sans reprendre un sujet de episodes/frontieres/. Dans tous les cas, vérifie la rareté sur YouTube (rarete.py) et note "rarete" dans plan.json ; coche ensuite la ligne de sujets.md et commite-la avec l''épisode.' }}
             ${{ (inputs.frontieres_auto && 'long' || (inputs.frontieres_format == 'shorts' && 'long') || inputs.frontieres_format || 'short') == 'long' && 'FORMAT LONG : les commandes fetch, voice et stills peuvent durer 10 à 40 min : lance-les au premier plan avec un délai long et ATTENDS leur fin (jamais en arrière-plan), puis continue. Ne termine jamais ta session avant le commit final. Ce n''est PAS un Short. Suis la section 12 de docs/frontieres.md (épisode en 16:9 de 8 à ~40 min : TU choisis la durée selon la matière, section 12, "format": "long", repères, musique seulement aux moments forts, pas de sous-titres incrustés). La section 0 (tendances) vaut pour les Shorts : ici, inspire-toi de la structure des documentaires d''histoire. Dans tout ce qui suit, « le short » veut dire cet épisode long.' || '' }}
 
+            ${{ (inputs.frontieres_auto && 'long' || (inputs.frontieres_format == 'shorts' && 'long') || inputs.frontieres_format || 'short') == 'short' && 'SHORT NATIF : suis la section 14 de docs/frontieres.md (« Les Shorts natifs ») avant tout le reste : un Short écrit pour être un Short, jamais un extrait d''épisode long ; titre « date : qui a fait quoi contre qui » ; hook_date et hook ; 30 à 40 s ; fin qui reboucle.' || '' }}
             Crée le dossier ${{ steps.ep.outputs.base }}/${{ steps.ep.outputs.date }}-<slug court>/ et réalise le short :
             recherche et vérification des faits (WebSearch, WebFetch), plan.json complet (voix, archives Commons, plans,
             habillage, musique, légende), puis dans l'ordre :
@@ -524,15 +527,19 @@ jobs:
         if: ${{ steps.ep.outputs.action != 'rien' && (github.event_name != 'workflow_dispatch' || inputs.frontieres_upload != false) && steps.done.outputs.complete == 'true' && steps.ep.outputs.action != 'shorts' }}
         run: |
           E="${{ steps.done.outputs.dir }}"
-          uv run python -m auracontent.channels.frontieres.cli "$E" upload --channel frontieres
+          # Short natif (format short) : file des Shorts (frontieres-shorts : YouTube Shorts + TikTok, un par publication) ;
+          # épisode long : créneau du dimanche (frontieres)
+          C=frontieres; [ "$FORMAT" = short ] && C=frontieres_shorts
+          uv run python -m auracontent.channels.frontieres.cli "$E" upload --channel "$C"
           git add "$E/publication.json" && git commit -q -m "chore(frontieres): $(basename "$E") déposé pour publication" \
             && (git pull -q --rebase && git push -q || echo "::warning::marqueur de dépôt non poussé")
 
-      # Shorts tirés de l'épisode long (2 au plus, shorts.py) : voix déjà lue, archives déjà là ; déposés dans
-      # frontieres-shorts/ et publiés un par un après la vidéo longue (config/channels/frontieres_shorts.yaml).
+      # Shorts tirés de l'épisode long (2 au plus, shorts.py) : seulement à la demande (frontieres_format = shorts).
+      # Depuis le 21/12/2026, les Shorts de la chaîne sont écrits pour être des Shorts (frontieres_format = short,
+      # docs/frontieres.md section 14) : un extrait commence au milieu d'un récit, avec la voix lente du format long.
       # Non bloquant : un Short raté n'empêche jamais l'épisode de la semaine.
       - name: Shorts de l'épisode
-        if: ${{ steps.ep.outputs.action != 'rien' && (github.event_name != 'workflow_dispatch' || inputs.frontieres_upload != false) && steps.done.outputs.complete == 'true' }}
+        if: ${{ steps.ep.outputs.action != 'rien' && env.SHORTS_SEULS == 'true' && (github.event_name != 'workflow_dispatch' || inputs.frontieres_upload != false) && steps.done.outputs.complete == 'true' }}
         continue-on-error: true
         run: |
           E="${{ steps.done.outputs.dir }}"

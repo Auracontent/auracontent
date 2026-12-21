@@ -56,7 +56,7 @@ RED = (200, 38, 38); WHITE = (255, 255, 255); INK = (20, 14, 12)   # noir, blanc
 FORMATS = {
     "short": dict(W=1080, H=1920, CAPTION_Y=1344, HEADER_Y=300, LABEL_Y=420, LABEL_LEFT=False, STAMP_Y=1060,
                   QUOTE_W=900, QUOTE_Y=1020,
-                  HOOK_Y=455, CARD_Y=880, SIGN_Y=900, END_Y=880, MAXW=860, GRAD_TOP=420, GRAD_BOTTOM=900,
+                  HOOK_Y=520, CARD_Y=880, SIGN_Y=900, END_Y=880, MAXW=860, GRAD_TOP=420, GRAD_BOTTOM=900,
                   CAPTIONS=True, HEADER_SIZE=60),
     "long": dict(W=1920, H=1080, CAPTION_Y=930, HEADER_Y=72, LABEL_Y=930, LABEL_LEFT=True, STAMP_Y=520,
                  QUOTE_W=1180, QUOTE_Y=760,
@@ -152,7 +152,10 @@ class Renderer:
                        for s in self.plan.get("labels", [])]
         self.flashes = [tl.t(x) for x in self.plan.get("flash", [])]
         hook = self.plan.get("hook") or []
-        self.hook = self._hook(hook) if hook else None
+        self.hook = self._hook(hook, str(self.plan.get("hook_date", "")).strip()) if hook else None
+        # avec la date en très gros au-dessus, le carton descend : il reste entier dans la bande que YouTube garde
+        # pour les miniatures des Shorts (format 3:4, y 240 à 1680) ; sans date, place d'avant
+        self.hook_y = L["HOOK_Y"] + (self.hook.shape[0] - 480) / 2 - 25 if hook and self.plan.get("hook_date") else L["HOOK_Y"]
         self.hook_end = float(self.plan.get("hook_seconds", 3.6 if self.fmt == "short" else 5.0)) if hook else 0.0
         self.header = self._header(self.plan.get("header", ""))
         self.endcard = self._endcard(self.plan.get("end_title", ""), self.plan.get("end_sub", []))
@@ -353,15 +356,29 @@ class Renderer:
             im = im.resize((L["MAXW"], int(im.height * L["MAXW"] / im.width)))
         return np.asarray(im)
 
-    def _hook(self, lines):
-        im = Image.new("RGBA", (W, 480), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    def _hook(self, lines, date: str = ""):
+        """Carton d'accroche des 3,6 premières secondes ; `hook_date` (« 1892 », « 1891 · KATANGA ») au-dessus, en très
+        gros : la date dit en une demi-seconde qu'il s'agit d'une histoire vraie et situe l'époque (Shorts natifs,
+        21/12/2026)."""
+        top = 0
+        if date:
+            size = 230
+            while self.tf(size).getbbox(date)[2] > W - 160 and size > 90:
+                size -= 6
+            top = size + 40
+        im = Image.new("RGBA", (W, 480 + top), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        if date:
+            f = self.tf(size); bw = f.getbbox(date)[2]
+            d.text(((W - bw) // 2, 0), date, font=f, fill=self.white + (255,), stroke_width=10,
+                   stroke_fill=INK + (255,))
         for i, tx in enumerate(lines[:3]):
             size = 116
             while self.tf(size).getbbox(tx)[2] > W - 140 and size > 60:
                 size -= 4
             f = self.tf(size); bw = f.getbbox(tx)[2]
             c = self.accent if i == len(lines) - 1 and len(lines) > 1 else self.white
-            d.text(((W - bw) // 2, 10 + i * 145), tx, font=f, fill=c + (255,), stroke_width=8, stroke_fill=INK + (255,))
+            d.text(((W - bw) // 2, top + 10 + i * 145), tx, font=f, fill=c + (255,), stroke_width=8,
+                   stroke_fill=INK + (255,))
         return np.asarray(im)
 
     def _header(self, tx):
@@ -740,7 +757,7 @@ class Renderer:
                 paste(fr, spr, x, y, min(1.0, (t - a) / 0.25, (b - t) / 0.25))
         if self.hook is not None and t < self.hook_end + 0.3:
             v = min(1.0, t / 0.15) * min(1.0, (self.hook_end + 0.3 - t) / 0.3)
-            paste(fr, self.hook, W / 2, L["HOOK_Y"], v, 1 + 0.03 * (1 - min(1.0, t / 0.3)))
+            paste(fr, self.hook, W / 2, self.hook_y, v, 1 + 0.03 * (1 - min(1.0, t / 0.3)))
         elif t < tl.vo_end and self.header is not None:
             paste(fr, self.header, W / 2, HEADER_Y, min(1.0, (t - self.hook_end - 0.3) / 0.4) * 0.95)
         if self.captions and t < tl.vo_end:

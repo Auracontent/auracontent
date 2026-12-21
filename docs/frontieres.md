@@ -35,8 +35,9 @@ lancé la chaîne).
   d'aujourd'hui**. Devise : « Un roi, un objet, un royaume ».
 - **Promesse** : chaque dimanche, une histoire vraie de l'Afrique, racontée comme un documentaire, avec ses preuves.
 - **Rythme** : **un seul épisode long publié par semaine**, même quand un épisode est lancé à la main : la qualité
-  (recherche, ouverture, titre, miniature) passe avant le nombre. Les Shorts sont tirés de l'épisode long et y mènent
-  (« Vidéo associée » réglée à la main dans YouTube Studio).
+  (recherche, ouverture, titre, miniature) passe avant le nombre. Les Shorts sont **écrits pour être des Shorts**
+  (section 14, décidé le 21/12/2026) : plus d'extraits automatiques de l'épisode long ; ils mènent à la chaîne
+  (« Vidéo associée » réglée à la main dans YouTube Studio quand un épisode long raconte la même histoire).
 - **Trois signatures**, présentes dans chaque épisode sous une forme différente :
   1. **on entre par la scène** : la 1re phrase et la 1re image montrent ce que promet le titre (section 12) ;
   2. **les preuves à l'écran** : à chaque fait clé, on voit d'où il vient (chroniqueur, griot, archive coloniale,
@@ -169,6 +170,14 @@ durée suit la matière.
   la reine Nzinga, Tombouctou, les pyramides de Méroé), un objet de musée connu, un lien avec la France, la Belgique
   ou le Canada (objets rendus, personnages passés par Paris, batailles contre une armée européenne). C'est là que la
   vue rapporte, et c'est l'audience qui partage.
+- **Ce qui touche (21/12/2026, mesuré sur nos vidéos et sur la niche).** Notre meilleure vidéo longue, Blood River, a
+  un affrontement, des chiffres et un enjeu ; nos deux plus faibles (Ghana d'après al-Bakri, Soumaoro raconté par ses
+  ennemis) parlent de sources. Dans la même niche, les Shorts à 100 000 vues et plus d'une chaîne créée en novembre 2026
+  ont tous la même mécanique : **un peuple ou un souverain africain qui tient tête** (un refus, une ruse, une victoire
+  improbable, une résistance qui dure), face à un adversaire nommé. Choisis donc d'abord une histoire avec **un
+  conflit et un enjeu qu'on ressent** (bataille, siège, trahison, trésor, fuite, survie, refus) ; l'angle « ce que
+  disent les sources » reste notre signature, mais **à l'intérieur du récit** (« et on le sait grâce à… »), jamais
+  comme sujet. On reprend cette mécanique, jamais les histoires, les titres ni les images d'une autre chaîne.
 - **Jour pour jour d'abord.** Lis la date du jour (`date +%F`, si aucune histoire n'est imposée). Cherche d'abord une
   histoire dont **l'anniversaire tombe aujourd'hui** (même jour, même mois, n'importe quelle année), sinon dans les 3
   jours qui viennent, sinon une histoire hors calendrier. Écris-le dans `plan.json` : `"anniversaire": "MM-JJ"`. Le
@@ -516,7 +525,10 @@ Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits i
 ## 11. Légende et métadonnées
 
 - `"title"` : 70 caractères au plus, un **paradoxe affirmé** qui commence par l'élément connu (personnage, objet,
-  royaume) : « Un roi mi-homme mi-requin est resté 129 ans à Paris ». Jamais « Découvrez le secret… », « mystère »,
+  royaume) : « Un roi mi-homme mi-requin est resté 129 ans à Paris ». Il se comprend **sans connaître le nom** et
+  promet un choc concret (des chiffres, un contraste, un affrontement) : « Blood River : 3 blessés d'un côté, des
+  milliers de morts de l'autre » (notre meilleure vidéo longue) plutôt que « Soumaoro Kanté n'a jamais parlé » (il
+  faut savoir qui il est). Forme qui marche en Short : « <date> : <qui> a <fait quoi> contre <qui> » (section 14). Jamais « Découvrez le secret… », « mystère »,
   « caché » seuls, pas d'emoji, pas de majuscules d'emphase, pas de hashtag.
 - `"caption"` : 1 ou 2 phrases qui donnent envie, puis **une question courte** qui appelle un commentaire (« Tu
   connaissais cette histoire ? », « On t'en avait parlé à l'école ? »), puis **2 ou 3 hashtags** au plus :
@@ -562,6 +574,22 @@ ceux qui passaient la 1re minute restaient jusqu'au bout. Donc :
 - **pas d'annonce** dans la 1re minute (« il faut remonter le temps », « faisons connaissance avec… », « pour comprendre
   cette nuit… ») : on entre dans le passé par un fait ou une image (`lint` : avertissement `[annonce]`).
 
+**Ce qui retient (21/12/2026 : Blood River contre Béhanzin, Soumaoro et Ghana)** :
+- **Une question dans les ~40 premières secondes** (avant le 110e mot ; `lint` : `[question]`, erreur vérifiée avant
+  la voix) : l'enjeu dit comme une question (« Comment une telle armée a-t-elle pu se briser en une seule matinée ? »,
+  Blood River, mot 88). Béhanzin posait la sienne au mot 1 409, Soumaoro au 907.
+- **Aucune annonce dans la 1re minute** (« il faut remonter le temps », « pour comprendre… » : `[annonce]`, erreur).
+- **Pas de détour par le présent dans l'ouverture** (Ghana s'ouvrait sur Accra en 1957, titre sur un empire du
+  Moyen Âge ; Soumaoro sur un balafon joué aujourd'hui, titre sur un roi : `[detour]`, avertissement).
+- **Le titre, la miniature et la 1re image racontent la même scène.** La miniature : un sujet fort (visage d'archive,
+  objet, lieu) et **2 à 4 mots en très gros** qui posent la question ; jamais une étiquette d'archive
+  (« BALAFON · CONCERT ») comme texte principal, jamais un sujet absent de l'ouverture.
+- **Une relance au moins tous les ~400 mots** : une menace, un doute, « mais ce qu'il ignore… » (`[relance]`,
+  avertissement).
+- **La voix suit le récit** : `"voice": {"rythme": "vivant"}` dans chaque nouvel épisode long (toujours grave et
+  proche, mais plus vive dans l'action, plus lente avant une révélation ; huit minutes au même débit lassent).
+Ces règles valent pour les épisodes datés du 22/12/2026 et après (`lint.LONG_RULES_SINCE`) et pour les essais.
+
 **Image** : une archive toutes les 5 à 10 s (80 à 150 plans pour 12 min) ; une carte dans la 1re minute (après 15 s) qui part de
 l'Afrique entière, puis une carte à chaque changement de lieu ; `labels` (nom, titre, date) en bas à gauche quand
 une personne ou un lieu apparaît ; 3 à 6 extraits de journaux (section 7) ; `stamps` très rares. Pas de `hook` ni de
@@ -580,11 +608,13 @@ l'exposé se raconte sur la voix seule et le souffle de pièce. Pas plus de la m
 **Sorties** (artefact du workflow) : `out/<slug>.mp4` (1920 x 1080), `out/<slug>.srt`, `out/chapitres.txt`,
 `stills.jpg`.
 
-### Les 2 Shorts tirés de l'épisode long
+### Les Shorts tirés de l'épisode long (à la demande seulement)
 
-Chaque épisode long donne **2 Shorts au plus** (`shorts.py`), fabriqués dès que l'épisode est déposé et publiés un par
-un le lundi et le mardi suivants : ils amènent sur la chaîne des gens qui ne la connaissent pas encore et renvoient vers
-la vidéo longue. Rien à lire en plus : la voix est découpée dans celle de l'épisode, les archives sont les mêmes.
+Depuis le 21/12/2026, **les Shorts de la chaîne sont des Shorts natifs (section 14)**. Un extrait d'épisode long
+commence au milieu d'un récit, avec la voix lente du format long : les nôtres plafonnaient à 200-350 vues, quand les
+Shorts écrits pour la verticale de la même niche passent 100 000. Les extraits ne se font plus d'office ; ils restent
+possibles à la main (`frontieres_format` = `shorts` avec `frontieres_episode`). Rien à lire en plus : la voix est
+découpée dans celle de l'épisode, les archives sont les mêmes.
 C'est **toi qui choisis les passages**, dans `plan.json` de l'épisode long :
 
 ```json
@@ -659,3 +689,40 @@ Une chaîne dont toutes les vidéos ont la même forme lasse vite. Pour chaque �
 - **Ouverture** : ne reprends pas le même type d'ouverture que l'épisode précédent (un visage, un objet, une carte,
   un document, un lieu vide…), ni la même formule de première phrase.
 - **Image** : alterne les rythmes (lent et contemplatif, ou serré), la place des cartes et des journaux.
+
+## 14. Les Shorts natifs (`frontieres_format` = `short`, décidé le 21/12/2026)
+
+Un Short de la chaîne est **écrit pour être un Short**, jamais découpé dans un épisode long. Il se lance avec
+`generator_video.yml` (`channel` = `frontieres`, `frontieres_format` = `short`), à la main ou par une tâche cron-job à
+part ; il est déposé dans la file des Shorts (`config/channels/frontieres_shorts.yaml` : YouTube Shorts + TikTok, le
+plus ancien d'abord) et ne prend jamais le créneau de l'épisode long du dimanche. Voix : la clé
+`GEMINI_API_KEY_FRONTIERES_SHORTS` si elle existe, pour garder le quota du jour à la voix de l'épisode long.
+
+**Le sujet** : la mécanique de la section 1, « Ce qui touche », en une seule scène qu'on comprend en 2 secondes : un
+refus, une ruse, une victoire improbable, un trésor, un défi lancé à plus fort que soi. Un nom propre au plus dans la
+1re phrase, et seulement s'il est connu ; sinon « un roi », « une reine », « un forgeron ». Même rigueur que le reste :
+faits sourcés, archives d'abord, reconstitutions signalées, jamais une image générée présentée comme une archive.
+
+**Le texte** (`lines`, 85 à 115 mots, 30 à 40 s : les règles du Short de ce document s'appliquent) :
+- phrase 1 (9 à 14 mots) : la scène et le paradoxe, au présent, sans date ;
+- phrase 2 ou 3 : l'enjeu, avec un chiffre (« douze ans », « 400 fusils contre des lances ») ;
+- une relance au milieu (« Sauf que… ») ;
+- l'explication en 2 ou 3 phrases courtes, avec la source dite (« selon le récit du capitaine… ») ;
+- la dernière phrase : la chute, qui renvoie à la première image (la vidéo reboucle).
+
+**Le carton des 3,6 premières secondes** : `"hook_date"` en très gros (l'année seule ou l'année et le lieu :
+« 1892 », « 1891 · KATANGA ») au-dessus de `"hook"` (2 lignes de 22 caractères au plus, la 2e en rouge : le défi ou le
+paradoxe, « IL BRÛLE SON PALAIS / AVANT L'ENNEMI »). La date dit en une demi-seconde qu'il s'agit d'une histoire vraie ;
+le carton reste dans la bande que YouTube garde pour la miniature des Shorts (y 240 à 1680).
+
+**La 1re image** : le sujet remplit le cadre et **bouge déjà** (relief, mouvement de caméra, `fx.atmo` honnête), en
+lumière chaude ; jamais une carte, un texte d'archive à lire ou un paysage vide.
+
+**Le titre** (`"title"`, 70 caractères au plus) : « <date> : <qui> a <fait quoi> contre <qui> » ou le paradoxe affirmé
+de la section 11 : « 1892 : le roi qui a brûlé son palais plutôt que de le livrer ». La légende (`"caption"`) finit sur
+une question qui appelle un commentaire.
+
+**Rythme de publication** : la file des Shorts publie le plus ancien Short déposé à chaque appel de `publisher.yml`
+avec `channels` = `frontieres_shorts` (horaires sur cron-job, comme le reste). Un Short par jour au plus tant qu'on
+n'a pas les chiffres ; on regarde ensuite « Ont continué de regarder » contre « Ont balayé » dans YouTube Studio, Short
+par Short, avant d'en faire plus.
