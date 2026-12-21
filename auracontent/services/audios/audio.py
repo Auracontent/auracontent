@@ -1,5 +1,6 @@
 import asyncio
 import base64
+import io
 import os
 import random
 import re
@@ -105,6 +106,23 @@ def crackles(x, sr: int = 24000, min_ms: int = 30) -> list[tuple[float, float]]:
     return out
 
 
+def verbatim_model(model: str) -> bool:
+    """Gemini TTS 3.8 et suivants lisent le champ `text` mot pour mot : une consigne écrite dedans est dite à voix
+    haute (Kouroukan Fouga, 21/12). La direction de jeu va dans `speechMetadata.style`. Avant 3.8 : dans le texte."""
+    m = re.match(r"gemini-(\d+)\.(\d+)", model)
+    return bool(m) and (int(m[1]), int(m[2])) >= (3, 8)
+
+
+def _pcm(data: bytes) -> bytes:
+    """Échantillons seuls : Gemini 3.8 renvoie un fichier WAV complet, les modèles d'avant du PCM sans en-tête."""
+    if data[:4] != b"RIFF" or data[8:12] != b"WAVE":
+        return data
+    with wave.open(io.BytesIO(data), "rb") as w:
+        if (w.getnchannels(), w.getsampwidth(), w.getframerate()) != (1, 2, 24000):
+            raise RuntimeError(f"format audio Gemini inattendu : {w.getparams()}")
+        return w.readframes(w.getnframes())
+
+
 class AudioEngine:
     GEMINI_MIN_INTERVAL = 12.0
 
@@ -162,8 +180,10 @@ class AudioEngine:
         m = re.search(r'"retryDelay":\s*"(\d+(?:\.\d+)?)s"', body)
         return min(float(m.group(1)) + 1, 65) if m else 30.0
 
-    def _gemini_request(self, prompt: str, speech_config: dict, path) -> None:
-        """Appel TTS Gemini avec retries (429 par minute, 5xx) et bascule de modèle (quota du jour, 404)."""
+    def _gemini_request(self, prompt: str, speech_config: dict, path, script: dict | None = None) -> None:
+        """Appel TTS Gemini avec retries (429 par minute, 5xx) et bascule de modèle (quota du jour, 404).
+        `script` ({"text", "style"}) : texte seul et direction à part, pour les modèles qui lisent tout mot pour mot
+        (`verbatim_model`) ; les autres reçoivent `prompt`, consignes et texte ensemble."""
         last_error = None
         for model in list(self.gemini_models):
             for _ in range(3):
@@ -172,8 +192,11 @@ class AudioEngine:
                     time.sleep(wait)
                 self._last_gemini_call = time.time()
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+                part = {"text": prompt}
+                if script and verbatim_model(model):
+                    part = {"text": script["text"], "speechMetadata": {"style": script["style"]}}
                 payload = {
-                    "contents": [{"parts": [{"text": prompt}]}],
+                    "contents": [{"role": "user", "parts": [part]}],
                     "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": speech_config},
                 }
                 r = requests.post(url, json=payload, timeout=180, headers={"x-goog-api-key": self.gemini_key})
@@ -188,7 +211,7 @@ class AudioEngine:
                         print(f"      ⚠️ {last_error}, nouvel essai")
                         time.sleep(3)
                         continue
-                    pcm = _strip_provenance(base64.b64decode(inline["data"]))
+                    pcm = _strip_provenance(_pcm(base64.b64decode(inline["data"])))
                     with wave.open(str(path), "wb") as wf:
                         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(24000)
                         wf.writeframes(pcm)

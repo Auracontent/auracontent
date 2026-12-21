@@ -104,7 +104,7 @@ jobs:
           uv pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.8.*" "torchaudio==2.8.*" "torchvision==0.23.*"
           uv pip install "transformers>=4.48,<5" "nltk>=3.9.1" "pandas>=2.2.3" "huggingface-hub<1.0"
           uv pip install --no-deps "whisperx==3.8.6"
-          uv run --no-sync python -c "import torch, torchaudio, transformers, whisperx; print('IA prêtes : torch', torch.__version__)"
+          uv run --no-sync python -c "import torch, torchaudio, transformers, whisperx.alignment; print('IA prêtes : torch', torch.__version__)"
 
       - name: Dossier de l'épisode
         id: ep
@@ -319,7 +319,7 @@ jobs:
           uv pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.8.*" "torchaudio==2.8.*" "torchvision==0.23.*"
           uv pip install "transformers>=4.48,<5" "nltk>=3.9.1" "pandas>=2.2.3" "huggingface-hub<1.0"
           uv pip install --no-deps "whisperx==3.8.6"
-          uv run --no-sync python -c "import torch, torchaudio, transformers, whisperx; print('IA prêtes : torch', torch.__version__)"
+          uv run --no-sync python -c "import torch, torchaudio, transformers, whisperx.alignment; print('IA prêtes : torch', torch.__version__)"
 
       # Voix de secours : Chatterbox Multilingual (MIT), dans SON environnement (il impose torch 2.6, le moteur 2.8).
       # Sert seulement si Gemini (voix principale) ne répond pas. Non bloquant : sans lui, pas de secours.
