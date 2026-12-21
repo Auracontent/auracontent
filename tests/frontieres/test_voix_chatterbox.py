@@ -19,7 +19,7 @@ job = json.loads(Path(sys.argv[1]).read_text())
 mode = Path(job["out_dir"]).parents[1].joinpath("mode.txt").read_text().strip()
 out = Path(job["out_dir"]); out.mkdir(parents=True, exist_ok=True)
 for i, t in enumerate(job["texts"]):
-    n = len([c for c in t if c.isalnum()])
+    n = len([c for c in t if c.isalpha()]) + 6 * len([c for c in t if c.isdigit()])   # un chiffre dit ~6 lettres
     d = n / 14.0 * (3.0 if mode == "babil" else 1.0)
     tt = np.arange(int(d * 24000)) / 24000
     rng = np.random.default_rng(job["seed"] + i)

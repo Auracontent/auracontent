@@ -145,22 +145,62 @@ def take_problems(words: list[dict], texts: list[str]) -> list[str]:
 
 
 EDGE_SPEECH = 2.0       # parole tolérée avant le premier mot ou après le dernier (s)
+EDGE_RATE = 10.0        # au-delà, la phrase du bord a un débit normal (car./s) : c'est l'alignement qui l'a tassée
 
 
-def edge_problems(words: list[dict], total: float, silences: list[tuple[float, float]]) -> list[str]:
+def edge_problems(words: list[dict], texts: list[str], total: float, silences: list[tuple[float, float]]) -> list[str]:
     """Paroles avant le premier mot du texte ou après le dernier : consignes lues à voix haute, phrase ajoutée.
-    Le silence n'est pas compté."""
+    Le silence n'est pas compté. L'alignement peut finir trop tôt (dernière phrase tassée sur 2,5 s, Kouroukan Fouga,
+    21/12) : si la phrase du bord, prise jusqu'au bout du son, garde un débit normal, il n'y a rien en trop."""
     def spoken(a: float, b: float) -> float:
         return (b - a) - sum(max(0.0, min(b, y) - max(a, x)) for x, y in silences)
     if not words:
         return []
-    before = spoken(0.0, min(w["start"] for w in words))
-    after = spoken(max(w["end"] for w in words), total)
-    return [f"{d:.1f} s de paroles {where} le texte" for d, where in ((before, "avant"), (after, "après"))
-            if d > EDGE_SPEECH]
+    first = [w for w in words if w["line"] == words[0]["line"]]
+    last = [w for w in words if w["line"] == words[-1]["line"]]
+    out = []
+    for where, extra, whole, line in (
+            ("avant", spoken(0.0, first[0]["start"]), spoken(0.0, first[-1]["end"]), words[0]["line"]),
+            ("après", spoken(last[-1]["end"], total), spoken(last[0]["start"], total), words[-1]["line"])):
+        if extra > EDGE_SPEECH and len(texts[line]) / max(0.1, whole) < EDGE_RATE:
+            out.append(f"{extra:.1f} s de paroles {where} le texte")
+    return out
+
+
+_UNITS = ("zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize dix-sept "
+          "dix-huit dix-neuf").split()
+_TENS = {2: "vingt", 3: "trente", 4: "quarante", 5: "cinquante", 6: "soixante", 8: "quatre-vingt"}
+
+
+def _in_words(n: int) -> str:
+    if n < 20:
+        return _UNITS[n]
+    if n < 100:
+        t, u = divmod(n, 10)
+        if t in (7, 9):
+            t, u = t - 1, u + 10
+        if u == 0:
+            return _TENS[t] + ("s" if t == 8 else "")
+        return _TENS[t] + (" et " if u in (1, 11) and t != 8 else "-") + _UNITS[u]
+    for size, name in ((1_000_000, "million"), (1000, "mille"), (100, "cent")):
+        if n >= size:
+            q, r = divmod(n, size)
+            head = name if q == 1 and size < 1_000_000 else f"{_in_words(q)} {name}"
+            return head + (f" {_in_words(r)}" if r else "")
+    raise ValueError(n)
+
+
+def spell_numbers(text: str) -> str:
+    """Nombres en chiffres écrits comme ils se disent, en UN mot (le nombre de mots du texte ne bouge pas). Le modèle
+    de phonèmes ne connaît pas les chiffres : « 1998 » comptait 4 signes pour 1,5 s de voix, et les mots voisins
+    étaient mal placés (« son après le dernier mot », « trop lente », alors que la prise était juste)."""
+    def one(m: re.Match) -> str:
+        digits = re.sub(r"\s", "", m[0])
+        return re.sub(r"[ -]", "", _in_words(int(digits))) if len(digits) <= 9 else m[0]
+    return re.sub(r"(?<!\d)(?:\d{1,3}(?:\s\d{3})+|\d+)(?!\d)", one, text)
 
 
 def clean_for_alignment(text: str) -> str:
     """Texte tel qu'il est prononcé, sans les signes que le modèle de phonèmes ne connaît pas (« … », « : »)."""
-    text = re.sub(r"[«»“”\"…:;!?()\[\]]", " ", text)
+    text = re.sub(r"[«»“”\"…:;!?()\[\]]", " ", spell_numbers(text))
     return re.sub(r"\s+", " ", text).strip()

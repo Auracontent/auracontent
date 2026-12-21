@@ -311,20 +311,20 @@ def split_take(eng, full: Path, total: float, texts: list[str], out: Path) -> li
     sur un mot ; si les deux en coupent un, None (la voix est refusée plutôt que publiée coupée).
     Malpasset (2/12) : l'alignement seul, sur 50 s d'un bloc, coupait « …une loi autorise à épouser » en plein mot."""
     from . import align
-    weights = [len(t) for t in texts]
+    clean = [align.clean_for_alignment(t) for t in texts]
+    weights = [len(t) for t in clean]
     env = envelope(_read(full))
     silences = eng.detect_silences(str(full), noise_db=-35, min_silence=0.12) if eng is not None else []
-    extra = extra_speech(total, texts, silences) if eng is not None else None
+    extra = extra_speech(total, clean, silences) if eng is not None else None
     if extra:
         print(f"   ❌ la prise ne suit pas le texte : {extra}")
         return None
     candidates = []
-    clean = [align.clean_for_alignment(t) for t in texts]
     res = align.cuts(full, clean)
     if res is not None:
         cuts, words = res
         (out / "words_raw.json").write_text(json.dumps(words, ensure_ascii=False), encoding="utf-8")
-        problems = align.take_problems(words, clean) + align.edge_problems(words, total, silences)
+        problems = align.take_problems(words, clean) + align.edge_problems(words, clean, total, silences)
         if problems:                    # Gemini n'a pas dit le texte : on ne découpe pas une prise fausse
             print("   ❌ la prise ne suit pas le texte :\n" + "\n".join(f"      {p}" for p in problems[:8]))
             return None
@@ -353,6 +353,9 @@ def split_take(eng, full: Path, total: float, texts: list[str], out: Path) -> li
 # (autre langue, phrases sautées, arrêt ; Soumaoro, 14/12). Plus de requêtes, mais le format long se lit sur
 # plusieurs jours si le quota du jour est épuisé (VoixIncomplete).
 BLOCK_WORDS, BLOCK_LINES = 400, 30
+# Change quand la requête Gemini change : les blocs gardés avant sont relus. Format 2 (21/12) : le 1er bloc de
+# Soundiata, lu avec les consignes dans le texte, commençait par 25 s de consignes.
+BLOCK_FORMAT = "format 2"
 
 
 def blocks(plan: dict, texts: list[str]) -> list[range]:
@@ -390,7 +393,8 @@ def odd_pieces(pieces: list[np.ndarray], texts: list[str], lines: list[dict] | N
     phrase avec une indication de jeu (`direction` : « plus lent, un silence avant… ») peut être lente."""
     if len(pieces) < 3:
         return []
-    rates = [len(t) / max(0.2, len(x) / SR) for t, x in zip(texts, pieces)]
+    from .align import spell_numbers
+    rates = [len(spell_numbers(t)) / max(0.2, len(x) / SR) for t, x in zip(texts, pieces)]
     med = sorted(rates)[len(rates) // 2]
     lo, hi = PIECE_RATE_RANGE
     slow_ok = [bool(lines and i < len(lines) and lines[i].get("direction")) for i in range(len(rates))]
@@ -428,7 +432,7 @@ def generate_lines(plan: dict, out: Path, attempts: int = 3) -> list[np.ndarray]
     pieces: list[np.ndarray] = []
     for bi, rg in enumerate(parts):
         done = [cache / f"{bi:02d}_{i:03d}.wav" for i in rg]
-        sig = "\n".join(texts[i] for i in rg)
+        sig = "\n".join([BLOCK_FORMAT] + [texts[i] for i in rg])
         sig_file = cache / f"{bi:02d}.txt"
         if all(f.exists() for f in done) and sig_file.exists() and sig_file.read_text(encoding="utf-8") == sig:
             pieces += [_read(f) for f in done]
