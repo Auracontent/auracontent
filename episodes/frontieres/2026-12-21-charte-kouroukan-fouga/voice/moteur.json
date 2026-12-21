@@ -1,0 +1,344 @@
+{
+ "moteur": "chatterbox",
+ "reference": "/home/runner/work/auracontent/auracontent/assets/frontieres/voix/orus_reference.wav",
+ "phrases": {
+  "0": [
+   {
+    "prise": "0_0",
+    "ok": false,
+    "score": 0.737,
+    "problemes": [
+     "0.9 s de son après le dernier mot"
+    ]
+   },
+   {
+    "prise": "0_1",
+    "ok": false,
+    "score": 0.756,
+    "problemes": [
+     "0.9 s de son après le dernier mot"
+    ]
+   },
+   {
+    "prise": "1_0",
+    "ok": false,
+    "score": 0.762,
+    "problemes": [
+     "1.6 s de son après le dernier mot"
+    ]
+   },
+   {
+    "prise": "1_1",
+    "ok": false,
+    "score": 0.758,
+    "problemes": [
+     "1.0 s de son après le dernier mot"
+    ]
+   },
+   {
+    "prise": "2_0",
+    "ok": false,
+    "score": 0.739,
+    "problemes": [
+     "0.9 s de son après le dernier mot"
+    ]
+   },
+   {
+    "prise": "2_1",
+    "ok": false,
+    "score": 0.712,
+    "problemes": [
+     "1.0 s de son après le dernier mot"
+    ]
+   }
+  ],
+  "1": [
+   {
+    "prise": "0_0",
+    "ok": true,
+    "score": 0.834,
+    "problemes": []
+   },
+   {
+    "prise": "0_1",
+    "ok": true,
+    "score": 0.768,
+    "problemes": []
+   }
+  ],
+  "2": [
+   {
+    "prise": "0_0",
+    "ok": false,
+    "score": 0.774,
+    "problemes": [
+     "0.6 s de son après le dernier mot"
+    ]
+   },
+   {
+    "prise": "0_1",
+    "ok": true,
+    "score": 0.715,
+    "problemes": []
+   }
+  ],
+  "3": [
+   {
+    "prise": "0_0",
+    "ok": false,
+    "score": 0.363,
+    "problemes": [
+     "trop lente ou babillage (2.1 car./s)",
+     "silence de 0.81 s au milieu"
+    ]
+   },
+   {
+    "prise": "0_1",
+    "ok": false,
+    "score": 0.393,
+    "problemes": [
+     "trop lente ou babillage (3.7 car./s)"
+    ]
+   },
+   {
+    "prise": "1_0",
+    "ok": false,
+    "score": 0.749,
+    "problemes": [
+     "1.3 s de son après le dernier mot"
+    ]
+   },
+   {
+    "prise": "1_1",
+    "ok": false,
+    "score": 0.381,
+    "problemes": [
+     "trop lente ou babillage (3.0 car./s)"
+    ]
+   },
+   {
+    "prise": "2_0",
+    "ok": false,
+    "score": 0.771,
+    "problemes": [
+     "1.1 s de son après le dernier mot"
+    ]
+   },
+   {
+    "prise": "2_1",
+    "ok": false,
+    "score": 0.772,
+    "problemes": [
+     "0.8 s de son après le dernier mot"
+    ]
+   }
+  ],
+  "4": [
+   {
+    "prise": "0_0",
+    "ok": false,
+    "score": 0.71,
+    "problemes": [
+     "0.6 s de son après le dernier mot"
+    ]
+   },
+   {
+    "prise": "0_1",
+    "ok": false,
+    "score": 0.668,
+    "problemes": [
+     "mot(s) inaudible(s) : à",
+     "0.7 s de son après le dernier mot"
+    ]
+   },
+   {
+    "prise": "1_0",
+    "ok": false,
+    "score": 0.614,
+    "problemes": [
+     "1.0 s de son après le dernier mot"
+    ]
+   },
+   {
+    "prise": "1_1",
+    "ok": false,
+    "score": 0.679,
+    "problemes": [
+     "mot(s) inaudible(s) : à",
+     "0.6 s de son après le dernier mot"
+    ]
+   },
+   {
+    "prise": "2_0",
+    "ok": false,
+    "score": 0.67,
+    "problemes": [
+     "mot(s) inaudible(s) : à",
+     "0.7 s de son après le dernier mot"
+    ]
+   },
+   {
+    "prise": "2_1",
+    "ok": false,
+    "score": 0.64,
+    "problemes": [
+     "mot(s) inaudible(s) : à",
+     "1.3 s de son après le dernier mot"
+    ]
+   }
+  ],
+  "5": [
+   {
+    "prise": "0_0",
+    "ok": true,
+    "score": 0.757,
+    "problemes": []
+   },
+   {
+    "prise": "0_1",
+    "ok": true,
+    "score": 0.806,
+    "problemes": []
+   }
+  ],
+  "6": [
+   {
+    "prise": "0_0",
+    "ok": false,
+    "score": 0.776,
+    "problemes": [
+     "1.5 s de son après le dernier mot"
+    ]
+   },
+   {
+    "prise": "0_1",
+    "ok": false,
+    "score": 0.801,
+    "problemes": [
+     "1.0 s de son après le dernier mot"
+    ]
+   },
+   {
+    "prise": "1_0",
+    "ok": false,
+    "score": 0.742,
+    "problemes": [
+     "mot(s) inaudible(s) : de",
+     "1.1 s de son après le dernier mot"
+    ]
+   },
+   {
+    "prise": "1_1",
+    "ok": false,
+    "score": 0.758,
+    "problemes": [
+     "mot(s) inaudible(s) : de",
+     "0.9 s de son après le dernier mot"
+    ]
+   },
+   {
+    "prise": "2_0",
+    "ok": false,
+    "score": 0.858,
+    "problemes": [
+     "0.8 s de son après le dernier mot"
+    ]
+   },
+   {
+    "prise": "2_1",
+    "ok": false,
+    "score": 0.835,
+    "problemes": [
+     "0.8 s de son après le dernier mot"
+    ]
+   }
+  ],
+  "7": [
+   {
+    "prise": "0_0",
+    "ok": true,
+    "score": 0.863,
+    "problemes": []
+   },
+   {
+    "prise": "0_1",
+    "ok": true,
+    "score": 0.832,
+    "problemes": []
+   }
+  ],
+  "8": [
+   {
+    "prise": "0_0",
+    "ok": false,
+    "score": 0.494,
+    "problemes": [
+     "trop lente ou babillage (8.7 car./s)"
+    ]
+   },
+   {
+    "prise": "0_1",
+    "ok": false,
+    "score": 0.384,
+    "problemes": [
+     "mot(s) inaudible(s) : les, se",
+     "3.5 s de son après le dernier mot"
+    ]
+   },
+   {
+    "prise": "1_0",
+    "ok": false,
+    "score": 0.49,
+    "problemes": [
+     "trop lente ou babillage (8.5 car./s)"
+    ]
+   },
+   {
+    "prise": "1_1",
+    "ok": false,
+    "score": 0.418,
+    "problemes": [
+     "mot(s) inaudible(s) : ou",
+     "3.3 s de son après le dernier mot"
+    ]
+   },
+   {
+    "prise": "2_0",
+    "ok": false,
+    "score": 0.347,
+    "problemes": [
+     "mots mal prononcés (score 0.44)",
+     "mot(s) inaudible(s) : ou, de, les",
+     "3.2 s de son après le dernier mot"
+    ]
+   },
+   {
+    "prise": "2_1",
+    "ok": false,
+    "score": 0.486,
+    "problemes": [
+     "trop lente ou babillage (8.3 car./s)"
+    ]
+   }
+  ]
+ },
+ "duree_s": 2453,
+ "refus": {
+  "0": [
+   "1.0 s de son après le dernier mot"
+  ],
+  "3": [
+   "0.8 s de son après le dernier mot"
+  ],
+  "4": [
+   "mot(s) inaudible(s) : à",
+   "1.3 s de son après le dernier mot"
+  ],
+  "6": [
+   "0.8 s de son après le dernier mot"
+  ],
+  "8": [
+   "trop lente ou babillage (8.3 car./s)"
+  ]
+ }
+}
