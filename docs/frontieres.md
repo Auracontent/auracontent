@@ -695,8 +695,9 @@ Une chaîne dont toutes les vidéos ont la même forme lasse vite. Pour chaque �
 Un Short de la chaîne est **écrit pour être un Short**, jamais découpé dans un épisode long. Il se lance avec
 `generator_video.yml` (`channel` = `frontieres`, `frontieres_format` = `short`), à la main ou par une tâche cron-job à
 part ; il est déposé dans la file des Shorts (`config/channels/frontieres_shorts.yaml` : YouTube Shorts + TikTok, le
-plus ancien d'abord) et ne prend jamais le créneau de l'épisode long du dimanche. Voix : la clé
-`GEMINI_API_KEY_FRONTIERES_SHORTS` si elle existe, pour garder le quota du jour à la voix de l'épisode long.
+plus ancien d'abord) et ne prend jamais le créneau de l'épisode long du dimanche. Voix : la même clé Gemini que
+l'épisode long (`GEMINI_API_KEY_FRONTIERES`) ; un Short coûte une seule requête, mais le jour où le quota est épuisé,
+la voix de l'épisode long reprend le lendemain (rien d'anormal, section 12 « Le rythme »).
 
 **Le sujet** : la mécanique de la section 1, « Ce qui touche », en une seule scène qu'on comprend en 2 secondes : un
 refus, une ruse, une victoire improbable, un trésor, un défi lancé à plus fort que soi. Un nom propre au plus dans la

@@ -232,9 +232,7 @@ jobs:
       FORMAT: ${{ inputs.frontieres_auto && 'long' || (inputs.frontieres_format == 'shorts' && 'long') || inputs.frontieres_format || 'short' }}
       SHORTS_SEULS: ${{ inputs.frontieres_format == 'shorts' && 'true' || 'false' }}
       AUTO: ${{ inputs.frontieres_auto && 'true' || 'false' }}
-      # quota à part si GEMINI_API_KEY_FRONTIERES existe ; les Shorts natifs prennent GEMINI_API_KEY_FRONTIERES_SHORTS s'il
-      # existe, pour ne pas manger le quota du jour de la voix de l'épisode long (lue bloc par bloc)
-      GEMINI_API_KEY: ${{ (inputs.frontieres_format == 'short' && !inputs.frontieres_auto) && (secrets.GEMINI_API_KEY_FRONTIERES_SHORTS || secrets.GEMINI_API_KEY_FRONTIERES || secrets.GEMINI_API_KEY) || (secrets.GEMINI_API_KEY_FRONTIERES || secrets.GEMINI_API_KEY) }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_FRONTIERES || secrets.GEMINI_API_KEY }}   # quota à part si GEMINI_API_KEY_FRONTIERES existe (épisode long et Shorts natifs : la même clé)
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       WIKIMEDIA_CONTACT: ${{ secrets.WIKIMEDIA_CONTACT }}
       FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}   # vrais sons libres (CC0 / CC BY) : sons.py
