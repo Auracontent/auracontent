@@ -1,0 +1,474 @@
+{
+ "slug": "charte-kouroukan-fouga",
+ "format": "short",
+ "frontieres_format": "short",
+ "structure": "enquête",
+ "collection": "Ce que disent les sources",
+ "title": "La charte de Soundiata, datée de 1236, écrite en 1998",
+ "images": {
+  "cavalier": "File:Djenne Terracotta Equestrian (13th-15th cent).jpg",
+  "kora": "cma:98653",
+  "cor": "File:Mandinka culture. Trumpet or olifan. Muséum de Toulouse. ETH.AF.001.2.3.jpg",
+  "atlas": "File:Catalan Atlas BNF Sheet 6 Mansa Musa (cropped).jpg",
+  "kangaba": "File:Landscape of Kangaba.jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L0@0.6",
+   "image": "cavalier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.35,
+     0.52
+    ]
+   ],
+   "fx": {
+    "depth": 1,
+    "atmo": "poussiere"
+   }
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -14,
+    6,
+    2,
+    17
+   ],
+   "names": [
+    {
+     "text": "MALI",
+     "lon": -4.0,
+     "lat": 16.0,
+     "size": 80
+    },
+    {
+     "text": "GUINÉE",
+     "lon": -10.5,
+     "lat": 9.8,
+     "size": 56
+    },
+    {
+     "text": "SÉNÉGAL",
+     "lon": -14.0,
+     "lat": 14.5,
+     "size": 44
+    },
+    {
+     "text": "CÔTE D'IVOIRE",
+     "lon": -5.0,
+     "lat": 7.2,
+     "size": 44
+    }
+   ],
+   "from": "L0@0.6",
+   "to": "L1@0.55",
+   "cam": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.38,
+     0.62,
+     0.55
+    ]
+   ],
+   "pins": [
+    {
+     "lon": -8.41,
+     "lat": 11.94,
+     "label": "KOUROUKAN FOUGA ?",
+     "at": "w:Kouroukan@L1"
+    }
+   ],
+   "fog": [
+    0.15,
+    0.6
+   ]
+  },
+  {
+   "from": "L1@0.55",
+   "to": "L1.end",
+   "image": "kangaba",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.55,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "kora",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.62,
+     0.6
+    ],
+    [
+     1,
+     0.55,
+     0.5,
+     0.45
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "type": "sign",
+   "lines": [
+    "ARTICLE 20",
+    "MAÎTRE DE L'ESCLAVE,",
+    "NON DU SAC QU'IL PORTE"
+   ],
+   "from": "L3",
+   "to": "L4"
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -14,
+    6,
+    2,
+    17
+   ],
+   "names": [
+    {
+     "text": "MALI",
+     "lon": -4.0,
+     "lat": 16.0,
+     "size": 80
+    },
+    {
+     "text": "GUINÉE",
+     "lon": -10.5,
+     "lat": 9.2,
+     "size": 56
+    },
+    {
+     "text": "SIERRA LEONE",
+     "lon": -11.5,
+     "lat": 7.0,
+     "size": 40
+    }
+   ],
+   "from": "L4",
+   "to": "L5",
+   "cam": [
+    [
+     0,
+     0.45,
+     0.6,
+     0.8
+    ],
+    [
+     1,
+     0.4,
+     0.62,
+     0.5
+    ]
+   ],
+   "pins": [
+    {
+     "lon": -9.31,
+     "lat": 10.38,
+     "label": "KANKAN",
+     "at": "w:Kankan@L4"
+    }
+   ],
+   "fog": [
+    0.15,
+    0.6
+   ]
+  },
+  {
+   "type": "card",
+   "title": "MARS 1998",
+   "sub": "Atelier de Kankan, du 3 au 12 mars",
+   "from": "L5",
+   "to": "L6"
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "cor",
+   "keys": [
+    [
+     0,
+     0.3,
+     0.7,
+     0.5
+    ],
+    [
+     1,
+     0.65,
+     0.3,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "atlas",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.35,
+     0.6
+    ],
+    [
+     1,
+     0.55,
+     0.38,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L8",
+   "to": "fin",
+   "image": "cavalier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.35,
+     0.52
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.6
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  }
+ ],
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/OqbVyIfT2Uw",
+   "vues": 500000,
+   "reprend": "question-paradoxe posée dans la 1re phrase, titre court, carte de l'Afrique tôt avec un point d'interrogation ; 74 s chez eux, ici 37 s"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/BHOorJ6h0BA",
+   "vues": 804000,
+   "reprend": "une question ouverte et un chiffre à l'écran dès la 1re seconde, réponse gardée pour la fin"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/dBrqP22GKSI",
+   "vues": 995000,
+   "reprend": "sujet compris sans le son : un seul sujet en gros plan. Transcriptions indisponibles : jugé sur titres et miniatures"
+  }
+ ],
+ "rarete": {
+  "recherche": "Kouroukan Fouga",
+  "verdict": "saturé",
+  "videos": [
+   "https://www.youtube.com/watch?v=hYcDQJ1o8dw",
+   "https://www.youtube.com/watch?v=qHq05y9-zOo",
+   "https://www.youtube.com/watch?v=idwdG3Ij5zE"
+  ],
+  "angle": "Les vidéos existantes récitent les 44 articles comme une constitution de 1236. Celle-ci pose la question que les historiens posent : la charte a été mise par écrit à Kankan en mars 1998, et sa date est disputée (UNESCO : tradition orale du début du XIIIe siècle ; F. Simonis : invention de 1998)."
+ },
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Charte_du_Manden (1236 selon la tradition ; Kankan, mars 1998, Siriman Kouyaté compose le texte de 44 articles ; UNESCO 2009 ; Simonis : « l'invention de la charte date en effet de mars 1998 »)",
+  "https://en.wikipedia.org/wiki/Kouroukan_Fouga (art. 20, art. 41 ; site souvent placé près de Kangaba, d'autres récits à Dakajalan ; atelier de Kankan 1998)",
+  "https://ich.unesco.org/en/RL/manden-charter-proclaimed-in-kurukan-fuga-00290 (inscrite en 2009 ; « early thirteenth century » ; transmission orale ; site au Mali près de la frontière guinéenne)",
+  "https://diasporas-noires.com/la-charte-de-kouroukan-fouga/ (art. 20 : « On est maître de l'esclave et non du sac qu'il porte » ; atelier régional de Kankan du 3 au 12 mars 1998)",
+  "https://edition.uqam.ca/afroglobe/article/download/982/276/3749 (La charte du Mandé : reconfigurations textuelles et mémorielles)",
+  "Calcul : 1236 -> 1998 = 762 ans"
+ ],
+ "caption": "On la date de 1236, au temps de Soundiata Keïta. Elle n'a été mise par écrit qu'en mars 1998, à Kankan : l'UNESCO y voit une tradition orale du XIIIe siècle, l'historien Francis Simonis une invention récente. Et toi, tu y crois ? #histoire #mali #soundiata",
+ "voice": {
+  "name": "Orus",
+  "pause": 0.4
+ },
+ "lines": [
+  {
+   "text": "Une charte datée de 1236 n'a été mise par écrit qu'en 1998.",
+   "pause": 0.6
+  },
+  {
+   "text": "Selon la tradition, Soundiata Keïta la proclame à Kouroukan Fouga, près de la frontière guinéenne.",
+   "pause": 0.4,
+   "say": "Selon la tradition, Soundiata Kéta la proclame à Kourou-kan Fouga, près de la frontière guinéenne."
+  },
+  {
+   "text": "44 articles, transmis de bouche à oreille pendant plus de sept siècles.",
+   "pause": 0.5
+  },
+  {
+   "text": "Article 20 : « On est maître de l'esclave et non du sac qu'il porte. »",
+   "pause": 0.9,
+   "say": "Article vingt : « On est maître de l'esclave, et non du sac qu'il porte. »"
+  },
+  {
+   "text": "En mars 1998, à Kankan, en Guinée, des traditionalistes récitent les 44 articles.",
+   "pause": 0.4
+  },
+  {
+   "text": "Siriman Kouyaté en compose le texte écrit.",
+   "pause": 0.5,
+   "say": "Siriman Kou-ya-té en compose le texte écrit."
+  },
+  {
+   "text": "Pour l'historien Francis Simonis, la charte est une invention de 1998.",
+   "pause": 0.6
+  },
+  {
+   "text": "Pour l'UNESCO, qui l'inscrit en 2009, c'est une tradition orale du début du XIIIe siècle.",
+   "pause": 0.6
+  },
+  {
+   "text": "Une charte de 1236, ou de 1998 : les historiens se disputent encore.",
+   "pause": 0.4
+  }
+ ],
+ "keywords": [
+  "1236",
+  "1998",
+  "Soundiata",
+  "Kouroukan",
+  "quarante-quatre",
+  "esclave",
+  "Kankan",
+  "Kouyaté",
+  "Simonis",
+  "UNESCO",
+  "2009",
+  "invention"
+ ],
+ "hook_date": "1236",
+ "hook": [
+  "LA CHARTE DE SOUNDIATA",
+  "ÉCRITE EN 1998"
+ ],
+ "header": "LA CHARTE DE KOUROUKAN FOUGA · 1236 ?",
+ "end_title": "LA CHARTE DE KOUROUKAN FOUGA",
+ "grade": "clair",
+ "labels": [
+  {
+   "text": "SITE PRÉSUMÉ · KANGABA, MALI AUJOURD'HUI",
+   "from": "L1@0.6",
+   "to": "L1.end"
+  },
+  {
+   "text": "KORA · AVANT 1918",
+   "from": "L2+0.2",
+   "to": "L3-0.2"
+  },
+  {
+   "text": "COR MANDINGUE · MUSÉE DE TOULOUSE",
+   "from": "L6+0.3",
+   "to": "L7-0.2"
+  },
+  {
+   "text": "SOUVERAIN DU MALI · ATLAS CATALAN, 1375",
+   "from": "L7+0.3",
+   "to": "L8-0.2"
+  },
+  {
+   "text": "CAVALIER · MALI, XIIIe-XVe S.",
+   "from": "L0+0.5",
+   "to": "L0@0.6"
+  }
+ ],
+ "stamps": [
+  {
+   "text": "1998",
+   "at": "w:1998@L4",
+   "until": "L5",
+   "size": 130,
+   "y": 900
+  }
+ ],
+ "flash": [
+  "L4"
+ ],
+ "music": {
+  "region": "sahel",
+  "sections": [
+   [
+    0,
+    "L3",
+    "mineur",
+    4.2,
+    1
+   ],
+   [
+    "L3",
+    "L4",
+    "mineur",
+    3.8,
+    2
+   ],
+   [
+    "L4",
+    "L7",
+    "mineur",
+    3.8,
+    3
+   ],
+   [
+    "L7",
+    "fin",
+    "sauta",
+    4.2,
+    1
+   ]
+  ],
+  "drone": [
+   [
+    0,
+    "L0"
+   ]
+  ],
+  "hits": [
+   [
+    "L4-0.03",
+    0.9
+   ]
+  ]
+ }
+}
