@@ -1,0 +1,86 @@
+{
+ "duration": 45.698,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 1.797,
+   "text": "Ta banque te facture des trucs invisibles."
+  },
+  {
+   "t0": 2.297,
+   "t1": 5.272,
+   "text": "Ton relevé, tu le survoles. Les frais sont discrets."
+  },
+  {
+   "t0": 5.472,
+   "t1": 7.105,
+   "text": "Voilà comment les repérer en trois minutes."
+  },
+  {
+   "t0": 7.305,
+   "t1": 9.414,
+   "text": "Minute une : cherche les abonnements."
+  },
+  {
+   "t0": 9.614,
+   "t1": 11.66,
+   "text": "Par exemple, la cotisation de ta carte bancaire."
+  },
+  {
+   "t0": 11.86,
+   "t1": 15.154,
+   "text": "Minute deux : les frais de fonctionnement. Comme la tenue de compte."
+  },
+  {
+   "t0": 15.354,
+   "t1": 18.014,
+   "text": "Minute trois : les incidents. C'est là que ça pique."
+  },
+  {
+   "t0": 18.414,
+   "t1": 19.939,
+   "text": "Surtout la commission d'intervention."
+  },
+  {
+   "t0": 20.139,
+   "t1": 23.319,
+   "text": "La loi la plafonne à 8 € par opération, et 80 € par mois."
+  },
+  {
+   "t0": 23.519,
+   "t1": 25.396,
+   "text": "Imagine trois commissions de 8 € dans le mois."
+  },
+  {
+   "t0": 25.596,
+   "t1": 28.694,
+   "text": "Le problème, ce n'est pas le montant. C'est que personne ne regarde."
+  },
+  {
+   "t0": 29.194,
+   "t1": 32.235,
+   "text": "Et ta banque doit t'envoyer un relevé de tes frais, chaque année, en janvier."
+  },
+  {
+   "t0": 32.435,
+   "t1": 35.423,
+   "text": "Il les classe déjà : abonnements, fonctionnement, incidents."
+  },
+  {
+   "t0": 35.623,
+   "t1": 39.173,
+   "text": "L'astuce : surligne chaque ligne de frais. Et demande-toi si tu t'en sers."
+  },
+  {
+   "t0": 39.373,
+   "t1": 42.887,
+   "text": "Et si ta banque te juge fragile, les frais d'incidents sont plafonnés à 25 € par mois."
+  },
+  {
+   "t0": 43.087,
+   "t1": 45.698,
+   "text": "La suite : comment te faire rembourser des frais bancaires injustes."
+  }
+ ],
+ "source": "gemini"
+}
