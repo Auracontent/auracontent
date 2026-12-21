@@ -18,6 +18,6 @@ publish:
     categoryId: "27"
     containsSyntheticMedia: true
   delay_between_platforms: 15
-  first_comment: "▶ L'histoire complète est sur la chaîne, en vidéo longue. Quel roi, quel royaume veux-tu voir ensuite ?"
+  first_comment: "▶ D'autres histoires de l'Afrique d'avant les frontières sont sur la chaîne. Quel roi, quel royaume veux-tu voir ensuite ?"
   fallback_hashtags: "#histoire #afrique #histoireafricaine #avantlesfrontieres #shorts"
   brand_hashtag: "#avantlesfrontieres"

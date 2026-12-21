@@ -54,6 +54,10 @@ des archives (section « Positionnement » de la doc). Elles sont générées pe
 les archives s'animent avec le relief et les ambiances `fx.atmo` (fumée, braises, poussière, lueur).
 Format long : un récit continu sans cartons de chapitre, voix très grave et proche (doc section 12) ; deux vidéos ne se
 ressemblent jamais (`"structure"` différente des 2 précédentes, musique qui change, doc section 13).
+Format long, ce qui retient (21/12/2026, doc section 12) : une question avant le 110e mot, aucune annonce dans la 1re
+minute, pas de détour par le présent dans l'ouverture, titre, miniature et 1re image sur la même scène, voix
+`"rythme": "vivant"`. Shorts : écrits pour être des Shorts (`frontieres_format` = `short`, doc section 14), plus
+d'extraits automatiques de l'épisode long ; déposés dans la file `frontieres_shorts`.
 
 ## Shorts « expliqué par un bonhomme » (chaîne finance)
 Quand on te demande un short « bonhomme » pour Le Fric en Clair (tâche `finance` du workflow `generator_video.yml`,

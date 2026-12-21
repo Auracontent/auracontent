@@ -74,9 +74,15 @@ def _history(ep: Path) -> list[dict] | None:
     return out
 
 
+def _date(ep: Path) -> str | None:
+    """Date du dossier (AAAA-MM-JJ-…) : les règles d'écriture du 21/12 ne s'appliquent qu'aux épisodes datés après
+    (lint.LONG_RULES_SINCE) ; un essai sans date les suit toujours."""
+    return ep.name[:10] if re.match(r"\d{4}-\d{2}-\d{2}-", ep.name) else None
+
+
 def check_plan(r: Renderer) -> None:
     """Règles éditoriales (lint.py) : les avertissements s'affichent, les erreurs bloquent la planche."""
-    errors, warnings = lint.check(r.plan, r.shots, _history(r.ep))
+    errors, warnings = lint.check(r.plan, r.shots, _history(r.ep), _date(r.ep))
     if r.plan.get("format") == "long" and r.plan.get("shorts"):   # passages choisis pour les Shorts (shorts.py)
         from . import shorts as _shorts
         errors += [f"[shorts] {m}" for m in _shorts.problems(r.plan, r.tl)]
@@ -292,7 +298,7 @@ def main(argv=None) -> int:
         if s == "fetch":
             commons.fetch(ep)
         elif s == "voice":
-            errs = lint.text_errors(json.loads((ep / "plan.json").read_text(encoding="utf-8")), _history(ep))
+            errs = lint.text_errors(json.loads((ep / "plan.json").read_text(encoding="utf-8")), _history(ep), _date(ep))
             if errs:                                # avant Gemini : une voix refusée ensuite gâche le quota du jour
                 raise SystemExit("texte refusé avant la voix (docs/frontieres.md) :\n" + "\n".join(f"   ❌ {e}" for e in errs)
                                  + "\nCorrige les phrases de plan.json et relance voice.")

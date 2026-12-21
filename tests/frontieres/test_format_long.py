@@ -21,6 +21,7 @@ def test_mise_en_page_par_format():
 
 def _plan(words_per_line=10, n_lines=150, chapters=3):
     lines = [{"text": " ".join(["mot"] * (words_per_line - 1)) + " fin."} for _ in range(n_lines)]
+    lines[2] = {"text": "Comment ce roi a-t-il pu tenir aussi longtemps ?"}    # l'enjeu en question, tôt (21/12)
     for k in range(chapters):
         lines[k * (n_lines // chapters)]["chapitre"] = True
     return {"format": "long", "title": "Le roi requin d'Abomey et ses trésors", "lines": lines,
@@ -173,10 +174,12 @@ def test_annonce_dans_la_premiere_minute():
     plan = _plan()
     plan["lines"][6] = {"text": "Pour comprendre cette nuit, il faut remonter le temps, et d'abord faire connaissance "
                                 "avec le royaume."}
-    _, warnings = lint.check(plan, _shots(), [])
+    errors, _ = lint.check(plan, _shots(), [])                     # depuis le 22/12/2026 : une erreur
+    assert any(e.startswith("[annonce]") and "phrase 6" in e for e in errors)
+    _, warnings = lint.check(plan, _shots(), [], "2026-12-12")     # épisode d'avant : un avertissement, comme avant
     assert any(w.startswith("[annonce]") and "phrase 6" in w for w in warnings)
     plan["lines"][6] = {"text": "Ce royaume s'appelle le Danxomè. Les Français écriront Dahomey."}
-    assert not [w for w in lint.check(plan, _shots(), [])[1] if w.startswith("[annonce]")]
+    assert not [x for x in sum(lint.check(plan, _shots(), []), []) if x.startswith("[annonce]")]
 
 
 def test_format_long_une_archive_ne_revient_pas():
@@ -191,3 +194,47 @@ def test_format_long_une_archive_ne_revient_pas():
     assert rep(sh) == []
     sh.append({"type": "image", "image": "b", "keys": [[0, .5, .5, .8]], "t0": 330, "t1": 340})
     assert len(rep(sh)) == 1 and "« b »" in rep(sh)[0]
+
+
+def test_ce_qui_retient_le_format_long():
+    """21/12/2026 : question avant le 110e mot, pas d'annonce dans la 1re minute, détour et relances signalés ; les
+    épisodes datés d'avant gardent les règles d'avant."""
+    plan = _plan()
+    rules = lambda p, d=None: lint.check(p, _shots(), [], d)
+    plan["lines"][2] = {"text": "mot " * 9 + "fin."}
+    assert any(e.startswith("[question]") for e in rules(plan)[0])            # aucune question
+    plan["lines"][3]["text"] = "Comment ce roi a-t-il pu tenir douze ans ?"
+    errors, warnings = rules(plan)
+    assert not [e for e in errors if e.startswith(("[question]", "[annonce]"))]
+    assert any(w.startswith("[relance]") for w in warnings)                    # 1 500 mots sans autre question
+    plan["lines"][6]["text"] = "Pour comprendre cette nuit, il faut remonter le temps."
+    assert any(e.startswith("[annonce]") for e in rules(plan)[0])
+    assert any(e.startswith("[annonce]") for e in lint.text_errors(plan, [], None))   # vu avant la voix
+    plan["lines"][0]["text"] = "À Accra, en 1957, un pays prend le nom d'un empire."
+    assert any(w.startswith("[detour]") for w in rules(plan)[1])
+    old = rules(plan, "2026-12-20")                                             # Soundiata, en cours : règles d'avant
+    assert not [e for e in old[0] if e.startswith(("[question]", "[annonce]"))]
+    assert any(w.startswith("[annonce]") for w in old[1])
+
+
+def test_voix_vivante_seulement_si_demandee():
+    plan = {"format": "long", "voice": {"rythme": "vivant"}, "lines": [{"text": "Le roi refuse."}]}
+    assert voice.RYTHME_VIVANT in voice.prompt_for(plan, ["Le roi refuse."])[0]
+    plan["voice"] = {}                                   # épisode en cours de lecture : même direction qu'avant
+    assert voice.RYTHME_VIVANT not in voice.prompt_for(plan, ["Le roi refuse."])[0]
+
+
+def test_hook_date_au_dessus_du_carton(tmp_path):
+    from auracontent.channels.frontieres.frames import Renderer
+    from tests.frontieres.test_frontieres import _episode
+    ep = _episode(tmp_path, [{"from": 0, "to": "fin", "image": "a", "keys": [[0, .5, .5, 1]]}])
+    import json
+    plan = json.loads((ep / "plan.json").read_text())
+    plan.update(hook=["IL BRÛLE SON PALAIS", "AVANT L'ENNEMI"], hook_date="1892")
+    (ep / "plan.json").write_text(json.dumps(plan, ensure_ascii=False))
+    r = Renderer(ep, timeline.load(ep))
+    top = r.hook_y - r.hook.shape[0] / 2
+    assert r.hook.shape[0] > 480 and top >= 240        # la date en plus, et tout dans la bande des miniatures
+    assert not [e for e in lint.check(plan, [], [])[0] if e.startswith("[hook]")]
+    plan["hook_date"] = "IL Y A LONGTEMPS"
+    assert any(e.startswith("[hook]") for e in lint.check(plan, [], [])[0])

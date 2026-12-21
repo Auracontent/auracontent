@@ -62,6 +62,15 @@ LONG_MAP_AFTER = 15.0         # format long : pas de carte pendant l'accroche
 # Phrases d'annonce qui arrêtent le récit au moment où le spectateur décide de rester (format long, 1re minute).
 ANNONCES = re.compile(r"(?i)\b(?:il faut (?:d'abord )?remonter|remontons|faire connaissance avec|"
                       r"pour comprendre (?:cette|cet|ce|ces|cela|ça|l'|la |le |les ))")
+# Format long, leçons du 21/12/2026 (Blood River, notre meilleure vidéo longue, contre Béhanzin, Soumaoro et Ghana) :
+# Blood River pose sa question au 88e mot (« Comment une telle armée a-t-elle pu se briser en une seule matinée ? ») ;
+# Béhanzin au 1 409e, Soumaoro au 907e. Sans question tôt, le spectateur n'a aucune raison de rester (35 % restants à
+# 0:31 sur Béhanzin). Ghana s'ouvrait sur Accra en 1957 alors que le titre promet un empire médiéval.
+LONG_RULES_SINCE = "2026-12-22"   # épisodes datés avant : règles d'avant (Soundiata, en cours de lecture le 21/12)
+LONG_QUESTION_WORDS = 110         # ~40 s de voix grave : la 1re question (ou l'enjeu en question) avant ce mot
+LONG_ANNONCE_WORDS = 160          # ~1 min : une annonce dans cette zone est une erreur (avant : simple avertissement)
+LONG_RELANCE_WORDS = 400          # au-delà sans nouvelle question, avertissement : relancer la tension
+DETOUR = re.compile(r"(?i)\b(?:aujourd'hui|de nos jours|actuellement|19[0-9]{2}|20[0-9]{2})\b")
 # Deux vidéos de suite ne se ressemblent pas : chaque épisode choisit sa construction (`"structure"`) et ne reprend
 # ni celle des 2 précédents, ni la même suite de modes musicaux que le précédent.
 STRUCTURES = ("enquête", "portrait", "objet", "bataille", "trajet", "procès", "compte à rebours", "double destin",
@@ -146,10 +155,11 @@ def sameness(plan: dict, history: list[dict]) -> list[str]:
 EXTRAIT_SKIP = ("map", "ouverture", "longueur", "boucle", "date", "tic", "ressemble", "densite", "chapitres", "rythme")
 
 
-def check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> tuple[list[str], list[str]]:
+def check(plan: dict, shots: list[dict], history: list[dict] | None = None,
+          episode_date: str | None = None) -> tuple[list[str], list[str]]:
     """Voir _check ; un Short tiré d'un épisode long (`extrait_de`) garde les règles des documents (journal, film,
     bruitage, répétition, titre) mais pas celles d'écriture d'un Short original (le texte vient de l'épisode long)."""
-    errors, warnings = _check(plan, shots, history)
+    errors, warnings = _check(plan, shots, history, episode_date)
     if plan.get("extrait_de"):
         skip = tuple(f"[{r}]" for r in EXTRAIT_SKIP)
         errors = [e for e in errors if not e.startswith(skip)]
@@ -157,7 +167,8 @@ def check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> t
     return errors, warnings
 
 
-def _check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> tuple[list[str], list[str]]:
+def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
+           episode_date: str | None = None) -> tuple[list[str], list[str]]:
     """(erreurs, avertissements) pour un plan dont les plans `shots` ont leurs temps `t0`/`t1` résolus.
 
     `history` : les plans des épisodes précédents (du plus ancien au plus récent) ; None = pas de contrôle des tics
@@ -177,7 +188,13 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> 
         err("date", f"la 1re phrase ouvre sur une date (« {lines[0]['text'][:50]} ») : ouvre sur le paradoxe, "
                     "la date vient après")
 
+    hd = str(plan.get("hook_date", "")).strip()
+    if hd and (len(hd) > 18 or not re.search(r"\d{3,4}", hd)):
+        err("hook", f"hook_date « {hd} » : une année (« 1892 »), avec le lieu au besoin (« 1891 · KATANGA »), "
+                    "18 caractères au plus")
     long = plan.get("format") == "long"
+    if long and (episode_date is None or episode_date >= LONG_RULES_SINCE):
+        long_story_rules(lines, err, warnings)
     map_before = LONG_MAP_BEFORE if long else MAP_BEFORE
     if shots:
         s0 = shots[0]
@@ -198,7 +215,7 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> 
             err("map", f"carte à {maps[0]['t0']:.1f} s : en format long, l'accroche montre ce que dit la voix (le "
                        f"personnage, l'objet, la scène) ; la carte vient après {LONG_MAP_AFTER:g} s, quand le récit "
                        "situe le lieu")
-        if long:
+        if long and episode_date is not None and episode_date < LONG_RULES_SINCE:
             for i, ln in enumerate(lines[:15]):
                 if ANNONCES.search(ln.get("text", "")):
                     warnings.append(f"[annonce] phrase {i} (« {ln['text'][:60]} ») : une annonce (« il faut remonter "
@@ -337,15 +354,50 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> 
     return errors, warnings
 
 
-TEXT_RULES = ("tic", "date", "longueur", "titre")
+def long_story_rules(lines: list[dict], err, warnings: list[str]) -> None:
+    """Format long : une question dans les ~40 premières secondes, pas d'annonce dans la 1re minute, pas de détour
+    par le présent dans l'ouverture, et une relance au moins tous les ~400 mots (docs/frontieres.md, section 12,
+    « Ce qui retient »)."""
+    words, first_q, last_q, gaps = 0, None, 0, []
+    for i, ln in enumerate(lines):
+        tx = ln.get("text", "")
+        if words < LONG_ANNONCE_WORDS and ANNONCES.search(tx):
+            err("annonce", f"phrase {i} (« {tx[:60]} ») : une annonce (« il faut remonter le temps », « pour "
+                           "comprendre… ») dans la 1re minute arrête le récit ; entre dans le passé par un fait")
+        if "?" in tx:
+            if first_q is None:
+                first_q = words
+            if words - last_q > LONG_RELANCE_WORDS and last_q:
+                gaps.append((last_q, words))
+            last_q = words
+        words += len(tx.split())
+    if first_q is None or first_q > LONG_QUESTION_WORDS:
+        where = f"au mot {first_q}" if first_q is not None else "absente"
+        err("question", f"1re question {where} : pose l'enjeu en question avant le mot {LONG_QUESTION_WORDS} "
+                        "(~40 s), comme Blood River (« Comment une telle armée a-t-elle pu se briser en une seule "
+                        "matinée ? », mot 88) ; sans elle, le spectateur n'a pas de raison de rester")
+    if first_q is not None and words - last_q > LONG_RELANCE_WORDS:
+        gaps.append((last_q, words))
+    for a, b in gaps:
+        warnings.append(f"[relance] du mot {a} au mot {b} sans nouvelle question : relance la tension (une menace, "
+                        "un doute, « mais ce qu'il ignore… ») au moins tous les ~400 mots")
+    for i, ln in enumerate(lines[:4]):
+        m = DETOUR.search(ln.get("text", ""))
+        if m:
+            warnings.append(f"[detour] phrase {i} (« {m.group(0)} ») : l'ouverture passe par le présent ou le XXe "
+                            "siècle ; montre d'abord la scène que promettent le titre et la miniature, le présent "
+                            "vient à la fin (« ce qu'il en reste »)")
 
 
-def text_errors(plan: dict, history: list[dict] | None = None) -> list[str]:
+TEXT_RULES = ("tic", "date", "longueur", "titre", "question", "annonce")
+
+
+def text_errors(plan: dict, history: list[dict] | None = None, episode_date: str | None = None) -> list[str]:
     """Règles qui ne dépendent que du texte : vérifiées AVANT la voix, pour ne pas dépenser le quota Gemini sur une
     voix que la planche refusera ensuite (Abomey, 12/12 : 119 mots refusés après génération, quota épuisé)."""
     if plan.get("extrait_de"):
         return []                                   # texte et voix repris de l'épisode long
-    errors, _ = check(plan, [], history)
+    errors, _ = check(plan, [], history, episode_date)
     return [e for e in errors if e.startswith(tuple(f"[{r}]" for r in TEXT_RULES))]
 
 

@@ -39,6 +39,12 @@ AUDIO_PROFILE_LONG = ("AUDIO PROFILE: A French documentary narrator with a very 
                       "never loud.")
 SCENE_LONG = ("THE SCENE: Late at night in a dark, quiet sound booth. He narrates a long true story for a film and "
               "holds the listener with calm, low tone and silences rather than volume.")
+# 21/12/2026 : huit minutes d'une voix grave toujours au même débit lassent. Avec `"voice": {"rythme": "vivant"}`
+# (nouveaux épisodes longs ; les épisodes en cours de lecture gardent leur direction, pour garder le même timbre d'un
+# bloc à l'autre), la voix reste grave et proche, mais son rythme suit le récit.
+RYTHME_VIVANT = ("He is never monotonous: a little faster and tenser when the action moves (an attack, a flight, a "
+                 "betrayal), slower and lower just before a reveal, with a hint of disbelief on the most surprising "
+                 "facts. Same deep, close voice throughout.")
 DEFAULT_STYLE = ("Natural, unhurried storytelling, like real speech, never like an announcer or a reading. "
                  "Let sentences land; a short breath before a reveal. Respectful and sober: just the facts.")
 ROOM_TONE_DB = -64       # « silence de pièce » sous toute la voix : jamais de silence numérique absolu
@@ -97,7 +103,8 @@ def prompt_for(plan: dict, texts: list[str], plain: bool = False) -> tuple[str, 
     if plain:
         header = [AUDIO_PROFILE_LONG if long else AUDIO_PROFILE, rule]
     else:
-        notes = [DEFAULT_STYLE] + ([fix(v["style"])] if v.get("style") else [])
+        notes = [DEFAULT_STYLE] + ([RYTHME_VIVANT] if long and v.get("rythme") == "vivant" else []) \
+            + ([fix(v["style"])] if v.get("style") else [])
         notes += [f"Line {i + 1} of the transcript: {fix(ln['direction'])}"
                   for i, ln in enumerate(plan["lines"]) if ln.get("direction")]
         header = [AUDIO_PROFILE_LONG if long else AUDIO_PROFILE, SCENE_LONG if long else SCENE,
