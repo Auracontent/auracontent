@@ -1,0 +1,436 @@
+{
+ "slug": "nicaise-innocents-deportes",
+ "title": "Napoléon a échappé à une bombe, puis puni des innocents",
+ "caption": "Il y a 226 ans jour pour jour, le soir du 24 décembre 1800, une machine infernale explose derrière le carrosse du Premier consul. Les coupables étaient royalistes ; ce sont des Jacobins qu'on a exilés. Tu connaissais la rue Saint-Nicaise ? #histoire #napoleon #paris",
+ "anniversaire": "12-24",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Attentat_de_la_rue_Saint-Nicaise",
+  "https://en.wikipedia.org/wiki/Plot_of_the_rue_Saint-Nicaise",
+  "https://fr.wikipedia.org/wiki/Joseph_Fouch%C3%A9",
+  "https://commons.wikimedia.org/wiki/Category:Plot_of_the_rue_Saint-Nicaise"
+ ],
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/XEUsXKWR0cA",
+   "vues": 3100000,
+   "reprend": "21 s, Napoléon en tête et la carte sous lui : sujet compris sans le son, nom que tout le monde connaît"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/smgotFzYxZE",
+   "vues": 1600000,
+   "reprend": "un chiffre-choc sur Napoléon dit en une phrase, un seul gros mot sur l'image, court (~35 s au lieu de 60 s)"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/FefwaijUFtM",
+   "vues": 771000,
+   "reprend": "injustice d'État française sur archive en 1re image, accroche en 2 blocs (blanc puis rouge), date et lieu après l'accroche"
+  }
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, dry and incredulous, almost matter-of-fact. Tension builds slowly on the barrel and the young girl, a held silence after the death toll, then cold, quiet irony on the last two sentences.",
+  "tempo": 1.0,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Napoléon échappe à une bombe, et punit les innocents.",
+   "pause": 0.5
+  },
+  {
+   "text": "Le 24 décembre 1800, à Paris, un tonneau l'attend rue Saint-Nicaise.",
+   "pause": 0.4,
+   "say": "Le vingt-quatre décembre mille huit cents, à Paris, un tonneau l'attend rue Saint-Nicaise."
+  },
+  {
+   "text": "Dix cercles de fer, de la poudre, des clous.",
+   "pause": 0.35
+  },
+  {
+   "text": "Une fillette de 14 ans tient la jument pour 12 sous.",
+   "pause": 0.5,
+   "say": "Une fillette de quatorze ans tient la jument pour douze sous."
+  },
+  {
+   "text": "Le cocher, un peu ivre, fonce. La bombe explose derrière lui.",
+   "pause": 0.5
+  },
+  {
+   "text": "22 morts. 46 maisons détruites.",
+   "pause": 0.8,
+   "say": "Vingt-deux morts. Quarante-six maisons détruites."
+  },
+  {
+   "text": "Fouché, son ministre de la Police, accuse les royalistes. Bonaparte refuse de l'entendre.",
+   "pause": 0.8,
+   "direction": "Slow, dry, a flat statement of fact."
+  },
+  {
+   "text": "Le 4 janvier, il fait exiler 130 Jacobins.",
+   "pause": 0.5,
+   "say": "Le quatre janvier, il fait exiler cent trente Jacobins."
+  },
+  {
+   "text": "Les vrais coupables, des chouans, seront exécutés en avril.",
+   "pause": 0.5
+  },
+  {
+   "text": "Napoléon a échappé à la bombe. Les innocents, eux, ont payé.",
+   "pause": 0.3,
+   "direction": "Quiet, dry, final."
+  }
+ ],
+ "keywords": [
+  "napoléon",
+  "bombe",
+  "innocents",
+  "saint-nicaise",
+  "tonneau",
+  "fillette",
+  "jument",
+  "cocher",
+  "morts",
+  "fouché",
+  "royalistes",
+  "bonaparte",
+  "jacobins",
+  "chouans",
+  "exécutés",
+  "payé"
+ ],
+ "hook": [
+  "NAPOLÉON ÉCHAPPE À UNE BOMBE",
+  "ET PUNIT",
+  "LES INNOCENTS"
+ ],
+ "header": "LA MACHINE INFERNALE · 1800",
+ "end_title": "LA RUE SAINT-NICAISE",
+ "images": {
+  "gros": "File:Gros - First Consul Bonaparte (Detail).png",
+  "nd1": "File:Attentat de la rue Saint-Nicaise, 3 nivôse an IX (24 décembre 1800), ND1131.jpg",
+  "nd2": "File:Attentat de la rue Saint-Nicaise, 3 nivôse an IX (24 décembre 1800), ND1132.jpg",
+  "nd3": "File:Attentat de la rue Saint-Nicaise, 3 nivôse an IX (24 décembre 1800), ND1133.jpg",
+  "nd4": "File:Attentat de la rue Saint-Nicaise, 3 nivôse an IX (24 décembre 1800), ND1134.jpg",
+  "g1": "File:Explosion d'une machine infernale Attentat de la rue Saint-Nicaise, le 24 décembre 1800, G.33421.jpg",
+  "g2": "File:Vue de l'explosion de la Machine infernale, rue S.t Nicaise, à Paris. G.29722.jpg",
+  "plot": "File:PlotRueSaint-Nicaise.jpg",
+  "turgot": "File:Turgot Attentat rue St-Nicaise.jpg",
+  "fouche": "File:Joseph Fouché.jpg"
+ },
+ "grade": "clair",
+ "shots": [
+  {
+   "from": 0,
+   "to": "L0@0.6",
+   "image": "gros",
+   "keys": [
+    [
+     0,
+     0.42,
+     0.36,
+     0.55
+    ],
+    [
+     1,
+     0.42,
+     0.33,
+     0.47
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -5.5,
+    9.8,
+    41.0,
+    51.3
+   ],
+   "from": "L0@0.6",
+   "to": "L2",
+   "names": [
+    {
+     "text": "FRANCE",
+     "lon": 2.5,
+     "lat": 46.0,
+     "size": 64
+    }
+   ],
+   "cam": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.51,
+     0.24,
+     0.5
+    ]
+   ],
+   "pins": [
+    {
+     "lon": 2.33,
+     "lat": 48.85,
+     "label": "PARIS",
+     "at": "w:Paris@L1"
+    }
+   ]
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "g1",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.52,
+     0.52,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "turgot",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "plot",
+   "keys": [
+    [
+     0,
+     0.2,
+     0.65,
+     0.6
+    ],
+    [
+     1,
+     0.3,
+     0.6,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "g2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.52,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1,
+    "dark": 0.2
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "fouche",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.7
+    ],
+    [
+     1,
+     0.5,
+     0.38,
+     0.6
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "plot",
+   "keys": [
+    [
+     0,
+     0.8,
+     0.95,
+     0.4
+    ],
+    [
+     1,
+     0.8,
+     0.9,
+     0.34
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "g1",
+   "keys": [
+    [
+     0,
+     0.7,
+     0.5,
+     0.6
+    ],
+    [
+     1,
+     0.55,
+     0.55,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L9",
+   "to": "fin",
+   "image": "gros",
+   "keys": [
+    [
+     0,
+     0.42,
+     0.36,
+     0.5
+    ],
+    [
+     1,
+     0.42,
+     0.34,
+     0.42
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  }
+ ],
+ "stamps": [
+  {
+   "text": "22 MORTS",
+   "at": "w:morts@L5",
+   "until": "L5.end",
+   "size": 110,
+   "y": 1150
+  }
+ ],
+ "labels": [
+  {
+   "text": "24 DÉC. 1800 · RUE SAINT-NICAISE",
+   "from": "L1+0.3",
+   "to": "L2-0.2"
+  },
+  {
+   "text": "LA MACHINE INFERNALE",
+   "from": "L2+0.3",
+   "to": "L3-0.2"
+  },
+  {
+   "text": "FOUCHÉ · MINISTRE DE LA POLICE",
+   "from": "L6+0.3",
+   "to": "L7-0.2"
+  },
+  {
+   "text": "EXIL · 4 JANVIER 1801",
+   "from": "L7+0.3",
+   "to": "L8-0.2"
+  }
+ ],
+ "flash": [
+  "L6"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L6",
+    "Dm",
+    4.5
+   ],
+   [
+    "L6",
+    "fin",
+    "Am",
+    3.8
+   ]
+  ],
+  "pulse": [
+   [
+    "L2",
+    "L6",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L4",
+    "L6"
+   ]
+  ],
+  "drone": [
+   [
+    "L6",
+    "L8"
+   ]
+  ],
+  "hits": [
+   [
+    "L6-0.03",
+    0.9
+   ]
+  ]
+ }
+}
