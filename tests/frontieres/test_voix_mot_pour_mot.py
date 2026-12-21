@@ -92,8 +92,52 @@ def test_prises_publiees_acceptees():
         assert voice.extra_speech(spoken, [ln["text"] for ln in lines], []) is None, f
 
 
-def test_paroles_avant_ou_apres_le_texte():
-    words = [{"line": 0, "word": "Une", "start": 33.0, "end": 33.3}, {"line": 0, "word": "fin", "start": 34.0, "end": 34.4}]
-    assert align.edge_problems(words, 35.0, []) == ["33.0 s de paroles avant le texte"]
-    assert align.edge_problems(words, 35.0, [(0.0, 32.8)]) == []      # du silence, pas des paroles
-    assert align.edge_problems(words, 40.0, [(0.0, 32.8)]) == ["5.6 s de paroles après le texte"]
+def _data(name):
+    return json.loads((ROOT / "tests/frontieres/data" / name).read_text(encoding="utf-8"))
+
+
+def _texts(ep):
+    plan = json.loads((ROOT / "episodes/frontieres" / ep / "plan.json").read_text(encoding="utf-8"))
+    return [align.clean_for_alignment(ln.get("say") or ln["text"]) for ln in plan["lines"]]
+
+
+def test_derniere_phrase_tassee_par_l_alignement_acceptee():
+    """Vraie prise du 21/12 : dernier mot « à » 56,6 s, son jusqu'à ~59 s, mais la phrase entière a un débit normal."""
+    words, texts = _data("kouroukan_words.json"), _texts("2026-12-21-charte-kouroukan-fouga")
+    assert align.edge_problems(words, texts, 59.1, []) == []
+    assert align.edge_problems(words, texts, 75.0, []) == ["18.4 s de paroles après le texte"]
+
+
+def test_bloc_soundiata_avec_consignes_refuse():
+    words, texts = _data("soundiata_bloc1_words.json"), _texts("longs/2026-12-20-soundiata-trois-morts")
+    assert align.edge_problems(words, texts, 193.3, []) == ["25.0 s de paroles avant le texte"]
+    assert align.edge_problems(words, texts, 193.3, [(0.0, 24.9)]) == []      # du silence, pas des paroles
+
+
+@pytest.mark.parametrize("n,said", [
+    ("0", "zéro"), ("21", "vingtetun"), ("44", "quarantequatre"), ("71", "soixanteetonze"), ("80", "quatrevingts"),
+    ("81", "quatrevingtun"), ("99", "quatrevingtdixneuf"), ("1236", "milledeuxcenttrentesix"),
+    ("1998", "milleneufcentquatrevingtdixhuit"), ("15 000", "quinzemille"), ("2 000 000", "deuxmillion")])
+def test_nombres_en_un_mot(n, said):
+    assert align.spell_numbers(f"En {n}, oui.") == f"En {said}, oui."
+
+
+def test_bloc_lu_avant_la_correction_est_relu(monkeypatch, tmp_path):
+    calls = []
+
+    def fake(self, prompt, speech, path, script=None):
+        calls.append(script); self.last_model = "gemini-3.8-flash-tts"; path.write_bytes(b"")
+
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    monkeypatch.setattr(audio.AudioEngine, "_gemini_request", fake)
+    monkeypatch.setattr(audio, "audio_duration", lambda p: 2.0)
+    monkeypatch.setattr(voice, "split_take", lambda *a: [1.0])
+    monkeypatch.setattr(voice, "_read", lambda p: np.zeros(48000, np.float32))
+    cache = tmp_path / "blocs"; cache.mkdir()
+    for i in range(2):
+        voice._write(cache / f"00_{i:03d}.wav", np.zeros(24000, np.float32))
+    (cache / "00.txt").write_text("\n".join(TEXTS), encoding="utf-8")       # ancien format : consignes dans le son
+    voice.generate_lines(PLAN, tmp_path)
+    assert len(calls) == 1
+    voice.generate_lines(PLAN, tmp_path)                                      # nouveau format : gardé
+    assert len(calls) == 1

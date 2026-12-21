@@ -75,7 +75,8 @@ def settings(plan: dict) -> dict:
 
 # ---------- contrôle d'une prise ----------
 def spoken_chars(text: str) -> int:
-    return len(re.sub(r"[^\w]", "", text))
+    from .align import spell_numbers
+    return len(re.sub(r"[^\w]", "", spell_numbers(text)))
 
 
 def trim_bounds(x: np.ndarray, floor_db: float = -40) -> tuple[int, int]:

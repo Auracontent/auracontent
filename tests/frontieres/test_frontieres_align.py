@@ -49,7 +49,7 @@ def test_overlapping_lines_are_refused():
 
 
 def test_clean_for_alignment_drops_signs_the_model_cannot_read():
-    assert align.clean_for_alignment("En 1795, elle rouvre : « vitraux » brisés…") == "En 1795, elle rouvre vitraux brisés"
+    assert align.clean_for_alignment("En 1795, elle rouvre : « vitraux » brisés…") == "En milleseptcentquatrevingtquinze, elle rouvre vitraux brisés"
 
 
 def _take_wav(path, lines_words=(9, 7, 8), word=0.25, inner=0.08, gap=1.0):

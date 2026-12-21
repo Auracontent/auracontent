@@ -442,6 +442,12 @@ jobs:
             # seulement un dossier créé par CE lancement : un 2e essai le même jour ne doit pas reprendre l'épisode du 1er
             E=$(comm -13 "$RUNNER_TEMP/episodes_avant.txt" <(ls -d ${{ steps.ep.outputs.base }}/${{ steps.ep.outputs.date }}-*/ 2>/dev/null | sort) | tail -n 1)
             E=${E%/}
+            # aucun dossier créé : le réalisateur a pu reprendre un épisode bloqué (Kouroukan Fouga, 21/12). On prend
+            # celui qu'il a modifié pendant ce lancement, pour montrer son PROBLEME.md au lieu de « aucun épisode »
+            if [ -z "$E" ]; then
+              E=$(git log --author='claude' --name-only --format= "$GITHUB_SHA..HEAD" -- "${{ steps.ep.outputs.base }}" \
+                | grep -oE "^${{ steps.ep.outputs.base }}/20[0-9]{2}-[0-9]{2}-[0-9]{2}-[^/]+" | sort -u | tail -n 1 || true)
+            fi
           fi
           [ -n "$E" ] || { echo "::error::Aucun épisode créé aujourd'hui."; exit 1; }
           # le travail du réalisateur est toujours sauvé (plan, minutage de la voix, crédits) : on peut reprendre
@@ -578,6 +584,7 @@ jobs:
             episodes/frontieres/essais/*/stills.jpg
             episodes/frontieres/*/voice/voice.wav
             episodes/frontieres/*/voice/moteur.json
+            episodes/frontieres/*/voice/gemini_*.wav
             episodes/frontieres/essais/*/voice/voice.wav
             episodes/frontieres/essais/*/voice/moteur.json
             episodes/frontieres/*/img/*.depth.png

@@ -1,15 +1,13 @@
-# Voix impossible le 21/12/2026 : fetch fait, voice échoue (Gemini et Chatterbox)
+# Voix à relancer (21/12/2026)
 
-Plan complet (faits sourcés, archives libres, inspiration et rareté notées), `fetch` réussi (5 archives). `stills` NON lancé :
-la planche demande la voix complète. « Kouroukan Fouga » reste non coché dans `sujets.md`.
+Le plan (`plan.json`) est complet : faits sourcés, archives libres, inspiration et rareté notées. Ne change pas les phrases.
 
-`voice` lancé une seule fois :
-- Gemini : `gemini-3.8-flash-tts` lit 2,4 à 2,5 s de paroles après la fin du texte (3 essais, « la prise ne suit pas le
-  texte ») ; le quota journalier de ce modèle a ensuite été atteint ; `gemini-3.1-flash-tts-preview` répond
-  `finishReason=SAFETY` (sans audio).
-- Chatterbox (secours) : 5 phrases sur 9 sans prise propre après 3 tours (phrases 0, 3, 4, 6, 8 : son parasite après le
-  dernier mot, mot inaudible, babillage sur la dernière phrase). Détail dans `voice/moteur.json`.
+2e essai du 21/12 : Gemini ne lit plus ses consignes. Ses 3 prises ont été refusées pour « 2,4 s de paroles après le
+texte », très probablement à tort : l'alignement ne lisait pas les nombres en chiffres (1236, 1998) et tassait la dernière
+phrase. Même cause pour une partie des refus de Chatterbox. Corrigé dans le moteur (`align.spell_numbers`, `edge_problems`).
 
-Les seuils de contrôle n'ont pas été modifiés. À faire : relancer `voice` quand le quota Gemini est remis à zéro ; si
-Gemini lit encore au-delà du texte, vérifier le texte envoyé (la dernière phrase en particulier), puis `stills`, lire la
-planche, cocher la ligne dans `sujets.md` et supprimer ce fichier. Ne change pas les phrases sans relancer la voix.
+À faire, quand le quota Gemini du jour est remis à zéro (vers 9 h) : `fetch`, `voice` (une seule fois), vérifier que la
+durée est d'environ 45 à 60 s et que rien n'est dit en trop, puis `stills`, lire la planche, et seulement alors cocher
+« Kouroukan Fouga » dans `episodes/frontieres/sujets.md` et supprimer ce fichier.
+Rappel d'angle : la charte est datée de 1236 par la tradition, mise par écrit à Kankan en mars 1998 (UNESCO 2009 :
+tradition orale du début du XIIIe siècle ; Simonis : invention de 1998).
