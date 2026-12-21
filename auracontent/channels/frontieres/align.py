@@ -144,6 +144,22 @@ def take_problems(words: list[dict], texts: list[str]) -> list[str]:
     return out
 
 
+EDGE_SPEECH = 2.0       # parole tolérée avant le premier mot ou après le dernier (s)
+
+
+def edge_problems(words: list[dict], total: float, silences: list[tuple[float, float]]) -> list[str]:
+    """Paroles avant le premier mot du texte ou après le dernier : consignes lues à voix haute, phrase ajoutée.
+    Le silence n'est pas compté."""
+    def spoken(a: float, b: float) -> float:
+        return (b - a) - sum(max(0.0, min(b, y) - max(a, x)) for x, y in silences)
+    if not words:
+        return []
+    before = spoken(0.0, min(w["start"] for w in words))
+    after = spoken(max(w["end"] for w in words), total)
+    return [f"{d:.1f} s de paroles {where} le texte" for d, where in ((before, "avant"), (after, "après"))
+            if d > EDGE_SPEECH]
+
+
 def clean_for_alignment(text: str) -> str:
     """Texte tel qu'il est prononcé, sans les signes que le modèle de phonèmes ne connaît pas (« … », « : »)."""
     text = re.sub(r"[«»“”\"…:;!?()\[\]]", " ", text)

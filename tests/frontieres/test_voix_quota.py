@@ -40,7 +40,7 @@ def test_episode_long_un_seul_modele_et_blocs_gardes(tmp_path, monkeypatch):
     out = tmp_path / "voice"; out.mkdir()
     calls = []
 
-    def fake_request(self, prompt, speech, path):
+    def fake_request(self, prompt, speech, path, script=None):
         calls.append(list(self.gemini_models))
         if len(calls) == 3:
             raise RuntimeError("Gemini m1 HTTP 429: quota PerDay")
@@ -60,7 +60,7 @@ def test_episode_long_un_seul_modele_et_blocs_gardes(tmp_path, monkeypatch):
     assert saved and all(n.startswith(("00_", "01_")) for n in saved)   # les 2 blocs lus sont gardés
     calls.clear()
     monkeypatch.setattr(audio.AudioEngine, "_gemini_request",
-                        lambda self, p, s, path: (calls.append(list(self.gemini_models)), setattr(self, "last_model",
+                        lambda self, p, s, path, script=None: (calls.append(list(self.gemini_models)), setattr(self, "last_model",
                                                   self.gemini_models[0]), path.write_bytes(b"")))
     pieces = voice.generate_lines(plan, out)                         # relance : seulement les blocs manquants
     assert len(pieces) == 40 and len(calls) == len(voice.blocks(plan, [ln["text"] for ln in plan["lines"]])) - 2

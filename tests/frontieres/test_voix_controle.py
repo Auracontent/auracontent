@@ -118,7 +118,7 @@ def test_dernier_essai_consigne_minimale(monkeypatch, tmp_path):
     from auracontent.services.audios import audio
     prompts = []
 
-    def fake_request(self, prompt, speech, path):
+    def fake_request(self, prompt, speech, path, script=None):
         prompts.append(prompt); self.last_model = "m"; path.write_bytes(b"")
 
     monkeypatch.setenv("GEMINI_API_KEY", "x")

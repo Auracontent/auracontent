@@ -114,6 +114,25 @@ def prompt_for(plan: dict, texts: list[str], plain: bool = False) -> tuple[str, 
     return "\n\n".join(header) + "\n\nTRANSCRIPT:\n" + body, speech
 
 
+def script_for(plan: dict, texts: list[str], plain: bool = False) -> dict:
+    """Requête des modèles qui lisent leur texte mot pour mot (Gemini 3.8) : la narration SEULE dans `text`, la
+    direction de jeu dans `style`. Direction courte : trop longue, elle fait dériver la voix. Mêmes règles que
+    `prompt_for` (rang des lignes, pas de chuchotement en format long, `plain` au dernier essai)."""
+    v = plan.get("voice", {})
+    long = plan.get("format") == "long"
+    fix = _no_whisper if long else (lambda t: t)
+    style = [(AUDIO_PROFILE_LONG if long else AUDIO_PROFILE).removeprefix("AUDIO PROFILE: ")]
+    if not plain:
+        style.append(DEFAULT_STYLE)
+        if long and v.get("rythme") == "vivant":
+            style.append(RYTHME_VIVANT)
+        if v.get("style"):
+            style.append(fix(v["style"]))
+        style += [f"Line {i + 1}: {fix(ln['direction'])}" for i, ln in enumerate(plan["lines"]) if ln.get("direction")]
+    style.append("A brief pause at the end of each line.")
+    return {"text": "\n".join(texts), "style": " ".join(style)}
+
+
 def longest_gaps(total: float, weights: list[float], silences: list[tuple[float, float]],
                  ratio: float = 3.5) -> list[float] | None:
     """Repli quand `split_points` échoue : Gemini marque une pause d'environ une seconde après chaque phrase, donc
@@ -272,6 +291,19 @@ def loud_cuts(cuts: list[float], env: np.ndarray) -> list[int]:
     return bad
 
 
+MIN_SPEECH_RATE = 10.0   # caractères du texte par seconde de parole : les prises justes sont entre 14 et 21
+
+
+def extra_speech(total: float, texts: list[str], silences: list[tuple[float, float]]) -> str | None:
+    """Prise bien trop longue pour son texte : Gemini a dit autre chose en plus (ses consignes lues à voix haute,
+    Kouroukan Fouga, 21/12 : 102 à 126 s pour ~40 s). Ne dépend pas de WhisperX."""
+    spoken = max(0.1, total - sum(b - a for a, b in silences))
+    rate = sum(len(t) for t in texts) / spoken
+    if spoken < 5 or rate >= MIN_SPEECH_RATE:
+        return None
+    return f"{spoken:.0f} s de parole pour {sum(len(t) for t in texts)} caractères ({rate:.1f} car./s) : paroles en trop"
+
+
 def split_take(eng, full: Path, total: float, texts: list[str], out: Path) -> list[float] | None:
     """Frontières des phrases dans la prise. Deux estimations : l'alignement mot à mot (WhisperX, align.py) et le
     découpage par silences (`cut_points`). Chaque coupe est ensuite RECOLLÉE au vrai silence le plus proche (`snap`) :
@@ -282,13 +314,17 @@ def split_take(eng, full: Path, total: float, texts: list[str], out: Path) -> li
     weights = [len(t) for t in texts]
     env = envelope(_read(full))
     silences = eng.detect_silences(str(full), noise_db=-35, min_silence=0.12) if eng is not None else []
+    extra = extra_speech(total, texts, silences) if eng is not None else None
+    if extra:
+        print(f"   ❌ la prise ne suit pas le texte : {extra}")
+        return None
     candidates = []
     clean = [align.clean_for_alignment(t) for t in texts]
     res = align.cuts(full, clean)
     if res is not None:
         cuts, words = res
         (out / "words_raw.json").write_text(json.dumps(words, ensure_ascii=False), encoding="utf-8")
-        problems = align.take_problems(words, clean)
+        problems = align.take_problems(words, clean) + align.edge_problems(words, total, silences)
         if problems:                    # Gemini n'a pas dit le texte : on ne découpe pas une prise fausse
             print("   ❌ la prise ne suit pas le texte :\n" + "\n".join(f"      {p}" for p in problems[:8]))
             return None
@@ -407,7 +443,7 @@ def generate_lines(plan: dict, out: Path, attempts: int = 3) -> list[np.ndarray]
                 print(f"   bloc {bi + 1}/{len(parts)} : dernier essai avec une consigne minimale")
             full = out / f"gemini_{bi:02d}_{k}.wav"
             try:
-                eng._gemini_request(prompt, speech, full)
+                eng._gemini_request(prompt, speech, full, script=script_for(sub, sub_texts, plain=plain))
             except RuntimeError as e:
                 if len(parts) > 1:                  # format long : on garde les blocs lus et on reprend demain
                     raise VoixIncomplete(bi, len(parts), str(e)[:160]) from e

@@ -250,6 +250,9 @@ Ce qui rend la voix humaine (le moteur le fait seul) :
 - **Traitement « voix radio »** identique sur toute la narration, et **souffle de pièce** sous tout : jamais de silence
   numérique absolu entre les phrases.
 
+- **Texte et direction séparés** : Gemini 3.8 lit tout le champ texte mot pour mot. Le moteur y met la narration seule
+  et envoie la direction à part (`speechMetadata.style`). Une prise trop longue pour son texte est refusée.
+
 Ce que tu écris dans le plan :
 - `"name"` : **Orus**, toujours la même voix : elle fait reconnaître la chaîne.
 - `"style"` : une ou deux notes de jeu en anglais **propres à l'histoire**, dans le ton de la section 2 (« sober, no
