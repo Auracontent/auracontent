@@ -13,7 +13,8 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 40   # épisode long d'Avant les Frontières : ~350 Mo à transmettre
     env:
-      CHANNELS: ${{ github.event.inputs.channels || 'mystery finance' }}   # cron-job : channels=frontieres le dimanche 17 h 07
+      # cron-job : channels=frontieres (épisode long) le dimanche 17 h 07 ; channels=frontieres_shorts (Short) chaque jour vers 12 h
+      CHANNELS: ${{ github.event.inputs.channels || 'mystery finance' }}
     steps:
       - name: 📥 Récupérer le code
         uses: actions/checkout@v7
@@ -48,7 +49,7 @@ jobs:
           # frontieres (Avant les Frontières)
           ZERNIO_API_KEY_FRONTIERES: ${{ secrets.ZERNIO_API_KEY_FRONTIERES }}
           YOUTUBE_ACCOUNT_ID_FRONTIERES: ${{ secrets.YOUTUBE_ACCOUNT_ID_FRONTIERES }}
-          TIKTOK_ACCOUNT_ID_FRONTIERES: ${{ secrets.TIKTOK_ACCOUNT_ID_FRONTIERES }}   # Shorts tirés des épisodes longs
+          TIKTOK_ACCOUNT_ID_FRONTIERES: ${{ secrets.TIKTOK_ACCOUNT_ID_FRONTIERES }}   # Shorts (frontieres_shorts)
         run: uv run python -m auracontent.cli.publish $CHANNELS
 
       - name: 💾 Sauvegarder les rapports de loudness

@@ -35,6 +35,10 @@ on:
         description: "frontieres : mode automatique, appel quotidien de cron-job (10 h 17) : écrit l'épisode de la semaine le lundi, avance la voix chaque jour, monte et dépose quand elle est complète"
         type: boolean
         default: false
+      frontieres_short_auto:
+        description: "frontieres : Short de la nuit (cron-job) : un Short natif par lancement, déposé dans la file des Shorts (publiée chaque jour vers 12 h) ; reprend d'abord le Short de la veille resté inachevé"
+        type: boolean
+        default: false
       frontieres_format:
         description: "frontieres : short (Short vertical), long (épisode de 8 à ~40 min, 16:9, dans episodes/frontieres/longs/) ou shorts (seulement les 2 Shorts d'un épisode long déjà fait : frontieres_episode)"
         type: choice
@@ -224,12 +228,13 @@ jobs:
       group: director-frontieres
       cancel-in-progress: false
     runs-on: ubuntu-26.04
-    timeout-minutes: ${{ (inputs.frontieres_auto && 'long' || (inputs.frontieres_format == 'shorts' && 'long') || inputs.frontieres_format || 'short') == 'long' && 355 || 150 }}   # long : jusqu'à ~5 h de rendu pour 40 min
+    timeout-minutes: ${{ (inputs.frontieres_short_auto && 'short' || inputs.frontieres_auto && 'long' || (inputs.frontieres_format == 'shorts' && 'long') || inputs.frontieres_format || 'short') == 'long' && 355 || 150 }}   # long : jusqu'à ~5 h de rendu pour 40 min
     permissions:
       contents: write
       id-token: write
     env:
-      FORMAT: ${{ inputs.frontieres_auto && 'long' || (inputs.frontieres_format == 'shorts' && 'long') || inputs.frontieres_format || 'short' }}
+      FORMAT: ${{ inputs.frontieres_short_auto && 'short' || inputs.frontieres_auto && 'long' || (inputs.frontieres_format == 'shorts' && 'long') || inputs.frontieres_format || 'short' }}
+      SHORT_AUTO: ${{ inputs.frontieres_short_auto && 'true' || 'false' }}
       SHORTS_SEULS: ${{ inputs.frontieres_format == 'shorts' && 'true' || 'false' }}
       AUTO: ${{ inputs.frontieres_auto && 'true' || 'false' }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_FRONTIERES || secrets.GEMINI_API_KEY }}   # quota à part si GEMINI_API_KEY_FRONTIERES existe (épisode long et Shorts natifs : la même clé)
@@ -272,6 +277,16 @@ jobs:
               echo "Rien à faire aujourd'hui : l'épisode de la semaine est déposé, le prochain s'écrit lundi."; exit 0
             fi
             [ -n "$R" ] && echo "Épisode de la semaine en cours : $R"
+          fi
+          # Short de la nuit (cron-job) : un Short de la veille ou du jour resté sans dépôt (quota Gemini épuisé, planche
+          # refusée) est repris d'abord ; au-delà d'un jour, il est laissé et un nouveau Short est écrit.
+          if [ "$SHORT_AUTO" = true ] && [ -z "$R" ]; then
+            now=$(date -u +%s)
+            for d in $(ls -d $B/20[0-9][0-9]-*/ 2>/dev/null | sort -r); do
+              d=${d%/}; n=$(basename "$d"); age=$(( (now - $(date -u -d "${n:0:10}" +%s)) / 86400 ))
+              [ "$age" -le 1 ] || break
+              if [ -f "$d/plan.json" ] && [ ! -f "$d/publication.json" ]; then R=$d; echo "Short inachevé repris : $R"; break; fi
+            done
           fi
           echo "episode=$R" >> "$GITHUB_OUTPUT"
           if [ "$SHORTS_SEULS" = true ]; then                # seulement les Shorts d'un épisode long déjà fait
@@ -407,9 +422,9 @@ jobs:
             ouverte, fin, titre) et fais pareil ; note-le dans plan.json, champ "inspiration". Ne copie ni texte, ni titre,
             ni image : ton histoire, tes faits sourcés, tes archives Commons.
             ${{ github.event.inputs.topic != '' && format('Affaire imposée : « {0} ».', github.event.inputs.topic) || 'Sujet : le premier non coché de episodes/frontieres/sujets.md (la liste du créateur, séries dans l''ordre) ; liste vide : choisis toi-même (docs/frontieres.md, section 1), sans reprendre un sujet de episodes/frontieres/. Dans tous les cas, vérifie la rareté sur YouTube (rarete.py) et note "rarete" dans plan.json ; coche ensuite la ligne de sujets.md et commite-la avec l''épisode.' }}
-            ${{ (inputs.frontieres_auto && 'long' || (inputs.frontieres_format == 'shorts' && 'long') || inputs.frontieres_format || 'short') == 'long' && 'FORMAT LONG : les commandes fetch, voice et stills peuvent durer 10 à 40 min : lance-les au premier plan avec un délai long et ATTENDS leur fin (jamais en arrière-plan), puis continue. Ne termine jamais ta session avant le commit final. Ce n''est PAS un Short. Suis la section 12 de docs/frontieres.md (épisode en 16:9 de 8 à ~40 min : TU choisis la durée selon la matière, section 12, "format": "long", repères, musique seulement aux moments forts, pas de sous-titres incrustés). La section 0 (tendances) vaut pour les Shorts : ici, inspire-toi de la structure des documentaires d''histoire. Dans tout ce qui suit, « le short » veut dire cet épisode long.' || '' }}
+            ${{ env.FORMAT == 'long' && 'FORMAT LONG : les commandes fetch, voice et stills peuvent durer 10 à 40 min : lance-les au premier plan avec un délai long et ATTENDS leur fin (jamais en arrière-plan), puis continue. Ne termine jamais ta session avant le commit final. Ce n''est PAS un Short. Suis la section 12 de docs/frontieres.md (épisode en 16:9 de 8 à ~40 min : TU choisis la durée selon la matière, section 12, "format": "long", repères, musique seulement aux moments forts, pas de sous-titres incrustés). La section 0 (tendances) vaut pour les Shorts : ici, inspire-toi de la structure des documentaires d''histoire. Dans tout ce qui suit, « le short » veut dire cet épisode long.' || '' }}
 
-            ${{ (inputs.frontieres_auto && 'long' || (inputs.frontieres_format == 'shorts' && 'long') || inputs.frontieres_format || 'short') == 'short' && 'SHORT NATIF : suis la section 14 de docs/frontieres.md (« Les Shorts natifs ») avant tout le reste : un Short écrit pour être un Short, jamais un extrait d''épisode long ; titre « date : qui a fait quoi contre qui » ; hook_date et hook ; 30 à 40 s ; fin qui reboucle.' || '' }}
+            ${{ env.FORMAT == 'short' && 'SHORT NATIF : suis la section 14 de docs/frontieres.md (« Les Shorts natifs ») avant tout le reste : un Short écrit pour être un Short, jamais un extrait d''épisode long ; titre « date : qui a fait quoi contre qui » ; hook_date et hook ; 30 à 40 s ; fin qui reboucle.' || '' }}
             Crée le dossier ${{ steps.ep.outputs.base }}/${{ steps.ep.outputs.date }}-<slug court>/ et réalise le short :
             recherche et vérification des faits (WebSearch, WebFetch), plan.json complet (voix, archives Commons, plans,
             habillage, musique, légende), puis dans l'ordre :
