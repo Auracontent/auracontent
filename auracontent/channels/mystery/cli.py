@@ -134,7 +134,24 @@ def upload(episode: Path, channel: str) -> str:
     cfg = load_channel_config(channel).get("publish", {})
     caption = plan.get("caption") or f"{plan.get('title', '')} {cfg.get('fallback_hashtags', '')}".strip()
     caption = apply_hashtag_rules(caption, cfg.get("brand_hashtag"), cfg.get("banned_hashtags", ()))
-    return upload_video(str(videos[-1]), plan.get("title") or episode.name, cfg["hf_repo"], cfg.get("hf_folder", channel), caption)
+    title = plan.get("title") or episode.name
+    # titre complet (22/12/2026 : sans lui, YouTube recevait le nom de fichier, coupé à 50 caractères et sans
+    # ponctuation : « Le maréchal Ney a été fusillé et il serait mort e ») et miniature (l'accroche, posée sur YouTube
+    # une fois la vidéo traitée : youtube_thumbs.py)
+    return upload_video(str(videos[-1]), title, cfg["hf_repo"], cfg.get("hf_folder", channel), caption, title=title,
+                        cover=str(make_cover(videos[-1])))
+
+
+COVER_AT = 1.2   # s : le carton d'accroche est entier (plein dès 0,15 s, jusqu'à hook_seconds, 3,6 s par défaut)
+
+
+def make_cover(video: Path) -> Path:
+    """Miniature des Shorts : l'image à 1,2 s (le sujet et la question de l'accroche), en JPEG 1080 x 1920 de moins
+    de 2 Mo (limite de YouTube)."""
+    out = video.parent / "cover.jpg"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(COVER_AT), "-i", str(video), "-frames:v", "1",
+                    "-q:v", "3", str(out)], check=True)
+    return out
 
 
 def main(argv=None) -> int:

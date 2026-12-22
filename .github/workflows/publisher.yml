@@ -52,6 +52,18 @@ jobs:
           TIKTOK_ACCOUNT_ID_FRONTIERES: ${{ secrets.TIKTOK_ACCOUNT_ID_FRONTIERES }}   # Shorts (frontieres_shorts)
         run: uv run python -m auracontent.cli.publish $CHANNELS
 
+      # Miniatures personnalisées (section publish.miniatures du YAML de la chaîne) : posées une fois la vidéo traitée
+      # par YouTube (quelques minutes) ; une chaîne sans cette section ou sans accès YouTube est ignorée. Jamais
+      # bloquant : la vidéo est déjà en ligne.
+      - name: 🖼️ Miniatures personnalisées
+        continue-on-error: true
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          YT_CLIENT_ID_MYSTERY: ${{ secrets.YT_CLIENT_ID_MYSTERY }}
+          YT_CLIENT_SECRET_MYSTERY: ${{ secrets.YT_CLIENT_SECRET_MYSTERY }}
+          YT_REFRESH_TOKEN_MYSTERY: ${{ secrets.YT_REFRESH_TOKEN_MYSTERY }}
+        run: uv run python -m auracontent.services.publishing.youtube_thumbs $CHANNELS
+
       - name: 💾 Sauvegarder les rapports de loudness
         if: always()
         uses: actions/upload-artifact@v7

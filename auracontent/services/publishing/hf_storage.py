@@ -52,8 +52,10 @@ def upload_video(
     folder: str,
     caption: str | None = None,
     title: str | None = None,
+    cover: str | None = None,
 ) -> str:
-    """Envoie la vidéo (et sa légende) sur le dataset. Retourne le chemin dans le dépôt."""
+    """Envoie la vidéo (et sa légende, son titre, sa miniature `cover` en JPEG) sur le dataset. Retourne le chemin
+    dans le dépôt. La miniature (`<vidéo>.jpg`) est posée sur YouTube après la publication (youtube_thumbs.py)."""
     token = os.getenv("HF_TOKEN")
     if not token:
         raise RuntimeError("HF_TOKEN manquant : upload Hugging Face impossible.")
@@ -70,6 +72,9 @@ def upload_video(
     if title:   # titre complet (le nom de fichier est coupé à 50 caractères, sans ponctuation)
         _upload_with_retry(api, title.strip().encode("utf-8"), path_in_repo.removesuffix(".mp4") + ".title",
                            repo_id, f"Add title for: {safe_topic}")
+    if cover and os.path.exists(cover):
+        _upload_with_retry(api, cover, path_in_repo.removesuffix(".mp4") + ".jpg", repo_id, f"Add cover for: {safe_topic}")
+        print(f"✅ Miniature uploadée : {repo_id}/{path_in_repo.removesuffix('.mp4')}.jpg")
     if caption:
         caption_path = path_in_repo.removesuffix(".mp4") + ".txt"
         _upload_with_retry(api, caption.encode("utf-8"), caption_path, repo_id, f"Add caption for: {safe_topic}")
@@ -166,7 +171,7 @@ def withdraw_video(repo_id: str, path_in_repo: str) -> bool:
     if stem + ".publie" in files:
         print(f"⚠️ {path_in_repo} est déjà publiée : laissée en place")
         return False
-    gone = [f for f in (path_in_repo, stem + ".txt", stem + ".title") if f in files]
+    gone = [f for f in (path_in_repo, stem + ".txt", stem + ".title", stem + ".jpg") if f in files]
     for f in gone:
         api.delete_file(f, repo_id=repo_id, repo_type="dataset", commit_message=f"Withdraw: {f}")
     print(f"🗑️ retiré de Hugging Face : {', '.join(gone) or 'rien (déjà absent)'}")
@@ -186,3 +191,32 @@ if __name__ == "__main__":
 
     cfg = load_channel_config(channel).get("publish", {})
     upload_video(video, topic, cfg["hf_repo"], cfg.get("hf_folder", channel), caption_text)
+
+
+def recent_covers(repo_id: str, folder: str, days: int = 4) -> list[dict]:
+    """Vidéos du dossier déposées depuis `days` jours qui ont une miniature (`.jpg`) pas encore posée sur YouTube
+    (pas de `.miniature` à côté) : [{"path", "title_url", "cover_url"}], les plus récentes d'abord."""
+    api = HfApi(token=os.getenv("HF_TOKEN"))
+    files = set(api.list_repo_files(repo_id=repo_id, repo_type="dataset"))
+    today = datetime.now(timezone.utc).date()
+    out = []
+    for f in sorted((x for x in files if x.startswith(f"{folder}/") and x.endswith(".mp4")), reverse=True):
+        stem = f.removesuffix(".mp4")
+        if stem + ".jpg" not in files or stem + ".miniature" in files:
+            continue
+        try:
+            age = (today - datetime.strptime(f.rsplit("/", 1)[-1][:8], "%Y%m%d").date()).days
+        except ValueError:
+            continue
+        if age <= days:
+            out.append({"path": f, "title_url": _direct_url(repo_id, stem + ".title"),
+                        "cover_url": _direct_url(repo_id, stem + ".jpg"),
+                        "fallback_title": StoredVideo(f, "", "").title, "has_title": stem + ".title" in files})
+    return out
+
+
+def mark_cover_done(repo_id: str, path_in_repo: str, video_id: str) -> None:
+    """Marque la miniature posée (`<vidéo>.miniature`, avec l'identifiant YouTube) : jamais deux fois la même."""
+    api = HfApi(token=os.getenv("HF_TOKEN"))
+    _upload_with_retry(api, f"{datetime.now(timezone.utc).isoformat()} {video_id}".encode("utf-8"),
+                       path_in_repo.removesuffix(".mp4") + ".miniature", repo_id, f"Thumbnail set: {path_in_repo}")
