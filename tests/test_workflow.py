@@ -128,3 +128,15 @@ def test_frontieres_ecrit_dans_ses_dossiers():
 def yaml_dump(x):
     import yaml
     return yaml.safe_dump(x, allow_unicode=True)
+
+
+def test_frontieres_short_de_la_nuit():
+    """22/12/2026 : Short de la nuit (cron-job) à part de l'épisode long ; il part dans la file des Shorts."""
+    wf = _workflow()
+    on = wf[True] if True in wf else wf["on"]
+    assert on["workflow_dispatch"]["inputs"]["frontieres_short_auto"]["default"] is False
+    job = wf["jobs"]["frontieres"]
+    assert job["env"]["FORMAT"].startswith("${{ inputs.frontieres_short_auto && 'short'")
+    script = "\n".join(st.get("run", "") for st in job["steps"])
+    assert 'C=frontieres; [ "$FORMAT" = short ] && C=frontieres_shorts' in script
+    assert '[ "$SHORT_AUTO" = true ]' in script

@@ -57,7 +57,9 @@ ressemblent jamais (`"structure"` différente des 2 précédentes, musique qui c
 Format long, ce qui retient (21/12/2026, doc section 12) : une question avant le 110e mot, aucune annonce dans la 1re
 minute, pas de détour par le présent dans l'ouverture, titre, miniature et 1re image sur la même scène, voix
 `"rythme": "vivant"`. Shorts : écrits pour être des Shorts (`frontieres_format` = `short`, doc section 14), plus
-d'extraits automatiques de l'épisode long ; déposés dans la file `frontieres_shorts`.
+d'extraits automatiques de l'épisode long ; déposés dans la file `frontieres_shorts`. Publication séparée (22/12/2026) :
+Short écrit la nuit (`frontieres_short_auto`), publié chaque jour vers 12 h (`publisher.yml`, `channels` =
+`frontieres_shorts`) ; épisode long publié le dimanche (`channels` = `frontieres`). Doc section 14, « Rythme ».
 
 ## Shorts « expliqué par un bonhomme » (chaîne finance)
 Quand on te demande un short « bonhomme » pour Le Fric en Clair (tâche `finance` du workflow `generator_video.yml`,

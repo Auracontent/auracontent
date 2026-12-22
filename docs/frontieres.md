@@ -726,7 +726,21 @@ lumière chaude ; jamais une carte, un texte d'archive à lire ou un paysage vid
 de la section 11 : « 1892 : le roi qui a brûlé son palais plutôt que de le livrer ». La légende (`"caption"`) finit sur
 une question qui appelle un commentaire.
 
-**Rythme de publication** : la file des Shorts publie le plus ancien Short déposé à chaque appel de `publisher.yml`
-avec `channels` = `frontieres_shorts` (horaires sur cron-job, comme le reste). Un Short par jour au plus tant qu'on
-n'a pas les chiffres ; on regarde ensuite « Ont continué de regarder » contre « Ont balayé » dans YouTube Studio, Short
-par Short, avant d'en faire plus.
+**Rythme : les Shorts et l'épisode long sont publiés à part** (22/12/2026). Quatre tâches cron-job, une par rôle :
+
+| Tâche | Appel | Quand |
+|---|---|---|
+| Écrire et monter le Short | `generator_video.yml`, `channel` = `frontieres`, `frontieres_short_auto` = `true` | chaque nuit |
+| Publier le Short (YouTube Shorts + TikTok) | `publisher.yml`, `channels` = `frontieres_shorts` | chaque jour vers 12 h |
+| Avancer l'épisode long | `generator_video.yml`, `channel` = `frontieres`, `frontieres_auto` = `true` | chaque jour 10 h 17 |
+| Publier l'épisode long (YouTube) | `publisher.yml`, `channels` = `frontieres` | dimanche 17 h 07 |
+
+- La file des Shorts publie à chaque appel **le plus ancien Short déposé** depuis moins de 14 jours ; file vide : rien
+  n'est publié, sans erreur. Le Short de la nuit est donc publié le jour même à midi.
+- `frontieres_short_auto` écrit un Short natif (cette section) ; si le Short de la veille n'a pas été déposé (quota
+  Gemini épuisé, planche refusée), il est **repris d'abord**, une fois ; au-delà d'un jour, un nouveau Short est écrit.
+- **Quota Gemini** (même clé que l'épisode long) : il repart à zéro vers 9 h à Paris (minuit en Californie). Un Short de
+  la nuit utilise ce qui reste de la veille ; les jours où l'épisode long lit sa voix (lundi à mercredi en général), il
+  peut ne rien rester : le Short est alors repris la nuit suivante. Si ça arrive souvent, lancer le Short vers 9 h 30
+  (après la remise à zéro, avant l'épisode long de 10 h 17).
+- On regarde « Ont continué de regarder » contre « Ont balayé » dans YouTube Studio, Short par Short.
