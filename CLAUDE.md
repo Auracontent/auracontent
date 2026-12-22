@@ -61,7 +61,8 @@ Format long, ce qui retient (21/12/2026, doc section 12) : une question avant le
 minute, pas de détour par le présent dans l'ouverture, titre, miniature et 1re image sur la même scène, voix
 `"rythme": "vivant"`. Shorts : écrits pour être des Shorts (`frontieres_format` = `short`, doc section 14), plus
 d'extraits automatiques de l'épisode long ; déposés dans la file `frontieres_shorts`. Tous les Shorts (depuis le 23/12/2026) : archives sombres (`"grade": "sombre"`, `"sous_titres": "bandeaux"`), cartons
-`citation` et vraie voix des personnalités (`"parole"`, paroles.py : libre ou sous licence prouvée, jamais clonée par IA),
+`citation` et vraie voix des personnalités (`"parole"`, paroles.py : libre ou sous licence prouvée, jamais clonée par IA ;
+un Short sur deux, trouvée automatiquement : `paroles conseil`, carnet `voix_verifiees.json`, `sources --paroles`, `paroles ecouter`),
 doc section 14. Publication séparée (22/12/2026) :
 Short écrit par le générateur quotidien (`channel` = `all`, ou `frontieres_short_auto`), publié par le publisher quotidien (`publisher.yml`, `channels` par défaut =
 `mystery finance frontieres_shorts`) ; épisode long publié le dimanche (`channels` = `frontieres`). Doc section 14, « Rythme ».

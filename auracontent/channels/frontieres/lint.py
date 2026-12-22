@@ -184,6 +184,7 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
     # paroles d'archives (paroles.py) : contrôlées à part ; les règles d'écriture ne portent que sur le narrateur
     err_paroles(plan, err)
     err_citations(shots or plan.get("shots", []), err)
+    has_parole = any(ln.get("parole") for ln in plan.get("lines", []))
     plan = dict(plan, lines=[ln for ln in plan.get("lines", []) if not ln.get("parole")])
 
     if history is not None:
@@ -200,6 +201,13 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
         err("hook", f"hook_date « {hd} » : une année (« 1892 »), avec le lieu au besoin (« 1891 · KATANGA »), "
                     "18 caractères au plus")
     long = plan.get("format") == "long"
+    if not long and not plan.get("extrait_de") and history and episode_date and episode_date >= SHORT_LOOK_SINCE:
+        prev = next((h for h in reversed(history) if h.get("format", "short") == "short" and not h.get("extrait_de")), None)
+        if prev is not None and not any(ln.get("parole") for ln in prev.get("lines", [])) \
+                and not has_parole and not plan.get("note_voix_archives"):
+            err("voix", "un Short sur deux fait entendre une vraie voix, et le précédent n'en avait pas : carnet, "
+                        "recherche et écoute (paroles.py) ; sans voix libre trouvée, écris pourquoi dans "
+                        "\"note_voix_archives\" (fichiers écoutés, ce qu'on y entend)")
     if not long and not plan.get("extrait_de") and episode_date and episode_date >= SHORT_LOOK_SINCE:
         if plan.get("grade", "sombre") != "sombre" or plan.get("sous_titres", "bandeaux") != "bandeaux":
             err("look", f"Short : \"grade\": \"sombre\" et \"sous_titres\": \"bandeaux\" (look de tous les Shorts depuis le "
@@ -403,7 +411,7 @@ def long_story_rules(lines: list[dict], err, warnings: list[str]) -> None:
                             "vient à la fin (« ce qu'il en reste »)")
 
 
-TEXT_RULES = ("tic", "date", "longueur", "titre", "question", "annonce", "parole", "citation", "look")
+TEXT_RULES = ("tic", "date", "longueur", "titre", "question", "annonce", "parole", "citation", "look", "voix")
 
 
 def text_errors(plan: dict, history: list[dict] | None = None, episode_date: str | None = None) -> list[str]:
@@ -532,8 +540,9 @@ def err_paroles(plan: dict, err) -> None:
                 if not str(e.get(f, "")).strip():
                     err("parole", f"parole {key} : enregistrement hors Commons sans « {f} » : sans licence écrite du "
                                   "titulaire, ses mots passent en carton citation")
-        elif not str(e.get("file", "")).strip():
-            err("parole", f"parole {key} : ni « file » (Wikimedia Commons) ni « fichier » (sous licence)")
+        elif not str(e.get("file", "") or e.get("loc", "")).strip():
+            err("parole", f"parole {key} : ni « file » (Wikimedia Commons), ni « loc » (Library of Congress), ni "
+                          "« fichier » (sous licence)")
         for f in ("qui", "titre"):
             if not str(e.get(f, "")).strip():
                 err("parole", f"parole {key} : champ « {f} » manquant (affiché à l'écran : qui parle)")

@@ -30,7 +30,20 @@ Ce qui est refusé (règles d'or de la chaîne) :
   - une voix recréée, clonée ou « restaurée » par IA (titre, description et catégories contrôlés) : on n'invente
     jamais la voix d'une personne réelle. Sans enregistrement libre, ses mots passent en carton `citation`.
 
-Chercher :  uv run python -m auracontent.channels.frontieres.sources "Haile Selassie speech" --paroles
+    "<clé3>": {"loc": "<identifiant Library of Congress>", "qui": …}   son ou film « no known restrictions »
+
+Trouver une voix, tout automatique (22/12/2026) :
+  1. carnet     uv run python -m auracontent.channels.frontieres.paroles carnet
+                les voix déjà vérifiées par les épisodes précédents (episodes/frontieres/voix_verifiees.json) ;
+  2. chercher   uv run python -m auracontent.channels.frontieres.sources "Haile Selassie" --paroles
+                par personne : sa catégorie Commons et ses sous-catégories, des mots-clés en plusieurs langues, et
+                les sons et films de la Library of Congress ; licence vérifiée ;
+  3. écouter    uv run python -m auracontent.channels.frontieres.paroles ecouter "File:…" [--debut 60 --duree 600]
+                transcription horodatée (Whisper) : qui parle vraiment, et à quelle seconde (le commentateur d'une
+                actualité filmée n'est pas la personnalité) ; gardée dans le carnet ;
+  4. conseil    uv run python -m auracontent.channels.frontieres.paroles conseil
+                un Short sur deux cherche une vraie voix (le précédent n'en avait pas) ;
+après `fetch`, chaque voix utilisée s'ajoute seule au carnet.
 """
 from __future__ import annotations
 
@@ -70,6 +83,50 @@ def bounds(ln: dict) -> tuple[float, float]:
 def segment_path(episode: Path, ln: dict) -> Path:
     a, b = bounds(ln)
     return episode / "paroles" / f"{ln['parole']}_{int(round(a * 10))}_{int(round(b * 10))}.wav"
+
+
+CARNET = "voix_verifiees.json"          # dans episodes/frontieres/ : la réserve de voix de la chaîne
+
+
+def carnet_path(root: Path | None = None) -> Path:
+    if root is None:
+        from config.settings import BASE_DIR
+        root = Path(BASE_DIR) / "episodes" / "frontieres"
+    return root / CARNET
+
+
+def carnet_load(root: Path | None = None) -> list[dict]:
+    p = carnet_path(root)
+    try:
+        return json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
+    except ValueError:
+        return []
+
+
+def carnet_save(entries: list[dict], root: Path | None = None) -> None:
+    carnet_path(root).write_text(json.dumps(entries, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def _source_of(e: dict) -> str:
+    return e.get("file") or (f"loc:{e['loc']}" if e.get("loc") else "") or e.get("fichier", "")
+
+
+def carnet_note(source: str, root: Path | None = None, **fields) -> dict:
+    """Ajoute ou complète l'entrée du carnet pour `source` (File:…, loc:…). Les listes s'additionnent sans doublon."""
+    entries = carnet_load(root)
+    e = next((x for x in entries if x.get("source") == source), None)
+    if e is None:
+        e = {"source": source}; entries.append(e)
+    for k, v in fields.items():
+        if v in (None, "", []):
+            continue
+        if isinstance(v, list):
+            old = e.get(k) or []
+            e[k] = old + [x for x in v if x not in old]
+        else:
+            e[k] = v
+    carnet_save(entries, root)
+    return e
 
 
 def licensed(entry: dict) -> bool:
@@ -130,6 +187,13 @@ def fetch(episode: Path, plan: dict, credits: dict) -> list[str]:
     out = episode / "paroles"; out.mkdir(exist_ok=True)
     titles = {k: (e["file"] if e["file"].startswith("File:") else "File:" + e["file"])
               for k, e in entries.items() if not licensed(e) and e.get("file")}
+    loc = {}
+    for k, e in entries.items():
+        if not licensed(e) and not e.get("file") and e.get("loc"):
+            try:
+                loc[k] = loc_media(e["loc"])
+            except (requests.RequestException, NotUsable) as ex:
+                problems.append(f"parole {k} : {ex}")
     meta = {}
     if titles:
         try:
@@ -146,6 +210,11 @@ def fetch(episode: Path, plan: dict, credits: dict) -> list[str]:
             why = [f"parole {key} : {w}" for w in check_commons(titles[key], m)]
             src = m.get("url")
             cred = {"title": titles[key], **{k: m.get(k) for k in ("author", "license", "page")}}
+        elif key in loc:
+            m = loc[key]; why = []; src = m["url"]
+            cred = {"title": f"loc:{e['loc']}", **{k: m.get(k) for k in ("author", "license", "page")}}
+        elif e.get("loc"):
+            continue                                   # refusé plus haut (droits, fichier)
         else:
             problems.append(f"parole {key} : ni « file » (Commons) ni « fichier » (sous licence)")
             continue
@@ -161,6 +230,15 @@ def fetch(episode: Path, plan: dict, credits: dict) -> list[str]:
                 problems.append(f"parole {key} : extrait {a:.1f}-{b:.1f} s impossible à lire")
             time.sleep(PAUSE)
         credits[f"parole:{key}"] = {**cred, "qui": e.get("qui"), "quand": e.get("quand"), "ou": e.get("ou")}
+        if not licensed(e):                            # la réserve de voix de la chaîne grandit à chaque épisode
+            try:
+                carnet_note(_source_of(e), episode.parent, qui=e.get("qui"), titre=e.get("titre"), quand=e.get("quand"),
+                            ou=e.get("ou"), licence=cred.get("license"), page=cred.get("page"),
+                            passages=[{k: ln.get(k) for k in ("start", "end", "text", "traduction") if ln.get(k)}
+                                      for ln in lns if ln["parole"] == key],
+                            utilise_par=[episode.name])
+            except OSError:
+                pass
     n = len(list(out.glob("*.wav")))
     if n:
         print(f"   paroles d'archives : {n} extrait(s)")
@@ -220,3 +298,147 @@ def credits_text(credits: dict) -> str:
 
 def dump(plan: dict) -> str:
     return json.dumps({k: meta_for(plan, k) for k in {ln["parole"] for ln in lines_of(plan)}}, ensure_ascii=False)
+
+
+# ---------- Library of Congress (sons et films) ----------
+LOC = "https://www.loc.gov"
+MEDIA_EXT = (".ogg", ".oga", ".opus", ".flac", ".wav", ".mp3", ".webm", ".ogv", ".mp4", ".m4a")
+
+
+def loc_media(item_id: str) -> dict:
+    """Son ou film d'une notice de la Library of Congress, seulement « no known restrictions » / domaine public."""
+    from .sources import LOC_FREE, _strings
+    item_id = str(item_id).strip("/").split("/")[-1]
+    r = requests.get(f"{LOC}/item/{item_id}/", params={"fo": "json"}, headers=UA, timeout=60)
+    r.raise_for_status()
+    d = r.json(); item = d.get("item", {})
+    rights = " ".join(_strings(item.get("rights_advisory")) + _strings(item.get("rights")) + _strings(d.get("rights")))
+    if not LOC_FREE.search(rights):
+        raise NotUsable(f"Library of Congress {item_id} : droits non libres ou inconnus (« {rights[:100] or 'aucune mention'} »)")
+    files = []
+    for res in d.get("resources", []) or []:
+        for group in res.get("files", []) or []:
+            for f in (group if isinstance(group, list) else [group]):
+                if isinstance(f, dict) and str(f.get("mimetype", "")).startswith(("audio/", "video/")) and f.get("url"):
+                    files.append(f)
+    if not files:
+        raise NotUsable(f"Library of Congress {item_id} : ni son ni film téléchargeable")
+    files.sort(key=lambda f: (not str(f["mimetype"]).startswith("audio/mpeg"), -int(f.get("size") or 0)))
+    hit = VOICE_AI.search(" ".join([item.get("title", "")] + _strings(item.get("notes"))))
+    if hit:
+        raise NotUsable(f"Library of Congress {item_id} : voix recréée par IA (« {hit.group(0)} »)")
+    who = ", ".join(_strings(item.get("contributor_names"))[:2]) or "Library of Congress"
+    return {"url": files[0]["url"], "page": f"{LOC}/item/{item_id}/", "license": "Library of Congress : " + rights[:80],
+            "author": who[:120], "title": item.get("title", ""), "mediatype": str(files[0]["mimetype"]).split("/")[0].upper()}
+
+
+# ---------- écouter : qui parle, et quand ----------
+ASR_MODEL = "openai/whisper-small"     # multilingue, tourne sur processeur (dépendances IA du workflow)
+
+
+def media_url(source: str) -> str:
+    if source.startswith("File:"):
+        m = info([source]).get(source, {})
+        if not m.get("url"):
+            raise NotUsable(f"{source} : introuvable sur Commons")
+        return m["url"]
+    if source.startswith("loc:"):
+        return loc_media(source[4:])["url"]
+    return source
+
+
+def transcribe(wav: Path, offset: float = 0.0) -> list[dict]:
+    """Transcription horodatée (Whisper par transformers, langue détectée seule) : [{"t0", "t1", "texte"}]."""
+    from transformers import pipeline
+    asr = pipeline("automatic-speech-recognition", model=ASR_MODEL, chunk_length_s=30, device="cpu")
+    out = asr(str(wav), return_timestamps=True, generate_kwargs={"task": "transcribe"})
+    segs = []
+    for c in out.get("chunks") or []:
+        a, b = (c.get("timestamp") or (None, None))
+        if a is None or not c.get("text", "").strip():
+            continue
+        segs.append({"t0": round(offset + a, 1), "t1": round(offset + (b if b is not None else a + 5), 1),
+                     "texte": c["text"].strip()})
+    return segs
+
+
+def ecouter(source: str, debut: float = 0.0, duree: float = 600.0, root: Path | None = None) -> list[dict]:
+    """Télécharge le passage [debut, debut + duree] du son, le transcrit, l'affiche et le garde dans le carnet."""
+    import tempfile
+    url = media_url(source)
+    with tempfile.TemporaryDirectory() as tmp:
+        wav = Path(tmp) / "ecoute.wav"
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{debut:.2f}", "-i", url, "-t", f"{duree:.2f}", "-vn",
+               "-ac", "1", "-ar", "16000", str(wav)]
+        if url.startswith("http"):
+            cmd[4:4] = ["-user_agent", UA["User-Agent"]]
+        if subprocess.run(cmd, timeout=900).returncode != 0 or not wav.exists():
+            raise NotUsable(f"{source} : son illisible")
+        segs = transcribe(wav, debut)
+    for sg in segs:
+        print(f"   [{int(sg['t0'] // 60)}:{sg['t0'] % 60:04.1f} – {int(sg['t1'] // 60)}:{sg['t1'] % 60:04.1f}] {sg['texte']}")
+    if not segs:
+        print("   (aucune parole reconnue : musique, silence ou son trop abîmé)")
+    try:
+        carnet_note(source, root, ecoute={"debut": debut, "duree": duree, "segments": segs})
+    except OSError:
+        pass
+    return segs
+
+
+# ---------- un Short sur deux avec une vraie voix ----------
+def conseil(root: Path | None = None) -> str:
+    """« voix » si le dernier Short natif n'avait pas de vraie voix (ni d'essai noté), sinon « libre »."""
+    from config.settings import BASE_DIR
+    base = root or Path(BASE_DIR) / "episodes" / "frontieres"
+    last = None
+    for d in sorted(base.glob("[0-9][0-9][0-9][0-9]-*/"), reverse=True):
+        try:
+            p = json.loads((d / "plan.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if p.get("format", "short") == "short" and not p.get("extrait_de"):
+            last = p; break
+    if last is None or not any(ln.get("parole") for ln in last.get("lines", [])):
+        return "voix"
+    return "libre"
+
+
+def main(argv=None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description="Vraies voix d'archives : carnet, écoute, conseil")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    e = sub.add_parser("ecouter"); e.add_argument("source"); e.add_argument("--debut", type=float, default=0.0)
+    e.add_argument("--duree", type=float, default=600.0)
+    c = sub.add_parser("carnet"); c.add_argument("--qui", default="")
+    sub.add_parser("conseil")
+    a = ap.parse_args(argv)
+    if a.cmd == "ecouter":
+        try:
+            ecouter(a.source, a.debut, a.duree)
+        except (NotUsable, requests.RequestException, subprocess.TimeoutExpired) as ex:
+            print(f"   ⛔ {ex}"); return 1
+        except ImportError as ex:
+            print(f"   ⛔ transcription indisponible ({ex}) : dépendances IA du workflow absentes"); return 1
+        return 0
+    if a.cmd == "carnet":
+        entries = [x for x in carnet_load() if a.qui.lower() in str(x.get("qui", "")).lower()]
+        for x in entries:
+            used = ", ".join(x.get("utilise_par") or []) or "jamais utilisée"
+            heard = "écoutée" if x.get("ecoute") else "pas encore écoutée"
+            print(f"🎙️ {x.get('qui') or '?'} — {x.get('quand') or ''} {x.get('ou') or ''}\n     {x['source']}  "
+                  f"({x.get('licence') or 'licence à vérifier'} ; {heard} ; {used})")
+            for ps in x.get("passages") or []:
+                print(f"       {ps.get('start')} → {ps.get('end')} : {ps.get('traduction') or ps.get('text')}")
+        if not entries:
+            print("   carnet vide : cherche (sources --paroles), écoute (paroles ecouter), puis utilise")
+        return 0
+    v = conseil()
+    print("voix : ce Short cherche une vraie voix (le précédent n'en avait pas) ; carnet, recherche, écoute ; sans "
+          "voix libre trouvée, carton citation et \"note_voix_archives\" dans plan.json" if v == "voix" else
+          "libre : le Short précédent avait une vraie voix ; celui-ci peut s'en passer")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
