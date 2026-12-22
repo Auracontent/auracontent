@@ -226,17 +226,74 @@ def search_films(q: str, n: int) -> list[dict]:
     return out
 
 
-def search_paroles(q: str, n: int) -> list[dict]:
-    """Vraies voix d'archives sur Commons (sons, et films qui ont le son), contrôlées par paroles.py."""
-    from . import films, paroles
-    titles = []
-    for ft in ("audio", "video"):
-        r = requests.get(COMMONS_API, headers=UA, timeout=60, params={
-            "action": "query", "format": "json", "list": "search", "srsearch": f"{q} filetype:{ft}",
-            "srnamespace": 6, "srlimit": n})
+# mots qui disent « il parle » dans les langues des archives de la chaîne
+SPEECH_WORDS = ("speech", "address", "discours", "allocution", "interview", "خطاب", "discurso", "Rede")
+
+
+def _commons(params: dict) -> dict:
+    r = requests.get(COMMONS_API, headers=UA, timeout=60, params={"action": "query", "format": "json", **params})
+    r.raise_for_status()
+    return r.json()
+
+
+from .paroles import MEDIA_EXT  # noqa: E402
+
+
+def commons_person_files(q: str, max_cats: int = 2, max_sub: int = 15) -> list[str]:
+    """Sons et vidéos de la catégorie Commons de la personne (« Category:Haile Selassie ») et de ses
+    sous-catégories (« Speeches by… », « Videos of… ») : bien plus qu'une recherche par mots."""
+    cats = [x["title"] for x in _commons({"list": "search", "srsearch": q, "srnamespace": 14, "srlimit": max_cats})
+            .get("query", {}).get("search", [])]
+    seen, files = set(), []
+    todo = list(cats)
+    for c in cats:
+        sub = _commons({"list": "categorymembers", "cmtitle": c, "cmtype": "subcat", "cmlimit": 100})
+        subs = [x["title"] for x in sub.get("query", {}).get("categorymembers", [])]
+        pri = [x for x in subs if re.search(r"(?i)speech|audio|video|sound|voice|film|discours|recording", x)]
+        todo += pri[:max_sub]
+    for c in todo:
+        if c in seen:
+            continue
+        seen.add(c)
+        res = _commons({"list": "categorymembers", "cmtitle": c, "cmtype": "file", "cmlimit": 200})
+        for x in res.get("query", {}).get("categorymembers", []):
+            if x["title"].lower().endswith(MEDIA_EXT):
+                files.append(x["title"])
+    return files
+
+
+def search_loc_media(q: str, n: int) -> list[dict]:
+    """Sons et films de la Library of Congress (discours, actualités du gouvernement américain), droits vérifiés."""
+    out = []
+    for fmt in ("audio", "video"):
+        r = requests.get(f"{LOC}/search/", headers=UA, timeout=60,
+                         params={"q": q, "fo": "json", "c": n, "fa": f"online-format:{fmt}"})
         r.raise_for_status()
-        titles += [x["title"] for x in r.json().get("query", {}).get("search", [])]
-    titles = list(dict.fromkeys(titles))
+        for it in r.json().get("results", []):
+            ident = (it.get("id") or "").rstrip("/").split("/")[-1]
+            if not ident:
+                continue
+            rights = " ".join(_strings(it.get("rights_advisory")) + _strings(it.get("rights")))
+            out.append({"source": f"Library of Congress ({fmt})", "id": f"loc:{ident}",
+                        "title": it.get("title", ""), "license": rights[:80] or "à vérifier (fetch la contrôle)",
+                        "free": bool(LOC_FREE.search(rights)) if rights else None,
+                        "preview": it.get("url") or f"{LOC}/item/{ident}/", "detail": (it.get("date") or "")[:20]})
+    return out[:n]
+
+
+def search_paroles(q: str, n: int) -> list[dict]:
+    """Vraies voix d'archives : catégorie Commons de la personne, mots-clés en plusieurs langues (sons et films qui
+    ont le son) et Library of Congress ; licences contrôlées par paroles.py. À écouter ensuite (paroles ecouter)."""
+    from . import films, paroles
+    titles = commons_person_files(q)
+    for words in [q] + [f"{q} {w}" for w in SPEECH_WORDS[:4]]:
+        for ft in ("audio", "video"):
+            try:
+                res = _commons({"list": "search", "srsearch": f"{words} filetype:{ft}", "srnamespace": 6, "srlimit": n})
+            except requests.RequestException:
+                continue
+            titles += [x["title"] for x in res.get("query", {}).get("search", [])]
+    titles = list(dict.fromkeys(titles))[:60]
     meta = films.info(titles) if titles else {}
     out = []
     for t in titles:
@@ -245,7 +302,12 @@ def search_paroles(q: str, n: int) -> list[dict]:
         out.append({"source": f"Commons ({(m.get('mediatype') or '?').lower()})", "id": t, "title": t[5:],
                     "license": m.get("license", ""), "free": not why, "preview": m.get("page"),
                     "detail": f"{float(m.get('duration') or 0):.0f} s" + (f" ; refusé : {why[0].split(' : ', 1)[-1]}" if why else "")})
-    return out[: 2 * n]
+    out.sort(key=lambda r: not r["free"])
+    try:
+        out += search_loc_media(q, n)
+    except requests.RequestException as e:
+        print(f"   Library of Congress indisponible : {type(e).__name__}")
+    return out[: 3 * n]
 
 
 def search(q: str, n: int = 8) -> list[dict]:
@@ -271,9 +333,11 @@ def main(argv=None) -> int:
         except requests.RequestException as e:
             print(f"   recherche de paroles indisponible : {type(e).__name__}"); return 1
         for r in res:
-            print(f"{'✅' if r['free'] else '⛔'} [{r['source']}] {r['id']}\n     {r['detail']}\n     licence : {r['license']}  page : {r['preview']}")
-        print("\nÀ mettre dans plan.json \"paroles\" (file) : ✅ seulement ; écoute le passage sur sa page et note start, "
-              "end et la transcription mot pour mot.")
+            mark = {True: "✅", False: "⛔", None: "❔"}[r["free"]]
+            print(f"{mark} [{r['source']}] {r['id']}\n     {r.get('detail', '')}\n     licence : {r['license']}  page : {r['preview']}")
+        print("\nÉcoute chaque ✅ avant de choisir : uv run python -m auracontent.channels.frontieres.paroles ecouter "
+              "\"File:…\" (ou loc:…) ; la transcription horodatée dit qui parle et donne start, end et text. Dans "
+              "plan.json \"paroles\" : \"file\" (Commons) ou \"loc\" (Library of Congress).")
         return 0
     if a.films:
         try:

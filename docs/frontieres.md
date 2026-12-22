@@ -752,6 +752,21 @@ indépendance), et pour **tous les Shorts natifs depuis le 23/12/2026** (look im
   - De 2 à 15 s par extrait (45 s en format long), au plus 35 % de la voix d'un Short (25 % en long), jamais la 1re
     phrase : l'accroche reste au narrateur (`lint` : `[parole]`). Les crédits vont seuls dans la description.
 
+**Trouver une voix, tout automatique** (22/12/2026). Une actualité filmée parle souvent *de* la personne sans qu'on
+l'entende (Ghana 1957 : seul le commentateur américain). On n'écrit donc jamais une phrase `parole` sans avoir écouté :
+1. `uv run python -m auracontent.channels.frontieres.paroles conseil` : **un Short sur deux fait entendre une vraie
+   voix** (le précédent n'en avait pas : `lint` `[voix]`, vérifié avant la voix Gemini).
+2. `… paroles carnet` : les voix déjà vérifiées de la chaîne (`episodes/frontieres/voix_verifiees.json`). Chaque voix
+   utilisée s'y ajoute seule au `fetch` (fichier, qui, passages, épisodes) ; chaque écoute aussi.
+3. `… sources "<nom>" --paroles` : la catégorie Commons de la personne et ses sous-catégories (« Speeches by… »,
+   « Videos of… »), des mots-clés en plusieurs langues (speech, discours, address, interview), et les sons et films de
+   la Library of Congress (`"loc": "<identifiant>"` dans `"paroles"`, seulement « no known restrictions »).
+4. `… paroles ecouter "File:…" [--debut 60 --duree 600]` : transcription horodatée (Whisper) de chaque fichier libre :
+   on lit qui parle (sa langue, « je », ses mots connus) et à quelle seconde ; `start`, `end` et `text` en viennent.
+5. Le jour « voix », si le sujet prévu n'a aucune voix libre, prends un sujet du carnet ou une personnalité dont une
+   voix libre existe. Sans voix trouvée, carton citation et `"note_voix_archives"` : les fichiers écoutés et ce qu'on y
+   entend. Personne n'est sollicité : tout se fait dans la tâche du jour.
+
 **Rythme : les Shorts et l'épisode long sont publiés à part** (22/12/2026). Le Short part avec le générateur et le publisher quotidiens des autres chaînes ; l'épisode long a ses deux tâches cron-job :
 
 | Tâche | Appel | Quand |
