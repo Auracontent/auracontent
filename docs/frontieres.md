@@ -726,17 +726,18 @@ lumière chaude ; jamais une carte, un texte d'archive à lire ou un paysage vid
 de la section 11 : « 1892 : le roi qui a brûlé son palais plutôt que de le livrer ». La légende (`"caption"`) finit sur
 une question qui appelle un commentaire.
 
-**Rythme : les Shorts et l'épisode long sont publiés à part** (22/12/2026). Trois tâches cron-job à elle, et le Short part avec le générateur quotidien des autres chaînes :
+**Rythme : les Shorts et l'épisode long sont publiés à part** (22/12/2026). Le Short part avec le générateur et le publisher quotidiens des autres chaînes ; l'épisode long a ses deux tâches cron-job :
 
 | Tâche | Appel | Quand |
 |---|---|---|
 | Écrire et monter le Short | `generator_video.yml`, `channel` = `all` (le générateur quotidien de C'est arrivé ici et Le Fric en Clair : il lance aussi le Short, comme `frontieres_short_auto`) | chaque jour, avec les autres chaînes |
-| Publier le Short (YouTube Shorts + TikTok) | `publisher.yml`, `channels` = `frontieres_shorts` | chaque jour vers 12 h |
+| Publier le Short (YouTube Shorts + TikTok) | `publisher.yml` sans paramètre (le publisher quotidien des autres chaînes, `channels` = `mystery finance frontieres_shorts`) | chaque jour, avec les autres chaînes (18 h) |
 | Avancer l'épisode long | `generator_video.yml`, `channel` = `frontieres`, `frontieres_auto` = `true` | chaque jour 10 h 17 |
 | Publier l'épisode long (YouTube) | `publisher.yml`, `channels` = `frontieres` | dimanche 17 h 07 |
 
 - La file des Shorts publie à chaque appel **le plus ancien Short déposé** depuis moins de 14 jours ; file vide : rien
-  n'est publié, sans erreur. Le Short écrit un jour est donc publié le lendemain à midi.
+  n'est publié, sans erreur. Le Short écrit dans l'après-midi est donc publié le soir même à 18 h (le lendemain s'il
+  n'était pas prêt à temps).
 - `channel` = `all` (ou `frontieres` + `frontieres_short_auto`, à la main) écrit un Short natif (cette section) ; si le Short de la veille n'a pas été déposé (quota
   Gemini épuisé, planche refusée), il est **repris d'abord**, une fois ; au-delà d'un jour, un nouveau Short est écrit.
 - **Quota Gemini** (même clé que l'épisode long, `GEMINI_API_KEY_FRONTIERES` si elle existe) : il repart à zéro vers

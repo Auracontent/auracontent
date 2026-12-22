@@ -4,17 +4,18 @@ on:
   workflow_dispatch:
     inputs:
       channels:
-        description: "Chaînes à publier, séparées par des espaces (ex : mystery finance)"
+        description: "Chaînes à publier, séparées par des espaces (ex : mystery finance frontieres_shorts)"
         required: false
-        default: "mystery finance"
+        default: "mystery finance frontieres_shorts"
 
 jobs:
   publier_video:
     runs-on: ubuntu-26.04
     timeout-minutes: 40   # épisode long d'Avant les Frontières : ~350 Mo à transmettre
     env:
-      # cron-job : channels=frontieres (épisode long) le dimanche 17 h 07 ; channels=frontieres_shorts (Short) chaque jour vers 12 h
-      CHANNELS: ${{ github.event.inputs.channels || 'mystery finance' }}
+      # Publication quotidienne (18 h) : mystery, finance et le Short d'Avant les Frontières (22/12/2026) ;
+      # cron-job : channels=frontieres (épisode long) le dimanche 17 h 07
+      CHANNELS: ${{ github.event.inputs.channels || 'mystery finance frontieres_shorts' }}
     steps:
       - name: 📥 Récupérer le code
         uses: actions/checkout@v7
