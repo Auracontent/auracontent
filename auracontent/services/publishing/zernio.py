@@ -85,6 +85,52 @@ def publish_to_platform(
     return False
 
 
+# ---------- Playlists YouTube (Zernio : /v1/accounts/{accountId}/youtube-playlists) ----------
+ZERNIO_PLAYLISTS_URL = "https://zernio.com/api/v1/accounts/{account}/youtube-playlists"
+
+
+def _playlist_items(data) -> list[dict]:
+    """Les playlists de la réponse, quelle que soit sa forme (`playlists`, `data`, `items` ou une liste)."""
+    if isinstance(data, list):
+        return [x for x in data if isinstance(x, dict)]
+    if isinstance(data, dict):
+        for key in ("playlists", "data", "items", "results"):
+            if isinstance(data.get(key), list):
+                return _playlist_items(data[key])
+    return []
+
+
+def _norm_title(t: str) -> str:
+    import unicodedata
+    t = unicodedata.normalize("NFKD", (t or "").lower())
+    return " ".join("".join(c for c in t if not unicodedata.combining(c)).split())
+
+
+def ensure_playlist(title: str, account_id: str, api_key: str) -> str | None:
+    """Identifiant de la playlist YouTube `title` de la chaîne ; créée (publique) si elle n'existe pas encore.
+    None si Zernio ne répond pas : la vidéo est alors publiée sans playlist (jamais bloquant). La création coûte 50
+    unités de quota YouTube et n'est pas idempotente : on liste toujours avant de créer."""
+    url = ZERNIO_PLAYLISTS_URL.format(account=account_id)
+    headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
+    try:
+        r = requests.get(url, headers=headers, timeout=30)
+        r.raise_for_status()
+        for pl in _playlist_items(r.json()):
+            if _norm_title(pl.get("title") or pl.get("name") or "") == _norm_title(title):
+                return pl.get("id") or pl.get("playlistId")
+        r = requests.post(url, headers=headers, json={"title": title, "privacy": "public"}, timeout=30)
+        r.raise_for_status()
+        data = r.json()
+        pl = data.get("playlist", data) if isinstance(data, dict) else {}
+        pid = pl.get("id") or pl.get("playlistId")
+        if pid:
+            print(f"📂 Playlist créée : {title}")
+        return pid
+    except (requests.RequestException, ValueError) as e:
+        print(f"⚠️ Playlist « {title} » indisponible ({e}) : vidéo publiée sans playlist.")
+        return None
+
+
 def check_audio_loudness(video_url: str, report_path: str = "loudness_report.txt") -> None:
     """Télécharge la vidéo, mesure le loudness (ffmpeg) et écrit un rapport. Non bloquant."""
     tmp_path = None

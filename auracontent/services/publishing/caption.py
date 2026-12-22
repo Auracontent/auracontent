@@ -69,3 +69,27 @@ def _generate_caption(llm, title: str, scenes: list[dict], fallback_hashtags: st
     except Exception as e:
         print(f"⚠️ Légende IA impossible ({e}), légende de secours.")
         return fallback
+
+
+def choose_playlist(rules: list[dict], title: str, caption: str) -> str | None:
+    """Titre de la playlist d'une vidéo : la 1re règle dont un hashtag est dans la légende, sinon la 1re dont un mot
+    (accents et casse ignorés, mot entier) est dans le titre ou la légende, sinon la règle `defaut: true`.
+
+    Règle (config/channels/<chaîne>.yaml, `publish.playlists`) :
+      {titre: "Napoléon est passé par là", hashtags: ["#napoleonicietla"], mots: ["napoléon", "bonaparte"]}"""
+    import re
+    import unicodedata
+
+    def norm(t: str) -> str:
+        t = unicodedata.normalize("NFKD", (t or "").lower().replace("’", "'"))
+        return "".join(c for c in t if not unicodedata.combining(c))
+
+    cap, text = norm(caption), norm(f"{title} {caption}")
+    tags = set(re.findall(r"#\w+", cap))
+    for r in rules:
+        if tags & {norm(h) for h in r.get("hashtags", [])}:
+            return r["titre"]
+    for r in rules:
+        if any(re.search(r"(?<!\w)" + re.escape(norm(m)) + r"(?!\w)", text) for m in r.get("mots", [])):
+            return r["titre"]
+    return next((r["titre"] for r in rules if r.get("defaut")), None)

@@ -256,3 +256,7 @@ Après `stills`, lis `stills.jpg` (temps des images dans `stills_times.json`) et
   validée par téléphone et l'accès YouTube de la chaîne (secrets `YT_CLIENT_ID_MYSTERY`, `YT_CLIENT_SECRET_MYSTERY`,
   `YT_REFRESH_TOKEN_MYSTERY`, obtenus une fois avec `scripts/youtube_token.py`). Sans eux, la vidéo part sans miniature.
   L'accroche doit donc se lire en image fixe : sujet net, question dans le cadre 3:4 (section 7).
+- **Playlist** : à la publication, chaque Short entre tout seul dans la playlist YouTube de son sujet (Napoléon,
+  Grande Guerre, Révolution, condamnés et procès, rois, Paris disparu, sinon « Toutes les histoires »), créée si elle
+  n'existe pas (`publish.playlists` de `config/channels/mystery.yaml`). Le hashtag de série dans la légende décide en
+  premier : mets-le quand l'affaire entre dans une série (section 7).

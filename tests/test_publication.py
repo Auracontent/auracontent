@@ -72,3 +72,40 @@ def test_caption_footer_optional():
     footer = "Contenu pédagogique, pas un conseil en investissement."
     once = apply_caption_footer("Légende #a", footer)
     assert once.endswith(footer) and apply_caption_footer(once, footer) == once
+
+
+def test_playlist_selon_le_sujet():
+    """22/12/2026 : chaque Short de C'est arrivé ici entre dans la playlist de son sujet."""
+    import yaml
+    from auracontent.services.publishing.caption import choose_playlist
+    rules = yaml.safe_load(open("config/channels/mystery.yaml", encoding="utf-8"))["publish"]["playlists"]
+    pick = lambda title, cap="": choose_playlist(rules, title, cap)
+    assert pick("Le maréchal Ney a été fusillé et il serait mort ailleurs") == "Condamnés, procès et erreurs judiciaires"
+    assert pick("Napoléon n'a jamais vu son Arc de Triomphe terminé") == "Napoléon est passé par là"
+    assert pick("11 novembre 1918, 10 h 45 : Augustin Trébuchon") == "La Grande Guerre près de chez toi"
+    assert pick("Les droits de l'homme ont été votés dans un palais") == "La Révolution française"
+    assert pick("Richelieu a perdu sa tête 178 ans dans la chapelle") == "Les rois ont dormi ici"
+    assert pick("Le Grand Palais s'est allumé en rouge", "À Paris, en 1900…") == "Le Paris qu'on ne voit plus"
+    assert pick("La vallée sauvage des Hiboux") == "Toutes les histoires de C'est arrivé ici"
+    assert pick("Une histoire de château", "… #grandeguerreici") == "La Grande Guerre près de chez toi"   # hashtag d'abord
+
+
+def test_ensure_playlist_liste_avant_de_creer(monkeypatch):
+    from auracontent.services.publishing import zernio
+    calls = []
+
+    class R:
+        def __init__(self, data): self.data = data
+        def raise_for_status(self): pass
+        def json(self): return self.data
+
+    monkeypatch.setattr(zernio.requests, "get", lambda url, **k: (calls.append(("GET", url)), R({"playlists": [{"id": "PL1", "title": "Les rois ont dormi ici"}]}))[1])
+    monkeypatch.setattr(zernio.requests, "post", lambda url, **k: (calls.append(("POST", k["json"]["title"])), R({"playlist": {"id": "PL2"}}))[1])
+    assert zernio.ensure_playlist("Les Rois ont dormi ici", "acc", "key") == "PL1"     # trouvée : pas de création
+    assert zernio.ensure_playlist("La Révolution française", "acc", "key") == "PL2"    # absente : créée une fois
+    assert [c[0] for c in calls] == ["GET", "GET", "POST"]
+
+    def boom(url, **k):
+        raise zernio.requests.ConnectionError("down")
+    monkeypatch.setattr(zernio.requests, "get", boom)
+    assert zernio.ensure_playlist("X", "acc", "key") is None                           # jamais bloquant
