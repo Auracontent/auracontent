@@ -59,7 +59,7 @@ def test_trebuchon_as_published_is_refused():
                  header="AUGUSTIN TRÉBUCHON · 1918")
     errors, warnings = lint.check(plan, _shots(first_h=0.58, map_at=99, repeat=3))
     rules = {e.split("]")[0][1:] for e in errors}
-    assert rules == {"date", "map", "repetition"}
+    assert rules == {"date", "repetition"}               # 22/12/2026 : la carte n'est plus obligatoire
     assert any(w.startswith("[bandeau]") for w in warnings)
 
 
@@ -70,7 +70,7 @@ def test_wide_first_shot_and_bad_titles():
 
 
 def test_justified_exception_becomes_warning():
-    errors, warnings = lint.check(_plan(lint_ok={"map": "affaire en pleine mer, aucune côte"}), _shots(map_at=99))
+    errors, warnings = lint.check(_plan(lint_ok={"repetition": "la même gravure, voulue"}), _shots(repeat=3))
     assert errors == [] and any("exception" in w for w in warnings)
 
 
@@ -120,7 +120,9 @@ def test_tics_phrase_courte_qui_revient():
 
 def test_nouvel_episode_court_et_boucle():
     plan = _plan()
-    plan["lines"] = [{"text": "mot " * 12}] * 11                    # 132 mots : trop long
+    plan["lines"] = [{"text": "mot " * 12}] * 11                    # 132 mots : accepté, la durée suit l'histoire
+    assert not any(e.startswith("[longueur]") for e in lint.check(plan, _shots(), history=[])[0])
+    plan["lines"] = [{"text": "mot " * 12}] * 40                    # 480 mots : plus de 3 min, plus un Short
     errors, _ = lint.check(plan, _shots(), history=[])
     assert any(e.startswith("[longueur]") for e in errors)
     assert not any(e.startswith("[longueur]") for e in lint.check(plan, _shots())[0])   # ancien épisode : pas contrôlé
