@@ -108,6 +108,8 @@ def fetch(episode: Path) -> dict:
                             **({"name": m.get("title")} if sources.is_external(title) else {})}
     from . import films, reconstitutions
     missing += films.fetch(episode, plan, credits)     # films d'archives libres (films.py)
+    from . import paroles
+    missing += paroles.fetch(episode, plan, credits)   # vraies voix d'archives, libres ou sous licence (paroles.py)
     if plan.get("reconstitutions"):                    # images générées avec leur fiche (reconstitutions.py)
         try:
             reconstitutions.generate(episode, plan)
@@ -116,7 +118,7 @@ def fetch(episode: Path) -> dict:
     (out / "credits.json").write_text(json.dumps(credits, ensure_ascii=False, indent=1), encoding="utf-8")
     for line in missing:
         print("   ⚠️ " + line)
-    print(f"   archives : {len([k for k in credits if not k.startswith('film:')])}/{len(wanted)} images")
+    print(f"   archives : {len([k for k in credits if not k.startswith(('film:', 'parole:'))])}/{len(wanted)} images")
     if missing:
         raise RuntimeError("archives manquantes : " + "; ".join(missing))
     return credits

@@ -66,6 +66,7 @@ ANNONCES = re.compile(r"(?i)\b(?:il faut (?:d'abord )?remonter|remontons|faire c
 # Blood River pose sa question au 88e mot (« Comment une telle armée a-t-elle pu se briser en une seule matinée ? ») ;
 # Béhanzin au 1 409e, Soumaoro au 907e. Sans question tôt, le spectateur n'a aucune raison de rester (35 % restants à
 # 0:31 sur Béhanzin). Ghana s'ouvrait sur Accra en 1957 alors que le titre promet un empire médiéval.
+SHORT_LOOK_SINCE = "2026-12-23"  # Shorts natifs datés de ce jour ou après : look sombre et bandeaux (marque.short)
 LONG_RULES_SINCE = "2026-12-22"   # épisodes datés avant : règles d'avant (Soundiata, en cours de lecture le 21/12)
 LONG_QUESTION_WORDS = 110         # ~40 s de voix grave : la 1re question (ou l'enjeu en question) avant ce mot
 LONG_ANNONCE_WORDS = 160          # ~1 min : une annonce dans cette zone est une erreur (avant : simple avertissement)
@@ -179,6 +180,11 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
     def err(rule: str, msg: str) -> None:
         (warnings if rule in ok else errors).append(f"[{rule}] {msg}" + (f" (exception : {ok[rule]})" if rule in ok else ""))
 
+    # paroles d'archives (paroles.py) : contrôlées à part ; les règles d'écriture ne portent que sur le narrateur
+    err_paroles(plan, err)
+    err_citations(shots or plan.get("shots", []), err)
+    plan = dict(plan, lines=[ln for ln in plan.get("lines", []) if not ln.get("parole")])
+
     if history is not None:
         for m in tics(plan, history):
             err("tic", m)
@@ -193,6 +199,10 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
         err("hook", f"hook_date « {hd} » : une année (« 1892 »), avec le lieu au besoin (« 1891 · KATANGA »), "
                     "18 caractères au plus")
     long = plan.get("format") == "long"
+    if not long and not plan.get("extrait_de") and episode_date and episode_date >= SHORT_LOOK_SINCE:
+        if plan.get("grade", "sombre") != "sombre" or plan.get("sous_titres", "bandeaux") != "bandeaux":
+            err("look", f"Short : \"grade\": \"sombre\" et \"sous_titres\": \"bandeaux\" (look de tous les Shorts depuis le "
+                        f"23/12/2026 ; ici {plan.get('grade')!r} / {plan.get('sous_titres')!r}) : enlève ces clés du plan")
     if long and (episode_date is None or episode_date >= LONG_RULES_SINCE):
         long_story_rules(lines, err, warnings)
     map_before = LONG_MAP_BEFORE if long else MAP_BEFORE
@@ -389,7 +399,7 @@ def long_story_rules(lines: list[dict], err, warnings: list[str]) -> None:
                             "vient à la fin (« ce qu'il en reste »)")
 
 
-TEXT_RULES = ("tic", "date", "longueur", "titre", "question", "annonce")
+TEXT_RULES = ("tic", "date", "longueur", "titre", "question", "annonce", "parole", "citation", "look")
 
 
 def text_errors(plan: dict, history: list[dict] | None = None, episode_date: str | None = None) -> list[str]:
@@ -479,3 +489,72 @@ def err_films(plan: dict, shots: list[dict], err) -> None:
     if total > films.MAX_SHARE * dur:
         err("film", f"{total:.0f} s de films sur {dur:.0f} s ({100 * total / dur:.0f} %, maximum "
                     f"{100 * films.MAX_SHARE:.0f} %) : les films ponctuent, les archives fixes racontent")
+
+
+CITATION_MAX_WORDS = 45
+CITATION_MAX_SENTENCES = 2
+
+
+def err_citations(shots: list[dict], err) -> None:
+    """Carton citation : les mots exacts d'une personnalité, courts (droit de citation) et toujours sourcés."""
+    for k, s in enumerate(shots):
+        if s.get("type") != "citation":
+            continue
+        text = str(s.get("text", "")).strip()
+        n = len(text.split()); ph = len([x for x in re.split(r"(?<=[.!?…])\s+", text) if x.strip()])
+        if not text:
+            err("citation", f"plan {k} : citation sans texte")
+        if n > CITATION_MAX_WORDS or ph > CITATION_MAX_SENTENCES:
+            err("citation", f"plan {k} : citation de {n} mots, {ph} phrases (maximum {CITATION_MAX_WORDS} mots, "
+                            f"{CITATION_MAX_SENTENCES} phrases) : une citation courte, pas un passage du discours")
+        for f in ("qui", "source", "image"):
+            if not str(s.get(f, "")).strip():
+                err("citation", f"plan {k} : champ « {f} » manquant (qui parle, où et quand, sur quelle image)")
+
+
+def err_paroles(plan: dict, err) -> None:
+    """Paroles d'archives (paroles.py) : la vraie voix, libre ou sous licence prouvée, courte, jamais en ouverture."""
+    from . import paroles as P
+    from .films import parse_start
+    lines = plan.get("lines", [])
+    entries = plan.get("paroles") or {}
+    pl = [(i, ln) for i, ln in enumerate(lines) if ln.get("parole")]
+    if not pl:
+        return
+    fmt = "long" if plan.get("format") == "long" else "short"
+    for key, e in entries.items():
+        if P.licensed(e):
+            for f in ("licence", "titulaire", "preuve"):
+                if not str(e.get(f, "")).strip():
+                    err("parole", f"parole {key} : enregistrement hors Commons sans « {f} » : sans licence écrite du "
+                                  "titulaire, ses mots passent en carton citation")
+        elif not str(e.get("file", "")).strip():
+            err("parole", f"parole {key} : ni « file » (Wikimedia Commons) ni « fichier » (sous licence)")
+        for f in ("qui", "titre"):
+            if not str(e.get(f, "")).strip():
+                err("parole", f"parole {key} : champ « {f} » manquant (affiché à l'écran : qui parle)")
+        hit = P.VOICE_AI.search(" ".join(str(v) for v in e.values()))
+        if hit:
+            err("parole", f"parole {key} : « {hit.group(0)} » : jamais de voix recréée par IA, seulement la vraie")
+    total = 0.0
+    for i, ln in pl:
+        key = ln["parole"]
+        if key not in entries:
+            err("parole", f"phrase {i} : parole « {key} » absente de \"paroles\"")
+        if i == 0:
+            err("parole", "la 1re phrase est une parole d'archive : l'accroche est au narrateur (la scène, la question)")
+        try:
+            a, b = parse_start(ln.get("start", 0)), parse_start(ln.get("end", 0))
+        except ValueError:
+            err("parole", f"phrase {i} : start / end illisibles"); continue
+        d = b - a; total += max(0.0, d)
+        if d < P.MIN_SECONDS or d > P.MAX_SECONDS[fmt]:
+            err("parole", f"phrase {i} : extrait de {d:.1f} s (de {P.MIN_SECONDS:g} à {P.MAX_SECONDS[fmt]:g} s) : "
+                          "la personne dit une idée, le narrateur reprend")
+        if not str(ln.get("text", "")).strip():
+            err("parole", f"phrase {i} : transcription manquante (« text », mot pour mot)")
+    narr_words = sum(len(str(ln.get("text", "")).split()) for ln in lines if not ln.get("parole"))
+    narr_s = narr_words / 2.6
+    if total > P.MAX_SHARE[fmt] * (total + narr_s):
+        err("parole", f"{total:.0f} s de paroles d'archives pour ~{narr_s:.0f} s de narration (maximum "
+                      f"{P.MAX_SHARE[fmt]:.0%}) : elles ponctuent le récit, elles ne le remplacent pas")

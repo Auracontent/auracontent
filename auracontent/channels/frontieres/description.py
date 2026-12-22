@@ -90,7 +90,10 @@ def build(episode: Path, extra_hashtags: str = "") -> str:
     sons_f = episode / "build" / "sons.json"
     sons_cred = json.loads(sons_f.read_text(encoding="utf-8")).get("credits", []) if sons_f.exists() else []
     sound_line = ("Sons : Freesound. Sous licence Creative Commons : " + ", ".join(sons_cred) + ".") if sons_cred else ""
-    blocks = [hook, "\n".join(chapters(episode)), sources_line(plan), credits_line(credits),
+    from .paroles import credits_text
+    paroles_line = credits_text(credits)
+    credits = {k: v for k, v in credits.items() if not k.startswith("parole:")}
+    blocks = [hook, "\n".join(chapters(episode)), sources_line(plan), paroles_line, credits_line(credits),
               reconstitutions_line(episode, plan), sound_line, SIGNATURE, tags]
     text = "\n\n".join(b for b in blocks if b)
     if len(text) > MAX_CHARS:                       # trop long : les sources détaillées sautent, jamais les crédits
