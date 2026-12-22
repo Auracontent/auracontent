@@ -176,7 +176,9 @@ class Renderer:
         self.paroles = self._paroles()
         self.maps: dict[int, tuple] = {}
         yy, xx = np.mgrid[0:H, 0:W]
-        bright = self.plan.get("grade", "clair") == "clair"   # vignette et dégradés plus légers : image moins sombre
+        # vignette et dégradés plus légers : image moins sombre (« sombre » aussi : l'archive est déjà en noir et blanc
+        # dense, une vignette lourde en plus la cachait, Ghana 22/12)
+        bright = self.plan.get("grade", "clair") in ("clair", "sombre")
         vig_amt, vig_min, top, bottom = (0.38, 0.55, 0.62, 0.72) if bright else (0.6, 0.3, 0.5, 0.62)
         self.vig = (1 - vig_amt * (((xx - W / 2) / (W / 2)) ** 2 * 0.7 + ((yy - H / 2) / (H / 2)) ** 2) ** 1.4).clip(vig_min, 1)[..., None].astype(np.float32)
         gt, gb = L["GRAD_TOP"], L["GRAD_BOTTOM"]
@@ -279,9 +281,9 @@ class Renderer:
         if grade == "sepia":     # ancien rendu : sépia marqué, sombre
             a = 0.35 * a + 0.65 * np.concatenate([g * 1.07, g * 0.98, g * 0.84], axis=2)
         elif grade == "sombre":  # 22/12/2026 : noir et blanc dur, noirs denses, comme les archives d'actualités
-            g = 255 * (np.clip(g, 0, 255) / 255) ** 1.12
+            g = 255 * (np.clip(g, 0, 255) / 255) ** 0.9      # visages et détails lisibles ; noirs denses quand même
             a = np.concatenate([g, g, g], axis=2)
-            a = (a - 118) * 1.22 + 112
+            a = (a - 122) * 1.2 + 128
         elif grade == "clair":   # défaut (2/12/2026) : teinte chaude légère et image éclaircie, pour le flux Shorts
             a = 0.6 * a + 0.4 * np.concatenate([g * 1.06, g * 1.0, g * 0.9], axis=2)
             a = 255 * (np.clip(a, 0, 255) / 255) ** 0.82
@@ -947,12 +949,13 @@ class Renderer:
         par = next((p for p in self.paroles if p["t0"] - 0.15 <= t < p["t1"] + 0.25), None)
         if par is not None:
             self.draw_parole(fr, par, t)
-        elif self.bands and t < tl.vo_end and cur.get("type") != "citation":
+        elif self.bands and t < tl.vo_end and cur.get("type") != "citation" and t >= self.hook_end + 0.3:
+            # pendant le carton d'accroche, pas de bandeau : il répétait l'accroche et cachait l'image (Ghana 22/12)
             for a, b, spr in self.bands:
                 if a - 0.05 <= t < b:
                     v = min(1.0, (t - a + 0.05) / 0.12); paste(fr, spr, 70 + spr.shape[1] / 2, CAPTION_Y - 60, v)
                     break
-        elif self.captions and t < tl.vo_end and not cur.get("type") == "citation":
+        elif self.captions and not self.bands and t < tl.vo_end and not cur.get("type") == "citation":
             for i, (a, b, _) in enumerate(tl.chunks):
                 if a - 0.03 <= t < b:
                     pop = min(1.0, (t - a + 0.03) / 0.09); paste(fr, self.caption(i), W / 2, CAPTION_Y, 1, 0.86 + 0.14 * pop)
