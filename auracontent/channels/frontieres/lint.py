@@ -66,6 +66,7 @@ ANNONCES = re.compile(r"(?i)\b(?:il faut (?:d'abord )?remonter|remontons|faire c
 # Blood River pose sa question au 88e mot (« Comment une telle armée a-t-elle pu se briser en une seule matinée ? ») ;
 # Béhanzin au 1 409e, Soumaoro au 907e. Sans question tôt, le spectateur n'a aucune raison de rester (35 % restants à
 # 0:31 sur Béhanzin). Ghana s'ouvrait sur Accra en 1957 alors que le titre promet un empire médiéval.
+SHORT_LOOK_SINCE = "2026-12-23"  # Shorts natifs datés de ce jour ou après : look sombre et bandeaux (marque.short)
 LONG_RULES_SINCE = "2026-12-22"   # épisodes datés avant : règles d'avant (Soundiata, en cours de lecture le 21/12)
 LONG_QUESTION_WORDS = 110         # ~40 s de voix grave : la 1re question (ou l'enjeu en question) avant ce mot
 LONG_ANNONCE_WORDS = 160          # ~1 min : une annonce dans cette zone est une erreur (avant : simple avertissement)
@@ -198,6 +199,10 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
         err("hook", f"hook_date « {hd} » : une année (« 1892 »), avec le lieu au besoin (« 1891 · KATANGA »), "
                     "18 caractères au plus")
     long = plan.get("format") == "long"
+    if not long and not plan.get("extrait_de") and episode_date and episode_date >= SHORT_LOOK_SINCE:
+        if plan.get("grade", "sombre") != "sombre" or plan.get("sous_titres", "bandeaux") != "bandeaux":
+            err("look", f"Short : \"grade\": \"sombre\" et \"sous_titres\": \"bandeaux\" (look de tous les Shorts depuis le "
+                        f"23/12/2026 ; ici {plan.get('grade')!r} / {plan.get('sous_titres')!r}) : enlève ces clés du plan")
     if long and (episode_date is None or episode_date >= LONG_RULES_SINCE):
         long_story_rules(lines, err, warnings)
     map_before = LONG_MAP_BEFORE if long else MAP_BEFORE
@@ -394,7 +399,7 @@ def long_story_rules(lines: list[dict], err, warnings: list[str]) -> None:
                             "vient à la fin (« ce qu'il en reste »)")
 
 
-TEXT_RULES = ("tic", "date", "longueur", "titre", "question", "annonce", "parole", "citation")
+TEXT_RULES = ("tic", "date", "longueur", "titre", "question", "annonce", "parole", "citation", "look")
 
 
 def text_errors(plan: dict, history: list[dict] | None = None, episode_date: str | None = None) -> list[str]:

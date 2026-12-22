@@ -312,7 +312,9 @@ Clé Gemini : `GEMINI_API_KEY_FRONTIERES` si elle existe (quota à part), sinon 
   document, un lieu, un objet.
 - Une même archive sert **deux fois au plus** (variée par le cadrage). Le héros en gros plan (visage, objet) sert
   pour l'ouverture.
-- `"grade"` : `"clair"` par défaut ; `"sepia"` seulement si l'histoire est vraiment nocturne ou funèbre.
+- `"grade"` : Short : ne l'écris pas, le look des Shorts est `"sombre"` avec `"sous_titres": "bandeaux"` (section 14,
+  depuis le 23/12/2026 ; `lint` : `[look]`). Format long : `"clair"` par défaut, `"sepia"` si l'histoire est vraiment
+  nocturne ou funèbre.
 - Une archive par idée : chaque phrase montre ce qu'elle dit. Une étiquette ne nomme que ce qui est vraiment sur la
   photo.
 
@@ -727,7 +729,8 @@ de la section 11 : « 1892 : le roi qui a brûlé son palais plutôt que de le l
 une question qui appelle un commentaire.
 
 **Archives sombres, citations et vraies voix** (22/12/2026). Pour les sujets graves (un discours, une guerre, une
-indépendance), un Short peut prendre le ton des actualités d'époque :
+indépendance), et pour **tous les Shorts natifs depuis le 23/12/2026** (look imposé : `marque.short` de
+`config/channels/frontieres.yaml`, `lint` : `[look]`), le ton des actualités d'époque :
 - `"grade": "sombre"` : noir et blanc dur, noirs denses, grain marqué, bords sombres (images et films).
 - `"sous_titres": "bandeaux"` : la phrase du narrateur posée en bandeaux noirs sur blanc, alignés à gauche, quatre
   lignes au plus (au lieu des mots qui défilent). On lit l'histoire sans le son.

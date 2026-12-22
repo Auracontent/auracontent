@@ -94,6 +94,8 @@ def with_brand(plan: dict) -> dict:
     out = dict(plan)
     if marque.get("brand"):
         out["brand"] = {**marque["brand"], **plan.get("brand", {})}
+    if plan.get("format", "short") == "short" and "grade" not in plan:     # look des Shorts (marque.short)
+        out.update({k: v for k, v in (marque.get("short") or {}).items() if k not in plan})
     if "end_sub" not in plan:
         out["end_sub"] = list(marque.get("fin") or [])      # vide : le carton final ne montre que le titre
     return out

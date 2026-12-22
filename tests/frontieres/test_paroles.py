@@ -96,3 +96,14 @@ def test_credits_dans_la_description():
     txt = paroles.credits_text({"parole:sel": {"title": "File:A.ogg", "license": "Public domain", "qui": "Haïlé Sélassié",
                                                "ou": "SDN", "quand": "1936"}, "a": {"license": "CC0"}})
     assert txt == "Paroles d'archives : Haïlé Sélassié, SDN, 1936 (Wikimedia Commons, Public domain)."
+
+
+def test_look_sombre_pour_tous_les_shorts():
+    plan = timeline.with_brand({"lines": [{"text": "Une phrase."}]})
+    assert plan["grade"] == "sombre" and plan["sous_titres"] == "bandeaux"
+    assert timeline.with_brand({"grade": "clair", "lines": []})["grade"] == "clair"        # anciens Shorts : inchangés
+    assert "grade" not in timeline.with_brand({"format": "long", "lines": []})
+    errs = lint.text_errors({"grade": "clair", "lines": [{"text": "Une phrase."}]}, None, "2026-12-23")
+    assert any(e.startswith("[look]") for e in errs)
+    assert not [e for e in lint.text_errors({"grade": "clair", "lines": [{"text": "Une phrase."}]}, None, "2026-12-20")
+                if e.startswith("[look]")]

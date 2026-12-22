@@ -18,6 +18,11 @@ marque:
     surligne: true               # mots clés : texte blanc sur bandeau rouge (charte propre à la chaîne en cours, 16/12/2026)
     titre_font: "frontieres/fonts/Archivo-Variable.ttf"
     titre_var: [900, 75]          # Archivo : graisse 900, chasse étroite 75 (comme le logo)
+  # Look des Shorts (22/12/2026 : tous les Shorts natifs) : archives en noir et blanc dur, phrases en bandeaux noirs sur
+  # blanc. Appliqué quand le plan ne dit rien ; lint refuse un autre look sur un Short daté du 23/12/2026 ou après.
+  short:
+    grade: sombre
+    sous_titres: bandeaux
   fin: []   # carton final : le titre de l'histoire seul (12/12 : plus de « Abonne-toi : un royaume oublié chaque jour »)
 
 # Voix (auracontent/channels/frontieres/voice.py) : Gemini, voix Orus, modèle 3.8 (gratuit), dirigée comme un comédien,
