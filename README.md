@@ -55,9 +55,8 @@ aucun horaire dans les workflows.
 
 | Tâche cron-job | Appel |
 |---|---|
-| Génération | `generator_video.yml` · `{"ref":"main"}` (`channel` = `all` : C'est arrivé ici + Le Fric en Clair) |
+| Génération | `generator_video.yml` · `{"ref":"main"}` (`channel` = `all` : C'est arrivé ici + Le Fric en Clair + le Short d'Avant les Frontières) |
 | Publication | `publisher.yml` · `{"ref":"main"}` (`channels` = `mystery finance`) |
-| Avant les Frontières : Short de la nuit | `generator_video.yml` · `{"ref":"main","inputs":{"channel":"frontieres","frontieres_short_auto":"true"}}` (chaque nuit) |
 | Avant les Frontières : Short publié | `publisher.yml` · `{"ref":"main","inputs":{"channels":"frontieres_shorts"}}` (chaque jour vers 12 h) |
 | Avant les Frontières : épisode long | `generator_video.yml` · `{"ref":"main","inputs":{"channel":"frontieres","frontieres_auto":"true"}}` (chaque jour 10 h 17) |
 | Avant les Frontières : épisode long publié | `publisher.yml` · `{"ref":"main","inputs":{"channels":"frontieres"}}` (dimanche 17 h 07) |
