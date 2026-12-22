@@ -1,0 +1,477 @@
+{
+ "slug": "mali-2000-navires",
+ "format": "short",
+ "frontieres_format": "short",
+ "structure": "lettre",
+ "collection": "Ce que disent les sources",
+ "title": "Mansa Moussa au Caire : 2 000 navires partis, aucun revenu",
+ "images": {
+  "nef": "File:Medieval ship and compass (Mandeville).jpg",
+  "atlas_moussa": "File:Catalan Atlas BNF Sheet 6 Mansa Musa (cropped).jpg",
+  "flotte": "File:Miniature of the Christian fleet approaching Gaeta.jpg",
+  "khaldun": "File:Ibn Khaldūn autograph, al-Muqaddima, MS Atıf Efendi 1936, f. 7a.png",
+  "atlas": "File:1375 Atlas Catalan Abraham Cresques.jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L0@0.5",
+   "image": "nef",
+   "keys": [
+    [
+     0,
+     0.27,
+     0.6,
+     0.65
+    ],
+    [
+     1,
+     0.28,
+     0.6,
+     0.58
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -20,
+    4,
+    6,
+    24
+   ],
+   "names": [
+    {
+     "text": "MALI",
+     "lon": -3.0,
+     "lat": 16.5,
+     "size": 80
+    },
+    {
+     "text": "SÉNÉGAL",
+     "lon": -14.5,
+     "lat": 13.2,
+     "size": 44
+    },
+    {
+     "text": "MAURITANIE",
+     "lon": -10.5,
+     "lat": 20.5,
+     "size": 44
+    },
+    {
+     "text": "GUINÉE",
+     "lon": -12.0,
+     "lat": 9.5,
+     "size": 44
+    },
+    {
+     "text": "OCÉAN ATLANTIQUE",
+     "lon": -17.5,
+     "lat": 18.5,
+     "size": 38
+    }
+   ],
+   "from": "L0@0.5",
+   "to": "L1@0.3",
+   "cam": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.45,
+     0.5,
+     0.85
+    ]
+   ],
+   "pins": [
+    {
+     "lon": -8.82,
+     "lat": 11.38,
+     "label": "NIANI, CAPITALE ?",
+     "at": "w:Aucun@L0"
+    }
+   ],
+   "fog": [
+    0.15,
+    0.6
+   ]
+  },
+  {
+   "from": "L1@0.3",
+   "to": "L2",
+   "image": "atlas_moussa",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.32,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.34,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "flotte",
+   "keys": [
+    [
+     0,
+     0.3,
+     0.55,
+     0.85
+    ],
+    [
+     1,
+     0.3,
+     0.5,
+     0.7
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "atlas",
+   "keys": [
+    [
+     0,
+     0.07,
+     0.4,
+     0.55
+    ],
+    [
+     1,
+     0.07,
+     0.5,
+     0.45
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "flotte",
+   "keys": [
+    [
+     0,
+     0.72,
+     0.22,
+     0.45
+    ],
+    [
+     1,
+     0.7,
+     0.28,
+     0.4
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "type": "sign",
+   "lines": [
+    "« CE FUT LA DERNIÈRE FOIS",
+    "QUE NOUS LE VÎMES »",
+    "AL-OUMARI"
+   ],
+   "from": "L5",
+   "to": "L6"
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "khaldun",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.55,
+     0.3,
+     0.6
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "type": "card",
+   "title": "MOHAMMED, FILS DE QU",
+   "sub": "selon les historiens",
+   "from": "L7",
+   "to": "L8"
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "atlas",
+   "keys": [
+    [
+     0,
+     0.1,
+     0.35,
+     0.5
+    ],
+    [
+     1,
+     0.07,
+     0.55,
+     0.42
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L9",
+   "to": "fin",
+   "image": "nef",
+   "keys": [
+    [
+     0,
+     0.32,
+     0.62,
+     0.52
+    ],
+    [
+     1,
+     0.3,
+     0.68,
+     0.6
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  }
+ ],
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/FefwaijUFtM",
+   "vues": 809000,
+   "reprend": "titre en question-choc avec un fait précis (Thiaroye 1944), carton de 2 lignes blanc puis rouge sur la 1re image ('TRAHIS PAR / LA FRANCE') : ici 'AUCUN NE REVIENT' en rouge ; 62 s chez eux, 37 s ici"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/OqbVyIfT2Uw",
+   "vues": 501000,
+   "reprend": "question-paradoxe dès la 1re phrase, carte de l'Afrique très tôt, réponse gardée pour la fin"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/BHOorJ6h0BA",
+   "vues": 805000,
+   "reprend": "un chiffre clé (2 000 navires) à l'écran dès la 1re seconde, réponse gardée pour la fin. Transcriptions indisponibles : jugé sur titres et miniatures"
+  }
+ ],
+ "rarete": {
+  "recherche": "Abou Bakari II Atlantique",
+  "verdict": "traité",
+  "videos": [
+   "https://www.youtube.com/watch?v=CYtCQgdTH4w",
+   "https://www.youtube.com/watch?v=5Hu8wsoT2Rk",
+   "https://www.youtube.com/watch?v=4aOvpxdcjp8"
+  ],
+  "angle": "Les vidéos racontent la traversée comme celle d'« Abou Bakari II ». Celle-ci part de la seule source (Mansa Moussa, au Caire en 1324, rapporté par al-Oumari) et montre que le nom « Abou Bakari II » vient d'une erreur de traduction du XIXe siècle : le prédécesseur de Moussa est sans doute Mohammed, fils de Qu ; et qu'aucune fouille n'a livré de trace africaine d'avant Colomb en Amérique."
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Atlantic_voyage_of_the_predecessor_of_Mansa_Musa (récit d'al-Umari tenu d'Ibn Amir Hajib : 200 navires d'hommes et 200 de vivres et d'or ; un seul revient, « un fleuve au courant puissant » ; 2 000 navires ; « le dernier que nous l'avons vu » ; erreur de traduction de de Slane sur Ibn Khaldun corrigée par Levtzion 1963 ; prédécesseur : Mansa Muhammad, fils de Qu ; lecture de F.-X. Fauvelle 2018 ; aucun objet africain pré-colombien trouvé en fouille contrôlée en Amérique)",
+  "https://en.wikipedia.org/wiki/Abubakari_II (Moussa au Caire en 1324, trois mois, auprès d'Ibn Amir Hajib)",
+  "https://www.worldhistory.org/Mansa_Musa_I/ (séjour au Caire 1324)",
+  "Calcul : 200 + 200 = 400 navires pour la 1re expédition ; 2 000 pour la 2e"
+ ],
+ "caption": "En 1324, au Caire, Mansa Moussa raconte qu'avant lui, un roi du Mali est parti sur l'Atlantique avec 2 000 navires, et n'est jamais revenu. Tout repose sur ce seul récit, noté par al-Oumari ; même le nom « Abou Bakari II » vient d'une erreur de traduction. Et toi, tu y crois ? #histoire #mali",
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, sober and quiet, like telling a strange story to a friend at night. Slightly incredulous on the first line, slower and lower on the last words of the king, dry and factual on the translation error.",
+  "pause": 0.4
+ },
+ "lines": [
+  {
+   "text": "Un roi du Mali part avec 2 000 navires. Aucun ne revient.",
+   "say": "Un roi du Mali part avec deux mille navires. Aucun ne revient.",
+   "pause": 0.6
+  },
+  {
+   "text": "En 1324, au Caire, Mansa Moussa raconte à l'émir comment il règne.",
+   "say": "En 1324, au Caire, Mansa Moussa raconte à l'émir comment il règne.",
+   "pause": 0.4
+  },
+  {
+   "text": "Son prédécesseur lance 200 navires d'hommes, et 200 de vivres.",
+   "say": "Son prédécesseur lance deux cents navires d'hommes, et deux cents de vivres.",
+   "pause": 0.4
+  },
+  {
+   "text": "Un seul revient : son capitaine a vu en mer un fleuve au courant violent.",
+   "pause": 0.6
+  },
+  {
+   "text": "Le roi équipe alors 2 000 navires, et confie le royaume à Moussa.",
+   "say": "Le roi équipe alors deux mille navires, et confie le royaume à Moussa.",
+   "pause": 0.7
+  },
+  {
+   "text": "Al-Oumari note : « Ce fut la dernière fois que nous le vîmes. »",
+   "say": "Al-Oumari note : « Ce fut la dernière fois que nous le vîmes. »",
+   "pause": 0.9
+  },
+  {
+   "text": "On l'appelle Abou Bakari II : un nom né d'une erreur de traduction.",
+   "say": "On l'appelle Abou Bakari deux : un nom né d'une erreur de traduction.",
+   "pause": 0.5
+  },
+  {
+   "text": "Selon les historiens, c'est plutôt Mohammed, fils de Qu.",
+   "say": "Selon les historiens, c'est plutôt Mohammed, fils de Kou.",
+   "pause": 0.5
+  },
+  {
+   "text": "Aucune fouille américaine n'a livré d'objet africain d'avant Colomb.",
+   "pause": 0.6
+  },
+  {
+   "text": "Un roi, 2 000 navires, et son nom reste incertain.",
+   "say": "Un roi, deux mille navires, et son nom reste incertain.",
+   "pause": 0.4
+  }
+ ],
+ "keywords": [
+  "2 000",
+  "1324",
+  "Mansa Moussa",
+  "al-Oumari",
+  "Mohammed",
+  "erreur",
+  "Caire",
+  "Atlantique"
+ ],
+ "hook_date": "1324 · LE CAIRE",
+ "hook": [
+  "2 000 NAVIRES PARTIS",
+  "AUCUN NE REVIENT"
+ ],
+ "header": "LE RÉCIT DE MANSA MOUSSA · 1324",
+ "end_title": "LES 2 000 NAVIRES DU MALI",
+ "grade": "clair",
+ "labels": [
+  {
+   "text": "MANSA MOUSSA · ATLAS CATALAN, 1375",
+   "from": "L1@0.4",
+   "to": "L2-0.1"
+  },
+  {
+   "text": "MINIATURE EUROPÉENNE · ILLUSTRATION",
+   "from": "L2+0.2",
+   "to": "L3-0.2"
+  },
+  {
+   "text": "ATLANTIQUE · ATLAS CATALAN, 1375",
+   "from": "L3+0.2",
+   "to": "L4-0.2"
+  },
+  {
+   "text": "IBN KHALDOUN · MANUSCRIT",
+   "from": "L6+0.3",
+   "to": "L7-0.2"
+  },
+  {
+   "text": "ATLAS CATALAN, 1375",
+   "from": "L8+0.3",
+   "to": "L9-0.2"
+  }
+ ],
+ "stamps": [
+  {
+   "text": "2 000",
+   "at": "L4+0.3",
+   "until": "L5",
+   "size": 130,
+   "y": 900
+  }
+ ],
+ "flash": [
+  "L6"
+ ],
+ "music": {
+  "region": "sahel",
+  "sections": [
+   [
+    0,
+    "L1",
+    "mineur",
+    4.2,
+    1
+   ],
+   [
+    "L1",
+    "L4",
+    "mineur",
+    3.8,
+    2
+   ],
+   [
+    "L4",
+    "L5",
+    "mineur",
+    3.6,
+    2
+   ],
+   [
+    "L5",
+    "L7",
+    "mineur",
+    3.6,
+    3
+   ],
+   [
+    "L7",
+    "fin",
+    "sauta",
+    4.2,
+    1
+   ]
+  ],
+  "drone": [
+   [
+    0,
+    "L0"
+   ]
+  ],
+  "hits": [
+   [
+    "L6-0.03",
+    0.9
+   ]
+  ]
+ }
+}
