@@ -16,9 +16,9 @@ import requests
 from dotenv import load_dotenv
 
 from auracontent.channels.config import channel_enabled, load_channel_config
-from auracontent.services.publishing.caption import apply_caption_footer, apply_hashtag_rules
+from auracontent.services.publishing.caption import apply_caption_footer, apply_hashtag_rules, choose_playlist
 from auracontent.services.publishing.hf_storage import get_latest_video
-from auracontent.services.publishing.zernio import check_audio_loudness, publish_to_platform
+from auracontent.services.publishing.zernio import check_audio_loudness, ensure_playlist, publish_to_platform
 
 
 def _require_env(name: str) -> str:
@@ -89,8 +89,15 @@ def publish_channel(channel: str) -> bool:
         if i:
             print(f"⏳ Pause de {delay}s...")
             time.sleep(delay)
+        youtube = dict(cfg.get("youtube") or {})
+        if platform == "youtube" and cfg.get("playlists"):   # playlist selon le sujet (publish.playlists du YAML)
+            name = choose_playlist(cfg["playlists"], title, caption)
+            pid = ensure_playlist(name, account_id, api_key) if name else None
+            if pid:
+                youtube["playlistId"] = pid
+                print(f"📂 Playlist : {name}")
         ok = publish_to_platform(platform, account_id, video.url, title, caption, api_key,
-                                 first_comment=first_comment, youtube=cfg.get("youtube"))
+                                 first_comment=first_comment, youtube=youtube or None)
         if not ok and platform == "tiktok":
             time.sleep(10)
             ok = publish_to_platform(platform, account_id, video.url, title, caption, api_key, draft=True)

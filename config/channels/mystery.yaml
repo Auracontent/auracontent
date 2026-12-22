@@ -30,6 +30,18 @@ publish:
     refresh_token_env: YT_REFRESH_TOKEN_MYSTERY
     jours: 4          # vidéos déposées depuis 4 jours au plus
     attente_min: 12   # attente du traitement YouTube après la publication, avant de reprendre au prochain lancement
+  # Playlists YouTube (22/12/2026) : chaque Short entre dans la playlist de son sujet, créée publique si elle n'existe
+  # pas (auracontent/services/publishing/caption.py, choose_playlist). 1re règle dont un hashtag est dans la légende,
+  # sinon la 1re dont un mot est dans le titre ou la légende (l'ordre compte), sinon « Toutes les histoires ».
+  # Les séries de docs/mystery.md (section 7) gardent leur nom et leur hashtag.
+  playlists:
+    - {titre: "Napoléon est passé par là", hashtags: ["#napoleonicietla"], mots: ["napoléon", "napoleon", "bonaparte", "empereur", "empire", "waterloo", "austerlitz"]}
+    - {titre: "La Grande Guerre près de chez toi", hashtags: ["#grandeguerreici"], mots: ["grande guerre", "1914", "1915", "1916", "1917", "1918", "poilu", "poilus", "verdun", "armistice", "tranchée", "tranchées"]}
+    - {titre: "La Révolution française", mots: ["révolution", "1789", "1793", "guillotine", "guillotiné", "robespierre", "bastille", "droits de l'homme", "terreur"]}
+    - {titre: "Condamnés, procès et erreurs judiciaires", mots: ["condamné", "condamnés", "procès", "fusillé", "exécuté", "dreyfus", "bagne", "innocent", "innocents", "déporté", "déportés"]}
+    - {titre: "Les rois ont dormi ici", hashtags: ["#roisici"], mots: ["roi", "reine", "rois", "louis xiv", "louis xvi", "henri iv", "richelieu", "versailles", "sacre", "couronne"]}
+    - {titre: "Le Paris qu'on ne voit plus", hashtags: ["#parisdisparu"], mots: ["paris", "parisien", "parisiens"]}
+    - {titre: "Toutes les histoires de C'est arrivé ici", defaut: true}
 
 # Shorts les plus vus de la niche, lus par le réalisateur avant chaque short (auracontent/services/tendances.py)
 tendances:
