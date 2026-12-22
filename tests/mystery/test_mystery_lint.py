@@ -37,7 +37,7 @@ def _plan(**kw):
     return plan
 
 
-def _shots(first_h=0.5, map_at=2.5, repeat=1):
+def _shots(first_h=0.5, map_at=4.0, repeat=1):
     shots = [{"type": "image", "image": "tre", "keys": [[0, 0.5, 0.3, first_h]], "t0": 0.0, "t1": map_at},
              {"type": "map", "t0": map_at, "t1": map_at + 3}]
     t = map_at + 3
@@ -55,9 +55,9 @@ def test_good_plan_has_no_error():
 def test_trebuchon_as_published_is_refused():
     plan = _plan(lines=[{"text": "Le 11 novembre 1918, l'armistice est signé à 5 h 15 du matin."}],
                  header="AUGUSTIN TRÉBUCHON · 1918")
-    errors, warnings = lint.check(plan, _shots(first_h=0.58, map_at=99, repeat=3))
+    errors, warnings = lint.check(plan, _shots(first_h=0.58, map_at=1.0, repeat=3))
     rules = {e.split("]")[0][1:] for e in errors}
-    assert rules == {"date", "map", "repetition"}
+    assert rules == {"date", "map", "repetition"}                      # carte à 1 s : sur l'accroche
     assert any(w.startswith("[bandeau]") for w in warnings)
 
 
@@ -68,7 +68,7 @@ def test_wide_first_shot_and_bad_titles():
 
 
 def test_justified_exception_becomes_warning():
-    errors, warnings = lint.check(_plan(lint_ok={"map": "affaire en pleine mer, aucune côte"}), _shots(map_at=99))
+    errors, warnings = lint.check(_plan(lint_ok={"map": "le lieu EST l'accroche"}), _shots(map_at=1.0))
     assert errors == [] and any("exception" in w for w in warnings)
 
 
@@ -129,3 +129,13 @@ def test_texte_controle_avant_la_voix():
     plan["lines"] = plan["lines"] + [{"text": "Sauf que…"}]
     assert any(e.startswith("[tic]") for e in lint.text_errors(plan, []))
     assert lint.text_errors(_plan(), []) == [] or all(not e.startswith("[tic]") for e in lint.text_errors(_plan(), []))
+
+
+def test_carte_ni_imposee_ni_a_chaque_video():
+    """22/12/2026 : la même carte dans chaque vidéo fait « tout automatique »."""
+    no_map = [s for s in _shots() if s["type"] != "map"]
+    assert not [e for e in lint.check(_plan(), no_map)[0] if e.startswith("[map]")]          # plus obligatoire
+    with_map = {"shots": [{"type": "map"}]}
+    errors, _ = lint.check(_plan(), _shots(), [with_map, with_map])                          # 3e carte de suite
+    assert any(e.startswith("[map]") and "précédents" in e for e in errors)
+    assert not [e for e in lint.check(_plan(), _shots(), [with_map, {"shots": []}])[0] if e.startswith("[map]")]

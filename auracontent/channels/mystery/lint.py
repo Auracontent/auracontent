@@ -5,7 +5,9 @@ centaines de milliers de vues (docs/mystery.md, sections 3, 6 et 10) :
 - ouvrir sur une date fait partir les gens (« 11 novembre 1918, 10 h 45 » : 60,6 % ont continué ; le paradoxe
   « La France a fêté une victoire qui n'a jamais existé » : 72,8 %) ;
 - la première image doit se comprendre sans le son : un sujet en gros plan, pas un paysage lointain ;
-- une carte dans les 4 premières secondes : le spectateur cherche si c'est près de chez lui ;
+- la carte n'est plus imposée (22/12/2026) : la même carte de France qui zoome dans chaque vidéo faisait « tout
+  automatique » ; elle vient quand le récit a besoin du lieu, jamais dans les 3 premières secondes (c'est l'accroche),
+  et pas plus de 2 épisodes de suite ;
 - une même archive pas plus de deux fois ;
 - titre sans « secret », sans emoji ni hashtag (YouTube : 36 % pour « Découvrez le secret… ») ;
 - un plan en relief garde un cadrage presque fixe : un fort zoom écrase le relief (Colonne Vendôme, 2/12) ;
@@ -35,7 +37,8 @@ MONTHS = ("janvier", "février", "fevrier", "mars", "avril", "mai", "juin", "jui
 DATE_OPENING = re.compile(
     r"^\s*(?:(?:le|en|au|à|a|dans|vers|depuis|dès|des)\b[^,.:]{0,25}?)?(?:\d{1,2}(?:er)?\s+(?:" + "|".join(MONTHS)
     + r")\b|\b\d{3,4}\b|\b(?:" + "|".join(MONTHS) + r")\b)", re.IGNORECASE)
-MAP_BEFORE = 4.0          # secondes
+MAP_NOT_BEFORE = 3.0      # secondes : les premières sont à l'accroche (le sujet, pas une carte)
+MAP_STREAK = 2            # une carte dans les 2 épisodes précédents : pas de 3e de suite
 FIRST_SHOT_MAX_H = 0.65   # part de l'image visible au premier instant (1 = image entière)
 MAX_IMAGE_USES = 2
 RELIEF_MIN_H = 0.85      # plan en relief : cadrage assez large pour voir le fond (sauf le 1er plan)
@@ -121,9 +124,14 @@ def check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> t
                 err("ouverture", f"1er plan trop large (h = {h:g} > {FIRST_SHOT_MAX_H}) : le sujet doit remplir "
                                  "au moins la moitié de l'écran dès la 1re image")
         maps = [s for s in shots if s.get("type") == "map"]
-        if not maps or maps[0]["t0"] > MAP_BEFORE:
-            when = f"à {maps[0]['t0']:.1f} s" if maps else "absente"
-            err("map", f"carte {when} : il faut un plan `map` qui situe le lieu avant {MAP_BEFORE:g} s")
+        if maps and maps[0]["t0"] < MAP_NOT_BEFORE:
+            err("map", f"carte à {maps[0]['t0']:.1f} s : les {MAP_NOT_BEFORE:g} premières secondes montrent le sujet "
+                       "(visage, objet, monument), la carte vient quand le récit dit le lieu")
+        recent = [any(s.get("type") == "map" for s in h.get("shots", [])) for h in (history or [])[-MAP_STREAK:]]
+        if maps and len(recent) == MAP_STREAK and all(recent):
+            err("map", f"une carte dans chacun des {MAP_STREAK} épisodes précédents : situe le lieu autrement cette "
+                       "fois (label, panneau, plaque de rue, vue du monument, une de journal) ; la même carte à "
+                       "chaque vidéo donne l'impression d'une chaîne automatique")
 
     uses = Counter(s.get("image") for s in shots if s.get("image"))
     for key, n in uses.items():
