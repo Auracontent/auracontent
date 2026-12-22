@@ -466,9 +466,14 @@ class Renderer:
         """Miniature YouTube (22/12/2026) : la 1re scène, celle que promet le titre, avec l'accroche en très gros, sans
         sous-titres ni bandeaux (illisibles en petit). Short : l'image 9:16 du carton d'accroche (date + question), texte
         dans la bande 3:4 que garde la page de la chaîne. Format long : 16:9, la scène et 2 à 3 lignes de titre
-        (`"miniature": ["LIGNE 1", "LIGNE 2"]`, sinon le carton final) ; YouTube la veut sous 2 Mo."""
-        keep = (self.captions, self.bands, self.paroles, self.header)
+        (`"miniature": ["LIGNE 1", "LIGNE 2"]`, sinon le carton final) ; YouTube la veut sous 2 Mo.
+        `"miniature_image": "<clé>"` (et `"miniature_keys"` pour le cadrage) : une autre archive du plan en fond."""
+        keep = (self.captions, self.bands, self.paroles, self.header, self.shots, self.trans)
         self.captions, self.bands, self.paroles, self.header = False, [], [], None
+        if self.plan.get("miniature_image"):     # l'archive la plus forte du sujet, même si la vidéo ouvre ailleurs
+            self.shots = [{"type": "image", "image": self.plan["miniature_image"], "t0": 0.0, "t1": self.tl.dur,
+                           "keys": self.plan.get("miniature_keys") or [[0, 0.5, 0.45, 0.75]]}]
+            self.trans = [("cut", 0.0)]
         try:
             if self.fmt == "short" and self.hook is not None:
                 t = min(1.2, max(0.4, self.hook_end * 0.4))
@@ -489,7 +494,7 @@ class Renderer:
                         paste(fr, self._hook(rows, ""), W / 2, self.hook_y)
                 fr = np.clip(fr, 0, 255).astype(np.uint8)
         finally:
-            self.captions, self.bands, self.paroles, self.header = keep
+            self.captions, self.bands, self.paroles, self.header, self.shots, self.trans = keep
         out.parent.mkdir(parents=True, exist_ok=True)
         Image.fromarray(fr).save(out, quality=88)
         if out.stat().st_size > 1_900_000:

@@ -118,3 +118,17 @@ def test_miniature_sans_sous_titres(tmp_path):
     out = r.cover(ep / "out" / "cover.jpg")
     assert Image.open(out).size == (1080, 1920) and out.stat().st_size < 2_000_000
     assert r.bands and r.captions                       # remis en place après la miniature
+
+
+def test_miniature_sur_une_autre_archive(tmp_path):
+    from PIL import Image
+    from auracontent.channels.frontieres.frames import Renderer
+    ep = _episode(tmp_path, hook=["IL MONTE"], hook_date="1936", miniature_image="b", images={"b": "File:B.jpg"})
+    Image.new("RGB", (1200, 1600), (250, 250, 250)).save(ep / "img" / "b.jpg")       # archive claire, l'ouverture est foncée
+    voice.build(ep)
+    r = Renderer(ep, timeline.load(ep))
+    a = np.asarray(Image.open(r.cover(ep / "out" / "cover.jpg")).convert("L"), float)[900:1300].mean()
+    r.plan = dict(r.plan); r.plan.pop("miniature_image")
+    b = np.asarray(Image.open(r.cover(ep / "out" / "cover2.jpg")).convert("L"), float)[900:1300].mean()
+    assert a > b + 40 and r.shots[0]["image"] == "a"            # fond = l'archive claire ; la vidéo garde son ouverture
+    assert any(e.startswith("[miniature]") for e in lint.check({"lines": [{"text": "x"}], "miniature_image": "z"}, [])[0])

@@ -543,7 +543,9 @@ Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits i
   (`youtube_thumbs.py`, section `publish.miniatures` des deux YAML ; reprise chaque jour tant que YouTube traite
   encore). Short : la 1re scène avec la date et la question de l'accroche, sans sous-titres ni bandeaux. Format long :
   la 1re scène en 16:9 et 2 ou 3 lignes en très gros à gauche, la dernière en rouge : `"miniature": ["L'EMPEREUR",
-  "QUE L'EUROPE", "A SIFFLÉ"]` (sinon `end_title`), la même promesse que le titre, en 3 à 8 mots. Il faut l'accès YouTube
+  "QUE L'EUROPE", "A SIFFLÉ"]` (sinon `end_title`), la même promesse que le titre, en 3 à 8 mots. Si l'archive la plus
+  forte du sujet n'est pas la 1re de la vidéo : `"miniature_image": "<clé de \"images\">"` (et `"miniature_keys"` pour
+  le cadrage) la met en fond de la miniature. Il faut l'accès YouTube
   de la chaîne une fois (secrets `YT_CLIENT_ID_FRONTIERES`, `YT_CLIENT_SECRET_FRONTIERES`, `YT_REFRESH_TOKEN_FRONTIERES`,
   `scripts/youtube_token.py`) et une chaîne validée par téléphone ; sans eux, la vidéo part sans miniature.
 

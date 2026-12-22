@@ -180,6 +180,9 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
     def err(rule: str, msg: str) -> None:
         (warnings if rule in ok else errors).append(f"[{rule}] {msg}" + (f" (exception : {ok[rule]})" if rule in ok else ""))
 
+    mi = plan.get("miniature_image")
+    if mi and mi not in (plan.get("images") or {}) and mi not in (plan.get("reconstitutions") or {}):
+        err("miniature", f"miniature_image « {mi} » absente de \"images\" : la miniature est une archive du sujet")
     # paroles d'archives (paroles.py) : contrôlées à part ; les règles d'écriture ne portent que sur le narrateur
     err_paroles(plan, err)
     err_citations(shots or plan.get("shots", []), err)
