@@ -138,7 +138,7 @@ def run_channel(channel: str) -> None:
 def main(argv: list[str] | None = None) -> int:
     from dotenv import load_dotenv
     load_dotenv()
-    for channel in (argv if argv is not None else sys.argv[1:]):
+    for channel in dict.fromkeys(argv if argv is not None else sys.argv[1:]):   # sans doublon
         try:
             run_channel(channel)
         except Exception as err:   # jamais bloquant : la vidéo est déjà en ligne

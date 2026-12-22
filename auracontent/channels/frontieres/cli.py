@@ -232,7 +232,14 @@ def upload(episode: Path, channel: str) -> str:
         caption = plan.get("caption") or f"{plan.get('title', '')} {cfg.get('fallback_hashtags', '')}".strip()
     caption = apply_hashtag_rules(caption, cfg.get("brand_hashtag"), cfg.get("banned_hashtags", ()))
     title = plan.get("title") or episode.name
-    return upload_video(str(videos[-1]), title, cfg["hf_repo"], cfg.get("hf_folder", channel), caption, title=title)
+    cover = None
+    try:                     # miniature personnalisée, posée sur YouTube après le traitement (youtube_thumbs.py)
+        tl = load(episode); cover = str(Renderer(episode, tl).cover(episode / "out" / "cover.jpg"))
+        print(f"   miniature : {cover}")
+    except Exception as e:   # noqa: BLE001 : jamais bloquant, la vidéo part sans miniature
+        print(f"   ⚠️ miniature impossible ({type(e).__name__}: {str(e)[:120]})")
+    return upload_video(str(videos[-1]), title, cfg["hf_repo"], cfg.get("hf_folder", channel), caption, title=title,
+                        cover=cover)
 
 
 VOIX_FILES = ("voice.wav", "timing.json", "words.json", "words_raw.json", "moteur.json", "incomplet.json")

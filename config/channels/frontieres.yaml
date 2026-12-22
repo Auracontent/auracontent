@@ -52,6 +52,15 @@ publish:
     containsSyntheticMedia: true   # voix off générée (Gemini) : déclaration YouTube « contenu modifié ou synthétique »
   age_max_jours: 6             # épisode de la semaine déposé du lundi au samedi, publié le dimanche ; plus vieux : refusé
   delay_between_platforms: 15
+  # Miniatures personnalisées (22/12/2026) : out/cover.jpg (la 1re scène et l'accroche, sans sous-titres), déposée avec
+  # la vidéo et posée sur YouTube une fois la vidéo traitée (youtube_thumbs.py, publisher.yml). Accès YouTube de la
+  # chaîne : scripts/youtube_token.py (compte d'Avant les Frontières). Chaîne validée par téléphone obligatoire.
+  miniatures:
+    client_id_env: YT_CLIENT_ID_FRONTIERES
+    client_secret_env: YT_CLIENT_SECRET_FRONTIERES
+    refresh_token_env: YT_REFRESH_TOKEN_FRONTIERES
+    jours: 10
+    attente_min: 15
   first_comment: "🗺️ Quel royaume, quel roi, quel objet veux-tu voir dans la prochaine vidéo ? Dis-le en commentaire."
   stats:
     platform: null

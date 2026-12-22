@@ -107,3 +107,14 @@ def test_look_sombre_pour_tous_les_shorts():
     assert any(e.startswith("[look]") for e in errs)
     assert not [e for e in lint.text_errors({"grade": "clair", "lines": [{"text": "Une phrase."}]}, None, "2026-12-20")
                 if e.startswith("[look]")]
+
+
+def test_miniature_sans_sous_titres(tmp_path):
+    from PIL import Image
+    from auracontent.channels.frontieres.frames import Renderer
+    ep = _episode(tmp_path, hook=["IL MONTE", "À LA TRIBUNE"], hook_date="1936")
+    voice.build(ep)
+    r = Renderer(ep, timeline.load(ep))
+    out = r.cover(ep / "out" / "cover.jpg")
+    assert Image.open(out).size == (1080, 1920) and out.stat().st_size < 2_000_000
+    assert r.bands and r.captions                       # remis en place après la miniature

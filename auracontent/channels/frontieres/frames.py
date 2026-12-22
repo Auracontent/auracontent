@@ -461,6 +461,57 @@ class Renderer:
         self.caps[i] = a
         return a
 
+    # ---------- miniature (cover) ----------
+    def cover(self, out: Path) -> Path:
+        """Miniature YouTube (22/12/2026) : la 1re scène, celle que promet le titre, avec l'accroche en très gros, sans
+        sous-titres ni bandeaux (illisibles en petit). Short : l'image 9:16 du carton d'accroche (date + question), texte
+        dans la bande 3:4 que garde la page de la chaîne. Format long : 16:9, la scène et 2 à 3 lignes de titre
+        (`"miniature": ["LIGNE 1", "LIGNE 2"]`, sinon le carton final) ; YouTube la veut sous 2 Mo."""
+        keep = (self.captions, self.bands, self.paroles, self.header)
+        self.captions, self.bands, self.paroles, self.header = False, [], [], None
+        try:
+            if self.fmt == "short" and self.hook is not None:
+                t = min(1.2, max(0.4, self.hook_end * 0.4))
+                fr = self.frame(int(t * FPS))
+            else:
+                s0 = self.shots[0]
+                t = min(s0["t1"] - 0.05, s0["t0"] + 0.4 * (s0["t1"] - s0["t0"]))
+                fr = self.frame(int(t * FPS)).astype(np.float32)
+                lines = self.plan.get("miniature") or [x for x in [self.plan.get("end_title") or self.plan.get("title", "")] if x]
+                if lines:
+                    g = np.linspace(0.35, 1, W, dtype=np.float32)[None, :, None]        # texte lisible à gauche
+                    fr = fr * (g if self.fmt == "long" else 1)
+                    rows = [str(x).upper() for x in lines][:3]
+                    if self.fmt == "long":
+                        spr = self._thumb_text(rows)
+                        paste(fr, spr, 70 + spr.shape[1] / 2, H * 0.52)
+                    else:
+                        paste(fr, self._hook(rows, ""), W / 2, self.hook_y)
+                fr = np.clip(fr, 0, 255).astype(np.uint8)
+        finally:
+            self.captions, self.bands, self.paroles, self.header = keep
+        out.parent.mkdir(parents=True, exist_ok=True)
+        Image.fromarray(fr).save(out, quality=88)
+        if out.stat().st_size > 1_900_000:
+            Image.fromarray(fr).save(out, quality=72)
+        return out
+
+    def _thumb_text(self, rows: list[str]) -> np.ndarray:
+        """Titre de miniature 16:9 : très gros, aligné à gauche, sur 55 % de la largeur ; dernière ligne en rouge."""
+        maxw = int(W * 0.55)
+        sizes = []
+        for r in rows:
+            size = 210
+            while self.tf(size).getbbox(r)[2] > maxw and size > 70:
+                size -= 6
+            sizes.append(size)
+        size = min(sizes); f = self.tf(size); lh = int(size * 1.02)
+        im = Image.new("RGBA", (maxw + 40, lh * len(rows) + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        for i, r in enumerate(rows):
+            col = self.accent if i == len(rows) - 1 and len(rows) > 1 else self.white
+            d.text((10, 10 + i * lh), r, font=f, fill=col + (255,), stroke_width=max(6, size // 18), stroke_fill=INK + (255,))
+        return np.asarray(im)
+
     # ---------- sous-titres en bandeaux ----------
     def _band_sprite(self, rows: tuple[str, ...]) -> np.ndarray:
         """Bandeaux noirs sur blanc, un par ligne, alignés à gauche (Archivo, la police de la chaîne)."""

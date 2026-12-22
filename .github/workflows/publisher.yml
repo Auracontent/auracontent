@@ -63,7 +63,10 @@ jobs:
           YT_CLIENT_ID_MYSTERY: ${{ secrets.YT_CLIENT_ID_MYSTERY }}
           YT_CLIENT_SECRET_MYSTERY: ${{ secrets.YT_CLIENT_SECRET_MYSTERY }}
           YT_REFRESH_TOKEN_MYSTERY: ${{ secrets.YT_REFRESH_TOKEN_MYSTERY }}
-        run: uv run python -m auracontent.services.publishing.youtube_thumbs $CHANNELS
+          YT_CLIENT_ID_FRONTIERES: ${{ secrets.YT_CLIENT_ID_FRONTIERES }}
+          YT_CLIENT_SECRET_FRONTIERES: ${{ secrets.YT_CLIENT_SECRET_FRONTIERES }}
+          YT_REFRESH_TOKEN_FRONTIERES: ${{ secrets.YT_REFRESH_TOKEN_FRONTIERES }}
+        run: uv run python -m auracontent.services.publishing.youtube_thumbs $CHANNELS mystery frontieres frontieres_shorts   # chaque jour toutes les chaînes à miniatures : une vidéo pas encore traitée est reprise le lendemain
 
       - name: 💾 Sauvegarder les rapports de loudness
         if: always()
