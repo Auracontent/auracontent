@@ -101,7 +101,7 @@
   },
   {
    "from": "L1@0.55",
-   "to": "L1.end",
+   "to": "L2",
    "image": "kangaba",
    "keys": [
     [
@@ -213,7 +213,7 @@
   {
    "type": "card",
    "title": "MARS 1998",
-   "sub": "Atelier de Kankan, du 3 au 12 mars",
+   "sub": "Kankan, 3 au 12 mars",
    "from": "L5",
    "to": "L6"
   },
@@ -280,7 +280,7 @@
     ]
    ],
    "fx": {
-    "depth": 1
+    "depth": 0
    }
   }
  ],
@@ -384,14 +384,14 @@
   "LA CHARTE DE SOUNDIATA",
   "ÉCRITE EN 1998"
  ],
- "header": "LA CHARTE DE KOUROUKAN FOUGA · 1236 ?",
+ "header": "UNE CHARTE DE 1236 ?",
  "end_title": "LA CHARTE DE KOUROUKAN FOUGA",
  "grade": "clair",
  "labels": [
   {
    "text": "SITE PRÉSUMÉ · KANGABA, MALI AUJOURD'HUI",
    "from": "L1@0.6",
-   "to": "L1.end"
+   "to": "L2"
   },
   {
    "text": "KORA · AVANT 1918",
@@ -407,11 +407,6 @@
    "text": "SOUVERAIN DU MALI · ATLAS CATALAN, 1375",
    "from": "L7+0.3",
    "to": "L8-0.2"
-  },
-  {
-   "text": "CAVALIER · MALI, XIIIe-XVe S.",
-   "from": "L0+0.5",
-   "to": "L0@0.6"
   }
  ],
  "stamps": [
