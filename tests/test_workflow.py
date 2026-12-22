@@ -104,8 +104,8 @@ def test_depot_sauf_essai_manuel(job, ctx, upload):
 
 
 @pytest.mark.parametrize("ctx, frontieres", [
-    (_ctx("workflow_dispatch"), False),                       # le cron (all) ne lance pas une chaîne pas encore ouverte
-    (_ctx("repository_dispatch"), False),
+    (_ctx("workflow_dispatch"), True),                        # le générateur quotidien (all) fait aussi le Short (22/12/2026)
+    (_ctx("repository_dispatch"), True),
     (_ctx("workflow_dispatch", "frontieres"), True),
     (_ctx("repository_dispatch", payload_channel="frontieres"), True),
     (_ctx("workflow_dispatch", "mystery"), False),
@@ -113,7 +113,7 @@ def test_depot_sauf_essai_manuel(job, ctx, upload):
 def test_frontieres_seulement_sur_demande(ctx, frontieres):
     jobs = _workflow()["jobs"]
     assert bool(_gh_eval(jobs["frontieres"]["if"], ctx)) is frontieres
-    if frontieres:
+    if frontieres and (ctx["github"]["event"].get("inputs") or {}).get("channel") == "frontieres":
         assert not _gh_eval(jobs["mystery"]["if"], ctx) and not _gh_eval(jobs["finance"]["if"], ctx)
 
 
@@ -136,7 +136,9 @@ def test_frontieres_short_de_la_nuit():
     on = wf[True] if True in wf else wf["on"]
     assert on["workflow_dispatch"]["inputs"]["frontieres_short_auto"]["default"] is False
     job = wf["jobs"]["frontieres"]
-    assert job["env"]["FORMAT"].startswith("${{ inputs.frontieres_short_auto && 'short'")
+    assert job["env"]["FORMAT"].startswith("${{ (inputs.frontieres_short_auto || ((github.event.inputs.channel")
+    # 22/12/2026 : le générateur quotidien (channel = all) fait aussi le Short, sans tâche cron-job à part
+    assert "== 'all'" in job["if"] and "== 'all'" in job["env"]["SHORT_AUTO"]
     script = "\n".join(st.get("run", "") for st in job["steps"])
     assert 'C=frontieres; [ "$FORMAT" = short ] && C=frontieres_shorts' in script
     assert '[ "$SHORT_AUTO" = true ]' in script
