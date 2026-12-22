@@ -446,7 +446,7 @@ jaune ; charte propre à la chaîne en cours de définition, voir « Positionnem
 Frontières » en haut à gauche. Le carton final ne montre que le titre de l'histoire (`end_title`), sans « abonne-toi ».
 
 - `"hook"` : 2 ou 3 lignes de 22 caractères au plus, affichées 3,6 s ; la dernière (en rouge) est le retournement.
-- `"header"` : le sujet et l'année (« LE ROI REQUIN D'ABOMEY · 1892 »), affiché ensuite en haut.
+- `"header"` : le sujet et l'année (« LE ROI REQUIN D'ABOMEY · 1892 »), affiché ensuite en haut ; jamais le nom de la chaîne (déjà dans le filigrane : ignoré).
 - `"stamps"` : 1 à 3 tampons rouges au plus (`RENDU`, `129 ANS`), posés sur le mot, jamais sur un visage.
 - `"labels"` : noms, lieux, dates (30 caractères au plus), le temps du plan.
 - `"flash"` : flash blanc sur le retournement (`["L5"]`).
@@ -725,6 +725,29 @@ lumière chaude ; jamais une carte, un texte d'archive à lire ou un paysage vid
 **Le titre** (`"title"`, 70 caractères au plus) : « <date> : <qui> a <fait quoi> contre <qui> » ou le paradoxe affirmé
 de la section 11 : « 1892 : le roi qui a brûlé son palais plutôt que de le livrer ». La légende (`"caption"`) finit sur
 une question qui appelle un commentaire.
+
+**Archives sombres, citations et vraies voix** (22/12/2026). Pour les sujets graves (un discours, une guerre, une
+indépendance), un Short peut prendre le ton des actualités d'époque :
+- `"grade": "sombre"` : noir et blanc dur, noirs denses, grain marqué, bords sombres (images et films).
+- `"sous_titres": "bandeaux"` : la phrase du narrateur posée en bandeaux noirs sur blanc, alignés à gauche, quatre
+  lignes au plus (au lieu des mots qui défilent). On lit l'histoire sans le son.
+- **Carton citation** (plan `"type": "citation"`) : portrait assombri, guillemet rouge, ses mots exacts en gros, puis
+  « QUI · OÙ, QUAND ». Deux phrases et 45 mots au plus, `qui`, `source` et `image` obligatoires (`lint` : `[citation]`).
+  C'est la forme à prendre quand la voix de la personne n'est pas libre.
+- **Paroles d'archives : sa vraie voix** (`auracontent/channels/frontieres/paroles.py`). Une phrase de `"lines"` peut être
+  `{"parole": "<clé>", "start": …, "end": …, "text": "transcription mot pour mot", "traduction": "en français"}` :
+  Gemini ne la lit pas, l'extrait prend sa place entre deux phrases du narrateur. À l'écran : nom et titre en bas
+  (carré rouge), onde rouge qui suit sa voix, ses mots sous-titrés en blanc penché (la traduction s'il parle une autre
+  langue). Déclaration dans `"paroles"` : `{"file": "File:…", "qui", "titre", "quand", "ou"}`.
+  - **Seulement une voix libre** : Wikimedia Commons, domaine public, CC0, CC BY, CC BY-SA, vérifiés à chaque `fetch`
+    (`sources … --paroles` pour chercher). Surtout les actualités filmées et discours anciens (souvent avant 1960).
+  - **Ou sous licence écrite** : `{"fichier": "paroles/src/….wav", "licence", "titulaire", "preuve": "paroles/src/….pdf"}`,
+    fichiers dans l'épisode. Les discours filmés après 1960 appartiennent presque toujours à une télévision, à l'INA ou à
+    l'ONU (Sankara à l'ONU, Lumumba, Mandela…) : sans licence, Content ID les reconnaît dès quelques secondes. Dans ce cas,
+    ses mots passent en carton citation.
+  - **Jamais une voix recréée, clonée ou « restaurée » par IA** : on ne fait pas parler une personne réelle.
+  - De 2 à 15 s par extrait (45 s en format long), au plus 35 % de la voix d'un Short (25 % en long), jamais la 1re
+    phrase : l'accroche reste au narrateur (`lint` : `[parole]`). Les crédits vont seuls dans la description.
 
 **Rythme : les Shorts et l'épisode long sont publiés à part** (22/12/2026). Le Short part avec le générateur et le publisher quotidiens des autres chaînes ; l'épisode long a ses deux tâches cron-job :
 

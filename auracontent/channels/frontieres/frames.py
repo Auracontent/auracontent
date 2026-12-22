@@ -20,12 +20,18 @@ Transitions (clé "transition" sur le plan qui arrive, facultative) : "cut" (cou
 impact musical, fondu plus long autour d'une carte, d'un journal ou d'un film, enchaîné de 0,4 s sinon).
   film   film d'archive libre (films.py) : {"film": clé, "start": secondes dans le film, "speed": 1,
          "keys": [[u, cx, cy, h], ...] (facultatif), "cadre": "plein" | "entier", "fx": {"gray": 1, "dark": 0.2}}
+  citation  carton citation (les vrais mots d'une personnalité, quand sa voix n'est pas libre) : {"image": clé (portrait),
+         "keys": [...], "text": "ses mots exacts", "qui": "Thomas Sankara", "source": "ONU, 4 octobre 1984"}
   reconstitution  image générée avec sa fiche (reconstitutions.py, plan["reconstitutions"]) : mêmes clés que
          « image » ; l'étiquette « RECONSTITUTION » reste à l'écran tant que le plan dure.
 Ambiances (fx.atmo, plans image, reconstitution et film) : "fumee" (fumée qui monte), "braises" (étincelles et
 lueur de feu qui vacille), "poussiere" (poussière dans la lumière), "lueur" (lumière chaude qui vacille) ;
 fx.atmo_force 0,3 à 1,5 (1 par défaut). Sur une archive, fumée et braises seulement si le document montre déjà un
 feu ou une fumée (fx.atmo_source le dit, lint.py) : on n'ajoute pas un incendie à une photo.
+Look (22/12/2026) : `"grade": "sombre"` (noir et blanc contrasté, grain marqué, bords sombres : archives graves) ;
+`"sous_titres": "bandeaux"` (la phrase du narrateur en bandeaux noirs sur blanc, au lieu des mots qui défilent).
+Paroles d'archives (paroles.py) : pendant une phrase `parole`, le nom et le titre de la personne en bas, une onde
+rouge qui suit sa voix, et ses mots sous-titrés (traduits s'il le faut).
 """
 from __future__ import annotations
 
@@ -157,10 +163,17 @@ class Renderer:
         # pour les miniatures des Shorts (format 3:4, y 240 à 1680) ; sans date, place d'avant
         self.hook_y = L["HOOK_Y"] + (self.hook.shape[0] - 480) / 2 - 25 if hook and self.plan.get("hook_date") else L["HOOK_Y"]
         self.hook_end = float(self.plan.get("hook_seconds", 3.6 if self.fmt == "short" else 5.0)) if hook else 0.0
-        self.header = self._header(self.plan.get("header", ""))
+        hd = str(self.plan.get("header", ""))
+        # le nom de la chaîne est déjà dans le filigrane, en haut : jamais répété en en-tête (22/12/2026)
+        if re.sub(r"[^a-z]", "", hd.lower().replace("è", "e")) == "avantlesfrontieres":
+            hd = ""
+        self.header = self._header(hd)
         self.endcard = self._endcard(self.plan.get("end_title", ""), self.plan.get("end_sub", []))
         self.wm = self._watermark()
         self.caps: dict[int, np.ndarray] = {}
+        self.sombre = self.plan.get("grade") == "sombre"
+        self.bands = self._bands() if self.plan.get("sous_titres") == "bandeaux" and self.captions else []
+        self.paroles = self._paroles()
         self.maps: dict[int, tuple] = {}
         yy, xx = np.mgrid[0:H, 0:W]
         bright = self.plan.get("grade", "clair") == "clair"   # vignette et dégradés plus légers : image moins sombre
@@ -169,7 +182,7 @@ class Renderer:
         gt, gb = L["GRAD_TOP"], L["GRAD_BOTTOM"]
         g = np.ones((H, 1, 1), np.float32); g[:gt, 0, 0] = np.linspace(top, 1, gt); g[H - gb:, 0, 0] = np.linspace(1, bottom, gb)
         self.grad = g
-        self.grain = [cv2.GaussianBlur(self.rng.normal(0, 8, (H, W)).astype(np.float32), (0, 0), 0.8)[..., None] for _ in range(6)]
+        self.grain = [cv2.GaussianBlur(self.rng.normal(0, 13 if self.plan.get("grade") == "sombre" else 8, (H, W)).astype(np.float32), (0, 0), 0.8)[..., None] for _ in range(6)]
         fog = cv2.GaussianBlur(self.rng.normal(0, 1, (900, 2400)).astype(np.float32), (0, 0), 40)
         self.fog_tex = (fog - fog.min()) / (fog.max() - fog.min())
 
@@ -265,6 +278,10 @@ class Renderer:
         grade = self.plan.get("grade", "clair")
         if grade == "sepia":     # ancien rendu : sépia marqué, sombre
             a = 0.35 * a + 0.65 * np.concatenate([g * 1.07, g * 0.98, g * 0.84], axis=2)
+        elif grade == "sombre":  # 22/12/2026 : noir et blanc dur, noirs denses, comme les archives d'actualités
+            g = 255 * (np.clip(g, 0, 255) / 255) ** 1.12
+            a = np.concatenate([g, g, g], axis=2)
+            a = (a - 118) * 1.22 + 112
         elif grade == "clair":   # défaut (2/12/2026) : teinte chaude légère et image éclaircie, pour le flux Shorts
             a = 0.6 * a + 0.4 * np.concatenate([g * 1.06, g * 1.0, g * 0.9], axis=2)
             a = 255 * (np.clip(a, 0, 255) / 255) ** 0.82
@@ -444,6 +461,171 @@ class Renderer:
         self.caps[i] = a
         return a
 
+    # ---------- sous-titres en bandeaux ----------
+    def _band_sprite(self, rows: tuple[str, ...]) -> np.ndarray:
+        """Bandeaux noirs sur blanc, un par ligne, alignés à gauche (Archivo, la police de la chaîne)."""
+        f = font(self.tfont, 66 if self.fmt == "short" else 48, (700, 90) if self.tfont == ARCHIVO else None)
+        pad, gap = 18, 8
+        hs = [f.getbbox(r)[3] + 2 * pad for r in rows]; ws = [f.getlength(r) + 2 * pad for r in rows]
+        im = Image.new("RGBA", (int(max(ws)) + 4, sum(hs) + gap * (len(rows) - 1)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        y = 0
+        for r, w, h in zip(rows, ws, hs):
+            d.rectangle([0, y, w, y + h], fill=(250, 250, 248, 255))
+            d.text((pad, y + pad - 4), r, font=f, fill=INK + (255,)); y += h + gap
+        return np.asarray(im)
+
+    def _bands(self) -> list[tuple[float, float, np.ndarray]]:
+        """Chaque phrase du narrateur en écrans de 4 lignes au plus (26 signes par ligne), au rythme de la voix."""
+        from .timeline import split_words
+        par = [(a, b) for a, b, _k, _t in self.tl.paroles]
+        out = []
+        for a, b, text in self.tl.lines:
+            if any(abs(a - pa) < 1e-3 for pa, _ in par):
+                continue
+            words = split_words([(a, b, text)])
+            screens, rows, cur, first = [], [], "", None
+            for w0, w1, w in words:
+                w = re.sub(r"([:;?!»])$", "\u00a0\\1", w)        # « trente-six : », « haine ? » (typographie française)
+                first = w0 if first is None else first
+                if cur and len(cur) + 1 + len(w) > 26:
+                    rows.append(cur); cur = w
+                    if len(rows) == 4:
+                        screens.append((first, w0, tuple(rows))); rows, first = [], w0
+                else:
+                    cur = f"{cur} {w}".strip()
+            rows.append(cur)
+            screens.append((first, b, tuple(r for r in rows if r)))
+            for i, (s0, s1, rws) in enumerate(screens):
+                end = screens[i + 1][0] if i + 1 < len(screens) else b + 0.25
+                out.append((s0, end, self._band_sprite(rws)))
+        return out
+
+    # ---------- paroles d'archives ----------
+    def _paroles(self) -> list[dict]:
+        if not self.tl.paroles:
+            return []
+        from . import paroles as P
+        from .timeline import LEAD_IN, split_words
+        wav = self.ep / "voice" / "voice.wav"
+        x = None
+        if wav.exists():
+            import wave as _w
+            with _w.open(str(wav)) as w:
+                sr = w.getframerate(); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+        out = []
+        for a, b, key, text in self.tl.paroles:
+            m = P.meta_for(self.plan, key)
+            env = None
+            if x is not None:
+                seg = x[int((a - LEAD_IN) * sr):int((b - LEAD_IN) * sr)]
+                env = P.envelope(seg) if len(seg) else None
+            words = split_words([(a, b, text)])
+            subs, cur, c0 = [], [], a           # sous-titres : 2 lignes de 30 signes au plus par écran
+            for w0, w1, w in words:
+                trial = cur + [w]
+                if cur and (len(" ".join(trial)) > 56):
+                    subs.append((c0, w0, " ".join(cur))); cur, c0 = [w], w0
+                else:
+                    cur = trial
+            if cur:
+                subs.append((c0, b, " ".join(cur)))
+            out.append({"t0": a, "t1": b, "env": env, "name": self._who(m.get("qui", ""), m.get("titre", "")),
+                        "subs": [(s0, s1, self._speech_sub(tx)) for s0, s1, tx in subs]})
+        return out
+
+    def _who(self, qui: str, titre: str) -> np.ndarray:
+        """Nom (carré rouge, blanc sur noir) et titre (gris sur noir) : qui parle, sans le son."""
+        fq = font(MONT, 54 if self.fmt == "short" else 40, "ExtraBold"); ft = font(MONT, 42 if self.fmt == "short" else 30, "SemiBold")
+        wq = int(fq.getlength(qui)) + 110; wt = int(ft.getlength(titre)) + 50 if titre else 0
+        hq, ht = int(fq.size * 1.55), (int(ft.size * 1.55) if titre else 0)
+        im = Image.new("RGBA", (max(wq, wt), hq + ht), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.rectangle([0, 0, wq, hq], fill=(250, 250, 248, 245))
+        d.rectangle([22, hq // 2 - fq.size // 3, 22 + int(fq.size * 0.62), hq // 2 + fq.size // 3], fill=self.accent + (255,))
+        d.text((44 + int(fq.size * 0.62), int(fq.size * 0.22)), qui, font=fq, fill=INK + (255,))
+        if titre:
+            d.rectangle([0, hq, wt, hq + ht], fill=(60, 60, 60, 230))
+            d.text((22, hq + int(ft.size * 0.2)), titre, font=ft, fill=(245, 245, 245, 255))
+        return np.asarray(im)
+
+    def _speech_sub(self, text: str) -> np.ndarray:
+        """Les mots de la personne : blanc, italique (Montserrat), centré, ombré ; deux lignes équilibrées."""
+        f = font(MONT, 60 if self.fmt == "short" else 46, "Bold")       # pas d'italique dans la police : penché ensuite
+        words = text.split(); best = [text]
+        if f.getlength(text) > L["MAXW"]:
+            cut = min(range(1, len(words)), key=lambda i: abs(f.getlength(" ".join(words[:i])) - f.getlength(" ".join(words[i:]))))
+            best = [" ".join(words[:cut]), " ".join(words[cut:])]
+        lh = int(f.size * 1.25); w = int(max(f.getlength(r) for r in best)) + 60; h = lh * len(best) + 40
+        sl = 0.2; w += int(sl * h)
+        im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        for i, r in enumerate(best):
+            d.text(((w - f.getlength(r)) / 2, 20 + i * lh), r, font=f, fill=(255, 255, 255, 255),
+                   stroke_width=3, stroke_fill=(0, 0, 0, 200))
+        im = im.transform(im.size, Image.AFFINE, (1, sl, -sl * h, 0, 1, 0), resample=Image.BICUBIC)   # italique
+        sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        sh.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(9)).point(lambda v: v * 0.7))
+        out = Image.new("RGBA", im.size, (0, 0, 0, 0)); out.alpha_composite(sh, (0, 4)); out.alpha_composite(im)
+        a = np.asarray(out)
+        if a.shape[1] > W - 60:
+            a = cv2.resize(a, (W - 60, int(a.shape[0] * (W - 60) / a.shape[1])))
+        return a
+
+    def draw_parole(self, fr: np.ndarray, p: dict, t: float) -> None:
+        v = min(1.0, (t - p["t0"] + 0.15) / 0.3, (p["t1"] + 0.25 - t) / 0.3)
+        name = p["name"]
+        ny = CAPTION_Y - 170 if self.fmt == "short" else H - 250
+        nx = 70 + name.shape[1] / 2
+        # onde rouge : barres verticales qui suivent la voix, de part et d'autre du nom
+        env = p["env"]
+        if env is not None and len(env) and p["t0"] <= t < p["t1"]:
+            k = min(len(env) - 1, int((t - p["t0"]) * FPS))
+            bw, gap = 7, 6; n = (W - 120) // (bw + gap)
+            y0 = int(ny + name.shape[0] / 2 + 46)
+            for j in range(n):
+                lv = env[max(0, min(len(env) - 1, k - (n // 2 - j) // 3))]
+                hgt = int(6 + 38 * lv * (0.55 + 0.45 * abs(math.sin(j * 1.7 + t * 9))))
+                x0 = 60 + j * (bw + gap)
+                a = fr[y0 - hgt // 2:y0 + hgt // 2, x0:x0 + bw]
+                a[:] = a * (1 - 0.9 * v) + np.array(self.accent, np.float32) * 0.9 * v
+        paste(fr, name, nx, ny, v)
+        sub = next((spr for s0, s1, spr in p["subs"] if s0 - 0.05 <= t < s1), None)
+        if sub is not None:
+            paste(fr, sub, W / 2, CAPTION_Y + 90, v)
+
+    # ---------- carton citation ----------
+    @lru_cache(maxsize=16)
+    def _citation_cached(self, text: str, qui: str, source: str):
+        f = font(MONT, 64 if self.fmt == "short" else 50, "ExtraBold"); fq = font(SERIF, 240)
+        fs = font(MONT, 36 if self.fmt == "short" else 28, "SemiBold")
+        maxw = L["MAXW"] - 40
+        rows, cur = [], ""
+        for wd in text.split():
+            if cur and f.getlength(f"{cur} {wd}") > maxw:
+                rows.append(cur); cur = wd
+            else:
+                cur = f"{cur} {wd}".strip()
+        rows.append(cur)
+        lh = int(f.size * 1.2); top = 190
+        foot = (qui + (" · " + source if source else "")).upper()
+        h = top + lh * len(rows) + 140
+        im = Image.new("RGBA", (L["MAXW"] + 40, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.text((0, -60), "\u201c", font=fq, fill=self.accent + (255,))
+        y = top
+        for r in rows:
+            d.text((0, y), r, font=f, fill=(255, 255, 255, 255), stroke_width=2, stroke_fill=(0, 0, 0, 160)); y += lh
+        d.rectangle([0, y + 30, L["MAXW"] * 0.75, y + 34], fill=(255, 255, 255, 220))
+        d.text((0, y + 54), foot, font=fs, fill=(225, 225, 225, 255))
+        return np.asarray(im)
+
+    def citation_frame(self, s: dict, t: float, u: float) -> np.ndarray:
+        """Portrait assombri, guillemet rouge, ses mots en gros, qui et où : on lit la citation sans le son."""
+        cx, cy, h = keyed(s.get("keys") or [[0, 0.5, 0.45, 1.0]], u)
+        fr = self.crop(s["image"], cx, cy, h).astype(np.float32)
+        fr[:] = fr.mean(axis=2, keepdims=True) * 0.42
+        card = self._citation_cached(s.get("text", ""), s.get("qui", ""), s.get("source", ""))
+        v = ease(min(1.0, u * 5))
+        paste(fr, card, 50 + card.shape[1] / 2, H * 0.5 + (1 - v) * 30, v)
+        return fr
+
     # ---------- plans ----------
     def shot_frame(self, s: dict, t: float) -> np.ndarray:
         u = (t - s["t0"]) / max(1e-6, s["t1"] - s["t0"]); kind = s.get("type", "image")
@@ -471,6 +653,8 @@ class Renderer:
             return self.journal_frame(s, u)
         if kind == "film":
             return self.atmo(self.film_frame(s, t, u), s, t)
+        if kind == "citation":
+            return self.citation_frame(s, t, u)
         if kind == "card":
             fr = self.blurred(s.get("background")).copy() if s.get("background") else self.fog(t)
             v = ease(u * 4)
@@ -760,7 +944,15 @@ class Renderer:
             paste(fr, self.hook, W / 2, self.hook_y, v, 1 + 0.03 * (1 - min(1.0, t / 0.3)))
         elif t < tl.vo_end and self.header is not None:
             paste(fr, self.header, W / 2, HEADER_Y, min(1.0, (t - self.hook_end - 0.3) / 0.4) * 0.95)
-        if self.captions and t < tl.vo_end:
+        par = next((p for p in self.paroles if p["t0"] - 0.15 <= t < p["t1"] + 0.25), None)
+        if par is not None:
+            self.draw_parole(fr, par, t)
+        elif self.bands and t < tl.vo_end and cur.get("type") != "citation":
+            for a, b, spr in self.bands:
+                if a - 0.05 <= t < b:
+                    v = min(1.0, (t - a + 0.05) / 0.12); paste(fr, spr, 70 + spr.shape[1] / 2, CAPTION_Y - 60, v)
+                    break
+        elif self.captions and t < tl.vo_end and not cur.get("type") == "citation":
             for i, (a, b, _) in enumerate(tl.chunks):
                 if a - 0.03 <= t < b:
                     pop = min(1.0, (t - a + 0.03) / 0.09); paste(fr, self.caption(i), W / 2, CAPTION_Y, 1, 0.86 + 0.14 * pop)

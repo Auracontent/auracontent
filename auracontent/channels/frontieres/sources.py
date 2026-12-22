@@ -14,6 +14,8 @@ Pas de Gallica (BnF) : la BnF fait payer toute utilisation commerciale, même d'
 
 Chercher dans les cinq sources d'un coup (pour le réalisateur) :
     uv run python -m auracontent.channels.frontieres.sources "Dahomey" [--n 8]
+Vraies voix d'archives libres (Commons, contrôlées par paroles.py) :
+    uv run python -m auracontent.channels.frontieres.sources "Haile Selassie" --paroles
 Films d'archives libres (Commons, contrôlés par films.py) :
     uv run python -m auracontent.channels.frontieres.sources "Dahomey" --films
 """
@@ -224,6 +226,28 @@ def search_films(q: str, n: int) -> list[dict]:
     return out
 
 
+def search_paroles(q: str, n: int) -> list[dict]:
+    """Vraies voix d'archives sur Commons (sons, et films qui ont le son), contrôlées par paroles.py."""
+    from . import films, paroles
+    titles = []
+    for ft in ("audio", "video"):
+        r = requests.get(COMMONS_API, headers=UA, timeout=60, params={
+            "action": "query", "format": "json", "list": "search", "srsearch": f"{q} filetype:{ft}",
+            "srnamespace": 6, "srlimit": n})
+        r.raise_for_status()
+        titles += [x["title"] for x in r.json().get("query", {}).get("search", [])]
+    titles = list(dict.fromkeys(titles))
+    meta = films.info(titles) if titles else {}
+    out = []
+    for t in titles:
+        m = meta.get(t, {})
+        why = paroles.check_commons(t, m)
+        out.append({"source": f"Commons ({(m.get('mediatype') or '?').lower()})", "id": t, "title": t[5:],
+                    "license": m.get("license", ""), "free": not why, "preview": m.get("page"),
+                    "detail": f"{float(m.get('duration') or 0):.0f} s" + (f" ; refusé : {why[0].split(' : ', 1)[-1]}" if why else "")})
+    return out[: 2 * n]
+
+
 def search(q: str, n: int = 8) -> list[dict]:
     res = []
     for fn in (search_commons, search_met, search_loc, search_cma, search_aic):
@@ -239,7 +263,18 @@ def main(argv=None) -> int:
     ap.add_argument("query")
     ap.add_argument("--n", type=int, default=8)
     ap.add_argument("--films", action="store_true", help="films d'archives libres (Commons) au lieu des images")
+    ap.add_argument("--paroles", action="store_true", help="vraies voix d'archives (discours, interviews) libres")
     a = ap.parse_args(argv)
+    if a.paroles:
+        try:
+            res = search_paroles(a.query, a.n)
+        except requests.RequestException as e:
+            print(f"   recherche de paroles indisponible : {type(e).__name__}"); return 1
+        for r in res:
+            print(f"{'✅' if r['free'] else '⛔'} [{r['source']}] {r['id']}\n     {r['detail']}\n     licence : {r['license']}  page : {r['preview']}")
+        print("\nÀ mettre dans plan.json \"paroles\" (file) : ✅ seulement ; écoute le passage sur sa page et note start, "
+              "end et la transcription mot pour mot.")
+        return 0
     if a.films:
         try:
             res = search_films(a.query, a.n)

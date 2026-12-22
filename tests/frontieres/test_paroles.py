@@ -1,0 +1,98 @@
+"""Paroles d'archives (vraie voix d'une personnalité), carton citation, look sombre et sous-titres en bandeaux."""
+import json
+import wave
+
+import numpy as np
+
+from auracontent.channels.frontieres import lint, paroles, timeline, voice
+
+SR = 24000
+
+
+def _wav(path, sec, f0=140):
+    t = np.arange(int(sec * SR)) / SR
+    x = (0.25 * np.sin(2 * np.pi * f0 * t) * (np.sin(2 * np.pi * 3 * t) > 0)).astype(np.float32)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x * 32767).astype(np.int16).tobytes())
+
+
+PAROLE = {"parole": "sel", "start": 12.0, "end": 19.5, "text": "transcription d'origine",
+          "traduction": "Je suis venu en personne, témoin du crime commis contre mon peuple."}
+ENTRY = {"file": "File:Selassie 1936.ogg", "qui": "Haïlé Sélassié", "titre": "Empereur d'Éthiopie",
+         "quand": "30 juin 1936", "ou": "Société des Nations"}
+
+
+def _episode(tmp_path, **kw):
+    plan = {"lines": [{"text": "Un empereur en exil monte à la tribune, sous les sifflets."}, dict(PAROLE),
+                      {"text": "L'Europe regarde ailleurs."}],
+            "paroles": {"sel": dict(ENTRY)}, "grade": "sombre", "sous_titres": "bandeaux",
+            "shots": [{"from": 0, "to": "L2", "image": "a", "keys": [[0, .5, .5, .6]]},
+                      {"from": "L2", "to": "fin", "type": "citation", "image": "a", "text": "Ils ont regardé ailleurs.",
+                       "qui": "Haïlé Sélassié", "source": "SDN, 1936"}], **kw}
+    (tmp_path / "plan.json").write_text(json.dumps(plan, ensure_ascii=False))
+    from PIL import Image
+    (tmp_path / "img").mkdir(); Image.new("RGB", (1200, 1600), (120, 100, 80)).save(tmp_path / "img" / "a.jpg")
+    _wav(tmp_path / "voice" / "lines" / "00.wav", 3.0)
+    _wav(tmp_path / "voice" / "lines" / "01.wav", 2.0)
+    _wav(paroles.segment_path(tmp_path, PAROLE), 7.5, 110)
+    return tmp_path
+
+
+def test_la_vraie_voix_remplace_la_phrase_et_s_affiche(tmp_path):
+    from auracontent.channels.frontieres.frames import Renderer
+    ep = _episode(tmp_path)
+    timing = voice.build(ep)                     # 2 phrases du narrateur (voice/lines) + l'extrait
+    assert [ln.get("parole") for ln in timing["lines"]] == [None, "sel", None]
+    p = timing["lines"][1]
+    assert abs((p["t1"] - p["t0"]) - 7.5) < 0.05 and p["text"].startswith("Je suis venu")   # la traduction s'affiche
+    with wave.open(str(ep / "voice" / "voice.wav")) as w:
+        x = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768
+    assert np.sqrt(np.mean(x[int((p["t0"] + 1) * SR):int((p["t1"] - 1) * SR)] ** 2)) > 0.02   # on l'entend
+    tl = timeline.load(ep)
+    assert len(tl.paroles) == 1 and all("venu" not in w[2] for c in tl.chunks for w in c[2])   # pas sous-titrée deux fois
+    r = Renderer(ep, tl)
+    assert r.bands and r.paroles[0]["env"] is not None
+    for t in (1.0, tl.paroles[0][0] + 2, tl.lines[2][0] + 0.5):
+        fr = r.frame(int(t * 30))
+        assert fr.shape == (1920, 1080, 3)
+    gray = r.frame(int(1.0 * 30)).astype(int)
+    assert np.abs(gray[200:900, :, 0] - gray[200:900, :, 2]).mean() < 3          # sombre : noir et blanc
+
+
+def test_paroles_refusees(tmp_path):
+    plan = {"lines": [dict(PAROLE), {"text": "Le narrateur reprend."}], "paroles": {"sel": {"file": "File:X.ogg"}}}
+    errs, _ = lint.check(plan, [])
+    assert any("1re phrase" in e for e in errs)                      # l'accroche est au narrateur
+    assert any("« qui »" in e for e in errs)
+    plan["lines"] = [{"text": "Le narrateur ouvre."}, dict(PAROLE, end=60)]
+    plan["paroles"] = {"sel": {"fichier": "paroles/src/onu.wav", "qui": "Thomas Sankara", "titre": "Président"}}
+    errs, _ = lint.check(plan, [])
+    assert any("« licence »" in e for e in errs) and any("de 2 à 15 s" in e for e in errs)
+    plan["paroles"] = {"sel": dict(ENTRY, ou="voix clonée par ElevenLabs")}
+    plan["lines"][1] = dict(PAROLE)
+    errs, _ = lint.check(plan, [])
+    assert any("jamais de voix recréée" in e for e in errs)
+
+
+def test_licence_commons_controlee():
+    assert paroles.check_commons("File:A.ogg", {"mediatype": "AUDIO", "license": "Public domain", "text": ""}) == []
+    assert paroles.check_commons("File:A.ogg", {"mediatype": "AUDIO", "license": "CC BY-NC-SA 4.0", "text": ""})
+    assert paroles.check_commons("File:A.webm", {"mediatype": "VIDEO", "license": "CC0", "text": "AI voice cloning demo"})
+
+
+def test_citation_courte_et_sourcee():
+    long = " ".join(["mot"] * 50) + "."
+    errs, _ = lint.check({"lines": [{"text": "Une phrase."}]},
+                         [{"type": "citation", "text": long, "qui": "", "source": "", "image": "a", "t0": 0, "t1": 3}])
+    assert any("50 mots" in e for e in errs) and any("« qui »" in e for e in errs)
+    errs, _ = lint.check({"lines": [{"text": "Une phrase."}]},
+                         [{"type": "citation", "text": "Courte et juste.", "qui": "Sankara", "source": "1984",
+                           "image": "a", "t0": 0, "t1": 3}])
+    assert not [e for e in errs if e.startswith("[citation]")]
+
+
+def test_credits_dans_la_description():
+    txt = paroles.credits_text({"parole:sel": {"title": "File:A.ogg", "license": "Public domain", "qui": "Haïlé Sélassié",
+                                               "ou": "SDN", "quand": "1936"}, "a": {"license": "CC0"}})
+    assert txt == "Paroles d'archives : Haïlé Sélassié, SDN, 1936 (Wikimedia Commons, Public domain)."

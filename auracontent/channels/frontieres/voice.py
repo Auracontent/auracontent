@@ -11,7 +11,9 @@ Moteur : Chatterbox Multilingual en principal (voix_chatterbox.py : prises contr
 phrase reste mauvaise ou si Chatterbox manque, TOUT l'épisode passe en Gemini, voix Orus (ce fichier). Jamais deux
 voix dans une vidéo ; le moteur retenu et la raison vont dans voice/moteur.json.
 Pas de voix de secours robotique : si Gemini ne répond pas non plus, l'étape échoue et la vidéo n'est pas produite.
-Une voix enregistrée à la main remplace les deux : déposer voice/lines/00.wav, 01.wav... (une par phrase).
+Une voix enregistrée à la main remplace les deux : déposer voice/lines/00.wav, 01.wav... (une par phrase du narrateur).
+Paroles d'archives (paroles.py) : une phrase `"parole"` n'est pas lue, l'extrait de la vraie voix prend sa place,
+au niveau de la narration, sans le traitement « radio » du narrateur.
 """
 from __future__ import annotations
 
@@ -538,28 +540,44 @@ def synthesize(plan: dict, out: Path) -> list[np.ndarray]:
 
 def build(episode: Path) -> dict:
     """Écrit voice/voice.wav et voice/timing.json à partir de plan.json."""
-    plan = json.loads((episode / "plan.json").read_text(encoding="utf-8"))
+    from . import paroles
+    full_plan = json.loads((episode / "plan.json").read_text(encoding="utf-8"))
+    # le narrateur ne lit que ses phrases ; les paroles d'archives viennent de leurs extraits (paroles.py)
+    plan = dict(full_plan, lines=[ln for ln in full_plan["lines"] if not ln.get("parole")])
     out = episode / "voice"
     out.mkdir(exist_ok=True)
     manual = sorted((out / "lines").glob("*.wav")) if (out / "lines").is_dir() else []
     if manual:
         if len(manual) != len(plan["lines"]):
             raise RuntimeError(f"{len(manual)} fichiers dans voice/lines pour {len(plan['lines'])} phrases")
-        pieces = [trim(_read(p)) for p in manual]
+        narr = [trim(_read(p)) for p in manual]
     else:
-        pieces = synthesize(plan, out)
+        narr = synthesize(plan, out)
+    ref = np.concatenate(narr) if narr else np.zeros(SR, np.float32)
+    it = iter(narr)
+    pieces = [paroles.level_to(paroles.load(episode, ln, _read), ref) if ln.get("parole") else next(it)
+              for ln in full_plan["lines"]]
+    plan = full_plan
     tempo = float(plan.get("voice", {}).get("tempo", 1.0))
     seq, lines, t = [], [], 0.0
+    archive_spans: list[tuple[int, int, np.ndarray]] = []   # paroles d'archives : posées après le traitement
     default_pause = float(plan.get("voice", {}).get("pause", 0.35))
     for i, (ln, x) in enumerate(zip(plan["lines"], pieces)):
         if len(x) < int(0.2 * SR):
             raise RuntimeError(f"phrase {i} vide ou trop courte dans la voix : « {ln['text'][:40]} »")
-        if tempo != 1.0:
-            x = _tempo(x, tempo)
-        f = int(0.015 * SR)
-        x = x.copy(); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
-        lines.append({"t0": round(t, 3), "t1": round(t + len(x) / SR, 3), "text": ln["text"]})
-        seq.append(x); t += len(x) / SR
+        if ln.get("parole"):
+            start = int(round(t * SR))
+            archive_spans.append((start, start + len(x), x))
+            lines.append({"t0": round(t, 3), "t1": round(t + len(x) / SR, 3), "text": ln.get("traduction") or ln["text"],
+                          "parole": ln["parole"]})
+            seq.append(np.zeros(len(x), np.float32)); t += len(x) / SR
+        else:
+            if tempo != 1.0:
+                x = _tempo(x, tempo)
+            f = int(0.015 * SR)
+            x = x.copy(); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
+            lines.append({"t0": round(t, 3), "t1": round(t + len(x) / SR, 3), "text": ln["text"]})
+            seq.append(x); t += len(x) / SR
         pause = float(ln.get("pause", default_pause))
         if ln is not plan["lines"][-1]:
             seq.append(np.zeros(int(pause * SR))); t += pause
@@ -574,7 +592,10 @@ def build(episode: Path) -> dict:
             f = min(int(0.01 * SR), i, len(raw) - j)
             if f:
                 raw[i - f:i] *= np.linspace(1, 0, f); raw[j:j + f] *= np.linspace(0, 1, f)
-    _write(out / "voice.wav", polish(raw))
+    final = polish(raw)
+    for a, b, x in archive_spans:                   # la vraie voix, telle qu'enregistrée, par-dessus le souffle de pièce
+        b = min(b, len(final)); final[a:b] = np.clip(final[a:b] + x[:b - a], -0.99, 0.99)
+    _write(out / "voice.wav", final)
     timing = {"duration": round(t, 3), "lines": lines}
     (out / "timing.json").write_text(json.dumps(timing, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"   voix : {len(lines)} phrases, {t:.1f} s")

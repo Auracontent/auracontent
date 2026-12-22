@@ -38,6 +38,7 @@ class Timeline:
     vo_end: float
     words: list[tuple[float, float, str]] = field(default_factory=list)
     chunks: list[list] = field(default_factory=list)
+    paroles: list[tuple[float, float, str, str]] = field(default_factory=list)   # (début, fin, clé, texte affiché)
 
     @property
     def dur(self) -> float:
@@ -104,7 +105,11 @@ def load(episode: Path) -> Timeline:
     lines = [(LEAD_IN + x["t0"], LEAD_IN + x["t1"], x["text"]) for x in timing["lines"]]
     tl = Timeline(plan=plan, lines=lines, vo_end=LEAD_IN + timing["duration"])
     tl.words = split_words(lines)
-    tl.chunks = caption_chunks(tl.words)
+    # paroles d'archives (paroles.py) : sous-titrées à part, avec le nom de la personne ; pas dans les sous-titres
+    # du narrateur
+    tl.paroles = [(LEAD_IN + x["t0"], LEAD_IN + x["t1"], x["parole"], x["text"]) for x in timing["lines"] if x.get("parole")]
+    narr = [ln for ln, x in zip(lines, timing["lines"]) if not x.get("parole")]
+    tl.chunks = caption_chunks(split_words(narr))
     return tl
 
 
