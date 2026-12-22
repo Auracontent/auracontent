@@ -31,7 +31,7 @@ FONTS = ASSETS_DIR / "mystery" / "fonts"
 ANTON, MONT, SERIF = FONTS / "Anton-Regular.ttf", FONTS / "Montserrat-Variable.ttf", FONTS / "Caladea-Bold.ttf"
 YEL = (255, 212, 0); RED = (214, 46, 40); WHITE = (255, 255, 255); INK = (20, 14, 12)
 CAPTION_Y = 1344        # 70 % de la hauteur, au-dessus de la zone basse (y > 1440) couverte par les plateformes
-HEADER_Y = 300; LABEL_Y = 420; STAMP_Y = 1060; HOOK_TOP = 215
+HEADER_Y = 300; LABEL_Y = 420; STAMP_Y = 1060; HOOK_TOP = 290   # 22/12 : à 215 la 1re ligne sortait de la bande que YouTube garde pour les miniatures (y 240 à 1680)
 
 
 @lru_cache(maxsize=64)

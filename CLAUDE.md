@@ -32,6 +32,9 @@ Modèle : `episodes/mystery/_exemple/plan.json`. Moteur : `auracontent/channels/
 
 - Tout fait (date, chiffre, nom, lieu) est vérifié dans une source citée dans `plan.json` ; une légende est dite « on raconte que ».
 - Uniquement des archives libres de Wikimedia Commons : jamais d'image générée par IA ni de banque d'images dans ce format.
+- Ce qui retient (22/12/2026, docs/mystery.md sections 1, 3 et 6) : un personnage ou monument célèbre et un choc concret
+  dès la phrase 0 ; guerres, Napoléon, Révolution, rois, condamnés plutôt que lieux pittoresques ; carte seulement
+  quand le récit dit le lieu, jamais avant 3 s ni 3 épisodes de suite.
 - Le contrôle de la planche `stills.jpg` est obligatoire : lis-la, corrige le plan, recommence jusqu'à ce qu'elle soit propre.
 - Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits invérifiables), écris le problème dans
   `PROBLEME.md` dans le dossier de l'épisode, commite et arrête-toi : ne publie jamais un short au rabais.

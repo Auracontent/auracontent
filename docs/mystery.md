@@ -67,6 +67,16 @@ de la niche ce mois-ci, et fais de même avec ce que tu trouves.
   Vues au 12/12/2026 : Joconde 986 (11,8 fois la moyenne), mètre trop court 818, Déclaration des droits 774,
   contre 7 pour la Fête des lumières de Lyon (fête locale, accroche moins nette). Un objet ou un monument que
   **tout le monde connaît** + un paradoxe dessus, c'est ce qui marche ; un sujet local reste un décor.
+- **Ce que notre public regarde (YouTube Studio, 28 jours au 22/12/2026)** : 58 % des vues ont plus de 55 ans, 82 %
+  sont des hommes, 62 % en France. Les Shorts qui retiennent le mieux (67 à 70 % ont continué de regarder) ont tous
+  **un personnage ou un monument célèbre et un choc concret** : Richelieu a perdu sa tête 178 ans dans la chapelle
+  (69,7 %), les droits de l'homme votés dans un palais (68,9 %), la gare de 1900 condamnée par ses quais (67,9 %), le
+  maréchal Ney fusillé et peut-être pas mort (67,6 %), le mètre trop court (67,0 %). Les plus balayés n'ont pas de
+  drame clair : Van Gogh et sa chambre (41,4 %), le fort de Verdun (50,3 %), la statue de la Liberté à Paris (51,6 %).
+  Les spectateurs qui reviennent viennent de la Grande Guerre (Trébuchon, 11 novembre 1918 : 31 % des nouveaux
+  revenus) ; un titre à émojis attire des curieux qui ne reviennent pas (Champtoceaux : 2 088 vues, 6 % revenus).
+  Donc : **guerres, Napoléon, Révolution, rois, condamnés, grands personnages**, avec une mort, une condamnation, une
+  destruction, un vol ou une injustice ; un lieu pittoresque sans drame (une vallée, un village) ne passe pas.
 - Il faut une **vraie histoire** : un paradoxe ou un retournement qu'on peut dire en une phrase
   (« La France a fêté une victoire qui n'a jamais eu lieu »). Une simple curiosité ne suffit pas.
 - Il faut **au moins 6 archives libres** sur Wikimedia Commons : photos anciennes, cartes postales, gravures, unes de journaux,
@@ -94,6 +104,9 @@ de la niche ce mois-ci, et fais de même avec ce que tu trouves.
   ou par la phrase 1, jamais résolue avant la chute.
 - **Fin qui boucle** (refusée sinon : `[boucle]`) : la dernière archive est celle du début, et la dernière phrase
   renvoie à la première, si bien qu'on enchaîne sur le début sans s'en rendre compte.
+- **La phrase 0 nomme le personnage ou le monument connu et le choc**, dans les 5 premiers mots si possible :
+  « Le maréchal Ney est fusillé… et il serait mort ailleurs. », « Richelieu a perdu sa tête pendant 178 ans. ». Jamais
+  une curiosité douce (« Van Gogh a peint 74 tableaux dans une chambre… » : 41 % seulement ont continué).
 - **La phrase 0 ne commence jamais par une date** (« Le 11 novembre 1918, … », « En 1420, … ») : mesuré sur la chaîne,
   l'ouverture datée garde 60 % des gens, le paradoxe 73 %. Elle dit le paradoxe en 9 à 14 mots, au présent
   (« Il meurt quinze minutes avant la fin de la guerre. Et l'armée change sa date. ») ; la date vient en phrase 1 ou 2.
@@ -163,8 +176,12 @@ Règles :
     titre se lit d'un coup d'œil. Le sujet remplit
     **au moins la moitié de l'écran** (`h` ≤ 0,6 sur le sujet) et **bouge dès la première image** (`keys` qui partent tout de suite).
     Jamais un paysage large, un village vu de loin ou une façade inconnue en ouverture.
-  - Dans les 4 premières secondes : un plan `map` de la France qui zoome sur le lieu, avec un `pin` posé sur le nom du lieu
-    (le spectateur cherche si c'est près de chez lui : c'est la promesse de la chaîne).
+  - **La carte n'est plus imposée (22/12/2026)** : la même carte de France qui zoome dans chaque vidéo donnait
+    l'impression d'une chaîne automatique. Une carte vient **quand le récit dit le lieu** (jamais dans les 3 premières
+    secondes : `[map]`) et **pas plus de 2 épisodes de suite** (`[map]` : lis les `shots` des 2 derniers épisodes).
+    Les autres fois, situe le lieu autrement : un `label` (« REIMS · MARNE »), une plaque de rue (`sign`), une vue
+    du monument, une une de journal, une carte postale d'époque. Varie aussi la carte elle-même quand elle revient :
+    carte ancienne de la région, plan de la ville, trajet (`route`), plutôt que toujours la France entière.
   - L'accroche (`hook`) dit le paradoxe, pas le lieu : « UNE VICTOIRE / QUI N'A JAMAIS EU LIEU ».
 - **Relief (`fx.depth`)** : une carte de profondeur (Depth Anything) fait glisser le premier plan de la photo un peu plus
   que le fond : l'archive prend du relief sans qu'on y invente rien. Le **premier plan l'a d'office** (1) ; ajoute
@@ -182,6 +199,8 @@ Règles :
 ## 7. L'habillage
 
 - `"hook"` : 2 ou 3 lignes de 22 caractères au plus, affichées 3,6 s ; la dernière (en jaune) est le retournement.
+  Le carton est placé dans la bande que YouTube garde pour les miniatures des Shorts (y 240 à 1680) : la question se
+  lit en entier sur la page de la chaîne (avant le 22/12, la 1re ligne y était coupée).
 - `"header"` : le sujet et l'année (« L'OISEAU BLANC · 1927 »), affiché ensuite en haut. Si l'affaire entre dans une
   **série récurrente**, le header porte le nom de la série (« NAPOLÉON EST PASSÉ PAR LÀ · 1815 ») et la légende son hashtag :
   c'est ce qui fait reconnaître la chaîne d'une vidéo à l'autre. Séries : « NAPOLÉON EST PASSÉ PAR LÀ » (#napoleonicietla),
@@ -205,12 +224,11 @@ Le moteur ajoute un impact sur chaque tampon, un souffle à chaque coupe et un i
 ## 9. Contrôle de la planche (obligatoire)
 
 `stills` vérifie d'abord les règles de la chaîne (`auracontent/channels/mystery/lint.py`) et **refuse de faire la planche** si
-la 1re phrase ouvre sur une date, si le 1er plan est trop large (`h` > 0,65), s'il n'y a pas de `map` avant 4 s, si une
+la 1re phrase ouvre sur une date, si le 1er plan est trop large (`h` > 0,65), si une `map` arrive avant 3 s ou fait la 3e de suite, si une
 archive revient plus de 2 fois, si un plan en relief zoome trop (écart de `h` > 0,12)
 ou est cadré trop serré (`h` < 0,85, sauf le 1er plan), ou si le titre contient une date
 en tête, « secret », un emoji ou un hashtag. Corrige
-`plan.json`. Une exception vraiment justifiée (pas de carte possible pour une affaire en mer, par exemple) s'écrit
-`"lint_ok": {"map": "raison"}`. Depuis le 12/12/2026, aussi refusés : une voix de plus de 115 mots
+`plan.json`. Une exception vraiment justifiée s'écrit `"lint_ok": {"<règle>": "raison"}`. Depuis le 12/12/2026, aussi refusés : une voix de plus de 115 mots
 (`longueur`), une fin qui ne revient pas à la 1re archive (`boucle`), un tic d'écriture (`tic`).
 Les avertissements (`bandeau`) sont à juger, pas à ignorer.
 
