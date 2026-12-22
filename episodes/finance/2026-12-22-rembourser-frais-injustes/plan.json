@@ -1,0 +1,621 @@
+{
+ "slug": "rembourser-frais-injustes",
+ "format": "vertical",
+ "theme": "blanc",
+ "sous_titres": true,
+ "suite_de": "2026-12-21-releve-frais-trois-minutes",
+ "title": "Frais bancaires injustes : comment te faire rembourser",
+ "caption": "Un frais bancaire te paraît injuste ? Lettre, deux mois, puis médiateur gratuit : voilà la marche à suivre. #finance #argent #banque #fraisbancaires #lefricenclair",
+ "mood": "calme",
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/SC1ctUZZLak",
+   "vues": 292000,
+   "reprend": "un titre qui parle d'un problème de budget vécu par tout le monde, adresse directe « tu », 41 s ; ici ~50 s, une image neuve toutes les 1 à 3 s"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/O25xueo0Lf4",
+   "vues": 365000,
+   "reprend": "argent visible dès la première image et gros chiffre en surimpression ; transcriptions refusées par YouTube : jugé sur titres et miniatures (recette reprise, pas le sujet ni les images)"
+  }
+ ],
+ "sources": {
+  "sp": {
+   "name": "service-public.gouv.fr, « Médiateur bancaire : comment y recourir ? » : saisine possible sans réponse de la banque à la réclamation écrite sous 2 mois ; recours gratuit ; solution proposée sous 90 jours maximum ; saisine irrecevable plus d'1 an après la réclamation écrite",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F20523"
+  }
+ },
+ "voice": {
+  "engine": "gemini",
+  "name": "Achird",
+  "pause": 0.2,
+  "tempo": 1.03,
+  "style": "Casual, warm, slightly conspiratorial French voice, like a big brother telling a friend a little-known trick to get money back from the bank. Natural conversational rhythm, not a radio announcer: relaxed, a smile in the voice, brisk on the steps, a tiny pause before the twist, then land the numbers clearly."
+ },
+ "lines": [
+  {
+   "text": "Ta banque te doit peut-être de l'argent.",
+   "pause": 0.5
+  },
+  {
+   "text": "Un frais injuste, ça se conteste."
+  },
+  {
+   "text": "Et ça ne coûte pas un centime."
+  },
+  {
+   "text": "Étape une : écris à ta banque, en recommandé.",
+   "direction": "Brisk, like starting a checklist."
+  },
+  {
+   "text": "Dis quel frais, quelle date, et pourquoi c'est injuste."
+  },
+  {
+   "text": "Garde une copie. Ce papier, c'est ta preuve."
+  },
+  {
+   "text": "Elle a 2 mois pour te répondre.",
+   "say": "Elle a deux mois pour te répondre.",
+   "source": "sp"
+  },
+  {
+   "text": "Silence ou refus ? Étape deux : le médiateur bancaire.",
+   "pause": 0.4
+  },
+  {
+   "text": "Il est gratuit."
+  },
+  {
+   "text": "Il doit te proposer une solution sous 90 jours.",
+   "say": "Il doit te proposer une solution sous quatre-vingt-dix jours.",
+   "source": "sp"
+  },
+  {
+   "text": "Imagine 3 frais de 8 € : ça fait 24 € à récupérer.",
+   "say": "Imagine trois frais de huit euros : ça fait vingt-quatre euros à récupérer.",
+   "exemple": true
+  },
+  {
+   "text": "Le problème, ce n'est pas la banque. C'est que tu n'oses pas écrire.",
+   "pause": 0.5,
+   "direction": "Slower, the twist, a hint of irony."
+  },
+  {
+   "text": "Mais attention : saisis le médiateur moins d'1 an après ta lettre.",
+   "say": "Mais attention : saisis le médiateur moins d'un an après ta lettre.",
+   "source": "sp"
+  },
+  {
+   "text": "L'astuce : un seul dossier, avec ta lettre et tes relevés."
+  },
+  {
+   "text": "La suite : comment résilier un contrat oublié sans te faire piéger.",
+   "pause": 0.3
+  }
+ ],
+ "scenes": [
+  {
+   "type": "objets",
+   "from": 0,
+   "items": [
+    {
+     "objet": "billets",
+     "at": 0,
+     "pos": [
+      620,
+      300
+     ],
+     "taille": 380,
+     "prix": true,
+     "yeux": "choc"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "banquier",
+     "at": "w:banque@L0",
+     "pos": [
+      900,
+      560
+     ],
+     "expr": "malin",
+     "arms": "hanches",
+     "bulle": "oups...",
+     "bulle_at": "w:doit@L0",
+     "flip": true
+    }
+   ],
+   "bonhomme": {
+    "expr": "choc",
+    "arms": "tete",
+    "taille": 0.62,
+    "reactions": [
+     {
+      "at": "w:argent@L0",
+      "expr": "stresse",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L1",
+   "items": [
+    {
+     "objet": "factures",
+     "at": "L1",
+     "pos": [
+      620,
+      300
+     ],
+     "taille": 340,
+     "prix": true,
+     "yeux": "mechant",
+     "reactions": [
+      {
+       "at": "w:conteste@L1",
+       "yeux": "choc"
+      }
+     ]
+    }
+   ],
+   "bonhomme": {
+    "expr": "colere",
+    "arms": "montre",
+    "taille": 0.55,
+    "reactions": [
+     {
+      "at": "w:conteste@L1",
+      "expr": "malin",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L2",
+   "items": [
+    {
+     "objet": "tirelire",
+     "at": "L2",
+     "pos": [
+      640,
+      310
+     ],
+     "taille": 320,
+     "yeux": "content"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "banquier",
+     "at": "w:coûte@L2",
+     "pos": [
+      170,
+      560
+     ],
+     "expr": "triste",
+     "arms": "bas",
+     "bulle": "gratuit ?!",
+     "bulle_at": "w:centime@L2",
+     "reactions": [
+      {
+       "at": "w:centime@L2",
+       "expr": "content",
+       "hop": true
+      }
+     ]
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L3",
+   "items": [
+    {
+     "objet": "calendrier",
+     "at": "L3",
+     "pos": [
+      500,
+      290
+     ],
+     "taille": 280,
+     "label": "étape 1"
+    },
+    {
+     "objet": "factures",
+     "at": "w:recommandé@L3",
+     "pos": [
+      830,
+      300
+     ],
+     "taille": 260,
+     "label": "recommandé",
+     "yeux": "content"
+    }
+   ],
+   "bonhomme": {
+    "expr": "malin",
+    "arms": "montre",
+    "taille": 0.55,
+    "reactions": [
+     {
+      "at": "w:écris@L3",
+      "expr": "content",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L4",
+   "items": [
+    {
+     "objet": "tableau",
+     "at": "L4",
+     "pos": [
+      660,
+      280
+     ],
+     "taille": 560,
+     "texte": "quel frais | quelle date | pourquoi",
+     "texte_at": "w:quel@L4"
+    }
+   ],
+   "bonhomme": {
+    "expr": "pense",
+    "arms": "montre",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:injuste@L4",
+      "expr": "colere"
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L5",
+   "items": [
+    {
+     "objet": "factures",
+     "at": "w:copie@L5",
+     "pos": [
+      620,
+      300
+     ],
+     "taille": 340,
+     "label": "ta preuve",
+     "yeux": "content"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "etudiant",
+     "at": "L5",
+     "pos": [
+      175,
+      560
+     ],
+     "expr": "content",
+     "arms": "pouce",
+     "bulle": "je garde !",
+     "bulle_at": "w:preuve@L5"
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L6",
+   "chiffre": "2 mois",
+   "chiffre_at": "w:2@L6",
+   "chiffre_pos": [
+    560,
+    70
+   ],
+   "items": [
+    {
+     "objet": "calendrier",
+     "at": "L6",
+     "pos": [
+      620,
+      320
+     ],
+     "taille": 300,
+     "label": "2 mois",
+     "yeux": "neutre"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "banquier",
+     "at": "L6",
+     "pos": [
+      170,
+      560
+     ],
+     "expr": "neutre",
+     "arms": "bas",
+     "bulle": "hum...",
+     "bulle_at": "w:répondre@L6",
+     "reactions": [
+      {
+       "at": "w:2@L6",
+       "expr": "choc",
+       "hop": true
+      }
+     ]
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L7",
+   "items": [
+    {
+     "objet": "bureau",
+     "at": "L7",
+     "pos": [
+      620,
+      420
+     ],
+     "taille": 300
+    },
+    {
+     "objet": "tableau",
+     "at": "w:médiateur@L7",
+     "pos": [
+      620,
+      200
+     ],
+     "taille": 360,
+     "texte": "médiateur",
+     "texte_at": "w:médiateur@L7"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "banquier",
+     "at": "w:refus@L7",
+     "pos": [
+      170,
+      560
+     ],
+     "expr": "malin",
+     "arms": "hanches",
+     "bulle": "non.",
+     "bulle_at": "w:refus@L7",
+     "reactions": [
+      {
+       "at": "w:médiateur@L7",
+       "expr": "stresse"
+      }
+     ]
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L8",
+   "items": [
+    {
+     "objet": "tirelire",
+     "at": "L8",
+     "pos": [
+      640,
+      310
+     ],
+     "taille": 320,
+     "yeux": "content"
+    }
+   ],
+   "bonhomme": {
+    "expr": "fier",
+    "arms": "piece",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:gratuit@L8",
+      "expr": "content",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L9",
+   "citation": {
+    "texte": "un délai maximal de 90 jours",
+    "surligne": "90 jours",
+    "source": "service-public.gouv.fr",
+    "at": "L9",
+    "surligne_at": "w:90@L9",
+    "y": 20
+   },
+   "items": [
+    {
+     "objet": "bureau",
+     "at": "L9",
+     "pos": [
+      175,
+      470
+     ],
+     "taille": 270,
+     "devant": true
+    }
+   ],
+   "bonhomme": {
+    "expr": "pense",
+    "arms": "bas",
+    "taille": 0.5,
+    "reactions": [
+     {
+      "at": "w:solution@L9",
+      "expr": "content"
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L10",
+   "chiffre": "3 x 8 € = 24 €",
+   "chiffre_at": "w:24@L10",
+   "chiffre_pos": [
+    560,
+    70
+   ],
+   "items": [
+    {
+     "objet": "billets",
+     "at": "w:3@L10",
+     "pos": [
+      620,
+      320
+     ],
+     "taille": 300,
+     "prix": "24 €",
+     "yeux": "content"
+    }
+   ],
+   "bonhomme": {
+    "expr": "content",
+    "arms": "montre",
+    "taille": 0.55,
+    "reactions": [
+     {
+      "at": "w:récupérer@L10",
+      "expr": "fier",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L11",
+   "items": [
+    {
+     "objet": "telephone",
+     "at": "L11",
+     "pos": [
+      620,
+      300
+     ],
+     "taille": 300,
+     "yeux": "triste"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "etudiant",
+     "at": "w:oses@L11",
+     "pos": [
+      175,
+      560
+     ],
+     "expr": "stresse",
+     "arms": "tete",
+     "bulle": "j'ose pas",
+     "bulle_at": "w:oses@L11",
+     "reactions": [
+      {
+       "at": "w:écrire@L11",
+       "expr": "triste"
+      }
+     ]
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L12",
+   "chiffre": "moins d'1 an",
+   "chiffre_at": "w:1@L12",
+   "chiffre_pos": [
+    560,
+    70
+   ],
+   "items": [
+    {
+     "objet": "calendrier",
+     "at": "L12",
+     "pos": [
+      620,
+      320
+     ],
+     "taille": 300,
+     "label": "1 an max",
+     "yeux": "choc"
+    }
+   ],
+   "bonhomme": {
+    "expr": "stresse",
+    "arms": "tete",
+    "taille": 0.5,
+    "reactions": [
+     {
+      "at": "w:attention@L12",
+      "expr": "choc",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L13",
+   "items": [
+    {
+     "objet": "tableau",
+     "at": "L13",
+     "pos": [
+      660,
+      280
+     ],
+     "taille": 560,
+     "texte": "1 dossier = lettre + relevés",
+     "texte_at": "w:dossier@L13"
+    }
+   ],
+   "bonhomme": {
+    "expr": "content",
+    "arms": "piece",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:relevés@L13",
+      "expr": "fier",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "fin",
+   "from": "L14",
+   "kicker": "la suite :",
+   "next": "comment résilier un contrat oublié sans te faire piéger"
+  }
+ ]
+}
