@@ -1,0 +1,422 @@
+{
+ "slug": "spm-degaulle-vingt-minutes",
+ "title": "De Gaulle a pris deux îles en 20 minutes, malgré Washington",
+ "caption": "Il y a 85 ans jour pour jour, le 24 décembre 1941, la France libre s'empare de Saint-Pierre-et-Miquelon sans un coup de feu, et Washington crie à la provocation. Tu connaissais cette histoire ? #histoire #degaulle #saintpierreetmiquelon",
+ "anniversaire": "12-24",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Ralliement_de_Saint-Pierre-et-Miquelon_%C3%A0_la_France_libre",
+  "https://en.wikipedia.org/wiki/Capture_of_Saint_Pierre_and_Miquelon",
+  "https://www.defense.gouv.fr/chemins-memoire/histoire-memoires/ressources-historiques/seconde-guerre-mondiale/resister/france-libre/ralliement",
+  "https://history.state.gov/historicaldocuments/frus1941v02/ch11"
+ ],
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/smgotFzYxZE",
+   "vues": 1600000,
+   "reprend": "nom connu de tous + chiffre-choc dans la phrase 0 (« deux îles », « 20 minutes »), un seul gros mot sur l'image, format court (~35 s au lieu de 60 s)"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/FefwaijUFtM",
+   "vues": 811000,
+   "reprend": "État français en conflit, archive en 1re image, accroche en 2 blocs blanc puis rouge, date et lieu après l'accroche"
+  }
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, firm and a little incredulous, brisk like a dispatch from wartime. Speed up on the landing, a held silence after 'vingt minutes', dry irony on Washington's reaction, calm closing line.",
+  "tempo": 1.0,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "De Gaulle prend deux îles… et Washington crie à la provocation.",
+   "pause": 0.5
+  },
+  {
+   "text": "Le 23 décembre 1941, quatre navires français libres quittent Halifax, au Canada.",
+   "pause": 0.35,
+   "say": "Le vingt-trois décembre mille neuf cent quarante et un, quatre navires français libres quittent Halifax, au Canada."
+  },
+  {
+   "text": "Officiellement, un simple entraînement.",
+   "pause": 0.4
+  },
+  {
+   "text": "Dans la nuit du 24 décembre, 230 marins débarquent à Saint-Pierre.",
+   "pause": 0.35,
+   "say": "Dans la nuit du vingt-quatre décembre, deux cent trente marins débarquent à Saint-Pierre."
+  },
+  {
+   "text": "Le gouverneur de Vichy, Gilbert de Bournat, est arrêté.",
+   "pause": 0.35
+  },
+  {
+   "text": "Aucun coup de feu. Vingt minutes, et l'archipel est à la France libre.",
+   "pause": 0.8,
+   "direction": "Flat and dry, almost amused, then a held silence."
+  },
+  {
+   "text": "À Washington, le secrétaire d'État Cordell Hull dénonce une « provocation ».",
+   "pause": 0.35
+  },
+  {
+   "text": "Les Américains envisagent d'envoyer leurs navires.",
+   "pause": 0.35
+  },
+  {
+   "text": "Le jour de Noël, les hommes de l'archipel votent : ils choisissent de Gaulle.",
+   "pause": 0.4
+  },
+  {
+   "text": "En février 1942, Hull renonce à l'affaire.",
+   "pause": 0.4
+  },
+  {
+   "text": "Deux îles, vingt minutes : voilà comment de Gaulle a défié Washington.",
+   "pause": 0.3
+  }
+ ],
+ "keywords": [
+  "gaulle",
+  "îles",
+  "washington",
+  "provocation",
+  "halifax",
+  "surcouf",
+  "vichy",
+  "bournat",
+  "hull",
+  "noël",
+  "vingt",
+  "minutes",
+  "saint-pierre",
+  "france",
+  "libre"
+ ],
+ "hook": [
+  "DE GAULLE PREND 2 ÎLES",
+  "SANS UN COUP DE FEU",
+  "WASHINGTON : PROVOCATION"
+ ],
+ "header": "DE GAULLE CONTRE WASHINGTON · 1941",
+ "end_title": "SAINT-PIERRE-ET-MIQUELON",
+ "images": {
+  "gaulle": "File:De Gaulle-OWI.jpg",
+  "surcouf": "File:Surcouf FRA.jpg",
+  "muselier": "File:Émile Muselier.jpg",
+  "rue": "File:Carte postale - Saint-Pierre-et-Miquelon - Saint-Pierre rue Nielly en hiver.jpg",
+  "murray": "File:Murray and Muselier c 1942.jpg",
+  "hull": "File:Cordell Hull cph.3a36596.jpg",
+  "comite": "File:Comité national français. 1941.jpg"
+ },
+ "grade": "clair",
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "gaulle",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.27,
+     0.44
+    ]
+   ]
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "surcouf",
+   "keys": [
+    [
+     0,
+     0.3,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.86
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "muselier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.33,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.3,
+     0.54
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "murray",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "rue",
+   "keys": [
+    [
+     0,
+     0.35,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.86
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "surcouf",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.75,
+     0.5,
+     0.86
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "hull",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.2,
+     0.5
+    ],
+    [
+     1,
+     0.45,
+     0.18,
+     0.45
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "murray",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.3,
+     0.55
+    ],
+    [
+     1,
+     0.45,
+     0.28,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "comite",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.35,
+     0.7
+    ],
+    [
+     1,
+     0.5,
+     0.35,
+     0.6
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "hull",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.25,
+     0.55
+    ],
+    [
+     1,
+     0.45,
+     0.22,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L10",
+   "to": "fin",
+   "image": "gaulle",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.27,
+     0.44
+    ]
+   ]
+  }
+ ],
+ "stamps": [
+  {
+   "text": "20 MINUTES",
+   "at": "w:Vingt@L5",
+   "until": "L5.end",
+   "size": 120,
+   "y": 1150
+  }
+ ],
+ "labels": [
+  {
+   "text": "23 DÉC. 1941 · HALIFAX",
+   "from": "L1+0.3",
+   "to": "L2-0.2"
+  },
+  {
+   "text": "24 DÉC. 1941 · SAINT-PIERRE",
+   "from": "L4+0.1",
+   "to": "L5-0.2"
+  },
+  {
+   "text": "CORDELL HULL · ÉTATS-UNIS",
+   "from": "L6+0.3",
+   "to": "L7-0.2"
+  }
+ ],
+ "flash": [
+  "L6"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L6",
+    "Dm",
+    4.5
+   ],
+   [
+    "L6",
+    "fin",
+    "Am",
+    3.8
+   ]
+  ],
+  "pulse": [
+   [
+    "L1",
+    "L6",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L4",
+    "L6"
+   ]
+  ],
+  "drone": [
+   [
+    "L6",
+    "L8"
+   ]
+  ],
+  "hits": [
+   [
+    "L6-0.03",
+    0.9
+   ]
+  ]
+ }
+}
