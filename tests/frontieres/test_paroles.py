@@ -132,3 +132,51 @@ def test_miniature_sur_une_autre_archive(tmp_path):
     b = np.asarray(Image.open(r.cover(ep / "out" / "cover2.jpg")).convert("L"), float)[900:1300].mean()
     assert a > b + 40 and r.shots[0]["image"] == "a"            # fond = l'archive claire ; la vidéo garde son ouverture
     assert any(e.startswith("[miniature]") for e in lint.check({"lines": [{"text": "x"}], "miniature_image": "z"}, [])[0])
+
+
+def test_carnet_grandit_seul(tmp_path):
+    root = tmp_path / "frontieres"; root.mkdir()
+    paroles.carnet_note("File:A.ogg", root, qui="Haïlé Sélassié", passages=[{"start": 1, "end": 5}], utilise_par=["ep1"])
+    paroles.carnet_note("File:A.ogg", root, passages=[{"start": 1, "end": 5}], utilise_par=["ep2"])
+    (e,) = paroles.carnet_load(root)
+    assert e["qui"] == "Haïlé Sélassié" and e["passages"] == [{"start": 1, "end": 5}] and e["utilise_par"] == ["ep1", "ep2"]
+
+
+def test_un_short_sur_deux_avec_une_voix(tmp_path):
+    root = tmp_path / "frontieres"
+    for name, lines in (("2026-12-20-a", [{"text": "x"}]), ("2026-12-21-b", [{"text": "x"}, dict(PAROLE)])):
+        (root / name).mkdir(parents=True)
+        (root / name / "plan.json").write_text(json.dumps({"lines": lines}))
+    assert paroles.conseil(root) == "libre"                       # le dernier Short avait une vraie voix
+    (root / "2026-12-22-c").mkdir(); (root / "2026-12-22-c" / "plan.json").write_text(json.dumps({"lines": [{"text": "x"}]}))
+    assert paroles.conseil(root) == "voix"
+    hist = [{"lines": [{"text": "Sans voix."}]}]
+    plan = {"lines": [{"text": "Une phrase sans voix d'archive."}]}
+    assert any(e.startswith("[voix]") for e in lint.text_errors(plan, hist, "2026-12-23"))
+    plan["note_voix_archives"] = "Actualité Universal écoutée : seul le commentateur parle."
+    assert not any(e.startswith("[voix]") for e in lint.text_errors(plan, hist, "2026-12-23"))
+    plan = {"lines": [{"text": "Le narrateur ouvre."}, dict(PAROLE)], "paroles": {"sel": dict(ENTRY)}}
+    assert not any(e.startswith("[voix]") for e in lint.text_errors(plan, hist, "2026-12-23"))
+
+
+def test_library_of_congress_droits_controles(monkeypatch):
+    class R:
+        def __init__(self, d): self.d = d
+        def raise_for_status(self): pass
+        def json(self): return self.d
+    free = {"item": {"title": "Address by Kwame Nkrumah", "rights_advisory": "No known restrictions on publication."},
+            "resources": [{"files": [[{"mimetype": "audio/mpeg", "url": "https://tile.loc.gov/a.mp3", "size": 10}]]}]}
+    monkeypatch.setattr(paroles.requests, "get", lambda *a, **k: R(free))
+    m = paroles.loc_media("12345")
+    assert m["url"].endswith("a.mp3") and m["mediatype"] == "AUDIO"
+    closed = dict(free, item={"title": "x", "rights_advisory": "Rights status not evaluated."})
+    monkeypatch.setattr(paroles.requests, "get", lambda *a, **k: R(closed))
+    import pytest
+    with pytest.raises(paroles.NotUsable):
+        paroles.loc_media("12345")
+
+
+def test_carnet_de_la_chaine_lisible():
+    from config.settings import BASE_DIR
+    entries = paroles.carnet_load(BASE_DIR / "episodes" / "frontieres")
+    assert entries and all(e.get("source") and e.get("qui") for e in entries)

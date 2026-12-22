@@ -209,8 +209,10 @@ durée suit la matière.
 
 ## 4. Écrire la voix (`"lines"`)
 
-- **90 à 115 mots, 30 à 40 s** (refusé au-delà de 115 : `[longueur]`). Un Short court est vu jusqu'au bout et revu :
-  c'est ce qui le fait pousser. Une entrée de `lines` = une phrase de 6 à 15 mots (une phrase très courte est permise
+- **La durée suit l'histoire** (22/12/2026 : plus de limite à 40 s). Au moins 85 mots ; au plus ce que l'histoire
+  tient sans phrase de remplissage, et **toujours un Short** : 420 mots au plus avant la voix, puis 170 s au plus,
+  carton final compris, mesurées sur la voix lue avant la planche (au-delà de 3 min, YouTube n'en fait plus un Short ;
+  `[longueur]` puis `[duree]`, sans exception possible). Chaque phrase en plus doit apporter un fait nouveau : c'est ce qui fait regarder jusqu'au bout. Une entrée de `lines` = une phrase de 6 à 15 mots (une phrase très courte est permise
   quand elle porte un fait : « Refusé. », « Personne ne revient. »).
 - **Une info nouvelle toutes les 2 à 3 s** : chaque phrase apporte un fait qui fait avancer l'histoire ou monter la
   question. Rien qui plante seulement le décor.
@@ -340,11 +342,11 @@ Règles :
   **bouge dès la première image**, et **reste à l'écran au moins 1,5 s** (Short) ou **4 s** (format long) : `lint`
   refuse un 1er plan plus court (`[ouverture]`).
   Jamais un paysage large ou une façade inconnue en ouverture.
-- **La carte** : dans les 4 premières secondes, un plan `map` qui **part de l'Afrique entière et zoome sur le pays
+- **La carte, seulement quand le récit dit le lieu** (22/12/2026 : plus obligatoire ; une carte dans chaque vidéo fait
+  « automatique »). Quand il y en a une : un plan `map` qui **part de l'Afrique entière et zoome sur le pays
   d'aujourd'hui**, avec un `pin` sur la ville et, dans `names`, le pays, les voisins et la mer ou le fleuve : une carte
   sans nom paraît vide (essai Abomey, 12/12 : seulement « Bénin » et « golfe de Guinée »). Le spectateur doit pouvoir
-  dire « c'est au Bénin, à côté du Nigeria » : c'est la promesse de la chaîne. Cette règle des 4 secondes vaut pour
-  les **Shorts** ; en format long, la carte vient **après l'accroche** (section 12).
+  dire « c'est au Bénin, à côté du Nigeria ». En format long, la carte vient **après l'accroche** (section 12).
 - L'accroche (`hook`) dit le paradoxe, pas le lieu.
 - **Relief (`fx.depth`)** : une carte de profondeur fait glisser le premier plan de la photo un peu plus que le fond.
   Le **premier plan l'a d'office** (1) ; ajoute `"depth": 1` aux plans de personnes, d'objets en volume, de
@@ -507,9 +509,8 @@ basse grave en bourdon. Elle est adoucie et creusée autour de 2,8 kHz pour lais
 ## 10. Contrôle de la planche (obligatoire)
 
 `stills` vérifie d'abord les règles de la chaîne (`auracontent/channels/frontieres/lint.py`) et **refuse de faire la
-planche** si la 1re phrase ouvre sur une date, si le 1er plan est trop large (`h` > 0,65), s'il n'y a pas de `map`
-avant 4 s, si une archive revient plus de 2 fois, si un plan en relief zoome trop ou est cadré trop serré, si le
-titre contient une date en tête, « secret », un emoji ou un hashtag, si la voix dépasse 115 mots (`longueur`), si la
+planche** si la 1re phrase ouvre sur une date, si le 1er plan est trop large (`h` > 0,65), si une archive revient plus de 2 fois, si un plan en relief zoome trop ou est cadré trop serré, si le
+titre contient une date en tête, « secret », un emoji ou un hashtag, si la voix dépasse 3 min (`longueur`), si la
 fin ne revient pas à la 1re archive (`boucle`) ou s'il y a un tic d'écriture (`tic`). Corrige `plan.json`. Une
 exception vraiment justifiée s'écrit `"lint_ok": {"map": "raison"}`. Les avertissements sont à juger, pas à ignorer.
 
@@ -605,8 +606,8 @@ ceux qui passaient la 1re minute restaient jusqu'au bout. Donc :
   proche, mais plus vive dans l'action, plus lente avant une révélation ; huit minutes au même débit lassent).
 Ces règles valent pour les épisodes datés du 22/12/2026 et après (`lint.LONG_RULES_SINCE`) et pour les essais.
 
-**Image** : une archive toutes les 5 à 10 s (80 à 150 plans pour 12 min) ; une carte dans la 1re minute (après 15 s) qui part de
-l'Afrique entière, puis une carte à chaque changement de lieu ; `labels` (nom, titre, date) en bas à gauche quand
+**Image** : une archive toutes les 5 à 10 s (80 à 150 plans pour 12 min) ; une carte quand le récit situe le lieu (jamais avant
+15 s), qui part de l'Afrique entière, et une autre quand le lieu change vraiment ; `labels` (nom, titre, date) en bas à gauche quand
 une personne ou un lieu apparaît ; 3 à 6 extraits de journaux (section 7) ; `stamps` très rares. Pas de `hook` ni de
 sous-titres incrustés : le moteur écrit `out/<slug>.srt` pour YouTube.
 
@@ -719,7 +720,7 @@ refus, une ruse, une victoire improbable, un trésor, un défi lancé à plus fo
 1re phrase, et seulement s'il est connu ; sinon « un roi », « une reine », « un forgeron ». Même rigueur que le reste :
 faits sourcés, archives d'abord, reconstitutions signalées, jamais une image générée présentée comme une archive.
 
-**Le texte** (`lines`, 85 à 115 mots, 30 à 40 s : les règles du Short de ce document s'appliquent) :
+**Le texte** (`lines`, au moins 85 mots, durée selon l'histoire : les règles du Short de ce document s'appliquent) :
 - phrase 1 (9 à 14 mots) : la scène et le paradoxe, au présent, sans date ;
 - phrase 2 ou 3 : l'enjeu, avec un chiffre (« douze ans », « 400 fusils contre des lances ») ;
 - une relance au milieu (« Sauf que… ») ;
@@ -761,6 +762,21 @@ indépendance), et pour **tous les Shorts natifs depuis le 23/12/2026** (look im
   - **Jamais une voix recréée, clonée ou « restaurée » par IA** : on ne fait pas parler une personne réelle.
   - De 2 à 15 s par extrait (45 s en format long), au plus 35 % de la voix d'un Short (25 % en long), jamais la 1re
     phrase : l'accroche reste au narrateur (`lint` : `[parole]`). Les crédits vont seuls dans la description.
+
+**Trouver une voix, tout automatique** (22/12/2026). Une actualité filmée parle souvent *de* la personne sans qu'on
+l'entende (Ghana 1957 : seul le commentateur américain). On n'écrit donc jamais une phrase `parole` sans avoir écouté :
+1. `uv run python -m auracontent.channels.frontieres.paroles conseil` : **un Short sur deux fait entendre une vraie
+   voix** (le précédent n'en avait pas : `lint` `[voix]`, vérifié avant la voix Gemini).
+2. `… paroles carnet` : les voix déjà vérifiées de la chaîne (`episodes/frontieres/voix_verifiees.json`). Chaque voix
+   utilisée s'y ajoute seule au `fetch` (fichier, qui, passages, épisodes) ; chaque écoute aussi.
+3. `… sources "<nom>" --paroles` : la catégorie Commons de la personne et ses sous-catégories (« Speeches by… »,
+   « Videos of… »), des mots-clés en plusieurs langues (speech, discours, address, interview), et les sons et films de
+   la Library of Congress (`"loc": "<identifiant>"` dans `"paroles"`, seulement « no known restrictions »).
+4. `… paroles ecouter "File:…" [--debut 60 --duree 600]` : transcription horodatée (Whisper) de chaque fichier libre :
+   on lit qui parle (sa langue, « je », ses mots connus) et à quelle seconde ; `start`, `end` et `text` en viennent.
+5. Le jour « voix », si le sujet prévu n'a aucune voix libre, prends un sujet du carnet ou une personnalité dont une
+   voix libre existe. Sans voix trouvée, carton citation et `"note_voix_archives"` : les fichiers écoutés et ce qu'on y
+   entend. Personne n'est sollicité : tout se fait dans la tâche du jour.
 
 **Rythme : les Shorts et l'épisode long sont publiés à part** (22/12/2026). Le Short part avec le générateur et le publisher quotidiens des autres chaînes ; l'épisode long a ses deux tâches cron-job :
 

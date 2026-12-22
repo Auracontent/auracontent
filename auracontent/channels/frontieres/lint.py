@@ -38,17 +38,18 @@ DATE_OPENING = re.compile(
     r"^\s*(?:[A-ZÀ-Ý][\w'’-]*(?:\s+[\w'’-]+){0,2},\s*)?"
     r"(?:(?:le|en|au|à|a|dans|vers|depuis|dès|des)\b[^,.:]{0,25}?)?(?:\d{1,2}(?:er)?\s+(?:" + "|".join(MONTHS)
     + r")\b|\b\d{3,4}\b|\b(?:" + "|".join(MONTHS) + r")\b)", re.IGNORECASE)
-MAP_BEFORE = 4.0          # secondes
 FIRST_SHOT_MAX_H = 0.65   # part de l'image visible au premier instant (1 = image entière)
 MAX_IMAGE_USES = 2
 RELIEF_MIN_H = 0.85      # plan en relief : cadrage assez large pour voir le fond (sauf le 1er plan)
 MAX_TITLE = 70
-WORDS_MIN, WORDS_MAX = 85, 115   # mots prononcés (`say` s'il existe) : 30 à 40 s avec Orus
+WORDS_MIN = 85                   # mots prononcés (`say` s'il existe) : en dessous, un Short trop maigre (avertissement)
+# 22/12/2026 : plus de durée imposée au Short, elle suit l'histoire ; seule borne, celle de YouTube (3 min pour un Short)
+SHORT_WORDS_LIMIT = 420           # ~2 min 50 avec Orus, carton final compris : au-delà, YouTube n'en fait plus un Short
+SHORT_MAX_SECONDS = 170.0         # durée réelle (voix lue + carton final), mesurée avant la planche : marge sous les 3 min
 # Format long (`"format": "long"`, 8 à 20 min) : un récit continu, sans cartons de chapitre (12/12 : « comme La
 # Folle Histoire ») ; autres bornes, pas de boucle, carte dans la 1re minute, musique aux moments forts seulement.
 LONG_WORDS_MIN, LONG_WORDS_MAX = 1100, 6000   # 8 à ~40 min : le réalisateur choisit selon la matière (section 12)
 WORDS_PER_ARCHIVE = 32                         # au plus ~32 mots de voix par archive différente (Béhanzin : 28, Blood River : 29)
-LONG_MAP_BEFORE = 60.0
 # Ouverture : le 1er plan (le sujet de la phrase 0) reste à l'écran assez longtemps pour être vu, et en format long la
 # carte vient après l'accroche. Béhanzin (12/12, long) : statue 5 s, puis 15 s de cartes pendant « le roi fait mettre
 # le feu à son propre palais… ce n'est pas un accident », puis une rue d'Abomey d'aujourd'hui ; il restait 58 % des
@@ -186,6 +187,7 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
     # paroles d'archives (paroles.py) : contrôlées à part ; les règles d'écriture ne portent que sur le narrateur
     err_paroles(plan, err)
     err_citations(shots or plan.get("shots", []), err)
+    has_parole = any(ln.get("parole") for ln in plan.get("lines", []))
     plan = dict(plan, lines=[ln for ln in plan.get("lines", []) if not ln.get("parole")])
 
     if history is not None:
@@ -202,13 +204,19 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
         err("hook", f"hook_date « {hd} » : une année (« 1892 »), avec le lieu au besoin (« 1891 · KATANGA »), "
                     "18 caractères au plus")
     long = plan.get("format") == "long"
+    if not long and not plan.get("extrait_de") and history and episode_date and episode_date >= SHORT_LOOK_SINCE:
+        prev = next((h for h in reversed(history) if h.get("format", "short") == "short" and not h.get("extrait_de")), None)
+        if prev is not None and not any(ln.get("parole") for ln in prev.get("lines", [])) \
+                and not has_parole and not plan.get("note_voix_archives"):
+            err("voix", "un Short sur deux fait entendre une vraie voix, et le précédent n'en avait pas : carnet, "
+                        "recherche et écoute (paroles.py) ; sans voix libre trouvée, écris pourquoi dans "
+                        "\"note_voix_archives\" (fichiers écoutés, ce qu'on y entend)")
     if not long and not plan.get("extrait_de") and episode_date and episode_date >= SHORT_LOOK_SINCE:
         if plan.get("grade", "sombre") != "sombre" or plan.get("sous_titres", "bandeaux") != "bandeaux":
             err("look", f"Short : \"grade\": \"sombre\" et \"sous_titres\": \"bandeaux\" (look de tous les Shorts depuis le "
                         f"23/12/2026 ; ici {plan.get('grade')!r} / {plan.get('sous_titres')!r}) : enlève ces clés du plan")
     if long and (episode_date is None or episode_date >= LONG_RULES_SINCE):
         long_story_rules(lines, err, warnings)
-    map_before = LONG_MAP_BEFORE if long else MAP_BEFORE
     if shots:
         s0 = shots[0]
         first_min = LONG_FIRST_SHOT_MIN if long else FIRST_SHOT_MIN
@@ -220,11 +228,10 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
             if h > FIRST_SHOT_MAX_H:
                 err("ouverture", f"1er plan trop large (h = {h:g} > {FIRST_SHOT_MAX_H}) : le sujet doit remplir "
                                  "au moins la moitié de l'écran dès la 1re image")
+        # 22/12/2026 : la carte n'est plus obligatoire (une carte dans chaque vidéo fait « automatique ») ; elle vient
+        # quand le récit dit le lieu. En format long, jamais pendant l'accroche.
         maps = [s for s in shots if s.get("type") == "map"]
-        if not maps or maps[0]["t0"] > map_before:
-            when = f"à {maps[0]['t0']:.1f} s" if maps else "absente"
-            err("map", f"carte {when} : il faut un plan `map` qui situe le lieu avant {map_before:g} s")
-        elif long and maps[0]["t0"] < LONG_MAP_AFTER:
+        if maps and long and maps[0]["t0"] < LONG_MAP_AFTER:
             err("map", f"carte à {maps[0]['t0']:.1f} s : en format long, l'accroche montre ce que dit la voix (le "
                        f"personnage, l'objet, la scène) ; la carte vient après {LONG_MAP_AFTER:g} s, quand le récit "
                        "situe le lieu")
@@ -351,11 +358,16 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
         return errors, warnings                   # pas de boucle ni de limite de Short en format long
     if new:
         n_words = sum(len(re.findall(r"[\wÀ-ÿ'’-]+", ln.get("say") or ln.get("text", ""))) for ln in lines)  # noqa: RUF001
-        if n_words > WORDS_MAX:
-            err("longueur", f"voix de {n_words} mots (maximum {WORDS_MAX}, 30 à 40 s) : la Joconde était regardée "
-                            "12 s sur 49 ; coupe ce qui plante le décor, garde une info nouvelle toutes les 2 à 3 s")
+        if n_words > SHORT_WORDS_LIMIT:
+            err("longueur", f"voix de {n_words} mots (~{n_words / 2.6:.0f} s) : au-delà de {SHORT_WORDS_LIMIT} mots, la "
+                            "vidéo dépasse 3 min et YouTube n'en fait plus un Short")
         elif n_words < WORDS_MIN:
-            warnings.append(f"[longueur] voix de {n_words} mots seulement (visé : {WORDS_MIN} à {WORDS_MAX})")
+            warnings.append(f"[longueur] voix de {n_words} mots seulement (au moins {WORDS_MIN} conseillés)")
+    if shots and not long:                        # la vraie durée, une fois la voix lue : toujours un Short
+        dur = max(s["t1"] for s in shots)
+        if dur > SHORT_MAX_SECONDS:
+            errors.append(f"[duree] vidéo de {dur:.0f} s (maximum {SHORT_MAX_SECONDS:.0f} s) : au-delà de 3 min, "
+                          "YouTube n'en fait plus un Short ; coupe des phrases et relis la voix (jamais d'exception)")
     img_shots = [s for s in shots if s.get("image")]
     if len(img_shots) > 1 and img_shots[-1]["image"] != img_shots[0]["image"]:
         msg = ("la dernière archive n'est pas celle du début : une fin qui renvoie à la 1re image donne envie de "
@@ -402,7 +414,7 @@ def long_story_rules(lines: list[dict], err, warnings: list[str]) -> None:
                             "vient à la fin (« ce qu'il en reste »)")
 
 
-TEXT_RULES = ("tic", "date", "longueur", "titre", "question", "annonce", "parole", "citation", "look")
+TEXT_RULES = ("tic", "date", "longueur", "titre", "question", "annonce", "parole", "citation", "look", "voix")
 
 
 def text_errors(plan: dict, history: list[dict] | None = None, episode_date: str | None = None) -> list[str]:
@@ -531,8 +543,9 @@ def err_paroles(plan: dict, err) -> None:
                 if not str(e.get(f, "")).strip():
                     err("parole", f"parole {key} : enregistrement hors Commons sans « {f} » : sans licence écrite du "
                                   "titulaire, ses mots passent en carton citation")
-        elif not str(e.get("file", "")).strip():
-            err("parole", f"parole {key} : ni « file » (Wikimedia Commons) ni « fichier » (sous licence)")
+        elif not str(e.get("file", "") or e.get("loc", "")).strip():
+            err("parole", f"parole {key} : ni « file » (Wikimedia Commons), ni « loc » (Library of Congress), ni "
+                          "« fichier » (sous licence)")
         for f in ("qui", "titre"):
             if not str(e.get(f, "")).strip():
                 err("parole", f"parole {key} : champ « {f} » manquant (affiché à l'écran : qui parle)")
