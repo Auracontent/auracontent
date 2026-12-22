@@ -21,3 +21,12 @@ publish:
   first_comment: "▶ D'autres histoires de l'Afrique d'avant les frontières sont sur la chaîne. Quel roi, quel royaume veux-tu voir ensuite ?"
   fallback_hashtags: "#histoire #afrique #histoireafricaine #avantlesfrontieres #shorts"
   brand_hashtag: "#avantlesfrontieres"
+  # Miniatures personnalisées (22/12/2026) : out/cover.jpg (la 1re scène et l'accroche, sans sous-titres), déposée avec
+  # la vidéo et posée sur YouTube une fois la vidéo traitée (youtube_thumbs.py, publisher.yml). Accès YouTube de la
+  # chaîne : scripts/youtube_token.py (compte d'Avant les Frontières). Chaîne validée par téléphone obligatoire.
+  miniatures:
+    client_id_env: YT_CLIENT_ID_FRONTIERES
+    client_secret_env: YT_CLIENT_SECRET_FRONTIERES
+    refresh_token_env: YT_REFRESH_TOKEN_FRONTIERES
+    jours: 4
+    attente_min: 12

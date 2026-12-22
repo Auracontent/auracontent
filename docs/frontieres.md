@@ -539,6 +539,16 @@ Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits i
 - `"caption"` : 1 ou 2 phrases qui donnent envie, puis **une question courte** qui appelle un commentaire (« Tu
   connaissais cette histoire ? », « On t'en avait parlé à l'école ? »), puis **2 ou 3 hashtags** au plus :
   `#histoire` + le royaume ou le pays. Le hashtag de marque `#avantlesfrontieres` est ajouté à l'upload.
+- **Miniature personnalisée** (22/12/2026, automatique) : `upload` fabrique `out/cover.jpg` (`Renderer.cover`) et la
+  dépose avec la vidéo ; après la publication, `publisher.yml` la pose sur YouTube une fois la vidéo traitée
+  (`youtube_thumbs.py`, section `publish.miniatures` des deux YAML ; reprise chaque jour tant que YouTube traite
+  encore). Short : la 1re scène avec la date et la question de l'accroche, sans sous-titres ni bandeaux. Format long :
+  la 1re scène en 16:9 et 2 ou 3 lignes en très gros à gauche, la dernière en rouge : `"miniature": ["L'EMPEREUR",
+  "QUE L'EUROPE", "A SIFFLÉ"]` (sinon `end_title`), la même promesse que le titre, en 3 à 8 mots. Si l'archive la plus
+  forte du sujet n'est pas la 1re de la vidéo : `"miniature_image": "<clé de \"images\">"` (et `"miniature_keys"` pour
+  le cadrage) la met en fond de la miniature. Il faut l'accès YouTube
+  de la chaîne une fois (secrets `YT_CLIENT_ID_FRONTIERES`, `YT_CLIENT_SECRET_FRONTIERES`, `YT_REFRESH_TOKEN_FRONTIERES`,
+  `scripts/youtube_token.py`) et une chaîne validée par téléphone ; sans eux, la vidéo part sans miniature.
 
 ## 12. Le format long (8 à ~40 min, 16:9) : un récit continu
 
