@@ -231,3 +231,10 @@ Après `stills`, lis `stills.jpg` (temps des images dans `stills_times.json`) et
   connaissais cette histoire ? », « Il est passé par chez toi ? »), puis **2 ou 3 hashtags** au plus : `#histoire` + le
   sujet + la série s'il y en a une (au-delà de 3, les hashtags n'aident plus). Le hashtag de marque `#cestarriveici` est
   ajouté à l'upload.
+- **Miniature personnalisée** (22/12/2026) : `upload` dépose avec la vidéo l'image à 1,2 s (`out/cover.jpg` : le
+  sujet et la question de l'accroche) et le titre complet (`.title`, sinon YouTube reçoit le nom de fichier coupé à
+  50 caractères). Après chaque publication, `publisher.yml` attend que YouTube ait traité la vidéo et pose la miniature
+  (`auracontent/services/publishing/youtube_thumbs.py`, section `publish.miniatures` du YAML). Il faut une chaîne
+  validée par téléphone et l'accès YouTube de la chaîne (secrets `YT_CLIENT_ID_MYSTERY`, `YT_CLIENT_SECRET_MYSTERY`,
+  `YT_REFRESH_TOKEN_MYSTERY`, obtenus une fois avec `scripts/youtube_token.py`). Sans eux, la vidéo part sans miniature.
+  L'accroche doit donc se lire en image fixe : sujet net, question dans le cadre 3:4 (section 7).
