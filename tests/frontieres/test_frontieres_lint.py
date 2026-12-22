@@ -59,7 +59,7 @@ def test_trebuchon_as_published_is_refused():
                  header="AUGUSTIN TRÉBUCHON · 1918")
     errors, warnings = lint.check(plan, _shots(first_h=0.58, map_at=99, repeat=3))
     rules = {e.split("]")[0][1:] for e in errors}
-    assert rules == {"date", "map", "repetition"}
+    assert rules == {"date", "repetition"}               # 22/12/2026 : la carte n'est plus obligatoire
     assert any(w.startswith("[bandeau]") for w in warnings)
 
 
@@ -70,7 +70,7 @@ def test_wide_first_shot_and_bad_titles():
 
 
 def test_justified_exception_becomes_warning():
-    errors, warnings = lint.check(_plan(lint_ok={"map": "affaire en pleine mer, aucune côte"}), _shots(map_at=99))
+    errors, warnings = lint.check(_plan(lint_ok={"repetition": "la même gravure, voulue"}), _shots(repeat=3))
     assert errors == [] and any("exception" in w for w in warnings)
 
 
@@ -120,7 +120,9 @@ def test_tics_phrase_courte_qui_revient():
 
 def test_nouvel_episode_court_et_boucle():
     plan = _plan()
-    plan["lines"] = [{"text": "mot " * 12}] * 11                    # 132 mots : trop long
+    plan["lines"] = [{"text": "mot " * 12}] * 11                    # 132 mots : accepté, la durée suit l'histoire
+    assert not any(e.startswith("[longueur]") for e in lint.check(plan, _shots(), history=[])[0])
+    plan["lines"] = [{"text": "mot " * 12}] * 40                    # 480 mots : plus de 3 min, plus un Short
     errors, _ = lint.check(plan, _shots(), history=[])
     assert any(e.startswith("[longueur]") for e in errors)
     assert not any(e.startswith("[longueur]") for e in lint.check(plan, _shots())[0])   # ancien épisode : pas contrôlé
@@ -139,3 +141,13 @@ def test_premier_plan_trop_court():
     errors, _ = lint.check(_plan(), shots)
     assert any(e.startswith("[ouverture]") and "0.6 s" in e for e in errors)
     assert not [e for e in lint.check(_plan(), _shots(map_at=2.5))[0] if e.startswith("[ouverture]")]
+
+
+def test_un_short_reste_un_short():
+    """22/12/2026 : durée libre, mais jamais au-delà de 170 s (YouTube : 3 min pour un Short), même avec lint_ok."""
+    shots = _shots()
+    shots[-1] = dict(shots[-1], t1=175.0)
+    errors, _ = lint.check(_plan(lint_ok={"longueur": "histoire longue", "duree": "histoire longue"}), shots)
+    assert any(e.startswith("[duree]") for e in errors)
+    shots[-1]["t1"] = 120.0
+    assert not any(e.startswith("[duree]") for e in lint.check(_plan(), shots)[0])

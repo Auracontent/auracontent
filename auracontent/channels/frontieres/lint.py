@@ -38,17 +38,18 @@ DATE_OPENING = re.compile(
     r"^\s*(?:[A-ZÀ-Ý][\w'’-]*(?:\s+[\w'’-]+){0,2},\s*)?"
     r"(?:(?:le|en|au|à|a|dans|vers|depuis|dès|des)\b[^,.:]{0,25}?)?(?:\d{1,2}(?:er)?\s+(?:" + "|".join(MONTHS)
     + r")\b|\b\d{3,4}\b|\b(?:" + "|".join(MONTHS) + r")\b)", re.IGNORECASE)
-MAP_BEFORE = 4.0          # secondes
 FIRST_SHOT_MAX_H = 0.65   # part de l'image visible au premier instant (1 = image entière)
 MAX_IMAGE_USES = 2
 RELIEF_MIN_H = 0.85      # plan en relief : cadrage assez large pour voir le fond (sauf le 1er plan)
 MAX_TITLE = 70
-WORDS_MIN, WORDS_MAX = 85, 115   # mots prononcés (`say` s'il existe) : 30 à 40 s avec Orus
+WORDS_MIN = 85                   # mots prononcés (`say` s'il existe) : en dessous, un Short trop maigre (avertissement)
+# 22/12/2026 : plus de durée imposée au Short, elle suit l'histoire ; seule borne, celle de YouTube (3 min pour un Short)
+SHORT_WORDS_LIMIT = 420           # ~2 min 50 avec Orus, carton final compris : au-delà, YouTube n'en fait plus un Short
+SHORT_MAX_SECONDS = 170.0         # durée réelle (voix lue + carton final), mesurée avant la planche : marge sous les 3 min
 # Format long (`"format": "long"`, 8 à 20 min) : un récit continu, sans cartons de chapitre (12/12 : « comme La
 # Folle Histoire ») ; autres bornes, pas de boucle, carte dans la 1re minute, musique aux moments forts seulement.
 LONG_WORDS_MIN, LONG_WORDS_MAX = 1100, 6000   # 8 à ~40 min : le réalisateur choisit selon la matière (section 12)
 WORDS_PER_ARCHIVE = 32                         # au plus ~32 mots de voix par archive différente (Béhanzin : 28, Blood River : 29)
-LONG_MAP_BEFORE = 60.0
 # Ouverture : le 1er plan (le sujet de la phrase 0) reste à l'écran assez longtemps pour être vu, et en format long la
 # carte vient après l'accroche. Béhanzin (12/12, long) : statue 5 s, puis 15 s de cartes pendant « le roi fait mettre
 # le feu à son propre palais… ce n'est pas un accident », puis une rue d'Abomey d'aujourd'hui ; il restait 58 % des
@@ -213,7 +214,6 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
                         f"23/12/2026 ; ici {plan.get('grade')!r} / {plan.get('sous_titres')!r}) : enlève ces clés du plan")
     if long and (episode_date is None or episode_date >= LONG_RULES_SINCE):
         long_story_rules(lines, err, warnings)
-    map_before = LONG_MAP_BEFORE if long else MAP_BEFORE
     if shots:
         s0 = shots[0]
         first_min = LONG_FIRST_SHOT_MIN if long else FIRST_SHOT_MIN
@@ -225,11 +225,10 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
             if h > FIRST_SHOT_MAX_H:
                 err("ouverture", f"1er plan trop large (h = {h:g} > {FIRST_SHOT_MAX_H}) : le sujet doit remplir "
                                  "au moins la moitié de l'écran dès la 1re image")
+        # 22/12/2026 : la carte n'est plus obligatoire (une carte dans chaque vidéo fait « automatique ») ; elle vient
+        # quand le récit dit le lieu. En format long, jamais pendant l'accroche.
         maps = [s for s in shots if s.get("type") == "map"]
-        if not maps or maps[0]["t0"] > map_before:
-            when = f"à {maps[0]['t0']:.1f} s" if maps else "absente"
-            err("map", f"carte {when} : il faut un plan `map` qui situe le lieu avant {map_before:g} s")
-        elif long and maps[0]["t0"] < LONG_MAP_AFTER:
+        if maps and long and maps[0]["t0"] < LONG_MAP_AFTER:
             err("map", f"carte à {maps[0]['t0']:.1f} s : en format long, l'accroche montre ce que dit la voix (le "
                        f"personnage, l'objet, la scène) ; la carte vient après {LONG_MAP_AFTER:g} s, quand le récit "
                        "situe le lieu")
@@ -356,11 +355,16 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
         return errors, warnings                   # pas de boucle ni de limite de Short en format long
     if new:
         n_words = sum(len(re.findall(r"[\wÀ-ÿ'’-]+", ln.get("say") or ln.get("text", ""))) for ln in lines)  # noqa: RUF001
-        if n_words > WORDS_MAX:
-            err("longueur", f"voix de {n_words} mots (maximum {WORDS_MAX}, 30 à 40 s) : la Joconde était regardée "
-                            "12 s sur 49 ; coupe ce qui plante le décor, garde une info nouvelle toutes les 2 à 3 s")
+        if n_words > SHORT_WORDS_LIMIT:
+            err("longueur", f"voix de {n_words} mots (~{n_words / 2.6:.0f} s) : au-delà de {SHORT_WORDS_LIMIT} mots, la "
+                            "vidéo dépasse 3 min et YouTube n'en fait plus un Short")
         elif n_words < WORDS_MIN:
-            warnings.append(f"[longueur] voix de {n_words} mots seulement (visé : {WORDS_MIN} à {WORDS_MAX})")
+            warnings.append(f"[longueur] voix de {n_words} mots seulement (au moins {WORDS_MIN} conseillés)")
+    if shots and not long:                        # la vraie durée, une fois la voix lue : toujours un Short
+        dur = max(s["t1"] for s in shots)
+        if dur > SHORT_MAX_SECONDS:
+            errors.append(f"[duree] vidéo de {dur:.0f} s (maximum {SHORT_MAX_SECONDS:.0f} s) : au-delà de 3 min, "
+                          "YouTube n'en fait plus un Short ; coupe des phrases et relis la voix (jamais d'exception)")
     img_shots = [s for s in shots if s.get("image")]
     if len(img_shots) > 1 and img_shots[-1]["image"] != img_shots[0]["image"]:
         msg = ("la dernière archive n'est pas celle du début : une fin qui renvoie à la 1re image donne envie de "

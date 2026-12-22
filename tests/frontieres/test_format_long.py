@@ -41,7 +41,7 @@ def test_regles_du_format_long():
     assert not [e for e in errors if not e.startswith(("[ressemble]", "[densite]"))]   # 1 500 mots, carte à 20 s, récit continu (densité : test_quotidien.py)
     errors, _ = lint.check(_plan(n_lines=30), _shots(cards=2, with_map=False))
     rules = {e.split("]")[0][1:] for e in errors}
-    assert {"longueur", "chapitres", "map"} <= rules          # trop court, cartons de chapitre, pas de carte
+    assert {"longueur", "chapitres"} <= rules and "map" not in rules   # trop court, cartons ; la carte n'est plus obligatoire
 
 
 def test_videos_qui_ne_se_ressemblent_pas():
