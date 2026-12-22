@@ -1,0 +1,426 @@
+{
+ "slug": "ghana-nkrumah-1957",
+ "format": "short",
+ "frontieres_format": "short",
+ "structure": "compte à rebours",
+ "collection": "Souverains",
+ "anniversaire": "03-06",
+ "title": "Un prisonnier élu depuis sa cellule a libéré le Ghana en 1957",
+ "images": {
+  "nk_jfk": "File:Kwame Nkrumah (JFKWHP-AR6409-A).jpg",
+  "nk_time": "File:Kwame Nkrumah-TIME-1953.jpg",
+  "jamesfort": "File:James Fort Prison.jpg",
+  "stamp": "File:StampGoldcoast.jpg"
+ },
+ "films": {
+  "newsreel": "File:Ghana (1957-03-07 A New Nation).ogv"
+ },
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/FefwaijUFtM",
+   "vues": 826000,
+   "reprend": "archives en noir et blanc sombre, carton de 2 lignes (blanc puis rouge) sur la 1re image, titre avec un fait précis (Thiaroye 1944) : ici « ÉLU DEPUIS SA CELLULE / IL LIBÈRE UN PAYS » ; 62 s chez eux, ~38 s ici. Transcription indisponible : jugé sur titre et miniature"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/MhYICa50fEo",
+   "vues": 3900000,
+   "reprend": "21 s, un seul sujet humain qui remplit le cadre dès la première image et bouge : ici le visage de Nkrumah en plein cadre avec relief"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/OqbVyIfT2Uw",
+   "vues": 503000,
+   "reprend": "titre-question sur l'Afrique, un fait connu en tête : ici le paradoxe prisonnier / libérateur ; fin qui renvoie à la première phrase"
+  }
+ ],
+ "note_voix_archives": "L'actualité Universal du 7 mars 1957 (Commons, domaine public) n'a que la voix du commentateur américain (sous-titres anglais de Commons) : pas de voix de Nkrumah. Ses mots passent donc en carton citation (traduits de l'anglais), pas en « parole ».",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Kwame_Nkrumah (grève du 8 janvier 1950, arrestation le 22 janvier 1950, trois ans de prison au Fort James d'Accra ; élections de février 1951 : CPP 34 sièges sur 38 disputés sur base partisane, Nkrumah élu depuis la prison, libéré le 12 février 1951 ; indépendance en 1957, une première en Afrique subsaharienne)",
+  "https://en.wikipedia.org/wiki/Ghana_Independence_Act_1957 (sanction royale le 7 février 1957, entrée en vigueur le 6 mars 1957, Gold Coast devient le Ghana)",
+  "https://theconversation.com/how-kwame-nkrumahs-midnight-speech-set-a-tradition-for-marking-the-moment-of-liberation-178609 (discours à minuit ; phrase : « At long last the battle has ended! And thus Ghana, your beloved country, is free for ever. »)",
+  "https://fr.wikipedia.org/wiki/Histoire_du_Ghana (Côte-de-l'Or, nom Ghana choisi en hommage à l'empire du Ghana)",
+  "https://commons.wikimedia.org/wiki/File:Ghana_(1957-03-07_A_New_Nation).ogv (actualité Universal, domaine public ; sous-titres : commentateur seul)",
+  "Calcul : février 1951 -> février 1957 = 6 ans"
+ ],
+ "caption": "Février 1951 : Kwame Nkrumah est élu depuis sa cellule. Six ans plus tard, à minuit à Accra, il proclame le Ghana libre, première colonie d'Afrique subsaharienne à y parvenir. Tu connaissais cet homme ? #histoire #ghana",
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, sober and quiet, a historian telling a story to a friend. Incredulous and dry on the first line, grave and slow when he reads Nkrumah's words, warm and quiet on the last line.",
+  "pause": 0.4
+ },
+ "lines": [
+  {
+   "text": "Élu depuis sa cellule, un prisonnier va libérer tout un pays.",
+   "pause": 0.6,
+   "direction": "Dry, firm, a little incredulous."
+  },
+  {
+   "text": "Février 1951, Côte-de-l'Or britannique : son parti gagne 34 sièges sur 38.",
+   "say": "Février mille neuf cent cinquante et un, Côte-de-l'Or britannique : son parti gagne trente-quatre sièges sur trente-huit.",
+   "pause": 0.4
+  },
+  {
+   "text": "Lui, Kwame Nkrumah, est condamné à trois ans de prison pour avoir appelé à la grève.",
+   "say": "Lui, Kwamé N'Kroumah, est condamné à trois ans de prison pour avoir appelé à la grève.",
+   "pause": 0.4
+  },
+  {
+   "text": "Libéré le 12 février, il dirige le gouvernement.",
+   "say": "Libéré le douze février, il dirige le gouvernement.",
+   "pause": 0.5
+  },
+  {
+   "text": "Six ans plus tard, Londres adopte la loi qui crée le Ghana.",
+   "pause": 0.8
+  },
+  {
+   "text": "À minuit, le 6 mars 1957, à Accra, il s'adresse à la foule.",
+   "say": "À minuit, le six mars mille neuf cent cinquante-sept, à Accra, il s'adresse à la foule.",
+   "pause": 0.9,
+   "direction": "Slow and low, a held breath after."
+  },
+  {
+   "text": "Enfin, la bataille est terminée ! Le Ghana, votre pays bien-aimé, est libre pour toujours.",
+   "pause": 0.9,
+   "direction": "Reading his words: solemn, slow, almost a whisper on 'libre pour toujours'."
+  },
+  {
+   "text": "C'est la première colonie d'Afrique subsaharienne à devenir indépendante.",
+   "pause": 0.6
+  },
+  {
+   "text": "Le prisonnier de 1950 vient de libérer tout un pays.",
+   "say": "Le prisonnier de mille neuf cent cinquante vient de libérer tout un pays.",
+   "pause": 0.4,
+   "direction": "Warm, quiet, final."
+  }
+ ],
+ "keywords": [
+  "Nkrumah",
+  "cellule",
+  "34",
+  "38",
+  "trois ans",
+  "12 février",
+  "Ghana",
+  "minuit",
+  "6 mars",
+  "libre",
+  "première"
+ ],
+ "hook_date": "1957 · ACCRA",
+ "hook": [
+  "ÉLU DEPUIS SA CELLULE",
+  "IL LIBÈRE UN PAYS"
+ ],
+ "header": "NKRUMAH ET LE GHANA · 1957",
+ "end_title": "LE PRISONNIER DE 1950",
+ "grade": "sombre",
+ "sous_titres": "bandeaux",
+ "shots": [
+  {
+   "from": 0,
+   "to": "L0@0.7",
+   "image": "nk_jfk",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.36,
+     0.6
+    ],
+    [
+     1,
+     0.48,
+     0.3,
+     0.5
+    ]
+   ]
+  },
+  {
+   "type": "map",
+   "bbox": [
+    -12,
+    4,
+    2,
+    14
+   ],
+   "from": "L0@0.7",
+   "to": "L2",
+   "cam": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.72,
+     0.66,
+     0.62
+    ]
+   ],
+   "names": [
+    {
+     "text": "GHANA",
+     "lon": -1.2,
+     "lat": 8.0,
+     "size": 60
+    },
+    {
+     "text": "TOGO",
+     "lon": 1.0,
+     "lat": 8.4,
+     "size": 34
+    },
+    {
+     "text": "CÔTE D'IVOIRE",
+     "lon": -5.4,
+     "lat": 7.2,
+     "size": 34
+    },
+    {
+     "text": "BURKINA FASO",
+     "lon": -2.0,
+     "lat": 12.6,
+     "size": 34
+    },
+    {
+     "text": "GOLFE DE GUINÉE",
+     "lon": -1.5,
+     "lat": 3.4,
+     "size": 34
+    }
+   ],
+   "pins": [
+    {
+     "lon": -0.2,
+     "lat": 5.56,
+     "label": "ACCRA",
+     "at": "L1@0.6"
+    }
+   ],
+   "fog": [
+    0.15,
+    0.6
+   ]
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "jamesfort",
+   "keys": [
+    [
+     0,
+     0.62,
+     0.5,
+     0.8
+    ],
+    [
+     1,
+     0.6,
+     0.5,
+     0.7
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "nk_time",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "stamp",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.8
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "type": "film",
+   "film": "newsreel",
+   "start": "0:05.5",
+   "from": "L5",
+   "to": "L6",
+   "cadre": "entier"
+  },
+  {
+   "type": "citation",
+   "image": "nk_time",
+   "keys": [
+    [
+     0,
+     0.4,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.36,
+     0.52,
+     0.9
+    ]
+   ],
+   "text": "Enfin, la bataille est terminée ! Le Ghana, votre pays bien-aimé, est libre pour toujours.",
+   "qui": "KWAME NKRUMAH",
+   "source": "ACCRA · 6 MARS 1957",
+   "from": "L6",
+   "to": "L7"
+  },
+  {
+   "type": "film",
+   "film": "newsreel",
+   "start": "0:30.0",
+   "from": "L7",
+   "to": "L8",
+   "cadre": "entier"
+  },
+  {
+   "from": "L8",
+   "to": "fin",
+   "image": "nk_jfk",
+   "keys": [
+    [
+     0,
+     0.48,
+     0.3,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.36,
+     0.6
+    ]
+   ]
+  }
+ ],
+ "stamps": [
+  {
+   "text": "3 ANS",
+   "at": "L2@0.3",
+   "until": "L3",
+   "size": 130,
+   "y": 900
+  }
+ ],
+ "labels": [
+  {
+   "text": "FORT JAMES · PHOTO ACTUELLE",
+   "from": "L2+0.2",
+   "to": "L3-0.1"
+  },
+  {
+   "text": "TIME · FÉVRIER 1953",
+   "from": "L3+0.2",
+   "to": "L4-0.1"
+  },
+  {
+   "text": "TIMBRE SURCHARGÉ · 1957",
+   "from": "L4+0.2",
+   "to": "L5-0.1"
+  },
+  {
+   "text": "ACTUALITÉS UNIVERSAL · 1957",
+   "from": "L5+0.2",
+   "to": "L6-0.1"
+  },
+  {
+   "text": "ACTUALITÉS UNIVERSAL · 1957",
+   "from": "L7+0.2",
+   "to": "L8-0.1"
+  }
+ ],
+ "flash": [
+  "L6"
+ ],
+ "music": {
+  "region": "golfe",
+  "sections": [
+   [
+    0,
+    "L1",
+    "mineur",
+    4.2,
+    1
+   ],
+   [
+    "L1",
+    "L4",
+    "mineur",
+    3.8,
+    2
+   ],
+   [
+    "L4",
+    "L6",
+    "mineur",
+    3.6,
+    2
+   ],
+   [
+    "L6",
+    "L7",
+    "majeur",
+    3.6,
+    3
+   ],
+   [
+    "L7",
+    "fin",
+    "sauta",
+    4.2,
+    1
+   ]
+  ],
+  "drone": [
+   [
+    0,
+    "L0"
+   ]
+  ],
+  "hits": [
+   [
+    "L6-0.03",
+    0.9
+   ]
+  ]
+ }
+}
