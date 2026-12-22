@@ -45,6 +45,7 @@ MAX_TITLE = 70
 WORDS_MIN = 85                   # mots prononcés (`say` s'il existe) : en dessous, un Short trop maigre (avertissement)
 # 22/12/2026 : plus de durée imposée au Short, elle suit l'histoire ; seule borne, celle de YouTube (3 min pour un Short)
 SHORT_WORDS_LIMIT = 420           # ~2 min 50 avec Orus, carton final compris : au-delà, YouTube n'en fait plus un Short
+SHORT_MAX_SECONDS = 170.0         # durée réelle (voix lue + carton final), mesurée avant la planche : marge sous les 3 min
 # Format long (`"format": "long"`, 8 à 20 min) : un récit continu, sans cartons de chapitre (12/12 : « comme La
 # Folle Histoire ») ; autres bornes, pas de boucle, carte dans la 1re minute, musique aux moments forts seulement.
 LONG_WORDS_MIN, LONG_WORDS_MAX = 1100, 6000   # 8 à ~40 min : le réalisateur choisit selon la matière (section 12)
@@ -351,6 +352,11 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
                             "vidéo dépasse 3 min et YouTube n'en fait plus un Short")
         elif n_words < WORDS_MIN:
             warnings.append(f"[longueur] voix de {n_words} mots seulement (au moins {WORDS_MIN} conseillés)")
+    if shots and not long:                        # la vraie durée, une fois la voix lue : toujours un Short
+        dur = max(s["t1"] for s in shots)
+        if dur > SHORT_MAX_SECONDS:
+            errors.append(f"[duree] vidéo de {dur:.0f} s (maximum {SHORT_MAX_SECONDS:.0f} s) : au-delà de 3 min, "
+                          "YouTube n'en fait plus un Short ; coupe des phrases et relis la voix (jamais d'exception)")
     img_shots = [s for s in shots if s.get("image")]
     if len(img_shots) > 1 and img_shots[-1]["image"] != img_shots[0]["image"]:
         msg = ("la dernière archive n'est pas celle du début : une fin qui renvoie à la 1re image donne envie de "

@@ -141,3 +141,13 @@ def test_premier_plan_trop_court():
     errors, _ = lint.check(_plan(), shots)
     assert any(e.startswith("[ouverture]") and "0.6 s" in e for e in errors)
     assert not [e for e in lint.check(_plan(), _shots(map_at=2.5))[0] if e.startswith("[ouverture]")]
+
+
+def test_un_short_reste_un_short():
+    """22/12/2026 : durée libre, mais jamais au-delà de 170 s (YouTube : 3 min pour un Short), même avec lint_ok."""
+    shots = _shots()
+    shots[-1] = dict(shots[-1], t1=175.0)
+    errors, _ = lint.check(_plan(lint_ok={"longueur": "histoire longue", "duree": "histoire longue"}), shots)
+    assert any(e.startswith("[duree]") for e in errors)
+    shots[-1]["t1"] = 120.0
+    assert not any(e.startswith("[duree]") for e in lint.check(_plan(), shots)[0])

@@ -119,6 +119,9 @@ def stills(episode: Path) -> Path:
 
 def render(episode: Path, workers: int | None = None) -> Path:
     tl = load(episode); r = Renderer(episode, tl)
+    if r.fmt == "short" and tl.dur > lint.SHORT_MAX_SECONDS:      # jamais de Short de plus de 3 min (YouTube)
+        raise SystemExit(f"Short de {tl.dur:.0f} s : maximum {lint.SHORT_MAX_SECONDS:.0f} s pour rester un Short "
+                         "(au-delà de 3 min, YouTube en fait une vidéo normale). Coupe des phrases et relis la voix.")
     prepare_depth(r)          # déjà faites par `stills` en général : seules les cartes manquantes sont calculées
     work = episode / "build"; work.mkdir(exist_ok=True)
     mix = score.build(episode, tl, [s["t0"] for s in r.shots], [x[1] for x in r.stamps], r.swooshes())

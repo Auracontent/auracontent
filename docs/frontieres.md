@@ -210,8 +210,9 @@ durée suit la matière.
 ## 4. Écrire la voix (`"lines"`)
 
 - **La durée suit l'histoire** (22/12/2026 : plus de limite à 40 s). Au moins 85 mots ; au plus ce que l'histoire
-  tient sans phrase de remplissage, et jamais plus de 3 min (420 mots : au-delà, YouTube n'en fait plus un Short ;
-  `[longueur]`). Chaque phrase en plus doit apporter un fait nouveau : c'est ce qui fait regarder jusqu'au bout. Une entrée de `lines` = une phrase de 6 à 15 mots (une phrase très courte est permise
+  tient sans phrase de remplissage, et **toujours un Short** : 420 mots au plus avant la voix, puis 170 s au plus,
+  carton final compris, mesurées sur la voix lue avant la planche (au-delà de 3 min, YouTube n'en fait plus un Short ;
+  `[longueur]` puis `[duree]`, sans exception possible). Chaque phrase en plus doit apporter un fait nouveau : c'est ce qui fait regarder jusqu'au bout. Une entrée de `lines` = une phrase de 6 à 15 mots (une phrase très courte est permise
   quand elle porte un fait : « Refusé. », « Personne ne revient. »).
 - **Une info nouvelle toutes les 2 à 3 s** : chaque phrase apporte un fait qui fait avancer l'histoire ou monter la
   question. Rien qui plante seulement le décor.
