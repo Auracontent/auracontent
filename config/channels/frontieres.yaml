@@ -59,7 +59,11 @@ publish:
   youtube:                     # champs YouTube envoyés à Zernio (platformSpecificData)
     categoryId: "27"           # Éducation
     containsSyntheticMedia: true   # voix off générée (Gemini) : déclaration YouTube « contenu modifié ou synthétique »
-  age_max_jours: 6             # épisode de la semaine déposé du lundi au samedi, publié le dimanche ; plus vieux : refusé
+  # file (23/12/2026) : chaque dimanche, l'épisode long déposé le PLUS ANCIEN pas encore publié (marque .publie), puis
+  # le suivant la semaine d'après ; avant, la dernière vidéo déposée partait et un épisode déposé plus tôt (Soundiata
+  # avant Lumumba) était sauté pour toujours
+  ordre: "file"
+  age_max_jours: 10            # au-delà, ignoré (les épisodes publiés avant le 23/12 n'ont pas de marque .publie)
   delay_between_platforms: 15
   # Page Facebook (23/12/2026), publiée en direct par l'API Graph (services/publishing/facebook.py), sans Zernio :
   # Reel jusqu'à 90 s, vidéo de page au-delà. Jeton de page qui n'expire pas : docs/frontieres.md, « Facebook ».

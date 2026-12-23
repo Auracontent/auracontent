@@ -140,6 +140,24 @@ def get_latest_video(repo_id: str, folder: str, require_today: bool = True, max_
     return video
 
 
+def get_named(repo_id: str, folder: str, fragment: str) -> StoredVideo:
+    """Vidéo choisie à la main (publisher.yml, champ `video`) : la plus récente du dossier dont le nom contient
+    `fragment` (accents et casse ignorés, « Soundiata » trouve « 20261223_…_Soundiata_Keïta_… »), jamais une déjà publiée."""
+    import unicodedata
+
+    def norm(t: str) -> str:
+        return "".join(c for c in unicodedata.normalize("NFKD", t.lower()) if not unicodedata.combining(c)).replace(" ", "_")
+    api = HfApi(token=os.getenv("HF_TOKEN"))
+    files = set(api.list_repo_files(repo_id=repo_id, repo_type="dataset"))
+    hits = sorted(f for f in files if f.startswith(f"{folder}/") and f.endswith(".mp4") and norm(fragment) in norm(f)
+                  and f.removesuffix(".mp4") + ".publie" not in files)
+    if not hits:
+        raise RuntimeError(f"🛑 Aucune vidéo non publiée dont le nom contient « {fragment} » dans {repo_id}/{folder}.")
+    f = hits[-1]
+    print(f"🎯 Vidéo choisie : {f}")
+    return StoredVideo(path_in_repo=f, url=_direct_url(repo_id, f), caption_url=_direct_url(repo_id, f.removesuffix(".mp4") + ".txt"))
+
+
 def get_next_waiting(repo_id: str, folder: str, max_age_days: int = 14) -> StoredVideo:
     """File d'attente (Shorts tirés d'un épisode long) : la PLUS ANCIENNE vidéo du dossier pas encore publiée
     (pas de `<vidéo>.publie` à côté), déposée il y a `max_age_days` jours au plus."""

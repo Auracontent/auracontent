@@ -118,3 +118,18 @@ def test_playlist_de_l_episode_frontieres():
                        cfg) == "Le Mali, du Mandé à l'empire"
     assert playlist_of({"collection": "Souverains", "serie": {"nom": "X"}}, cfg) == "Souverains"     # Short : collection
     assert playlist_of({}, cfg) == "Tous les documentaires"
+
+
+def test_video_choisie_a_la_main(monkeypatch):
+    from auracontent.services.publishing import hf_storage
+    files = ["frontieres/20261223_172000_Soundiata_Keïta_est_mort.mp4", "frontieres/20261223_193000_Lumumba___201_jours.mp4",
+             "frontieres/20261216_154723_Soumaoro.mp4", "frontieres/20261216_154723_Soumaoro.publie"]
+
+    class Api:
+        def __init__(self, token=None): pass
+        def list_repo_files(self, **k): return files
+    monkeypatch.setattr(hf_storage, "HfApi", Api)
+    assert "Soundiata" in hf_storage.get_named("r", "frontieres", "soundiata keita").path_in_repo
+    import pytest
+    with pytest.raises(RuntimeError):
+        hf_storage.get_named("r", "frontieres", "Soumaoro")          # déjà publiée

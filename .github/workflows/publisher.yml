@@ -7,6 +7,10 @@ on:
         description: "Chaînes à publier, séparées par des espaces (ex : mystery finance frontieres_shorts)"
         required: false
         default: "mystery finance frontieres_shorts"
+      video:
+        description: "Vidéo précise à publier : un mot de son nom (ex : Soundiata), avec channels = une seule chaîne ; vide = la suivante"
+        required: false
+        default: ""
       miniatures_seulement:
         description: "Miniatures seulement : rattrape et pose les miniatures sur YouTube, sans rien publier"
         type: boolean
@@ -58,6 +62,7 @@ jobs:
           TIKTOK_ACCOUNT_ID_FRONTIERES: ${{ secrets.TIKTOK_ACCOUNT_ID_FRONTIERES }}   # Shorts (frontieres_shorts)
           FB_PAGE_ID_FRONTIERES: ${{ secrets.FB_PAGE_ID_FRONTIERES }}       # page Facebook en direct (facebook.py)
           FB_PAGE_TOKEN_FRONTIERES: ${{ secrets.FB_PAGE_TOKEN_FRONTIERES }}
+          PUBLISH_VIDEO: ${{ github.event.inputs.video }}
         run: uv run python -m auracontent.cli.publish $CHANNELS
 
       # Miniatures personnalisées (section publish.miniatures du YAML de la chaîne) : posées une fois la vidéo traitée

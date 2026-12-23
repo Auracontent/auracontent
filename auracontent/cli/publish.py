@@ -62,7 +62,11 @@ def publish_channel(channel: str) -> bool:
 
     print(f"\n📣 Publication de la chaîne : {channel.upper()}")
     queue = cfg.get("ordre") == "file"          # Shorts tirés d'un épisode long : un par lancement, dans l'ordre
-    if queue:
+    named = os.getenv("PUBLISH_VIDEO", "").strip()   # vidéo choisie à la main (publisher.yml, champ `video`)
+    if named:
+        from auracontent.services.publishing.hf_storage import get_named
+        video = get_named(cfg["hf_repo"], cfg.get("hf_folder", channel), named)
+    elif queue:
         from auracontent.services.publishing.hf_storage import get_next_waiting
         try:
             video = get_next_waiting(cfg["hf_repo"], cfg.get("hf_folder", channel), int(cfg.get("age_max_jours", 14)))
@@ -114,7 +118,7 @@ def publish_channel(channel: str) -> bool:
             except Exception as e:   # noqa: BLE001 : repère seulement
                 print(f"   ⚠️ marqueur .facebook non déposé ({e})")
 
-    if queue and all_ok:
+    if (queue or named) and all_ok:                 # une vidéo choisie à la main sort aussi de la file
         from auracontent.services.publishing.hf_storage import mark_published
         mark_published(cfg["hf_repo"], video)
     print(f"\n🏁 {channel} : publication terminée.")
