@@ -18,7 +18,7 @@ import time
 
 import requests
 
-GRAPH_VERSION = os.getenv("FB_GRAPH_VERSION", "v23.0")
+GRAPH_VERSION = os.getenv("FB_GRAPH_VERSION", "v27.0")   # version de l'API Graph au 23/12/2026
 GRAPH = "https://graph.facebook.com"
 RUPLOAD = "https://rupload.facebook.com/video-upload"
 REEL_MAX_SECONDS = 90
