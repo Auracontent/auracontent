@@ -110,6 +110,20 @@ def check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> t
     if history is not None:
         for m in tics(plan, history):
             err("tic", m)
+    # miniature (23/12/2026) : portrait en buste + phrase-choc, épisodes datés du 24/12/2026 ou après
+    if str(plan.get("slug", ""))[:10] >= "2026-12-24":
+        mi = plan.get("miniature") or {}
+        tx = [str(x) for x in (mi.get("texte") or [])]
+        if not (2 <= len(tx) <= 3):
+            err("miniature", "\"miniature\": {\"texte\": 2 ou 3 lignes de phrase-choc (« IL A FAIT », « *RASER* LA », "
+                             "« PRISON DU ROI »), \"image\": un portrait en buste} manque (docs/mystery.md, section 7)")
+        else:
+            if sum(t.count("*") for t in tx) != 2:
+                err("miniature", "un seul mot en jaune dans la miniature, entre deux étoiles (*RASER*)")
+            if any(len(t.replace("*", "")) > 16 for t in tx):
+                err("miniature", "une ligne de miniature fait plus de 16 caractères : elle serait trop petite")
+            if mi.get("image") not in (plan.get("images") or {}):
+                err("miniature", f"l'image de la miniature ({mi.get('image')}) n'est pas dans \"images\"")
 
     lines = plan.get("lines", [])
     if lines and opens_on_date(lines[0].get("text", "")):
@@ -187,7 +201,7 @@ def check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> t
     return errors, warnings
 
 
-TEXT_RULES = ("tic", "date", "longueur", "titre")
+TEXT_RULES = ("tic", "date", "longueur", "titre", "miniature")
 
 
 def text_errors(plan: dict, history: list[dict] | None = None) -> list[str]:

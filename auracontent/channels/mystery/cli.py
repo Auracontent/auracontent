@@ -139,29 +139,101 @@ def upload(episode: Path, channel: str) -> str:
     # ponctuation : « Le maréchal Ney a été fusillé et il serait mort e ») et miniature (l'accroche, posée sur YouTube
     # une fois la vidéo traitée : youtube_thumbs.py)
     return upload_video(str(videos[-1]), title, cfg["hf_repo"], cfg.get("hf_folder", channel), caption, title=title,
-                        cover=str(make_cover(videos[-1])))
+                        cover=str(make_cover(videos[-1], episode)))
 
 
 COVER_AT = 1.2   # s : le carton d'accroche est entier (plein dès 0,15 s, jusqu'à hook_seconds, 3,6 s par défaut)
 
 
-def make_cover(video: Path) -> Path:
-    """Miniature des Shorts : l'image à 1,2 s (le sujet et la question de l'accroche), en JPEG 1080 x 1920 de moins
-    de 2 Mo (limite de YouTube)."""
+def make_cover(video: Path, episode: Path | None = None) -> Path:
+    """Miniature des Shorts (23/12/2026) : portrait en buste + phrase-choc (miniature.py, champ "miniature" du plan) ;
+    sinon l'image à 1,2 s (le sujet et la question de l'accroche). JPEG 1080 x 1920 de moins de 2 Mo (YouTube)."""
     out = video.parent / "cover.jpg"
+    if episode is not None:
+        from . import miniature
+        try:
+            if miniature.build(episode, out):
+                return out
+        except (OSError, ValueError) as e:
+            print(f"   miniature composée impossible ({e}) : image de la vidéo à {COVER_AT} s")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(COVER_AT), "-i", str(video), "-frames:v", "1",
                     "-q:v", "3", str(out)], check=True)
     return out
 
 
+AFFICHE_DEPUIS = "20261224"   # vidéos déposées à partir de ce jour : miniature déjà en affiche (miniature.py)
+
+
+def rattraper_miniatures(root: Path, channel: str = "mystery", max_n: int = 6, budget_s: float = 600.0) -> int:
+    """Anciens Shorts (déposés avant le 24/12/2026, miniature = image de la vidéo à 1,2 s) : leur affiche est faite une
+    fois (portrait + phrase-choc ; sans champ "miniature" : l'accroche sur l'image du premier plan), déposée à la place
+    de l'ancienne sur Hugging Face, et son `.miniature` retiré pour que publisher.yml la pose sur YouTube. L'épisode
+    est retrouvé par son titre (nom du fichier vidéo). Seule l'image de l'affiche est retéléchargée. Marqueur :
+    `<vidéo>.affiche`. Au plus `max_n` vidéos et `budget_s` secondes par passage."""
+    import os
+    import shutil
+    import tempfile
+    import time
+    from huggingface_hub import HfApi
+    from auracontent.channels.config import load_channel_config
+    from auracontent.services.publishing.hf_storage import _upload_with_retry
+    from . import miniature
+    cfg = load_channel_config(channel).get("publish", {})
+    repo, folder = cfg["hf_repo"], cfg.get("hf_folder", channel)
+    api = HfApi(token=os.getenv("HF_TOKEN"))
+    files = set(api.list_repo_files(repo_id=repo, repo_type="dataset"))
+    by_name = {}
+    for f in files:
+        if f.startswith(folder + "/") and f.endswith(".mp4"):
+            stem = f.rsplit("/", 1)[-1].removesuffix(".mp4")
+            by_name.setdefault(stem.split("_", 2)[-1], []).append(f)
+    done, t0 = 0, time.monotonic()
+    for ep in sorted((p for p in root.iterdir() if (p / "plan.json").exists() and p.name[:4].isdigit()), reverse=True):
+        if time.monotonic() - t0 > budget_s:
+            print(f"   ⏸️ temps écoulé ({budget_s / 60:.0f} min) : la suite au prochain passage"); break
+        plan = json.loads((ep / "plan.json").read_text(encoding="utf-8"))
+        title = plan.get("title") or ep.name
+        safe = "".join(c if c.isalnum() else "_" for c in title)[:50] or "video"
+        for hf in sorted(by_name.get(safe, [])):
+            if hf.rsplit("/", 1)[-1][:8] >= AFFICHE_DEPUIS or hf.removesuffix(".mp4") + ".affiche" in files:
+                continue
+            _, key, _ = miniature.spec(plan)
+            if not key or key not in (plan.get("images") or {}):
+                print(f"   ⏭️ {ep.name} : pas d'image pour l'affiche"); continue
+            with tempfile.TemporaryDirectory() as td:
+                tmp = Path(td) / ep.name; tmp.mkdir()
+                light = dict(plan, images={key: plan["images"][key]})
+                (tmp / "plan.json").write_text(json.dumps(light, ensure_ascii=False), encoding="utf-8")
+                try:
+                    commons.fetch(tmp)
+                    cover = miniature.build(tmp)
+                    if not cover:
+                        raise RuntimeError("image introuvable")
+                    jpg = hf.removesuffix(".mp4") + ".jpg"
+                    _upload_with_retry(api, str(cover), jpg, repo, f"Affiche: {ep.name}")
+                    _upload_with_retry(api, AFFICHE_DEPUIS.encode(), hf.removesuffix(".mp4") + ".affiche", repo,
+                                       f"Affiche faite: {ep.name}")
+                    mark = hf.removesuffix(".mp4") + ".miniature"
+                    if mark in files:          # ancienne miniature déjà posée : publisher.yml posera l'affiche
+                        api.delete_file(mark, repo_id=repo, repo_type="dataset", commit_message=f"Repose: {ep.name}")
+                    print(f"   🖼️ {ep.name} : affiche déposée ({jpg})"); done += 1
+                except Exception as e:   # noqa: BLE001 : un épisode raté n'empêche pas les autres
+                    print(f"   ⚠️ {ep.name} : affiche impossible ({type(e).__name__}: {str(e)[:120]})")
+            if done >= max_n:
+                return done
+    return done
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("episode", type=Path)
-    ap.add_argument("step", choices=["fetch", "voice", "stills", "render", "all", "upload"])
+    ap.add_argument("step", choices=["fetch", "voice", "stills", "render", "all", "upload", "miniatures"])
     ap.add_argument("--workers", type=int, default=None)
     ap.add_argument("--channel", default="mystery", help="chaîne dont la section publish sert à l'upload")
     a = ap.parse_args(argv)
     ep = a.episode.resolve()
+    if a.step == "miniatures":            # cli episodes/mystery miniatures : rattrapage des affiches (publisher.yml)
+        print(f"   {rattraper_miniatures(ep, a.channel)} affiche(s) déposée(s)"); return 0
     if not (ep / "plan.json").exists():
         print(f"plan.json introuvable dans {ep}", file=sys.stderr); return 2
     steps = ["fetch", "voice", "stills", "render"] if a.step == "all" else [a.step]
