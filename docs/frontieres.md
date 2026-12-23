@@ -772,8 +772,11 @@ l'entende (Ghana 1957 : seul le commentateur américain). On n'écrit donc jamai
 3. `… sources "<nom>" --paroles` : la catégorie Commons de la personne et ses sous-catégories (« Speeches by… »,
    « Videos of… »), des mots-clés en plusieurs langues (speech, discours, address, interview), et les sons et films de
    la Library of Congress (`"loc": "<identifiant>"` dans `"paroles"`, seulement « no known restrictions »).
-4. `… paroles ecouter "File:…" [--debut 60 --duree 600]` : transcription horodatée (Whisper) de chaque fichier libre :
-   on lit qui parle (sa langue, « je », ses mots connus) et à quelle seconde ; `start`, `end` et `text` en viennent.
+4. `… paroles ecouter "File:…" [--debut 60 --duree 600]` : chaque fichier libre est écouté par Gemini (toutes les
+   langues, amharique compris : 23/12/2026), Whisper en secours. Pour chaque prise de parole : début, fin, texte
+   d'origine, traduction française et qui parle (la personne, ou « commentateur », « interprète ») ; `start`, `end`,
+   `text` et `traduction` en viennent. Vérifie aussi ce qu'est vraiment l'enregistrement (Sélassié 1968 : un message
+   à son peuple pour la Journée des Nations unies, pas un discours à New York) et dis-le juste dans le récit.
 5. Le jour « voix », si le sujet prévu n'a aucune voix libre, prends un sujet du carnet ou une personnalité dont une
    voix libre existe. Sans voix trouvée, carton citation et `"note_voix_archives"` : les fichiers écoutés et ce qu'on y
    entend. Personne n'est sollicité : tout se fait dans la tâche du jour.
