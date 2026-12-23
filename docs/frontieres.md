@@ -430,9 +430,14 @@ illustré », « L'Illustration », « Le Journal illustré »). Un ou deux extr
 
 Quelques secondes de vrai film d'époque (une colonne en marche, un port, une cérémonie filmée en 1930) font plus vrai
 que n'importe quelle image fixe. **Seulement des films libres et de qualité professionnelle** :
-- **Source : Wikimedia Commons uniquement** (catégories « Films of Africa », « Documentary films », fonds NARA,
-  Archives nationales, ECPAD versés sur Commons…). Jamais YouTube, Internet Archive, British Pathé, INA, Gaumont
-  Pathé : licence douteuse ou payante.
+- **Sources** (23/12/2026, `films.py` et `films_libres.py`) : Wikimedia Commons (`"File:…"` ; catégories « Films of
+  Africa », « Documentary films », fonds NARA versés sur Commons…) ; **Internet Archive** (`"ia:<notice>"`) dans les
+  collections libres seulement (Prelinger, Universal Newsreels, FedFlix…) ou avec une licence CC libre écrite dans la
+  notice ; **Library of Congress** (`"loc:<notice>"`, « no known restrictions ») ; **Europeana** (`"europeana:<notice>"`,
+  réutilisation libre, clé gratuite `EUROPEANA_API_KEY`). C'est là que sont les actualités et films d'information
+  sur l'Afrique du XXe siècle (indépendances, visites officielles, Congo 1960). Jamais YouTube, British Pathé,
+  Reuters, INA, ECPAD, Gaumont Pathé ni une télévision : licence payante. Toujours de la **matière brute montée avec
+  notre récit** : un film remis en ligne tel quel est du « contenu réutilisé » que YouTube refuse de monétiser.
 - Chercher : `uv run python -m auracontent.channels.frontieres.sources "Dahomey" --films` (✅ = libre, réel et net ;
   ⛔ = refusé, avec la raison). `fetch` vérifie à nouveau la licence (domaine public, CC0, CC BY, CC BY-SA), refuse
   toute vidéo **générée, recolorisée ou « améliorée » par IA** et toute source de moins de 360 lignes.
@@ -783,6 +788,13 @@ indépendance), et pour **tous les Shorts natifs depuis le 23/12/2026** (look im
   - **Jamais une voix recréée, clonée ou « restaurée » par IA** : on ne fait pas parler une personne réelle.
   - De 2 à 15 s par extrait (45 s en format long), au plus 35 % de la voix d'un Short (25 % en long), jamais la 1re
     phrase : l'accroche reste au narrateur (`lint` : `[parole]`). Les crédits vont seuls dans la description.
+
+**L'interprète** (23/12/2026). Quand la personnalité ne parle pas français, on entend sa vraie voix seule une
+seconde, puis elle baisse et un interprète dit la traduction en français, comme dans les documentaires de
+télévision ; les sous-titres en français restent. L'interprète est une voix de synthèse Gemini (`Charon` ; `"interprete":
+"Kore"` dans `"paroles"` pour une voix de femme), jamais celle du narrateur, signalée dans la description
+(« Traduction dite par une voix de synthèse »). Automatique dès que la phrase `parole` a une `traduction` ;
+`"doublage": false` pour garder la voix seule. Si Gemini ne répond pas, la vraie voix reste, sous-titrée.
 
 **Trouver une voix, tout automatique** (22/12/2026). Une actualité filmée parle souvent *de* la personne sans qu'on
 l'entende (Ghana 1957 : seul le commentateur américain). On n'écrit donc jamais une phrase `parole` sans avoir écouté :

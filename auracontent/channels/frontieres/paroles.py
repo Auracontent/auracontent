@@ -251,7 +251,8 @@ def fetch(episode: Path, plan: dict, credits: dict) -> list[str]:
             if not (src and _cut(src, a, b, seg)):
                 problems.append(f"parole {key} : extrait {a:.1f}-{b:.1f} s impossible à lire")
             time.sleep(PAUSE)
-        credits[f"parole:{key}"] = {**cred, "qui": e.get("qui"), "quand": e.get("quand"), "ou": e.get("ou")}
+        credits[f"parole:{key}"] = {**cred, "qui": e.get("qui"), "quand": e.get("quand"), "ou": e.get("ou"),
+                                    "doublage": any(wants_dub(x) for x in lns if x["parole"] == key)}
         if not licensed(e):                            # la réserve de voix de la chaîne grandit à chaque épisode
             try:
                 carnet_note(_source_of(e), episode.parent, qui=e.get("qui"), titre=e.get("titre"), quand=e.get("quand"),
@@ -266,6 +267,68 @@ def fetch(episode: Path, plan: dict, credits: dict) -> list[str]:
     if n:
         print(f"   paroles d'archives : {n} extrait(s)")
     return problems
+
+
+# ---------- l'interprète : la traduction dite en français par-dessus la vraie voix ----------
+# 23/12/2026 : comme dans les documentaires de télévision, quand la personnalité ne parle pas français, on entend sa
+# voix seule une seconde, puis elle baisse et un interprète dit la traduction en français ; les sous-titres restent.
+# L'interprète est une voix de synthèse (Gemini), différente du narrateur, signalée dans la description.
+# Par phrase : "doublage": false pour garder la voix seule ; "interprete": "Kore" (voix de femme) dans "paroles".
+INTERPRETE_VOICE = "Charon"
+INTERPRETE_STYLE = ("You are a French simultaneous interpreter in a historical documentary. Speak the translation "
+                    "in a calm, neutral, clear voice, slightly behind the original speaker, without acting or emotion "
+                    "of your own, at a steady pace.")
+DUB_LEAD = 1.0          # secondes de vraie voix seule avant l'interprète
+DUB_UNDER = 0.22        # niveau de la vraie voix sous l'interprète (~ -13 dB)
+
+
+def wants_dub(ln: dict) -> bool:
+    return bool(ln.get("traduction")) and ln.get("doublage", True) is not False
+
+
+def dub_path(episode: Path, ln: dict) -> Path:
+    p = segment_path(episode, ln)
+    return p.with_name(p.stem + "_fr.wav")
+
+
+def interpret(episode: Path, ln: dict, read) -> np.ndarray | None:
+    """La traduction dite par l'interprète (gardée dans paroles/<…>_fr.wav : relue seulement si le texte change)."""
+    if not wants_dub(ln):
+        return None
+    path = dub_path(episode, ln)
+    sig = path.with_suffix(".txt")
+    voice_name = (meta_for(json.loads((episode / "plan.json").read_text(encoding="utf-8")), ln["parole"])
+                  .get("interprete") or INTERPRETE_VOICE)
+    want = f"{voice_name}\n{ln['traduction']}"
+    if not (path.exists() and sig.exists() and sig.read_text(encoding="utf-8") == want):
+        from auracontent.services.audios.audio import AudioEngine
+        from .voice import GEMINI_MODELS
+        eng = AudioEngine({"engines": ["gemini"], "gemini_models": list(GEMINI_MODELS),
+                           "gemini": {"interprete": {"voice": voice_name, "style": INTERPRETE_STYLE}}},
+                          output_dir=str(path.parent))
+        if "gemini" not in eng.engines:
+            raise RuntimeError("GEMINI_API_KEY absent : pas d'interprète")
+        eng._gemini(ln["traduction"], "interprete", path)
+        sig.write_text(want, encoding="utf-8")
+    return read(path)
+
+
+def mix_dub(orig: np.ndarray, fr: np.ndarray) -> np.ndarray:
+    """Vraie voix seule DUB_LEAD s, puis baissée à DUB_UNDER sous l'interprète, remontée après lui."""
+    lead = int(DUB_LEAD * SR)
+    n = max(len(orig), lead + len(fr) + int(0.35 * SR))
+    out = np.zeros(n, np.float32)
+    g = np.ones(n, np.float32)
+    ramp = int(0.25 * SR)
+    a, b = max(0, lead - ramp), lead + len(fr)
+    g[a:lead] = np.linspace(1, DUB_UNDER, lead - a)
+    g[lead:b] = DUB_UNDER
+    g[b:b + ramp] = np.linspace(DUB_UNDER, 1, len(g[b:b + ramp]))
+    out[:len(orig)] = orig
+    out *= g
+    out[lead:lead + len(fr)] += fr
+    peak = float(np.abs(out).max()) or 1.0
+    return out * min(1.0, 0.89 / peak)
 
 
 # ---------- dans la voix ----------
@@ -316,7 +379,9 @@ def credits_text(credits: dict) -> str:
             where = ", ".join(x for x in (c.get("ou"), c.get("quand")) if x)
             src = "Wikimedia Commons" if str(c.get("title", "")).startswith("File:") else (c.get("author") or "")
             parts.append(f"{c.get('qui') or '?'}{', ' + where if where else ''} ({', '.join(x for x in (src, c.get('license')) if x)})")
-    return ("Paroles d'archives : " + " ; ".join(parts) + ".") if parts else ""
+    dub = any(c.get("doublage") for k, c in credits.items() if k.startswith("parole:"))
+    return (("Paroles d'archives : " + " ; ".join(parts) + ".")
+            + (" Traduction dite par une voix de synthèse." if dub else "")) if parts else ""
 
 
 def dump(plan: dict) -> str:

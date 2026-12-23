@@ -239,6 +239,7 @@ jobs:
       SHORTS_SEULS: ${{ inputs.frontieres_format == 'shorts' && 'true' || 'false' }}
       AUTO: ${{ inputs.frontieres_auto && 'true' || 'false' }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_FRONTIERES || secrets.GEMINI_API_KEY }}   # quota à part si GEMINI_API_KEY_FRONTIERES existe (épisode long et Shorts natifs : la même clé)
+      EUROPEANA_API_KEY: ${{ secrets.EUROPEANA_API_KEY }}   # films libres d'Europeana (facultatif, clé gratuite)
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       WIKIMEDIA_CONTACT: ${{ secrets.WIKIMEDIA_CONTACT }}
       FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}   # vrais sons libres (CC0 / CC BY) : sons.py
