@@ -31,6 +31,11 @@ Ce qui est refusé (règles d'or de la chaîne) :
     jamais la voix d'une personne réelle. Sans enregistrement libre, ses mots passent en carton `citation`.
 
     "<clé3>": {"loc": "<identifiant Library of Congress>", "qui": …}   son ou film « no known restrictions »
+    "<clé4>": {"nara": "<naId>", "qui": …}   Archives nationales américaines, « Unrestricted » (discours, visites, VOA)
+Témoignages (23/12/2026) : pas seulement les dirigeants. Un témoin, un historien, un chef traditionnel, un griot
+enregistré sous licence libre a sa place : "qualite": "témoin" (ou "historien", "chef traditionnel", "griot"),
+"langue", et "qui" / "titre" tels qu'affichés (« UN HABITANT D'ACCRA » / « TÉMOIN DE L'INDÉPENDANCE, 1957 »).
+Le carnet les garde avec leur qualité : `paroles carnet --qualite témoin --sujet Ghana`.
 
 Trouver une voix, tout automatique (22/12/2026) :
   1. carnet     uv run python -m auracontent.channels.frontieres.paroles carnet
@@ -108,7 +113,24 @@ def carnet_save(entries: list[dict], root: Path | None = None) -> None:
 
 
 def _source_of(e: dict) -> str:
-    return e.get("file") or (f"loc:{e['loc']}" if e.get("loc") else "") or e.get("fichier", "")
+    return (e.get("file") or (f"loc:{e['loc']}" if e.get("loc") else "") or (f"nara:{e['nara']}" if e.get("nara") else "")
+            or e.get("fichier", ""))
+
+
+def nara_media(ident: str) -> dict:
+    """Son (sinon film) des Archives nationales américaines, seulement « Unrestricted » (sources_plus.py)."""
+    from . import sources_plus
+    last = None
+    for kind in ("audio", "video"):
+        try:
+            m = sources_plus.nara_info(str(ident), kind)
+        except sources_plus.NotFree as e:
+            last = e; continue
+        hit = VOICE_AI.search(m.get("text", ""))
+        if hit:
+            raise NotUsable(f"NARA {ident} : voix recréée par IA (« {hit.group(0)} »)")
+        return m
+    raise NotUsable(str(last) if last else f"NARA {ident} : ni son ni film")
 
 
 def carnet_note(source: str, root: Path | None = None, **fields) -> dict:
@@ -211,9 +233,9 @@ def fetch(episode: Path, plan: dict, credits: dict) -> list[str]:
               for k, e in entries.items() if not licensed(e) and e.get("file")}
     loc = {}
     for k, e in entries.items():
-        if not licensed(e) and not e.get("file") and e.get("loc"):
+        if not licensed(e) and not e.get("file") and (e.get("loc") or e.get("nara")):
             try:
-                loc[k] = loc_media(e["loc"])
+                loc[k] = loc_media(e["loc"]) if e.get("loc") else nara_media(e["nara"])
             except (requests.RequestException, NotUsable) as ex:
                 problems.append(f"parole {k} : {ex}")
     meta = {}
@@ -234,8 +256,8 @@ def fetch(episode: Path, plan: dict, credits: dict) -> list[str]:
             cred = {"title": titles[key], **{k: m.get(k) for k in ("author", "license", "page")}}
         elif key in loc:
             m = loc[key]; why = []; src = m["url"]
-            cred = {"title": f"loc:{e['loc']}", **{k: m.get(k) for k in ("author", "license", "page")}}
-        elif e.get("loc"):
+            cred = {"title": _source_of(e), **{k: m.get(k) for k in ("author", "license", "page")}}
+        elif e.get("loc") or e.get("nara"):
             continue                                   # refusé plus haut (droits, fichier)
         else:
             problems.append(f"parole {key} : ni « file » (Commons) ni « fichier » (sous licence)")
@@ -257,6 +279,7 @@ def fetch(episode: Path, plan: dict, credits: dict) -> list[str]:
             try:
                 carnet_note(_source_of(e), episode.parent, qui=e.get("qui"), titre=e.get("titre"), quand=e.get("quand"),
                             ou=e.get("ou"), licence=cred.get("license"), page=cred.get("page"),
+                            qualite=e.get("qualite") or "personnalité", langue=e.get("langue"),
                             passages=[{k: ln.get(k) for k in ("start", "end", "text", "traduction") if ln.get(k)}
                                       for ln in lns if ln["parole"] == key],
                             utilise_par=[episode.name],
@@ -441,6 +464,8 @@ def media_url(source: str) -> str:
         return m["url"]
     if source.startswith("loc:"):
         return loc_media(source[4:])["url"]
+    if source.startswith("nara:"):
+        return nara_media(source[5:])["url"]
     return source
 
 
@@ -565,6 +590,8 @@ def main(argv=None) -> int:
     e.add_argument("--duree", type=float, default=600.0)
     e.add_argument("--moteur", choices=("auto", "gemini", "whisper"), default="auto")
     c = sub.add_parser("carnet"); c.add_argument("--qui", default="")
+    c.add_argument("--qualite", default="", help="personnalité, témoin, historien, chef traditionnel, griot…")
+    c.add_argument("--sujet", default="", help="mot cherché dans qui, quand, où, la note et les passages")
     sub.add_parser("conseil")
     a = ap.parse_args(argv)
     if a.cmd == "ecouter":
@@ -576,11 +603,14 @@ def main(argv=None) -> int:
             print(f"   ⛔ transcription indisponible ({ex}) : dépendances IA du workflow absentes"); return 1
         return 0
     if a.cmd == "carnet":
-        entries = [x for x in carnet_load() if a.qui.lower() in str(x.get("qui", "")).lower()]
+        entries = [x for x in carnet_load() if a.qui.lower() in str(x.get("qui", "")).lower()
+                   and a.qualite.lower() in str(x.get("qualite", "personnalité")).lower()
+                   and a.sujet.lower() in json.dumps(x, ensure_ascii=False).lower()]
         for x in entries:
             used = ", ".join(x.get("utilise_par") or []) or "jamais utilisée"
             heard = "écoutée" if x.get("ecoute") else "pas encore écoutée"
-            print(f"🎙️ {x.get('qui') or '?'} — {x.get('quand') or ''} {x.get('ou') or ''}\n     {x['source']}  "
+            print(f"🎙️ {x.get('qui') or '?'} ({x.get('qualite') or 'personnalité'}, {x.get('langue') or 'langue ?'}) — "
+                  f"{x.get('quand') or ''} {x.get('ou') or ''}\n     {x['source']}  "
                   f"({x.get('licence') or 'licence à vérifier'} ; {heard} ; {used})")
             for ps in x.get("passages") or []:
                 print(f"       {ps.get('start')} → {ps.get('end')} : {ps.get('traduction') or ps.get('text')}")

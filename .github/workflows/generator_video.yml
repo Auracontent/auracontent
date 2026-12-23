@@ -246,6 +246,9 @@ jobs:
       # sinon GEMINI_API_KEY_FRONTIERES (Shorts et long), sinon la clé commune
       GEMINI_API_KEY: ${{ (((inputs.frontieres_short_auto || ((github.event.inputs.channel || github.event.client_payload.channel || 'all') == 'all' && (inputs.bonhomme_episode == '' || inputs.bonhomme_episode == null))) && 'short' || inputs.frontieres_auto && 'long' || (inputs.frontieres_format == 'shorts' && 'long') || inputs.frontieres_format || 'short') == 'long' && secrets.GEMINI_API_KEY_FRONTIERES_LONGS) || secrets.GEMINI_API_KEY_FRONTIERES || secrets.GEMINI_API_KEY }}
       EUROPEANA_API_KEY: ${{ secrets.EUROPEANA_API_KEY }}   # films libres d'Europeana (facultatif, clé gratuite)
+      SMITHSONIAN_API_KEY: ${{ secrets.SMITHSONIAN_API_KEY }}   # Smithsonian Open Access (CC0), clé api.data.gov gratuite ; sans clé : DEMO_KEY
+      FLICKR_API_KEY: ${{ secrets.FLICKR_API_KEY }}   # Flickr Commons (Africa Through a Lens…), clé gratuite
+      NARA_API_KEY: ${{ secrets.NARA_API_KEY }}   # Archives nationales américaines (films USIA, Maison-Blanche, sons), clé gratuite
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       WIKIMEDIA_CONTACT: ${{ secrets.WIKIMEDIA_CONTACT }}
       FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}   # vrais sons libres (CC0 / CC BY) : sons.py
