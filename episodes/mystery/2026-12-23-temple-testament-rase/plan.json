@@ -1,0 +1,461 @@
+{
+ "slug": "temple-testament-rase",
+ "title": "Napoléon a fait raser la tour où Louis XVI a écrit son testament",
+ "caption": "Il y a 234 ans, le 25 décembre 1792, Louis XVI écrit son testament dans la tour du Temple, à Paris. Vingt ans plus tard, Napoléon la fait raser. Tu connaissais cette histoire ? #histoire #louisxvi #roisici",
+ "anniversaire": "12-25",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Tour_du_Temple",
+  "https://fr.wikipedia.org/wiki/Testament_de_Louis_XVI",
+  "https://www.pariszigzag.fr/insolite/histoire-insolite-paris/tour-du-temple/",
+  "https://www.napoleon.org/histoire-des-2-empires/articles/napoleon-et-le-chateau-de-vincennes"
+ ],
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/smgotFzYxZE",
+   "vues": 1600000,
+   "reprend": "nom connu de tous (Napoléon) + chiffre/fait-choc dans la phrase 0, un seul bloc de texte fort sur l'image, format plus court (~35 s au lieu de 60 s)"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/FefwaijUFtM",
+   "vues": 842000,
+   "reprend": "archive d'époque en 1re image, accroche en 2 blocs blanc puis rouge, question ouverte (« pourquoi la France… ») posée dès le départ"
+  }
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, grave and measured, a winter-night register. Slow down on the testament and the scaffold, a long silence before 'En 1808', dry understatement on the demolition, quiet closing line.",
+  "tempo": 0.98,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Napoléon fait raser la tour où Louis XVI a écrit son testament.",
+   "pause": 0.5
+  },
+  {
+   "text": "Que craignait l'Empereur d'une tour de pierre ?",
+   "pause": 0.4
+  },
+  {
+   "text": "Le 25 décembre 1792, Louis XVI y écrit ses volontés.",
+   "pause": 0.35,
+   "say": "Le vingt-cinq décembre mille sept cent quatre-vingt-douze, Louis seize y écrit ses volontés."
+  },
+  {
+   "text": "Son procès a commencé quinze jours plus tôt.",
+   "pause": 0.35
+  },
+  {
+   "text": "Il pardonne à ses ennemis « de tout son cœur ».",
+   "pause": 0.4
+  },
+  {
+   "text": "Le 21 janvier 1793, il part pour l'échafaud.",
+   "pause": 0.5,
+   "say": "Le vingt et un janvier mille sept cent quatre-vingt-treize, il part pour l'échafaud."
+  },
+  {
+   "text": "Son fils y meurt en 1795, à dix ans.",
+   "pause": 0.4,
+   "say": "Son fils y meurt en mille sept cent quatre-vingt-quinze, à dix ans."
+  },
+  {
+   "text": "La tour devient un lieu de pèlerinage royaliste.",
+   "pause": 0.8,
+   "direction": "Low and slow, a held silence after, setting up the reversal."
+  },
+  {
+   "text": "En 1808, Napoléon ordonne sa démolition.",
+   "pause": 0.5,
+   "say": "En mille huit cent huit, Napoléon ordonne sa démolition."
+  },
+  {
+   "text": "Deux ans de chantier pour l'effacer.",
+   "pause": 0.4
+  },
+  {
+   "text": "Ses portes dorment aujourd'hui au château de Vincennes.",
+   "pause": 0.6
+  },
+  {
+   "text": "Napoléon a pu raser la tour. Pas le testament.",
+   "pause": 0.35,
+   "direction": "Calm, final, almost a whisper on 'Pas le testament'."
+  }
+ ],
+ "keywords": [
+  "napoléon",
+  "louis",
+  "xvi",
+  "testament",
+  "tour",
+  "empereur",
+  "pardonne",
+  "échafaud",
+  "pèlerinage",
+  "royaliste",
+  "démolition",
+  "vincennes"
+ ],
+ "hook": [
+  "NAPOLÉON A RASÉ",
+  "LA TOUR DE LOUIS XVI",
+  "POURQUOI ?"
+ ],
+ "header": "LES ROIS ONT DORMI ICI · 1792",
+ "end_title": "LA TOUR DU TEMPLE",
+ "images": {
+  "will": "File:Louis XVI, roi de France, au Temple, écrivant son testament, Henri-Pierre Danloux, 1795.png",
+  "napo": "File:Francois Gerard - Napoleon Ier en costume du Sacre.jpg",
+  "tower": "File:Tour du Temple circa 1795 Ecole Francaise 18th century.jpg",
+  "garneray": "File:Louis XVI at the Tour du Temple Jean Francois Garneray 1755 1837.jpg",
+  "testdoc": "File:Révolution française. Testament de Louis XVI, lettre du 25 décembre 1792. G.28659.jpg",
+  "exec": "File:Exécution de Louis XVI, 21 janvier 1793, ND1966(2).jpg",
+  "prison": "File:Prison du Temple, G.39939.jpg",
+  "hoff": "File:Hoffbauer-Bourla-TourduTemple1793.jpg",
+  "vinc": "File:Tour du Temple (reconstitution 1889).JPEG"
+ },
+ "grade": "clair",
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "will",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.45
+    ],
+    [
+     1,
+     0.5,
+     0.3,
+     0.4
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "napo",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.2,
+     0.36
+    ],
+    [
+     1,
+     0.5,
+     0.19,
+     0.3
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "tower",
+   "keys": [
+    [
+     0,
+     0.66,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.66,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "garneray",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.55,
+     0.55,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "testdoc",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.37,
+     0.4
+    ],
+    [
+     1,
+     0.5,
+     0.37,
+     0.32
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "exec",
+   "keys": [
+    [
+     0,
+     0.6,
+     0.45,
+     0.9
+    ],
+    [
+     1,
+     0.6,
+     0.45,
+     0.85
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "prison",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "tower",
+   "keys": [
+    [
+     0,
+     0.72,
+     0.32,
+     0.6
+    ],
+    [
+     1,
+     0.72,
+     0.36,
+     0.55
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "napo",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.42,
+     0.85
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "hoff",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.55
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L10",
+   "to": "L11",
+   "image": "vinc",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L11",
+   "to": "fin",
+   "image": "will",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.45
+    ],
+    [
+     1,
+     0.5,
+     0.3,
+     0.4
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  }
+ ],
+ "stamps": [
+  {
+   "text": "RASÉE",
+   "at": "w:démolition@L8",
+   "until": "L9",
+   "size": 130,
+   "y": 1100
+  }
+ ],
+ "labels": [
+  {
+   "text": "25 DÉC. 1792 · TOUR DU TEMPLE",
+   "from": "L2+0.2",
+   "to": "L3-0.1"
+  },
+  {
+   "text": "LOUIS XVI · 21 JANVIER 1793",
+   "from": "L5+0.2",
+   "to": "L6-0.1"
+  },
+  {
+   "text": "1808 · ORDRE DE L'EMPEREUR",
+   "from": "L8+0.2",
+   "to": "L9-0.1"
+  },
+  {
+   "text": "RECONSTITUTION · EXPO 1889",
+   "from": "L10+0.2",
+   "to": "L11-0.1"
+  }
+ ],
+ "flash": [
+  "L8"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L8",
+    "Dm",
+    4.5
+   ],
+   [
+    "L8",
+    "fin",
+    "Am",
+    3.8
+   ]
+  ],
+  "pulse": [
+   [
+    "L2",
+    "L8",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L5",
+    "L8"
+   ]
+  ],
+  "drone": [
+   [
+    "L8",
+    "L10"
+   ]
+  ],
+  "hits": [
+   [
+    "L8-0.03",
+    0.9
+   ]
+  ]
+ }
+}
