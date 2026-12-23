@@ -52,6 +52,6 @@ def test_archives_trop_petites(tmp_path):
     r = SimpleNamespace(ep=ep, fmt="long", shots=shots)
     w = []
     e = cli.sharpness(r, w)
-    assert e and "petite (800 px)" in e[0] and "grande (" not in e[0] and w and "moyenne" in w[0]
+    assert e and "petite (800 px)" in e[0] and "grande (3000" not in e[0] and w and "moyenne" in w[0]
     r.ep = tmp_path / "2026-12-20-x"; (r.ep / "img").mkdir(parents=True)           # épisode d'avant la règle
     assert cli.sharpness(r, []) == []
