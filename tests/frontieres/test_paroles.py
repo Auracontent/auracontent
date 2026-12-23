@@ -266,7 +266,7 @@ def test_interprete_lu_une_fois(tmp_path, monkeypatch):
 
 
 def test_charte_miniature_longue_et_filigrane(tmp_path):
-    """Charte du 23/12/2026 : miniature longue avec la bande rouge et l'or ; disque AF sur les Shorts, rien sur le long."""
+    """Charte du 23/12/2026 : miniature longue avec la bande rouge et l'or ; disque AF sur les Shorts, le nom sur le long."""
     from PIL import Image
     from auracontent.channels.frontieres import charte
     from auracontent.channels.frontieres.frames import Renderer
@@ -277,7 +277,7 @@ def test_charte_miniature_longue_et_filigrane(tmp_path):
     ep = _episode(tmp_path / "l", format="long", miniature=["GENÈVE 1936", "SIFFLÉ DEVANT LE MONDE"])
     voice.build(ep)
     r = Renderer(ep, timeline.load(ep))
-    assert r.wm is None
+    assert r.wm is not None and r.wm[0].shape[1] == 250          # long : le nom de la chaîne, 250 px
     a = np.asarray(Image.open(r.cover(ep / "out" / "cover.jpg")).convert("RGB")).astype(int)
     assert a.shape == (1080, 1920, 3)
     near = lambda c: (np.abs(a - np.array(c)).sum(-1) < 60).mean()     # noqa: E731
