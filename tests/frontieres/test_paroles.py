@@ -225,8 +225,15 @@ def test_rattrapage_des_miniatures(tmp_path, monkeypatch):
     monkeypatch.setattr(huggingface_hub, "HfApi", Api)
     monkeypatch.setattr(hs, "_upload_with_retry", lambda api, c, p, r, m: (up.append(p), have.add(p)))
     assert cli.rattraper_miniatures(tmp_path / "frontieres") == 1
-    assert up == ["frontieres-shorts/20261222_x.jpg"] and fetched == [["a"]]      # rien d'autre que l'ouverture
-    assert cli.rattraper_miniatures(tmp_path / "frontieres") == 0                 # marqueur : le .jpg existe
+    assert up == ["frontieres-shorts/20261222_x.jpg", "frontieres-shorts/20261222_x.charte"] and fetched == [["a"]]
+    assert cli.rattraper_miniatures(tmp_path / "frontieres") == 0                 # marqueurs : .jpg et .charte
+    # miniature d'avant la charte (déjà posée sur YouTube) : refaite une fois, et son .miniature retiré
+    have.discard("frontieres-shorts/20261222_x.charte"); have.add("frontieres-shorts/20261222_x.miniature")
+    deleted = []
+    Api.delete_file = lambda self, path, **k: (deleted.append(path), have.discard(path))
+    assert cli.rattraper_miniatures(tmp_path / "frontieres") == 1
+    assert deleted == ["frontieres-shorts/20261222_x.miniature"]
+    assert cli.rattraper_miniatures(tmp_path / "frontieres") == 0
 
 
 def test_interprete_par_dessus_la_vraie_voix():
