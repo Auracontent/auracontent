@@ -48,7 +48,7 @@ SHORT_WORDS_LIMIT = 420           # ~2 min 50 avec Orus, carton final compris : 
 SHORT_MAX_SECONDS = 170.0         # durée réelle (voix lue + carton final), mesurée avant la planche : marge sous les 3 min
 # Format long (`"format": "long"`, 8 à 20 min) : un récit continu, sans cartons de chapitre (12/12 : « comme La
 # Folle Histoire ») ; autres bornes, pas de boucle, carte dans la 1re minute, musique aux moments forts seulement.
-LONG_WORDS_MIN, LONG_WORDS_MAX = 1100, 6000   # 8 à ~40 min : le réalisateur choisit selon la matière (section 12)
+LONG_WORDS_MIN, LONG_WORDS_MAX = 1100, 9000   # 8 à ~60 min (~150 mots/min mesurés) : le réalisateur choisit selon la matière (section 12)
 WORDS_PER_ARCHIVE = 32                         # au plus ~32 mots de voix par archive différente (Béhanzin : 28, Blood River : 29)
 # Ouverture : le 1er plan (le sujet de la phrase 0) reste à l'écran assez longtemps pour être vu, et en format long la
 # carte vient après l'accroche. Béhanzin (12/12, long) : statue 5 s, puis 15 s de cartes pendant « le roi fait mettre
@@ -344,7 +344,7 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
         n_words = sum(len(re.findall(r"[\wÀ-ÿ'’-]+", ln.get("say") or ln.get("text", ""))) for ln in lines)  # noqa: RUF001
         if n_words and not LONG_WORDS_MIN <= n_words <= LONG_WORDS_MAX:
             err("longueur", f"voix de {n_words} mots : un épisode long en fait {LONG_WORDS_MIN} à {LONG_WORDS_MAX} "
-                            "(8 à 40 min)")
+                            "(8 à 60 min)")
         if shots and n_words:                     # une vidéo longue avec peu d'images répète tout : refusée
             docs = {s.get("image") or s.get("film") for s in shots if s.get("image") or s.get("film")}
             docs |= {(s.get("top") or {}).get("image") for s in shots} - {None}

@@ -2,7 +2,9 @@
 
 Cette liste constitue le réservoir éditorial de la chaîne. Elle couvre toutes les histoires de l'Afrique, de la préhistoire à l'époque contemporaine, sans restriction géographique, chronologique ou thématique.
 
-Chaque lundi, le réalisateur prend **le premier sujet non coché** (`- [ ]`), effectue les recherches historiques, vérifie les faits et les sources, identifie les archives disponibles et évalue le potentiel narratif de l'histoire.
+Chaque lundi, le réalisateur de l'**épisode long** prend **le premier sujet non coché** (`- [ ]`), effectue les recherches historiques, vérifie les faits et les sources, identifie les archives disponibles et évalue le potentiel narratif de l'histoire.
+
+**Les Shorts quotidiens** puisent une scène dans cette liste (de préférence dans le sujet de l'épisode long de la semaine) **sans jamais cocher** : ils s'inscrivent sous la ligne (`  - short : <dossier>`). Seul l'épisode long coche une ligne, pour que les séries se suivent sans trou.
 
 **Principes de sélection :**
 - Ne pas se limiter aux vidéos ayant déjà rencontré du succès sur YouTube.
@@ -19,12 +21,11 @@ Le réalisateur reste libre de valider, reporter ou écarter un sujet en fonctio
 - **Un sujet = une histoire.** La chaîne raconte un roi, un objet, un royaume : chaque épisode part d'un personnage, d'un objet ou d'un moment précis. Une ligne large (un peuple, une période, un thème) se raconte à travers un cas concret. L'angle après le tiret long (—) en propose un ; le réalisateur peut en prendre un autre, mieux documenté ou mieux illustré.
 - **Les angles sont des pistes, pas des faits acquis** : ils se vérifient comme le reste (deux sources). Un angle faux ou mal sourcé se remplace, le sujet reste.
 - **Les lignes en retrait (↳)** signalent un recoupement avec un autre sujet ou un épisode déjà fait : chaque épisode garde un angle distinct, jamais le même récit deux fois. « Doublon » : un seul épisode pour les deux lignes, qu'on coche toutes les deux avec le même dossier.
-- **Fait** : `- [x] … → 2026-12-21-soundiata-kirina`. **Reporté** : la case reste vide, la raison en dessous (`  - reporté : …`).
+- **Fait** (épisode long) : `- [x] … → 2026-12-21-soundiata-kirina`. **Short** : la case reste vide, `  - short : <dossier>` en dessous. **Reporté** : la case reste vide, la raison en dessous (`  - reporté : …`).
 - **Sujets sensibles** (traites, génocides, crimes coloniaux, guerres récentes, apartheid) : faits établis, sources universitaires et institutionnelles, ton grave, la parole des historiens. Images de victimes seulement si elles sont une preuve historique, jamais en accroche ni en miniature. Pas de Shorts sur un génocide.
 
 **Déjà faits hors liste :**
 - [x] Blood River (1838) : les Voortrekkers face au royaume zoulou de Dingane → 2026-12-13-blood-river
-- [x] Nasser sous huit balles à Alexandrie (26 octobre 1954), sa vraie voix conservée → 2026-12-23-nasser-mansheya-1954  (jour « voix » : le premier sujet non coché, Mansa Moussa au Caire, n'a aucune voix libre et recoupe l'épisode du 22/12 ; il reste à faire)
 
 Ajoute, retire ou réordonne les lignes quand tu veux (sur GitHub : crayon ✏️ en haut à droite de ce fichier).
 
@@ -42,8 +43,10 @@ Des débuts de l'histoire mandingue à la fin de l'empire du Mali. Faits à vér
 - [x] Soumaoro Kanté, le roi forgeron du Sosso — le balafon sacré Sosso-Bala, gardé jusqu'à aujourd'hui (UNESCO) → 2026-12-14-soumaoro-kante-sosso-bala
 - [x] Soundiata Keïta : l'enfant qui ne marchait pas et la bataille de Kirina — l'épopée des griots, Balla Fasséké → 2026-12-20-soundiata-trois-morts
   ↳ recoupe la série 4 (Sundiata Keïta) : ici le récit de l'épopée, là-bas ce que l'on peut vérifier
-- [x] Kouroukan Fouga : la charte du Manden — les traditions relatives à cette charte et sa transmission orale
-- [x] Abou Bakari II et l'océan — ce que Mansa Moussa aurait raconté au Caire (récit d'al-Umari ; hypothèse à examiner) → 2026-12-22-mali-2000-navires
+- [ ] Kouroukan Fouga : la charte du Manden — les traditions relatives à cette charte et sa transmission orale
+  - short : 2026-12-21-charte-kouroukan-fouga (l'épisode long reste à faire : annoncé à la fin de Soundiata)
+- [ ] Abou Bakari II et l'océan — ce que Mansa Moussa aurait raconté au Caire (récit d'al-Umari ; hypothèse à examiner)
+  - short : 2026-12-22-mali-2000-navires
 - [ ] Mansa Moussa au Caire, 1324 : le pèlerinage qui a marqué les récits sur la richesse du Mali — l'Atlas catalan de 1375
 - [ ] Tombouctou, Djenné et les manuscrits — la mosquée Djingareyber, Sankoré, les bibliothèques sauvées en 2012-2013
   ↳ recoupe la série 6 (manuscrits) et la série 5 (Tombouctou rêvée) : ici le sauvetage de 2012-2013
@@ -132,6 +135,7 @@ Rois, reines, guerriers, explorateurs, commerçants, savants, diplomates et pers
 - [ ] Tewodros II : le souverain qui voulut unifier et moderniser l'Éthiopie — Magdala (1868) : la fin du roi et le butin britannique
   ↳ recoupe les trésors pillés (hors série)
 - [ ] Haïlé Sélassié : l'histoire de l'empereur d'Éthiopie — le discours à la Société des Nations (1936), filmé
+  - short : 2026-12-22-haile-selassie-geneve-1936
   ↳ recoupe l'Éthiopie sous occupation italienne (série 9)
 - [ ] Sundiata Keïta : entre histoire et épopée, la naissance d'une légende — ce que l'épopée raconte, ce que les sources arabes confirment
   ↳ recoupe la série 1 (Kirina)
@@ -231,6 +235,7 @@ Rois, reines, guerriers, explorateurs, commerçants, savants, diplomates et pers
 ## Série 10 : Les indépendances et les grandes figures contemporaines
 
 - [ ] Kwame Nkrumah : le rêve des États-Unis d'Afrique — la statue décapitée après le coup d'État de 1966
+  - short : 2026-12-22-ghana-nkrumah-1957
   ↳ recoupe le panafricanisme
 - [ ] Patrice Lumumba : le premier ministre congolais dont le destin bouleversa l'Afrique — la dent rendue à sa famille en 2022
 - [ ] Thomas Sankara : quatre années pour transformer le Burkina Faso — ses discours filmés
@@ -245,6 +250,7 @@ Rois, reines, guerriers, explorateurs, commerçants, savants, diplomates et pers
 - [ ] Jomo Kenyatta : de la lutte anticoloniale à la présidence du Kenya
 - [ ] Ahmed Ben Bella : les débuts de l'Algérie indépendante
 - [ ] Gamal Abdel Nasser : l'Égypte et le mouvement des non-alignés — la nationalisation du canal de Suez (1956)
+  - short : 2026-12-23-nasser-mansheya-1954
 - [ ] L'assassinat de Thomas Sankara : les faits, les enquêtes et le procès — le procès de Ouagadougou (2021-2022)
 - [ ] Le panafricanisme : comment les intellectuels et dirigeants africains ont imaginé l'unité du continent
 - [ ] L'OUA : la naissance de l'Organisation de l'unité africaine en 1963
