@@ -147,6 +147,15 @@ def stills(episode: Path) -> Path:
     out = episode / "stills.jpg"; sheet.save(out, quality=82)
     (episode / "stills_times.json").write_text(json.dumps([round(t, 2) for t in ts]))
     print(f"   planche : {out} ({len(ims)} images, temps dans stills_times.json)")
+    # l'image montre-t-elle ce que dit la voix ? (concordance.py, 23/12/2026)
+    from . import concordance
+    errs, warns = concordance.check(r, tl, lambda t: Image.fromarray(r.frame(int(t * FPS))).resize((tw * 2, th * 2)),
+                                    _date(r.ep))
+    for w in warns:
+        print(f"   ⚠️ {w}")
+    if errs:
+        raise SystemExit("La planche est faite, mais l'image ne suit pas la voix :\n" + "\n".join(f"   ❌ {e}" for e in errs)
+                         + "\nCorrige plan.json et relance stills (exception justifiée : \"lint_ok\": {\"concordance\": \"raison\"}).")
     return out
 
 
