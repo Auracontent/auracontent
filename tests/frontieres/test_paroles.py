@@ -198,3 +198,32 @@ def test_ecoute_gemini_traduit_et_dit_qui_parle(tmp_path, monkeypatch):
     assert segs == [{"t0": 467.9, "t1": 476.4, "texte": "ሕዝቦች ሁሉ", "traduction": "Tous les peuples", "langue": "amharique",
                      "qui": "Haïlé Sélassié", "par": paroles.LISTEN_MODELS[0]}]
     assert sent["json"]["contents"][0]["parts"][0]["inline_data"]["mime_type"] == "audio/ogg"
+
+
+def test_rattrapage_des_miniatures(tmp_path, monkeypatch):
+    """Épisode déposé sans miniature : seule l'image d'ouverture est retéléchargée, .jpg déposé une seule fois."""
+    import auracontent.channels.frontieres.cli as cli
+    from PIL import Image
+    (tmp_path / "frontieres" / "2026-12-22-x").mkdir(parents=True)
+    ep = _episode(tmp_path / "frontieres" / "2026-12-22-x", hook=["IL MONTE"], hook_date="1936",
+                  images={"a": "File:A.jpg", "z": "File:Z.jpg"})
+    voice.build(ep)
+    hf = "frontieres-shorts/20261222_x.mp4"
+    (ep / "publication.json").write_text(json.dumps({"hf": hf}))
+    fetched, up = [], []
+    def fake_fetch(tmp):
+        p = json.loads((tmp / "plan.json").read_text()); fetched.append(sorted(p["images"]))
+        (tmp / "img").mkdir(exist_ok=True)
+        for k in p["images"]:
+            Image.new("RGB", (800, 1000), (90, 90, 90)).save(tmp / "img" / f"{k}.jpg")
+    have = {hf}
+    class Api:
+        def __init__(self, **k): pass
+        def list_repo_files(self, **k): return set(have)
+    import huggingface_hub, auracontent.services.publishing.hf_storage as hs
+    monkeypatch.setattr(cli.commons, "fetch", fake_fetch)
+    monkeypatch.setattr(huggingface_hub, "HfApi", Api)
+    monkeypatch.setattr(hs, "_upload_with_retry", lambda api, c, p, r, m: (up.append(p), have.add(p)))
+    assert cli.rattraper_miniatures(tmp_path / "frontieres") == 1
+    assert up == ["frontieres-shorts/20261222_x.jpg"] and fetched == [["a"]]      # rien d'autre que l'ouverture
+    assert cli.rattraper_miniatures(tmp_path / "frontieres") == 0                 # marqueur : le .jpg existe

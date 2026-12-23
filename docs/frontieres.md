@@ -549,6 +549,8 @@ Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits i
   le cadrage) la met en fond de la miniature. Il faut l'accès YouTube
   de la chaîne une fois (secrets `YT_CLIENT_ID_FRONTIERES`, `YT_CLIENT_SECRET_FRONTIERES`, `YT_REFRESH_TOKEN_FRONTIERES`,
   `scripts/youtube_token.py`) et une chaîne validée par téléphone ; sans eux, la vidéo part sans miniature.
+  Les épisodes déposés sans miniature (avant le 23/12/2026, ou ratée à l'upload) sont rattrapés seuls par
+  `publisher.yml` (`cli episodes/frontieres miniatures` : l'image d'ouverture seule est retéléchargée, une fois).
 - **Facebook** (23/12/2026, page facebook.com/avantlesfrontieres) : publiée en direct par l'API Graph
   (`auracontent/services/publishing/facebook.py`, section `publish.facebook` des deux YAML), sans Zernio. Short = Reel
   (jusqu'à 90 s ; au-delà, vidéo de page), épisode long = vidéo de page ; la légende finit par le lien de la chaîne
