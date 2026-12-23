@@ -62,6 +62,7 @@ jobs:
       # d'ouverture est retéléchargée et la miniature déposée sur Hugging Face, une seule fois par épisode.
       - name: 🖼️ Rattraper les miniatures (Avant les Frontières)
         continue-on-error: true
+        timeout-minutes: 14   # jamais plus : la pose des miniatures sur YouTube vient après, dans les 40 min du job
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: uv run --group media python -m auracontent.channels.frontieres.cli episodes/frontieres miniatures   # numpy, OpenCV

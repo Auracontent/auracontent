@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 import os
 import re
 import subprocess
@@ -340,7 +341,7 @@ def withdraw(episode: Path, garder_voix: bool = False) -> None:
 CHARTE_DEPUIS = "20261224"   # vidéos déposées à partir de ce jour : miniature déjà à la charte AF
 
 
-def rattraper_miniatures(root: Path, max_n: int = 12) -> int:
+def rattraper_miniatures(root: Path, max_n: int = 6, budget_s: float = 600.0) -> int:
     """Miniatures des épisodes déjà déposés sans miniature (avant le 23/12/2026, ou miniature ratée à l'upload) :
     seule l'image d'ouverture est retéléchargée (dans un dossier temporaire, rien n'est versionné), la miniature est
     rendue comme à l'upload et déposée à côté de la vidéo sur Hugging Face ; publisher.yml la pose ensuite sur
@@ -355,7 +356,12 @@ def rattraper_miniatures(root: Path, max_n: int = 12) -> int:
     api = HfApi(token=__import__("os").getenv("HF_TOKEN"))
     files: dict[str, set] = {}
     done = 0
+    t_start = time.monotonic()
     for pubf in sorted(root.glob("**/publication.json"), reverse=True):
+        # 23/12/2026 : le rattrapage avait pris les 40 min du publisher (archives retéléchargées une à une) et la pose
+        # des miniatures sur YouTube n'avait pas tourné ; au plus `budget_s` secondes par passage, la suite demain
+        if time.monotonic() - t_start > budget_s:
+            print(f"   ⏸️ temps du rattrapage écoulé ({budget_s / 60:.0f} min) : la suite au prochain passage"); break
         ep = pubf.parent
         try:
             pub = json.loads(pubf.read_text(encoding="utf-8")); plan = json.loads((ep / "plan.json").read_text(encoding="utf-8"))
