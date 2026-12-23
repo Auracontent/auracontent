@@ -46,7 +46,7 @@ publish:
   hf_repo: "soradata/AIShortvideos"   # même dataset que les autres chaînes
   hf_folder: "frontieres"
   zernio_key_env: "ZERNIO_API_KEY_FRONTIERES"
-  # épisode long 16:9 de 8 à ~40 min : YouTube seulement (TikTok quand la chaîne fera aussi des Shorts)
+  # épisode long 16:9 de 8 à ~60 min : YouTube seulement (TikTok quand la chaîne fera aussi des Shorts)
   platforms:
     - {platform: youtube, account_env: YOUTUBE_ACCOUNT_ID_FRONTIERES}
   youtube:                     # champs YouTube envoyés à Zernio (platformSpecificData)

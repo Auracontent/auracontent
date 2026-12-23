@@ -70,7 +70,7 @@ def test_voix_incomplete_n_est_pas_une_panne(tmp_path, monkeypatch):
     assert json.loads((tmp_path / "voice/incomplet.json").read_text()) == {"blocs_lus": 2, "blocs": 6}
 
 
-@pytest.mark.parametrize("words, archives, ok", [(1500, 54, True), (6000, 190, True), (6000, 80, False), (6500, 250, False)])
+@pytest.mark.parametrize("words, archives, ok", [(1500, 54, True), (6000, 190, True), (6000, 80, False), (9000, 285, True), (9500, 300, False)])
 def test_duree_meritee_par_la_matiere(words, archives, ok):
     lines = [{"text": " ".join(["mot"] * 99) + " fin."} for _ in range(words // 100)]
     shots = [{"type": "image", "image": f"a{i}", "keys": [[0, .5, .5, .6]], "t0": i, "t1": i + 1} for i in range(archives)]

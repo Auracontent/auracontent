@@ -137,7 +137,9 @@ de la niche ce mois-ci, et fais de même avec ce que tu trouves.
 **Dans cet ordre :**
 1. **Un sujet imposé** au lancement (`topic`) passe avant tout.
 2. Sinon, **le premier sujet non coché de `episodes/frontieres/sujets.md`** (la liste du créateur ; les séries s'y
-   suivent dans l'ordre). Après le commit de l'épisode, coche la ligne et note le dossier :
+   suivent dans l'ordre). **La liste est celle des épisodes longs** (23/12/2026) : seul l'épisode long du lundi la coche ;
+   un Short y puise une scène sans jamais cocher (section 14, « Le sujet du Short »), sinon les Shorts quotidiens
+   videraient la série et l'épisode annoncé à la fin du précédent (`serie.suivant`) serait sauté. Après le commit de l'épisode, coche la ligne et note le dossier :
    `- [x] Soundiata Keïta … → 2026-12-21-soundiata-kirina`. Si le sujet est impossible (pas assez d'archives,
    faits invérifiables), écris pourquoi sous la ligne (`  - reporté : …`) et prends le suivant. Lis aussi l'angle
    après le tiret long et les lignes ↳ en dessous (recoupement, doublon : coche alors les deux lignes avec le même
@@ -576,7 +578,7 @@ Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits i
   4. Dans l'explorateur, avec le jeton prolongé : `GET me/accounts` → l'`access_token` de la page (il n'expire pas) et
      son `id`. Les deux vont dans les secrets GitHub, jamais ailleurs.
 
-## 12. Le format long (8 à ~40 min, 16:9) : un récit continu
+## 12. Le format long (8 à ~60 min, 16:9) : un récit continu
 
 Lancé avec `frontieres_format: long` : dossier `episodes/frontieres/longs/<date>-<slug>/`, `"format": "long"` dans
 `plan.json`. La référence, ce sont les grandes chaînes d'histoire racontée de YouTube (millions d'abonnés) : **une
@@ -584,13 +586,14 @@ seule histoire racontée d'un bout à l'autre, comme un film**, sans sommaire, s
 « dans cette vidéo nous allons voir ». Même méthode que le Short pour le reste (faits sourcés, archives libres,
 planche contrôlée, ton de la section 2).
 
-**La durée, c'est toi qui la choisis, selon la matière** (1 100 à 6 000 mots, soit ~6 à ~40 min ; `lint` refuse
-hors de ces bornes). Un sujet riche (sources nombreuses, beaucoup d'archives, des films d'époque, plusieurs
-personnages et retournements) peut dépasser 30 minutes ; un sujet ancien, avec peu d'images, reste court
+**La durée, c'est toi qui la choisis, selon la matière** (1 100 à 9 000 mots, soit ~6 à ~60 min, la voix lit ~150 mots par
+minute ; `lint` refuse hors de ces bornes ; 23/12/2026 : plafond porté de 40 à 60 min par le créateur). Un sujet riche (sources nombreuses, beaucoup d'archives, des films d'époque, plusieurs
+personnages et retournements) peut aller jusqu'à 60 minutes ; au-delà de ~6 000 mots, la voix met plus de jours à être lue
+(quota Gemini) : écris l'épisode tôt le lundi ; un sujet ancien, avec peu d'images, reste court
 (6 à 10 minutes) : **la qualité passe avant la durée**, une vidéo courte et dense vaut mieux qu'une longue qui
 tourne en rond. Jamais de remplissage : une longue vidéo qui répète les mêmes images décroche le public.
-`lint` vérifie la densité (`[densite]`) : au moins une archive différente pour ~32 mots de voix (6 000 mots demandent
-~190 archives). Avant d'écrire long, cherche d'abord les archives ; écris ensuite à leur mesure.
+`lint` vérifie la densité (`[densite]`) : au moins une archive différente pour ~32 mots de voix (9 000 mots demandent
+~280 archives). Avant d'écrire long, cherche d'abord les archives ; écris ensuite à leur mesure.
 
 **Écriture** :
 - **Ouverture (30 à 60 s)** : on entre au milieu de la scène la plus forte, au présent (« La nuit du 16 novembre 1892,
@@ -741,7 +744,16 @@ plus ancien d'abord) et ne prend jamais le créneau de l'épisode long du dimanc
 l'épisode long (`GEMINI_API_KEY_FRONTIERES`) ; un Short coûte une seule requête, mais le jour où le quota est épuisé,
 la voix de l'épisode long reprend le lendemain (rien d'anormal, section 12 « Le rythme »).
 
-**Le sujet** : la mécanique de la section 1, « Ce qui touche », en une seule scène qu'on comprend en 2 secondes : un
+**Le sujet du Short** (23/12/2026) : une scène tirée de `sujets.md`, **sans jamais cocher la ligne** (la liste est
+celle des épisodes longs, section 1). Dans cet ordre : un jour « voix » (`paroles conseil`), une personnalité dont la
+vraie voix est libre (carnet, recherche) ; sinon une scène du sujet non coché qui sera **l'épisode long de la semaine**
+ou du suivant (le Short donne envie de voir le dimanche : la description renvoie à la chaîne) ; sinon une scène d'un
+autre sujet de la liste. Jamais une scène déjà faite en Short (dossiers de `episodes/frontieres/` et lignes
+« short : »). Note le Short sous la ligne du sujet (`  - short : 2026-12-21-charte-kouroukan-fouga`), ou dans « Déjà
+faits hors liste » pour un sujet hors liste, dans le même commit. Un épisode long peut ensuite raconter en entier un
+sujet déjà effleuré par un Short.
+
+**La scène** : la mécanique de la section 1, « Ce qui touche », en une seule scène qu'on comprend en 2 secondes : un
 refus, une ruse, une victoire improbable, un trésor, un défi lancé à plus fort que soi. Un nom propre au plus dans la
 1re phrase, et seulement s'il est connu ; sinon « un roi », « une reine », « un forgeron ». Même rigueur que le reste :
 faits sourcés, archives d'abord, reconstitutions signalées, jamais une image générée présentée comme une archive.
