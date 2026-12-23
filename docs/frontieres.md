@@ -144,7 +144,10 @@ le choix de la scène (section 14).
 2. Sinon, **le premier sujet non coché de `episodes/frontieres/sujets.md`** (la liste du créateur ; les séries s'y
    suivent dans l'ordre). **La liste est celle des épisodes longs** (23/12/2026) : seul l'épisode long du lundi la coche ;
    un Short y puise une scène sans jamais cocher (section 14, « Le sujet du Short »), sinon les Shorts quotidiens
-   videraient la série et l'épisode annoncé à la fin du précédent (`serie.suivant`) serait sauté. Après le commit de l'épisode, coche la ligne et note le dossier :
+   videraient la série et l'épisode annoncé à la fin du précédent (`serie.suivant`) serait sauté.
+   **Alternance (23/12/2026)** : une semaine la série en cours, l'autre un sujet du XXe siècle riche en films et en
+   vraies voix (40 à 60 min possibles), selon le dernier épisode long ; la promesse d'un épisode annoncé passe avant.
+   Les règles exactes (ligne « ▶ prochain XXe », annonces « dans deux semaines ») sont en tête de `sujets.md`. Après le commit de l'épisode, coche la ligne et note le dossier :
    `- [x] Soundiata Keïta … → 2026-12-21-soundiata-kirina`. Si le sujet est impossible (pas assez d'archives,
    faits invérifiables), écris pourquoi sous la ligne (`  - reporté : …`) et prends le suivant. Lis aussi l'angle
    après le tiret long et les lignes ↳ en dessous (recoupement, doublon : coche alors les deux lignes avec le même
@@ -167,7 +170,8 @@ remplace. Note-le dans `plan.json` :
 **Séries.** Un sujet d'une série de `sujets.md` porte `"serie": {"nom": "Le Mali, du Mandé à l'empire", "numero": 2,
 "suivant": "Soundiata Keïta et la bataille de Kirina"}`. L'épisode se comprend seul (on ne suppose jamais que le
 spectateur a vu le précédent : une phrase de rappel suffit) et **l'avant-dernière phrase annonce le suivant** sans en
-dévoiler la fin (« La semaine prochaine : l'enfant qui ne marchait pas, et qui allait battre le roi forgeron. ») ; la
+dévoiler la fin (« La semaine prochaine : l'enfant qui ne marchait pas, et qui allait battre le roi forgeron. » ; avec l'alternance,
+« Dans deux semaines : … », et un épisode du XXe siècle annonce celui de la semaine suivante) ; la
 description le rappelle. Pour les périodes anciennes, peu d'images d'époque : cartes anciennes, objets de musée,
 manuscrits, lieux d'aujourd'hui, gravures plus tardives présentées comme telles (étiquette « GRAVURE DE 1890 ») ; la
 durée suit la matière.
