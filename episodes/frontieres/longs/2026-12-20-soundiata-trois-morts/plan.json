@@ -446,7 +446,7 @@
     ]
    ],
    "from": 0,
-   "to": "L0@0.50"
+   "to": "L0@0.62"
   },
   {
    "image": "baobab_b",
@@ -464,7 +464,7 @@
      0.82
     ]
    ],
-   "from": "L0@0.50",
+   "from": "L0@0.62",
    "to": "L1"
   },
   {
@@ -3116,5 +3116,9 @@
    "a": "L47",
    "niveau": 0.15
   }
+ ],
+ "miniature": [
+  "SOUNDIATA KEÏTA",
+  "3 MORTS, 3 RÉCITS"
  ]
 }
