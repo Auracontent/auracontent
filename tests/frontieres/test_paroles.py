@@ -18,7 +18,7 @@ def _wav(path, sec, f0=140):
 
 
 PAROLE = {"parole": "sel", "start": 12.0, "end": 19.5, "text": "transcription d'origine",
-          "traduction": "Je suis venu en personne, témoin du crime commis contre mon peuple."}
+          "traduction": "Je suis venu en personne, témoin du crime commis contre mon peuple.", "doublage": False}
 ENTRY = {"file": "File:Selassie 1936.ogg", "qui": "Haïlé Sélassié", "titre": "Empereur d'Éthiopie",
          "quand": "30 juin 1936", "ou": "Société des Nations"}
 
@@ -227,3 +227,32 @@ def test_rattrapage_des_miniatures(tmp_path, monkeypatch):
     assert cli.rattraper_miniatures(tmp_path / "frontieres") == 1
     assert up == ["frontieres-shorts/20261222_x.jpg"] and fetched == [["a"]]      # rien d'autre que l'ouverture
     assert cli.rattraper_miniatures(tmp_path / "frontieres") == 0                 # marqueur : le .jpg existe
+
+
+def test_interprete_par_dessus_la_vraie_voix():
+    orig = np.full(int(4 * SR), 0.3, np.float32)
+    fr = np.full(int(3.5 * SR), 0.2, np.float32)
+    out = paroles.mix_dub(orig, fr)
+    assert len(out) >= int((paroles.DUB_LEAD + 3.5 + 0.3) * SR)          # l'interprète finit sa phrase
+    lead = out[: int(0.5 * SR)].mean(); under = out[int(2 * SR): int(3 * SR)].mean()
+    assert lead > 0.25 and abs(under - (0.3 * paroles.DUB_UNDER + 0.2)) < 0.02   # vraie voix seule, puis baissée
+    assert paroles.wants_dub({"traduction": "x"}) and not paroles.wants_dub({"traduction": "x", "doublage": False})
+    assert not paroles.wants_dub({"text": "déjà en français"})
+
+
+def test_interprete_lu_une_fois(tmp_path, monkeypatch):
+    import auracontent.services.audios.audio as audio
+    (tmp_path / "plan.json").write_text(json.dumps({"paroles": {"sel": {"interprete": "Kore"}}}))
+    calls = []
+    class Eng:
+        engines = {"gemini": 1}
+        def __init__(self, cfg, output_dir): self.cfg = cfg
+        def _gemini(self, text, role, path):
+            calls.append((self.cfg["gemini"][role]["voice"], text)); _wav(path, 2.0)
+    monkeypatch.setattr(audio, "AudioEngine", Eng)
+    ln = dict(PAROLE, doublage=True)
+    read = lambda p: np.zeros(10, np.float32)
+    paroles.interpret(tmp_path, ln, read); paroles.interpret(tmp_path, ln, read)
+    assert calls == [("Kore", PAROLE["traduction"])]                       # gardé : pas relu
+    assert paroles.credits_text({"parole:sel": {"qui": "X", "license": "CC0", "doublage": True}}).endswith(
+        "Traduction dite par une voix de synthèse.")
