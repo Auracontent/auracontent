@@ -46,6 +46,7 @@ episodes/finance/essais/*/out/
 
 # Tendances YouTube lues par le réalisateur (refaites à chaque run)
 .tendances/
+.stats/
 
 # frontieres (Avant les Frontières) : comme mystery
 episodes/frontieres/*/img/*.jpg
