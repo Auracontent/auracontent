@@ -20,5 +20,29 @@
    "2026-12-22-haile-selassie-geneve-1936"
   ],
   "page": "https://commons.wikimedia.org/wiki/File:Emperor_Haile_Selassie_I%27s_1968_Speech_to_the_United_Nations.ogg"
+ },
+ {
+  "source": "File:Nasser mansheya incident.oga",
+  "qui": "GAMAL ABDEL NASSER",
+  "titre": "PREMIER MINISTRE D'ÉGYPTE",
+  "quand": "26 OCTOBRE 1954",
+  "ou": "ALEXANDRIE",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Nasser_mansheya_incident.oga",
+  "passages": [
+   {},
+   {
+    "start": 48.4,
+    "end": 51.6,
+    "text": "أيها الرجال، ليبقَ كلٌّ في مكانه",
+    "traduction": "Hommes, que chacun reste à sa place !"
+   }
+  ],
+  "utilise_par": [
+   "2026-12-23-nasser-mansheya-1954"
+  ],
+  "notes": [
+   "2026-12-23-nasser-mansheya-1954 : Fichier écouté le 23/12/2026 : « Nasser mansheya incident.oga » (2 min 16 s, Commons, domaine public). Écoute Gemini impossible ce jour (quota gratuit épuisé, erreur 429) ; Whisper (small), deux passes avec horodatage mot à mot : 0-17 s discours d'ouverture (« je célèbre avec vous, enfants d'Alexandrie… la fête de l'évacuation… »), puis, de ~40 s à ~66 s, la même phrase répétée par l'orateur : « Hommes, que chacun reste à sa place ! », ce que confirme Time (« Oh, free men, let everybody stay in his place »). Extrait retenu : 48,4 à 51,6 s (bornes sur les creux d'énergie du signal et les pauses mot à mot de Whisper). Transcription arabe non garantie mot pour mot (Whisper small) : le sous-titre affiché est la traduction française, confirmée par Time. À réécouter avec Gemini dès que le quota revient."
+  ]
  }
 ]

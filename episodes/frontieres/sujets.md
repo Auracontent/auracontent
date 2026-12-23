@@ -24,6 +24,7 @@ Le réalisateur reste libre de valider, reporter ou écarter un sujet en fonctio
 
 **Déjà faits hors liste :**
 - [x] Blood River (1838) : les Voortrekkers face au royaume zoulou de Dingane → 2026-12-13-blood-river
+- [x] Nasser sous huit balles à Alexandrie (26 octobre 1954), sa vraie voix conservée → 2026-12-23-nasser-mansheya-1954  (jour « voix » : le premier sujet non coché, Mansa Moussa au Caire, n'a aucune voix libre et recoupe l'épisode du 22/12 ; il reste à faire)
 
 Ajoute, retire ou réordonne les lignes quand tu veux (sur GitHub : crayon ✏️ en haut à droite de ce fichier).
 

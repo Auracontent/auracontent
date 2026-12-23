@@ -1,0 +1,599 @@
+{
+ "slug": "nasser-mansheya-1954",
+ "format": "short",
+ "frontieres_format": "short",
+ "structure": "compte à rebours",
+ "collection": "Souverains",
+ "anniversaire": "10-26",
+ "title": "Nasser, visé par huit balles à Alexandrie en 1954, continue de parler",
+ "images": {
+  "nasser_foule": "File:Nasser and RCC members welcomed by Alexandria, 1954.jpg",
+  "invitation": "File:Liberation organization in Alexandria invitation to Nasser speech 26-10-1954.jpg",
+  "nasser_naguib": "File:Nasser and Naguib, 1954.jpg",
+  "naguib_nov": "File:M Nageeb 14-11-1954.jpg",
+  "freres_dissous": "File:Muslim brotherhood cancelling 14 January 1954.jpg",
+  "negociations": "File:Anglo-Egyptian negotiations (1952).jpg",
+  "nasser56": "File:Nasser cheered by supporters in 1956.jpg",
+  "thinker": "File:Nasser thinker.jpg",
+  "fete53": "File:1953 Egypt revolution celebrations.jpg",
+  "officiers53": "File:Free Officers, 1953.jpg"
+ },
+ "paroles": {
+  "nasser54": {
+   "file": "File:Nasser mansheya incident.oga",
+   "qui": "GAMAL ABDEL NASSER",
+   "titre": "PREMIER MINISTRE D'ÉGYPTE",
+   "quand": "26 OCTOBRE 1954",
+   "ou": "ALEXANDRIE"
+  }
+ },
+ "lines": [
+  {
+   "text": "Huit balles sont tirées sur un homme, et il continue de parler.",
+   "pause": 0.6,
+   "direction": "Dry, low, a little incredulous."
+  },
+  {
+   "text": "Que dit-on, face à la mort, devant une foule immense ?",
+   "pause": 0.5
+  },
+  {
+   "text": "Alexandrie, le 26 octobre 1954 : Gamal Abdel Nasser, 36 ans, parle en public.",
+   "pause": 0.4,
+   "say": "Alexandrie, le vingt-six octobre mille neuf cent cinquante-quatre : Gamal Abdel Nasser, trente-six ans, parle en public."
+  },
+  {
+   "text": "Il célèbre l'accord qui met fin à 72 ans de présence militaire britannique.",
+   "pause": 0.4,
+   "say": "Il célèbre l'accord qui met fin à soixante-douze ans de présence militaire britannique."
+  },
+  {
+   "text": "La radio porte sa voix dans tout le monde arabe.",
+   "pause": 0.5
+  },
+  {
+   "text": "Soudain, huit coups de feu éclatent, tirés à quelques mètres de lui.",
+   "pause": 0.6,
+   "direction": "Slower, a held breath after."
+  },
+  {
+   "text": "Aucune balle ne l'atteint ; le verre d'une lampe blesse légèrement deux invités.",
+   "pause": 0.6
+  },
+  {
+   "text": "Nasser reste au micro. Voici sa voix, enregistrée pendant l'attentat.",
+   "pause": 0.5
+  },
+  {
+   "parole": "nasser54",
+   "start": 48.4,
+   "end": 51.6,
+   "text": "أيها الرجال، ليبقَ كلٌّ في مكانه",
+   "traduction": "Hommes, que chacun reste à sa place !",
+   "pause": 0.5
+  },
+  {
+   "text": "Il crie aussi : « Si Gamal Abdel Nasser meurt, chacun de vous sera Gamal Abdel Nasser. »",
+   "pause": 0.7,
+   "direction": "Slow and low, almost quoting."
+  },
+  {
+   "text": "Le tireur, Mahmoud Abdel Latif, est un Frère musulman, selon la police.",
+   "pause": 0.5
+  },
+  {
+   "text": "Le 29 octobre, le gouvernement dissout la Confrérie ; plus de 4 000 membres sont emprisonnés.",
+   "pause": 0.8,
+   "say": "Le vingt-neuf octobre, le gouvernement dissout la Confrérie ; plus de quatre mille membres sont emprisonnés."
+  },
+  {
+   "text": "Le 14 novembre, un décret écarte le président Naguib, assigné à résidence.",
+   "pause": 0.6,
+   "say": "Le quatorze novembre, un décret écarte le président Naguib, assigné à résidence."
+  },
+  {
+   "text": "Le 7 décembre 1954, six condamnés, dont le tireur, sont exécutés.",
+   "pause": 0.7,
+   "say": "Le sept décembre mille neuf cent cinquante-quatre, six condamnés, dont le tireur, sont exécutés."
+  },
+  {
+   "text": "Huit balles manquées : la voix qui continuait de parler règne désormais seule.",
+   "pause": 0.4,
+   "direction": "Quiet, final."
+  }
+ ],
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "nasser_foule",
+   "keys": [
+    [
+     0,
+     0.48,
+     0.36,
+     0.55
+    ],
+    [
+     1,
+     0.48,
+     0.34,
+     0.45
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "nasser56",
+   "keys": [
+    [
+     0,
+     0.62,
+     0.45,
+     0.95
+    ],
+    [
+     1,
+     0.62,
+     0.42,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "invitation",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.9
+    ]
+   ],
+   "cadre": "entier",
+   "fx": {
+    "depth": 0,
+    "fixe": 1
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "negociations",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.85
+    ]
+   ],
+   "cadre": "entier",
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "fete53",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.55,
+     0.95
+    ],
+    [
+     1,
+     0.55,
+     0.5,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L7",
+   "image": "nasser56",
+   "keys": [
+    [
+     0,
+     0.75,
+     0.55,
+     0.8
+    ],
+    [
+     1,
+     0.6,
+     0.45,
+     0.7
+    ]
+   ],
+   "fx": {
+    "shake": 1,
+    "depth": 0
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L9",
+   "image": "thinker",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.35,
+     0.8
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "fete53",
+   "keys": [
+    [
+     0,
+     0.6,
+     0.35,
+     0.8
+    ],
+    [
+     1,
+     0.6,
+     0.32,
+     0.72
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L10",
+   "to": "L12",
+   "image": "freres_dissous",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.9
+    ]
+   ],
+   "cadre": "entier",
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L12",
+   "to": "L12@0.5",
+   "image": "nasser_naguib",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.9
+    ],
+    [
+     1,
+     0.6,
+     0.5,
+     0.8
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L12@0.5",
+   "to": "L13",
+   "image": "naguib_nov",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.35,
+     0.9
+    ]
+   ],
+   "cadre": "entier",
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L13",
+   "to": "L14",
+   "image": "officiers53",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.8
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L14",
+   "to": "fin",
+   "image": "nasser_foule",
+   "keys": [
+    [
+     0,
+     0.48,
+     0.34,
+     0.45
+    ],
+    [
+     1,
+     0.48,
+     0.36,
+     0.55
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  }
+ ],
+ "stamps": [
+  {
+   "text": "72 ANS",
+   "at": "L3@0.6",
+   "until": "L4",
+   "size": 100,
+   "y": 900
+  },
+  {
+   "text": "8 COUPS",
+   "at": "L5@0.4",
+   "until": "L6",
+   "size": 100,
+   "y": 900
+  },
+  {
+   "text": "4 000",
+   "at": "L11@0.7",
+   "until": "L12",
+   "size": 100,
+   "y": 900
+  }
+ ],
+ "labels": [
+  {
+   "text": "INVITATION · 26 OCTOBRE 1954",
+   "from": "L2+0.2",
+   "to": "L3-0.1"
+  },
+  {
+   "text": "NÉGOCIATIONS · 1952",
+   "from": "L3+0.2",
+   "to": "L4-0.1"
+  },
+  {
+   "text": "FOULE EN FÊTE · 1953",
+   "from": "L4+0.2",
+   "to": "L5-0.1"
+  },
+  {
+   "text": "NASSER ACCLAMÉ · 1956",
+   "from": "L1+0.2",
+   "to": "L2-0.1"
+  },
+  {
+   "text": "DÉCRET DU 14 JANVIER 1954",
+   "from": "L10+0.2",
+   "to": "L12-0.1"
+  },
+  {
+   "text": "NAGUIB ET NASSER · 1954",
+   "from": "L12+0.2",
+   "to": "L12@0.5-0.1"
+  },
+  {
+   "text": "DÉCRET DU 14 NOVEMBRE 1954",
+   "from": "L12@0.5+0.2",
+   "to": "L13-0.1"
+  },
+  {
+   "text": "CONSEIL DE LA RÉVOLUTION · 1953",
+   "from": "L13+0.2",
+   "to": "L14-0.1"
+  }
+ ],
+ "flash": [
+  "L12"
+ ],
+ "music": {
+  "region": "nord",
+  "sections": [
+   [
+    0,
+    "L2",
+    "mineur",
+    4.2,
+    1
+   ],
+   [
+    "L2",
+    "L5",
+    "mineur",
+    3.8,
+    2
+   ],
+   [
+    "L5",
+    "L9",
+    "mineur",
+    3.6,
+    3
+   ],
+   [
+    "L9",
+    "L12",
+    "mineur",
+    4.0,
+    2
+   ],
+   [
+    "L12",
+    "L14",
+    "mineur",
+    3.6,
+    3
+   ],
+   [
+    "L14",
+    "fin",
+    "sauta",
+    4.2,
+    1
+   ]
+  ],
+  "drone": [
+   [
+    "L13",
+    "L14"
+   ]
+  ],
+  "hits": [
+   [
+    "L12-0.03",
+    0.9
+   ]
+  ]
+ },
+ "bruitages": [
+  {
+   "son": "foule",
+   "de": "L0",
+   "a": "L2",
+   "niveau": 0.2
+  },
+  {
+   "son": "fusils",
+   "de": "L5",
+   "a": "L6",
+   "niveau": 0.25
+  }
+ ],
+ "hook_date": "1954 · ALEXANDRIE",
+ "hook": [
+  "HUIT BALLES TIRÉES",
+  "IL CONTINUE DE PARLER"
+ ],
+ "header": "NASSER · ALEXANDRIE 1954",
+ "end_title": "LES HUIT BALLES D'ALEXANDRIE",
+ "grade": "sombre",
+ "sous_titres": "bandeaux",
+ "keywords": [
+  "Alexandrie",
+  "Nasser",
+  "1954",
+  "huit",
+  "72 ans",
+  "Mansheya",
+  "Frères musulmans",
+  "Naguib",
+  "4 000",
+  "six",
+  "exécutés"
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, sober and quiet, a historian telling a story to a friend. Dry and a little incredulous on the first line, tense and restrained on the shots, grave on the quoted words, cold and factual on the aftermath, quiet and final on the last line.",
+  "pause": 0.4
+ },
+ "caption": "26 octobre 1954, Alexandrie : huit coups de feu sont tirés sur Nasser en plein discours, à la radio. Sa voix est restée dans les archives. Tu connaissais cette histoire ? #histoire #egypte",
+ "rarete": {
+  "recherche": "attentat Nasser Alexandrie 1954 Mansheya",
+  "verdict": "rare",
+  "videos": [],
+  "angle": "Le récit en une scène, avec la vraie voix de Nasser conservée sur Commons et les décrets d'époque à l'écran."
+ },
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/FefwaijUFtM",
+   "vues": 842000,
+   "reprend": "titre « date : fait précis » (Thiaroye 1944), archives noir et blanc sombres, carton de 2 lignes sur la 1re image, ~62 s ; ici 1954 · ALEXANDRIE, ~70 s. Transcription indisponible : jugé sur titre et miniature."
+  },
+  {
+   "url": "https://www.youtube.com/shorts/MhYICa50fEo",
+   "vues": 3900000,
+   "reprend": "un seul visage qui remplit le cadre dès la 1re image : ici Nasser porté par la foule, plan serré qui bouge dès la première image"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/OqbVyIfT2Uw",
+   "vues": 504000,
+   "reprend": "question ouverte dès la 2e phrase, réponse (la voix, puis ce qu'il devient) à la fin qui renvoie à la 1re phrase"
+  }
+ ],
+ "note_voix_archives": "Fichier écouté le 23/12/2026 : « Nasser mansheya incident.oga » (2 min 16 s, Commons, domaine public). Écoute Gemini impossible ce jour (quota gratuit épuisé, erreur 429) ; Whisper (small), deux passes avec horodatage mot à mot : 0-17 s discours d'ouverture (« je célèbre avec vous, enfants d'Alexandrie… la fête de l'évacuation… »), puis, de ~40 s à ~66 s, la même phrase répétée par l'orateur : « Hommes, que chacun reste à sa place ! », ce que confirme Time (« Oh, free men, let everybody stay in his place »). Extrait retenu : 48,4 à 51,6 s (bornes sur les creux d'énergie du signal et les pauses mot à mot de Whisper). Transcription arabe non garantie mot pour mot (Whisper small) : le sous-titre affiché est la traduction française, confirmée par Time. À réécouter avec Gemini dès que le quota revient.",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Attempted_assassination_of_Gamal_Abdel_Nasser (26 octobre 1954, Mansheya, Alexandrie ; Mahmoud Abdel-Latif, Frère musulman ; huit coups ; discours célébrant le retrait britannique, diffusé à la radio dans le monde arabe ; deux invités légèrement blessés par le verre ; « If Gamal Abdel Nasser should die, each of you shall be Gamal Abdel Nasser » ; 29 octobre : dissolution de la Confrérie ; plus de 4 000 membres emprisonnés ; Naguib destitué et assigné à résidence ; six exécutés le 7 décembre 1954)",
+  "https://time.com/archive/6795092/egypt-eight-shots (huit coups ; « Oh, free men, let everybody stay in his place » ; « My blood is for you. My life is for you » ; la police identifie le tireur comme Mahmoud Abdul Latif, Frère musulman ; une lampe de verre éclate ; distance de 40 pieds selon Time, 25 selon Wikipedia : dit « à quelques mètres »)",
+  "https://commons.wikimedia.org/wiki/File:M_Nageeb_14-11-1954.jpg (décret du Conseil de commandement de la Révolution du 14 novembre 1954 : Naguib relevé de ses fonctions)",
+  "https://commons.wikimedia.org/wiki/File:Liberation_organization_in_Alexandria_invitation_to_Nasser_speech_26-10-1954.jpg (invitation au discours du 26 octobre 1954, accord d'évacuation)",
+  "Calculs : 1954 - 1882 = 72 ans de présence britannique (occupation depuis 1882) ; Nasser né le 15 janvier 1918 : 36 ans en octobre 1954 ; le 29 octobre est 3 jours après le 26"
+ ]
+}
