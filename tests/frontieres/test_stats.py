@@ -55,3 +55,25 @@ def test_archives_trop_petites(tmp_path):
     assert e and "petite (800 px)" in e[0] and "grande (3000" not in e[0] and w and "moyenne" in w[0]
     r.ep = tmp_path / "2026-12-20-x"; (r.ep / "img").mkdir(parents=True)           # épisode d'avant la règle
     assert cli.sharpness(r, []) == []
+
+
+def test_image_rechargee_quand_l_archive_change(tmp_path, monkeypatch):
+    """Clé gardée, archive changée (images refaites) : l'ancienne photo ne reste pas sous la nouvelle légende."""
+    import json
+    from PIL import Image
+    from auracontent.channels.frontieres import commons
+    ep = tmp_path / "ep"; (ep / "img").mkdir(parents=True)
+    (ep / "plan.json").write_text(json.dumps({"images": {"forge": "File:Nouvelle.jpg"}}))
+    Image.new("RGB", (50, 50), (255, 0, 0)).save(ep / "img" / "forge.jpg")                  # ancienne archive
+    (ep / "img" / "credits.json").write_text(json.dumps({"forge": {"title": "File:Ancienne.jpg"}}))
+    got = []
+    monkeypatch.setattr(commons, "info", lambda titles: {t: {"url": "u", "license": "CC BY-SA 4.0"} for t in titles})
+    monkeypatch.setattr(commons, "_download", lambda key, urls, path: (got.append(key), Image.new("RGB", (50, 50), (0, 0, 255)).save(path)))
+    monkeypatch.setattr(commons, "PAUSE", 0)
+    import auracontent.channels.frontieres.films as films, auracontent.channels.frontieres.paroles as paroles
+    monkeypatch.setattr(films, "fetch", lambda *a: []); monkeypatch.setattr(paroles, "fetch", lambda *a: [])
+    cred = commons.fetch(ep)
+    assert got == ["forge"] and cred["forge"]["title"] == "File:Nouvelle.jpg"
+    assert Image.open(ep / "img" / "forge.jpg").getpixel((1, 1))[2] > 200        # la nouvelle (bleue)
+    got.clear(); commons.fetch(ep)
+    assert got == []                                                                         # rien à refaire ensuite
