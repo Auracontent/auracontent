@@ -246,7 +246,7 @@ Rois, reines, guerriers, explorateurs, commerçants, savants, diplomates et pers
 - [ ] Kwame Nkrumah : le rêve des États-Unis d'Afrique — la statue décapitée après le coup d'État de 1966
   - short : 2026-12-22-ghana-nkrumah-1957
   ↳ recoupe le panafricanisme
-- [ ] Patrice Lumumba : le premier ministre congolais dont le destin bouleversa l'Afrique — la dent rendue à sa famille en 2022
+- [x] Patrice Lumumba : le premier ministre congolais dont le destin bouleversa l'Afrique — la dent rendue à sa famille en 2022 → 2026-12-23-lumumba-discours-30-juin
 - [ ] Thomas Sankara : quatre années pour transformer le Burkina Faso — ses discours filmés
   ↳ recoupe l'assassinat de Sankara : ici le projet, là-bas l'enquête
 - [ ] Amílcar Cabral : le penseur et dirigeant de la libération de la Guinée-Bissau
