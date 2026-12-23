@@ -46,7 +46,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from config.settings import ASSETS_DIR
 
-from . import depth, films
+from . import charte, depth, films
 from .timeline import FPS, H, W, Timeline
 
 FONTS = ASSETS_DIR / "frontieres" / "fonts"
@@ -55,7 +55,7 @@ MONO = FONTS / "IBMPlexMono-Medium.ttf"      # étiquettes de sources et « RECO
 PARCHEMIN, ENCRE = (237, 227, 207), (21, 17, 14)
 ATMOS = ("fumee", "braises", "poussiere", "lueur")
 ARCHIVO_VAR = (900, 75)                      # Archivo : graisse 900, chasse étroite 75 (comme le logo)
-RED = (200, 38, 38); WHITE = (255, 255, 255); INK = (20, 14, 12)   # noir, blanc, rouge du médaillon : jamais de jaune
+RED = (200, 38, 38); WHITE = (255, 255, 255); INK = (20, 14, 12)   # noir, blanc, rouge du médaillon (+ or de la charte, 23/12) : jamais de jaune
 # Mise en page par format. Short : sous-titres incrustés (y 1344, au-dessus de la zone basse couverte par les
 # plateformes). Long : pas de sous-titres incrustés (fichier .srt pour YouTube), étiquettes en bas à gauche
 # (« lower third »), cartons et tampons au centre, en-tête discret en haut.
@@ -378,26 +378,33 @@ class Renderer:
     def _hook(self, lines, date: str = ""):
         """Carton d'accroche des 3,6 premières secondes ; `hook_date` (« 1892 », « 1891 · KATANGA ») au-dessus, en très
         gros : la date dit en une demi-seconde qu'il s'agit d'une histoire vraie et situe l'époque (Shorts natifs,
-        21/12/2026)."""
+        21/12/2026). Charte du 23/12/2026 : la 1re ligne (la date, sinon la 1re phrase) en blanc sur la bande rouge
+        texturée de la bannière, la dernière en or."""
         top = 0
         if date:
             size = 230
             while self.tf(size).getbbox(date)[2] > W - 160 and size > 90:
                 size -= 6
-            top = size + 40
+            top = size + 70
         im = Image.new("RGBA", (W, 480 + top), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+
+        def on_band(y, hgt):
+            b = Image.fromarray(charte.band(W, hgt)).convert("RGBA"); im.alpha_composite(b, (0, max(0, y)))
         if date:
-            f = self.tf(size); bw = f.getbbox(date)[2]
-            d.text(((W - bw) // 2, 0), date, font=f, fill=self.white + (255,), stroke_width=10,
+            f = self.tf(size); x0, y0, x1, y1 = f.getbbox(date)
+            on_band(0, size + 50)
+            d.text(((W - x1) // 2, 25 + (size - y1 - y0) // 2), date, font=f, fill=self.white + (255,), stroke_width=4,
                    stroke_fill=INK + (255,))
         for i, tx in enumerate(lines[:3]):
             size = 116
             while self.tf(size).getbbox(tx)[2] > W - 140 and size > 60:
                 size -= 4
             f = self.tf(size); bw = f.getbbox(tx)[2]
-            c = self.accent if i == len(lines) - 1 and len(lines) > 1 else self.white
-            d.text(((W - bw) // 2, top + 10 + i * 145), tx, font=f, fill=c + (255,), stroke_width=8,
-                   stroke_fill=INK + (255,))
+            y = top + 10 + i * 145
+            if i == 0 and not date:
+                on_band(y - 12, 145)
+            c = charte.OR if i == len(lines) - 1 and len(lines) > 1 else self.white
+            d.text(((W - bw) // 2, y), tx, font=f, fill=c + (255,), stroke_width=8, stroke_fill=INK + (255,))
         return np.asarray(im)
 
     def _header(self, tx):
@@ -425,7 +432,11 @@ class Renderer:
 
     def _watermark(self):
         b = self.plan.get("brand", {})
-        path = ASSETS_DIR / b.get("watermark", "frontieres/images/avant_les_frontieres_watermark.png")
+        # 23/12/2026 : le disque « AF » signe les Shorts (YouTube n'y montre pas le filigrane de la chaîne, ni TikTok ni
+        # Facebook) ; sur un épisode long, rien d'incrusté : le filigrane YouTube (Studio, Branding) fait déjà ce travail
+        if self.fmt == "long" and not b.get("watermark_long", False):
+            return None
+        path = ASSETS_DIR / b.get("watermark", charte.LOGO)
         if not path.exists():
             return None
         im = Image.open(path).convert("RGBA"); w = int(b.get("watermark_width", 190))
@@ -485,15 +496,11 @@ class Renderer:
                 t = min(s0["t1"] - 0.05, s0["t0"] + 0.4 * (s0["t1"] - s0["t0"]))
                 fr = self.frame(int(t * FPS)).astype(np.float32)
                 lines = self.plan.get("miniature") or [x for x in [self.plan.get("end_title") or self.plan.get("title", "")] if x]
-                if lines:
-                    g = np.linspace(0.35, 1, W, dtype=np.float32)[None, :, None]        # texte lisible à gauche
-                    fr = fr * (g if self.fmt == "long" else 1)
-                    rows = [str(x).upper() for x in lines][:3]
-                    if self.fmt == "long":
-                        spr = self._thumb_text(rows)
-                        paste(fr, spr, 70 + spr.shape[1] / 2, H * 0.52)
-                    else:
-                        paste(fr, self._hook(rows, ""), W / 2, self.hook_y)
+                rows = [str(x).upper() for x in lines][:3]
+                if self.fmt == "long":
+                    fr = self._thumb_long(fr, rows)
+                elif rows:
+                    paste(fr, self._hook(rows, ""), W / 2, self.hook_y)
                 fr = np.clip(fr, 0, 255).astype(np.uint8)
         finally:
             self.captions, self.bands, self.paroles, self.header, self.shots, self.trans = keep
@@ -503,21 +510,44 @@ class Renderer:
             Image.fromarray(fr).save(out, quality=72)
         return out
 
-    def _thumb_text(self, rows: list[str]) -> np.ndarray:
-        """Titre de miniature 16:9 : très gros, aligné à gauche, sur 55 % de la largeur ; dernière ligne en rouge."""
-        maxw = int(W * 0.55)
-        sizes = []
-        for r in rows:
-            size = 210
-            while self.tf(size).getbbox(r)[2] > maxw and size > 70:
-                size -= 6
-            sizes.append(size)
-        size = min(sizes); f = self.tf(size); lh = int(size * 1.02)
-        im = Image.new("RGBA", (maxw + 40, lh * len(rows) + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-        for i, r in enumerate(rows):
-            col = self.accent if i == len(rows) - 1 and len(rows) > 1 else self.white
-            d.text((10, 10 + i * lh), r, font=f, fill=col + (255,), stroke_width=max(6, size // 18), stroke_fill=INK + (255,))
-        return np.asarray(im)
+    def _thumb_long(self, fr: np.ndarray, rows: list[str]) -> np.ndarray:
+        """Miniature 16:9, charte du 23/12/2026 : l'archive en noir et blanc à gauche (son centre ramené au tiers),
+        fondue dans le noir chaud ; à droite la 1re ligne en blanc sur la bande rouge texturée, les suivantes en or,
+        le filet or, le disque « AF » en haut à droite (le coin bas droit reste à la durée de YouTube)."""
+        g = cv2.cvtColor(np.clip(fr, 0, 255).astype(np.uint8), cv2.COLOR_RGB2GRAY)
+        g = cv2.createCLAHE(2.0, (8, 8)).apply(g)
+        x0 = int(W * 0.18); src = g[:, x0:x0 + int(W * 0.64)]                      # le sujet, au centre de l'archive
+        out = np.empty((H, W, 3), np.float32); out[:] = charte.NOIR
+        pw = src.shape[1]
+        a = 1 - np.clip((np.arange(pw) - pw * 0.6) / (pw * 0.4), 0, 1) ** 1.2      # fondu vers le noir, à droite
+        ph = src.astype(np.float32)[..., None] * 0.92 + np.array(charte.NOIR, np.float32) * 0.08
+        out[:, :pw] = ph * a[None, :, None] + out[:, :pw] * (1 - a[None, :, None])
+        if not rows:
+            return out
+        left = int(W * 0.44); maxw = W - left - 80
+        im = Image.fromarray(out.astype(np.uint8)).convert("RGBA"); d = ImageDraw.Draw(im)
+        size = 230
+        while self.tf(size).getbbox(rows[0])[2] > maxw and size > 70:
+            size -= 6
+        f = self.tf(size); _, by0, _, by1 = f.getbbox(rows[0])
+        bh = int((by1 - by0) * 1.5); by = int(H * 0.36)
+        im.alpha_composite(Image.fromarray(charte.band(W - left + 60, bh)).convert("RGBA"), (left - 60, by))
+        ty = by + (bh - (by1 - by0)) // 2 - by0
+        sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        ImageDraw.Draw(sh).text((left + 7, ty + 7), rows[0], font=f, fill=(0, 0, 0, 170))
+        im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(4))); d.text((left, ty), rows[0], font=f, fill=self.white + (255,))
+        y = by + bh + 36
+        for r in rows[1:]:
+            s2 = 96
+            while self.tf(s2).getbbox(r)[2] > maxw and s2 > 40:
+                s2 -= 4
+            d.text((left, y), r, font=self.tf(s2), fill=charte.OR + (255,)); y += int(s2 * 1.15)
+        d.rectangle([left, y + 14, left + int(W * 0.22), y + 22], fill=charte.OR + (255,))
+        lp = ASSETS_DIR / charte.LOGO
+        if lp.exists():
+            n = int(H * 0.15); lg = Image.open(lp).convert("RGBA").resize((n, n), Image.LANCZOS)
+            im.alpha_composite(lg, (W - n - 40, 36))
+        return np.asarray(im.convert("RGB")).astype(np.float32)
 
     # ---------- sous-titres en bandeaux ----------
     def _band_sprite(self, rows: tuple[str, ...]) -> np.ndarray:

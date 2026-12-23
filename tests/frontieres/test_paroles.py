@@ -256,3 +256,22 @@ def test_interprete_lu_une_fois(tmp_path, monkeypatch):
     assert calls == [("Kore", PAROLE["traduction"])]                       # gardé : pas relu
     assert paroles.credits_text({"parole:sel": {"qui": "X", "license": "CC0", "doublage": True}}).endswith(
         "Traduction dite par une voix de synthèse.")
+
+
+def test_charte_miniature_longue_et_filigrane(tmp_path):
+    """Charte du 23/12/2026 : miniature longue avec la bande rouge et l'or ; disque AF sur les Shorts, rien sur le long."""
+    from PIL import Image
+    from auracontent.channels.frontieres import charte
+    from auracontent.channels.frontieres.frames import Renderer
+    (tmp_path / "s").mkdir(); (tmp_path / "l").mkdir()
+    ep = _episode(tmp_path / "s", hook=["IL MONTE", "À LA TRIBUNE"], hook_date="1936")
+    voice.build(ep)
+    assert Renderer(ep, timeline.load(ep)).wm is not None
+    ep = _episode(tmp_path / "l", format="long", miniature=["GENÈVE 1936", "SIFFLÉ DEVANT LE MONDE"])
+    voice.build(ep)
+    r = Renderer(ep, timeline.load(ep))
+    assert r.wm is None
+    a = np.asarray(Image.open(r.cover(ep / "out" / "cover.jpg")).convert("RGB")).astype(int)
+    assert a.shape == (1080, 1920, 3)
+    near = lambda c: (np.abs(a - np.array(c)).sum(-1) < 60).mean()     # noqa: E731
+    assert near(charte.ROUGE) > 0.03 and near(charte.OR) > 0.002
