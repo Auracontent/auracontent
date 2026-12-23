@@ -113,7 +113,6 @@
   "hobbyhorse": "cma:165164",
   "ngonzon": "File:Chi Wara Headdress, Bamana people, Mali, 20th century, wood - Huntington Museum of Art - DSC05126.JPG",
   "staff": "File:Kouroussa market 1911.jpg",
-  "helmet_malinke": "File:Malinke Gesichtsmaske Do-Bund Linden-Museum F51849L.jpg",
   "chiwara": "File:Brooklyn Museum 87.217.2 Chi Wara Headdress (2).jpg",
   "djenne_fig": "File:Raccolte Extraeuropee - Passaré 00322 - Testa Djenne - Mali.jpg",
   "dogon_mask": "File:Dogon Mask.jpg",
@@ -414,11 +413,6 @@
    "text": "Elle tient depuis huit siècles par la seule voix des griots.",
    "pause": 1.2,
    "direction": "Quiet and warm, slower."
-  },
-  {
-   "text": "La semaine prochaine : Kouroukan Fouga, la charte que les griots disent proclamée le jour du couronnement, et dont la forme écrite est bien plus récente.",
-   "say": "La semaine prochaine : Kou-rou-kan Fou-ga, la charte que les griots disent proclamée le jour du couronnement, et dont la forme écrite est bien plus récente.",
-   "pause": 1.0
   },
   {
    "text": "Et toi, quelle fin de Soundiata te paraît la plus juste : la rivière, le palais ou la flèche ?",
@@ -2557,26 +2551,6 @@
    "to": "L49"
   },
   {
-   "image": "helmet_malinke",
-   "keys": [
-    [
-     0,
-     0.5,
-     0.5,
-     1.0
-    ],
-    [
-     1,
-     0.5,
-     0.5,
-     0.95
-    ]
-   ],
-   "from": "L49",
-   "to": "L50",
-   "cadre": "entier"
-  },
-  {
    "type": "reconstitution",
    "image": "enfant_baobab",
    "keys": [
@@ -2593,7 +2567,7 @@
      0.72
     ]
    ],
-   "from": "L50",
+   "from": "L49",
    "to": "fin"
   }
  ],
@@ -3007,11 +2981,6 @@
    "text": "BAOBABS · MALI · AUJOURD'HUI",
    "from": "L48+0.5",
    "to": "L49-0.3"
-  },
-  {
-   "text": "MASQUE MALINKÉ · LINDEN-MUSEUM",
-   "from": "L49+0.5",
-   "to": "L50-0.3"
   }
  ],
  "flash": [],
@@ -3120,5 +3089,6 @@
  "miniature": [
   "SOUNDIATA KEÏTA",
   "3 MORTS, 3 RÉCITS"
- ]
+ ],
+ "notes_annonce": "23/12/2026 : annonce « La semaine prochaine : Kouroukan Fouga » retirée (alternance série / XXe siècle : la date n'est plus sûre)"
 }
