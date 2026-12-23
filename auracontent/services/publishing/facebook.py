@@ -39,8 +39,16 @@ def _check(r: requests.Response, what: str) -> dict:
     return d
 
 
+def ascii_url(url: str) -> str:
+    """Adresse sans accents (« Sélassié » → %C3%A9) : un en-tête HTTP n'accepte que l'ASCII, et Facebook répondait
+    400 au Reel dont le nom de fichier avait des accents (23/12/2026)."""
+    from urllib.parse import quote
+    return quote(url, safe=":/?&=%#+~@!$,;")
+
+
 def publish_reel(page_id: str, token: str, video_url: str, description: str, wait_s: int = 300) -> str:
     """Reel en trois temps (début, envoi par adresse du fichier, publication) ; renvoie l'identifiant de la vidéo."""
+    video_url = ascii_url(video_url)
     base = f"{GRAPH}/{GRAPH_VERSION}/{page_id}/video_reels"
     start = _check(requests.post(base, params={"upload_phase": "start", "access_token": token}, timeout=60), "Reel (début)")
     vid = start["video_id"]
@@ -64,7 +72,7 @@ def publish_reel(page_id: str, token: str, video_url: str, description: str, wai
 def publish_video(page_id: str, token: str, video_url: str, description: str, title: str = "") -> str:
     """Vidéo de page classique (format long, ou Reel impossible) : Facebook télécharge le fichier lui-même."""
     d = _check(requests.post(f"{GRAPH}/{GRAPH_VERSION}/{page_id}/videos", timeout=300, data={
-        "file_url": video_url, "description": description, "title": title[:250], "access_token": token}), "Vidéo")
+        "file_url": ascii_url(video_url), "description": description, "title": title[:250], "access_token": token}), "Vidéo")
     return d.get("id", "")
 
 
