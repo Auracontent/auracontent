@@ -621,7 +621,10 @@ personnages et retournements) peut aller jusqu'à 60 minutes ; au-delà de ~6 00
 (6 à 10 minutes) : **la qualité passe avant la durée**, une vidéo courte et dense vaut mieux qu'une longue qui
 tourne en rond. Jamais de remplissage : une longue vidéo qui répète les mêmes images décroche le public.
 `lint` vérifie la densité (`[densite]`) : au moins une archive différente pour ~32 mots de voix (9 000 mots demandent
-~280 archives). **Des images nettes** (23/12/2026) : une archive plein écran fait au moins 1 200 px de côté (1 600 conseillés)
+~280 archives). **L'image suit la voix** (23/12/2026) : à la planche, Gemini regarde chaque plan avec la phrase dite pendant ce plan
+(`concordance.py`) ; un plan « non » (la voix parle d'une bataille, on voit un marché) s'affiche avec ce qu'on voit, et
+au-delà de 15 % de plans « non » la planche refuse (`[concordance]`, liste dans `concordance.json`) : change l'image
+(une archive de la chose dite) ou cale le plan sur la phrase qui en parle. **Des images nettes** (23/12/2026) : une archive plein écran fait au moins 1 200 px de côté (1 600 conseillés)
 en format long, 900 (1 200) en Short (`[nettete]`) ; même pour les époques lointaines, prends la meilleure version
 (musées en haute définition : The Met, Cleveland, Art Institute ; fichiers Commons de grande taille), sinon montre
 l'objet en entier (`"cadre": "entier"`). **Pas d'archive déjà vue** (23/12/2026) : au plus 15 % des archives d'un épisode long ont déjà servi
