@@ -51,6 +51,8 @@ jobs:
           ZERNIO_API_KEY_FRONTIERES: ${{ secrets.ZERNIO_API_KEY_FRONTIERES }}
           YOUTUBE_ACCOUNT_ID_FRONTIERES: ${{ secrets.YOUTUBE_ACCOUNT_ID_FRONTIERES }}
           TIKTOK_ACCOUNT_ID_FRONTIERES: ${{ secrets.TIKTOK_ACCOUNT_ID_FRONTIERES }}   # Shorts (frontieres_shorts)
+          FB_PAGE_ID_FRONTIERES: ${{ secrets.FB_PAGE_ID_FRONTIERES }}       # page Facebook en direct (facebook.py)
+          FB_PAGE_TOKEN_FRONTIERES: ${{ secrets.FB_PAGE_TOKEN_FRONTIERES }}
         run: uv run python -m auracontent.cli.publish $CHANNELS
 
       # Miniatures personnalisées (section publish.miniatures du YAML de la chaîne) : posées une fois la vidéo traitée

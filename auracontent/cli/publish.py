@@ -103,6 +103,10 @@ def publish_channel(channel: str) -> bool:
             ok = publish_to_platform(platform, account_id, video.url, title, caption, api_key, draft=True)
         all_ok &= ok
 
+    if cfg.get("facebook"):                     # page Facebook en direct (facebook.py) : jamais bloquant, ne compte
+        from auracontent.services.publishing import facebook   # pas dans all_ok (sinon tout repartirait demain)
+        facebook.publish(cfg["facebook"], video.url, title, caption, facebook.duration_of(video.url))
+
     if queue and all_ok:
         from auracontent.services.publishing.hf_storage import mark_published
         mark_published(cfg["hf_repo"], video)

@@ -21,6 +21,13 @@ publish:
   first_comment: "▶ D'autres histoires de l'Afrique d'avant les frontières sont sur la chaîne. Quel roi, quel royaume veux-tu voir ensuite ?"
   fallback_hashtags: "#histoire #afrique #histoireafricaine #avantlesfrontieres #shorts"
   brand_hashtag: "#avantlesfrontieres"
+  # Page Facebook (23/12/2026), publiée en direct par l'API Graph (services/publishing/facebook.py), sans Zernio :
+  # Reel jusqu'à 90 s, vidéo de page au-delà. Jeton de page qui n'expire pas : docs/frontieres.md, « Facebook ».
+  facebook:
+    page_id_env: FB_PAGE_ID_FRONTIERES
+    token_env: FB_PAGE_TOKEN_FRONTIERES
+    format: reel
+    lien: "🎬 Toutes les histoires sur YouTube : https://www.youtube.com/@avantlesfrontières"
   # Miniatures personnalisées (22/12/2026) : out/cover.jpg (la 1re scène et l'accroche, sans sous-titres), déposée avec
   # la vidéo et posée sur YouTube une fois la vidéo traitée (youtube_thumbs.py, publisher.yml). Accès YouTube de la
   # chaîne : scripts/youtube_token.py (compte d'Avant les Frontières). Chaîne validée par téléphone obligatoire.
