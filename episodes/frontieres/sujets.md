@@ -33,6 +33,15 @@ Une ligne peut préciser un angle ou une source après un tiret long (—). Un s
 
 Les **séries** se suivent dans l'ordre : chaque épisode se suffit à lui-même et annonce le suivant à la fin.
 
+**Alternance des épisodes longs (décidée le 23/12/2026)** : une semaine sur deux, la série en cours (aujourd'hui la
+série 1, le Mali) ; l'autre semaine, un sujet du **XXe siècle** riche en films d'actualités libres et en vraies voix
+(séries 9, 10 et 11, et hors série quand il y a des films), pour aller vers 40 à 60 minutes. Le réalisateur regarde le
+dernier épisode long : s'il était de la série, celui-ci est un sujet du XXe siècle, et inversement. **La promesse passe
+avant** : un épisode annoncé à la fin du précédent se fait la semaine annoncée. Sujet du XXe siècle : la ligne marquée
+« ▶ prochain XXe » si elle existe, sinon le premier non coché des séries 9, 10 et 11 dont les films et les photos
+suffisent. Un épisode de série annonce le suivant de la série « dans deux semaines » ; un épisode du XXe siècle annonce
+celui de la semaine suivante (le prochain de la série).
+
 ---
 
 ## Série 1 : Le Mali, du Mandé à l'empire
@@ -249,7 +258,7 @@ Rois, reines, guerriers, explorateurs, commerçants, savants, diplomates et pers
 - [ ] Julius Nyerere : le projet politique de l'unité tanzanienne
 - [ ] Jomo Kenyatta : de la lutte anticoloniale à la présidence du Kenya
 - [ ] Ahmed Ben Bella : les débuts de l'Algérie indépendante
-- [ ] Gamal Abdel Nasser : l'Égypte et le mouvement des non-alignés — la nationalisation du canal de Suez (1956)
+- [ ] Gamal Abdel Nasser : l'Égypte et le mouvement des non-alignés — la nationalisation du canal de Suez (1956) ▶ prochain XXe (choisi le 23/12/2026 : sa vraie voix est au carnet, Suez très filmé par les actualités libres)
   - short : 2026-12-23-nasser-mansheya-1954
 - [ ] L'assassinat de Thomas Sankara : les faits, les enquêtes et le procès — le procès de Ouagadougou (2021-2022)
 - [ ] Le panafricanisme : comment les intellectuels et dirigeants africains ont imaginé l'unité du continent
