@@ -285,7 +285,17 @@ def upload(episode: Path, channel: str) -> str:
     except Exception as e:   # noqa: BLE001 : jamais bloquant, la vidéo part sans miniature
         print(f"   ⚠️ miniature impossible ({type(e).__name__}: {str(e)[:120]})")
     return upload_video(str(videos[-1]), title, cfg["hf_repo"], cfg.get("hf_folder", channel), caption, title=title,
-                        cover=cover)
+                        cover=cover, playlist=playlist_of(plan, cfg))
+
+
+def playlist_of(plan: dict, cfg: dict) -> str:
+    """Playlist YouTube de l'épisode (23/12/2026) : un épisode long d'une série va dans la playlist de la série
+    (« Le Mali, du Mandé à l'empire »), sinon chacun dans sa collection (« Souverains », « Ce que disent les
+    sources »…, docs/frontieres.md, Positionnement) ; sans collection : la playlist par défaut de la chaîne."""
+    serie = (plan.get("serie") or {}).get("nom")
+    if plan.get("format") == "long" and serie:
+        return str(serie)
+    return str(plan.get("collection") or cfg.get("playlist_defaut") or "")
 
 
 VOIX_FILES = ("voice.wav", "timing.json", "words.json", "words_raw.json", "moteur.json", "incomplet.json")

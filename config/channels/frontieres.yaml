@@ -49,6 +49,10 @@ publish:
   hf_repo: "soradata/AIShortvideos"   # même dataset que les autres chaînes
   hf_folder: "frontieres"
   zernio_key_env: "ZERNIO_API_KEY_FRONTIERES"
+  # playlists YouTube (23/12/2026) : l'épisode choisit la sienne à l'upload (série, sinon collection : « Empires et
+  # royaumes », « Souverains », « Batailles et résistances », « Ce que disent les sources ») ; créées par Zernio au besoin
+  playlist_par_episode: true
+  playlist_defaut: "Tous les documentaires"
   # épisode long 16:9 de 8 à ~60 min : YouTube seulement (TikTok quand la chaîne fera aussi des Shorts)
   platforms:
     - {platform: youtube, account_env: YOUTUBE_ACCOUNT_ID_FRONTIERES}

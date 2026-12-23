@@ -11,6 +11,10 @@ publish:
   ordre: "file"                # la plus ancienne vidéo pas encore publiée (marque .publie sur Hugging Face)
   age_max_jours: 14
   zernio_key_env: "ZERNIO_API_KEY_FRONTIERES"
+  # playlists YouTube (23/12/2026) : l'épisode choisit la sienne à l'upload (série, sinon collection : « Empires et
+  # royaumes », « Souverains », « Batailles et résistances », « Ce que disent les sources ») ; créées par Zernio au besoin
+  playlist_par_episode: true
+  playlist_defaut: "Toutes les histoires en une minute"
   platforms:                   # le Short part sur YouTube Shorts et sur TikTok (compte créé le 13/12/2026)
     - {platform: youtube, account_env: YOUTUBE_ACCOUNT_ID_FRONTIERES}
     - {platform: tiktok,  account_env: TIKTOK_ACCOUNT_ID_FRONTIERES}

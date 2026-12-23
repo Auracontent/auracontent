@@ -37,6 +37,11 @@ class StoredVideo:
         return self.url.removesuffix(".mp4") + ".title"
 
     @property
+    def playlist_url(self) -> str:
+        """Playlist choisie par l'épisode (`.playlist`, une ligne), quand la chaîne la décide à l'upload."""
+        return self.url.removesuffix(".mp4") + ".playlist"
+
+    @property
     def date(self) -> str:
         return self.path_in_repo.rsplit("/", 1)[-1][:8]
 
@@ -53,6 +58,7 @@ def upload_video(
     caption: str | None = None,
     title: str | None = None,
     cover: str | None = None,
+    playlist: str | None = None,
 ) -> str:
     """Envoie la vidéo (et sa légende, son titre, sa miniature `cover` en JPEG) sur le dataset. Retourne le chemin
     dans le dépôt. La miniature (`<vidéo>.jpg`) est posée sur YouTube après la publication (youtube_thumbs.py)."""
@@ -75,6 +81,9 @@ def upload_video(
     if cover and os.path.exists(cover):
         _upload_with_retry(api, cover, path_in_repo.removesuffix(".mp4") + ".jpg", repo_id, f"Add cover for: {safe_topic}")
         print(f"✅ Miniature uploadée : {repo_id}/{path_in_repo.removesuffix('.mp4')}.jpg")
+    if playlist:   # playlist YouTube décidée par l'épisode (collection ou série), lue par cli/publish.py
+        _upload_with_retry(api, playlist.strip().encode("utf-8"), path_in_repo.removesuffix(".mp4") + ".playlist",
+                           repo_id, f"Add playlist for: {safe_topic}")
     if caption:
         caption_path = path_in_repo.removesuffix(".mp4") + ".txt"
         _upload_with_retry(api, caption.encode("utf-8"), caption_path, repo_id, f"Add caption for: {safe_topic}")
