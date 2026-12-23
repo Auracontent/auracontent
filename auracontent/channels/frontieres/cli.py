@@ -289,17 +289,78 @@ def withdraw(episode: Path) -> None:
     print(f"   {episode.name} : voix, planche et rendu effacés ; le plan et les archives restent")
 
 
+def rattraper_miniatures(root: Path, max_n: int = 12) -> int:
+    """Miniatures des épisodes déjà déposés sans miniature (avant le 23/12/2026, ou miniature ratée à l'upload) :
+    seule l'image d'ouverture est retéléchargée (dans un dossier temporaire, rien n'est versionné), la miniature est
+    rendue comme à l'upload et déposée à côté de la vidéo sur Hugging Face ; publisher.yml la pose ensuite sur
+    YouTube. La présence du .jpg sur Hugging Face sert de marqueur : chaque épisode n'est traité qu'une fois."""
+    import shutil
+    import tempfile
+    from huggingface_hub import HfApi
+    from auracontent.channels.config import load_channel_config
+    from auracontent.services.publishing.hf_storage import _upload_with_retry
+    api = HfApi(token=__import__("os").getenv("HF_TOKEN"))
+    files: dict[str, set] = {}
+    done = 0
+    for pubf in sorted(root.glob("**/publication.json"), reverse=True):
+        ep = pubf.parent
+        try:
+            pub = json.loads(pubf.read_text(encoding="utf-8")); plan = json.loads((ep / "plan.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        hf = pub.get("hf") or ""
+        if not hf.endswith(".mp4") or not (ep / "voice" / "timing.json").exists():
+            continue
+        channel = "frontieres_shorts" if hf.startswith("frontieres-shorts/") else "frontieres"
+        repo = load_channel_config(channel)["publish"]["hf_repo"]
+        if repo not in files:
+            files[repo] = set(api.list_repo_files(repo_id=repo, repo_type="dataset"))
+        jpg = hf.removesuffix(".mp4") + ".jpg"
+        if hf not in files[repo] or jpg in files[repo]:
+            continue
+        key = plan.get("miniature_image") or next(
+            (s["image"] for s in plan.get("shots", []) if s.get("image") in (plan.get("images") or {})
+             and s.get("type", "image") in ("image", "citation")), None)
+        if not key:
+            print(f"   ⏭️ {ep.name} : aucune archive pour la miniature"); continue
+        first = next((s for s in plan.get("shots", []) if s.get("image") == key), {})
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td) / ep.name
+            (tmp / "voice").mkdir(parents=True)
+            shutil.copy(ep / "voice" / "timing.json", tmp / "voice" / "timing.json")
+            light = {k: v for k, v in plan.items() if k not in ("films", "reconstitutions", "paroles", "shots", "images")}
+            light["images"] = {key: plan["images"][key]}
+            light["lines"] = [{k: v for k, v in ln.items() if k != "parole"} for ln in plan.get("lines", [])]
+            light["shots"] = [{"from": 0, "to": "fin", "image": key,
+                               "keys": first.get("keys") or [[0, 0.5, 0.45, 0.75], [1, 0.5, 0.45, 0.7]]}]
+            (tmp / "plan.json").write_text(json.dumps(light, ensure_ascii=False), encoding="utf-8")
+            try:
+                commons.fetch(tmp)
+                cover = Renderer(tmp, load(tmp)).cover(tmp / "out" / "cover.jpg")
+                _upload_with_retry(api, str(cover), jpg, repo, f"Add cover for: {ep.name}")
+                print(f"   🖼️ {ep.name} : miniature déposée ({jpg})"); done += 1
+            except Exception as e:   # noqa: BLE001 : un épisode raté n'empêche pas les autres
+                print(f"   ⚠️ {ep.name} : miniature impossible ({type(e).__name__}: {str(e)[:120]})")
+        if done >= max_n:
+            break
+    return done
+
+
 VOIX_INCOMPLETE = 75   # code de sortie : voix à finir au prochain lancement (le workflow ne monte pas, sans erreur)
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("episode", type=Path)
-    ap.add_argument("step", choices=["fetch", "voice", "stills", "render", "all", "upload", "shorts", "retirer"])
+    ap.add_argument("step", choices=["fetch", "voice", "stills", "render", "all", "upload", "shorts", "retirer",
+                                     "miniatures"])
     ap.add_argument("--workers", type=int, default=None)
     ap.add_argument("--channel", default="frontieres", help="chaîne dont la section publish sert à l'upload")
     a = ap.parse_args(argv)
     ep = a.episode.resolve()
+    if a.step == "miniatures":                       # `cli episodes/frontieres miniatures` : rattrapage des miniatures
+        print(f"   {rattraper_miniatures(ep)} miniature(s) rattrapée(s)")
+        return 0
     if not (ep / "plan.json").exists():
         print(f"plan.json introuvable dans {ep}", file=sys.stderr); return 2
     steps = ["fetch", "voice", "stills", "render"] if a.step == "all" else [a.step]

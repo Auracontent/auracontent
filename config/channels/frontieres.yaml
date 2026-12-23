@@ -59,7 +59,7 @@ publish:
     client_id_env: YT_CLIENT_ID_FRONTIERES
     client_secret_env: YT_CLIENT_SECRET_FRONTIERES
     refresh_token_env: YT_REFRESH_TOKEN_FRONTIERES
-    jours: 10
+    jours: 30   # rattrapage : les épisodes déposés avant les miniatures (cli … miniatures) passent aussi
     attente_min: 15
   first_comment: "🗺️ Quel royaume, quel roi, quel objet veux-tu voir dans la prochaine vidéo ? Dis-le en commentaire."
   stats:
