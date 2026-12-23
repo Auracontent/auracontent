@@ -31,6 +31,10 @@ on:
         description: "frontieres : avec frontieres_episode, retire la vidéo déposée (et ses Shorts pas encore publiés) de Hugging Face, efface la voix et la relit, puis remonte et redépose"
         type: boolean
         default: false
+      frontieres_refaire_images:
+        description: "frontieres : avec frontieres_episode, retire la vidéo déposée (pas encore publiée), GARDE la voix, et le réalisateur remplace les archives refusées par la planche (déjà vues ailleurs, etc.), puis remonte et redépose"
+        type: boolean
+        default: false
       frontieres_auto:
         description: "frontieres : mode automatique, appel quotidien de cron-job (10 h 17) : écrit l'épisode de la semaine le lundi, avance la voix chaque jour, monte et dépose quand elle est complète"
         type: boolean
@@ -259,6 +263,7 @@ jobs:
         id: ep
         env:
           REDO: ${{ inputs.frontieres_episode }}   # l'épisode à reprendre, tapé au lancement manuel
+          REFAIRE_IMAGES: ${{ inputs.frontieres_refaire_images }}   # images à refaire, voix gardée
         run: |
           D=$(date -u +%Y-%m-%d)
           B=episodes/frontieres; [ "$FORMAT" = long ] && B=episodes/frontieres/longs
@@ -300,7 +305,9 @@ jobs:
           fi
           # Reprise d'un épisode déjà écrit et sans PROBLEME.md : pas besoin du réalisateur, le workflow avance seul
           # (archives, voix, planche, rendu) ; avec PROBLEME.md, le réalisateur reprend la main.
-          if [ -n "$R" ] && [ -f "$R/plan.json" ] && [ ! -f "$R/PROBLEME.md" ]; then
+          if [ -n "$R" ] && [ "$REFAIRE_IMAGES" = true ]; then   # images à refaire : le réalisateur reprend
+            echo "action=realisateur" >> "$GITHUB_OUTPUT"; echo "director=true" >> "$GITHUB_OUTPUT"; echo "Images à refaire : $R (voix gardée)"
+          elif [ -n "$R" ] && [ -f "$R/plan.json" ] && [ ! -f "$R/PROBLEME.md" ]; then
             echo "action=reprise" >> "$GITHUB_OUTPUT"; echo "director=false" >> "$GITHUB_OUTPUT"; echo "Reprise directe de $R (sans réalisateur)"
           else
             echo "action=realisateur" >> "$GITHUB_OUTPUT"; echo "director=true" >> "$GITHUB_OUTPUT"
@@ -364,6 +371,24 @@ jobs:
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A "$E" episodes/frontieres/shorts
           git diff --cached --quiet || (git commit -q -m "chore(frontieres): $(basename "$E") retiré, voix à refaire" && git pull -q --rebase && git push -q)
+
+      # Images à refaire sur un épisode déjà déposé (23/12/2026) : dépôt retiré avant qu'il parte sur YouTube, voix gardée ;
+      # PROBLEME.md dit au réalisateur ce que la planche refuse (archives déjà vues : [deja_vu])
+      - name: Refaire les images (retrait du dépôt, voix gardée)
+        if: ${{ steps.ep.outputs.action != 'rien' && inputs.frontieres_refaire_images == true && steps.ep.outputs.episode != '' }}
+        env:
+          E: ${{ steps.ep.outputs.episode }}
+        run: |
+          E="${E%/}"
+          uv run python -m auracontent.channels.frontieres.cli "$E" retirer --garder-voix
+          { echo "# Images à refaire (voix gardée)"; echo;
+            echo "La voix est lue : ne touche à aucune phrase. Remplace dans plan.json les archives que la planche refuse"
+            echo "(\`[deja_vu]\` : déjà montrées dans un épisode long précédent, au plus 15 %), par d'autres archives libres"
+            echo "du même lieu, du même objet ou de la même époque ; relance fetch puis stills jusqu'à une planche propre,"
+            echo "supprime ce fichier, commite." ; } > "$E/PROBLEME.md"
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A "$E" episodes/frontieres/shorts
+          git diff --cached --quiet || (git commit -q -m "chore(frontieres): $(basename "$E") retiré, images à refaire" && git pull -q --rebase && git push -q)
 
       # Blocs de voix déjà lus (format long) : gardés d'un lancement à l'autre, pour ne pas relire après un quota épuisé
       # (sauf voix à refaire : les anciens blocs sont justement ceux qui sont faux)
