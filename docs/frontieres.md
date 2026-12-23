@@ -549,6 +549,18 @@ Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits i
   le cadrage) la met en fond de la miniature. Il faut l'accès YouTube
   de la chaîne une fois (secrets `YT_CLIENT_ID_FRONTIERES`, `YT_CLIENT_SECRET_FRONTIERES`, `YT_REFRESH_TOKEN_FRONTIERES`,
   `scripts/youtube_token.py`) et une chaîne validée par téléphone ; sans eux, la vidéo part sans miniature.
+- **Facebook** (23/12/2026, page facebook.com/avantlesfrontieres) : publiée en direct par l'API Graph
+  (`auracontent/services/publishing/facebook.py`, section `publish.facebook` des deux YAML), sans Zernio. Short = Reel
+  (jusqu'à 90 s ; au-delà, vidéo de page), épisode long = vidéo de page ; la légende finit par le lien de la chaîne
+  YouTube. Jamais bloquant : une erreur Facebook n'empêche ni YouTube ni TikTok, ni ne fait republier le lendemain.
+  Secrets `FB_PAGE_ID_FRONTIERES` et `FB_PAGE_TOKEN_FRONTIERES` (jeton de PAGE qui n'expire pas), obtenus une fois :
+  1. developers.facebook.com → Mes apps → Créer une app (cas d'usage « Gérer tout sur votre Page »), laissée en mode
+     développement (suffit pour publier sur sa propre page).
+  2. Outils → Explorateur de l'API Graph : choisir l'app, « Obtenir un jeton d'utilisateur » avec `pages_show_list`,
+     `pages_read_engagement`, `pages_manage_posts`.
+  3. Outils → Débogueur de token d'accès : coller ce jeton → « Prolonger le token d'accès » (jeton de 60 jours).
+  4. Dans l'explorateur, avec le jeton prolongé : `GET me/accounts` → l'`access_token` de la page (il n'expire pas) et
+     son `id`. Les deux vont dans les secrets GitHub, jamais ailleurs.
 
 ## 12. Le format long (8 à ~40 min, 16:9) : un récit continu
 
