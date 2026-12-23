@@ -26,6 +26,8 @@ Une exception justifiée s'écrit dans plan.json : `"lint_ok": {"map": "raison",
 """
 from __future__ import annotations
 
+import json
+
 import re
 import unicodedata
 from collections import Counter
@@ -48,6 +50,8 @@ SHORT_WORDS_LIMIT = 420           # ~2 min 50 avec Orus, carton final compris : 
 SHORT_MAX_SECONDS = 170.0         # durée réelle (voix lue + carton final), mesurée avant la planche : marge sous les 3 min
 # Format long (`"format": "long"`, 8 à 20 min) : un récit continu, sans cartons de chapitre (12/12 : « comme La
 # Folle Histoire ») ; autres bornes, pas de boucle, carte dans la 1re minute, musique aux moments forts seulement.
+DEJA_VU_SINCE = "2026-12-20"   # épisodes longs datés de ce jour ou après : archives des épisodes longs précédents comptées
+DEJA_VU_MAX = 0.15             # part au plus des archives d'un épisode long déjà montrées dans un épisode long précédent
 LONG_WORDS_MIN, LONG_WORDS_MAX = 1100, 9000   # 8 à ~60 min (~150 mots/min mesurés) : le réalisateur choisit selon la matière (section 12)
 WORDS_PER_ARCHIVE = 32                         # au plus ~32 mots de voix par archive différente (Béhanzin : 28, Blood River : 29)
 # Ouverture : le 1er plan (le sujet de la phrase 0) reste à l'écran assez longtemps pour être vu, et en format long la
@@ -157,6 +161,40 @@ def sameness(plan: dict, history: list[dict]) -> list[str]:
 EXTRAIT_SKIP = ("map", "ouverture", "longueur", "boucle", "date", "tic", "ressemble", "densite", "chapitres", "rythme")
 
 
+def _src(v) -> str:
+    """Identité d'une archive : le fichier Commons ou la référence du musée, quelle que soit la forme de l'entrée."""
+    if isinstance(v, dict):
+        v = v.get("file") or v.get("src") or v.get("id") or v.get("url") or json.dumps(v, sort_keys=True)
+    return str(v).strip().replace("_", " ")
+
+
+def deja_vu(plan: dict, shots: list[dict], history: list[dict], err, warnings) -> None:
+    """Épisode long (23/12/2026, Soundiata : 54 de ses 84 archives venaient de Soumaoro, publié deux jours avant) :
+    au plus 15 % des archives montrées ont déjà servi dans un épisode long précédent ; au-delà, on cherche d'autres
+    archives (même lieu, autre photo ; autre objet du même musée ; gravure, manuscrit, carte ancienne)."""
+    imgs = plan.get("images") or {}
+    used = {s.get("image") for s in shots if s.get("image") in imgs}
+    for s in shots:                                   # écrans partagés (haut / bas)
+        for part in ("top", "bottom"):
+            if isinstance(s.get(part), dict) and s[part].get("image") in imgs:
+                used.add(s[part]["image"])
+    seen = {}
+    for h in history:
+        for v in (h.get("images") or {}).values():
+            seen.setdefault(_src(v), h.get("slug") or h.get("title", "?"))
+    again = sorted(k for k in used if _src(imgs[k]) in seen)
+    if not used or not again:
+        return
+    part = len(again) / len(used)
+    msg = (f"{len(again)} archives sur {len(used)} ({part:.0%}) déjà montrées dans un épisode long précédent "
+           f"(au plus {DEJA_VU_MAX:.0%}) : " + ", ".join(f"{k} ({seen[_src(imgs[k])]})" for k in again[:40])
+           + (" …" if len(again) > 40 else "") + " ; remplace-les par d'autres archives du même lieu ou du même objet")
+    if part > DEJA_VU_MAX:
+        err("deja_vu", msg)
+    else:
+        warnings.append(f"[deja_vu] {msg}")
+
+
 def check(plan: dict, shots: list[dict], history: list[dict] | None = None,
           episode_date: str | None = None) -> tuple[list[str], list[str]]:
     """Voir _check ; un Short tiré d'un épisode long (`extrait_de`) garde les règles des documents (journal, film,
@@ -193,6 +231,8 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
     if history is not None:
         for m in tics(plan, history):
             err("tic", m)
+    if plan.get("format") == "long" and history and episode_date and episode_date >= DEJA_VU_SINCE:
+        deja_vu(plan, shots or plan.get("shots", []), history, err, warnings)
 
     lines = plan.get("lines", [])
     if lines and opens_on_date(lines[0].get("text", "")):

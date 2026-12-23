@@ -604,7 +604,13 @@ personnages et retournements) peut aller jusqu'à 60 minutes ; au-delà de ~6 00
 (6 à 10 minutes) : **la qualité passe avant la durée**, une vidéo courte et dense vaut mieux qu'une longue qui
 tourne en rond. Jamais de remplissage : une longue vidéo qui répète les mêmes images décroche le public.
 `lint` vérifie la densité (`[densite]`) : au moins une archive différente pour ~32 mots de voix (9 000 mots demandent
-~280 archives). Avant d'écrire long, cherche d'abord les archives ; écris ensuite à leur mesure.
+~280 archives). **Des images nettes** (23/12/2026) : une archive plein écran fait au moins 1 200 px de côté (1 600 conseillés)
+en format long, 900 (1 200) en Short (`[nettete]`) ; même pour les époques lointaines, prends la meilleure version
+(musées en haute définition : The Met, Cleveland, Art Institute ; fichiers Commons de grande taille), sinon montre
+l'objet en entier (`"cadre": "entier"`). **Pas d'archive déjà vue** (23/12/2026) : au plus 15 % des archives d'un épisode long ont déjà servi
+dans un épisode long précédent (`[deja_vu]`, la liste est donnée) ; une série sur un même lieu cherche d'autres photos
+du lieu, d'autres objets, d'autres gravures. Refaire les images d'un épisode déposé, voix gardée :
+`frontieres_refaire_images` avec `frontieres_episode`. Avant d'écrire long, cherche d'abord les archives ; écris ensuite à leur mesure.
 
 **Écriture** :
 - **Ouverture (30 à 60 s)** : on entre au milieu de la scène la plus forte, au présent (« La nuit du 16 novembre 1892,

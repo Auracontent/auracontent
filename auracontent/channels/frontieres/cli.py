@@ -80,12 +80,45 @@ def _date(ep: Path) -> str | None:
     return ep.name[:10] if re.match(r"\d{4}-\d{2}-\d{2}-", ep.name) else None
 
 
+NETTETE_SINCE = "2026-12-24"   # épisodes datés de ce jour ou après : archives trop petites refusées
+NETTETE_MIN = {"long": (1200, 1600), "short": (900, 1200)}   # (refus, avertissement) : plus grand côté en pixels
+
+
+def sharpness(r: Renderer, warnings: list[str]) -> list[str]:
+    """Qualité d'image (23/12/2026, demande du créateur : « miser sur la qualité ») : une archive dont le plus grand
+    côté est sous le seuil devient floue à l'écran (1920 px de large en 16:9, et le mouvement zoome encore).
+    Plans `cadre: entier` (objet montré en entier sur fond) et reconstitutions générées exceptés."""
+    d = _date(r.ep)
+    if not d or d < NETTETE_SINCE:
+        return []
+    from PIL import Image
+    lo, hi = NETTETE_MIN["long" if r.fmt == "long" else "short"]
+    bad = []
+    for key in sorted({s.get("image") for s in r.shots if s.get("image") and s.get("type", "image") == "image"
+                       and s.get("cadre") != "entier"}):
+        f = next(iter(sorted((r.ep / "img").glob(f"{key}.*"))), None)
+        if f is None or f.suffix.lower() not in (".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"):
+            continue
+        try:
+            side = max(Image.open(f).size)
+        except OSError:
+            continue
+        if side < lo:
+            bad.append(f"{key} ({side} px)")
+        elif side < hi:
+            warnings.append(f"[nettete] {key} : {side} px de large au plus, limite pour un plan plein écran")
+    return [f"[nettete] archives trop petites (moins de {lo} px), floues à l'écran : " + ", ".join(bad)
+            + " ; prends une version plus grande (autre fichier Commons, musée en haute définition) ou montre-les "
+              "en entier (\"cadre\": \"entier\")"] if bad else []
+
+
 def check_plan(r: Renderer) -> None:
     """Règles éditoriales (lint.py) : les avertissements s'affichent, les erreurs bloquent la planche."""
     errors, warnings = lint.check(r.plan, r.shots, _history(r.ep), _date(r.ep))
     if r.plan.get("format") == "long" and r.plan.get("shorts"):   # passages choisis pour les Shorts (shorts.py)
         from . import shorts as _shorts
         errors += [f"[shorts] {m}" for m in _shorts.problems(r.plan, r.tl)]
+    errors += sharpness(r, warnings)
     for w in warnings:
         print(f"   ⚠️ {w}")
     if errors:
@@ -248,7 +281,7 @@ def upload(episode: Path, channel: str) -> str:
 VOIX_FILES = ("voice.wav", "timing.json", "words.json", "words_raw.json", "moteur.json", "incomplet.json")
 
 
-def withdraw(episode: Path) -> None:
+def withdraw(episode: Path, garder_voix: bool = False) -> None:
     """Refaire un épisode déposé mais raté (voix fausse, Soumaoro du 14/12) : retire de Hugging Face la vidéo et ses
     Shorts pas encore publiés, efface leurs dossiers de Shorts, la voix (blocs compris), la planche et le rendu. Le
     plan et les archives restent : la reprise relit la voix, refait planche, montage, dépôt et Shorts. Refusé si la
@@ -278,6 +311,12 @@ def withdraw(episode: Path) -> None:
         shutil.rmtree(d)
         print(f"   Short effacé : {d.name}")
     v = episode / "voice"
+    if garder_voix:          # refaire les images seulement (23/12/2026) : la voix lue reste, planche et rendu s'effacent
+        shutil.rmtree(episode / "out", ignore_errors=True)
+        for f in ("stills.jpg", "stills_times.json"):
+            (episode / f).unlink(missing_ok=True)
+        print(f"   {episode.name} : dépôt, planche et rendu effacés ; la voix et le plan restent")
+        return
     for f in VOIX_FILES:
         (v / f).unlink(missing_ok=True)
     for g in list(v.glob("gemini_*.wav")):
@@ -368,6 +407,7 @@ def main(argv=None) -> int:
     ap.add_argument("step", choices=["fetch", "voice", "stills", "render", "all", "upload", "shorts", "retirer",
                                      "miniatures"])
     ap.add_argument("--workers", type=int, default=None)
+    ap.add_argument("--garder-voix", action="store_true", help="retirer : garde la voix (refaire les images seulement)")
     ap.add_argument("--channel", default="frontieres", help="chaîne dont la section publish sert à l'upload")
     a = ap.parse_args(argv)
     ep = a.episode.resolve()
@@ -400,7 +440,7 @@ def main(argv=None) -> int:
             for d in _shorts.make(ep):
                 print(f"   ▶ {d}")
         elif s == "retirer":
-            withdraw(ep)
+            withdraw(ep, a.garder_voix)
         elif s == "upload":
             path = upload(ep, a.channel)
             (ep / "publication.json").write_text(json.dumps(    # marqueur : l'épisode est déposé, à publier
