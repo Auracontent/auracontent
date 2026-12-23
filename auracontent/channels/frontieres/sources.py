@@ -43,7 +43,7 @@ class NotFree(RuntimeError):
 
 
 def is_external(title: str) -> bool:
-    return title.split(":", 1)[0] in ("met", "loc", "cma", "aic")
+    return title.split(":", 1)[0] in ("met", "loc", "cma", "aic", "si", "flickr", "nara")
 
 
 def met_info(object_id: str) -> dict:
@@ -119,8 +119,14 @@ def aic_info(object_id: str) -> dict:
 
 def info(title: str) -> dict:
     """Métadonnées d'un document « met:… », « loc:… », « cma:… » ou « aic:… » (NotFree si non libre)."""
+    from . import sources_plus as P
     kind, ident = title.split(":", 1)
-    return {"met": met_info, "loc": loc_info, "cma": cma_info, "aic": aic_info}[kind](ident.strip())
+    fn = {"met": met_info, "loc": loc_info, "cma": cma_info, "aic": aic_info, "si": P.si_info,
+          "flickr": P.flickr_info, "nara": P.nara_info}[kind]
+    try:
+        return fn(ident.strip())
+    except P.NotFree as e:            # même refus que les autres sources
+        raise NotFree(str(e)) from e
 
 
 # ---------- recherche ----------
@@ -212,6 +218,14 @@ def search_films(q: str, n: int) -> list[dict]:
         "srnamespace": 6, "srlimit": n * 2})
     r.raise_for_status()
     titles = [x["title"] for x in r.json().get("query", {}).get("search", [])]
+    try:                                       # Voice of America : ses propres vidéos sont dans le domaine public
+        voa = requests.get(COMMONS_API, headers=UA, timeout=60, params={
+            "action": "query", "format": "json", "list": "search", "srnamespace": 6, "srlimit": n,
+            "srsearch": f'{q} "Voice of America" filetype:video'})
+        voa.raise_for_status()
+        titles += [x["title"] for x in voa.json().get("query", {}).get("search", []) if x["title"] not in titles]
+    except requests.RequestException:
+        pass
     meta = films.info(titles) if titles else {}
     out = []
     for t in titles:
@@ -286,7 +300,7 @@ def search_paroles(q: str, n: int) -> list[dict]:
     ont le son) et Library of Congress ; licences contrôlées par paroles.py. À écouter ensuite (paroles ecouter)."""
     from . import films, paroles
     titles = commons_person_files(q)
-    for words in [q] + [f"{q} {w}" for w in SPEECH_WORDS[:4]]:
+    for words in [q] + [f"{q} {w}" for w in SPEECH_WORDS[:4]] + [f'{q} "Voice of America"']:
         for ft in ("audio", "video"):
             try:
                 res = _commons({"list": "search", "srsearch": f"{words} filetype:{ft}", "srnamespace": 6, "srlimit": n})
@@ -307,7 +321,13 @@ def search_paroles(q: str, n: int) -> list[dict]:
         out += search_loc_media(q, n)
     except requests.RequestException as e:
         print(f"   Library of Congress indisponible : {type(e).__name__}")
-    return out[: 3 * n]
+    from . import sources_plus
+    for kind in ("audio", "video"):           # Archives nationales américaines : discours, visites officielles, VOA
+        try:
+            out += sources_plus.search_nara(q, n, kind)
+        except (requests.RequestException, sources_plus.NotFree, KeyError, ValueError) as e:
+            print(f"   NARA ({kind}) indisponible : {str(e)[:90] or type(e).__name__}")
+    return out[: 4 * n]
 
 
 def search(q: str, n: int = 8) -> list[dict]:
@@ -317,6 +337,8 @@ def search(q: str, n: int = 8) -> list[dict]:
             res += fn(q, n)
         except requests.RequestException as e:
             print(f"   {fn.__name__} indisponible : {type(e).__name__}")
+    from . import sources_plus
+    res += sources_plus.search_images(q, n)       # Smithsonian, Flickr (Commons), Archives nationales américaines
     return res
 
 
@@ -355,7 +377,8 @@ def main(argv=None) -> int:
     for r in search(a.query, a.n):
         mark = "✅" if r["free"] else "⛔"
         print(f"{mark} [{r['source']}] {r['id']}\n     {r['title'][:110]}\n     licence : {r['license']}  aperçu : {r['preview']}")
-    print("\nÀ mettre dans plan.json \"images\" : l'identifiant (File:…, met:…, loc:…, cma:…, aic:…). ⛔ = pas libre : interdit.")
+    print("\nÀ mettre dans plan.json \"images\" : l'identifiant (File:…, met:…, loc:…, cma:…, aic:…, si:…, flickr:…, "
+          "nara:…). ⛔ = pas libre : interdit.")
     return 0
 
 

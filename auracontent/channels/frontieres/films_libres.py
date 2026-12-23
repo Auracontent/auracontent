@@ -21,7 +21,7 @@ import requests
 
 from .commons import UA
 
-PREFIXES = ("ia:", "loc:", "europeana:")
+PREFIXES = ("ia:", "loc:", "europeana:", "nara:")
 # Internet Archive : seules ces collections sont sûres (domaine public vérifié par l'archive ou par la loi
 # américaine) ; ailleurs, seulement une licence Creative Commons libre écrite dans la notice.
 IA_FREE_COLLECTIONS = {"prelinger", "universal_newsreels", "fedflix", "nasa", "usgovernmentdocuments",
@@ -130,6 +130,12 @@ def europeana_info(rid: str) -> dict:
 def info(ref: str) -> dict:
     """Métadonnées d'un film hors Commons, au format de films.info ; {} si introuvable."""
     kind, _, ident = ref.partition(":")
+    if kind == "nara":                         # Archives nationales américaines (sources_plus.py)
+        from . import sources_plus
+        try:
+            return sources_plus.nara_info(ident, "video")
+        except sources_plus.NotFree:
+            return {}
     return {"ia": ia_info, "loc": loc_info, "europeana": europeana_info}[kind](ident)
 
 
@@ -171,11 +177,16 @@ def search(q: str, n: int) -> list[dict]:
     """Films libres hors Commons, chacun vérifié (licence, IA, définition) comme au téléchargement."""
     from . import films
     found = []
-    for fn, name in ((search_ia, "Internet Archive"), (search_loc, "Library of Congress"), (search_europeana, "Europeana")):
+    from . import sources_plus
+
+    def nara(q, n):
+        return [{"id": x["id"], "title": x["title"], "detail": x.get("detail", "")} for x in sources_plus.search_nara(q, n, "video")]
+    for fn, name in ((search_ia, "Internet Archive"), (search_loc, "Library of Congress"), (search_europeana, "Europeana"),
+                     (nara, "Archives nationales américaines")):
         try:
             found += [dict(x, source=name) for x in fn(q, n)]
-        except requests.RequestException as e:
-            print(f"   {name} indisponible : {type(e).__name__}")
+        except (requests.RequestException, sources_plus.NotFree) as e:
+            print(f"   {name} indisponible : {str(e)[:90] or type(e).__name__}")
     out = []
     for x in found:
         try:

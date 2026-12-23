@@ -342,6 +342,22 @@ des autres chaînes), sinon `GEMINI_API_KEY`.
 
 ## 7. Les plans (`"shots"`)
 
+**Plus de sources libres pour chaque épisode (23/12/2026)**, cherchées par `sources "<sujet>"` (images),
+`--films` et `--paroles` en même temps que Commons, sans rien à faire de plus :
+- **Smithsonian Open Access** (`si:`) : Musée national d'art africain, photos d'Eliot Elisofon, objets en haute
+  définition ; seulement CC0 (`SMITHSONIAN_API_KEY`, sinon DEMO_KEY).
+- **Flickr, dont Flickr Commons** (`flickr:`) : « Africa Through a Lens » des Archives nationales britanniques
+  (1860-1970) ; seulement « No known copyright restrictions », « US Government Work », CC0, domaine public, CC BY,
+  CC BY-SA (`FLICKR_API_KEY`).
+- **Archives nationales américaines** (`nara:`) : photos, films de l'USIA et de la Maison-Blanche (visites de
+  Nkrumah, Sélassié, Sékou Touré, Lumumba…), sons ; seulement « Unrestricted » (`NARA_API_KEY`).
+- **Voice of America** : ses propres vidéos et sons sont dans le domaine public ; on les prend sur Commons
+  (licence « PD-USGov-VOA »), jamais ce qu'elle diffuse sous licence d'agence (AP, AFP, Reuters).
+Une clé absente fait seulement sauter la source. Pour les époques sans photo, ces sources servent surtout pour les
+objets et les lieux ; pour le XXe siècle, pour les films et les voix. Pour les recherches seulement (jamais dans
+l'image) : Endangered Archives (CC BY-NC), Africa Media Program, Digital Benin (droits de chaque musée), NFB, AfriDocs,
+TV5MONDE+, INA, Pathé, archives de l'ONU.
+
 Bornes en références de temps : `0`, `"L3"`, `"L3@0.5"`, `"L3.end"`, `"w:mot@L3"`, `"end"`, `"fin"`, avec décalage
 `"L3+0.4"`. Les plans se suivent sans trou, du `0` à `"fin"` (carton final compris).
 
@@ -799,7 +815,8 @@ lumière chaude ; jamais une carte, un texte d'archive à lire ou un paysage vid
 de la section 11 : « 1892 : le roi qui a brûlé son palais plutôt que de le livrer ». La légende (`"caption"`) finit sur
 une question qui appelle un commentaire.
 
-**Archives sombres, citations et vraies voix** (22/12/2026). Pour les sujets graves (un discours, une guerre, une
+**Archives sombres, citations et vraies voix** (22/12/2026 ; témoins, historiens, chefs traditionnels et griots aussi,
+le 23/12, s'ils sont enregistrés sous licence libre : `"qualite"` dans `"paroles"`, carnet `paroles carnet --qualite`). Pour les sujets graves (un discours, une guerre, une
 indépendance), et pour **tous les Shorts natifs depuis le 23/12/2026** (look imposé : `marque.short` de
 `config/channels/frontieres.yaml`, `lint` : `[look]`), le ton des actualités d'époque :
 - `"grade": "sombre"` : noir et blanc dur, noirs denses, grain marqué, bords sombres (images et films).
