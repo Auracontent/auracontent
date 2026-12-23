@@ -56,6 +56,14 @@ jobs:
       # Miniatures personnalisées (section publish.miniatures du YAML de la chaîne) : posées une fois la vidéo traitée
       # par YouTube (quelques minutes) ; une chaîne sans cette section ou sans accès YouTube est ignorée. Jamais
       # bloquant : la vidéo est déjà en ligne.
+      # Épisodes d'Avant les Frontières déposés sans miniature (avant le 23/12/2026, ou ratée à l'upload) : l'image
+      # d'ouverture est retéléchargée et la miniature déposée sur Hugging Face, une seule fois par épisode.
+      - name: 🖼️ Rattraper les miniatures (Avant les Frontières)
+        continue-on-error: true
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: uv run python -m auracontent.channels.frontieres.cli episodes/frontieres miniatures
+
       - name: 🖼️ Miniatures personnalisées
         continue-on-error: true
         env:
