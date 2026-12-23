@@ -238,7 +238,9 @@ jobs:
       SHORT_AUTO: ${{ (inputs.frontieres_short_auto || ((github.event.inputs.channel || github.event.client_payload.channel || 'all') == 'all' && (inputs.bonhomme_episode == '' || inputs.bonhomme_episode == null))) && 'true' || 'false' }}
       SHORTS_SEULS: ${{ inputs.frontieres_format == 'shorts' && 'true' || 'false' }}
       AUTO: ${{ inputs.frontieres_auto && 'true' || 'false' }}
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_FRONTIERES || secrets.GEMINI_API_KEY }}   # quota à part si GEMINI_API_KEY_FRONTIERES existe (épisode long et Shorts natifs : la même clé)
+      # épisode long : sa propre clé si GEMINI_API_KEY_FRONTIERES_LONGS existe (quota à lui, les Shorts n'y touchent plus) ;
+      # sinon GEMINI_API_KEY_FRONTIERES (Shorts et long), sinon la clé commune
+      GEMINI_API_KEY: ${{ (((inputs.frontieres_short_auto || ((github.event.inputs.channel || github.event.client_payload.channel || 'all') == 'all' && (inputs.bonhomme_episode == '' || inputs.bonhomme_episode == null))) && 'short' || inputs.frontieres_auto && 'long' || (inputs.frontieres_format == 'shorts' && 'long') || inputs.frontieres_format || 'short') == 'long' && secrets.GEMINI_API_KEY_FRONTIERES_LONGS) || secrets.GEMINI_API_KEY_FRONTIERES || secrets.GEMINI_API_KEY }}
       EUROPEANA_API_KEY: ${{ secrets.EUROPEANA_API_KEY }}   # films libres d'Europeana (facultatif, clé gratuite)
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       WIKIMEDIA_CONTACT: ${{ secrets.WIKIMEDIA_CONTACT }}

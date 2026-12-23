@@ -286,7 +286,9 @@ l'épisode en clonant la même voix : 10 s d'Orus gardées automatiquement aprè
 parasite, saturation, niveau, alignement mot à mot) ; la meilleure est gardée, 3 tours au plus. Jamais deux voix dans
 une vidéo : si le secours échoue aussi, l'étape échoue (PROBLEME.md).
 
-Clé Gemini : `GEMINI_API_KEY_FRONTIERES` si elle existe (quota à part), sinon `GEMINI_API_KEY`.
+Clé Gemini : pour l'épisode long, `GEMINI_API_KEY_FRONTIERES_LONGS` si elle existe (23/12/2026 : quota à lui seul,
+les Shorts n'y touchent plus ; clé d'un autre projet Google AI Studio) ; sinon `GEMINI_API_KEY_FRONTIERES` (quota à part
+des autres chaînes), sinon `GEMINI_API_KEY`.
 
 ## 6. Choisir et cadrer les archives
 
