@@ -43,7 +43,11 @@ jobs:
           @semantic-release/github
           conventional-changelog-conventionalcommits@8
 
+      # Sans e-mail (choix du créateur, 23/12/2026) : un échec de version ne fait pas échouer le job (pas de mail
+      # « Run failed ») ; l'erreur reste lisible dans le journal. Pas de commentaire ni d'issue créés par
+      # @semantic-release/github non plus (.releaserc).
       - name: Run semantic-release
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN }} # Fine-grained PAT (contents/issues/PR write) from Developer settings
         run: npx semantic-release
