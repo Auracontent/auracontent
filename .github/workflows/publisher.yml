@@ -7,6 +7,10 @@ on:
         description: "Chaînes à publier, séparées par des espaces (ex : mystery finance frontieres_shorts)"
         required: false
         default: "mystery finance frontieres_shorts"
+      miniatures_seulement:
+        description: "Miniatures seulement : rattrape et pose les miniatures sur YouTube, sans rien publier"
+        type: boolean
+        default: false
 
 jobs:
   publier_video:
@@ -37,6 +41,7 @@ jobs:
 
       # Les noms des variables utilisées par chaque chaîne sont dans config/channels/<chaîne>.yaml (section publish)
       - name: 🚀 Publier
+        if: ${{ github.event.inputs.miniatures_seulement != 'true' }}
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           # mystery
@@ -62,6 +67,7 @@ jobs:
       # d'ouverture est retéléchargée et la miniature déposée sur Hugging Face, une seule fois par épisode.
       - name: 🖼️ Rattraper les miniatures (Avant les Frontières)
         continue-on-error: true
+        timeout-minutes: 14   # jamais plus : la pose des miniatures sur YouTube vient après, dans les 40 min du job
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: uv run --group media python -m auracontent.channels.frontieres.cli episodes/frontieres miniatures   # numpy, OpenCV
