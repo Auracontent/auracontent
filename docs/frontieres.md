@@ -134,6 +134,11 @@ de la niche ce mois-ci, et fais de même avec ce que tu trouves.
 
 ## 1. Choisir l'histoire
 
+**Nos chiffres d'abord** : `.stats/frontieres/stats.md` (écrit avant chaque lancement par `stats.py`) classe nos
+vidéos par vues, % regardé et abonnés gagnés, avec ce que chacune avait (voix, objet, date, série). Il ne change pas
+le sujet d'un épisode long (la liste décide), mais son angle, son titre et sa miniature ; pour un Short, il pèse sur
+le choix de la scène (section 14).
+
 **Dans cet ordre :**
 1. **Un sujet imposé** au lancement (`topic`) passe avant tout.
 2. Sinon, **le premier sujet non coché de `episodes/frontieres/sujets.md`** (la liste du créateur ; les séries s'y
@@ -745,10 +750,15 @@ l'épisode long (`GEMINI_API_KEY_FRONTIERES`) ; un Short coûte une seule requê
 la voix de l'épisode long reprend le lendemain (rien d'anormal, section 12 « Le rythme »).
 
 **Le sujet du Short** (23/12/2026) : une scène tirée de `sujets.md`, **sans jamais cocher la ligne** (la liste est
-celle des épisodes longs, section 1). Dans cet ordre : un jour « voix » (`paroles conseil`), une personnalité dont la
-vraie voix est libre (carnet, recherche) ; sinon une scène du sujet non coché qui sera **l'épisode long de la semaine**
-ou du suivant (le Short donne envie de voir le dimanche : la description renvoie à la chaîne) ; sinon une scène d'un
-autre sujet de la liste. Jamais une scène déjà faite en Short (dossiers de `episodes/frontieres/` et lignes
+celle des épisodes longs, section 1). **La force de la scène passe avant tout le reste** : lis d'abord
+`.stats/frontieres/stats.md` (« Nos chiffres », écrit par `stats.py` avant chaque lancement : vues, × médiane, % regardé,
+abonnés gagnés de nos vidéos, et ce que chacune avait), puis compare **au moins 3 scènes candidates** : une du sujet
+de l'**épisode long de la semaine** (un bonus : le Short donne envie de voir le dimanche), une d'un **autre sujet** de
+la liste, une **personnalité dont la vraie voix est libre** (`paroles conseil`, carnet ; un Short sur deux en a une).
+Prends la plus forte : reconnue en 2 secondes (un objet, un roi, un trésor, une personne célèbre), un choc concret
+qu'on comprend sans le son, et proche de ce qui retient dans nos chiffres (23/12 : le balafon et le roi forgeron,
+deux objets mystérieux, devant la charte et Genève). Note-le dans `plan.json` :
+`"choix_short": {"candidates": ["…", "…", "…"], "pris": "…", "pourquoi": "…"}`. Jamais une scène déjà faite en Short (dossiers de `episodes/frontieres/` et lignes
 « short : »). Note le Short sous la ligne du sujet (`  - short : 2026-12-21-charte-kouroukan-fouga`), ou dans « Déjà
 faits hors liste » pour un sujet hors liste, dans le même commit. Un épisode long peut ensuite raconter en entier un
 sujet déjà effleuré par un Short.

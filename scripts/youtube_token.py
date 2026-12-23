@@ -5,7 +5,8 @@
     python scripts/youtube_token.py <CLIENT_ID> <CLIENT_SECRET>
 
 1. Connecte-toi avec le compte Google de la chaîne et choisis la chaîne (« C'est arrivé ici ») si on te le demande.
-2. Accepte l'accès « Gérer vos vidéos YouTube » (nécessaire pour changer une miniature).
+2. Accepte l'accès « Gérer vos vidéos YouTube » (miniatures) et « Afficher les rapports YouTube Analytics »
+   (% regardé et abonnés gagnés, lus par le réalisateur : auracontent/channels/frontieres/stats.py).
 3. Le script affiche le jeton de rafraîchissement : copie-le dans le secret GitHub YT_REFRESH_TOKEN_MYSTERY,
    et CLIENT_ID / CLIENT_SECRET dans YT_CLIENT_ID_MYSTERY / YT_CLIENT_SECRET_MYSTERY.
 
@@ -23,7 +24,8 @@ import urllib.request
 import webbrowser
 
 PORT = 8765
-SCOPE = "https://www.googleapis.com/auth/youtube.force-ssl"
+# miniatures (youtube.force-ssl) et nos chiffres : % regardé, abonnés gagnés (yt-analytics.readonly, 23/12/2026)
+SCOPE = "https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/yt-analytics.readonly"
 
 
 def main() -> int:
