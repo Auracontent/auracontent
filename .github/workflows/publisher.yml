@@ -72,6 +72,14 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: uv run --group media python -m auracontent.channels.frontieres.cli episodes/frontieres miniatures   # numpy, OpenCV
 
+      # Anciens Shorts de C'est arrivé ici : leur affiche (portrait + phrase-choc, 23/12/2026) est faite une fois
+      - name: 🖼️ Rattraper les affiches (C'est arrivé ici)
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: uv run --group media python -m auracontent.channels.mystery.cli episodes/mystery miniatures
+
       - name: 🖼️ Miniatures personnalisées
         continue-on-error: true
         env:

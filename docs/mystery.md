@@ -215,6 +215,18 @@ Règles :
 - Zones sûres de la chaîne : rien d'important au-dessus de y = 200, sous y = 1440 ni à droite de x = 930. Le moteur les respecte
   (filigrane en haut à gauche, sous-titres à y = 1344).
 
+**La miniature** (23/12/2026, validée par le créateur, sur le modèle des chaînes d'histoire qui font des centaines de
+milliers de vues) : ce n'est plus une image de la vidéo, c'est une affiche faite par le moteur (`miniature.py`) :
+- **le personnage en buste** (tête et épaules, pas un gros plan du visage) dans la moitié haute ; choisis pour elle un
+  portrait net, de face ou de trois quarts : `"image"` (une clé de `"images"`, ajoutée exprès si besoin) et, si le
+  visage n'est pas au centre, `"cadre": [x, y, zoom]` (fractions de l'image, zoom 1 = le plus large) ;
+- **une phrase-choc en 2 ou 3 lignes** de 16 caractères au plus, qui contredit ce qu'on croit ou dit le geste
+  incroyable, sans donner la réponse (« IL N'A *JAMAIS* VU / SON DOSSIER », « IL A FAIT / *RASER* LA / PRISON DU
+  ROI ») ; **un seul mot en jaune**, entre deux étoiles ; jamais le titre recopié ;
+- le logo « ICI » en haut à droite, ni sous-titre ni bandeau (le moteur s'en charge).
+`"miniature": {"texte": ["IL A FAIT", "*RASER* LA", "PRISON DU ROI"], "image": "napoleon_buste"}` ; `lint` refuse un
+épisode sans elle (`[miniature]`).
+
 ## 8. La musique (`"music"`)
 
 `sections` (nappes + piano : `Dm` grave, `Am` mystère, `Dmaj` résolution), `pulse` (battement pendant la tension),
@@ -249,8 +261,8 @@ Après `stills`, lis `stills.jpg` (temps des images dans `stills_times.json`) et
   connaissais cette histoire ? », « Il est passé par chez toi ? »), puis **2 ou 3 hashtags** au plus : `#histoire` + le
   sujet + la série s'il y en a une (au-delà de 3, les hashtags n'aident plus). Le hashtag de marque `#cestarriveici` est
   ajouté à l'upload.
-- **Miniature personnalisée** (22/12/2026) : `upload` dépose avec la vidéo l'image à 1,2 s (`out/cover.jpg` : le
-  sujet et la question de l'accroche) et le titre complet (`.title`, sinon YouTube reçoit le nom de fichier coupé à
+- **Miniature personnalisée** (22/12/2026 ; affiche composée depuis le 23/12, section 7) : `upload` dépose avec la vidéo
+  `out/cover.jpg` (l'affiche de `miniature.py`, sinon l'image à 1,2 s) et le titre complet (`.title`, sinon YouTube reçoit le nom de fichier coupé à
   50 caractères). Après chaque publication, `publisher.yml` attend que YouTube ait traité la vidéo et pose la miniature
   (`auracontent/services/publishing/youtube_thumbs.py`, section `publish.miniatures` du YAML). Il faut une chaîne
   validée par téléphone et l'accès YouTube de la chaîne (secrets `YT_CLIENT_ID_MYSTERY`, `YT_CLIENT_SECRET_MYSTERY`,
