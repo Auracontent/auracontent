@@ -344,10 +344,13 @@ def main(argv=None) -> int:
             res = search_films(a.query, a.n)
         except requests.RequestException as e:
             print(f"   recherche de films indisponible : {type(e).__name__}"); return 1
+        from . import films_libres
+        res += films_libres.search(a.query, a.n)         # Internet Archive, Library of Congress, Europeana
         for r in res:
-            print(f"{'✅' if r['free'] else '⛔'} {r['id']}\n     {r['detail']}\n     licence : {r['license']}  page : {r['preview']}")
-        print("\nÀ mettre dans plan.json \"films\" : l'identifiant File:… ✅ seulement ; regarde le passage choisi sur sa page "
-              "(pas de logo incrusté, image nette).")
+            print(f"{'✅' if r['free'] else '⛔'} [{r.get('source', 'Commons')}] {r['id']}\n     {r['detail']}\n     "
+                  f"licence : {r['license']}  page : {r['preview']}")
+        print("\nÀ mettre dans plan.json \"films\" : l'identifiant (File:…, ia:…, loc:…, europeana:…) ✅ seulement ; "
+              "regarde le passage choisi sur sa page (pas de logo incrusté, image nette).")
         return 0
     for r in search(a.query, a.n):
         mark = "✅" if r["free"] else "⛔"

@@ -555,8 +555,15 @@ def build(episode: Path) -> dict:
         narr = synthesize(plan, out)
     ref = np.concatenate(narr) if narr else np.zeros(SR, np.float32)
     it = iter(narr)
-    pieces = [paroles.level_to(paroles.load(episode, ln, _read), ref) if ln.get("parole") else next(it)
-              for ln in full_plan["lines"]]
+    def archive(ln):
+        x = paroles.level_to(paroles.load(episode, ln, _read), ref)
+        try:
+            fr = paroles.interpret(episode, ln, _read)       # traduction dite en français (sinon voix seule)
+        except Exception as e:   # noqa: BLE001 : quota ou panne : la vraie voix reste, sous-titrée
+            print(f"   ⚠️ interprète indisponible pour « {ln['parole']} » ({str(e)[:120]}) : voix seule sous-titrée")
+            fr = None
+        return paroles.mix_dub(x, paroles.level_to(trim(fr), ref)) if fr is not None else x
+    pieces = [archive(ln) if ln.get("parole") else next(it) for ln in full_plan["lines"]]
     plan = full_plan
     tempo = float(plan.get("voice", {}).get("tempo", 1.0))
     seq, lines, t = [], [], 0.0

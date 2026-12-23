@@ -42,8 +42,9 @@ Modèle : `episodes/mystery/_exemple/plan.json`. Moteur : `auracontent/channels/
 ## Avant les Frontières (chaîne frontieres)
 Shorts d'archives, moteur à elle (`auracontent/channels/frontieres/`, CLI `python -m auracontent.channels.frontieres.cli`) :
 suis **docs/frontieres.md** à la lettre (complet à lui seul). Mêmes règles d'or que mystery (faits sourcés,
-archives libres seulement : Commons, The Met, Library of Congress, Cleveland Museum of Art, Art Institute of Chicago, jamais Gallica ; films d'archives libres de Commons
-(jamais générés ou retouchés par IA, section 7 de la doc) ; planche obligatoire, PROBLEME.md si ça bloque). Modèle : `episodes/frontieres/essais/abomey-tresors-royaux/plan.json`. L'habillage
+archives libres seulement : Commons, The Met, Library of Congress, Cleveland Museum of Art, Art Institute of Chicago, jamais Gallica ; films d'archives libres (Commons, Internet Archive en collections libres, Library of Congress, Europeana ;
+jamais générés ou retouchés par IA, toujours montés avec notre récit, section 7 de la doc ; interprète français sur les
+vraies voix étrangères, section 14) ; planche obligatoire, PROBLEME.md si ça bloque). Modèle : `episodes/frontieres/essais/abomey-tresors-royaux/plan.json`. L'habillage
 (filigrane, noir, blanc et rouge, médaillon de l'Afrique, titres en Archivo ; carton final sans « abonne-toi » ; charte propre en cours, sans référence à une autre chaîne) vient de `config/channels/frontieres.yaml`.
 Voix : Gemini Orus (modèle 3.8, dirigé comme un comédien, souffle de pièce), Chatterbox contrôlé en secours pour tout
 l'épisode si Gemini ne répond pas (`voice/moteur.json`).

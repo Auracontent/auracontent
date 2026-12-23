@@ -14,7 +14,9 @@ Seulement des films LIBRES et de qualité professionnelle (QUALITE ci-dessous) :
   - licence libre (domaine public, CC0, CC BY, CC BY-SA), vérifiée sur Commons à chaque téléchargement ;
   - aucune vidéo générée, recolorisée ou « améliorée » par IA (titre, description et catégories contrôlés) ;
   - au moins MIN_HEIGHT lignes à la source, et un extrait qui existe vraiment dans le film.
-Pas de YouTube, Internet Archive ni British Pathé : licence douteuse ou commerciale.
+Hors Commons (films_libres.py, 23/12/2026) : "ia:<notice>" (Internet Archive, collections libres seulement),
+"loc:<notice>" (Library of Congress), "europeana:<notice>" (réutilisation libre), mêmes contrôles.
+Jamais YouTube, British Pathé, Reuters, l'INA, l'ECPAD ni une télévision : licence commerciale.
 Les logos incrustés (chaîne de télévision, site) ne se détectent pas seuls : la planche (stills) les montre,
 un film avec un logo est refusé à la relecture.
 
@@ -102,7 +104,7 @@ def check(title: str, m: dict) -> list[str]:
     """Raisons de refuser ce film (vide : utilisable)."""
     why = []
     if not m:
-        return [f"{title} : introuvable sur Commons"]
+        return [f"{title} : introuvable ({'Commons' if title.startswith('File:') else title.split(':')[0]})"]
     if m.get("mediatype") and m["mediatype"] != "VIDEO":
         why.append(f"{title} : ce n'est pas une vidéo ({m['mediatype']})")
     lic = m.get("license", "")
@@ -206,7 +208,9 @@ def _download_full(urls: list[str], path: Path) -> bool:
 
 def fetch(episode: Path, plan: dict, credits: dict) -> list[str]:
     """Télécharge les extraits de films du plan. Met les crédits dans `credits` ; renvoie les problèmes."""
-    films = {k: (v if v.startswith("File:") else "File:" + v) for k, v in (plan.get("films") or {}).items()}
+    from . import films_libres
+    films = {k: (v if v.startswith("File:") or films_libres.is_external(v) else "File:" + v)
+             for k, v in (plan.get("films") or {}).items()}
     shots = film_shots(plan)
     if not shots and not films:
         return []
@@ -218,9 +222,15 @@ def fetch(episode: Path, plan: dict, credits: dict) -> list[str]:
         return problems
     out = episode / "film"; out.mkdir(exist_ok=True)
     try:
-        meta = info(list(films.values()))
+        meta = info([t for t in films.values() if t.startswith("File:")])
     except requests.RequestException as e:
         return problems + [f"API Commons indisponible ({type(e).__name__}) : licences des films non vérifiables"]
+    for t in [t for t in films.values() if films_libres.is_external(t)]:
+        try:
+            meta[t] = films_libres.info(t)
+        except (requests.RequestException, ValueError, KeyError) as e:
+            problems.append(f"film {t} : source indisponible ({type(e).__name__}: {str(e)[:80]})")
+            meta[t] = {}
     for key, title in films.items():
         m = meta.get(title, {})
         why = check(title, m)
@@ -229,7 +239,8 @@ def fetch(episode: Path, plan: dict, credits: dict) -> list[str]:
             continue
         starts = sorted({parse_start(s.get("start", 0)) for s in shots if s.get("film") == key})
         dur = float(m.get("duration") or 0)
-        full = out / "src" / f"{key}{Path(title).suffix.lower() or '.webm'}"
+        suffix = Path(title).suffix.lower() if title.startswith("File:") else Path(str(m.get("url") or "")).suffix.lower()
+        full = out / "src" / f"{key}{suffix or '.mp4'}"
         for st in starts:
             if dur and st + MIN_SECONDS > dur:
                 problems.append(f"film {key} : début {st:.1f} s au-delà de la fin du film ({dur:.1f} s)")
