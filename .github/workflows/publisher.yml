@@ -7,6 +7,10 @@ on:
         description: "Chaînes à publier, séparées par des espaces (ex : mystery finance frontieres_shorts)"
         required: false
         default: "mystery finance frontieres_shorts"
+      facebook_episode:
+        description: "Facebook SEULEMENT : dossier d'épisode (ex : 2026-12-22-haile-selassie-geneve-1936) ou chemin Hugging Face .mp4 ; vide = publication normale"
+        required: false
+        default: ""
 
 jobs:
   publier_video:
@@ -36,7 +40,17 @@ jobs:
         run: uv sync --locked --group default
 
       # Les noms des variables utilisées par chaque chaîne sont dans config/channels/<chaîne>.yaml (section publish)
+      - name: 📘 Facebook seulement (épisode au choix)
+        if: ${{ github.event.inputs.facebook_episode != '' && github.event.inputs.facebook_episode != null }}
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          FB_PAGE_ID_FRONTIERES: ${{ secrets.FB_PAGE_ID_FRONTIERES }}
+          FB_PAGE_TOKEN_FRONTIERES: ${{ secrets.FB_PAGE_TOKEN_FRONTIERES }}
+          EPISODE: ${{ github.event.inputs.facebook_episode }}
+        run: uv run python -m auracontent.services.publishing.facebook "$EPISODE"
+
       - name: 🚀 Publier
+        if: ${{ github.event.inputs.facebook_episode == '' || github.event.inputs.facebook_episode == null }}
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           # mystery

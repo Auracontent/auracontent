@@ -105,7 +105,11 @@ def publish_channel(channel: str) -> bool:
 
     if cfg.get("facebook"):                     # page Facebook en direct (facebook.py) : jamais bloquant, ne compte
         from auracontent.services.publishing import facebook   # pas dans all_ok (sinon tout repartirait demain)
-        facebook.publish(cfg["facebook"], video.url, title, caption, facebook.duration_of(video.url))
+        if facebook.publish(cfg["facebook"], video.url, title, caption, facebook.duration_of(video.url)):
+            try:
+                facebook.mark_facebook(cfg["hf_repo"], video.path_in_repo)
+            except Exception as e:   # noqa: BLE001 : repère seulement
+                print(f"   ⚠️ marqueur .facebook non déposé ({e})")
 
     if queue and all_ok:
         from auracontent.services.publishing.hf_storage import mark_published
