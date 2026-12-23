@@ -180,3 +180,21 @@ def test_carnet_de_la_chaine_lisible():
     from config.settings import BASE_DIR
     entries = paroles.carnet_load(BASE_DIR / "episodes" / "frontieres")
     assert entries and all(e.get("source") and e.get("qui") for e in entries)
+
+
+def test_ecoute_gemini_traduit_et_dit_qui_parle(tmp_path, monkeypatch):
+    class R:
+        status_code = 200
+        def raise_for_status(self): pass
+        def json(self):
+            return {"candidates": [{"content": {"parts": [{"text": json.dumps([
+                {"debut": 7.9, "fin": 16.4, "texte": "ሕዝቦች ሁሉ", "traduction": "Tous les peuples", "langue": "amharique",
+                 "qui": "Haïlé Sélassié"}, {"debut": "x"}])}]}}]}
+    sent = {}
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setattr(paroles.requests, "post", lambda url, **kw: sent.update(url=url, **kw) or R())
+    _wav(tmp_path / "e.wav", 3.0)
+    segs = paroles.gemini_listen(tmp_path / "e.wav", offset=460)
+    assert segs == [{"t0": 467.9, "t1": 476.4, "texte": "ሕዝቦች ሁሉ", "traduction": "Tous les peuples", "langue": "amharique",
+                     "qui": "Haïlé Sélassié", "par": paroles.LISTEN_MODELS[0]}]
+    assert sent["json"]["contents"][0]["parts"][0]["inline_data"]["mime_type"] == "audio/ogg"

@@ -258,7 +258,8 @@ def fetch(episode: Path, plan: dict, credits: dict) -> list[str]:
                             ou=e.get("ou"), licence=cred.get("license"), page=cred.get("page"),
                             passages=[{k: ln.get(k) for k in ("start", "end", "text", "traduction") if ln.get(k)}
                                       for ln in lns if ln["parole"] == key],
-                            utilise_par=[episode.name])
+                            utilise_par=[episode.name],
+                            notes=[f"{episode.name} : {plan['note_voix_archives']}"] if plan.get("note_voix_archives") else [])
             except OSError:
                 pass
     n = len(list(out.glob("*.wav")))
@@ -356,6 +357,15 @@ def loc_media(item_id: str) -> dict:
 
 # ---------- écouter : qui parle, et quand ----------
 ASR_MODEL = "openai/whisper-small"     # multilingue, tourne sur processeur (dépendances IA du workflow)
+# Écoute par Gemini d'abord (23/12/2026 : Whisper small ne sait pas l'amharique, Haïlé Sélassié était illisible) :
+# transcription dans la langue d'origine, traduction française et qui parle, segment par segment.
+LISTEN_MODELS = ["gemini-3.8-flash", "gemini-3.1-flash", "gemini-2.5-flash"]
+LISTEN_PROMPT = (
+    "Tu écoutes une archive sonore (discours, actualité filmée, interview). Pour chaque prise de parole, de 3 à 15 s, "
+    "rends un objet JSON : debut et fin (secondes depuis le début de ce fichier, à 0,1 s près, sur des silences), "
+    "texte (mot pour mot, dans la langue et l'écriture d'origine), traduction (en français, fidèle), langue, et qui "
+    "(la personne si on l'entend vraiment elle-même : sinon « commentateur », « interprète », « foule », « musique »). "
+    "N'invente rien : si un passage est inaudible, écris « inaudible ». Réponds par un tableau JSON, rien d'autre.")
 
 
 def media_url(source: str) -> str:
@@ -384,8 +394,52 @@ def transcribe(wav: Path, offset: float = 0.0) -> list[dict]:
     return segs
 
 
-def ecouter(source: str, debut: float = 0.0, duree: float = 600.0, root: Path | None = None) -> list[dict]:
-    """Télécharge le passage [debut, debut + duree] du son, le transcrit, l'affiche et le garde dans le carnet."""
+def gemini_listen(wav: Path, offset: float = 0.0) -> list[dict]:
+    """Écoute par Gemini (clé GEMINI_API_KEY_FRONTIERES ou GEMINI_API_KEY) : [{"t0", "t1", "texte", "traduction",
+    "langue", "qui"}]. Le son part compressé (Opus 24 kbit/s : 10 min ≈ 2 Mo)."""
+    import base64
+    import os
+    key = os.getenv("GEMINI_API_KEY_FRONTIERES") or os.getenv("GEMINI_API_KEY")
+    if not key:
+        raise NotUsable("pas de clé Gemini pour écouter")
+    ogg = wav.with_suffix(".ogg")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-c:a", "libopus", "-b:a", "24k", str(ogg)],
+                   check=True, timeout=300)
+    data = base64.b64encode(ogg.read_bytes()).decode()
+    body = {"contents": [{"parts": [{"inline_data": {"mime_type": "audio/ogg", "data": data}}, {"text": LISTEN_PROMPT}]}],
+            "generationConfig": {"response_mime_type": "application/json", "temperature": 0.1}}
+    last = ""
+    for model in LISTEN_MODELS:
+        try:
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                              params={"key": key}, json=body, timeout=600)
+        except requests.RequestException as e:
+            last = type(e).__name__; continue
+        if r.status_code in (404, 400, 429, 503):
+            last = f"{model} : {r.status_code}"; continue
+        r.raise_for_status()
+        try:
+            txt = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+            items = json.loads(txt)
+        except (KeyError, IndexError, ValueError):
+            last = f"{model} : réponse illisible"; continue
+        out = []
+        for it in items if isinstance(items, list) else []:
+            try:
+                a, b = float(it["debut"]), float(it["fin"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            out.append({"t0": round(offset + a, 1), "t1": round(offset + b, 1), "texte": str(it.get("texte", "")).strip(),
+                        "traduction": str(it.get("traduction", "")).strip(), "langue": it.get("langue"),
+                        "qui": it.get("qui"), "par": model})
+        return out
+    raise NotUsable(f"écoute Gemini impossible ({last})")
+
+
+def ecouter(source: str, debut: float = 0.0, duree: float = 600.0, root: Path | None = None,
+            moteur: str = "auto") -> list[dict]:
+    """Télécharge le passage [debut, debut + duree] du son, l'écoute (Gemini d'abord, Whisper en secours ou avec
+    `moteur="whisper"`), l'affiche et le garde dans le carnet."""
     import tempfile
     url = media_url(source)
     with tempfile.TemporaryDirectory() as tmp:
@@ -396,9 +450,21 @@ def ecouter(source: str, debut: float = 0.0, duree: float = 600.0, root: Path | 
             cmd[4:4] = ["-user_agent", UA["User-Agent"]]
         if subprocess.run(cmd, timeout=900).returncode != 0 or not wav.exists():
             raise NotUsable(f"{source} : son illisible")
-        segs = transcribe(wav, debut)
+        segs = None
+        if moteur in ("auto", "gemini"):
+            try:
+                segs = gemini_listen(wav, debut)
+            except (NotUsable, requests.RequestException, subprocess.SubprocessError) as e:
+                if moteur == "gemini":
+                    raise
+                print(f"   écoute Gemini indisponible ({e}) : Whisper")
+        if segs is None:
+            segs = transcribe(wav, debut)
     for sg in segs:
-        print(f"   [{int(sg['t0'] // 60)}:{sg['t0'] % 60:04.1f} – {int(sg['t1'] // 60)}:{sg['t1'] % 60:04.1f}] {sg['texte']}")
+        extra = "".join(f"  [{sg[k]}]" for k in ("qui", "langue") if sg.get(k))
+        print(f"   [{int(sg['t0'] // 60)}:{sg['t0'] % 60:04.1f} – {int(sg['t1'] // 60)}:{sg['t1'] % 60:04.1f}]{extra} {sg['texte']}")
+        if sg.get("traduction") and sg["traduction"] != sg["texte"]:
+            print(f"        → {sg['traduction']}")
     if not segs:
         print("   (aucune parole reconnue : musique, silence ou son trop abîmé)")
     try:
@@ -432,12 +498,13 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     e = sub.add_parser("ecouter"); e.add_argument("source"); e.add_argument("--debut", type=float, default=0.0)
     e.add_argument("--duree", type=float, default=600.0)
+    e.add_argument("--moteur", choices=("auto", "gemini", "whisper"), default="auto")
     c = sub.add_parser("carnet"); c.add_argument("--qui", default="")
     sub.add_parser("conseil")
     a = ap.parse_args(argv)
     if a.cmd == "ecouter":
         try:
-            ecouter(a.source, a.debut, a.duree)
+            ecouter(a.source, a.debut, a.duree, moteur=a.moteur)
         except (NotUsable, requests.RequestException, subprocess.TimeoutExpired) as ex:
             print(f"   ⛔ {ex}"); return 1
         except ImportError as ex:
