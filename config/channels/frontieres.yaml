@@ -11,8 +11,10 @@ description: "Avant les Frontières : l'Afrique d'avant le découpage actuel. Un
 # Habillage des vidéos (lu par le moteur d'archives : auracontent/channels/mystery/timeline.py, with_brand)
 marque:
   brand:
-    watermark: "frontieres/images/avant_les_frontieres_watermark.png"
-    watermark_width: 230
+    watermark: "frontieres/images/avant_les_frontieres_af.png"   # disque « AF » de la charte (23/12/2026)
+    watermark_width: 120
+    watermark_opacity: 0.95
+    watermark_long: false        # épisode long : rien d'incrusté, le filigrane YouTube (Studio > Branding) suffit
     accent: [200, 38, 38]        # rouge du médaillon, la seule couleur (jamais le jaune de « C'est arrivé ici »)
     texte: [255, 255, 255]
     surligne: true               # mots clés : texte blanc sur bandeau rouge (charte propre à la chaîne en cours, 16/12/2026)

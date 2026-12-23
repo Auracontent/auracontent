@@ -86,7 +86,14 @@ lancé la chaîne).
     mélanger archive et éléments générés dans une même image sans le dire.
   - **Miniatures** : deux variantes en 1280 x 720 par épisode (pour « Tester et comparer »), avec leurs fiches,
     les crédits pour la description et, si possible, une version modifiable dans Canva.
-- **Charte** (validée le 16/12/2026) : encre #15110E, parchemin #EDE3CF, latérite #B4432A (un seul élément par
+- **Charte de la chaîne (23/12/2026, choisie par le créateur, prime sur la suite de ce point)** : rouge #C82626
+  texturé en bandes, noir chaud #1C1410, filet or #C9A24A, titres en Archivo ; logo rond « AF » (Afrique blanche sur
+  disque rouge) ; bannière au grand nom blanc sur bandeau rouge (`scripts/frontieres_banniere_rouge.py`) ; pas de « ! »,
+  pas de diagonale (signatures d'Historique !). Miniature longue : l'archive en noir et blanc à gauche fondue dans le
+  noir, 1re ligne blanche sur la bande rouge, la suivante en or, filet or, disque AF en haut à droite. Carton d'accroche
+  et couverture des Shorts : la date (sinon la 1re ligne) sur la bande rouge, la dernière ligne en or. Filigrane :
+  disque AF incrusté sur les Shorts seulement ; épisode long : filigrane YouTube (Studio > Branding), rien d'incrusté.
+- Ancienne charte (16/12/2026) : encre #15110E, parchemin #EDE3CF, latérite #B4432A (un seul élément par
   image), bronze #C6953F (discret : repères de sources), indigo #2A3A5E (le présent : frontières
   actuelles) ; **logo, photo de profil et filigrane : les originaux gardés** (choix du créateur, 16/12/2026 : disque
   rouge, Afrique blanche, « AVANT LES / FRONTIÈRES » en Archivo, l'Afrique dans le O ; `scripts/frontieres_identite.py`) ;
@@ -445,11 +452,11 @@ que n'importe quelle image fixe. **Seulement des films libres et de qualité pro
 ## 8. L'habillage
 
 Couleurs, polices et filigrane sont ceux de la chaîne (moteur, et section `marque` de
-`config/channels/frontieres.yaml`) : rien à écrire dans `plan.json`. Noir, blanc et rouge (jamais de
-jaune ; charte propre à la chaîne en cours de définition, voir « Positionnement ») : mots clés en blanc sur bandeau rouge, titres en Archivo étroite comme le logo, filigrane « Avant les
-Frontières » en haut à gauche. Le carton final ne montre que le titre de l'histoire (`end_title`), sans « abonne-toi ».
+`config/channels/frontieres.yaml`) : rien à écrire dans `plan.json`. Noir, blanc, rouge et or (jamais de
+jaune ; charte du 23/12/2026, voir « Positionnement ») : mots clés en blanc sur bandeau rouge, titres en Archivo étroite comme le logo, disque « AF »
+en haut à gauche des Shorts (rien d'incrusté sur un épisode long). Le carton final ne montre que le titre de l'histoire (`end_title`), sans « abonne-toi ».
 
-- `"hook"` : 2 ou 3 lignes de 22 caractères au plus, affichées 3,6 s ; la dernière (en rouge) est le retournement.
+- `"hook"` : 2 ou 3 lignes de 22 caractères au plus, affichées 3,6 s ; la dernière (en or) est le retournement ; la 1re (ou la date) est sur la bande rouge.
 - `"header"` : le sujet et l'année (« LE ROI REQUIN D'ABOMEY · 1892 »), affiché ensuite en haut ; jamais le nom de la chaîne (déjà dans le filigrane : ignoré).
 - `"stamps"` : 1 à 3 tampons rouges au plus (`RENDU`, `129 ANS`), posés sur le mot, jamais sur un visage.
 - `"labels"` : noms, lieux, dates (30 caractères au plus), le temps du plan.
