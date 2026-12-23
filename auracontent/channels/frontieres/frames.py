@@ -434,14 +434,24 @@ class Renderer:
         b = self.plan.get("brand", {})
         # 23/12/2026 : le disque « AF » signe les Shorts (YouTube n'y montre pas le filigrane de la chaîne, ni TikTok ni
         # Facebook) ; sur un épisode long, rien d'incrusté : le filigrane YouTube (Studio, Branding) fait déjà ce travail
-        if self.fmt == "long" and not b.get("watermark_long", False):
-            return None
-        path = ASSETS_DIR / b.get("watermark", charte.LOGO)
+        # 23/12/2026 (choix du créateur) : sur un épisode long, le nom « AVANT LES FRONTIÈRES » en haut à gauche, avec une
+        # ombre douce pour rester lisible sur les ciels clairs (`watermark_long` : chemin de l'image, ou false)
+        if self.fmt == "long":
+            lw = b.get("watermark_long", False)
+            if not lw:
+                return None
+            path = ASSETS_DIR / (lw if isinstance(lw, str) else b.get("watermark", charte.LOGO))
+            w, op = int(b.get("watermark_long_width", 250)), float(b.get("watermark_long_opacity", 0.95))
+            x, y = int(b.get("watermark_long_x", 36)), int(b.get("watermark_long_y", 28))
+        else:
+            path = ASSETS_DIR / b.get("watermark", charte.LOGO)
+            w, op = int(b.get("watermark_width", 190)), float(b.get("watermark_opacity", 0.85))
+            x, y = int(b.get("watermark_x", 42)), int(b.get("watermark_y", 56))
         if not path.exists():
             return None
-        im = Image.open(path).convert("RGBA"); w = int(b.get("watermark_width", 190))
+        im = Image.open(path).convert("RGBA")
         im = im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
-        return np.asarray(im), float(b.get("watermark_opacity", 0.85)), int(b.get("watermark_x", 42)), int(b.get("watermark_y", 56))
+        return np.asarray(im), op, x, y
 
     def caption(self, i: int) -> np.ndarray:
         if i in self.caps:

@@ -92,7 +92,8 @@ lancé la chaîne).
   pas de diagonale (signatures d'Historique !). Miniature longue : l'archive en noir et blanc à gauche fondue dans le
   noir, 1re ligne blanche sur la bande rouge, la suivante en or, filet or, disque AF en haut à droite. Carton d'accroche
   et couverture des Shorts : la date (sinon la 1re ligne) sur la bande rouge, la dernière ligne en or. Filigrane :
-  disque AF incrusté sur les Shorts seulement ; épisode long : filigrane YouTube (Studio > Branding), rien d'incrusté.
+  disque AF sur les Shorts ; épisode long : le nom « AVANT LES FRONTIÈRES » avec une ombre douce, en haut à gauche
+  (choix du créateur, 23/12/2026), en plus du filigrane YouTube.
 - Ancienne charte (16/12/2026) : encre #15110E, parchemin #EDE3CF, latérite #B4432A (un seul élément par
   image), bronze #C6953F (discret : repères de sources), indigo #2A3A5E (le présent : frontières
   actuelles) ; **logo, photo de profil et filigrane : les originaux gardés** (choix du créateur, 16/12/2026 : disque
@@ -488,7 +489,7 @@ que n'importe quelle image fixe. **Seulement des films libres et de qualité pro
 Couleurs, polices et filigrane sont ceux de la chaîne (moteur, et section `marque` de
 `config/channels/frontieres.yaml`) : rien à écrire dans `plan.json`. Noir, blanc, rouge et or (jamais de
 jaune ; charte du 23/12/2026, voir « Positionnement ») : mots clés en blanc sur bandeau rouge, titres en Archivo étroite comme le logo, disque « AF »
-en haut à gauche des Shorts (rien d'incrusté sur un épisode long). Le carton final ne montre que le titre de l'histoire (`end_title`), sans « abonne-toi ».
+en haut à gauche des Shorts ; sur un épisode long, le nom « AVANT LES FRONTIÈRES » (avec une ombre douce) en haut à gauche. Le carton final ne montre que le titre de l'histoire (`end_title`), sans « abonne-toi ».
 
 - `"hook"` : 2 ou 3 lignes de 22 caractères au plus, affichées 3,6 s ; la dernière (en or) est le retournement ; la 1re (ou la date) est sur la bande rouge.
 - `"header"` : le sujet et l'année (« LE ROI REQUIN D'ABOMEY · 1892 »), affiché ensuite en haut ; jamais le nom de la chaîne (déjà dans le filigrane : ignoré).
