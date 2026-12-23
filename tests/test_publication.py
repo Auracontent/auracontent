@@ -109,3 +109,12 @@ def test_ensure_playlist_liste_avant_de_creer(monkeypatch):
         raise zernio.requests.ConnectionError("down")
     monkeypatch.setattr(zernio.requests, "get", boom)
     assert zernio.ensure_playlist("X", "acc", "key") is None                           # jamais bloquant
+
+
+def test_playlist_de_l_episode_frontieres():
+    from auracontent.channels.frontieres.cli import playlist_of
+    cfg = {"playlist_defaut": "Tous les documentaires"}
+    assert playlist_of({"format": "long", "serie": {"nom": "Le Mali, du Mandé à l'empire"}, "collection": "Souverains"},
+                       cfg) == "Le Mali, du Mandé à l'empire"
+    assert playlist_of({"collection": "Souverains", "serie": {"nom": "X"}}, cfg) == "Souverains"     # Short : collection
+    assert playlist_of({}, cfg) == "Tous les documentaires"

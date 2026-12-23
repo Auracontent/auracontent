@@ -50,6 +50,7 @@ SHORT_WORDS_LIMIT = 420           # ~2 min 50 avec Orus, carton final compris : 
 SHORT_MAX_SECONDS = 170.0         # durée réelle (voix lue + carton final), mesurée avant la planche : marge sous les 3 min
 # Format long (`"format": "long"`, 8 à 20 min) : un récit continu, sans cartons de chapitre (12/12 : « comme La
 # Folle Histoire ») ; autres bornes, pas de boucle, carte dans la 1re minute, musique aux moments forts seulement.
+COLLECTIONS = ("Empires et royaumes", "Souverains", "Batailles et résistances", "Ce que disent les sources")
 DEJA_VU_SINCE = "2026-12-20"   # épisodes longs datés de ce jour ou après : archives des épisodes longs précédents comptées
 DEJA_VU_MAX = 0.15             # part au plus des archives d'un épisode long déjà montrées dans un épisode long précédent
 LONG_WORDS_MIN, LONG_WORDS_MAX = 1100, 9000   # 8 à ~60 min (~150 mots/min mesurés) : le réalisateur choisit selon la matière (section 12)
@@ -231,6 +232,10 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
     if history is not None:
         for m in tics(plan, history):
             err("tic", m)
+    # playlist (23/12/2026) : chaque épisode nomme sa collection, c'est sa playlist YouTube
+    if episode_date and episode_date >= "2026-12-24" and plan.get("collection") not in COLLECTIONS:
+        err("collection", f"\"collection\" : une de {', '.join(COLLECTIONS)} (docs/frontieres.md, Positionnement) ; "
+                          "c'est la playlist YouTube de l'épisode")
     if plan.get("format") == "long" and history and episode_date and episode_date >= DEJA_VU_SINCE:
         deja_vu(plan, shots or plan.get("shots", []), history, err, warnings)
 
@@ -454,7 +459,7 @@ def long_story_rules(lines: list[dict], err, warnings: list[str]) -> None:
                             "vient à la fin (« ce qu'il en reste »)")
 
 
-TEXT_RULES = ("tic", "date", "longueur", "titre", "question", "annonce", "parole", "citation", "look", "voix")
+TEXT_RULES = ("tic", "date", "longueur", "titre", "question", "annonce", "parole", "citation", "look", "voix", "collection")
 
 
 def text_errors(plan: dict, history: list[dict] | None = None, episode_date: str | None = None) -> list[str]:

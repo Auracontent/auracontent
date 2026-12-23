@@ -90,8 +90,11 @@ def publish_channel(channel: str) -> bool:
             print(f"⏳ Pause de {delay}s...")
             time.sleep(delay)
         youtube = dict(cfg.get("youtube") or {})
-        if platform == "youtube" and cfg.get("playlists"):   # playlist selon le sujet (publish.playlists du YAML)
-            name = choose_playlist(cfg["playlists"], title, caption)
+        if platform == "youtube" and (cfg.get("playlists") or cfg.get("playlist_par_episode")):
+            # playlist choisie par l'épisode (`.playlist` à côté de la vidéo : collection ou série d'Avant les
+            # Frontières), sinon selon le sujet (publish.playlists du YAML)
+            name = _fetch_title(video.playlist_url, "") if cfg.get("playlist_par_episode") else ""
+            name = name or (choose_playlist(cfg["playlists"], title, caption) if cfg.get("playlists") else None)
             pid = ensure_playlist(name, account_id, api_key) if name else None
             if pid:
                 youtube["playlistId"] = pid

@@ -57,7 +57,9 @@ lancé la chaîne).
   disent les sources** (la collection signature : Ghana d'après al-Bakri, Soumaoro raconté par ses ennemis), plus une
   série suivie quand un fil s'y prête (« Le Mali, du Mandé à l'empire »). « La naissance de l'Afrique contemporaine »
   viendra quand les quatre premières seront remplies. Chaque épisode note sa collection dans `plan.json`
-  (`"collection"`).
+  (`"collection"`). **Les playlists se font seules** (23/12/2026) : à la publication, un épisode long d'une série va
+  dans la playlist de la série, les autres épisodes et les Shorts dans celle de leur collection (créée au besoin) ;
+  sans collection, « Tous les documentaires » ou « Toutes les histoires en une minute ».
 - **Images : archives et reconstitutions** (validé le 16/12/2026). Quatre familles, toujours distinguées :
   1. **Archives authentiques** (photographies, portraits, gravures, manuscrits, objets de musée, lieux) : en priorité
      dès qu'elles existent et sont pertinentes. Chacune a sa fiche : institution et numéro d'inventaire, auteur,
