@@ -63,3 +63,10 @@ def test_un_episode_au_choix_facebook_seulement(monkeypatch):
 def test_vrai_episode_trouve():
     assert fb._find_episode("2026-12-22-haile-selassie-geneve-1936").startswith("frontieres-shorts/")
     assert fb.channel_for("frontieres-shorts/x.mp4") == "frontieres_shorts"
+
+
+def test_adresse_sans_accents():
+    u = "https://huggingface.co/datasets/s/A/resolve/main/frontieres-shorts/2026_Sifflé_à_Genève_l_empereur_d_Éthiopie.mp4"
+    out = fb.ascii_url(u)
+    assert out.isascii() and "Sifll" not in out and "Siffl%C3%A9" in out
+    assert fb.ascii_url(out) == out                         # déjà encodée : inchangée

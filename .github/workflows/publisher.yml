@@ -78,7 +78,7 @@ jobs:
         continue-on-error: true
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: uv run python -m auracontent.channels.frontieres.cli episodes/frontieres miniatures
+        run: uv run --group media python -m auracontent.channels.frontieres.cli episodes/frontieres miniatures   # numpy, OpenCV
 
       - name: 🖼️ Miniatures personnalisées
         continue-on-error: true
