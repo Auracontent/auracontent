@@ -289,11 +289,16 @@ def withdraw(episode: Path) -> None:
     print(f"   {episode.name} : voix, planche et rendu effacés ; le plan et les archives restent")
 
 
+CHARTE_DEPUIS = "20261224"   # vidéos déposées à partir de ce jour : miniature déjà à la charte AF
+
+
 def rattraper_miniatures(root: Path, max_n: int = 12) -> int:
     """Miniatures des épisodes déjà déposés sans miniature (avant le 23/12/2026, ou miniature ratée à l'upload) :
     seule l'image d'ouverture est retéléchargée (dans un dossier temporaire, rien n'est versionné), la miniature est
     rendue comme à l'upload et déposée à côté de la vidéo sur Hugging Face ; publisher.yml la pose ensuite sur
-    YouTube. La présence du .jpg sur Hugging Face sert de marqueur : chaque épisode n'est traité qu'une fois."""
+    YouTube. La présence du .jpg sur Hugging Face sert de marqueur : chaque épisode n'est traité qu'une fois.
+    Charte du 23/12/2026 : une miniature d'avant (pas de `.charte` à côté) est refaite une fois et reposée sur YouTube
+    (son `.miniature` est retiré)."""
     import shutil
     import tempfile
     from huggingface_hub import HfApi
@@ -316,7 +321,11 @@ def rattraper_miniatures(root: Path, max_n: int = 12) -> int:
         if repo not in files:
             files[repo] = set(api.list_repo_files(repo_id=repo, repo_type="dataset"))
         jpg = hf.removesuffix(".mp4") + ".jpg"
-        if hf not in files[repo] or jpg in files[repo]:
+        mark = hf.removesuffix(".mp4") + ".charte"
+        # charte du 23/12/2026 : les miniatures d'avant (déposées avant le 24/12) sont refaites une fois, avec le
+        # marqueur `.charte` ; celles d'après sont déjà à la charte
+        old_style = hf.rsplit("/", 1)[-1][:8] < CHARTE_DEPUIS and mark not in files[repo]
+        if hf not in files[repo] or (jpg in files[repo] and not old_style):
             continue
         key = plan.get("miniature_image") or next(
             (s["image"] for s in plan.get("shots", []) if s.get("image") in (plan.get("images") or {})
@@ -338,6 +347,10 @@ def rattraper_miniatures(root: Path, max_n: int = 12) -> int:
                 commons.fetch(tmp)
                 cover = Renderer(tmp, load(tmp)).cover(tmp / "out" / "cover.jpg")
                 _upload_with_retry(api, str(cover), jpg, repo, f"Add cover for: {ep.name}")
+                _upload_with_retry(api, CHARTE_DEPUIS.encode(), mark, repo, f"Cover charte: {ep.name}")
+                done_mark = hf.removesuffix(".mp4") + ".miniature"
+                if done_mark in files[repo]:      # miniature déjà posée sur YouTube : publisher.yml reposera la nouvelle
+                    api.delete_file(done_mark, repo_id=repo, repo_type="dataset", commit_message=f"Repose cover: {ep.name}")
                 print(f"   🖼️ {ep.name} : miniature déposée ({jpg})"); done += 1
             except Exception as e:   # noqa: BLE001 : un épisode raté n'empêche pas les autres
                 print(f"   ⚠️ {ep.name} : miniature impossible ({type(e).__name__}: {str(e)[:120]})")
