@@ -7,6 +7,10 @@ on:
         description: "Chaînes à publier, séparées par des espaces (ex : mystery finance frontieres_shorts)"
         required: false
         default: "mystery finance frontieres_shorts"
+      miniatures_seulement:
+        description: "Miniatures seulement : rattrape et pose les miniatures sur YouTube, sans rien publier"
+        type: boolean
+        default: false
 
 jobs:
   publier_video:
@@ -37,6 +41,7 @@ jobs:
 
       # Les noms des variables utilisées par chaque chaîne sont dans config/channels/<chaîne>.yaml (section publish)
       - name: 🚀 Publier
+        if: ${{ github.event.inputs.miniatures_seulement != 'true' }}
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           # mystery
