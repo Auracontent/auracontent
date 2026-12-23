@@ -41,3 +41,25 @@ def test_jamais_bloquant(monkeypatch, capsys):
     monkeypatch.delenv("FB_TOK")
     assert fb.publish(_cfg(monkeypatch) | {"token_env": "ABSENT"}, "u", "t", "c") is False
     assert fb.publish({}, "u", "t", "c") is True
+
+
+def test_un_episode_au_choix_facebook_seulement(monkeypatch):
+    sent, marks = {}, []
+    monkeypatch.setattr(fb, "_find_episode", lambda name: "frontieres-shorts/20261222_235900_Sifflé_à_Genève.mp4")
+    monkeypatch.setattr(fb, "duration_of", lambda url: 75.0)
+    monkeypatch.setattr(fb.requests, "get", lambda url, **k: R({}, 200) if False else type("T", (), {
+        "status_code": 200, "text": "Sifflé à Genève, l'empereur parle encore" if url.endswith(".title") else "Légende #afrique"})())
+    monkeypatch.setattr(fb, "publish", lambda cfg, url, title, caption, d: sent.update(cfg=cfg, url=url, title=title,
+                                                                                         caption=caption, d=d) or True)
+    monkeypatch.setattr(fb, "mark_facebook", lambda repo, hf, vid="": marks.append(hf))
+    assert fb.publish_one("2026-12-22-haile-selassie-geneve-1936")
+    assert sent["cfg"]["page_id_env"] == "FB_PAGE_ID_FRONTIERES" and sent["url"].endswith("Sifflé_à_Genève.mp4")
+    assert sent["title"].startswith("Sifflé") and sent["caption"] == "Légende #afrique" and sent["d"] == 75.0
+    assert marks == ["frontieres-shorts/20261222_235900_Sifflé_à_Genève.mp4"]
+    monkeypatch.setattr(fb, "_find_episode", lambda name: None)
+    assert fb.publish_one("inconnu") is False
+
+
+def test_vrai_episode_trouve():
+    assert fb._find_episode("2026-12-22-haile-selassie-geneve-1936").startswith("frontieres-shorts/")
+    assert fb.channel_for("frontieres-shorts/x.mp4") == "frontieres_shorts"

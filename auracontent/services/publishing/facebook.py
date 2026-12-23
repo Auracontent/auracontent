@@ -104,3 +104,82 @@ def duration_of(url: str) -> float | None:
         return float(out) if out else None
     except (OSError, ValueError, subprocess.TimeoutExpired):
         return None
+
+
+# ---------- un épisode au choix, sur Facebook seulement ----------
+def _find_episode(name: str):
+    """`2026-12-22-haile-selassie-geneve-1936` (dossier d'épisode, n'importe où sous episodes/) → (chemin HF, chaîne)."""
+    import json
+    from pathlib import Path
+    from config.settings import BASE_DIR
+    for pub in sorted(Path(BASE_DIR, "episodes").glob(f"**/{name}/publication.json")):
+        hf = json.loads(pub.read_text(encoding="utf-8")).get("hf", "")
+        if hf:
+            return hf
+    return None
+
+
+def channel_for(hf_path: str) -> str:
+    """La chaîne dont la section publish sert : d'après le dossier Hugging Face de la vidéo."""
+    from auracontent.channels.config import load_channel_config
+    folder = hf_path.split("/", 1)[0]
+    for ch in ("frontieres_shorts", "frontieres", "mystery", "finance"):
+        try:
+            pub = load_channel_config(ch).get("publish") or {}
+        except Exception:   # noqa: BLE001 : chaîne absente
+            continue
+        if pub.get("hf_folder", ch) == folder and pub.get("facebook"):
+            return ch
+    raise FacebookError(f"aucune chaîne avec une page Facebook pour le dossier « {folder} »")
+
+
+def mark_facebook(repo_id: str, hf_path: str, video_id: str = "") -> None:
+    from datetime import datetime, timezone
+    from huggingface_hub import HfApi
+    from auracontent.services.publishing.hf_storage import _upload_with_retry
+    api = HfApi(token=os.getenv("HF_TOKEN"))
+    _upload_with_retry(api, f"{datetime.now(timezone.utc).isoformat()} {video_id}".encode(),
+                       hf_path.removesuffix(".mp4") + ".facebook", repo_id, f"Facebook: {hf_path}")
+
+
+def publish_one(target: str) -> bool:
+    """Publie sur Facebook SEULEMENT la vidéo d'un épisode (nom du dossier) ou d'un chemin Hugging Face
+    (`frontieres-shorts/2026…mp4`) : YouTube et TikTok ne sont pas touchés. Sert à tester la page, ou à y mettre une
+    vidéo déjà publiée ailleurs."""
+    from auracontent.channels.config import load_channel_config
+    from auracontent.services.publishing.hf_storage import _direct_url
+    hf = target if target.endswith(".mp4") else _find_episode(target)
+    if not hf:
+        print(f"❌ Facebook : épisode « {target} » introuvable (pas de publication.json avec la vidéo déposée)")
+        return False
+    ch = channel_for(hf)
+    pub = load_channel_config(ch)["publish"]
+    repo = pub["hf_repo"]
+    url = _direct_url(repo, hf)
+    stem = hf.removesuffix(".mp4")
+    def text(suffix: str, fallback: str) -> str:
+        try:
+            r = requests.get(_direct_url(repo, stem + suffix), timeout=20)
+            return r.text.strip() if r.status_code == 200 and r.text.strip() else fallback
+        except requests.RequestException:
+            return fallback
+    title = text(".title", stem.rsplit("/", 1)[-1][16:].replace("_", " "))
+    caption = text(".txt", title)
+    print(f"📘 Facebook seulement ({ch}) : {title}\n   {url}")
+    ok = publish(pub["facebook"], url, title, caption, duration_of(url))
+    if ok:
+        try:
+            mark_facebook(repo, hf)
+        except Exception as e:   # noqa: BLE001 : la vidéo est en ligne, le marqueur n'est qu'un repère
+            print(f"   ⚠️ marqueur .facebook non déposé ({e})")
+    return ok
+
+
+if __name__ == "__main__":
+    import sys
+    from dotenv import load_dotenv
+    load_dotenv()
+    if len(sys.argv) != 2:
+        print("usage : python -m auracontent.services.publishing.facebook <dossier d'épisode | chemin Hugging Face .mp4>")
+        raise SystemExit(2)
+    raise SystemExit(0 if publish_one(sys.argv[1]) else 1)
