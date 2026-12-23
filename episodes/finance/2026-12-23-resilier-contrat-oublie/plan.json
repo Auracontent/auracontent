@@ -1,0 +1,592 @@
+{
+ "slug": "resilier-contrat-oublie",
+ "format": "vertical",
+ "theme": "blanc",
+ "sous_titres": true,
+ "suite_de": "2026-12-22-rembourser-frais-injustes",
+ "title": "Résilier un contrat oublié sans te faire piéger",
+ "caption": "Un contrat oublié, tu peux souvent le quitter : après un an, à tout moment, en recommandé. Et pour un abonnement en ligne, trois clics suffisent. #finance #argent #resiliation #assurance #lefricenclair",
+ "mood": "calme",
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/SC1ctUZZLak",
+   "vues": 292000,
+   "reprend": "un titre qui parle d'un problème de budget vécu par tout le monde, adresse directe « tu », 41 s ; ici ~50 s, une image neuve toutes les 1 à 3 s"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/swwEXJm0frA",
+   "vues": 258000,
+   "reprend": "gros chiffre en surimpression dès la première image et promesse concrète en tête ; transcriptions refusées par YouTube : jugé sur titres et miniatures (recette reprise, pas le sujet ni les images)"
+  }
+ ],
+ "sources": {
+  "inc": {
+   "name": "INC / 60 Millions de consommateurs : « Vous souhaitez résilier en cours de contrat » : auto, habitation, affinitaires et complémentaire santé se résilient à tout moment après la première échéance annuelle ; lettre recommandée avec avis de réception de préférence",
+   "url": "https://www.inc-conso.fr/content/vous-souhaitez-resilier-en-cours-de-contrat-resiliation-infra-annuelle"
+  },
+  "justice": {
+   "name": "justice.fr, « Assurance habitation : résiliation du contrat » : après la 1re année, résiliation à tout moment, sans pénalité ; effet 1 mois après la notification à l'assureur ; remboursement de la prime pour la période restant à courir",
+   "url": "https://www.justice.fr/fiche/assurance-habitation-resiliation-contrat"
+  },
+  "sp": {
+   "name": "service-public.gouv.fr : Contrat en ligne, résilier en quelques clics (loi du 16 août 2022, décret du 31 mai 2023) : l'entreprise confirme la réception et indique la date de fin du contrat",
+   "url": "https://www.service-public.gouv.fr/particuliers/actualites/A16599?lang=fr"
+  }
+ },
+ "voice": {
+  "engine": "gemini",
+  "name": "Achird",
+  "pause": 0.2,
+  "tempo": 1.03,
+  "style": "Casual, warm, slightly conspiratorial French voice, like a big brother showing a friend how to get out of a contract he forgot about. Natural conversational rhythm, not a radio announcer: relaxed, a smile in the voice, brisk on the steps, a tiny pause before the twist, then land the numbers clearly."
+ },
+ "lines": [
+  {
+   "text": "Un contrat oublié, tu peux souvent le quitter.",
+   "pause": 0.5
+  },
+  {
+   "text": "Et sans payer de pénalité.",
+   "source": "justice"
+  },
+  {
+   "text": "Étape une : regarde depuis quand il existe.",
+   "direction": "Brisk, like starting a checklist."
+  },
+  {
+   "text": "Auto, habitation, mutuelle : après un an, tu résilies à tout moment.",
+   "source": "inc"
+  },
+  {
+   "text": "Ça prend effet 1 mois après ta demande.",
+   "say": "Ça prend effet un mois après ta demande.",
+   "source": "justice"
+  },
+  {
+   "text": "Étape deux : écris en recommandé, avec avis de réception.",
+   "source": "inc"
+  },
+  {
+   "text": "Mets le numéro de contrat, et la date voulue."
+  },
+  {
+   "text": "Imagine une assurance à 40 € par mois : 480 € par an.",
+   "say": "Imagine une assurance à quarante euros par mois : quatre cent quatre-vingts euros par an.",
+   "exemple": true
+  },
+  {
+   "text": "Et tu récupères le temps non utilisé.",
+   "source": "justice"
+  },
+  {
+   "text": "Le problème, ce n'est pas le contrat. C'est d'attendre.",
+   "pause": 0.5,
+   "direction": "Slower, the twist, a hint of irony."
+  },
+  {
+   "text": "Un abonnement en ligne ? Trois clics suffisent.",
+   "source": "sp"
+  },
+  {
+   "text": "Garde la confirmation : elle prouve la date.",
+   "source": "sp"
+  },
+  {
+   "text": "L'astuce : note la date de fin dans ton agenda."
+  },
+  {
+   "text": "La suite : comment savoir ce que ton crédit te coûte vraiment.",
+   "pause": 0.3
+  }
+ ],
+ "scenes": [
+  {
+   "type": "objets",
+   "from": 0,
+   "items": [
+    {
+     "objet": "factures",
+     "at": 0,
+     "pos": [
+      620,
+      300
+     ],
+     "taille": 380,
+     "prix": true,
+     "yeux": "choc"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "robot",
+     "at": "w:oublié@L0",
+     "pos": [
+      900,
+      560
+     ],
+     "expr": "malin",
+     "arms": "hanches",
+     "flip": true,
+     "bulle": "il se renouvelle...",
+     "bulle_at": "w:quitter@L0"
+    }
+   ],
+   "bonhomme": {
+    "expr": "choc",
+    "arms": "tete",
+    "taille": 0.62,
+    "reactions": [
+     {
+      "at": "w:oublié@L0",
+      "expr": "stresse",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L1",
+   "items": [
+    {
+     "objet": "billets",
+     "at": "L1",
+     "pos": [
+      620,
+      300
+     ],
+     "taille": 340,
+     "yeux": "content",
+     "reactions": [
+      {
+       "at": "w:pénalité@L1",
+       "yeux": "choc"
+      }
+     ]
+    }
+   ],
+   "bonhomme": {
+    "expr": "content",
+    "arms": "piece",
+    "taille": 0.55,
+    "reactions": [
+     {
+      "at": "w:pénalité@L1",
+      "expr": "fier",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L2",
+   "items": [
+    {
+     "objet": "calendrier",
+     "at": "L2",
+     "pos": [
+      620,
+      300
+     ],
+     "taille": 320,
+     "label": "étape 1",
+     "yeux": "neutre"
+    }
+   ],
+   "bonhomme": {
+    "expr": "pense",
+    "arms": "montre",
+    "taille": 0.55,
+    "reactions": [
+     {
+      "at": "w:quand@L2",
+      "expr": "malin",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L3",
+   "citation": {
+    "texte": "Après la 1re année de contrat, vous avez le droit de résilier votre assurance habitation à tout moment, sans pénalité.",
+    "surligne": "à tout moment",
+    "source": "justice.fr",
+    "at": "L3",
+    "surligne_at": "w:moment@L3",
+    "y": 20
+   },
+   "items": [
+    {
+     "objet": "bureau",
+     "at": "L3",
+     "pos": [
+      175,
+      470
+     ],
+     "taille": 270,
+     "devant": true
+    }
+   ],
+   "persos": [
+    {
+     "perso": "etat",
+     "at": "w:habitation@L3",
+     "pos": [
+      820,
+      560
+     ],
+     "taille": 0.5,
+     "expr": "content",
+     "arms": "pouce"
+    }
+   ],
+   "bonhomme": {
+    "expr": "pense",
+    "arms": "bas",
+    "taille": 0.5,
+    "reactions": [
+     {
+      "at": "w:tout@L3",
+      "expr": "choc"
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L4",
+   "chiffre": "1 mois",
+   "chiffre_at": "w:1@L4",
+   "chiffre_pos": [
+    560,
+    70
+   ],
+   "items": [
+    {
+     "objet": "calendrier",
+     "at": "L4",
+     "pos": [
+      620,
+      320
+     ],
+     "taille": 300,
+     "label": "1 mois",
+     "yeux": "neutre"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "banquier",
+     "at": "L4",
+     "pos": [
+      170,
+      560
+     ],
+     "expr": "neutre",
+     "arms": "bas",
+     "bulle": "bien reçu...",
+     "bulle_at": "w:demande@L4",
+     "reactions": [
+      {
+       "at": "w:1@L4",
+       "expr": "choc",
+       "hop": true
+      }
+     ]
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L5",
+   "items": [
+    {
+     "objet": "factures",
+     "at": "L5",
+     "pos": [
+      640,
+      300
+     ],
+     "taille": 340,
+     "label": "recommandé",
+     "yeux": "content"
+    }
+   ],
+   "bonhomme": {
+    "expr": "malin",
+    "arms": "montre",
+    "taille": 0.5,
+    "reactions": [
+     {
+      "at": "w:écris@L5",
+      "expr": "content",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L6",
+   "items": [
+    {
+     "objet": "tableau",
+     "at": "L6",
+     "pos": [
+      660,
+      280
+     ],
+     "taille": 560,
+     "texte": "n° de contrat | date de fin",
+     "texte_at": "w:numéro@L6"
+    }
+   ],
+   "bonhomme": {
+    "expr": "pense",
+    "arms": "montre",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:date@L6",
+      "expr": "malin"
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L7",
+   "chiffre": "480 € / an",
+   "chiffre_at": "w:480@L7",
+   "chiffre_pos": [
+    560,
+    70
+   ],
+   "items": [
+    {
+     "objet": "billets",
+     "at": "w:40@L7",
+     "pos": [
+      620,
+      320
+     ],
+     "taille": 300,
+     "prix": "40 €",
+     "yeux": "triste"
+    }
+   ],
+   "fleches": {
+    "at": "w:an@L7",
+    "n": 4,
+    "sens": "bas",
+    "pos": [
+     880,
+     480
+    ],
+    "hauteur": 300
+   },
+   "persos": [
+    {
+     "perso": "vendeuse",
+     "at": "L7",
+     "pos": [
+      170,
+      560
+     ],
+     "expr": "content",
+     "arms": "montre",
+     "bulle": "et ça continue !",
+     "bulle_at": "w:mois@L7"
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L8",
+   "items": [
+    {
+     "objet": "tirelire",
+     "at": "L8",
+     "pos": [
+      640,
+      310
+     ],
+     "taille": 320,
+     "yeux": "content"
+    }
+   ],
+   "bonhomme": {
+    "expr": "fier",
+    "arms": "piece",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:récupères@L8",
+      "expr": "content",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L9",
+   "items": [
+    {
+     "objet": "monstre",
+     "at": "w:attendre@L9",
+     "pos": [
+      680,
+      310
+     ],
+     "taille": 380
+    }
+   ],
+   "persos": [
+    {
+     "perso": "etudiant",
+     "at": "L9",
+     "pos": [
+      175,
+      560
+     ],
+     "expr": "stresse",
+     "arms": "tete",
+     "bulle": "demain, promis",
+     "bulle_at": "w:attendre@L9"
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L10",
+   "items": [
+    {
+     "objet": "telephone",
+     "at": "L10",
+     "pos": [
+      620,
+      300
+     ],
+     "taille": 320,
+     "label": "3 clics",
+     "yeux": "content"
+    }
+   ],
+   "fleches": {
+    "at": "w:clics@L10",
+    "n": 3,
+    "pos": [
+     880,
+     480
+    ],
+    "hauteur": 260,
+    "sens": "bas"
+   },
+   "bonhomme": {
+    "expr": "content",
+    "arms": "montre",
+    "taille": 0.5,
+    "reactions": [
+     {
+      "at": "w:suffisent@L10",
+      "expr": "fier",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L11",
+   "citation": {
+    "texte": "le professionnel confirme ensuite la réception de cette notification au consommateur",
+    "surligne": "confirme ensuite la réception",
+    "source": "service-public.gouv.fr",
+    "at": "L11",
+    "surligne_at": "w:confirmation@L11",
+    "y": 20
+   },
+   "items": [
+    {
+     "objet": "bureau",
+     "at": "L11",
+     "pos": [
+      175,
+      470
+     ],
+     "taille": 270,
+     "devant": true
+    }
+   ],
+   "bonhomme": {
+    "expr": "pense",
+    "arms": "bas",
+    "taille": 0.5,
+    "reactions": [
+     {
+      "at": "w:prouve@L11",
+      "expr": "content"
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L12",
+   "items": [
+    {
+     "objet": "calendrier",
+     "at": "w:date@L12",
+     "pos": [
+      620,
+      300
+     ],
+     "taille": 300,
+     "label": "fin du contrat",
+     "yeux": "content"
+    },
+    {
+     "objet": "telephone",
+     "at": "w:agenda@L12",
+     "pos": [
+      880,
+      330
+     ],
+     "taille": 220,
+     "yeux": "content"
+    }
+   ],
+   "bonhomme": {
+    "expr": "content",
+    "arms": "piece",
+    "taille": 0.55,
+    "reactions": [
+     {
+      "at": "w:agenda@L12",
+      "expr": "fier",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "fin",
+   "from": "L13",
+   "kicker": "la suite :",
+   "next": "comment savoir ce que ton crédit te coûte vraiment"
+  }
+ ]
+}

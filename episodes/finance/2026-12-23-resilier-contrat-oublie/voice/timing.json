@@ -1,0 +1,76 @@
+{
+ "duration": 38.085,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 2.49,
+   "text": "Un contrat oublié, tu peux souvent le quitter."
+  },
+  {
+   "t0": 2.99,
+   "t1": 4.392,
+   "text": "Et sans payer de pénalité."
+  },
+  {
+   "t0": 4.592,
+   "t1": 7.27,
+   "text": "Étape une : regarde depuis quand il existe."
+  },
+  {
+   "t0": 7.47,
+   "t1": 11.72,
+   "text": "Auto, habitation, mutuelle : après un an, tu résilies à tout moment."
+  },
+  {
+   "t0": 11.92,
+   "t1": 13.668,
+   "text": "Ça prend effet 1 mois après ta demande."
+  },
+  {
+   "t0": 13.868,
+   "t1": 17.075,
+   "text": "Étape deux : écris en recommandé, avec avis de réception."
+  },
+  {
+   "t0": 17.275,
+   "t1": 19.425,
+   "text": "Mets le numéro de contrat, et la date voulue."
+  },
+  {
+   "t0": 19.625,
+   "t1": 23.307,
+   "text": "Imagine une assurance à 40 € par mois : 480 € par an."
+  },
+  {
+   "t0": 23.507,
+   "t1": 25.287,
+   "text": "Et tu récupères le temps non utilisé."
+  },
+  {
+   "t0": 25.487,
+   "t1": 28.049,
+   "text": "Le problème, ce n'est pas le contrat. C'est d'attendre."
+  },
+  {
+   "t0": 28.549,
+   "t1": 30.615,
+   "text": "Un abonnement en ligne ? Trois clics suffisent."
+  },
+  {
+   "t0": 30.815,
+   "t1": 32.982,
+   "text": "Garde la confirmation : elle prouve la date."
+  },
+  {
+   "t0": 33.182,
+   "t1": 35.447,
+   "text": "L'astuce : note la date de fin dans ton agenda."
+  },
+  {
+   "t0": 35.647,
+   "t1": 38.085,
+   "text": "La suite : comment savoir ce que ton crédit te coûte vraiment."
+  }
+ ],
+ "source": "gemini"
+}
