@@ -169,6 +169,28 @@ def _cut(src: str, a: float, b: float, path: Path) -> bool:
         ok = subprocess.run(cmd, timeout=600).returncode == 0
     except subprocess.TimeoutExpired:
         ok = False
+    if not (ok and tmp.exists() and tmp.stat().st_size > SR * 2 * MIN_SECONDS) and src.startswith("http"):
+        # la recherche dans le flux échoue sur certains .ogg : on télécharge le fichier, puis on coupe en local
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            local = Path(td) / "source"
+            try:
+                import time
+                for essai in range(4):                       # Commons répond parfois 429 : on patiente
+                    r = requests.get(src, headers=UA, stream=True, timeout=120)
+                    if r.status_code != 429:
+                        break
+                    r.close(); time.sleep(20 * (essai + 1))
+                with r:
+                    r.raise_for_status()
+                    with open(local, "wb") as fh:
+                        for chunk in r.iter_content(1 << 20):
+                            fh.write(chunk)
+                cmd2 = ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{max(0.0, a):.3f}", "-i", str(local),
+                        "-t", f"{b - a:.3f}", "-vn", "-sn", "-ac", "1", "-ar", str(SR), str(tmp)]
+                ok = subprocess.run(cmd2, timeout=600).returncode == 0
+            except (requests.RequestException, OSError, subprocess.TimeoutExpired):
+                ok = False
     if ok and tmp.exists() and tmp.stat().st_size > SR * 2 * MIN_SECONDS:
         tmp.replace(path)
         return True

@@ -1,0 +1,491 @@
+{
+ "slug": "haile-selassie-geneve-1936",
+ "format": "short",
+ "frontieres_format": "short",
+ "structure": "double destin",
+ "collection": "Souverains",
+ "anniversaire": "10-24",
+ "title": "Sifflé à Genève en 1936, l'empereur d'Éthiopie parle encore en 1968",
+ "images": {
+  "geneve_discours": "File:Emperor Haile Selassie League of Nations speech.png",
+  "cheval": "File:Haile Selassie I on a horse during 1935.png",
+  "time1936": "File:Haile Selassie Time cover 1936.jpg",
+  "grand_habit": "File:Haile Selassie in full dress.jpg",
+  "ambassade68": "File:Visit by Haile Selassie to the Indonesian Embassy in Addis Ababa (1968).jpg",
+  "hs1935": "File:Haile Selassie I 1935.jpg",
+  "armee1935": "File:Ethiopian Army 1935.jpg",
+  "parade36": "File:Military Parade of Italian Troops in Addis Ababa (1936).jpg"
+ },
+ "paroles": {
+  "hs68": {
+   "file": "File:Emperor Haile Selassie I's 1968 Speech to the United Nations.ogg",
+   "qui": "HAÏLÉ SÉLASSIÉ",
+   "titre": "EMPEREUR D'ÉTHIOPIE",
+   "quand": "24 OCTOBRE 1968",
+   "ou": "ÉTHIOPIE"
+  }
+ },
+ "lines": [
+  {
+   "text": "Des journalistes sifflent un empereur à la tribune de la Société des Nations.",
+   "pause": 0.6,
+   "direction": "Dry, firm, a little incredulous."
+  },
+  {
+   "text": "Que devient un homme que le monde refuse d'écouter ?",
+   "pause": 0.5
+  },
+  {
+   "text": "Genève, le 30 juin 1936 : Haïlé Sélassié, empereur d'Éthiopie, vient demander de l'aide.",
+   "pause": 0.4,
+   "say": "Genève, le trente juin mille neuf cent trente-six : Haïlé Sélassié, empereur d'Éthiopie, vient demander de l'aide."
+  },
+  {
+   "text": "Depuis octobre 1935, l'Italie de Mussolini attaque son pays, douze millions d'habitants.",
+   "pause": 0.4,
+   "say": "Depuis octobre mille neuf cent trente-cinq, l'Italie de Moussolini attaque son pays, douze millions d'habitants."
+  },
+  {
+   "text": "Dans la salle, des journalistes italiens sifflent et crient « Vive Mussolini ! »",
+   "pause": 0.4,
+   "say": "Dans la salle, des journalistes italiens sifflent et crient « Vive Moussolini ! »"
+  },
+  {
+   "text": "Le délégué roumain Titulescu se lève : « À la porte les sauvages ! »",
+   "pause": 0.6,
+   "say": "Le délégué roumain Titoulesco se lève : « À la porte les sauvages ! »"
+  },
+  {
+   "text": "L'empereur reprend la parole devant les délégués de 41 pays.",
+   "pause": 0.5,
+   "say": "L'empereur reprend la parole devant les délégués de quarante et un pays."
+  },
+  {
+   "text": "Il termine : « Dieu et l'histoire se souviendront de votre jugement. »",
+   "pause": 0.9,
+   "direction": "Slow and low, a held breath after."
+  },
+  {
+   "text": "Quelques jours plus tard, la Société des Nations lève ses sanctions contre l'Italie.",
+   "pause": 0.5
+  },
+  {
+   "text": "Haïlé Sélassié reste en exil jusqu'en mai 1941.",
+   "pause": 0.6,
+   "say": "Haïlé Sélassié reste en exil jusqu'en mai mille neuf cent quarante et un."
+  },
+  {
+   "text": "Le 24 octobre 1968, jour des Nations unies, il s'adresse à son peuple.",
+   "pause": 0.5,
+   "say": "Le vingt-quatre octobre mille neuf cent soixante-huit, jour des Nations unies, il s'adresse à son peuple."
+  },
+  {
+   "parole": "hs68",
+   "start": 467.97,
+   "end": 476.45,
+   "text": "የተፈጠረው ሰው በዚሁ ዓለም የሚገኙ ሕዝቦች ሁሉ የወንድማማችነት መንፈስ አድርገዋቸው ሊኖሩ ይገባል።",
+   "traduction": "Tous les peuples de ce monde doivent vivre dans un esprit de fraternité.",
+   "pause": 0.5
+  },
+  {
+   "text": "Il cite l'apartheid en Afrique du Sud et l'assassinat de Martin Luther King.",
+   "pause": 0.7
+  },
+  {
+   "text": "À Genève, on le sifflait pour le faire taire.",
+   "pause": 0.6
+  },
+  {
+   "text": "Trente-deux ans plus tard, c'est lui qui parle de fraternité.",
+   "pause": 0.4,
+   "direction": "Warm, quiet, final."
+  }
+ ],
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/FefwaijUFtM",
+   "vues": 830000,
+   "reprend": "archives noir et blanc sombres, carton de 2 lignes (blanc puis rouge) sur la 1re image, titre avec date et fait précis (Thiaroye 1944) : ici « SIFFLÉ DEVANT LE MONDE / IL PARLE QUAND MÊME », 1936. Transcription indisponible : jugé sur titre et miniature ; 62 s chez eux, ~70 s ici car deux scènes (1936, 1968) à relier"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/MhYICa50fEo",
+   "vues": 3900000,
+   "reprend": "un seul sujet humain qui remplit le cadre dès la 1re image : ici l'empereur à la tribune, plan serré qui bouge dès la première image"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/OqbVyIfT2Uw",
+   "vues": 503000,
+   "reprend": "question ouverte dès la 2e phrase (« Que devient un homme que le monde refuse d'écouter ? »), réponse à la fin qui renvoie à la 1re phrase"
+  }
+ ],
+ "note_voix_archives": "Fichier écouté le 22/12/2026 : « Emperor Haile Selassie I's 1968 Speech to the United Nations.ogg » (11 min 19 s, Commons, domaine public en Éthiopie, source ONU). Whisper (small) ne sait pas l'amharique (sortie illisible) : transcription et traduction faites avec Gemini, deux modèles, plusieurs passes concordantes sur le sens. CORRECTION DU SUJET : ce n'est PAS un discours prononcé à l'ONU (New York) : c'est le message de l'empereur à son peuple pour la Journée des Nations unies, le 24 octobre 1968 (« célébrée en Éthiopie », 23e anniversaire de l'ONU, Année internationale des droits de l'homme), en amharique. Le vrai discours à l'ONU est celui du 4 octobre 1963 (anglais/traduction), sans enregistrement libre. Passages entendus : 3:35-4:18 apartheid, Rhodésie, assassinats de Martin Luther King et du sénateur Kennedy ; 7:41-8:17 « tous les peuples… esprit de fraternité », égalité sans distinction de race, couleur, tribu, langue, religion, sexe. Extrait retenu : 7:47.97 à 7:56.45 (8,5 s), bornes sur deux silences. Transcription ge'ez non garantie mot pour mot (deux modèles divergent sur des détails) : le sous-titre affiché est la traduction française, dont le sens est constant sur toutes les passes. Risque : l'ONU garde ses droits sur ses images ; Commons le classe domaine public (Éthiopie, proclamation 410/2004).",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Haile_Selassie%27s_speech_to_the_League_of_Nations_(1936) (30 juin 1936 ; journalistes italiens sifflent ; Titulescu : « À la porte les sauvages ! » ; sanctions levées peu après ; exil à Bath jusqu'au 5 mai 1941)",
+  "https://www.swissinfo.ch/eng/history/the-day-the-league-of-nations-failed-ethiopia/91666107 (30 juin 1936 ; journalistes italiens avec sifflets, « Viva Mussolini ! » ; délégués de 41 pays ; la SDN lève ses sanctions malgré le discours)",
+  "https://en.wikisource.org/wiki/Appeal_to_The_League_of_Nations (« God and history will remember your judgment » ; « a small people of twelve million inhabitants »)",
+  "https://www.ebsco.com/research-starters/history/league-nations-applies-economic-sanctions-against-italy (sanctions : date de levée disputée, 4 ou 15 juillet 1936, d'où « quelques jours plus tard »)",
+  "https://fr.wikipedia.org/wiki/Hailé_Sélassié_Ier (invasion italienne de 1935, exil, retour en 1941)",
+  "https://commons.wikimedia.org/wiki/File:Emperor_Haile_Selassie_I%27s_1968_Speech_to_the_United_Nations.ogg (24 octobre 1968, Journée des Nations unies, domaine public en Éthiopie)",
+  "Écoute du fichier (Gemini, 2 modèles) : 23e anniversaire de l'ONU (1945+23=1968), Année internationale des droits de l'homme 1968, 20 ans de la Déclaration universelle (1948) ; cite l'apartheid, la Rhodésie, Martin Luther King et Kennedy",
+  "Calcul : 1968 - 1936 = 32 ans ; octobre 1935 : invasion italienne (3 octobre 1935)"
+ ],
+ "caption": "30 juin 1936 : à la tribune de la Société des Nations, des journalistes italiens sifflent l'empereur d'Éthiopie. Trente-deux ans plus tard, on entend sa vraie voix parler de fraternité. Tu connaissais cette histoire ? #histoire #ethiopie",
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, sober and quiet, a historian telling a story to a friend. Dry and a little incredulous on the first line, restrained anger on the whistles, grave and slow on the emperor's words, warm and quiet on the last line.",
+  "pause": 0.4
+ },
+ "keywords": [
+  "Genève",
+  "Mussolini",
+  "Titulescu",
+  "1936",
+  "1935",
+  "douze millions",
+  "41 pays",
+  "sanctions",
+  "1941",
+  "1968",
+  "apartheid",
+  "fraternité"
+ ],
+ "hook_date": "1936 · GENÈVE",
+ "hook": [
+  "SIFFLÉ DEVANT LE MONDE",
+  "IL PARLE QUAND MÊME"
+ ],
+ "header": "HAÏLÉ SÉLASSIÉ · 1936 ET 1968",
+ "end_title": "SIFFLÉ À GENÈVE",
+ "grade": "sombre",
+ "sous_titres": "bandeaux",
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "geneve_discours",
+   "keys": [
+    [
+     0,
+     0.42,
+     0.34,
+     0.55
+    ],
+    [
+     1,
+     0.42,
+     0.33,
+     0.45
+    ]
+   ]
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "hs1935",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.38,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "time1936",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.8
+    ]
+   ],
+   "cadre": "entier",
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "armee1935",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.85
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L6",
+   "image": "hs1935",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.8
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L8",
+   "image": "time1936",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.56,
+     0.45
+    ],
+    [
+     1,
+     0.5,
+     0.58,
+     0.4
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "parade36",
+   "keys": [
+    [
+     0,
+     0.4,
+     0.6,
+     0.9
+    ],
+    [
+     1,
+     0.55,
+     0.6,
+     0.85
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "cheval",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.4,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.85
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L10",
+   "to": "L11",
+   "image": "ambassade68",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.85
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L11",
+   "to": "L13",
+   "image": "grand_habit",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.22,
+     0.4
+    ],
+    [
+     1,
+     0.5,
+     0.3,
+     0.35
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L13",
+   "to": "fin",
+   "image": "geneve_discours",
+   "keys": [
+    [
+     0,
+     0.42,
+     0.33,
+     0.45
+    ],
+    [
+     1,
+     0.42,
+     0.34,
+     0.55
+    ]
+   ]
+  }
+ ],
+ "stamps": [
+  {
+   "text": "12 MILLIONS",
+   "at": "L3@0.6",
+   "until": "L4",
+   "size": 100,
+   "y": 900
+  }
+ ],
+ "labels": [
+  {
+   "text": "TIME · 6 JANVIER 1936",
+   "from": "L2+0.2",
+   "to": "L3-0.1"
+  },
+  {
+   "text": "ARMÉE ÉTHIOPIENNE · 1935",
+   "from": "L3+0.2",
+   "to": "L4-0.1"
+  },
+  {
+   "text": "ADDIS-ABEBA · 1936",
+   "from": "L8+0.2",
+   "to": "L9-0.1"
+  },
+  {
+   "text": "L'EMPEREUR À CHEVAL · 1935",
+   "from": "L9+0.2",
+   "to": "L10-0.1"
+  },
+  {
+   "text": "ADDIS-ABEBA · 1968",
+   "from": "L10+0.2",
+   "to": "L11-0.1"
+  }
+ ],
+ "flash": [
+  "L8"
+ ],
+ "music": {
+  "region": "ethiopie",
+  "sections": [
+   [
+    0,
+    "L2",
+    "mineur",
+    4.2,
+    1
+   ],
+   [
+    "L2",
+    "L7",
+    "mineur",
+    3.8,
+    2
+   ],
+   [
+    "L7",
+    "L9",
+    "mineur",
+    3.6,
+    3
+   ],
+   [
+    "L9",
+    "L11",
+    "mineur",
+    4.0,
+    1
+   ],
+   [
+    "L12",
+    "fin",
+    "sauta",
+    4.2,
+    1
+   ]
+  ],
+  "drone": [
+   [
+    0,
+    "L0"
+   ]
+  ],
+  "hits": [
+   [
+    "L8-0.03",
+    0.9
+   ]
+  ]
+ }
+}
