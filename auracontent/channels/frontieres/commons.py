@@ -95,6 +95,14 @@ def fetch(episode: Path) -> dict:
         if m and not sources.is_external(title) and not FREE.search(m.get("license", "")):
             missing.append(f"{key} ({title}) : licence « {m.get('license')} » non libre")
             continue
+        if path.exists() and (credits.get(key) or {}).get("title") not in (None, title):
+            # la clé garde son nom mais l'archive a changé (images refaites, Soundiata 23/12/2026 : nouvelles légendes
+            # sur les anciennes photos) : l'ancien fichier part, la nouvelle archive est téléchargée
+            print(f"   🔁 {key} : {credits[key]['title']} → {title}")
+            for f in out.glob(f"{key}.*"):
+                if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"):
+                    f.unlink(missing_ok=True)
+            credits.pop(key, None)
         if not path.exists():
             urls = [m["url"]] if sources.is_external(title) else [
                 u for u in (m.get("url"), direct_url(title), original_url(title)) if u]
