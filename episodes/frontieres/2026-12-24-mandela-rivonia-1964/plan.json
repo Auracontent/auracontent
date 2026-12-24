@@ -1,0 +1,554 @@
+{
+ "slug": "mandela-rivonia-1964",
+ "format": "short",
+ "frontieres_format": "short",
+ "structure": "procès",
+ "collection": "Souverains",
+ "title": "Mandela se dit prêt à mourir en 1964, le juge choisit la perpétuité",
+ "images": {
+  "jeune": "File:Nelson Mandela in Haringey (June 1962) (cropped).jpg",
+  "alger": "File:Ramdane Djamel, Nelson Mandela, Mohamed Lamari et Robert Resha 1962.jpg",
+  "pass": "File:Mandela burn pass 1960.jpg",
+  "cellule": "File:Nelson Mandela's cell at Robben Island Maximum Security Prison.jpg",
+  "carriere": "File:Limestone quarry, Robben Island.jpg",
+  "bloc": "File:Block, Maximum Security Prison, Robben Island (01).jpg",
+  "arrivee94": "File:South Africa's President Nelson Mandela steps out the door of the aircraft as he arrives on the flightline - DPLA - 7eddb4eae663cbd541230501d45023b8.jpeg",
+  "cbc94": "File:Nelson Mandela and the Congressional Black Caucus.jpg",
+  "diner94": "File:Clintons host state dinner for Mandela in 1994 A.png"
+ },
+ "paroles": {
+  "mandela94": {
+   "file": "File:Nelson Mandela voice.ogg",
+   "qui": "NELSON MANDELA",
+   "titre": "PRÉSIDENT D'AFRIQUE DU SUD",
+   "quand": "4 OCTOBRE 1994",
+   "ou": "MAISON-BLANCHE"
+  }
+ },
+ "lines": [
+  {
+   "text": "Un accusé dit au juge qu'il est prêt à mourir pour son idéal.",
+   "pause": 0.6,
+   "direction": "Dry, low, a little incredulous."
+  },
+  {
+   "text": "Que devient un homme qu'un régime veut faire taire à jamais ?",
+   "pause": 0.5
+  },
+  {
+   "text": "Pretoria, le 20 avril 1964 : Nelson Mandela, 45 ans, parle trois heures depuis le banc des accusés.",
+   "pause": 0.4,
+   "say": "Pretoria, le vingt avril mille neuf cent soixante-quatre : Nelson Mandela, quarante-cinq ans, parle trois heures depuis le banc des accusés."
+  },
+  {
+   "text": "Ses avocats avaient voulu retirer sa dernière phrase, de peur qu'elle lui vaille la peine de mort.",
+   "pause": 0.5
+  },
+  {
+   "text": "Il la garde : « Un idéal pour lequel, s'il le faut, je suis prêt à mourir. »",
+   "pause": 0.8,
+   "direction": "Slow and low, almost quoting."
+  },
+  {
+   "text": "Le 12 juin 1964, le juge Quartus de Wet prononce la perpétuité, pas la mort.",
+   "pause": 0.8,
+   "say": "Le douze juin mille neuf cent soixante-quatre, le juge Quartus de Wet prononce la perpétuité, pas la mort."
+  },
+  {
+   "text": "Huit hommes sont condamnés ; sept partent aussitôt pour Robben Island, au large du Cap.",
+   "pause": 0.5
+  },
+  {
+   "text": "Mandela y restera dix-huit ans, et il casse la pierre dans une carrière de chaux.",
+   "pause": 0.6
+  },
+  {
+   "text": "Il sort de prison le 11 février 1990, après 27 ans.",
+   "pause": 0.5,
+   "say": "Il sort de prison le onze février mille neuf cent quatre-vingt-dix, après vingt-sept ans."
+  },
+  {
+   "text": "Le 10 mai 1994, il devient président de l'Afrique du Sud.",
+   "pause": 0.5,
+   "say": "Le dix mai mille neuf cent quatre-vingt-quatorze, il devient président de l'Afrique du Sud."
+  },
+  {
+   "text": "Cinq mois plus tard, à la Maison-Blanche, il résume ce combat.",
+   "pause": 0.5
+  },
+  {
+   "parole": "mandela94",
+   "start": 148.0,
+   "end": 157.0,
+   "text": "We fought against the most brutal form of racial oppression the world has ever seen.",
+   "traduction": "Nous avons combattu la forme la plus brutale d'oppression raciale que le monde ait jamais connue.",
+   "pause": 0.6
+  },
+  {
+   "text": "L'accusé prêt à mourir pour son idéal l'a vu gagner, et il est mort libre en 2013.",
+   "pause": 0.4,
+   "direction": "Quiet, final."
+  }
+ ],
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "pass",
+   "keys": [
+    [
+     0,
+     0.56,
+     0.27,
+     0.55
+    ],
+    [
+     1,
+     0.56,
+     0.25,
+     0.45
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "jeune",
+   "keys": [
+    [
+     0,
+     0.57,
+     0.3,
+     0.7
+    ],
+    [
+     1,
+     0.57,
+     0.3,
+     0.6
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L4",
+   "image": "alger",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.4,
+     0.5,
+     0.85
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "type": "citation",
+   "image": "jeune",
+   "qui": "NELSON MANDELA",
+   "source": "PRETORIA, 20 AVRIL 1964",
+   "text": "Un idéal pour lequel, s'il le faut, je suis prêt à mourir.",
+   "keys": [
+    [
+     0,
+     0.57,
+     0.3,
+     0.8
+    ],
+    [
+     1,
+     0.57,
+     0.3,
+     0.7
+    ]
+   ]
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "bloc",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.55,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "cellule",
+   "keys": [
+    [
+     0,
+     0.6,
+     0.3,
+     0.9
+    ],
+    [
+     1,
+     0.55,
+     0.4,
+     0.85
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "carriere",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.45,
+     0.5,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "bloc",
+   "keys": [
+    [
+     0,
+     0.75,
+     0.6,
+     0.9
+    ],
+    [
+     1,
+     0.6,
+     0.6,
+     0.85
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "cbc94",
+   "keys": [
+    [
+     0,
+     0.4,
+     0.45,
+     0.9
+    ],
+    [
+     1,
+     0.4,
+     0.4,
+     0.8
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L10",
+   "to": "L11",
+   "image": "diner94",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.35,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L11",
+   "to": "L12",
+   "image": "arrivee94",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.85
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L12",
+   "to": "fin",
+   "image": "pass",
+   "keys": [
+    [
+     0,
+     0.56,
+     0.25,
+     0.45
+    ],
+    [
+     1,
+     0.56,
+     0.27,
+     0.55
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  }
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, sober and quiet, a historian telling a story to a friend. Dry and a little incredulous on the first line, grave and unhurried on the trial, cold and factual on the verdict, plain on the years in prison, quiet and final on the last line.",
+  "pause": 0.4
+ },
+ "music": {
+  "region": "australe",
+  "sections": [
+   [
+    0,
+    "L2",
+    "mineur",
+    4.2,
+    1
+   ],
+   [
+    "L2",
+    "L5",
+    "mineur",
+    3.8,
+    2
+   ],
+   [
+    "L5",
+    "L6",
+    "mineur",
+    3.6,
+    3
+   ],
+   [
+    "L6",
+    "L9",
+    "mineur",
+    4.0,
+    2
+   ],
+   [
+    "L9",
+    "L11",
+    "majeur",
+    3.8,
+    2
+   ],
+   [
+    "L11",
+    "fin",
+    "sauta",
+    4.2,
+    1
+   ]
+  ],
+  "drone": [
+   [
+    "L5",
+    "L6"
+   ]
+  ],
+  "hits": [
+   [
+    "L5-0.03",
+    0.9
+   ]
+  ]
+ },
+ "hook_date": "1964 · PRETORIA",
+ "hook": [
+  "PRÊT À MOURIR",
+  "LE JUGE REFUSE LA MORT"
+ ],
+ "header": "MANDELA · RIVONIA 1964",
+ "end_title": "LE PROCÈS DE RIVONIA",
+ "grade": "sombre",
+ "sous_titres": "bandeaux",
+ "flash": [
+  "L5"
+ ],
+ "keywords": [
+  "Mandela",
+  "Pretoria",
+  "1964",
+  "45 ans",
+  "perpétuité",
+  "Robben Island",
+  "27 ans",
+  "1994",
+  "Maison-Blanche"
+ ],
+ "caption": "Pretoria, 1964 : Nelson Mandela dit au juge qu'il est prêt à mourir pour son idéal. Trente ans plus tard, sa vraie voix résume le combat à la Maison-Blanche. Tu connaissais cette histoire ? #histoire #afriquedusud",
+ "labels": [
+  {
+   "text": "1960 · IL BRÛLE SON LAISSEZ-PASSER",
+   "from": "L0+0.2",
+   "to": "L1"
+  },
+  {
+   "text": "NELSON MANDELA · 1962",
+   "from": "L1+0.2",
+   "to": "L2-0.1"
+  },
+  {
+   "text": "MANDELA (2E À GAUCHE) · 1962",
+   "from": "L2+0.2",
+   "to": "L4-0.1"
+  },
+  {
+   "text": "CARRIÈRE DE CHAUX · ROBBEN ISLAND",
+   "from": "L7+0.2",
+   "to": "L8-0.1"
+  },
+  {
+   "text": "CELLULE · ROBBEN ISLAND",
+   "from": "L6+0.2",
+   "to": "L7-0.1"
+  },
+  {
+   "text": "5 OCTOBRE 1994 · WASHINGTON",
+   "from": "L9+0.2",
+   "to": "L10-0.1"
+  },
+  {
+   "text": "4 OCTOBRE 1994 · MAISON-BLANCHE",
+   "from": "L10+0.2",
+   "to": "L11-0.1"
+  },
+  {
+   "text": "BLOC DE ROBBEN ISLAND",
+   "from": "L5+0.2",
+   "to": "L6-0.1"
+  },
+  {
+   "text": "PRISON DE ROBBEN ISLAND",
+   "from": "L8+0.2",
+   "to": "L9-0.1"
+  }
+ ],
+ "stamps": [
+  {
+   "text": "27 ANS",
+   "at": "L8@0.6",
+   "until": "L9",
+   "size": 100,
+   "y": 900
+  },
+  {
+   "text": "1964",
+   "at": "L5@0.5",
+   "until": "L6",
+   "size": 100,
+   "y": 900
+  }
+ ],
+ "rarete": {
+  "recherche": "Mandela procès de Rivonia 1964",
+  "verdict": "non vérifié (Short)",
+  "videos": [],
+  "angle": "Le procès en une scène : la phrase « prêt à mourir », le verdict qui épargne la potence, puis la vraie voix de Mandela trente ans plus tard à la Maison-Blanche."
+ },
+ "choix_short": {
+  "candidates": [
+   "Nasser et la nationalisation du canal de Suez (26 juillet 1956) : sujet de l'épisode long de la semaine ; les actualités libres ne font entendre que le commentateur, pas la voix de Nasser (fichiers « Suez nationalization.ogv » et « 1956-07-30 Suez Canal Seized.ogv » écoutés)",
+   "Sankara ou Sékou Touré : aucune voix libre trouvée (seulement des prononciations Lingua Libre et un échange Reagan 1980s sans la scène)",
+   "Mandela, procès de Rivonia (1964) : personnalité reconnue en 2 s, choc concret (prêt à mourir / perpétuité), vraie voix libre (Maison-Blanche, 4/10/1994, domaine public US)"
+  ],
+  "pris": "Mandela, procès de Rivonia 1964",
+  "pourquoi": "Seule scène avec une vraie voix libre et écoutée ; visage connu dès la 1re image, un choc qu'on comprend sans le son (mourir ou perpétuité), conflit face à un régime nommé ; proche de ce qui retient dans nos chiffres (personnage, enjeu chiffré) et du Short Nasser qui avait la voix."
+ },
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/KryMz9n19Eg",
+   "vues": 547000,
+   "reprend": "un visage connu (Mobutu) qui remplit le cadre dès la 1re image, nom célèbre, ~60 s ; ici Mandela en gros plan, ~85 s. Transcription indisponible : jugé sur titre et miniature."
+  },
+  {
+   "url": "https://www.youtube.com/shorts/OqbVyIfT2Uw",
+   "vues": 507000,
+   "reprend": "question ouverte dès la 2e phrase (Que devient un homme…), réponse à la fin qui renvoie à la 1re phrase."
+  },
+  {
+   "url": "https://www.youtube.com/shorts/MhYICa50fEo",
+   "vues": 4000000,
+   "reprend": "un seul sujet humain qui remplit le cadre et bouge dès la 1re image"
+  }
+ ],
+ "note_voix_archives": "Fichier « Nelson Mandela voice.ogg » (Commons, domaine public US, Clinton Library) écouté le 24/12/2026 par Gemini 3.8 (fenêtre 0-240 s) et Whisper (mots horodatés) : cérémonie d'arrivée à la pelouse sud de la Maison-Blanche, 4 octobre 1994 (confirmé par la transcription de la Maison-Blanche). 148,0-156,2 s : « We fought against the most brutal form of racial oppression the world has ever seen » ; extrait retenu 148,0-157,0 s.",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Rivonia_Trial (discours du 20 avril 1964, « if needs be, it is an ideal for which I am prepared to die » ; avocats opposés à la phrase ; juge Quartus de Wet ; 12 juin 1964 ; huit condamnés à perpétuité, Bernstein acquitté)",
+  "https://nelsonmandela.org/news/entry/nelson-mandela-sentenced-to-life-imprisonment-44-years-ago (« all the accused were prepared to be sentenced to death » ; condamnés le 12 juin 1964 à la perpétuité ; tous sauf Goldberg envoyés à Robben Island)",
+  "https://fr.wikipedia.org/wiki/Nelson_Mandela (27 années d'emprisonnement ; libéré le 11 février 1990 ; investi le 10 mai 1994)",
+  "https://clintonwhitehouse6.archives.gov/1994/10/1994-10-04-presidents-clinton-and-mandela-in-arrival-ceremony.html (cérémonie d'arrivée du 4 octobre 1994 : « We fought against the most brutal form of racial oppression the world has ever seen »)",
+  "https://commons.wikimedia.org/wiki/File:Nelson_Mandela_voice.ogg",
+  "Calculs : né le 18 juillet 1918, 45 ans le 20 avril 1964 ; du 10 mai au 4 octobre 1994 : près de cinq mois ; mort le 5 décembre 2013",
+  "https://www.history.co.uk/article/nelson-mandela-the-prison-years et https://www.smithsonianmag.com/travel/robben-island-a-monument-to-courage-62697703 (Mandela casse la pierre puis creuse la chaux dans la carrière de Robben Island)"
+ ]
+}

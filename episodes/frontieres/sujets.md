@@ -252,6 +252,7 @@ Rois, reines, guerriers, explorateurs, commerçants, savants, diplomates et pers
   ↳ recoupe l'assassinat de Sankara : ici le projet, là-bas l'enquête
 - [ ] Amílcar Cabral : le penseur et dirigeant de la libération de la Guinée-Bissau
 - [ ] Nelson Mandela : les coulisses d'une lutte contre l'apartheid
+  - short : 2026-12-24-mandela-rivonia-1964
 - [ ] Félix-Roland Moumié : le combat pour l'indépendance du Cameroun — empoisonné à Genève (1960)
   ↳ recoupe Ruben Um Nyobè
 - [ ] Ruben Um Nyobè : le dirigeant nationaliste camerounais assassiné pendant la guerre d'indépendance

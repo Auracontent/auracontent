@@ -1,0 +1,71 @@
+{
+ "duration": 84.6,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 3.84,
+   "text": "Un accusé dit au juge qu'il est prêt à mourir pour son idéal."
+  },
+  {
+   "t0": 4.44,
+   "t1": 9.43,
+   "text": "Que devient un homme qu'un régime veut faire taire à jamais ?"
+  },
+  {
+   "t0": 9.93,
+   "t1": 16.65,
+   "text": "Pretoria, le 20 avril 1964 : Nelson Mandela, 45 ans, parle trois heures depuis le banc des accusés."
+  },
+  {
+   "t0": 17.05,
+   "t1": 21.2,
+   "text": "Ses avocats avaient voulu retirer sa dernière phrase, de peur qu'elle lui vaille la peine de mort."
+  },
+  {
+   "t0": 21.7,
+   "t1": 26.28,
+   "text": "Il la garde : « Un idéal pour lequel, s'il le faut, je suis prêt à mourir. »"
+  },
+  {
+   "t0": 27.08,
+   "t1": 32.65,
+   "text": "Le 12 juin 1964, le juge Quartus de Wet prononce la perpétuité, pas la mort."
+  },
+  {
+   "t0": 33.45,
+   "t1": 38.05,
+   "text": "Huit hommes sont condamnés ; sept partent aussitôt pour Robben Island, au large du Cap."
+  },
+  {
+   "t0": 38.55,
+   "t1": 42.68,
+   "text": "Mandela y restera dix-huit ans, et il casse la pierre dans une carrière de chaux."
+  },
+  {
+   "t0": 43.28,
+   "t1": 48.26,
+   "text": "Il sort de prison le 11 février 1990, après 27 ans."
+  },
+  {
+   "t0": 48.76,
+   "t1": 52.51,
+   "text": "Le 10 mai 1994, il devient président de l'Afrique du Sud."
+  },
+  {
+   "t0": 53.01,
+   "t1": 56.45,
+   "text": "Cinq mois plus tard, à la Maison-Blanche, il résume ce combat."
+  },
+  {
+   "t0": 56.95,
+   "t1": 78.69,
+   "text": "Nous avons combattu la forme la plus brutale d'oppression raciale que le monde ait jamais connue.",
+   "parole": "mandela94"
+  },
+  {
+   "t0": 79.29,
+   "t1": 84.6,
+   "text": "L'accusé prêt à mourir pour son idéal l'a vu gagner, et il est mort libre en 2013."
+  }
+ ]
+}

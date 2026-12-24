@@ -1,0 +1,66 @@
+[
+ {
+  "plan": 0,
+  "accord": "oui",
+  "vu": "Nelson Mandela souriant en tenue de prisonnier",
+  "pourquoi": "Mandela est l'accusé évoqué par la voix off.",
+  "t": 2.345,
+  "dit": "Un accusé dit au juge qu'il est prêt à mourir pour son idéal."
+ },
+ {
+  "plan": 1,
+  "accord": "oui",
+  "vu": "Portrait serré en noir et blanc de Mandela",
+  "pourquoi": "Mandela est l'homme ciblé dont parle la voix.",
+  "t": 7.4350000000000005,
+  "dit": "Que devient un homme qu'un régime veut faire taire à jamais ?"
+ },
+ {
+  "plan": 2,
+  "accord": "partiel",
+  "vu": "Mandela et des militants en treillis militaire",
+  "pourquoi": "Photo de 1962, pas du procès de Pretoria.",
+  "t": 16.064999999999998,
+  "dit": "Pretoria, le 20 avril 1964 : Nelson Mandela, 45 ans, parle trois heures depuis le banc des accusés. Ses avocats avaient voulu retirer sa dernière phrase, de peur qu'elle lui vaille la peine de mort."
+ },
+ {
+  "plan": 3,
+  "accord": "oui",
+  "vu": "Portrait de Mandela avec la citation affichée",
+  "pourquoi": "Portrait direct de Mandela prononçant sa célèbre citation.",
+  "t": 24.64,
+  "dit": "Il la garde : « Un idéal pour lequel, s'il le faut, je suis prêt à mourir. »"
+ },
+ {
+  "plan": 4,
+  "accord": "partiel",
+  "vu": "Façade d'un bloc pénitentiaire de Robben Island",
+  "pourquoi": "Montre la prison au lieu du juge et tribunal.",
+  "t": 30.515,
+  "dit": "Le 12 juin 1964, le juge Quartus de Wet prononce la perpétuité, pas la mort."
+ },
+ {
+  "plan": 5,
+  "accord": "oui",
+  "vu": "Intérieur d'une cellule avec fenêtre à barreaux",
+  "pourquoi": "Montre une cellule de la prison citée de Robben Island.",
+  "t": 36.25,
+  "dit": "Huit hommes sont condamnés ; sept partent aussitôt pour Robben Island, au large du Cap."
+ },
+ {
+  "plan": 6,
+  "accord": "oui",
+  "vu": "Carrière de chaux sur l'île de Robben Island",
+  "pourquoi": "Le lieu exact mentionné par la voix off apparaît.",
+  "t": 41.165,
+  "dit": "Mandela y restera dix-huit ans, et il casse la pierre dans une carrière de chaux."
+ },
+ {
+  "plan": 7,
+  "accord": "partiel",
+  "vu": "Bâtiment de la prison de Robben Island",
+  "pourquoi": "Montre l'ancienne prison mais pas la libération de 1990.",
+  "t": 46.269999999999996,
+  "dit": "Il sort de prison le 11 février 1990, après 27 ans."
+ }
+]
