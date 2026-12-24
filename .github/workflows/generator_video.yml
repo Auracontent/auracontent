@@ -373,7 +373,7 @@ jobs:
           uv run python -m auracontent.channels.frontieres.cli "$E" retirer
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A "$E" episodes/frontieres/shorts
-          git diff --cached --quiet || (git commit -q -m "chore(frontieres): $(basename "$E") retiré, voix à refaire" && git pull -q --rebase && git push -q)
+          git diff --cached --quiet || (git commit -q -m "chore(frontieres): $(basename "$E") retiré, voix à refaire" && git pull -q --rebase --autostash && git push -q)
 
       # Images à refaire sur un épisode déjà déposé (23/12/2026) : dépôt retiré avant qu'il parte sur YouTube, voix gardée ;
       # PROBLEME.md dit au réalisateur ce que la planche refuse (archives déjà vues : [deja_vu])
@@ -391,7 +391,7 @@ jobs:
             echo "supprime ce fichier, commite." ; } > "$E/PROBLEME.md"
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A "$E" episodes/frontieres/shorts
-          git diff --cached --quiet || (git commit -q -m "chore(frontieres): $(basename "$E") retiré, images à refaire" && git pull -q --rebase && git push -q)
+          git diff --cached --quiet || (git commit -q -m "chore(frontieres): $(basename "$E") retiré, images à refaire" && git pull -q --rebase --autostash && git push -q)
 
       # Blocs de voix déjà lus (format long) : gardés d'un lancement à l'autre, pour ne pas relire après un quota épuisé
       # (sauf voix à refaire : les anciens blocs sont justement ceux qui sont faux)
@@ -420,7 +420,7 @@ jobs:
             { echo "# La planche refuse le plan (voix complète, montage en attente)"; echo; echo '```'; tail -n 40 "$RUNNER_TEMP/stills.log"; echo '```';
               echo; echo "Corrige plan.json sans toucher aux phrases (la voix est lue), relance stills jusqu'à une planche propre, supprime ce fichier."; } > "$E/PROBLEME.md"
             git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add "$E" && git commit -q -m "chore(frontieres): $(basename "$E") à corriger (planche refusée)" && (git pull -q --rebase && git push -q || true)
+            git add "$E" && git commit -q -m "chore(frontieres): $(basename "$E") à corriger (planche refusée)" && (git pull -q --rebase --autostash && git push -q || true)
             exit 1
           fi
           cat "$RUNNER_TEMP/stills.log"
@@ -513,7 +513,7 @@ jobs:
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
           git add "$E" 2>/dev/null || true
           if ! git diff --cached --quiet; then
-            git commit -q -m "chore(frontieres): travail du réalisateur sauvé ($(basename "$E"))" && (git pull -q --rebase && git push -q || echo "::warning::sauvegarde non poussée")
+            git commit -q -m "chore(frontieres): travail du réalisateur sauvé ($(basename "$E"))" && (git pull -q --rebase --autostash && git push -q || echo "::warning::sauvegarde non poussée")
           fi
           # Shorts seulement : l'épisode long est fini, un PROBLEME.md (retouche demandée) n'empêche pas ses Shorts
           if [ -f "$E/PROBLEME.md" ] && [ "$SHORTS_SEULS" != true ]; then echo "::error::Le réalisateur s'est arrêté :"; cat "$E/PROBLEME.md"; exit 1; fi
@@ -555,7 +555,7 @@ jobs:
           uv run python -m auracontent.channels.frontieres.sons liste
           git add assets/frontieres/sons 2>/dev/null || true
           if ! git diff --cached --quiet; then
-            git commit -q -m "chore(frontieres): bibliothèque de sons libres (Freesound)" && (git pull -q --rebase && git push -q || echo "::warning::sons non poussés")
+            git commit -q -m "chore(frontieres): bibliothèque de sons libres (Freesound)" && (git pull -q --rebase --autostash && git push -q || echo "::warning::sons non poussés")
           fi
 
       - name: Rendu
@@ -594,7 +594,7 @@ jobs:
           C=frontieres; [ "$FORMAT" = short ] && C=frontieres_shorts
           uv run python -m auracontent.channels.frontieres.cli "$E" upload --channel "$C"
           git add "$E/publication.json" && git commit -q -m "chore(frontieres): $(basename "$E") déposé pour publication" \
-            && (git pull -q --rebase && git push -q || echo "::warning::marqueur de dépôt non poussé")
+            && (git pull -q --rebase --autostash && git push -q || echo "::warning::marqueur de dépôt non poussé")
 
       # Shorts tirés de l'épisode long (2 au plus, shorts.py) : seulement à la demande (frontieres_format = shorts).
       # Depuis le 21/12/2026, les Shorts de la chaîne sont écrits pour être des Shorts (frontieres_format = short,
@@ -619,7 +619,7 @@ jobs:
           done
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
           git add episodes/frontieres/shorts 2>/dev/null || true
-          git diff --cached --quiet || (git commit -q -m "chore(frontieres): shorts de $(basename "$E")" && (git pull -q --rebase && git push -q || echo "::warning::shorts non poussés"))
+          git diff --cached --quiet || (git commit -q -m "chore(frontieres): shorts de $(basename "$E")" && (git pull -q --rebase --autostash && git push -q || echo "::warning::shorts non poussés"))
 
       - name: Garder les blocs de voix lus
         if: ${{ always() && steps.ep.outputs.action != 'rien' }}

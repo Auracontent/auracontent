@@ -1,4 +1,9 @@
 {
+ "miniature": ["WAGADOU", "L'EMPIRE DU GHANA", "Décrit par un homme qui n'y est jamais allé"],
+ "miniature_date": "1068 — AFRIQUE DE L'OUEST",
+ "miniature_image": "guerriers",
+ "miniature_visage": false,
+ "miniature_fond": "sel_bilma",
  "slug": "ghana-wagadou-al-bakri",
  "format": "long",
  "structure": "enquête",

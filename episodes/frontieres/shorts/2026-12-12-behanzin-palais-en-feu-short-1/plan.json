@@ -1,4 +1,8 @@
 {
+ "miniature": ["IL BRÛLE SON PALAIS", "PLUTÔT QUE DE LE LIVRER"],
+ "miniature_date": "1892 • ABOMEY",
+ "miniature_image": "beh1895",
+ "miniature_visage": [0.48, 0.225, 0.275],
  "slug": "behanzin-palais-en-feu-short-1",
  "format": "short",
  "extrait_de": "behanzin-palais-en-feu",
@@ -18,7 +22,7 @@
   "style": "French history documentary narrator, very deep and low, close to the microphone, calm storyteller at his desk. Sober: just the facts, no pity, no militancy. Slower and lower on the night of the fire, on the death of the king and on the return of the treasures; warm and quiet on the last lines.",
   "pause": 0.4
  },
- "images": {
+ "images": {"beh1895": "File:Behanzin-1895.jpg", 
   "shark": "File:Statue royale mi-homme mi-requin du roi Béhanzin, Musée du quai Branly.jpg",
   "wall": "File:Abomey royal palace wall.jpg",
   "ruins": "File:Ruins of Palace Walls - Abomey - Benin - 01.jpg",

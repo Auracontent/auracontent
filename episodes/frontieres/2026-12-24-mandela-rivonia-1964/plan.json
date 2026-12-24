@@ -1,4 +1,7 @@
 {
+ "miniature": ["PRÊT À MOURIR", "LE JUGE REFUSE LA MORT"],
+ "miniature_date": "1964 • PRETORIA",
+ "miniature_image": "jeune",
  "slug": "mandela-rivonia-1964",
  "format": "short",
  "frontieres_format": "short",
@@ -422,9 +425,6 @@
    ]
   ]
  },
- "miniature": ["MANDELA", "PRÊT À MOURIR"],
- "miniature_date": "1964",
- "miniature_image": "jeune",
  "hook_date": "1964 · PRETORIA",
  "hook": [
   "PRÊT À MOURIR",

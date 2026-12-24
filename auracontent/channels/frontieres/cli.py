@@ -348,15 +348,15 @@ def withdraw(episode: Path, garder_voix: bool = False) -> None:
     print(f"   {episode.name} : voix, planche et rendu effacés ; le plan et les archives restent")
 
 
-CHARTE_DEPUIS = "20261224"   # vidéos déposées à partir de ce jour : miniature déjà à la charte AF
+CHARTE_DEPUIS = "20261225"   # vidéos déposées à partir de ce jour : miniature déjà au style « documentaire »
 
 
-def rattraper_miniatures(root: Path, max_n: int = 6, budget_s: float = 600.0) -> int:
+def rattraper_miniatures(root: Path, max_n: int = 25, budget_s: float = 660.0) -> int:
     """Miniatures des épisodes déjà déposés sans miniature (avant le 23/12/2026, ou miniature ratée à l'upload) :
     seule l'image d'ouverture est retéléchargée (dans un dossier temporaire, rien n'est versionné), la miniature est
     rendue comme à l'upload et déposée à côté de la vidéo sur Hugging Face ; publisher.yml la pose ensuite sur
     YouTube. La présence du .jpg sur Hugging Face sert de marqueur : chaque épisode n'est traité qu'une fois.
-    Charte du 23/12/2026 : une miniature d'avant (pas de `.charte` à côté) est refaite une fois et reposée sur YouTube
+    Style « documentaire » : une miniature d'avant (pas de `.documentaire` à côté) est refaite une fois et reposée sur YouTube
     (son `.miniature` est retiré)."""
     import shutil
     import tempfile
@@ -385,9 +385,9 @@ def rattraper_miniatures(root: Path, max_n: int = 6, budget_s: float = 600.0) ->
         if repo not in files:
             files[repo] = set(api.list_repo_files(repo_id=repo, repo_type="dataset"))
         jpg = hf.removesuffix(".mp4") + ".jpg"
-        mark = hf.removesuffix(".mp4") + ".charte"
-        # charte du 23/12/2026 : les miniatures d'avant (déposées avant le 24/12) sont refaites une fois, avec le
-        # marqueur `.charte` ; celles d'après sont déjà à la charte
+        mark = hf.removesuffix(".mp4") + ".documentaire"
+        # style « documentaire » (24/12/2026) : les miniatures d'avant sont refaites une fois, avec le marqueur
+        # `.documentaire` ; celles d'après le sont déjà
         old_style = hf.rsplit("/", 1)[-1][:8] < CHARTE_DEPUIS and mark not in files[repo]
         if hf not in files[repo] or (jpg in files[repo] and not old_style):
             continue
@@ -402,7 +402,8 @@ def rattraper_miniatures(root: Path, max_n: int = 6, budget_s: float = 600.0) ->
             (tmp / "voice").mkdir(parents=True)
             shutil.copy(ep / "voice" / "timing.json", tmp / "voice" / "timing.json")
             light = {k: v for k, v in plan.items() if k not in ("films", "reconstitutions", "paroles", "shots", "images")}
-            light["images"] = {key: plan["images"][key]}
+            light["images"] = {k: plan["images"][k] for k in dict.fromkeys((key, plan.get("miniature_fond")))
+                               if k in plan["images"]}
             light["lines"] = [{k: v for k, v in ln.items() if k != "parole"} for ln in plan.get("lines", [])]
             light["shots"] = [{"from": 0, "to": "fin", "image": key,
                                "keys": first.get("keys") or [[0, 0.5, 0.45, 0.75], [1, 0.5, 0.45, 0.7]]}]

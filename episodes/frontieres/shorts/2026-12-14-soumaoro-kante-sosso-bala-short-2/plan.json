@@ -1,4 +1,9 @@
 {
+ "miniature": ["UN ERGOT DE COQ", "LE SEUL POINT FAIBLE DU ROI"],
+ "miniature_date": "XIIIe SIÈCLE • SOSSO",
+ "miniature_image": "coq",
+ "miniature_visage": false,
+ "miniature_keys": [[0, 0.75, 0.45, 0.8]],
  "slug": "soumaoro-kante-sosso-bala-short-2",
  "format": "short",
  "extrait_de": "soumaoro-kante-sosso-bala",

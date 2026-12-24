@@ -1,4 +1,9 @@
 {
+ "miniature": ["AUCUN NE REVIENT", "2 000 NAVIRES PARTIS EN MER"],
+ "miniature_date": "1324 • LE CAIRE",
+ "miniature_image": "nef",
+ "miniature_visage": false,
+ "miniature_keys": [[0, 0.28, 0.6, 0.65]],
  "slug": "mali-2000-navires",
  "format": "short",
  "frontieres_format": "short",
