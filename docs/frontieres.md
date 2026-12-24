@@ -788,7 +788,7 @@ Une chaîne dont toutes les vidéos ont la même forme lasse vite. Pour chaque �
 Un Short de la chaîne est **écrit pour être un Short**, jamais découpé dans un épisode long. Il se lance avec
 `generator_video.yml` (`channel` = `frontieres`, `frontieres_format` = `short`), à la main ou par une tâche cron-job à
 part ; il est déposé dans la file des Shorts (`config/channels/frontieres_shorts.yaml` : YouTube Shorts + TikTok, le
-plus ancien d'abord) et ne prend jamais le créneau de l'épisode long du dimanche. Voix : la même clé Gemini que
+plus récent pas encore publié d'abord) et ne prend jamais le créneau de l'épisode long du dimanche. Voix : la même clé Gemini que
 l'épisode long (`GEMINI_API_KEY_FRONTIERES`) ; un Short coûte une seule requête, mais le jour où le quota est épuisé,
 la voix de l'épisode long reprend le lendemain (rien d'anormal, section 12 « Le rythme »).
 
@@ -889,7 +889,7 @@ l'entende (Ghana 1957 : seul le commentateur américain). On n'écrit donc jamai
 | Avancer l'épisode long | `generator_video.yml`, `channel` = `frontieres`, `frontieres_auto` = `true` | chaque jour 10 h 17 |
 | Publier l'épisode long (YouTube) | `publisher.yml`, `channels` = `frontieres` | dimanche 17 h 07 |
 
-- La file des Shorts publie à chaque appel **le plus ancien Short déposé** depuis moins de 14 jours ; file vide : rien
+- La file des Shorts publie à chaque appel **le Short déposé le plus récemment et pas encore publié** depuis moins de 14 jours ; file vide : rien
   n'est publié, sans erreur. Le Short écrit dans l'après-midi est donc publié le soir même à 18 h (le lendemain s'il
   n'était pas prêt à temps).
 - `channel` = `all` (ou `frontieres` + `frontieres_short_auto`, à la main) écrit un Short natif (cette section) ; si le Short de la veille n'a pas été déposé (quota

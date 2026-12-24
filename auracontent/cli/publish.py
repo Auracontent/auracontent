@@ -61,7 +61,8 @@ def publish_channel(channel: str) -> bool:
         return True
 
     print(f"\n📣 Publication de la chaîne : {channel.upper()}")
-    queue = cfg.get("ordre") == "file"          # Shorts tirés d'un épisode long : un par lancement, dans l'ordre
+    # une vidéo pas encore publiée par lancement : "recente" = la dernière déposée, "file" = la plus ancienne d'abord
+    queue = cfg.get("ordre") in ("file", "recente")
     named = os.getenv("PUBLISH_VIDEO", "").strip()   # vidéo choisie à la main (publisher.yml, champ `video`)
     if named:
         from auracontent.services.publishing.hf_storage import get_named
@@ -69,7 +70,8 @@ def publish_channel(channel: str) -> bool:
     elif queue:
         from auracontent.services.publishing.hf_storage import get_next_waiting
         try:
-            video = get_next_waiting(cfg["hf_repo"], cfg.get("hf_folder", channel), int(cfg.get("age_max_jours", 14)))
+            video = get_next_waiting(cfg["hf_repo"], cfg.get("hf_folder", channel), int(cfg.get("age_max_jours", 14)),
+                                     recente=cfg["ordre"] == "recente", depuis=str(cfg.get("depuis", "")))
         except RuntimeError as e:                 # file vide (Shorts pas encore faits cette semaine) : pas une panne
             print(f"⏭️ {channel} : {e}")
             return True

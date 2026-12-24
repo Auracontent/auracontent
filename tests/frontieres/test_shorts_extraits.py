@@ -90,6 +90,25 @@ def test_file_de_publication(monkeypatch):
         hf_storage.get_next_waiting("r", "frontieres-shorts")
 
 
+def test_la_plus_recente_jamais_un_doublon(monkeypatch):
+    """24/12/2026 : la dernière vidéo déposée d'abord ; une vidéo d'avant la marque `.publie` ne repart jamais (Ghana)."""
+    from datetime import datetime, timedelta, timezone
+    now = datetime.now(timezone.utc); j = lambda n: (now - timedelta(days=n)).strftime("%Y%m%d")     # noqa: E731
+    files = [f"frontieres/{j(5)}_101539_Ghana.mp4", f"frontieres/{j(2)}_100000_Lumumba.mp4", f"frontieres/{j(1)}_100000_Nkrumah.mp4"]
+    monkeypatch.setattr(hf_storage, "HfApi", lambda token=None: _Api(files))
+    suivante = lambda: hf_storage.get_next_waiting("r", "frontieres", 10, recente=True, depuis=j(3)).path_in_repo      # noqa: E731
+    assert "Nkrumah" in suivante()
+    files.append(f"frontieres/{j(1)}_100000_Nkrumah.publie")
+    assert "Lumumba" in suivante()
+    files.append(f"frontieres/{j(2)}_100000_Lumumba.publie")
+    with pytest.raises(RuntimeError, match="Aucune vidéo en attente"):
+        suivante()
+    from auracontent.channels.config import load_channel_config
+    for c in ("frontieres", "frontieres_shorts"):
+        cfg = load_channel_config(c)["publish"]
+        assert cfg["ordre"] == "recente" and str(cfg["depuis"]) == "20261223"
+
+
 def test_shorts_sur_youtube_et_tiktok_long_sur_youtube():
     from auracontent.channels.config import load_channel_config
     import yaml

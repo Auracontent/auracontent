@@ -60,10 +60,11 @@ publish:
   youtube:                     # champs YouTube envoyés à Zernio (platformSpecificData)
     categoryId: "27"           # Éducation
     containsSyntheticMedia: true   # voix off générée (Gemini) : déclaration YouTube « contenu modifié ou synthétique »
-  # file (23/12/2026) : chaque dimanche, l'épisode long déposé le PLUS ANCIEN pas encore publié (marque .publie), puis
-  # le suivant la semaine d'après ; avant, la dernière vidéo déposée partait et un épisode déposé plus tôt (Soundiata
-  # avant Lumumba) était sauté pour toujours
-  ordre: "file"
+  # ordre « recente » (24/12/2026, choix du créateur) : l'épisode long déposé le PLUS RÉCEMMENT et pas encore publié
+  # (marque .publie). Une vidéo plus ancienne encore en attente ne part que s'il n'y a rien de plus récent, ou à la
+  # main (publisher.yml, champ `video`).
+  ordre: "recente"
+  depuis: "20261223"           # avant : déjà publiées sans marque .publie (le Ghana est reparti en double le 24/12)
   age_max_jours: 10            # au-delà, ignoré (les épisodes publiés avant le 23/12 n'ont pas de marque .publie)
   delay_between_platforms: 15
   # Page Facebook (23/12/2026), publiée en direct par l'API Graph (services/publishing/facebook.py), sans Zernio :
