@@ -312,6 +312,7 @@ def test_tete_trouvee_dans_la_silhouette():
     im = Image.new("RGBA", a.size); im.putalpha(a)
     cx, cy, h = affiche.tete(im)
     assert abs(cx - 500) < 25 and abs(cy - 380) < 60 and 300 < h < 430
+    assert affiche._maj("xiiie siècle • Sosso") == "XIIIe SIÈCLE • SOSSO"
     assert affiche._coupe("ÉLU DEPUIS SA CELLULE") == ["ÉLU DEPUIS", "SA CELLULE"]
     vide = Image.new("RGBA", a.size, (0, 0, 0, 255))
     assert affiche.tete(vide) is None                                             # pas un portrait : la scène
