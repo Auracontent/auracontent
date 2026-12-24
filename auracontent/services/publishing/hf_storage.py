@@ -238,7 +238,8 @@ def recent_covers(repo_id: str, folder: str, days: int = 4) -> list[dict]:
         if age <= days:
             out.append({"path": f, "title_url": _direct_url(repo_id, stem + ".title"),
                         "cover_url": _direct_url(repo_id, stem + ".jpg"),
-                        "fallback_title": StoredVideo(f, "", "").title, "has_title": stem + ".title" in files})
+                        "fallback_title": StoredVideo(f, "", "").title, "has_title": stem + ".title" in files,
+                        "publiee": stem + ".publie" in files})
     return out
 
 

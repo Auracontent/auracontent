@@ -114,7 +114,12 @@ def run_channel(channel: str) -> None:
         for e in pending:
             v = next((v for v in vids if same_video(e["title"], v["title"])), None)
             if v is None:
-                waiting.append(e)        # pas encore visible sur la chaîne (publiée à l'instant), ou jamais publiée
+                # publiée à l'instant : on l'attend ; encore dans la file : inutile (24/12/2026 : l'attente des vidéos pas
+                # publiées avait épuisé les 40 min du job avant la chaîne suivante)
+                if e.get("publiee"):
+                    waiting.append(e)
+                else:
+                    print(f"⏭️ {e['title'][:60]} : pas encore publiée", flush=True)
                 continue
             if v["status"] not in (None, "succeeded"):
                 print(f"⏳ {e['title'][:60]} : YouTube traite encore la vidéo ({v['status']})")
@@ -124,7 +129,7 @@ def run_channel(channel: str) -> None:
                 image = requests.get(e["cover_url"], timeout=30).content
                 set_thumbnail(token, v["id"], image)
                 mark_cover_done(pub["hf_repo"], e["path"], v["id"])
-                print(f"🖼️ Miniature posée : {e['title'][:60]} ({v['id']})")
+                print(f"🖼️ Miniature posée : {e['title'][:60]} ({v['id']})", flush=True)
             except (requests.RequestException, RuntimeError) as err:
                 print(f"⚠️ Miniature non posée pour {e['title'][:60]} : {err}")
         pending = waiting
