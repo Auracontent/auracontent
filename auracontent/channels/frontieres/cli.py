@@ -378,7 +378,7 @@ def rattraper_miniatures(root: Path, max_n: int = 25, budget_s: float = 660.0) -
         except (OSError, ValueError):
             continue
         hf = pub.get("hf") or ""
-        if not hf.endswith(".mp4") or not (ep / "voice" / "timing.json").exists():
+        if not hf.endswith(".mp4"):
             continue
         channel = "frontieres_shorts" if hf.startswith("frontieres-shorts/") else "frontieres"
         repo = load_channel_config(channel)["publish"]["hf_repo"]
@@ -400,7 +400,11 @@ def rattraper_miniatures(root: Path, max_n: int = 25, budget_s: float = 660.0) -
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td) / ep.name
             (tmp / "voice").mkdir(parents=True)
-            shutil.copy(ep / "voice" / "timing.json", tmp / "voice" / "timing.json")
+            if (ep / "voice" / "timing.json").exists():
+                shutil.copy(ep / "voice" / "timing.json", tmp / "voice" / "timing.json")
+            else:                                # minutage perdu (Mandela, 24/12/2026) : inutile pour une image
+                (tmp / "voice" / "timing.json").write_text(json.dumps({"duration": 3.0 * len(plan["lines"]), "lines": [
+                    {"t0": 3.0 * i, "t1": 3.0 * i + 2.8, "text": ln.get("text", "")} for i, ln in enumerate(plan["lines"])]}))
             light = {k: v for k, v in plan.items() if k not in ("films", "reconstitutions", "paroles", "shots", "images")}
             light["images"] = {k: plan["images"][k] for k in dict.fromkeys((key, plan.get("miniature_fond")))
                                if k in plan["images"]}

@@ -12,6 +12,7 @@ net (objet, lieu, foule), l'archive entière prend la place du portrait, cadrée
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 
 import cv2
@@ -178,6 +179,19 @@ def _fini(o: np.ndarray) -> Image.Image:
     return Image.fromarray(np.clip(o + np.random.default_rng(2).normal(0, 4.5, (H, W, 1)), 0, 255).astype(np.uint8))
 
 
+def _maj(t: str) -> str:
+    """Capitales, sauf l'exposant des siècles : « XIIIe SIÈCLE », pas « XIIIE »."""
+    return re.sub(r"\b([IVX]+)E(?= SIÈCLE)", r"\1e", t.upper())
+
+
+def _bords(w: int, h: int, x: float, y: float = 0.0) -> np.ndarray:
+    """Masque qui adoucit les bords d'une archive (fractions de la largeur et de la hauteur)."""
+    a = np.clip(np.minimum(np.arange(w) + 1, w - np.arange(w)) / max(1.0, w * x), 0, 1) if x else np.ones(w)
+    b = np.clip(np.minimum(np.arange(h) + 1, h - np.arange(h)) / max(1.0, h * y), 0, 1) if y else np.ones(h)
+    m = (b[:, None] * a[None, :]).astype(np.float32)
+    return m * m * (3 - 2 * m)
+
+
 def _coupe(t: str, n: int = 13) -> list[str]:
     """Une ligne choc trop longue passe sur deux lignes équilibrées."""
     mots = t.split()
@@ -192,9 +206,14 @@ def _long(archive, decoupe, face, cadre, fond, date, titre, accroche, sous) -> I
     o = np.empty((H, W, 3), np.float32); o[:] = (19, 15, 14)
     o += np.exp(-(((xx - 480) / 430) ** 2 + ((yy - 430) / 430) ** 2))[..., None] * np.array((92, 80, 70), np.float32)
     if fond is not None:                                 # seconde archive, fondue dans la brume, à droite et en bas
-        g = _nb(fond); s = max(1160 / g.shape[1], 700 / g.shape[0])
-        g = _pose(g, s, W - g.shape[1] * s + (g.shape[1] * s - 1160) / 2, H - 700 - (g.shape[0] * s - 700) / 2, W, H, cv2.BORDER_CONSTANT)
-        m = np.clip((xx - 800) / 420, 0, 1) * np.clip((yy - 400) / 430, 0, 1) * 0.80
+        g = _nb(fond); h0, w0 = g.shape
+        if h0 > 1.2 * w0:                                # statue, personne en pied : entière en largeur, sous le texte
+            s = 660 / w0; x0, y0, bx = 1200, 440, 0.30
+        else:
+            s = max(1160 / w0, 700 / h0); x0, y0, bx = W - 1160 - (w0 * s - 1160) / 2, H - 700 - (h0 * s - 700) / 2, 0.0
+        m = _pose(_bords(w0, h0, bx), s, x0, y0, W, H, cv2.BORDER_CONSTANT)
+        g = _pose(g, s, x0, y0, W, H, cv2.BORDER_CONSTANT)
+        m = np.clip(m, 0, 1) * np.clip((xx - 800) / 420, 0, 1) * np.clip((yy - 400) / 430, 0, 1) * 0.80
         o = o * (1 - m[..., None]) + (g[..., None] * np.array((0.74, 0.60, 0.50), np.float32)) * m[..., None]
     br = _brume(W, H, 330, 21, 0.8)
     b = np.clip((br - 0.40) * 2.6, 0, 1) * np.clip((xx - 420) / 520, 0, 1) * np.exp(-((yy - 520) / 420) ** 2)
@@ -203,12 +222,12 @@ def _long(archive, decoupe, face, cadre, fond, date, titre, accroche, sous) -> I
     if face:                                             # portrait détouré
         cx, cy, h = 480, 520, 730; s = h / face[2]
         L = _pose(_nb(decoupe), s, cx - face[0] * s, cy - face[1] * s, W, H, cv2.BORDER_CONSTANT)
-        A = _pose(np.asarray(decoupe.getchannel("A")).astype(np.float32) / 255, s, cx - face[0] * s, cy - face[1] * s, W, H, cv2.BORDER_CONSTANT)
+        A = _pose(np.asarray(decoupe.getchannel("A")).astype(np.float32) / 255 * _bords(*decoupe.size, 0.16), s, cx - face[0] * s, cy - face[1] * s, W, H, cv2.BORDER_CONSTANT)
         A = np.clip(A, 0, 1) * (1 - np.clip((xx - 740 + 260 * (n - 0.5)) / 330, 0, 1) ** 1.2)
     else:                                                # objet, lieu, scène : l'archive entière à gauche
         g = _nb(archive); c = cadre or (0.5, 0.45, 0.9)
         s = max(H / (g.shape[0] * min(1.0, max(c[2], 0.35))), 1180 / g.shape[1], H / g.shape[0])
-        x0 = min(0, max(1180 - g.shape[1] * s, 500 - c[0] * g.shape[1] * s)); y0 = min(0, max(H - g.shape[0] * s, H * 0.47 - c[1] * g.shape[0] * s))
+        x0 = min(0, max(1180 - g.shape[1] * s, 500 - c[0] * g.shape[1] * s)); y0 = min(90, max(H - g.shape[0] * s, H * 0.47 - c[1] * g.shape[0] * s))
         L = _pose(g, s, x0, y0, W, H); A = 1 - np.clip((xx - 640 + 300 * (n - 0.5)) / 430, 0, 1) ** 1.1
     A = A * (1 - 0.75 * np.clip((yy - 820) / 260, 0, 1))
     o = o * (1 - A[..., None]) + _ton(L * 0.92) * A[..., None]
@@ -285,7 +304,7 @@ def compose(fmt: str, scene: np.ndarray, archive: Image.Image | None, date: str,
             face = tete(decoupe)
     t = [str(x) for x in lignes] + ["", "", ""]
     if fmt == "short":
-        im = _short(archive, face, cadre, date.upper().replace("·", "•"), t[0].upper(), t[1].upper())
+        im = _short(archive, face, cadre, _maj(date).replace("·", "•"), t[0].upper(), t[1].upper())
     else:
-        im = _long(archive, decoupe, face if decoupe is not None else None, cadre, fond, date.upper(), t[0].upper(), t[1].upper(), t[2])
+        im = _long(archive, decoupe, face if decoupe is not None else None, cadre, fond, _maj(date), t[0].upper(), t[1].upper(), t[2])
     return np.asarray(im)
