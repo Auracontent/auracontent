@@ -16,6 +16,7 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
       - run: uv python install 3.12 && uv sync --locked --group default --group media
       - run: uv run python -u scripts/apercu_miniatures.py
-      - run: |
+      - if: always()
+        run: |
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -f apercu && git commit -qm "apercu" && git push -q

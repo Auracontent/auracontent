@@ -12,7 +12,7 @@ for pub in sorted(Path("episodes/frontieres").glob("**/publication.json")):
     if seul and ep.name not in seul:
         continue
     plan = json.loads((ep / "plan.json").read_text()); key = plan["miniature_image"]; tmp = Path("/tmp/ap") / ep.name
-    (tmp / "voice").mkdir(parents=True, exist_ok=True); shutil.copy(ep / "voice/timing.json", tmp / "voice/timing.json")
+    (tmp / "voice").mkdir(parents=True, exist_ok=True); (tmp / "voice/timing.json").write_text(json.dumps({"duration": 3.0 * len(plan["lines"]), "lines": [{"t0": 3.0 * i, "t1": 3.0 * i + 2.8, "text": ln.get("text", "")} for i, ln in enumerate(plan["lines"])]}))
     light = {k: v for k, v in plan.items() if k not in ("films", "reconstitutions", "paroles", "shots", "images")}
     light["images"] = {k: plan["images"][k] for k in dict.fromkeys((key, plan.get("miniature_fond"))) if k in plan["images"]}
     light["lines"] = [{k: v for k, v in ln.items() if k != "parole"} for ln in plan["lines"]]
