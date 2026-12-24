@@ -314,6 +314,12 @@ def dub_path(episode: Path, ln: dict) -> Path:
     return p.with_name(p.stem + "_fr.wav")
 
 
+def interprete_max(texte: str) -> float:
+    """Durée maximale plausible de la traduction dite (s) : au-delà, la voix a lu autre chose, par exemple sa consigne
+    (Mandela, 24/12/2026 : 20,4 s pour 16 mots)."""
+    return 2.5 + 0.65 * len(texte.split())
+
+
 def interpret(episode: Path, ln: dict, read) -> np.ndarray | None:
     """La traduction dite par l'interprète (gardée dans paroles/<…>_fr.wav : relue seulement si le texte change)."""
     if not wants_dub(ln):
@@ -331,7 +337,16 @@ def interpret(episode: Path, ln: dict, read) -> np.ndarray | None:
                           output_dir=str(path.parent))
         if "gemini" not in eng.engines:
             raise RuntimeError("GEMINI_API_KEY absent : pas d'interprète")
-        eng._gemini(ln["traduction"], "interprete", path)
+        sig.unlink(missing_ok=True)
+        for essai in (1, 2):
+            eng._gemini(ln["traduction"], "interprete", path)
+            d = len(read(path)) / SR; top = interprete_max(ln["traduction"])
+            if d <= top:
+                break
+            print(f"   ⚠️ interprète : {d:.1f} s pour la traduction (au plus {top:.1f} s), consigne lue ? essai {essai}")
+        else:                                    # la vraie voix reste, sous-titrée (voice.build)
+            path.unlink(missing_ok=True)
+            raise RuntimeError("interprète trop long : il a lu autre chose que la traduction")
         sig.write_text(want, encoding="utf-8")
     return read(path)
 
