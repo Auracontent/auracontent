@@ -11,9 +11,10 @@ description: "Avant les Frontières : l'Afrique d'avant le découpage actuel. Un
 # Habillage des vidéos (lu par le moteur d'archives : auracontent/channels/mystery/timeline.py, with_brand)
 marque:
   brand:
-    watermark: "frontieres/images/avant_les_frontieres_af.png"   # disque « AF » de la charte (23/12/2026)
-    watermark_width: 120
-    watermark_opacity: 0.95
+    # Shorts (24/12/2026, choix du créateur) : le nom « AVANT LES FRONTIÈRES », jamais le disque « AF » seul
+    watermark: "frontieres/images/avant_les_frontieres_watermark.png"
+    watermark_width: 230
+    watermark_opacity: 0.85
     # épisode long (23/12/2026, choix du créateur) : le nom de la chaîne en haut à gauche, avec une ombre douce
     watermark_long: "frontieres/images/avant_les_frontieres_watermark_ombre.png"
     watermark_long_width: 250

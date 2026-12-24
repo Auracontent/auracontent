@@ -1,6 +1,6 @@
 """Charte d'« Avant les Frontières » (23/12/2026, choisie par le créateur) : rouge #C82626 texturé en bandes, noir chaud,
 filet or, logo rond « AF ». Les mêmes codes que la bannière (`scripts/frontieres_banniere_rouge.py`), pour les
-miniatures, le carton d'accroche et le filigrane des Shorts. Pas de diagonale, pas de « ! » : rien d'Historique !"""
+miniatures, le carton d'accroche des Shorts. Pas de diagonale, pas de « ! » : rien d'Historique !"""
 from __future__ import annotations
 
 from functools import lru_cache

@@ -94,8 +94,10 @@ lancé la chaîne).
   pas de diagonale (signatures d'Historique !). Miniature longue : l'archive en noir et blanc à gauche fondue dans le
   noir, 1re ligne blanche sur la bande rouge, la suivante en or, filet or, disque AF en haut à droite. Carton d'accroche
   et couverture des Shorts : la date (sinon la 1re ligne) sur la bande rouge, la dernière ligne en or. Filigrane :
-  disque AF sur les Shorts ; épisode long : le nom « AVANT LES FRONTIÈRES » avec une ombre douce, en haut à gauche
-  (choix du créateur, 23/12/2026), en plus du filigrane YouTube.
+  le nom « AVANT LES FRONTIÈRES » en haut à gauche, sur les Shorts (jamais le disque AF seul : choix du créateur,
+  24/12/2026) et sur l'épisode long, avec une ombre douce (23/12/2026), en plus du filigrane YouTube. Miniature des Shorts : la page
+  de la chaîne n'en montre que le 3:4 central (y 240 à 1680) ; le nom y est placé en grand, en haut à droite, au-dessus de la
+  bande rouge (24/12/2026).
 - Ancienne charte (16/12/2026) : encre #15110E, parchemin #EDE3CF, latérite #B4432A (un seul élément par
   image), bronze #C6953F (discret : repères de sources), indigo #2A3A5E (le présent : frontières
   actuelles) ; **logo, photo de profil et filigrane : les originaux gardés** (choix du créateur, 16/12/2026 : disque

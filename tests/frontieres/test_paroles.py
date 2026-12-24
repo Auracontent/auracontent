@@ -266,14 +266,20 @@ def test_interprete_lu_une_fois(tmp_path, monkeypatch):
 
 
 def test_charte_miniature_longue_et_filigrane(tmp_path):
-    """Charte du 23/12/2026 : miniature longue avec la bande rouge et l'or ; disque AF sur les Shorts, le nom sur le long."""
+    """Charte du 23/12/2026 : miniature longue avec la bande rouge et l'or ; le nom de la chaîne en filigrane, Shorts et long."""
     from PIL import Image
     from auracontent.channels.frontieres import charte
     from auracontent.channels.frontieres.frames import Renderer
     (tmp_path / "s").mkdir(); (tmp_path / "l").mkdir()
     ep = _episode(tmp_path / "s", hook=["IL MONTE", "À LA TRIBUNE"], hook_date="1936")
     voice.build(ep)
-    assert Renderer(ep, timeline.load(ep)).wm is not None
+    wm = Renderer(ep, timeline.load(ep)).wm
+    assert wm is not None and wm[0].shape[1] == 230 and wm[0].shape[0] < 100      # Short : le nom, pas le disque AF (carré)
+    r = Renderer(ep, timeline.load(ep)); hook = r.hook
+    c = np.asarray(Image.open(r.cover(ep / "out" / "cover.jpg")).convert("RGB")).astype(int)
+    assert r.wm is not None and r.hook is hook                                    # la vidéo garde son habillage
+    logo = c[260:420, 580:1060]                                                   # nom de la chaîne dans la zone 3:4 visible
+    assert (logo.min(-1) > 225).mean() > 0.05 and (c[56:120, 42:272].min(-1) > 225).mean() < 0.01
     ep = _episode(tmp_path / "l", format="long", miniature=["GENÈVE 1936", "SIFFLÉ DEVANT LE MONDE"])
     voice.build(ep)
     r = Renderer(ep, timeline.load(ep))
