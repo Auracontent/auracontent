@@ -238,8 +238,11 @@ class AudioEngine:
     def _gemini(self, text, role, path, scene=None):
         style = self._gemini_style(role, scene or {})
         voice = self.cfg["gemini"][role]["voice"]
+        # `script` : Gemini 3.8 lit mot pour mot tout ce qu'il reçoit ; sans lui, la consigne était dite à voix haute
+        # dans la traduction (Mandela, 24/12/2026)
         self._gemini_request(f"{style}\nRead this French text naturally:\n{text}",
-                             {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}, path)
+                             {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}, path,
+                             script={"text": text, "style": style})
 
     # ---------- narration complète en UNE requête (7x moins de quota TTS) ----------
     SPEAKER_LABELS = {"narrator": "Narrateur", "witness": "Temoin"}

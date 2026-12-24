@@ -3,6 +3,7 @@ import json
 import wave
 
 import numpy as np
+import pytest
 
 from auracontent.channels.frontieres import lint, paroles, timeline, voice
 
@@ -263,6 +264,37 @@ def test_interprete_lu_une_fois(tmp_path, monkeypatch):
     assert calls == [("Kore", PAROLE["traduction"])]                       # gardé : pas relu
     assert paroles.credits_text({"parole:sel": {"qui": "X", "license": "CC0", "doublage": True}}).endswith(
         "Traduction dite par une voix de synthèse.")
+
+
+def test_interprete_ne_lit_pas_sa_consigne(tmp_path, monkeypatch):
+    """Mandela, 24/12/2026 : Gemini 3.8 disait la consigne avant la traduction (20,4 s pour 16 mots)."""
+    import base64
+    import auracontent.services.audios.audio as audio
+    eng = audio.AudioEngine.__new__(audio.AudioEngine)
+    eng.cfg = {"gemini": {"interprete": {"voice": "Charon", "style": "CONSIGNE"}}}
+    eng.gemini_models, eng.gemini_key, eng._last_gemini_call = ["gemini-3.8-flash-tts"], "x", 0.0
+    eng.GEMINI_MIN_INTERVAL = 0
+    monkeypatch.setattr(eng, "_directions", lambda scene: [], raising=False)
+    sent = []
+    class R:
+        status_code = 200
+        def json(self): return {"candidates": [{"content": {"parts": [{"inlineData": {"data": base64.b64encode(b"\0\0" * 24000).decode()}}]}}]}
+    monkeypatch.setattr(audio.requests, "post", lambda url, json, **k: (sent.append(json), R())[1])
+    eng._gemini("Bonjour.", "interprete", tmp_path / "a.wav")
+    part = sent[0]["contents"][0]["parts"][0]
+    assert part["text"] == "Bonjour." and part["speechMetadata"]["style"] == "CONSIGNE"
+
+    (tmp_path / "plan.json").write_text(json.dumps({"paroles": {"sel": {}}}))
+    calls = []
+    class Long:
+        engines = {"gemini": 1}
+        def __init__(self, cfg, output_dir): pass
+        def _gemini(self, text, role, path): calls.append(text); _wav(path, 30.0)
+    monkeypatch.setattr(audio, "AudioEngine", Long)
+    ln = dict(PAROLE, doublage=True)
+    with pytest.raises(RuntimeError, match="trop long"):
+        paroles.interpret(tmp_path, ln, voice._read)
+    assert len(calls) == 2 and not paroles.dub_path(tmp_path, ln).exists()       # deux essais, rien de gardé
 
 
 def test_charte_miniature_longue_et_filigrane(tmp_path):
