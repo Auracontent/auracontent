@@ -244,7 +244,7 @@ Rois, reines, guerriers, explorateurs, commerçants, savants, diplomates et pers
 
 ## Série 10 : Les indépendances et les grandes figures contemporaines
 
-- [ ] Kwame Nkrumah : le rêve des États-Unis d'Afrique — la statue décapitée après le coup d'État de 1966
+- [x] Kwame Nkrumah : le rêve des États-Unis d'Afrique — la statue décapitée après le coup d'État de 1966 → 2026-12-24-nkrumah-statue-decapitee
   - short : 2026-12-22-ghana-nkrumah-1957
   ↳ recoupe le panafricanisme
 - [x] Patrice Lumumba : le premier ministre congolais dont le destin bouleversa l'Afrique — la dent rendue à sa famille en 2022 → 2026-12-23-lumumba-discours-30-juin

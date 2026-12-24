@@ -129,7 +129,9 @@ def best_height(m: dict) -> int:
 def sources_for(m: dict) -> list[str]:
     """Adresses à essayer, de la meilleure à la moins bonne : version transcodée la plus proche de 1080p (sans la
     dépasser inutilement), puis l'original."""
-    ds = [d for d in m.get("derivatives", []) if d.get("src") and int(d.get("height") or 0) >= MIN_HEIGHT]
+    # un manifeste DASH (.mpd) n'est pas un fichier vidéo : ffmpeg y choisit la plus petite qualité (240 lignes)
+    ds = [d for d in m.get("derivatives", []) if d.get("src") and int(d.get("height") or 0) >= MIN_HEIGHT
+          and not str(d["src"]).endswith(".mpd") and "dash" not in str(d.get("type", ""))]
     ds.sort(key=lambda d: (int(d.get("height") or 0) > TARGET_HEIGHT, -int(d.get("height") or 0)))
     urls = [d["src"] for d in ds]
     if m.get("url") and (not m.get("size") or m["size"] <= MAX_DOWNLOAD):
