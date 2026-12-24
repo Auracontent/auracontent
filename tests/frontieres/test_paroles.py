@@ -278,8 +278,8 @@ def test_charte_miniature_longue_et_filigrane(tmp_path):
     r = Renderer(ep, timeline.load(ep)); hook = r.hook
     c = np.asarray(Image.open(r.cover(ep / "out" / "cover.jpg")).convert("RGB")).astype(int)
     assert r.wm is not None and r.hook is hook                                    # la vidéo garde son habillage
-    logo = c[260:420, 580:1060]                                                   # nom de la chaîne dans la zone 3:4 visible
-    assert (logo.min(-1) > 225).mean() > 0.05 and (c[56:120, 42:272].min(-1) > 225).mean() < 0.01
+    logo = c[268:438, 880:1050]                                                   # disque AF dans la zone 3:4 visible
+    assert (np.abs(logo - np.array([200, 38, 38])).sum(-1) < 90).mean() > 0.25 and (c[56:120, 42:272].min(-1) > 225).mean() < 0.01
     ep = _episode(tmp_path / "l", format="long", miniature=["GENÈVE 1936", "SIFFLÉ DEVANT LE MONDE"])
     voice.build(ep)
     r = Renderer(ep, timeline.load(ep))

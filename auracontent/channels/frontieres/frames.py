@@ -488,13 +488,13 @@ class Renderer:
     def cover(self, out: Path) -> Path:
         """Miniature YouTube (22/12/2026) : la 1re scène, celle que promet le titre, avec l'accroche en très gros, sans
         sous-titres ni bandeaux (illisibles en petit). Short : l'image 9:16 du carton d'accroche (date + question), texte
-        dans la bande 3:4 que garde la page de la chaîne, le nom de la chaîne en haut à droite de cette bande (celui de
-        la vidéo, plus haut, y est coupé : 24/12/2026). Format long : 16:9, la scène et 2 à 3 lignes de titre
+        dans la bande 3:4 que garde la page de la chaîne, le disque AF en haut à droite de cette bande (le filigrane de
+        la vidéo, plus haut, y serait coupé : 24/12/2026). Format long : 16:9, la scène et 2 à 3 lignes de titre
         (`"miniature": ["LIGNE 1", "LIGNE 2"]`, sinon le carton final) ; YouTube la veut sous 2 Mo.
         `"miniature_image": "<clé>"` (et `"miniature_keys"` pour le cadrage) : une autre archive du plan en fond."""
         keep = (self.captions, self.bands, self.paroles, self.header, self.shots, self.trans, self.wm, self.hook)
         self.captions, self.bands, self.paroles, self.header = False, [], [], None
-        if self.fmt == "short":                  # nom et accroche replacés plus bas par _thumb_short
+        if self.fmt == "short":                  # logo et accroche placés plus bas par _thumb_short
             self.wm = self.hook = None
         if self.plan.get("miniature_image"):     # l'archive la plus forte du sujet, même si la vidéo ouvre ailleurs
             self.shots = [{"type": "image", "image": self.plan["miniature_image"], "t0": 0.0, "t1": self.tl.dur,
@@ -524,14 +524,14 @@ class Renderer:
         return out
 
     def _thumb_short(self, fr: np.ndarray, hook: np.ndarray | None) -> np.ndarray:
-        """Miniature 9:16 : la page de la chaîne n'en montre que le 3:4 central (y 240 à 1680). Le nom de la chaîne en
-        haut à droite de cette zone, l'accroche juste dessous."""
+        """Miniature 9:16 : la page de la chaîne n'en montre que le 3:4 central (y 240 à 1680). Le disque AF (le logo)
+        en haut à droite de cette zone, l'accroche juste dessous ; dans la vidéo, c'est le nom qui signe (_watermark)."""
         y = (H - W * 4 // 3) // 2 + 28
-        path = ASSETS_DIR / self.plan.get("brand", {}).get("miniature_logo", "frontieres/images/avant_les_frontieres_watermark_ombre.png")
+        path = ASSETS_DIR / self.plan.get("brand", {}).get("miniature_logo", charte.LOGO)
         if path.exists():
-            w = int(self.plan.get("brand", {}).get("miniature_logo_width", 460))
+            w = int(self.plan.get("brand", {}).get("miniature_logo_width", 170))
             im = Image.open(path).convert("RGBA"); im = im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
-            paste(fr, np.asarray(im), W - 30 - w / 2, y + im.height / 2); y += im.height + 8
+            paste(fr, np.asarray(im), W - 30 - w / 2, y + im.height / 2); y += im.height + 22
         if hook is not None:
             paste(fr, hook, W / 2, y + hook.shape[0] / 2)
         return fr
