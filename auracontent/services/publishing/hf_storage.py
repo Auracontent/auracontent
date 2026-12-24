@@ -158,16 +158,20 @@ def get_named(repo_id: str, folder: str, fragment: str) -> StoredVideo:
     return StoredVideo(path_in_repo=f, url=_direct_url(repo_id, f), caption_url=_direct_url(repo_id, f.removesuffix(".mp4") + ".txt"))
 
 
-def get_next_waiting(repo_id: str, folder: str, max_age_days: int = 14) -> StoredVideo:
-    """File d'attente (Shorts tirés d'un épisode long) : la PLUS ANCIENNE vidéo du dossier pas encore publiée
+def get_next_waiting(repo_id: str, folder: str, max_age_days: int = 14, recente: bool = False,
+                     depuis: str = "") -> StoredVideo:
+    """File d'attente : la PLUS ANCIENNE vidéo du dossier pas encore publiée, ou la PLUS RÉCENTE avec `recente`.
+    `depuis` (AAAAMMJJ) : rien de déposé avant ce jour, publié avant que la marque existe (ce serait un doublon)
     (pas de `<vidéo>.publie` à côté), déposée il y a `max_age_days` jours au plus."""
     api = HfApi(token=os.getenv("HF_TOKEN"))
     files = set(api.list_repo_files(repo_id=repo_id, repo_type="dataset"))
     now = datetime.now(timezone.utc).date()
-    for f in sorted(x for x in files if x.startswith(f"{folder}/") and x.endswith(".mp4")):
+    for f in sorted((x for x in files if x.startswith(f"{folder}/") and x.endswith(".mp4")), reverse=recente):
         if f.removesuffix(".mp4") + ".publie" in files:
             continue
         v = StoredVideo(path_in_repo=f, url=_direct_url(repo_id, f), caption_url=_direct_url(repo_id, f.removesuffix(".mp4") + ".txt"))
+        if depuis and v.date < depuis:
+            continue
         if (now - datetime.strptime(v.date, "%Y%m%d").date()).days > max_age_days:
             continue
         print(f"🎯 Prochaine vidéo de la file : {f}")

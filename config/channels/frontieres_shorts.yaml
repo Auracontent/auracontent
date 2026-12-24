@@ -8,7 +8,8 @@ enabled: true
 publish:
   hf_repo: "soradata/AIShortvideos"
   hf_folder: "frontieres-shorts"
-  ordre: "file"                # la plus ancienne vidéo pas encore publiée (marque .publie sur Hugging Face)
+  ordre: "recente"             # la dernière vidéo déposée pas encore publiée (marque .publie sur Hugging Face), 24/12/2026
+  depuis: "20261223"           # avant : déjà publiées, parfois sans marque
   age_max_jours: 14
   zernio_key_env: "ZERNIO_API_KEY_FRONTIERES"
   # playlists YouTube (23/12/2026) : l'épisode choisit la sienne à l'upload (série, sinon collection : « Empires et
