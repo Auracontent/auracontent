@@ -432,8 +432,8 @@ class Renderer:
 
     def _watermark(self):
         b = self.plan.get("brand", {})
-        # 23/12/2026 : le disque « AF » signe les Shorts (YouTube n'y montre pas le filigrane de la chaîne, ni TikTok ni
-        # Facebook) ; sur un épisode long, rien d'incrusté : le filigrane YouTube (Studio, Branding) fait déjà ce travail
+        # Shorts (24/12/2026, choix du créateur) : le nom « AVANT LES FRONTIÈRES », jamais le disque « AF » seul (YouTube
+        # n'y montre pas le filigrane de la chaîne, ni TikTok ni Facebook)
         # 23/12/2026 (choix du créateur) : sur un épisode long, le nom « AVANT LES FRONTIÈRES » en haut à gauche, avec une
         # ombre douce pour rester lisible sur les ciels clairs (`watermark_long` : chemin de l'image, ou false)
         if self.fmt == "long":
@@ -444,8 +444,8 @@ class Renderer:
             w, op = int(b.get("watermark_long_width", 250)), float(b.get("watermark_long_opacity", 0.95))
             x, y = int(b.get("watermark_long_x", 36)), int(b.get("watermark_long_y", 28))
         else:
-            path = ASSETS_DIR / b.get("watermark", charte.LOGO)
-            w, op = int(b.get("watermark_width", 190)), float(b.get("watermark_opacity", 0.85))
+            path = ASSETS_DIR / b.get("watermark", "frontieres/images/avant_les_frontieres_watermark.png")
+            w, op = int(b.get("watermark_width", 230)), float(b.get("watermark_opacity", 0.85))
             x, y = int(b.get("watermark_x", 42)), int(b.get("watermark_y", 56))
         if not path.exists():
             return None
@@ -488,19 +488,22 @@ class Renderer:
     def cover(self, out: Path) -> Path:
         """Miniature YouTube (22/12/2026) : la 1re scène, celle que promet le titre, avec l'accroche en très gros, sans
         sous-titres ni bandeaux (illisibles en petit). Short : l'image 9:16 du carton d'accroche (date + question), texte
-        dans la bande 3:4 que garde la page de la chaîne. Format long : 16:9, la scène et 2 à 3 lignes de titre
+        dans la bande 3:4 que garde la page de la chaîne, le disque AF en haut à droite de cette bande (le filigrane de
+        la vidéo, plus haut, y serait coupé : 24/12/2026). Format long : 16:9, la scène et 2 à 3 lignes de titre
         (`"miniature": ["LIGNE 1", "LIGNE 2"]`, sinon le carton final) ; YouTube la veut sous 2 Mo.
         `"miniature_image": "<clé>"` (et `"miniature_keys"` pour le cadrage) : une autre archive du plan en fond."""
-        keep = (self.captions, self.bands, self.paroles, self.header, self.shots, self.trans)
+        keep = (self.captions, self.bands, self.paroles, self.header, self.shots, self.trans, self.wm, self.hook)
         self.captions, self.bands, self.paroles, self.header = False, [], [], None
+        if self.fmt == "short":                  # logo et accroche placés plus bas par _thumb_short
+            self.wm = self.hook = None
         if self.plan.get("miniature_image"):     # l'archive la plus forte du sujet, même si la vidéo ouvre ailleurs
             self.shots = [{"type": "image", "image": self.plan["miniature_image"], "t0": 0.0, "t1": self.tl.dur,
                            "keys": self.plan.get("miniature_keys") or [[0, 0.5, 0.45, 0.75]]}]
             self.trans = [("cut", 0.0)]
         try:
-            if self.fmt == "short" and self.hook is not None:
+            if self.fmt == "short" and keep[-1] is not None:
                 t = min(1.2, max(0.4, self.hook_end * 0.4))
-                fr = self.frame(int(t * FPS))
+                fr = self._thumb_short(self.frame(int(t * FPS)).astype(np.float32), keep[-1])
             else:
                 s0 = self.shots[0]
                 t = min(s0["t1"] - 0.05, s0["t0"] + 0.4 * (s0["t1"] - s0["t0"]))
@@ -509,16 +512,29 @@ class Renderer:
                 rows = [str(x).upper() for x in lines][:3]
                 if self.fmt == "long":
                     fr = self._thumb_long(fr, rows)
-                elif rows:
-                    paste(fr, self._hook(rows, ""), W / 2, self.hook_y)
-                fr = np.clip(fr, 0, 255).astype(np.uint8)
+                else:
+                    fr = self._thumb_short(fr, self._hook(rows, "") if rows else None)
+            fr = np.clip(fr, 0, 255).astype(np.uint8)
         finally:
-            self.captions, self.bands, self.paroles, self.header, self.shots, self.trans = keep
+            self.captions, self.bands, self.paroles, self.header, self.shots, self.trans, self.wm, self.hook = keep
         out.parent.mkdir(parents=True, exist_ok=True)
         Image.fromarray(fr).save(out, quality=88)
         if out.stat().st_size > 1_900_000:
             Image.fromarray(fr).save(out, quality=72)
         return out
+
+    def _thumb_short(self, fr: np.ndarray, hook: np.ndarray | None) -> np.ndarray:
+        """Miniature 9:16 : la page de la chaîne n'en montre que le 3:4 central (y 240 à 1680). Le disque AF (le logo)
+        en haut à droite de cette zone, l'accroche juste dessous ; dans la vidéo, c'est le nom qui signe (_watermark)."""
+        y = (H - W * 4 // 3) // 2 + 28
+        path = ASSETS_DIR / self.plan.get("brand", {}).get("miniature_logo", charte.LOGO)
+        if path.exists():
+            w = int(self.plan.get("brand", {}).get("miniature_logo_width", 170))
+            im = Image.open(path).convert("RGBA"); im = im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
+            paste(fr, np.asarray(im), W - 30 - w / 2, y + im.height / 2); y += im.height + 22
+        if hook is not None:
+            paste(fr, hook, W / 2, y + hook.shape[0] / 2)
+        return fr
 
     def _thumb_long(self, fr: np.ndarray, rows: list[str]) -> np.ndarray:
         """Miniature 16:9, charte du 23/12/2026 : l'archive en noir et blanc à gauche (son centre ramené au tiers),
