@@ -1,4 +1,9 @@
 {
+ "miniature": ["SOUMAORO", "LE ROI VAINCU", "Ses ennemis ont raconté sa vie"],
+ "miniature_date": "XIIIe SIÈCLE — ROYAUME DU SOSSO",
+ "miniature_image": "ur_balafon",
+ "miniature_visage": false,
+ "miniature_fond": "koulikoro1",
  "slug": "soumaoro-kante-sosso-bala",
  "format": "long",
  "structure": "procès",

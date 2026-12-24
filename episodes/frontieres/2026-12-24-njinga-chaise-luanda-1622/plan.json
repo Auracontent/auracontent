@@ -1,4 +1,8 @@
 {
+ "miniature": ["PAS DE CHAISE", "ELLE S'EN FAIT UNE"],
+ "miniature_date": "1622 • LUANDA",
+ "miniature_image": "gravure1834",
+ "miniature_visage": [0.445, 0.31, 0.45],
  "slug": "njinga-chaise-luanda-1622",
  "format": "short",
  "frontieres_format": "short",

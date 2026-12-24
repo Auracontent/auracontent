@@ -232,10 +232,10 @@ def test_rattrapage_des_miniatures(tmp_path, monkeypatch):
     monkeypatch.setattr(huggingface_hub, "HfApi", Api)
     monkeypatch.setattr(hs, "_upload_with_retry", lambda api, c, p, r, m: (up.append(p), have.add(p)))
     assert cli.rattraper_miniatures(tmp_path / "frontieres") == 1
-    assert up == ["frontieres-shorts/20261222_x.jpg", "frontieres-shorts/20261222_x.charte"] and fetched == [["a"]]
-    assert cli.rattraper_miniatures(tmp_path / "frontieres") == 0                 # marqueurs : .jpg et .charte
+    assert up == ["frontieres-shorts/20261222_x.jpg", "frontieres-shorts/20261222_x.documentaire"] and fetched == [["a"]]
+    assert cli.rattraper_miniatures(tmp_path / "frontieres") == 0                 # marqueurs : .jpg et .documentaire
     # miniature d'avant la charte (déjà posée sur YouTube) : refaite une fois, et son .miniature retiré
-    have.discard("frontieres-shorts/20261222_x.charte"); have.add("frontieres-shorts/20261222_x.miniature")
+    have.discard("frontieres-shorts/20261222_x.documentaire"); have.add("frontieres-shorts/20261222_x.miniature")
     deleted = []
     Api.delete_file = lambda self, path, **k: (deleted.append(path), have.discard(path))
     assert cli.rattraper_miniatures(tmp_path / "frontieres") == 1
@@ -312,15 +312,17 @@ def test_tete_trouvee_dans_la_silhouette():
     im = Image.new("RGBA", a.size); im.putalpha(a)
     cx, cy, h = affiche.tete(im)
     assert abs(cx - 500) < 25 and abs(cy - 380) < 60 and 300 < h < 430
+    assert affiche._maj("xiiie siècle • Sosso") == "XIIIe SIÈCLE • SOSSO"
+    assert affiche._coupe("ÉLU DEPUIS SA CELLULE") == ["ÉLU DEPUIS", "SA CELLULE"]
     vide = Image.new("RGBA", a.size, (0, 0, 0, 255))
     assert affiche.tete(vide) is None                                             # pas un portrait : la scène
 
 
 def test_charte_miniature_longue_et_filigrane(tmp_path, monkeypatch):
-    """Charte du 23/12/2026 : miniature longue avec le rouge et l'or ; le nom de la chaîne en filigrane, Shorts et long."""
+    """Miniatures « documentaire » (bandeau, filet, aucun logo) ; le nom de la chaîne en filigrane, Shorts et long."""
     monkeypatch.setenv("MINIATURE_SANS_IA", "1")
     from PIL import Image
-    from auracontent.channels.frontieres import charte
+    from auracontent.channels.frontieres import affiche
     from auracontent.channels.frontieres.frames import Renderer
     (tmp_path / "s").mkdir(); (tmp_path / "l").mkdir()
     ep = _episode(tmp_path / "s", hook=["IL MONTE", "À LA TRIBUNE"], hook_date="1936")
@@ -330,14 +332,14 @@ def test_charte_miniature_longue_et_filigrane(tmp_path, monkeypatch):
     r = Renderer(ep, timeline.load(ep)); hook = r.hook
     c = np.asarray(Image.open(r.cover(ep / "out" / "cover.jpg")).convert("RGB")).astype(int)
     assert r.wm is not None and r.hook is hook                                    # la vidéo garde son habillage
-    logo = c[262:438, 870:1046]                                                   # disque AF dans la zone 3:4 visible
-    assert (np.abs(logo - np.array([200, 38, 38])).sum(-1) < 90).mean() > 0.25
-    assert (c[1000:1650].min(-1) > 215).mean() > 0.03 and (c[1690:].min(-1) > 200).mean() < 0.01    # texte sous le visage
+    assert (np.abs(c[275:380] - np.array(affiche.BRIQUE)).sum(-1) < 40).mean() > 0.7    # bandeau visible dans la zone 3:4
+    creme = np.abs(c - np.array(affiche.CREME)).sum(-1) < 60
+    assert creme[1000:1650].mean() > 0.03 and creme[1690:].mean() < 0.001        # ligne choc en bas, dans la zone 3:4
     ep = _episode(tmp_path / "l", format="long", miniature=["GENÈVE 1936", "SIFFLÉ DEVANT LE MONDE"])
     voice.build(ep)
     r = Renderer(ep, timeline.load(ep))
     assert r.wm is not None and r.wm[0].shape[1] == 250          # long : le nom de la chaîne, 250 px
     a = np.asarray(Image.open(r.cover(ep / "out" / "cover.jpg")).convert("RGB")).astype(int)
-    assert a.shape == (1080, 1920, 3)
+    assert a.shape == (720, 1280, 3)
     near = lambda c: (np.abs(a - np.array(c)).sum(-1) < 60).mean()     # noqa: E731
-    assert near(charte.ROUGE) > 0.02 and near(charte.OR) > 0.002
+    assert near(affiche.CREME) > 0.01 and 0.0005 < near(affiche.BRIQUE) < 0.03     # un filet rouge, pas un bloc

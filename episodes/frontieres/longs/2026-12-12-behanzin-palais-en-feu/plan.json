@@ -1,4 +1,9 @@
 {
+ "miniature": ["BÉHANZIN", "IL BRÛLE SON PALAIS", "L'ultime résistance face à l'invasion"],
+ "miniature_date": "1892 — HISTOIRE DU DAHOMEY",
+ "miniature_image": "beh1895",
+ "miniature_visage": [0.48, 0.225, 0.275],
+ "miniature_fond": "bivouac2",
  "slug": "behanzin-palais-en-feu",
  "format": "long",
  "structure": "double destin",

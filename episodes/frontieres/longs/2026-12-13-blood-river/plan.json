@@ -1,4 +1,8 @@
 {
+ "miniature": ["BLOOD RIVER", "3 BLESSÉS D'UN CÔTÉ", "Des milliers de morts de l'autre"],
+ "miniature_date": "1838 — AFRIQUE DU SUD",
+ "miniature_image": "bell_attack",
+ "miniature_visage": false,
  "slug": "blood-river",
  "format": "long",
  "structure": "bataille",

@@ -486,11 +486,11 @@ class Renderer:
 
     # ---------- miniature (cover) ----------
     def cover(self, out: Path) -> Path:
-        """Miniature YouTube, style « affiche » (affiche.py, 24/12/2026) : le portrait détouré, le texte à côté du visage,
-        jamais dessus. Short : 9:16, tout tient dans la bande 3:4 que garde la page de la chaîne (y 240 à 1680).
-        `"miniature": ["NOM", "PHRASE CHOC", "petite ligne"]` (sinon l'accroche du Short, ou le carton final),
-        `"miniature_date"` (sinon `hook_date`), `"miniature_image": "<clé>"` : le portrait du héros (sinon l'archive
-        d'ouverture), `"miniature_visage": [cx, cy, h]` si la tête est mal trouvée. YouTube la veut sous 2 Mo."""
+        """Miniature YouTube, style « documentaire » (affiche.py, 24/12/2026). Short 9:16 : `"miniature": ["LIGNE CHOC",
+        "SOUS-LIGNE"]` (sinon l'accroche) et `"miniature_date": "1957 • ACCRA"` (sinon `hook_date`). Long 16:9 :
+        `"miniature": ["TITRE", "ACCROCHE", "Sous-titre"]`, `"miniature_date": "1892 — HISTOIRE DU DAHOMEY"` et
+        `"miniature_fond": "<clé>"` (seconde archive dans la brume). `"miniature_image": "<clé>"` : le portrait du héros
+        (sinon l'archive d'ouverture) ; `"miniature_visage": [cx, cy, h]` si la tête est mal trouvée, `false` pour un objet."""
         keep = (self.captions, self.bands, self.paroles, self.header, self.shots, self.trans, self.wm, self.hook, self.labels)
         self.captions, self.bands, self.paroles, self.header = False, [], [], None
         self.wm = self.hook = None; self.labels = []
@@ -506,8 +506,11 @@ class Renderer:
             src = self.ep / "img" / f"{key}.jpg"
             rows = p.get("miniature") or (p.get("hook") if self.fmt == "short" else None) or [p.get("end_title") or p.get("title", "")]
             date = p.get("miniature_date", p.get("hook_date") or "")
+            fond = self.ep / "img" / f"{p.get('miniature_fond')}.jpg"
+            k0 = (s0.get("keys") or [None])[0]
             fr = affiche.compose(self.fmt, scene, Image.open(src) if key and src.exists() else None, str(date),
-                                 [str(x) for x in rows if x][:3], p.get("miniature_visage"))
+                                 [str(x) for x in rows if x][:3], p.get("miniature_visage"), k0[1:4] if k0 else None,
+                                 Image.open(fond) if p.get("miniature_fond") and fond.exists() else None)
         finally:
             self.captions, self.bands, self.paroles, self.header, self.shots, self.trans, self.wm, self.hook, self.labels = keep
         out.parent.mkdir(parents=True, exist_ok=True)

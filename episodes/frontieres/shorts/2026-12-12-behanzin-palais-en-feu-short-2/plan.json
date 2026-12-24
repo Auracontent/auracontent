@@ -1,4 +1,9 @@
 {
+ "miniature": ["129 ANS À PARIS", "LES TRÉSORS RENTRENT AU BÉNIN"],
+ "miniature_date": "2021 • COTONOU",
+ "miniature_image": "shark",
+ "miniature_visage": false,
+ "miniature_keys": [[0, 0.5, 0.25, 0.5]],
  "slug": "behanzin-palais-en-feu-short-2",
  "format": "short",
  "extrait_de": "behanzin-palais-en-feu",

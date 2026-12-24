@@ -1,4 +1,9 @@
 {
+ "miniature": ["NKRUMAH", "SA STATUE DÉCAPITÉE", "Et la tête a disparu"],
+ "miniature_date": "1966 — COUP D'ÉTAT AU GHANA",
+ "miniature_image": "jfk_a",
+ "miniature_visage": [0.52, 0.3, 0.55],
+ "miniature_fond": "remains",
  "slug": "nkrumah-statue-decapitee",
  "format": "long",
  "structure": "objet",
@@ -51,11 +56,6 @@
   "rythme": "vivant"
  },
  "end_title": "LA STATUE DE NKRUMAH",
- "miniature": [
-  "NKRUMAH",
-  "SA STATUE",
-  "SANS TÊTE"
- ],
  "grade": "clair",
  "images": {
   "remains": "File:Remains of the damaged statue of Kwame Nkrumah.jpg",

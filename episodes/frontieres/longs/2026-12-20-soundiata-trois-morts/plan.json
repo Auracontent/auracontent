@@ -1,4 +1,10 @@
 {
+ "miniature": ["SOUNDIATA", "MORT TROIS FOIS", "Selon celui qui raconte l'histoire"],
+ "miniature_date": "XIIIe SIÈCLE — EMPIRE DU MALI",
+ "miniature_image": "baton",
+ "miniature_visage": false,
+ "miniature_keys": [[0, 0.45, 0.34, 0.9]],
+ "miniature_fond": "baobab_b",
  "slug": "soundiata-trois-morts",
  "format": "long",
  "structure": "portrait",
@@ -3085,10 +3091,6 @@
    "a": "L47",
    "niveau": 0.15
   }
- ],
- "miniature": [
-  "SOUNDIATA KEÏTA",
-  "3 MORTS, 3 RÉCITS"
  ],
  "notes_annonce": "23/12/2026 : annonce « La semaine prochaine : Kouroukan Fouga » retirée (alternance série / XXe siècle : la date n'est plus sûre)"
 }
