@@ -1,0 +1,559 @@
+{
+ "slug": "njinga-chaise-luanda-1622",
+ "format": "short",
+ "frontieres_format": "short",
+ "structure": "portrait",
+ "collection": "Souverains",
+ "anniversaire": "12-17",
+ "title": "Sans chaise face au gouverneur en 1622, Njinga s'en fait une",
+ "choix_short": {
+  "candidates": [
+   "Adoua, 1896 : Ménélik bat l'armée italienne (Éthiopie déjà traitée le 22/12 avec Haïlé Sélassié ; archives libres nombreuses mais région et époque proches des trois derniers Shorts)",
+   "Omar al-Mokhtar, 1931 : le procès et la pendaison du résistant libyen (voix non libre ; peu d'archives libres trouvées ce jour, sujet grave)",
+   "Njinga, Luanda 1622 : la reine sans chaise face au gouverneur portugais (série 4, Njinga : Luanda, la scène de la chaise)"
+  ],
+  "pris": "Njinga, Luanda 1622",
+  "pourquoi": "Un refus, une ruse et un adversaire nommé, compris sans le son : une gravure du XVIIe siècle montre la scène elle-même (l'ambassadrice assise sur le dos d'une servante face au gouverneur). Région neuve (Afrique centrale, XVIIe siècle) après Égypte, Ghana, Éthiopie et Mali ; femme et souveraine, au plus près de ce qui marche dans nos chiffres (un objet ou une scène reconnue en 2 s, un choc concret). Aucune voix libre pour une reine du XVIIe siècle : le Short précédent en avait une, celui-ci peut s'en passer (paroles conseil : « libre »)."
+ },
+ "images": {
+  "reine1657": "File:Queen Nzinga 1657.png",
+  "nego": "File:Lustração representando a negociação entre Njinga a Mbande e vice-rei de extraída.jpg",
+  "zingha": "File:Ann Zingha, queen of Matamba.jpg",
+  "zingha2": "File:Ann Zingha.jpg",
+  "bapteme": "File:Christening of Njinga.png",
+  "funerailles": "File:Nzinga regina, funerale.jpg",
+  "luanda2": "File:Johannes Vingboons - D Stadt Loandas Pauli (1665).jpg",
+  "gravure1834": "File:Memoirs of Celebrated Women of All Countries (1834) - Ann Zingha.png"
+ },
+ "lines": [
+  {
+   "text": "Face au gouverneur, personne ne lui donne de chaise. Elle s'en fait une.",
+   "say": "Face au gouverneur, personne ne lui donne de chaise. Elle s'en fait une.",
+   "pause": 0.6,
+   "direction": "Dry, low, a little incredulous."
+  },
+  {
+   "text": "Comment une ambassadrice sans siège peut-elle rester l'égale d'un gouverneur ?",
+   "pause": 0.5
+  },
+  {
+   "text": "Luanda, 1622 : Njinga, la quarantaine, négocie au nom de son frère, roi du Ndongo.",
+   "say": "Luanda, en mille six cent vingt-deux : Ndjinga, la quarantaine, négocie au nom de son frère, roi du Ndongo.",
+   "pause": 0.4
+  },
+  {
+   "text": "Il réclame le retrait d'une forteresse, la libération de captifs, la fin des raids.",
+   "pause": 0.5
+  },
+  {
+   "text": "On raconte qu'il n'y a qu'une chaise : celle du gouverneur, João Correia de Sousa.",
+   "say": "On raconte qu'il n'y a qu'une chaise : celle du gouverneur, Jouão Coréïa de Sôza.",
+   "pause": 0.4
+  },
+  {
+   "text": "Pour elle, une natte au sol : chez les Mbundu, la place d'un sujet.",
+   "say": "Pour elle, une natte au sol : chez les Mboundou, la place d'un sujet.",
+   "pause": 0.8
+  },
+  {
+   "text": "Njinga ne dit rien. Elle fait signe à l'une de ses servantes.",
+   "say": "Ndjinga ne dit rien. Elle fait signe à l'une de ses servantes.",
+   "pause": 0.9,
+   "direction": "Slower, almost a whisper."
+  },
+  {
+   "text": "La femme se met à quatre pattes, et la reine s'assoit sur son dos.",
+   "pause": 0.6
+  },
+  {
+   "text": "Elle négocie ainsi, le regard à la hauteur de celui du gouverneur.",
+   "pause": 0.5
+  },
+  {
+   "text": "Un traité de paix est signé. Elle se fait baptiser Dona Ana de Sousa.",
+   "say": "Un traité de paix est signé. Elle se fait baptiser Dona Ana de Sôza.",
+   "pause": 0.5
+  },
+  {
+   "text": "Le traité ne tient pas : en 1626, le Portugal lui déclare la guerre.",
+   "say": "Le traité ne tient pas : en mille six cent vingt-six, le Portugal lui déclare la guerre.",
+   "pause": 0.6
+  },
+  {
+   "text": "Passé soixante ans, elle conduit encore ses armées sur le champ de bataille.",
+   "pause": 0.7
+  },
+  {
+   "text": "Elle meurt le 17 décembre 1663, reine du Matamba, à environ 80 ans.",
+   "say": "Elle meurt le dix-sept décembre mille six cent soixante-trois, reine du Matamba, à environ quatre-vingts ans.",
+   "pause": 0.8,
+   "direction": "Quiet, grave."
+  },
+  {
+   "text": "En 1622, on ne lui offrait qu'une natte : elle a fini sur le trône.",
+   "say": "En mille six cent vingt-deux, on ne lui offrait qu'une natte : elle a fini sur le trône.",
+   "pause": 0.4,
+   "direction": "Quiet, final."
+  }
+ ],
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "reine1657",
+   "keys": [
+    [
+     0,
+     0.58,
+     0.5,
+     0.65
+    ],
+    [
+     1,
+     0.6,
+     0.5,
+     0.58
+    ]
+   ],
+   "fx": {
+    "depth": 1,
+    "atmo": "lueur",
+    "atmo_force": 0.5
+   }
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "zingha2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.92
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L2",
+   "to": "L4",
+   "image": "luanda2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.6,
+     0.75,
+     0.8
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L6",
+   "image": "nego",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     1.0
+    ]
+   ],
+   "fx": {
+    "depth": 0,
+    "fixe": 1
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "gravure1834",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.35,
+     0.7
+    ],
+    [
+     1,
+     0.5,
+     0.33,
+     0.6
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "nego",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.95
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "zingha",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.92
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "bapteme",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.4,
+     0.5,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L10",
+   "to": "L11",
+   "image": "gravure1834",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L11",
+   "to": "L12",
+   "image": "zingha2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.92
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L12",
+   "to": "L13",
+   "image": "funerailles",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.9
+    ],
+    [
+     1,
+     0.4,
+     0.5,
+     0.8
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L13",
+   "to": "fin",
+   "image": "reine1657",
+   "keys": [
+    [
+     0,
+     0.6,
+     0.5,
+     0.58
+    ],
+    [
+     1,
+     0.58,
+     0.5,
+     0.65
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  }
+ ],
+ "stamps": [
+  {
+   "text": "1626",
+   "at": "L10@0.5",
+   "until": "L11",
+   "size": 100,
+   "y": 1250
+  },
+  {
+   "text": "1663",
+   "at": "L12@0.4",
+   "until": "L13",
+   "size": 100,
+   "y": 1250
+  }
+ ],
+ "labels": [
+  {
+   "text": "NÉGOCIATION DE LUANDA · 1622",
+   "from": "0.3",
+   "to": "L1-0.1"
+  },
+  {
+   "text": "LITHOGRAPHIE · ANNÉES 1830",
+   "from": "L1+0.2",
+   "to": "L2-0.1"
+  },
+  {
+   "text": "PLAN DE LUANDA · 1665",
+   "from": "L2+0.2",
+   "to": "L4-0.1"
+  },
+  {
+   "text": "LA NÉGOCIATION · GRAVURE",
+   "from": "L4+0.2",
+   "to": "L6-0.1"
+  },
+  {
+   "text": "LITHOGRAPHIE · 1834",
+   "from": "L6+0.2",
+   "to": "L7-0.1"
+  },
+  {
+   "text": "LITHOGRAPHIE · XIXe SIÈCLE",
+   "from": "L8+0.2",
+   "to": "L9-0.1"
+  },
+  {
+   "text": "SON BAPTÊME · GRAVURE DE 1687",
+   "from": "L9+0.2",
+   "to": "L10-0.1"
+  },
+  {
+   "text": "LITHOGRAPHIE · ANNÉES 1830",
+   "from": "L11+0.2",
+   "to": "L12-0.1"
+  },
+  {
+   "text": "SES FUNÉRAILLES · GRAVURE 1732",
+   "from": "L12+0.2",
+   "to": "L13-0.1"
+  }
+ ],
+ "flash": [
+  "L7"
+ ],
+ "music": {
+  "region": "centre",
+  "sections": [
+   [
+    0,
+    "L2",
+    "mineur",
+    4.2,
+    1
+   ],
+   [
+    "L2",
+    "L6",
+    "mineur",
+    3.8,
+    2
+   ],
+   [
+    "L6",
+    "L7",
+    "mineur",
+    3.6,
+    2
+   ],
+   [
+    "L7",
+    "L9",
+    "mineur",
+    3.6,
+    3
+   ],
+   [
+    "L9",
+    "L12",
+    "mineur",
+    4.0,
+    2
+   ],
+   [
+    "L12",
+    "fin",
+    "sauta",
+    4.2,
+    1
+   ]
+  ],
+  "drone": [
+   [
+    "L12",
+    "L13"
+   ]
+  ],
+  "hits": [
+   [
+    "L7-0.03",
+    0.9
+   ]
+  ]
+ },
+ "hook_date": "1622 · LUANDA",
+ "hook": [
+  "PAS DE CHAISE",
+  "ELLE S'EN FAIT UNE"
+ ],
+ "header": "NJINGA · LUANDA 1622",
+ "end_title": "LA REINE SANS CHAISE",
+ "grade": "sombre",
+ "sous_titres": "bandeaux",
+ "keywords": [
+  "Njinga",
+  "Luanda",
+  "1622",
+  "chaise",
+  "gouverneur",
+  "natte",
+  "quatre pattes",
+  "Dona Ana de Sousa",
+  "1626",
+  "1663",
+  "Matamba"
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, sober and quiet, a historian telling a story to a friend. Dry and a little incredulous on the first line, restrained and tense on the scene of the mat, almost a whisper on the sign to the servant, factual on the aftermath, quiet and final on the last line.",
+  "pause": 0.4
+ },
+ "caption": "Luanda, 1622 : envoyée par son frère négocier avec le gouverneur portugais, Njinga ne trouve qu'une natte. On raconte qu'elle fit alors de l'une de ses servantes son siège. Elle mourut reine, plus de quarante ans plus tard. Tu connaissais cette histoire ? #histoire #angola",
+ "rarete": {
+  "recherche": "Njinga chaise Luanda 1622 servante",
+  "verdict": "non vérifié (outil rarete non lancé : réseau limité)",
+  "videos": [],
+  "angle": "Une seule scène, la chaise, racontée avec la gravure d'époque qui la montre, et ce qu'on en sait vraiment (récit populaire, pas procès-verbal)."
+ },
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/MhYICa50fEo",
+   "vues": 4000000,
+   "reprend": "un seul visage ou personnage qui remplit le cadre et bouge dès la 1re image : ici la gravure de la scène, plan serré sur la reine et la servante, relief et lueur dès la 1re seconde (21 s chez eux ; le nôtre est plus long car il raconte un fait sourcé)"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/BHOorJ6h0BA",
+   "vues": 807000,
+   "reprend": "accroche en question (« Pourquoi… ? »), réponse gardée pour la fin, ~60 s, une carte seulement quand le lieu est dit ; ici la question vient en phrase 1 et la carte d'Angola à la phrase 2"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/OqbVyIfT2Uw",
+   "vues": 507000,
+   "reprend": "paradoxe posé dès la 1re phrase, puis explication en phrases courtes et fin qui reboucle sur le début (chaise / natte), ~65 s. Transcriptions indisponibles : jugé sur titres et miniatures."
+  }
+ ],
+ "note_voix_archives": "Aucune voix libre pour une reine du XVIIe siècle : aucun enregistrement n'existe. paroles conseil : « libre : le Short précédent avait une vraie voix ». Pas de carton citation non plus : les chroniqueurs ne rapportent pas de mots exacts qu'on puisse citer.",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Njinga_du_Ndongo_et_du_Matamba (ambassade à Luanda en 1622 auprès du gouverneur João Correia de Sousa ; refus de s'asseoir par terre ; histoire de la servante à quatre pattes ; natte « ne convenait qu'aux subordonnés » selon la tradition mbundu ; traité de paix ; baptême, nom Dona Ana de Sousa, épouse du gouverneur marraine ; le Portugal n'évacue pas Ambaca ; reine du Ndongo à partir de 1626 ; « passé l'âge de soixante ans, elle assurait toujours personnellement la conduite de ses armées » ; morte le 17 décembre 1663)",
+  "https://en.wikipedia.org/wiki/Nzinga_of_Ndongo_and_Matamba (« According to a popular story » : chaises pour les Portugais, natte pour elle, la servante forme son siège ; traité de paix en 1622 ; guerre déclarée par le Portugal le 15 mars 1626 ; née vers 1583 ; morte le 17 décembre 1663 ; sources principales : Cavazzi et Gaeta, capucins présents à sa cour ; traité de paix de 1656)",
+  "https://commons.wikimedia.org/wiki/File:Queen_Nzinga_1657.png (gravure de la négociation avec le gouverneur, scannée dans un ouvrage de 1995 ; date de la scène : 1622, non 1657, d'après la page Commons)",
+  "https://commons.wikimedia.org/wiki/File:Nzinga_regina,_funerale.jpg (gravure 1732, « Enterrement de la Reine Zingha », t. IV p. 296)",
+  "https://commons.wikimedia.org/wiki/File:Christening_of_Njinga.png (Cavazzi, 1687)",
+  "Calculs : 1622 - 1583 = 39 ans (« la quarantaine », né vers 1581-1583 selon les sources) ; 1663 - 1583 = 80 ans (« environ 80 ans »)"
+ ]
+}

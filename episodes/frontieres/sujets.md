@@ -122,6 +122,7 @@ Explorer les grandes puissances politiques, économiques et militaires de toutes
 Rois, reines, guerriers, explorateurs, commerçants, savants, diplomates et personnalités oubliées.
 
 - [ ] Njinga : la reine d'Angola qui résista aux Portugais — Luanda, 1622 : assise sur le dos d'une servante face au gouverneur
+  - short : 2026-12-24-njinga-chaise-luanda-1622
 - [ ] Amina de Zazzau : la souveraine guerrière des traditions haoussa — existence historique débattue : à dire
 - [ ] Yaa Asantewaa : la reine mère qui prit la tête de la résistance ashanti — la guerre du Tabouret d'or (1900)
   ↳ recoupe les Ashantis (série 7)
