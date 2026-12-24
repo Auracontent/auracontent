@@ -46,7 +46,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from config.settings import ASSETS_DIR
 
-from . import charte, depth, films
+from . import affiche, charte, depth, films
 from .timeline import FPS, H, W, Timeline
 
 FONTS = ASSETS_DIR / "frontieres" / "fonts"
@@ -486,94 +486,35 @@ class Renderer:
 
     # ---------- miniature (cover) ----------
     def cover(self, out: Path) -> Path:
-        """Miniature YouTube (22/12/2026) : la 1re scène, celle que promet le titre, avec l'accroche en très gros, sans
-        sous-titres ni bandeaux (illisibles en petit). Short : l'image 9:16 du carton d'accroche (date + question), texte
-        dans la bande 3:4 que garde la page de la chaîne, le disque AF en haut à droite de cette bande (le filigrane de
-        la vidéo, plus haut, y serait coupé : 24/12/2026). Format long : 16:9, la scène et 2 à 3 lignes de titre
-        (`"miniature": ["LIGNE 1", "LIGNE 2"]`, sinon le carton final) ; YouTube la veut sous 2 Mo.
-        `"miniature_image": "<clé>"` (et `"miniature_keys"` pour le cadrage) : une autre archive du plan en fond."""
-        keep = (self.captions, self.bands, self.paroles, self.header, self.shots, self.trans, self.wm, self.hook)
+        """Miniature YouTube, style « affiche » (affiche.py, 24/12/2026) : le portrait détouré, le texte à côté du visage,
+        jamais dessus. Short : 9:16, tout tient dans la bande 3:4 que garde la page de la chaîne (y 240 à 1680).
+        `"miniature": ["NOM", "PHRASE CHOC", "petite ligne"]` (sinon l'accroche du Short, ou le carton final),
+        `"miniature_date"` (sinon `hook_date`), `"miniature_image": "<clé>"` : le portrait du héros (sinon l'archive
+        d'ouverture), `"miniature_visage": [cx, cy, h]` si la tête est mal trouvée. YouTube la veut sous 2 Mo."""
+        keep = (self.captions, self.bands, self.paroles, self.header, self.shots, self.trans, self.wm, self.hook, self.labels)
         self.captions, self.bands, self.paroles, self.header = False, [], [], None
-        if self.fmt == "short":                  # logo et accroche placés plus bas par _thumb_short
-            self.wm = self.hook = None
+        self.wm = self.hook = None; self.labels = []
         if self.plan.get("miniature_image"):     # l'archive la plus forte du sujet, même si la vidéo ouvre ailleurs
             self.shots = [{"type": "image", "image": self.plan["miniature_image"], "t0": 0.0, "t1": self.tl.dur,
                            "keys": self.plan.get("miniature_keys") or [[0, 0.5, 0.45, 0.75]]}]
             self.trans = [("cut", 0.0)]
         try:
-            if self.fmt == "short" and keep[-1] is not None:
-                t = min(1.2, max(0.4, self.hook_end * 0.4))
-                fr = self._thumb_short(self.frame(int(t * FPS)).astype(np.float32), keep[-1])
-            else:
-                s0 = self.shots[0]
-                t = min(s0["t1"] - 0.05, s0["t0"] + 0.4 * (s0["t1"] - s0["t0"]))
-                fr = self.frame(int(t * FPS)).astype(np.float32)
-                lines = self.plan.get("miniature") or [x for x in [self.plan.get("end_title") or self.plan.get("title", "")] if x]
-                rows = [str(x).upper() for x in lines][:3]
-                if self.fmt == "long":
-                    fr = self._thumb_long(fr, rows)
-                else:
-                    fr = self._thumb_short(fr, self._hook(rows, "") if rows else None)
-            fr = np.clip(fr, 0, 255).astype(np.uint8)
+            s0 = self.shots[0]
+            t = min(s0["t1"] - 0.05, s0["t0"] + 0.4 * (s0["t1"] - s0["t0"]))
+            scene = self.frame(int(t * FPS))
+            key = s0.get("image"); p = self.plan
+            src = self.ep / "img" / f"{key}.jpg"
+            rows = p.get("miniature") or (p.get("hook") if self.fmt == "short" else None) or [p.get("end_title") or p.get("title", "")]
+            date = p.get("miniature_date", p.get("hook_date") or "")
+            fr = affiche.compose(self.fmt, scene, Image.open(src) if key and src.exists() else None, str(date),
+                                 [str(x) for x in rows if x][:3], p.get("miniature_visage"))
         finally:
-            self.captions, self.bands, self.paroles, self.header, self.shots, self.trans, self.wm, self.hook = keep
+            self.captions, self.bands, self.paroles, self.header, self.shots, self.trans, self.wm, self.hook, self.labels = keep
         out.parent.mkdir(parents=True, exist_ok=True)
         Image.fromarray(fr).save(out, quality=88)
         if out.stat().st_size > 1_900_000:
             Image.fromarray(fr).save(out, quality=72)
         return out
-
-    def _thumb_short(self, fr: np.ndarray, hook: np.ndarray | None) -> np.ndarray:
-        """Miniature 9:16 : la page de la chaîne n'en montre que le 3:4 central (y 240 à 1680). Le disque AF (le logo)
-        en haut à droite de cette zone, l'accroche juste dessous ; dans la vidéo, c'est le nom qui signe (_watermark)."""
-        y = (H - W * 4 // 3) // 2 + 28
-        path = ASSETS_DIR / self.plan.get("brand", {}).get("miniature_logo", charte.LOGO)
-        if path.exists():
-            w = int(self.plan.get("brand", {}).get("miniature_logo_width", 170))
-            im = Image.open(path).convert("RGBA"); im = im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
-            paste(fr, np.asarray(im), W - 30 - w / 2, y + im.height / 2); y += im.height + 22
-        if hook is not None:
-            paste(fr, hook, W / 2, y + hook.shape[0] / 2)
-        return fr
-
-    def _thumb_long(self, fr: np.ndarray, rows: list[str]) -> np.ndarray:
-        """Miniature 16:9, charte du 23/12/2026 : l'archive en noir et blanc à gauche (son centre ramené au tiers),
-        fondue dans le noir chaud ; à droite la 1re ligne en blanc sur la bande rouge texturée, les suivantes en or,
-        le filet or, le disque « AF » en haut à droite (le coin bas droit reste à la durée de YouTube)."""
-        g = cv2.cvtColor(np.clip(fr, 0, 255).astype(np.uint8), cv2.COLOR_RGB2GRAY)
-        g = cv2.createCLAHE(2.0, (8, 8)).apply(g)
-        x0 = int(W * 0.18); src = g[:, x0:x0 + int(W * 0.64)]                      # le sujet, au centre de l'archive
-        out = np.empty((H, W, 3), np.float32); out[:] = charte.NOIR
-        pw = src.shape[1]
-        a = 1 - np.clip((np.arange(pw) - pw * 0.6) / (pw * 0.4), 0, 1) ** 1.2      # fondu vers le noir, à droite
-        ph = src.astype(np.float32)[..., None] * 0.92 + np.array(charte.NOIR, np.float32) * 0.08
-        out[:, :pw] = ph * a[None, :, None] + out[:, :pw] * (1 - a[None, :, None])
-        if not rows:
-            return out
-        left = int(W * 0.44); maxw = W - left - 80
-        im = Image.fromarray(out.astype(np.uint8)).convert("RGBA"); d = ImageDraw.Draw(im)
-        size = 230
-        while self.tf(size).getbbox(rows[0])[2] > maxw and size > 70:
-            size -= 6
-        f = self.tf(size); _, by0, _, by1 = f.getbbox(rows[0])
-        bh = int((by1 - by0) * 1.5); by = int(H * 0.36)
-        im.alpha_composite(Image.fromarray(charte.band(W - left + 60, bh)).convert("RGBA"), (left - 60, by))
-        ty = by + (bh - (by1 - by0)) // 2 - by0
-        sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
-        ImageDraw.Draw(sh).text((left + 7, ty + 7), rows[0], font=f, fill=(0, 0, 0, 170))
-        im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(4))); d.text((left, ty), rows[0], font=f, fill=self.white + (255,))
-        y = by + bh + 36
-        for r in rows[1:]:
-            s2 = 96
-            while self.tf(s2).getbbox(r)[2] > maxw and s2 > 40:
-                s2 -= 4
-            d.text((left, y), r, font=self.tf(s2), fill=charte.OR + (255,)); y += int(s2 * 1.15)
-        d.rectangle([left, y + 14, left + int(W * 0.22), y + 22], fill=charte.OR + (255,))
-        lp = ASSETS_DIR / charte.LOGO
-        if lp.exists():
-            n = int(H * 0.15); lg = Image.open(lp).convert("RGBA").resize((n, n), Image.LANCZOS)
-            im.alpha_composite(lg, (W - n - 40, 36))
-        return np.asarray(im.convert("RGB")).astype(np.float32)
 
     # ---------- sous-titres en bandeaux ----------
     def _band_sprite(self, rows: tuple[str, ...]) -> np.ndarray:

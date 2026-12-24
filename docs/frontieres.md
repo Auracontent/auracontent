@@ -96,8 +96,7 @@ lancé la chaîne).
   et couverture des Shorts : la date (sinon la 1re ligne) sur la bande rouge, la dernière ligne en or. Filigrane :
   le nom « AVANT LES FRONTIÈRES » en haut à gauche, sur les Shorts (jamais le disque AF seul : choix du créateur,
   24/12/2026) et sur l'épisode long, avec une ombre douce (23/12/2026), en plus du filigrane YouTube. Miniature des Shorts : la page
-  de la chaîne n'en montre que le 3:4 central (y 240 à 1680) ; le disque AF (le logo) y est placé en haut à droite, au-dessus de la
-  bande rouge (24/12/2026).
+  de la chaîne n'en montre que le 3:4 central (y 240 à 1680) ; tout y tient, le disque AF en haut à droite (24/12/2026).
 - Ancienne charte (16/12/2026) : encre #15110E, parchemin #EDE3CF, latérite #B4432A (un seul élément par
   image), bronze #C6953F (discret : repères de sources), indigo #2A3A5E (le présent : frontières
   actuelles) ; **logo, photo de profil et filigrane : les originaux gardés** (choix du créateur, 16/12/2026 : disque
@@ -588,11 +587,15 @@ Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits i
 - **Miniature personnalisée** (22/12/2026, automatique) : `upload` fabrique `out/cover.jpg` (`Renderer.cover`) et la
   dépose avec la vidéo ; après la publication, `publisher.yml` la pose sur YouTube une fois la vidéo traitée
   (`youtube_thumbs.py`, section `publish.miniatures` des deux YAML ; reprise chaque jour tant que YouTube traite
-  encore). Short : la 1re scène avec la date et la question de l'accroche, sans sous-titres ni bandeaux. Format long :
-  la 1re scène en 16:9 et 2 ou 3 lignes en très gros à gauche, la dernière en rouge : `"miniature": ["L'EMPEREUR",
-  "QUE L'EUROPE", "A SIFFLÉ"]` (sinon `end_title`), la même promesse que le titre, en 3 à 8 mots. Si l'archive la plus
-  forte du sujet n'est pas la 1re de la vidéo : `"miniature_image": "<clé de \"images\">"` (et `"miniature_keys"` pour
-  le cadrage) la met en fond de la miniature. Il faut l'accès YouTube
+  encore). Style « affiche » (`affiche.py`, choix du créateur,
+  24/12/2026), Shorts et formats longs : le **portrait du héros détouré** en noir et blanc sur les blocs rouges de la
+  bannière, la date sur du rouge, le nom en très gros, la phrase choc sur de l'or, le disque AF seul en haut à droite ;
+  **jamais de texte sur le visage**. À écrire dans `plan.json` pour chaque épisode : `"miniature": ["MANDELA", "PRÊT À
+  MOURIR"]` (le nom d'abord, 13 signes au plus de préférence ; puis 2 à 4 mots ; une 3e petite ligne facultative),
+  `"miniature_date": "1964"` (l'année seule) et `"miniature_image": "<clé de \"images\">"` : un portrait net du héros,
+  une seule personne, tête entière, au moins 500 px. Un objet ou un lieu est accepté (la scène remplace le portrait).
+  Tête mal placée : `"miniature_visage": [cx, cy, h]` en fractions de l'archive. Regarde `out/cover.jpg`. Le visage vient
+  toujours de l'archive, jamais d'une image générée. Il faut l'accès YouTube
   de la chaîne une fois (secrets `YT_CLIENT_ID_FRONTIERES`, `YT_CLIENT_SECRET_FRONTIERES`, `YT_REFRESH_TOKEN_FRONTIERES`,
   `scripts/youtube_token.py`) et une chaîne validée par téléphone ; sans eux, la vidéo part sans miniature.
   Les épisodes déposés sans miniature (avant le 23/12/2026, ou ratée à l'upload) sont rattrapés seuls par
