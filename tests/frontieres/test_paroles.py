@@ -110,6 +110,12 @@ def test_look_sombre_pour_tous_les_shorts():
                 if e.startswith("[look]")]
 
 
+@pytest.fixture(autouse=True)
+def _sans_modele(monkeypatch):
+    """Pas de téléchargement du modèle de détourage pendant les tests : la miniature prend la scène."""
+    monkeypatch.setenv("MINIATURE_SANS_IA", "1")
+
+
 def test_miniature_sans_sous_titres(tmp_path):
     from PIL import Image
     from auracontent.channels.frontieres.frames import Renderer
@@ -128,9 +134,9 @@ def test_miniature_sur_une_autre_archive(tmp_path):
     Image.new("RGB", (1200, 1600), (250, 250, 250)).save(ep / "img" / "b.jpg")       # archive claire, l'ouverture est foncée
     voice.build(ep)
     r = Renderer(ep, timeline.load(ep))
-    a = np.asarray(Image.open(r.cover(ep / "out" / "cover.jpg")).convert("L"), float)[900:1300].mean()
+    a = np.asarray(Image.open(r.cover(ep / "out" / "cover.jpg")).convert("L"), float)[450:900].mean()
     r.plan = dict(r.plan); r.plan.pop("miniature_image")
-    b = np.asarray(Image.open(r.cover(ep / "out" / "cover2.jpg")).convert("L"), float)[900:1300].mean()
+    b = np.asarray(Image.open(r.cover(ep / "out" / "cover2.jpg")).convert("L"), float)[450:900].mean()
     assert a > b + 40 and r.shots[0]["image"] == "a"            # fond = l'archive claire ; la vidéo garde son ouverture
     assert any(e.startswith("[miniature]") for e in lint.check({"lines": [{"text": "x"}], "miniature_image": "z"}, [])[0])
 
@@ -297,8 +303,22 @@ def test_interprete_ne_lit_pas_sa_consigne(tmp_path, monkeypatch):
     assert len(calls) == 2 and not paroles.dub_path(tmp_path, ln).exists()       # deux essais, rien de gardé
 
 
-def test_charte_miniature_longue_et_filigrane(tmp_path):
-    """Charte du 23/12/2026 : miniature longue avec la bande rouge et l'or ; le nom de la chaîne en filigrane, Shorts et long."""
+def test_tete_trouvee_dans_la_silhouette():
+    """Miniature « affiche » : la tête du portrait détouré, pour ne jamais poser le texte dessus."""
+    from PIL import Image, ImageDraw
+    from auracontent.channels.frontieres import affiche
+    a = Image.new("L", (1000, 1400)); d = ImageDraw.Draw(a)
+    d.ellipse((380, 200, 620, 540), fill=255); d.rectangle((440, 480, 560, 640), fill=255); d.ellipse((150, 600, 850, 1800), fill=255)
+    im = Image.new("RGBA", a.size); im.putalpha(a)
+    cx, cy, h = affiche.tete(im)
+    assert abs(cx - 500) < 25 and abs(cy - 380) < 60 and 300 < h < 430
+    vide = Image.new("RGBA", a.size, (0, 0, 0, 255))
+    assert affiche.tete(vide) is None                                             # pas un portrait : la scène
+
+
+def test_charte_miniature_longue_et_filigrane(tmp_path, monkeypatch):
+    """Charte du 23/12/2026 : miniature longue avec le rouge et l'or ; le nom de la chaîne en filigrane, Shorts et long."""
+    monkeypatch.setenv("MINIATURE_SANS_IA", "1")
     from PIL import Image
     from auracontent.channels.frontieres import charte
     from auracontent.channels.frontieres.frames import Renderer
@@ -310,8 +330,9 @@ def test_charte_miniature_longue_et_filigrane(tmp_path):
     r = Renderer(ep, timeline.load(ep)); hook = r.hook
     c = np.asarray(Image.open(r.cover(ep / "out" / "cover.jpg")).convert("RGB")).astype(int)
     assert r.wm is not None and r.hook is hook                                    # la vidéo garde son habillage
-    logo = c[268:438, 880:1050]                                                   # disque AF dans la zone 3:4 visible
-    assert (np.abs(logo - np.array([200, 38, 38])).sum(-1) < 90).mean() > 0.25 and (c[56:120, 42:272].min(-1) > 225).mean() < 0.01
+    logo = c[262:438, 870:1046]                                                   # disque AF dans la zone 3:4 visible
+    assert (np.abs(logo - np.array([200, 38, 38])).sum(-1) < 90).mean() > 0.25
+    assert (c[1000:1650].min(-1) > 215).mean() > 0.03 and (c[1690:].min(-1) > 200).mean() < 0.01    # texte sous le visage
     ep = _episode(tmp_path / "l", format="long", miniature=["GENÈVE 1936", "SIFFLÉ DEVANT LE MONDE"])
     voice.build(ep)
     r = Renderer(ep, timeline.load(ep))
@@ -319,4 +340,4 @@ def test_charte_miniature_longue_et_filigrane(tmp_path):
     a = np.asarray(Image.open(r.cover(ep / "out" / "cover.jpg")).convert("RGB")).astype(int)
     assert a.shape == (1080, 1920, 3)
     near = lambda c: (np.abs(a - np.array(c)).sum(-1) < 60).mean()     # noqa: E731
-    assert near(charte.ROUGE) > 0.03 and near(charte.OR) > 0.002
+    assert near(charte.ROUGE) > 0.02 and near(charte.OR) > 0.002
