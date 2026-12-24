@@ -1,0 +1,409 @@
+{
+ "slug": "treve-noel-censuree",
+ "title": "Noël 1914 : des soldats ennemis jouent au football, la France le nie",
+ "caption": "Il y a 112 ans jour pour jour, le soir du 24 décembre 1914, des sapins s'allument sur les tranchées du Nord. Le lendemain, ennemis et Britanniques jouent au football. L'armée française jure que rien ne s'est passé. Tu connaissais cette histoire ? #histoire #grandeguerreici #noel1914",
+ "anniversaire": "12-24",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Christmas_truce",
+  "https://commons.wikimedia.org/wiki/File:Christmas_Truce_1914_IWM_Q_50719.jpg",
+  "https://fr.aleteia.org/2019/12/23/lappel-de-noel-dans-les-tranchees/",
+  "https://generations-14.fr/treve-noel-1914.html",
+  "https://tracesofwar.com/sights/153647/Monument-Kerstbestand-1914-Frelinghien.htm"
+ ],
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/T7WQWit2H0A",
+   "vues": 877000,
+   "reprend": "format court (~33 s au lieu de 60 s), un nom ou événement connu de tous dès la phrase 0 et un paradoxe affirmé en titre"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/FefwaijUFtM",
+   "vues": 875000,
+   "reprend": "archive d'époque en 1re image, question « pourquoi la France… » posée dès le départ, accroche en 2 blocs dont le dernier en couleur"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/smgotFzYxZE",
+   "vues": 1700000,
+   "reprend": "chiffre-choc (100 000 hommes) dit sec dans le récit, un seul bloc de texte fort sur l'image d'ouverture"
+  }
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, hushed winter-night register with a hint of disbelief. Warm and almost tender on the Christmas morning, a held silence before the censorship, cold dry understatement on the official communiqué, flat and final on the last line.",
+  "tempo": 0.98,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Des soldats ennemis jouent au football en France, en pleine Grande Guerre.",
+   "pause": 0.5
+  },
+  {
+   "text": "Pourquoi l'armée française jure-t-elle que rien ne s'est passé ?",
+   "pause": 0.4
+  },
+  {
+   "text": "Le soir du 24 décembre 1914, des sapins s'allument sur les tranchées.",
+   "pause": 0.35,
+   "say": "Le soir du vingt-quatre décembre mille neuf cent quatorze, des sapins s'allument sur les tranchées."
+  },
+  {
+   "text": "Au matin de Noël, à Frelinghien, les ennemis sortent des tranchées.",
+   "pause": 0.35
+  },
+  {
+   "text": "On raconte que les Allemands gagnent le match, 2 à 1.",
+   "pause": 0.4,
+   "say": "On raconte que les Allemands gagnent le match, deux à un."
+  },
+  {
+   "text": "Environ 100 000 hommes cessent le feu.",
+   "pause": 0.4,
+   "say": "Environ cent mille hommes cessent le feu."
+  },
+  {
+   "text": "Le pape l'avait demandé. Les deux camps avaient refusé.",
+   "pause": 0.8
+  },
+  {
+   "text": "En France, on censure les lettres qui racontent ça.",
+   "pause": 0.5
+  },
+  {
+   "text": "En janvier 1915, le communiqué officiel réduit tout à des chants, chez les Britanniques.",
+   "pause": 0.8,
+   "say": "En janvier mille neuf cent quinze, le communiqué officiel réduit tout à des chants, chez les Britanniques."
+  },
+  {
+   "text": "Le match a bien eu lieu. C'est Paris qui a refusé de le voir.",
+   "pause": 0.35,
+   "direction": "Flat, calm, final."
+  }
+ ],
+ "keywords": [
+  "football",
+  "ennemis",
+  "frelinghien",
+  "sapins",
+  "cessent",
+  "feu",
+  "pape",
+  "censure",
+  "lettres",
+  "communiqué",
+  "chants",
+  "britanniques",
+  "paris",
+  "refusé",
+  "noël"
+ ],
+ "hook": [
+  "DES ENNEMIS JOUENT",
+  "AU FOOTBALL EN 1914",
+  "LA FRANCE LE NIE"
+ ],
+ "header": "LA GRANDE GUERRE PRÈS DE CHEZ TOI · 1914",
+ "end_title": "LA TRÊVE DE NOËL 1914",
+ "miniature": {
+  "texte": [
+   "ILS JOUENT AU",
+   "*FOOTBALL*",
+   "LA FRANCE NIE"
+  ],
+  "image": "weih",
+  "cadre": [
+   0.64,
+   0.45,
+   1.6
+  ]
+ },
+ "grade": "clair",
+ "images": {
+  "hero": "File:Christmas Truce 1914 IWM Q 50719.jpg",
+  "q21": "File:The Christmas Truce on the Western Front, 1914 Q50721.jpg",
+  "villiers": "File:Christmas Truce by Frederic Villiers.jpg",
+  "weih": "File:Weihachtsfriede.jpg",
+  "joffre": "File:Photo portrait of Gen Joffre (darker).jpg",
+  "pope": "File:Benedictus XV, by Nicola Perscheid, 1915 (retouched) (cropped).jpg",
+  "journal": "File:ChristmasTruce.jpg",
+  "allem": "File:Christmas Truce 2.jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "weih",
+   "keys": [
+    [
+     0,
+     0.62,
+     0.45,
+     0.55
+    ],
+    [
+     1,
+     0.64,
+     0.45,
+     0.48
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "joffre",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.32,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.32,
+     0.55
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "villiers",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.35,
+     0.8
+    ],
+    [
+     1,
+     0.5,
+     0.3,
+     0.7
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "hero",
+   "keys": [
+    [
+     0,
+     0.25,
+     0.58,
+     0.6
+    ],
+    [
+     1,
+     0.4,
+     0.58,
+     0.55
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "journal",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.85
+    ],
+    [
+     1,
+     0.5,
+     0.3,
+     0.8
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "q21",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "pope",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.3,
+     0.5
+    ],
+    [
+     1,
+     0.45,
+     0.3,
+     0.45
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "type": "card",
+   "title": "LETTRES CENSURÉES",
+   "sub": "Décembre 1914"
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "allem",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L9",
+   "to": "fin",
+   "image": "weih",
+   "keys": [
+    [
+     0,
+     0.62,
+     0.45,
+     0.55
+    ],
+    [
+     1,
+     0.64,
+     0.45,
+     0.48
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  }
+ ],
+ "stamps": [
+  {
+   "text": "CENSURÉ",
+   "at": "w:censure@L7",
+   "until": "L8",
+   "size": 130,
+   "y": 1150
+  }
+ ],
+ "labels": [
+  {
+   "text": "24 DÉC. 1914 · FRONT DU NORD",
+   "from": "L2+0.2",
+   "to": "L3-0.1"
+  },
+  {
+   "text": "FRELINGHIEN · NORD",
+   "from": "L3+0.3",
+   "to": "L4-0.1"
+  },
+  {
+   "text": "JANVIER 1915 · COMMUNIQUÉ",
+   "from": "L8+0.2",
+   "to": "L9-0.1"
+  }
+ ],
+ "flash": [
+  "L7"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L7",
+    "Am",
+    4.5
+   ],
+   [
+    "L7",
+    "fin",
+    "Dm",
+    3.8
+   ]
+  ],
+  "pulse": [
+   [
+    "L2",
+    "L7",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L5",
+    "L7"
+   ]
+  ],
+  "drone": [
+   [
+    "L7",
+    "L9"
+   ]
+  ],
+  "hits": [
+   [
+    "L7-0.03",
+    0.9
+   ]
+  ]
+ }
+}
