@@ -1,0 +1,275 @@
+{
+ "slug": "cout-vrai-credit",
+ "format": "vertical",
+ "theme": "blanc",
+ "sous_titres": true,
+ "suite_de": "2026-12-23-resilier-contrat-oublie",
+ "title": "Ce que ton crédit te coûte vraiment (TAEG)",
+ "caption": "La mensualité ne dit pas le prix d'un crédit : regarde le coût total en euros et le TAEG. Et tu as 14 jours pour renoncer. #finance #argent #credit #taeg #lefricenclair",
+ "mood": "calme",
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/swwEXJm0frA",
+   "vues": 261000,
+   "reprend": "gros chiffre sur la 1re image et promesse concrète tout de suite ; transcriptions refusées par YouTube : jugé sur titres et miniatures (recette reprise, ni sujet ni images)"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/SC1ctUZZLak",
+   "vues": 292000,
+   "reprend": "problème de budget vécu par tous, adresse directe « tu », 41 s ; ici ~50 s, une image neuve toutes les 1 à 3 s, fin qui annonce la suite"
+  }
+ ],
+ "sources": {
+  "justice": {
+   "name": "justice.fr, « Taux annuel effectif global (TAEG) » : le TAEG représente le coût total d'un crédit, en pourcentage annuel de la somme empruntée ; il inclut les intérêts, tous les autres frais associés à l'obtention du crédit et les frais d'assurance et de garanties obligatoires ; il permet de comparer différentes offres sur une base équitable",
+   "url": "https://www.justice.fr/fiche/taux-annuel-effectif-globaltaeg"
+  },
+  "sp": {
+   "name": "service-public.gouv.fr, « Crédit à la consommation : obligations de la banque » : la fiche d'information indique le montant total dû, le coût total des frais exprimé par un montant précis et le TAEG ; 14 jours calendaires pour renoncer après la signature",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2440"
+  }
+ },
+ "voice": {
+  "engine": "gemini",
+  "name": "Achird",
+  "pause": 0.2,
+  "tempo": 1.03,
+  "style": "Casual, warm, frank French voice, like a big brother who just read the fine print of a loan offer and is telling his friend what the bank does not say out loud. Natural conversational rhythm, not a radio announcer: relaxed, a knowing smile, brisk on the explanations, a tiny pause before the twist, then land the numbers clearly."
+ },
+ "lines": [
+  {
+   "text": "Ton crédit coûte plus cher que la mensualité.",
+   "pause": 0.5
+  },
+  {
+   "text": "Imagine un crédit de 3 000 €, à 144 € par mois pendant 2 ans.",
+   "say": "Imagine un crédit de trois mille euros, à cent quarante-quatre euros par mois pendant deux ans.",
+   "exemple": true
+  },
+  {
+   "text": "À la fin, tu as rendu 3 456 €. Pas 3 000 €.",
+   "say": "À la fin, tu as rendu trois mille quatre cent cinquante-six euros. Pas trois mille euros.",
+   "calc": "144 x 24 = 3 456"
+  },
+  {
+   "text": "La différence, 456 €, c'est le vrai prix du crédit.",
+   "say": "La différence, quatre cent cinquante-six euros, c'est le vrai prix du crédit.",
+   "calc": "3 456 - 3 000 = 456",
+   "direction": "A little dry, like revealing the bill."
+  },
+  {
+   "text": "Ça s'appelle le coût total du crédit."
+  },
+  {
+   "text": "Il est écrit dans l'offre, en euros.",
+   "source": "sp"
+  },
+  {
+   "text": "À côté, il y a le TAEG."
+  },
+  {
+   "text": "C'est le coût du crédit, en pourcentage par an.",
+   "source": "justice"
+  },
+  {
+   "text": "Il compte les intérêts, mais aussi les frais de dossier.",
+   "source": "justice"
+  },
+  {
+   "text": "Et l'assurance, quand la banque l'impose.",
+   "source": "justice"
+  },
+  {
+   "text": "Le problème, ce n'est pas la mensualité. C'est tout le reste.",
+   "pause": 0.5,
+   "direction": "Slower, the twist, a hint of irony."
+  },
+  {
+   "text": "Alors compare le TAEG, pas la mensualité.",
+   "source": "justice"
+  },
+  {
+   "text": "Et regarde le montant total dû, en euros.",
+   "source": "sp"
+  },
+  {
+   "text": "L'astuce : lis l'offre écrite. Tu as 14 jours pour renoncer.",
+   "say": "L'astuce : lis l'offre écrite. Tu as quatorze jours pour renoncer.",
+   "source": "sp"
+  },
+  {
+   "text": "La suite : à quoi sert le taux d'usure qui plafonne ton crédit.",
+   "pause": 0.3
+  }
+ ],
+ "scenes": [
+  {
+   "type": "objets",
+   "from": 0,
+   "items": [
+    {"objet": "billets", "at": 0, "pos": [620, 300], "taille": 380, "prix": true, "yeux": "choc"}
+   ],
+   "persos": [
+    {"perso": "banquier", "at": "w:plus@L0", "pos": [880, 560], "expr": "malin", "arms": "hanches", "flip": true, "bulle": "c'est pas cher, hein ?", "bulle_at": "w:mensualité@L0"}
+   ],
+   "bonhomme": {"expr": "choc", "arms": "tete", "taille": 0.62, "reactions": [{"at": "w:cher@L0", "expr": "stresse", "hop": true}]}
+  },
+  {
+   "type": "objets",
+   "from": "L1",
+   "chiffre": "3 000 €",
+   "chiffre_at": "w:3@L1",
+   "chiffre_pos": [560, 70],
+   "items": [
+    {"objet": "billets", "at": "L1", "pos": [520, 330], "taille": 290, "yeux": "content"},
+    {"objet": "calendrier", "at": "w:mois@L1", "pos": [850, 330], "taille": 250, "label": "24 mois", "prix": "144 €", "yeux": "neutre"}
+   ],
+   "bonhomme": {"expr": "pense", "arms": "montre", "taille": 0.5, "reactions": [{"at": "w:144@L1", "expr": "content"}]}
+  },
+  {
+   "type": "objets",
+   "from": "L2",
+   "chiffre": "3 456 €",
+   "chiffre_at": "w:3@L2",
+   "chiffre_pos": [560, 70],
+   "items": [
+    {"objet": "billets", "at": "L2", "pos": [620, 330], "taille": 320, "yeux": "choc"}
+   ],
+   "fleches": {"at": "w:rendu@L2", "n": 4, "pos": [900, 480], "hauteur": 300},
+   "bonhomme": {"expr": "choc", "arms": "tete", "taille": 0.55, "reactions": [{"at": "w:Pas@L2", "expr": "stresse", "hop": true}]}
+  },
+  {
+   "type": "objets",
+   "from": "L3",
+   "chiffre": "456 €",
+   "chiffre_at": "w:456@L3",
+   "chiffre_pos": [560, 70],
+   "items": [
+    {"objet": "factures", "at": "L3", "pos": [660, 330], "taille": 320, "label": "le vrai prix", "yeux": "mechant"}
+   ],
+   "persos": [
+    {"perso": "banquier", "at": "w:vrai@L3", "pos": [170, 560], "expr": "content", "arms": "montre", "bulle": "merci pour le don !", "bulle_at": "w:prix@L3"}
+   ],
+   "bonhomme": {"cache": true}
+  },
+  {
+   "type": "objets",
+   "from": "L4",
+   "items": [
+    {"objet": "tableau", "at": "L4", "pos": [660, 280], "taille": 560, "texte": "coût total du crédit", "texte_at": "w:coût@L4"}
+   ],
+   "bonhomme": {"expr": "pense", "arms": "montre", "taille": 0.6, "reactions": [{"at": "w:total@L4", "expr": "malin", "hop": true}]}
+  },
+  {
+   "type": "objets",
+   "from": "L5",
+   "citation": {
+    "texte": "Coût total des frais, exprimé par un montant précis",
+    "surligne": "montant précis",
+    "source": "service-public.gouv.fr",
+    "at": "L5",
+    "surligne_at": "w:euros@L5",
+    "y": 20
+   },
+   "items": [
+    {"objet": "bureau", "at": "L5", "pos": [175, 470], "taille": 270, "devant": true}
+   ],
+   "persos": [
+    {"perso": "etat", "at": "w:offre@L5", "pos": [820, 560], "taille": 0.5, "expr": "content", "arms": "pouce"}
+   ],
+   "bonhomme": {"expr": "pense", "arms": "bas", "taille": 0.5, "reactions": [{"at": "w:euros@L5", "expr": "content"}]}
+  },
+  {
+   "type": "objets",
+   "from": "L6",
+   "items": [
+    {"objet": "factures", "at": "L6", "pos": [640, 300], "taille": 340, "label": "TAEG", "yeux": "neutre"}
+   ],
+   "persos": [
+    {"perso": "robot", "at": "w:TAEG@L6", "pos": [880, 560], "expr": "pense", "arms": "menton", "flip": true, "bulle": "le quoi ?", "bulle_at": "w:TAEG@L6"}
+   ],
+   "bonhomme": {"expr": "stresse", "arms": "tete", "taille": 0.5, "reactions": [{"at": "w:côté@L6", "expr": "pense", "hop": true}]}
+  },
+  {
+   "type": "objets",
+   "from": "L7",
+   "items": [
+    {"objet": "tableau", "at": "L7", "pos": [660, 280], "taille": 560, "texte": "TAEG = coût / an, en %", "texte_at": "w:pourcentage@L7"}
+   ],
+   "bonhomme": {"expr": "malin", "arms": "montre", "taille": 0.6, "reactions": [{"at": "w:an@L7", "expr": "fier", "hop": true}]}
+  },
+  {
+   "type": "objets",
+   "from": "L8",
+   "citation": {
+    "texte": "tous les autres frais associés à l'obtention du crédit",
+    "surligne": "tous les autres frais",
+    "source": "justice.fr",
+    "at": "L8",
+    "surligne_at": "w:frais@L8",
+    "y": 20
+   },
+   "items": [
+    {"objet": "bureau", "at": "L8", "pos": [175, 470], "taille": 270, "devant": true}
+   ],
+   "bonhomme": {"expr": "pense", "arms": "bas", "taille": 0.5, "reactions": [{"at": "w:dossier@L8", "expr": "choc"}]}
+  },
+  {
+   "type": "objets",
+   "from": "L9",
+   "items": [
+    {"objet": "factures", "at": "w:assurance@L9", "pos": [640, 300], "taille": 330, "label": "assurance", "prix": true, "yeux": "mechant"}
+   ],
+   "persos": [
+    {"perso": "banquier", "at": "L9", "pos": [170, 560], "expr": "malin", "arms": "montre", "bulle": "c'est obligatoire.", "bulle_at": "w:impose@L9"}
+   ],
+   "bonhomme": {"cache": true}
+  },
+  {
+   "type": "objets",
+   "from": "L10",
+   "items": [
+    {"objet": "calendrier", "at": "L10", "pos": [430, 300], "taille": 250, "label": "mensualité", "yeux": "content"},
+    {"objet": "factures", "at": "w:reste@L10", "pos": [760, 310], "taille": 270, "label": "tout le reste", "yeux": "mechant"}
+   ],
+   "bonhomme": {"expr": "colere", "arms": "montre", "taille": 0.5, "reactions": [{"at": "w:reste@L10", "expr": "choc", "arms": "tete", "hop": true}]}
+  },
+  {
+   "type": "objets",
+   "from": "L11",
+   "items": [
+    {"objet": "factures", "at": "L11", "pos": [430, 300], "taille": 260, "label": "offre A", "yeux": "neutre"},
+    {"objet": "factures", "at": "w:TAEG@L11", "pos": [800, 300], "taille": 260, "label": "offre B", "yeux": "content"}
+   ],
+   "persos": [
+    {"perso": "etudiant", "at": "L11", "pos": [170, 560], "expr": "pense", "arms": "menton", "bulle": "B est moins cher !", "bulle_at": "w:mensualité@L11"}
+   ],
+   "bonhomme": {"cache": true}
+  },
+  {
+   "type": "objets",
+   "from": "L12",
+   "items": [
+    {"objet": "billets", "at": "w:montant@L12", "pos": [640, 310], "taille": 320, "label": "montant total dû", "yeux": "content"}
+   ],
+   "bonhomme": {"expr": "content", "arms": "montre", "taille": 0.55, "reactions": [{"at": "w:euros@L12", "expr": "fier", "hop": true}]}
+  },
+  {
+   "type": "objets",
+   "from": "L13",
+   "chiffre": "14 jours",
+   "chiffre_at": "w:14@L13",
+   "chiffre_pos": [560, 70],
+   "items": [
+    {"objet": "calendrier", "at": "w:14@L13", "pos": [640, 330], "taille": 300, "label": "14 jours", "yeux": "content"}
+   ],
+   "bonhomme": {"expr": "fier", "arms": "piece", "taille": 0.55, "reactions": [{"at": "w:renoncer@L13", "expr": "malin", "hop": true}]}
+  },
+  {
+   "type": "fin",
+   "from": "L14",
+   "kicker": "la suite :",
+   "next": "à quoi sert le taux d'usure qui plafonne ton crédit"
+  }
+ ]
+}
