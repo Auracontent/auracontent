@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import statistics
 
-SINCE = "2026-12-26"              # épisodes longs datés de ce jour ou après
+SINCE = "2026-12-25"              # épisodes longs datés de ce jour ou après
 VOIX = "Charon"
 INTERPRETE = "Orus"               # Charon est le narrateur : l'interprète des voix étrangères en change
 STYLE_VOIX = ("French history documentary narrator for a cultural television channel. Very deep, low, warm chest voice, "

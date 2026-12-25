@@ -621,7 +621,7 @@ Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits i
 ## 12. Le format long (8 à ~60 min, 16:9) : un récit continu
 
 **Style documentaire (25/12/2026, choisi par le créateur sur l'extrait test Lumumba ; prime sur tout le reste de cette
-section et du document pour les épisodes longs datés du 26/12/2026 et après).** Référence : un documentaire d'Arte. Le
+section et du document pour les épisodes longs datés du 25/12/2026 et après).** Référence : un documentaire d'Arte. Le
 moteur l'applique seul (`documentaire.py`), `lint` refuse ce qui en sort. Les Shorts ne changent pas.
 - **Seulement des archives de qualité** : photographies et films d'époque d'abord ; pour un sujet ancien, manuscrits,
   gravures, objets de musée. Jamais d'image générée (pas de reconstitution), pas de photo d'aujourd'hui au milieu d'une

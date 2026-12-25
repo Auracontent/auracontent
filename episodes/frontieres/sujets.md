@@ -263,6 +263,17 @@ Rois, reines, guerriers, explorateurs, commerçants, savants, diplomates et pers
 - [ ] Ahmed Ben Bella : les débuts de l'Algérie indépendante
 - [ ] Gamal Abdel Nasser : l'Égypte et le mouvement des non-alignés — la nationalisation du canal de Suez (1956) ▶ prochain XXe (choisi le 23/12/2026 : sa vraie voix est au carnet, Suez très filmé par les actualités libres)
   - short : 2026-12-23-nasser-mansheya-1954
+  - **prochain épisode long, choisi par le créateur le 25/12/2026** (passe avant Kouroukan Fouga) : la crise de Suez, 1956,
+    20 à 30 minutes, style documentaire. Fil : l'homme seul face à deux empires, l'accord secret, l'invasion, la menace
+    soviétique, le retournement. À vérifier comme le reste (deux sources).
+  - films repérés (domaine public, Universal) : 1956-04-12 Full Scale War Looms, 1956-07-30 Suez Canal Seized, 1956-08-06
+    Suez Crisis, 1956-08-09 Press Parley, 1956-11-01 War in Egypt, 1956-11-12 Near East Crisis ; et sur Commons Suez
+    nationalization, Suez Crisis, Suez Crisis aftermath, Egypt-Israel Disturbances (Archives nationales américaines). Les
+    copies de Commons n'ont que 300 lignes (refusées, minimum 360) : prends celles de l'Internet Archive
+    (`ia:1956-07-30_Suez_Canal_Seized`, `ia:1956-08-06_Suez_Crisis`, `ia:1956-11-01_War_in_Egypt`, `ia:gov.archives.arc.644640`…).
+    Chaque bobine contient aussi d'autres sujets : regarde-la et ne prends que Suez.
+  - photos : catégories Commons « Suez Crisis » et « Gamal Abdel Nasser », et leurs sous-catégories. Voix : au carnet
+    (1954) ; écoute les actualités avant d'annoncer sa voix de 1956 (le commentateur parle souvent par-dessus).
 - [ ] L'assassinat de Thomas Sankara : les faits, les enquêtes et le procès — le procès de Ouagadougou (2021-2022)
 - [ ] Le panafricanisme : comment les intellectuels et dirigeants africains ont imaginé l'unité du continent
 - [ ] L'OUA : la naissance de l'Organisation de l'unité africaine en 1963
