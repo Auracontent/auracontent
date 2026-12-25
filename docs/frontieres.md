@@ -88,6 +88,10 @@ lancé la chaîne).
     mélanger archive et éléments générés dans une même image sans le dire.
   - **Miniatures** : deux variantes en 1280 x 720 par épisode (pour « Tester et comparer »), avec leurs fiches,
     les crédits pour la description et, si possible, une version modifiable dans Canva.
+- **Nouveau logo et bannière (26/12/2026, choix du créateur)** : `assets/frontieres/images/charte_grand_a/` :
+  `logo_rond.png` (photo de profil), `banniere_v1_centree.png` (en ligne sur YouTube), `banniere_v2_visages.png`
+  (l'autre version). Grand A avec l'Afrique, fond graphite, rouge en petite touche. **Le filigrane des vidéos ne change
+  pas** pour l'instant (`avant_les_frontieres_watermark*.png`).
 - **Charte de la chaîne (23/12/2026, choisie par le créateur, prime sur la suite de ce point)** : rouge #C82626
   texturé en bandes, noir chaud #1C1410, filet or #C9A24A, titres en Archivo ; logo rond « AF » (Afrique blanche sur
   disque rouge) ; bannière au grand nom blanc sur bandeau rouge (`scripts/frontieres_banniere_rouge.py`) ; pas de « ! »,
