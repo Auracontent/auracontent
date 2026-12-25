@@ -1,0 +1,56 @@
+{
+ "nast": {
+  "title": "File:Merry Old Santa Claus by Thomas Nast.jpg",
+  "author": "Thomas Nast",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Merry_Old_Santa_Claus_by_Thomas_Nast.jpg"
+ },
+ "nast2": {
+  "title": "File:Santa Claus 1863 Harpers.jpg",
+  "author": "Thomas Nast, for Harper's Weekly",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Santa_Claus_1863_Harpers.jpg"
+ },
+ "cath": {
+  "title": "File:Saint Bénigne, Dijon - btv1b10576983b.jpg",
+  "author": "Trutat, Eugène (1840-1910). Photographe",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Saint_B%C3%A9nigne,_Dijon_-_btv1b10576983b.jpg"
+ },
+ "abside": {
+  "title": "File:Dijon - abside de Sainte Benigne - btv1b10665588p.jpg",
+  "author": "Ferrand, Henri (1853-1926). Photographe",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Dijon_-_abside_de_Sainte_Benigne_-_btv1b10665588p.jpg"
+ },
+ "kir": {
+  "title": "File:Chanoine Kir - 1963.jpg",
+  "author": "MaxRst",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chanoine_Kir_-_1963.jpg"
+ },
+ "kir2": {
+  "title": "File:Félix Kir.jpg",
+  "author": "The original uploader was VéroFOIN at French Wikipedia.",
+  "license": "CC BY 1.0",
+  "page": "https://commons.wikimedia.org/wiki/File:F%C3%A9lix_Kir.jpg"
+ },
+ "pauvre": {
+  "title": "File:Dijon - Au Pauvre Diable.jpg",
+  "author": "Benjamin Smith",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dijon_-_Au_Pauvre_Diable.jpg"
+ },
+ "rue": {
+  "title": "File:ND 84 - DIJON - La Rue de la Liberté.JPG",
+  "author": "Scanné par Claude_villetaneuse",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:ND_84_-_DIJON_-_La_Rue_de_la_Libert%C3%A9.JPG"
+ },
+ "tour": {
+  "title": "File:Dijon - Tour Philippe le Bon.JPG",
+  "author": "Christophe.Finot",
+  "license": "CC BY-SA 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Dijon_-_Tour_Philippe_le_Bon.JPG"
+ }
+}

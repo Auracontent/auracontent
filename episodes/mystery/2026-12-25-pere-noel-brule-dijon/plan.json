@@ -1,0 +1,404 @@
+{
+ "slug": "pere-noel-brule-dijon",
+ "title": "Le Père Noël a été brûlé devant une cathédrale, par des prêtres",
+ "caption": "Il y a 75 ans, le 23 décembre 1951, des prêtres brûlent le Père Noël devant 250 enfants, à Dijon. Le lendemain, un chanoine-maire lui sauve la mise. Tu connaissais cette histoire ? #histoire #perenoel #dijon",
+ "anniversaire": "12-23",
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/T7WQWit2H0A",
+   "vues": 1100000,
+   "reprend": "sujet que tout le monde connaît (le tombeau de Napoléon ; ici le Père Noël) et affirmation-choc dès la 1re phrase, format court (~35 s), l'objet lui-même en 1re image"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/FefwaijUFtM",
+   "vues": 915000,
+   "reprend": "archive d'époque en 1re image, question ouverte posée d'entrée (« pourquoi des prêtres ? ») et résolue seulement avec le retournement, 62 s ramenées à ~35 s"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/smgotFzYxZE",
+   "vues": 1700000,
+   "reprend": "un chiffre-choc dans l'accroche (250 enfants), un seul bloc de texte fort sur l'image"
+  }
+ ],
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Père_Noël",
+  "https://www.macommune.info/il-y-a-70-ans-le-clerge-brulait-le-pere-noel-a-dijon/",
+  "https://fr.wikipedia.org/wiki/Félix_Kir",
+  "https://www.irishtimes.com/opinion/priest-and-resistance-hero-who-inspired-cocktail-an-irishman-s-diary-on-f%C3%A9lix-kir-1.4087024"
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, dry and faintly incredulous, telling a Christmas absurdity as if reading a court report. Even, close, a real silence after 'provocation', a half smile when the canon-mayor takes the side of Santa, warm and quiet on the last line.",
+  "tempo": 1.0,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Le Père Noël a été brûlé devant une cathédrale française.",
+   "pause": 0.5
+  },
+  {
+   "text": "Par des prêtres, sous les yeux de 250 enfants.",
+   "pause": 0.4
+  },
+  {
+   "text": "C'est le 23 décembre 1951, sur le parvis de Saint-Bénigne, à Dijon.",
+   "pause": 0.35,
+   "say": "C'est le vingt-trois décembre mille neuf cent cinquante et un, sur le parvis de Saint-Bénigne, à Dijon."
+  },
+  {
+   "text": "Le vicaire le traite d'usurpateur et d'hérétique.",
+   "pause": 0.35
+  },
+  {
+   "text": "Dans leur paroisse très pauvre, les Pères Noël d'un grand magasin passent pour une provocation.",
+   "pause": 0.8
+  },
+  {
+   "text": "Le lendemain, le chanoine Kir, prêtre et maire de Dijon, prend le parti du Père Noël.",
+   "pause": 0.4,
+   "direction": "Dry, amused, a half smile on 'prend le parti'."
+  },
+  {
+   "text": "Un pompier déguisé apparaît sur les toits de l'hôtel de ville.",
+   "pause": 0.35
+  },
+  {
+   "text": "Depuis, chaque 24 décembre, un Père Noël descend en rappel la tour Philippe-le-Bon.",
+   "pause": 0.6
+  },
+  {
+   "text": "Brûlé devant la cathédrale, le Père Noël est revenu à Dijon dès le lendemain.",
+   "pause": 0.3,
+   "direction": "Quiet, warm, final."
+  }
+ ],
+ "keywords": [
+  "père",
+  "noël",
+  "brûlé",
+  "cathédrale",
+  "prêtres",
+  "250",
+  "dijon",
+  "1951",
+  "usurpateur",
+  "hérétique",
+  "kir",
+  "chanoine",
+  "maire",
+  "pompier",
+  "tour",
+  "philippe-le-bon",
+  "saint-bénigne",
+  "vicaire"
+ ],
+ "hook": [
+  "LE PÈRE NOËL",
+  "BRÛLÉ PAR DES PRÊTRES",
+  "POURQUOI ?"
+ ],
+ "header": "NOËL 1951 · DIJON",
+ "end_title": "LE PÈRE NOËL BRÛLÉ",
+ "miniature": {
+  "texte": [
+   "DES PRÊTRES ONT",
+   "*BRÛLÉ* LE",
+   "PÈRE NOËL"
+  ],
+  "image": "nast",
+  "cadre": [
+   0.62,
+   0.3,
+   1.4
+  ]
+ },
+ "images": {
+  "nast": "File:Merry Old Santa Claus by Thomas Nast.jpg",
+  "nast2": "File:Santa Claus 1863 Harpers.jpg",
+  "cath": "File:Saint Bénigne, Dijon - btv1b10576983b.jpg",
+  "abside": "File:Dijon - abside de Sainte Benigne - btv1b10665588p.jpg",
+  "kir": "File:Chanoine Kir - 1963.jpg",
+  "rue": "File:ND 84 - DIJON - La Rue de la Liberté.JPG",
+  "tour": "File:Dijon - Tour Philippe le Bon.JPG"
+ },
+ "shots": [
+  {
+   "image": "nast",
+   "keys": [
+    [
+     0,
+     0.6,
+     0.34,
+     0.64
+    ],
+    [
+     1,
+     0.6,
+     0.33,
+     0.6
+    ]
+   ],
+   "from": 0,
+   "to": "L1",
+   "fx": {}
+  },
+  {
+   "image": "abside",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.55,
+     0.52,
+     0.88
+    ]
+   ],
+   "from": "L1",
+   "to": "L2",
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "image": "cath",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.48,
+     0.9
+    ],
+    [
+     1,
+     0.55,
+     0.46,
+     0.85
+    ]
+   ],
+   "from": "L2",
+   "to": "L3",
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "image": "abside",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.35,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.28,
+     0.42
+    ]
+   ],
+   "from": "L3",
+   "to": "L4",
+   "fx": {
+    "depth": 0,
+    "dark": 0.25
+   }
+  },
+  {
+   "image": "rue",
+   "keys": [
+    [
+     0,
+     0.7,
+     0.35,
+     0.9
+    ],
+    [
+     1,
+     0.7,
+     0.3,
+     0.8
+    ]
+   ],
+   "from": "L4",
+   "to": "L5",
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "image": "kir",
+   "keys": [
+    [
+     0,
+     0.46,
+     0.3,
+     0.5
+    ],
+    [
+     1,
+     0.46,
+     0.27,
+     0.42
+    ]
+   ],
+   "from": "L5",
+   "to": "L6",
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "image": "tour",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.88
+    ]
+   ],
+   "from": "L6",
+   "to": "L7",
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "image": "nast2",
+   "keys": [
+    [
+     0,
+     0.78,
+     0.67,
+     0.5
+    ],
+    [
+     1,
+     0.72,
+     0.65,
+     0.38
+    ]
+   ],
+   "from": "L7",
+   "to": "L8",
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "image": "nast",
+   "keys": [
+    [
+     0,
+     0.6,
+     0.34,
+     0.64
+    ],
+    [
+     1,
+     0.6,
+     0.33,
+     0.6
+    ]
+   ],
+   "from": "L8",
+   "to": "fin"
+  }
+ ],
+ "stamps": [
+  {
+   "text": "BRÛLÉ",
+   "at": "w:brûlé@L0",
+   "until": "L1",
+   "size": 130,
+   "y": 1150
+  }
+ ],
+ "labels": [
+  {
+   "text": "23 DÉC. 1951 · DIJON",
+   "from": "L2+0.2",
+   "to": "L3-0.1"
+  },
+  {
+   "text": "DIJON · LA RUE DE LA LIBERTÉ",
+   "from": "L4+0.3",
+   "to": "L5-0.2"
+  },
+  {
+   "text": "CHANOINE KIR · PHOTO DE 1963",
+   "from": "L5+0.3",
+   "to": "L6-0.2"
+  },
+  {
+   "text": "PALAIS DES DUCS · HÔTEL DE VILLE",
+   "from": "L6+0.3",
+   "to": "L7-0.2"
+  }
+ ],
+ "flash": [
+  "L5"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L5",
+    "Am",
+    4.5
+   ],
+   [
+    "L5",
+    "L8",
+    "Dm",
+    3.8
+   ],
+   [
+    "L8",
+    "fin",
+    "Dmaj",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L2",
+    "L5",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L3",
+    "L5"
+   ]
+  ],
+  "drone": [
+   [
+    "L5",
+    "L7"
+   ]
+  ],
+  "hits": [
+   [
+    "L5-0.03",
+    0.8
+   ]
+  ]
+ },
+ "grade": "clair"
+}
