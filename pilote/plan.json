@@ -1,0 +1,82 @@
+{
+ "format": "long",
+ "title": "Lumumba, extrait test",
+ "voice": {
+  "name": "Charon"
+ },
+ "lines": [
+  {
+   "text": "Léopoldville, 30 juin 1960. Le Congo belge vit ses dernières heures.",
+   "say": "Léopoldville, trente juin mille neuf cent soixante. Le Congo belge vit ses dernières heures.",
+   "pause": 1.4
+  },
+  {
+   "text": "Devant les invités de la cérémonie, le roi Baudouin vient de saluer le génie de Léopold II.",
+   "say": "Devant les invités de la cérémonie, le roi Bo-douin vient de saluer le génie de Léopold deux.",
+   "pause": 1.2
+  },
+  {
+   "text": "Alors, un homme se lève. Son nom n'est pas au programme.",
+   "say": "Alors, un homme se lève. Son nom n'est pas au programme.",
+   "pause": 1.8
+  },
+  {
+   "text": "Patrice Lumumba a 34 ans. Il est Premier ministre depuis quelques jours à peine.",
+   "say": "Patrice Lou-moum-ba a trente-quatre ans. Il est Premier ministre depuis quelques jours à peine.",
+   "pause": 1.2
+  },
+  {
+   "text": "La radio diffuse la cérémonie dans tout le pays.",
+   "say": "La radio diffuse la cérémonie dans tout le pays.",
+   "pause": 1.6
+  },
+  {
+   "text": "« Nous avons connu les ironies, les insultes, les coups que nous devions subir matin, midi et soir. »",
+   "say": "« Nous avons connu les ironies, les insultes, les coups que nous devions subir matin, midi et soir. »",
+   "pause": 2.2,
+   "direction": "A quotation: slower, lower, each word clear, no anger."
+  },
+  {
+   "text": "Côté belge, le choc est total. Le roi quitte la salle. La cérémonie s'interrompt.",
+   "say": "Côté belge, le choc est total. Le roi quitte la salle. La cérémonie s'interrompt.",
+   "pause": 1.8
+  },
+  {
+   "text": "Deux cent un jours plus tard, Patrice Lumumba sera fusillé, de nuit, sur un chemin de terre du Katanga.",
+   "say": "Deux cent un jours plus tard, Patrice Lou-moum-ba sera fusillé, de nuit, sur un chemin de terre du Katanga.",
+   "pause": 6.0,
+   "direction": "Very slow and low, final."
+  },
+  {
+   "text": "Cinq jours après la fête, l'armée se soulève. La Force publique a gardé tous ses officiers belges.",
+   "say": "Cinq jours après la fête, l'armée se soulève. La Force publique a gardé tous ses officiers belges.",
+   "pause": 1.3
+  },
+  {
+   "text": "Des milliers d'Européens quittent le pays. La Belgique envoie des parachutistes, sans l'accord du gouvernement congolais.",
+   "say": "Des milliers d'Européens quittent le pays. La Belgique envoie des parachutistes, sans l'accord du gouvernement congolais.",
+   "pause": 1.3
+  },
+  {
+   "text": "Le 11 juillet, le Katanga, la province du cuivre, proclame son indépendance.",
+   "say": "Le onze juillet, le Katanga, la province du cuivre, proclame son indépendance.",
+   "pause": 1.6
+  },
+  {
+   "text": "En septembre, un colonel prend la parole devant la presse. Il s'appelle Joseph-Désiré Mobutu. Il annonce qu'il neutralise le gouvernement.",
+   "say": "En septembre, un colonel prend la parole devant la presse. Il s'appelle Joseph-Désiré Mo-bou-tou. Il annonce qu'il neutralise le gouvernement.",
+   "pause": 1.8
+  },
+  {
+   "text": "Le 1er décembre, ses soldats rattrapent Lumumba, en fuite vers l'est. Ils le ramènent à Léopoldville, les mains liées.",
+   "say": "Le premier décembre, ses soldats rattrapent Lou-moum-ba, en fuite vers l'est. Ils le ramènent à Léopoldville, les mains liées.",
+   "pause": 3.5
+  },
+  {
+   "text": "Il lui reste quarante-sept jours à vivre.",
+   "say": "Il lui reste quarante-sept jours à vivre.",
+   "pause": 3.0,
+   "direction": "Very low and quiet but voiced, no drama."
+  }
+ ]
+}

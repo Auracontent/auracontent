@@ -1,0 +1,23 @@
+name: Pilote documentaire
+on:
+  push:
+    branches: [pilote/lumumba-documentaire]
+permissions:
+  contents: write
+jobs:
+  ressources:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 40
+    env:
+      WIKIMEDIA_CONTACT: ${{ secrets.WIKIMEDIA_CONTACT }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_FRONTIERES }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv python install 3.12 && uv sync --locked --group default --group media
+      - run: uv run python -u pilote/ressources.py
+      - if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f pilote && git commit -qm "ressources du pilote" && git push -q
