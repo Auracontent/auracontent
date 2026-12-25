@@ -85,6 +85,11 @@ class Timeline:
         raise ValueError(f"référence de temps invalide : {ref!r}")
 
 
+def date_of(episode: Path) -> str | None:
+    """Date du dossier de l'épisode (AAAA-MM-JJ-…), None pour un essai."""
+    return episode.name[:10] if re.match(r"\d{4}-\d{2}-\d{2}-", episode.name) else None
+
+
 def with_brand(plan: dict) -> dict:
     """Habillage de la chaîne (section `marque` de config/channels/frontieres.yaml) : filigrane, couleurs, phrase de fin.
     Ce que le plan précise l'emporte."""
@@ -102,7 +107,9 @@ def with_brand(plan: dict) -> dict:
 
 
 def load(episode: Path) -> Timeline:
-    plan = with_brand(json.loads((episode / "plan.json").read_text(encoding="utf-8")))
+    from . import documentaire
+    plan = json.loads((episode / "plan.json").read_text(encoding="utf-8"))
+    plan = with_brand(documentaire.appliquer(plan, date_of(episode)))
     timing = json.loads((episode / "voice" / "timing.json").read_text(encoding="utf-8"))
     lines = [(LEAD_IN + x["t0"], LEAD_IN + x["t1"], x["text"]) for x in timing["lines"]]
     tl = Timeline(plan=plan, lines=lines, vo_end=LEAD_IN + timing["duration"])

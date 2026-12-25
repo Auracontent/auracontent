@@ -312,6 +312,14 @@ def reverb(x: np.ndarray, rt60: float = 1.7, wet: float = 0.22, predelay: float 
 def build(episode: Path, tl: Timeline, shot_starts: list[float], stamp_times: list[float],
           swooshes: list[float] | None = None) -> Path:
     import json
+    if tl.plan.get("style") == "documentaire":     # ni musique ni bruitage : la voix, les vraies voix, le silence
+        work = episode / "build"; work.mkdir(exist_ok=True)
+        (work / "sons.json").write_text(json.dumps({"credits": [], "sons": []}))
+        mix = work / "mix.wav"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(episode / "voice" / "voice.wav"), "-af",
+                        f"adelay={int(LEAD_IN * 1000)}:all=1,apad,loudnorm=I=-16:TP=-1.5:LRA=11",
+                        "-t", f"{tl.dur:.3f}", "-ar", "48000", "-ac", "2", str(mix)], check=True)
+        return mix
     mus, sfx = compose(tl, shot_starts, stamp_times, swooshes)
     lib = getattr(compose, "used", None)
     (episode / "build").mkdir(exist_ok=True)

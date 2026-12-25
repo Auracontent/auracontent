@@ -516,7 +516,8 @@ def synthesize(plan: dict, out: Path) -> list[np.ndarray]:
             if engine == "gemini":
                 pieces = generate_lines(plan, out)
                 rep = {"moteur": "gemini", "voix": name, "modele": getattr(generate_lines, "model", None)}
-                save_reference(pieces, cfg)
+                if name == DEFAULT_VOICE:         # la référence du secours reste Orus (les longs parlent en Charon)
+                    save_reference(pieces, cfg)
             else:
                 from auracontent.services.audios.audio import AudioEngine
                 prep = AudioEngine({"engines": [], "pronunciation": plan.get("pronunciation", {})}, output_dir=str(out))
@@ -540,8 +541,9 @@ def synthesize(plan: dict, out: Path) -> list[np.ndarray]:
 
 def build(episode: Path) -> dict:
     """Écrit voice/voice.wav et voice/timing.json à partir de plan.json."""
-    from . import paroles
-    full_plan = json.loads((episode / "plan.json").read_text(encoding="utf-8"))
+    from . import documentaire, paroles
+    from .timeline import date_of
+    full_plan = documentaire.appliquer(json.loads((episode / "plan.json").read_text(encoding="utf-8")), date_of(episode))
     # le narrateur ne lit que ses phrases ; les paroles d'archives viennent de leurs extraits (paroles.py)
     plan = dict(full_plan, lines=[ln for ln in full_plan["lines"] if not ln.get("parole")])
     out = episode / "voice"
