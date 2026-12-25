@@ -1,0 +1,50 @@
+{
+ "sacre": {
+  "title": "File:Jacques-Louis David - Le Sacre de Napoléon.jpg",
+  "author": "Jacques-Louis David / Georges Rouget",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_Le_Sacre_de_Napol%C3%A9on.jpg"
+ },
+ "sacre2": {
+  "title": "File:Le Sacre de Napoléon, David, 1804.jpg",
+  "author": "Jacques-Louis David",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Le_Sacre_de_Napol%C3%A9on,_David,_1804.jpg"
+ },
+ "ingres": {
+  "title": "File:Ingres, Napoleon on his Imperial throne.jpg",
+  "author": "Jean-Auguste-Dominique Ingres",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Ingres,_Napoleon_on_his_Imperial_throne.jpg"
+ },
+ "durer": {
+  "title": "File:Albrecht Dürer - Emperor Charlemagne.jpg",
+  "author": "Albrecht Dürer",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Emperor_Charlemagne.jpg"
+ },
+ "chauveau": {
+  "title": "File:Couronnement de Charlemagne à Rome en l'an 800 par le pape Léon III - dessin - François Chauveau - btv1b108443749.jpg",
+  "author": "Chauveau, François (1613-1676). Dessinateur présumé",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Couronnement_de_Charlemagne_%C3%A0_Rome_en_l%27an_800_par_le_pape_L%C3%A9on_III_-_dessin_-_Fran%C3%A7ois_Chauveau_-_btv1b108443749.jpg"
+ },
+ "statue": {
+  "title": "File:Paris 75004 Parvis Notre-Dame Statue of Carolus Magnus.jpg",
+  "author": "Gunasekar",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Paris_75004_Parvis_Notre-Dame_Statue_of_Carolus_Magnus.jpg"
+ },
+ "projet": {
+  "title": "File:Projet de décoration du chœur de Notre-Dame et du trône pontifical pour le sacre de Napoléon. D.2159.jpg",
+  "author": "Percier, Charles (Paris, 22–08–1764 - Paris, 05–09–1838), dessinateur",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Projet_de_d%C3%A9coration_du_ch%C5%93ur_de_Notre-Dame_et_du_tr%C3%B4ne_pontifical_pour_le_sacre_de_Napol%C3%A9on._D.2159.jpg"
+ },
+ "joyeuse": {
+  "title": "File:Épée du sacre des rois de France, dite Joyeuse - Musée du Louvre Objets d'art MS 84.jpg",
+  "author": "Shonagon",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:%C3%89p%C3%A9e_du_sacre_des_rois_de_France,_dite_Joyeuse_-_Mus%C3%A9e_du_Louvre_Objets_d%27art_MS_84.jpg"
+ }
+}

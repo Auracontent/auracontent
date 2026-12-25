@@ -1,0 +1,436 @@
+{
+ "slug": "napoleon-se-couronne-seul",
+ "title": "Napoléon se couronne seul : Charlemagne n'avait pas eu ce choix",
+ "caption": "Noël 800 : un pape couronne Charlemagne. Décembre 1804 : Napoléon, lui, se couronne tout seul à Notre-Dame, et le pape n'a plus qu'à bénir. Pourquoi ce geste ? Tu connaissais cette histoire ? #histoire #napoleon #napoleonicietla",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Sacre_de_Napol%C3%A9on_Ier",
+  "https://fr.wikipedia.org/wiki/Couronnement_de_Charlemagne",
+  "https://fr.wikipedia.org/wiki/Joyeuse_(%C3%A9p%C3%A9e)",
+  "https://en.wikipedia.org/wiki/Joyeuse",
+  "https://blogs.ed.ac.uk/cwest3/2025/01/02/the-cologne-notice/",
+  "https://digfir-published.macmillanusa.com/mckaywest11e/mckaywest11e_ch8_24.html"
+ ],
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/-llI2mRoMZw",
+   "vues": 789000,
+   "reprend": "Napoléon en citation-choc dès la 1re phrase (« se couronne lui-même »), accroche courte en 3 lignes dont la dernière porte le paradoxe"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/T7WQWit2H0A",
+   "vues": 1100000,
+   "reprend": "format court (~35 s), objet/figure connu de tous (Napoléon) et paradoxe de pouvoir/égalité affirmé dès le titre"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/smgotFzYxZE",
+   "vues": 1700000,
+   "reprend": "un seul bloc de texte fort sur l'image d'ouverture, Napoléon seul face à plus grand que lui ; pas de transcription disponible, jugé sur titre et miniature"
+  }
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, dry and ironic about a man who needs nobody. Measured and a little solemn on the year 800, a hint of doubt on the biographer's claim, clipped and amused on the last line.",
+  "tempo": 0.98,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Napoléon se couronne lui-même, sous les yeux du pape.",
+   "pause": 0.4
+  },
+  {
+   "text": "Pourquoi refuse-t-il que Pie VII lui pose la couronne ?",
+   "pause": 0.45
+  },
+  {
+   "text": "Il se veut l'héritier d'un seul homme : Charlemagne.",
+   "pause": 0.4
+  },
+  {
+   "text": "À Noël 800, à Rome, le pape Léon III couronne Charlemagne empereur.",
+   "pause": 0.4
+  },
+  {
+   "text": "Son biographe Éginhard raconte qu'il serait resté dehors, s'il avait su.",
+   "pause": 0.6,
+   "say": "Son biographe Éginarde raconte qu'il serait resté dehors, s'il avait su.",
+   "direction": "A touch of doubt: it is only what the biographer says."
+  },
+  {
+   "text": "Napoléon, lui, tranche : l'empereur se couronnera seul.",
+   "pause": 0.4
+  },
+  {
+   "text": "Le 2 décembre 1804, à Notre-Dame, il se pose la couronne sur la tête.",
+   "pause": 0.8
+  },
+  {
+   "text": "Le pape n'a plus qu'à bénir.",
+   "pause": 0.6,
+   "direction": "Dry, almost amused, flat."
+  },
+  {
+   "text": "Dans le cortège, une « couronne de Charlemagne », forgée pour l'occasion.",
+   "pause": 0.35
+  },
+  {
+   "text": "Et l'épée Joyeuse, qui dort aujourd'hui au Louvre, sert aussi.",
+   "pause": 0.5
+  },
+  {
+   "text": "Charlemagne a subi sa couronne. Napoléon, lui, se l'est donnée.",
+   "pause": 0.3
+  }
+ ],
+ "keywords": [
+  "Napoléon",
+  "Charlemagne",
+  "Pie",
+  "Léon",
+  "Éginhard",
+  "Notre-Dame",
+  "Joyeuse",
+  "Louvre",
+  "couronne",
+  "seul",
+  "lui-même",
+  "Noël"
+ ],
+ "hook": [
+  "NAPOLÉON SE COURONNE",
+  "SOUS LES YEUX",
+  "DU PAPE"
+ ],
+ "header": "NAPOLÉON EST PASSÉ PAR LÀ · 1804",
+ "end_title": "LE SACRE DE NAPOLÉON",
+ "miniature": {
+  "texte": [
+   "IL SE *COURONNE*",
+   "LUI-MÊME",
+   "DEVANT LE PAPE"
+  ],
+  "image": "ingres",
+  "cadre": [
+   0.5,
+   0.2,
+   1.7
+  ]
+ },
+ "images": {
+  "sacre": "File:Jacques-Louis David - Le Sacre de Napoléon.jpg",
+  "sacre2": "File:Le Sacre de Napoléon, David, 1804.jpg",
+  "ingres": "File:Ingres, Napoleon on his Imperial throne.jpg",
+  "durer": "File:Albrecht Dürer - Emperor Charlemagne.jpg",
+  "chauveau": "File:Couronnement de Charlemagne à Rome en l'an 800 par le pape Léon III - dessin - François Chauveau - btv1b108443749.jpg",
+  "statue": "File:Paris 75004 Parvis Notre-Dame Statue of Carolus Magnus.jpg",
+  "projet": "File:Projet de décoration du chœur de Notre-Dame et du trône pontifical pour le sacre de Napoléon. D.2159.jpg",
+  "joyeuse": "File:Épée du sacre des rois de France, dite Joyeuse - Musée du Louvre Objets d'art MS 84.jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "sacre",
+   "keys": [
+    [
+     0,
+     0.57,
+     0.6,
+     0.55
+    ],
+    [
+     1,
+     0.57,
+     0.58,
+     0.48
+    ]
+   ]
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "ingres",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.7
+    ],
+    [
+     1,
+     0.5,
+     0.22,
+     0.55
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "durer",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.7
+    ],
+    [
+     1,
+     0.52,
+     0.26,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "chauveau",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.85
+    ],
+    [
+     1,
+     0.62,
+     0.4,
+     0.6
+    ]
+   ]
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "statue",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.45,
+     0.95
+    ],
+    [
+     1,
+     0.45,
+     0.42,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "ingres",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.25,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.6,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "projet",
+   "keys": [
+    [
+     0,
+     0.25,
+     0.55,
+     0.8
+    ],
+    [
+     1,
+     0.45,
+     0.6,
+     0.7
+    ]
+   ]
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "sacre2",
+   "keys": [
+    [
+     0,
+     0.82,
+     0.5,
+     0.5
+    ],
+    [
+     1,
+     0.8,
+     0.47,
+     0.42
+    ]
+   ]
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "durer",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.2,
+     0.45
+    ],
+    [
+     1,
+     0.5,
+     0.2,
+     0.38
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "joyeuse",
+   "keys": [
+    [
+     0,
+     0.3,
+     0.4,
+     0.9
+    ],
+    [
+     1,
+     0.4,
+     0.7,
+     0.7
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L10",
+   "to": "fin",
+   "image": "sacre",
+   "keys": [
+    [
+     0,
+     0.6,
+     0.55,
+     0.55
+    ],
+    [
+     1,
+     0.6,
+     0.5,
+     0.7
+    ]
+   ]
+  }
+ ],
+ "stamps": [
+  {
+   "text": "COURONNÉ SEUL",
+   "at": "L7",
+   "until": "L8",
+   "size": 110,
+   "y": 1200
+  }
+ ],
+ "labels": [
+  {
+   "text": "ROME · NOËL 800",
+   "from": "L3+0.3",
+   "to": "L4-0.2"
+  },
+  {
+   "text": "ÉGINHARD · VIE DE CHARLEMAGNE",
+   "from": "L4+0.3",
+   "to": "L5-0.2"
+  },
+  {
+   "text": "NOTRE-DAME · 2 DÉC. 1804",
+   "from": "L6+0.3",
+   "to": "L7-0.2"
+  },
+  {
+   "text": "LE LOUVRE · ÉPÉE JOYEUSE",
+   "from": "L9+0.3",
+   "to": "L10-0.2"
+  }
+ ],
+ "flash": [
+  "L7"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L7",
+    "Am",
+    4.5
+   ],
+   [
+    "L7",
+    "fin",
+    "Dm",
+    3.8
+   ]
+  ],
+  "pulse": [
+   [
+    "L3",
+    "L7",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L5",
+    "L7"
+   ]
+  ],
+  "drone": [
+   [
+    "L7",
+    "L9"
+   ]
+  ],
+  "hits": [
+   [
+    "L7-0.03",
+    0.9
+   ]
+  ]
+ },
+ "anniversaire": "12-25",
+ "grade": "clair"
+}
