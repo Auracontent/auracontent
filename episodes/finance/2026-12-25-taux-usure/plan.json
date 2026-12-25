@@ -1,0 +1,248 @@
+{
+ "slug": "taux-usure",
+ "format": "vertical",
+ "theme": "blanc",
+ "sous_titres": true,
+ "suite_de": "2026-12-24-cout-vrai-credit",
+ "title": "Le plafond de taux que ta banque n'a pas le droit de dépasser",
+ "caption": "Le taux d'usure plafonne le TAEG de ton crédit : la Banque de France le recalcule chaque trimestre. Compare ton offre avec ce plafond. #finance #argent #credit #tauxdusure #lefricenclair",
+ "mood": "calme",
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/swwEXJm0frA",
+   "vues": 263000,
+   "reprend": "gros chiffre énorme sur la 1re image et promesse concrète tout de suite ; transcriptions refusées par YouTube : jugé sur titres et miniatures (recette reprise, ni sujet ni images)"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/SC1ctUZZLak",
+   "vues": 292000,
+   "reprend": "problème d'argent vécu par tous, adresse directe « tu », 41 s ; ici ~45 s, une image neuve toutes les 1 à 3 s, fin qui annonce la suite"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/iqOZdPLnskk",
+   "vues": 198000,
+   "reprend": "question de coût écrite en gros en haut de la 1re image (« combien ? »), sous-titres lisibles, 69 s : on garde la question chiffrée dès l'image 0"
+  }
+ ],
+ "sources": {
+  "bf": {
+   "name": "Banque de France, « Le taux de l'usure : qu'est-ce que c'est ? » : la loi le définit comme « le taux moyen pratiqué au cours du trimestre précédent, augmenté d'un tiers » ; fixé chaque trimestre ; un prêt est usuraire quand son TAEG dépasse le taux de l'usure",
+   "url": "https://www.banque-france.fr/statistiques/taux-dusure-2022t1"
+  },
+  "bf4": {
+   "name": "Banque de France, Taux d'usure 2026-Q4, crédits de trésorerie aux ménages : 23,60 % jusqu'à 3 000 € ; 8,56 % au-dessus de 6 000 €",
+   "url": "https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-dusure-2026-q4"
+  }
+ },
+ "voice": {
+  "engine": "gemini",
+  "name": "Achird",
+  "pause": 0.2,
+  "tempo": 1.03,
+  "style": "Casual, warm, frank French voice, like a big brother who just found out the bank has a legal ceiling on loan rates and is telling his friend, a bit amused and a bit indignant. Natural conversational rhythm, not a radio announcer: relaxed, brisk on the explanations, a tiny pause before the twist, then land the numbers clearly."
+ },
+ "lines": [
+  {
+   "text": "Ta banque n'a pas le droit de prêter trop cher.",
+   "pause": 0.5
+  },
+  {
+   "text": "Ce plafond s'appelle le taux d'usure."
+  },
+  {
+   "text": "Si le TAEG de ton crédit le dépasse, c'est de l'usure.",
+   "source": "bf"
+  },
+  {
+   "text": "Qui le fixe ? La Banque de France, chaque trimestre.",
+   "source": "bf"
+  },
+  {
+   "text": "Elle prend le taux moyen du trimestre d'avant.",
+   "source": "bf"
+  },
+  {
+   "text": "Et elle ajoute un tiers.",
+   "source": "bf"
+  },
+  {
+   "text": "Imagine un taux moyen de 6 %. Le plafond sera de 8 %.",
+   "say": "Imagine un taux moyen de six pour cent. Le plafond sera de huit pour cent.",
+   "exemple": true,
+   "calc": "6 x 4/3 = 8"
+  },
+  {
+   "text": "Pour 3 000 € ou moins, le plafond est de 23,60 %.",
+   "say": "Pour trois mille euros ou moins, le plafond est de vingt-trois virgule soixante pour cent.",
+   "source": "bf4",
+   "pause": 0.4
+  },
+  {
+   "text": "Au-dessus de 6 000 €, seulement 8,56 %.",
+   "say": "Au-dessus de six mille euros, seulement huit virgule cinquante-six pour cent.",
+   "source": "bf4"
+  },
+  {
+   "text": "Le plafond te protège. Mais il laisse de la marge.",
+   "pause": 0.5,
+   "direction": "Slower, the twist, a hint of irony."
+  },
+  {
+   "text": "Alors compare le TAEG de l'offre avec ce plafond."
+  },
+  {
+   "text": "L'astuce : tape « taux d'usure » sur le site de la Banque de France.",
+   "source": "bf"
+  },
+  {
+   "text": "La suite : pourquoi le crédit renouvelable coûte si cher.",
+   "pause": 0.3
+  }
+ ],
+ "scenes": [
+  {
+   "type": "objets",
+   "from": 0,
+   "items": [
+    {"objet": "billets", "at": 0, "pos": [620, 300], "taille": 380, "prix": true, "yeux": "choc"}
+   ],
+   "persos": [
+    {"perso": "banquier", "at": "w:droit@L0", "pos": [880, 560], "expr": "malin", "arms": "hanches", "flip": true, "bulle": "même pas peur", "bulle_at": "w:trop@L0"}
+   ],
+   "bonhomme": {"expr": "choc", "arms": "tete", "taille": 0.62, "reactions": [{"at": "w:cher@L0", "expr": "stresse", "hop": true}]}
+  },
+  {
+   "type": "objets",
+   "from": "L1",
+   "items": [
+    {"objet": "tableau", "at": "L1", "pos": [660, 280], "taille": 560, "texte": "taux d'usure = plafond", "texte_at": "w:usure@L1"}
+   ],
+   "bonhomme": {"expr": "pense", "arms": "montre", "taille": 0.6, "reactions": [{"at": "w:plafond@L1", "expr": "malin", "hop": true}]}
+  },
+  {
+   "type": "objets",
+   "from": "L2",
+   "items": [
+    {"objet": "factures", "at": "L2", "pos": [600, 300], "taille": 330, "label": "TAEG", "yeux": "neutre", "reactions": [{"at": "w:dépasse@L2", "yeux": "mechant"}]}
+   ],
+   "fleches": {"at": "w:dépasse@L2", "n": 4, "pos": [900, 480], "hauteur": 300},
+   "persos": [
+    {"perso": "etat", "at": "w:usure@L2", "pos": [170, 560], "taille": 0.5, "expr": "colere", "arms": "montre", "bulle": "interdit !", "bulle_at": "w:usure@L2"}
+   ],
+   "bonhomme": {"cache": true}
+  },
+  {
+   "type": "objets",
+   "from": "L3",
+   "citation": {
+    "texte": "Chacune des révisions de ces taux fait l'objet d'une publication au Journal officiel.",
+    "surligne": "Journal officiel",
+    "source": "Banque de France",
+    "at": "L3",
+    "surligne_at": "w:trimestre@L3",
+    "y": 20
+   },
+   "items": [
+    {"objet": "bureau", "at": "L3", "pos": [175, 470], "taille": 270, "devant": true}
+   ],
+   "persos": [
+    {"perso": "etat", "at": "w:Banque@L3", "pos": [820, 560], "taille": 0.5, "expr": "content", "arms": "pouce"}
+   ],
+   "bonhomme": {"expr": "pense", "arms": "bas", "taille": 0.5, "reactions": [{"at": "w:fixe@L3", "expr": "choc"}]}
+  },
+  {
+   "type": "objets",
+   "from": "L4",
+   "items": [
+    {"objet": "calendrier", "at": "L4", "pos": [440, 300], "taille": 270, "label": "trimestre d'avant", "yeux": "neutre"},
+    {"objet": "factures", "at": "w:moyen@L4", "pos": [790, 310], "taille": 260, "label": "taux moyen", "yeux": "content"}
+   ],
+   "bonhomme": {"expr": "malin", "arms": "montre", "taille": 0.5, "reactions": [{"at": "w:moyen@L4", "expr": "content", "hop": true}]}
+  },
+  {
+   "type": "objets",
+   "from": "L5",
+   "chiffre": "+ 1/3",
+   "chiffre_at": "w:tiers@L5",
+   "chiffre_pos": [560, 70],
+   "items": [
+    {"objet": "billets", "at": "L5", "pos": [620, 330], "taille": 320, "yeux": "choc"}
+   ],
+   "fleches": {"at": "w:tiers@L5", "n": 3, "pos": [900, 480], "hauteur": 250},
+   "bonhomme": {"expr": "choc", "arms": "tete", "taille": 0.55, "reactions": [{"at": "w:ajoute@L5", "expr": "stresse", "hop": true}]}
+  },
+  {
+   "type": "objets",
+   "from": "L6",
+   "chiffre": "8 %",
+   "chiffre_at": "w:8@L6",
+   "chiffre_pos": [560, 70],
+   "items": [
+    {"objet": "factures", "at": "L6", "pos": [450, 330], "taille": 260, "label": "moyen 6 %", "yeux": "neutre"},
+    {"objet": "tableau", "at": "w:plafond@L6", "pos": [800, 320], "taille": 330, "texte": "plafond 8 %", "texte_at": "w:8@L6"}
+   ],
+   "bonhomme": {"expr": "pense", "arms": "montre", "taille": 0.5, "reactions": [{"at": "w:8@L6", "expr": "malin", "hop": true}]}
+  },
+  {
+   "type": "objets",
+   "from": "L7",
+   "chiffre": "23,60 %",
+   "chiffre_at": "w:23@L7",
+   "chiffre_pos": [560, 70],
+   "items": [
+    {"objet": "billets", "at": "L7", "pos": [520, 340], "taille": 260, "label": "3 000 € ou moins", "yeux": "choc"}
+   ],
+   "fleches": {"at": "w:plafond@L7", "n": 4, "pos": [880, 480], "hauteur": 300},
+   "persos": [
+    {"perso": "banquier", "at": "w:plafond@L7", "pos": [880, 560], "expr": "malin", "arms": "montre", "flip": true, "bulle": "c'est légal !", "bulle_at": "w:23@L7"}
+   ],
+   "bonhomme": {"expr": "choc", "arms": "tete", "taille": 0.5, "reactions": [{"at": "w:23@L7", "expr": "stresse", "hop": true}]}
+  },
+  {
+   "type": "objets",
+   "from": "L8",
+   "chiffre": "8,56 %",
+   "chiffre_at": "w:seulement@L8",
+   "chiffre_pos": [560, 70],
+   "items": [
+    {"objet": "maison", "at": "L8", "pos": [560, 340], "taille": 300, "label": "+ de 6 000 €", "yeux": "content"}
+   ],
+   "bonhomme": {"expr": "content", "arms": "montre", "taille": 0.5, "reactions": [{"at": "w:seulement@L8", "expr": "pense", "hop": true}]}
+  },
+  {
+   "type": "objets",
+   "from": "L9",
+   "items": [
+    {"objet": "tirelire", "at": "L9", "pos": [440, 310], "taille": 270, "label": "plafond", "yeux": "content"},
+    {"objet": "monstre", "at": "w:marge@L9", "pos": [790, 330], "taille": 300}
+   ],
+   "bonhomme": {"expr": "colere", "arms": "montre", "taille": 0.5, "reactions": [{"at": "w:marge@L9", "expr": "choc", "arms": "tete", "hop": true}]}
+  },
+  {
+   "type": "objets",
+   "from": "L10",
+   "items": [
+    {"objet": "factures", "at": "L10", "pos": [450, 300], "taille": 260, "label": "TAEG offre", "yeux": "neutre"},
+    {"objet": "tableau", "at": "w:plafond@L10", "pos": [800, 310], "taille": 300, "texte": "vs plafond", "texte_at": "w:plafond@L10"}
+   ],
+   "persos": [
+    {"perso": "etudiant", "at": "L10", "pos": [170, 560], "expr": "pense", "arms": "menton", "bulle": "je compare !", "bulle_at": "w:compare@L10"}
+   ],
+   "bonhomme": {"cache": true}
+  },
+  {
+   "type": "objets",
+   "from": "L11",
+   "items": [
+    {"objet": "ordi", "at": "L11", "pos": [640, 320], "taille": 340, "label": "taux d'usure", "yeux": "content"}
+   ],
+   "bonhomme": {"expr": "fier", "arms": "piece", "taille": 0.55, "reactions": [{"at": "w:Banque@L11", "expr": "malin", "hop": true}]}
+  },
+  {
+   "type": "fin",
+   "from": "L12",
+   "kicker": "la suite :",
+   "next": "pourquoi le crédit renouvelable coûte si cher"
+  }
+ ]
+}

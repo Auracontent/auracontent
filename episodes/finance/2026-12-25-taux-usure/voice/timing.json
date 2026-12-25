@@ -1,0 +1,71 @@
+{
+ "duration": 36.743,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 2.158,
+   "text": "Ta banque n'a pas le droit de prêter trop cher."
+  },
+  {
+   "t0": 2.658,
+   "t1": 4.533,
+   "text": "Ce plafond s'appelle le taux d'usure."
+  },
+  {
+   "t0": 4.733,
+   "t1": 7.535,
+   "text": "Si le TAEG de ton crédit le dépasse, c'est de l'usure."
+  },
+  {
+   "t0": 7.735,
+   "t1": 10.242,
+   "text": "Qui le fixe ? La Banque de France, chaque trimestre."
+  },
+  {
+   "t0": 10.442,
+   "t1": 12.279,
+   "text": "Elle prend le taux moyen du trimestre d'avant."
+  },
+  {
+   "t0": 12.479,
+   "t1": 13.422,
+   "text": "Et elle ajoute un tiers."
+  },
+  {
+   "t0": 13.622,
+   "t1": 16.868,
+   "text": "Imagine un taux moyen de 6 %. Le plafond sera de 8 %."
+  },
+  {
+   "t0": 17.068,
+   "t1": 20.697,
+   "text": "Pour 3 000 € ou moins, le plafond est de 23,60 %."
+  },
+  {
+   "t0": 21.097,
+   "t1": 24.34,
+   "text": "Au-dessus de 6 000 €, seulement 8,56 %."
+  },
+  {
+   "t0": 24.54,
+   "t1": 27.055,
+   "text": "Le plafond te protège. Mais il laisse de la marge."
+  },
+  {
+   "t0": 27.555,
+   "t1": 30.282,
+   "text": "Alors compare le TAEG de l'offre avec ce plafond."
+  },
+  {
+   "t0": 30.482,
+   "t1": 33.691,
+   "text": "L'astuce : tape « taux d'usure » sur le site de la Banque de France."
+  },
+  {
+   "t0": 33.891,
+   "t1": 36.743,
+   "text": "La suite : pourquoi le crédit renouvelable coûte si cher."
+  }
+ ],
+ "source": "gemini"
+}
