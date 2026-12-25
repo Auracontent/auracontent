@@ -101,5 +101,25 @@
   "utilise_par": [
    "2026-12-24-mandela-rivonia-1964"
   ]
+ },
+ {
+  "source": "File:Thomas Sankara voice.ogg",
+  "qui": "THOMAS SANKARA",
+  "titre": "PRÉSIDENT DE LA HAUTE-VOLTA",
+  "quand": "1984",
+  "ou": "OUAGADOUGOU",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Thomas_Sankara_voice.ogg",
+  "qualite": "personnalité",
+  "passages": [
+   {
+    "start": 37.35,
+    "end": 43.75,
+    "text": "Seul un tel choix pouvait lui permettre d'être réellement maître de son destin."
+   }
+  ],
+  "utilise_par": [
+   "2026-12-25-sankara-burkina-faso-1984"
+  ]
  }
 ]

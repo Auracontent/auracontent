@@ -1,0 +1,563 @@
+{
+ "miniature": [
+  "IL RENOMME SON PAYS",
+  "LA VRAIE VOIX DE SANKARA"
+ ],
+ "miniature_date": "1984 • OUAGADOUGOU",
+ "miniature_image": "harlem",
+ "miniature_visage": [
+  0.4,
+  0.3,
+  0.45
+ ],
+ "slug": "sankara-burkina-faso-1984",
+ "format": "short",
+ "frontieres_format": "short",
+ "structure": "lettre",
+ "collection": "Souverains",
+ "anniversaire": "08-04",
+ "title": "Thomas Sankara rebaptise son pays Burkina Faso : sa vraie voix, 1984",
+ "images": {
+  "photo": "File:Thomas Sankara photo.png",
+  "harlem": "File:Thomas Sankara in Harlem (1984).png",
+  "militant": "File:Thomas Sankara in the Militant, 1987.jpg",
+  "timbre": "File:Haute Volta Timbre 2 f.jpg",
+  "theatre": "File:COLLECTIE TROPENMUSEUM Het grote theater in Ouagadougou met twee standbeelden van olifanten aan weerszijden TMnr 20010437.jpg",
+  "cathedrale": "File:COLLECTIE TROPENMUSEUM De kathedraal te Ouagadougou TMnr 20010647.jpg",
+  "pionniers": "File:Pionniers de la révolution.jpg",
+  "renault": "File:1979 Renault 5 3-Door Hatchback.jpg",
+  "salle": "File:Salle du conseil de l’entente du Mémorial Thomas Sankara.jpg",
+  "compaore": "File:Blaise Compaoré 2010 monochrome.jpg"
+ },
+ "paroles": {
+  "sankara84": {
+   "file": "File:Thomas Sankara voice.ogg",
+   "qui": "THOMAS SANKARA",
+   "titre": "PRÉSIDENT DE LA HAUTE-VOLTA",
+   "quand": "1984",
+   "ou": "OUAGADOUGOU"
+  }
+ },
+ "lines": [
+  {
+   "text": "Un capitaine efface le nom de son pays et en choisit un autre.",
+   "pause": 0.6,
+   "direction": "Dry, low, a little incredulous."
+  },
+  {
+   "text": "Pourquoi un chef d'État change-t-il le nom de tout un peuple ?",
+   "pause": 0.5
+  },
+  {
+   "text": "Thomas Sankara prend le pouvoir à 33 ans, le 4 août 1983.",
+   "pause": 0.4,
+   "say": "Thomas Sankara prend le pouvoir à trente-trois ans, le quatre août mille neuf cent quatre-vingt-trois."
+  },
+  {
+   "text": "Son pays s'appelle encore Haute-Volta, un nom donné par l'administration coloniale française.",
+   "pause": 0.5
+  },
+  {
+   "text": "En 1984, il explique à la Voix de l'Amérique ce que son peuple a choisi.",
+   "pause": 0.5,
+   "say": "En mille neuf cent quatre-vingt-quatre, il explique à la Voix de l'Amérique ce que son peuple a choisi."
+  },
+  {
+   "parole": "sankara84",
+   "start": 37.35,
+   "end": 43.75,
+   "text": "Seul un tel choix pouvait lui permettre d'être réellement maître de son destin.",
+   "pause": 0.6
+  },
+  {
+   "text": "Le 4 août 1984, un an après, il rebaptise le pays : Burkina Faso.",
+   "pause": 0.7,
+   "say": "Le quatre août mille neuf cent quatre-vingt-quatre, un an après, il rebaptise le pays : Burkina Faso.",
+   "direction": "Slower, held, then the name said clearly."
+  },
+  {
+   "text": "Deux langues, le mooré et le dioula, pour dire : le pays des hommes intègres.",
+   "pause": 0.5
+  },
+  {
+   "text": "Il lui donne un nouveau drapeau et un nouvel hymne.",
+   "pause": 0.4
+  },
+  {
+   "text": "Ses ministres roulent en Renault 5, la voiture la moins chère du pays.",
+   "pause": 0.6,
+   "say": "Ses ministres roulent en Renault cinq, la voiture la moins chère du pays."
+  },
+  {
+   "text": "Le 15 octobre 1987, Sankara est tué à Ouagadougou, avec douze autres personnes.",
+   "pause": 0.9,
+   "say": "Le quinze octobre mille neuf cent quatre-vingt-sept, Sankara est tué à Ouagadougou, avec douze autres personnes.",
+   "direction": "Slow and low, flat, no emphasis."
+  },
+  {
+   "text": "Il avait 37 ans.",
+   "pause": 0.7,
+   "say": "Il avait trente-sept ans."
+  },
+  {
+   "text": "Blaise Compaoré, son ancien compagnon, prend le pouvoir et le garde 27 ans.",
+   "pause": 0.5,
+   "say": "Blaise Compaoré, son ancien compagnon, prend le pouvoir et le garde vingt-sept ans."
+  },
+  {
+   "text": "En 2022, il est condamné par contumace à la prison à vie pour cet assassinat.",
+   "pause": 0.6,
+   "say": "En deux mille vingt-deux, il est condamné par contumace à la prison à vie pour cet assassinat."
+  },
+  {
+   "text": "Le capitaine est mort, mais le nom qu'il a choisi est toujours celui du pays.",
+   "pause": 0.4,
+   "direction": "Quiet, final."
+  }
+ ],
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "photo",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.47,
+     0.62
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.58
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "harlem",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "theatre",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "timbre",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L4",
+   "to": "L6",
+   "image": "harlem",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L6",
+   "to": "L8",
+   "image": "pionniers",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "salle",
+   "keys": [
+    [
+     0,
+     0.36,
+     0.3,
+     0.6
+    ],
+    [
+     1,
+     0.36,
+     0.27,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "renault",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L10",
+   "to": "L11",
+   "image": "cathedrale",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L11",
+   "to": "L12",
+   "image": "militant",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L12",
+   "to": "L14",
+   "image": "compaore",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.4,
+     0.9
+    ],
+    [
+     1,
+     0.47,
+     0.45,
+     0.75
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L14",
+   "to": "fin",
+   "image": "photo",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.58
+    ],
+    [
+     1,
+     0.5,
+     0.47,
+     0.62
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  }
+ ],
+ "stamps": [
+  {
+   "text": "13 MORTS",
+   "at": "L10@0.5",
+   "until": "L11",
+   "size": 100,
+   "y": 900
+  }
+ ],
+ "labels": [
+  {
+   "text": "MAISON DU PEUPLE · OUAGADOUGOU",
+   "from": "L2+0.2",
+   "to": "L3-0.1"
+  },
+  {
+   "text": "TIMBRE DE LA RÉPUBLIQUE DE HAUTE-VOLTA",
+   "from": "L3+0.2",
+   "to": "L4-0.1"
+  },
+  {
+   "text": "PIONNIERS DE LA RÉVOLUTION",
+   "from": "L6+0.2",
+   "to": "L8-0.1"
+  },
+  {
+   "text": "MÉMORIAL THOMAS SANKARA",
+   "from": "L8+0.2",
+   "to": "L9-0.1"
+  },
+  {
+   "text": "RENAULT 5 · MODÈLE DE 1979",
+   "from": "L9+0.2",
+   "to": "L10-0.1"
+  },
+  {
+   "text": "LA CATHÉDRALE DE OUAGADOUGOU",
+   "from": "L10+0.2",
+   "to": "L11-0.1"
+  },
+  {
+   "text": "BLAISE COMPAORÉ · 2010",
+   "from": "L12+0.2",
+   "to": "L14-0.1"
+  }
+ ],
+ "flash": [
+  "L10"
+ ],
+ "music": {
+  "region": "sahel",
+  "sections": [
+   [
+    0,
+    "L2",
+    "mineur",
+    4.2,
+    1
+   ],
+   [
+    "L2",
+    "L4",
+    "mineur",
+    3.8,
+    2
+   ],
+   [
+    "L6",
+    "L10",
+    "majeur",
+    3.8,
+    2
+   ],
+   [
+    "L10",
+    "L13",
+    "mineur",
+    3.8,
+    3
+   ],
+   [
+    "L13",
+    "fin",
+    "sauta",
+    4.2,
+    1
+   ]
+  ],
+  "drone": [
+   [
+    "L11",
+    "L12"
+   ]
+  ],
+  "hits": [
+   [
+    "L10-0.03",
+    0.9
+   ]
+  ]
+ },
+ "hook_date": "1984 · OUAGADOUGOU",
+ "hook": [
+  "UN CAPITAINE EFFACE",
+  "LE NOM DE SON PAYS"
+ ],
+ "header": "SANKARA · BURKINA FASO 1984",
+ "end_title": "LE PAYS DES HOMMES INTÈGRES",
+ "grade": "sombre",
+ "sous_titres": "bandeaux",
+ "keywords": [
+  "Sankara",
+  "Haute-Volta",
+  "Burkina Faso",
+  "1983",
+  "1984",
+  "1987",
+  "hommes intègres",
+  "Renault 5",
+  "Compaoré",
+  "37 ans",
+  "27 ans",
+  "2022"
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, sober and quiet, a historian telling a story to a friend. Dry and a little incredulous on the first line, steady and factual through the reforms, flat and low on the killing, quiet and final on the last line.",
+  "pause": 0.4
+ },
+ "caption": "1984, Ouagadougou : un capitaine rebaptise son pays Burkina Faso, « le pays des hommes intègres ». Sa vraie voix, enregistrée par la Voix de l'Amérique, est dans les archives. Tu connaissais cette histoire ? #histoire #burkinafaso",
+ "choix_short": {
+  "candidates": [
+   "Nkrumah : la statue décapitée de 1966 (sujet de l'épisode long de la semaine) : sa voix n'est pas libre et un Short Nkrumah existe déjà (1957)",
+   "Yaa Asantewaa 1900 : le Tabouret d'or, forte scène mais aucune voix ni photo d'archive libre nette en Short",
+   "Thomas Sankara 1984 : un capitaine rebaptise son pays, avec sa vraie voix libre (interview VOA, domaine public)"
+  ],
+  "pris": "Thomas Sankara 1984 : la Haute-Volta devient le Burkina Faso",
+  "pourquoi": "Le jour « voix » (paroles conseil) : seule scène avec une vraie voix libre trouvée, en français, d'une personnalité reconnue ; choc concret (un pays change de nom, un chef d'État de 33 ans tué à 37 ans) ; région nouvelle (Sahel) après Égypte, Afrique du Sud et Angola ; proche de ce qui marche chez nous (vraie voix, date + lieu en accroche, Sélassié 1936)."
+ },
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/MhYICa50fEo",
+   "vues": 4100000,
+   "reprend": "21 s seulement, un seul visage qui remplit le cadre dès la 1re image : ici le visage de Sankara en plan serré, qui bouge dès la 1re seconde. Transcription indisponible : jugé sur titre et miniature."
+  },
+  {
+   "url": "https://www.youtube.com/shorts/BHOorJ6h0BA",
+   "vues": 809000,
+   "reprend": "titre en question sur un fait que tout le monde peut vérifier, question ouverte dès la 2e phrase (« Pourquoi un chef d'État change-t-il le nom de tout un peuple ? »), réponse à la fin ; ~80 s. Transcription indisponible."
+  },
+  {
+   "url": "https://www.youtube.com/shorts/KryMz9n19Eg",
+   "vues": 576000,
+   "reprend": "un chef d'État africain nommé et reconnu en 2 s (Mobutu, ici Sankara), chiffres d'âge et de durée de règne dits sec (33 ans, 37 ans, 27 ans). Transcription indisponible."
+  }
+ ],
+ "rarete": {
+  "recherche": "Sankara Burkina Faso 1984 nom Haute-Volta voix interview",
+  "verdict": "traité",
+  "videos": [],
+  "angle": "Pas le portrait habituel de Sankara : une seule scène, le changement de nom du 4 août 1984, avec sa vraie voix conservée par la Voix de l'Amérique (domaine public) et l'issue en 2022."
+ },
+ "note_voix_archives": "Fichier écouté le 25/12/2026 : « Thomas Sankara voice.ogg » (73,8 s, Commons, domaine public PD-VOA ; entretien d'Idrissa Dia pour la Voix de l'Amérique, palais présidentiel de Ouagadougou, 1984 selon la page VOA Afrique 3010787). Écoute Gemini indisponible ce jour (503, modèles saturés) ; Whisper small : discours en français sur « la révolution démocratique et populaire qui vit en Volta depuis le 4 août » ; extrait retenu 37,35 à 43,75 s, repris seul puis réécouté (« Seul un tel choix pouvait lui permettre d'être réellement maître de son destin. »), bornes sur les silences du signal. Autres fichiers vus et écartés : « Anwar Sadat voice.ogg » (remarques de 1981 à la Maison-Blanche, Égypte déjà traitée cette semaine), Sélassié 1955 (Éthiopie déjà traitée, écoute bloquée par un 429).",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Thomas_Sankara (né le 21 décembre 1949 : 33 ans le 4 août 1983, 37 ans le 15 octobre 1987 ; tué au Conseil de l'entente avec douze autres personnes ; Compaoré condamné par contumace à la perpétuité en avril 2022)",
+  "https://en.wikipedia.org/wiki/Thomas_Sankara (4 août 1984 : renommage en Burkina Faso, « pays des hommes intègres » en mooré et dioula ; nouveau drapeau et hymne Ditanyè ; voitures de fonction Mercedes vendues, Renault 5 « cheapest car sold in Burkina Faso » voiture de service des ministres ; Compaoré au pouvoir jusqu'en 2014 = 27 ans)",
+  "https://www.voaafrique.com/a/3010787.html (entretien avec Thomas Sankara par Idrissa Seydou Dia, palais présidentiel, 1984)",
+  "https://commons.wikimedia.org/wiki/File:Thomas_Sankara_voice.ogg (PD-VOA)",
+  "https://fr.wikipedia.org/wiki/Burkina_Faso (la colonie de Haute-Volta, créée par la France en 1919)",
+  "Calcul : Compaoré au pouvoir du 15 octobre 1987 au 31 octobre 2014 : 27 ans"
+ ]
+}

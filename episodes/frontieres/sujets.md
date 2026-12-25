@@ -249,6 +249,7 @@ Rois, reines, guerriers, explorateurs, commerçants, savants, diplomates et pers
   ↳ recoupe le panafricanisme
 - [x] Patrice Lumumba : le premier ministre congolais dont le destin bouleversa l'Afrique — la dent rendue à sa famille en 2022 → 2026-12-23-lumumba-discours-30-juin
 - [ ] Thomas Sankara : quatre années pour transformer le Burkina Faso — ses discours filmés
+  - short : 2026-12-25-sankara-burkina-faso-1984
   ↳ recoupe l'assassinat de Sankara : ici le projet, là-bas l'enquête
 - [ ] Amílcar Cabral : le penseur et dirigeant de la libération de la Guinée-Bissau
 - [ ] Nelson Mandela : les coulisses d'une lutte contre l'apartheid
