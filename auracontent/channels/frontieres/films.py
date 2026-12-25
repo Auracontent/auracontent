@@ -283,6 +283,8 @@ class Reader:
         self.cap = cv2.VideoCapture(str(path))
         self.n = int(self.cap.get(cv2.CAP_PROP_FRAME_COUNT)) or probe_frames(path)
         self.pos, self.last = 0, None
+        w, h = self.cap.get(cv2.CAP_PROP_FRAME_WIDTH), self.cap.get(cv2.CAP_PROP_FRAME_HEIGHT)
+        self.ratio = w / h if w and h else 4 / 3
 
     def frame(self, idx: int):
         cv2 = self.cv2

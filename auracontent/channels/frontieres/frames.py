@@ -28,6 +28,7 @@ Ambiances (fx.atmo, plans image, reconstitution et film) : "fumee" (fumée qui m
 lueur de feu qui vacille), "poussiere" (poussière dans la lumière), "lueur" (lumière chaude qui vacille) ;
 fx.atmo_force 0,3 à 1,5 (1 par défaut). Sur une archive, fumée et braises seulement si le document montre déjà un
 feu ou une fumée (fx.atmo_source le dit, lint.py) : on n'ajoute pas un incendie à une photo.
+  noir   court passage au noir (style documentaire des épisodes longs, documentaire.py)
 Look (22/12/2026) : `"grade": "sombre"` (noir et blanc contrasté, grain marqué, bords sombres : archives graves) ;
 `"sous_titres": "bandeaux"` (la phrase du narrateur en bandeaux noirs sur blanc, au lieu des mots qui défilent).
 Paroles d'archives (paroles.py) : pendant une phrase `parole`, le nom et le titre de la personne en bas, une onde
@@ -124,11 +125,14 @@ def keyed(keys, u):
 
 
 class Renderer:
+    doc = False                                   # style documentaire (documentaire.py), fixé par le plan
+
     def __init__(self, episode: Path, tl: Timeline):
         self.ep, self.tl, self.plan = episode, tl, tl.plan
         self.fmt = self.plan.get("format", "short")
         configure(self.fmt)
         self.size = (W, H)                        # (largeur, hauteur) du format : c'est elle qu'on donne à ffmpeg
+        self.doc = self.plan.get("style") == "documentaire"     # documentaire.py : archives seules, rien d'autre
         self.captions = bool(self.plan.get("captions", L["CAPTIONS"]))
         # couleurs et police des titres : celles de la chaîne (section `marque` de config/channels/frontieres.yaml,
         # reprise dans plan["brand"]) ; par défaut rouge, blanc, Archivo étroite, mots clés sur bandeau rouge
@@ -184,7 +188,9 @@ class Renderer:
         gt, gb = L["GRAD_TOP"], L["GRAD_BOTTOM"]
         g = np.ones((H, 1, 1), np.float32); g[:gt, 0, 0] = np.linspace(top, 1, gt); g[H - gb:, 0, 0] = np.linspace(1, bottom, gb)
         self.grad = g
-        self.grain = [cv2.GaussianBlur(self.rng.normal(0, 13 if self.plan.get("grade") == "sombre" else 8, (H, W)).astype(np.float32), (0, 0), 0.8)[..., None] for _ in range(6)]
+        if self.doc:                              # l'archive telle quelle : ni bords sombres ni dégradés
+            self.vig, self.grad = np.float32(1), np.float32(1)
+        self.grain = [cv2.GaussianBlur(self.rng.normal(0, 13 if self.plan.get("grade") == "sombre" else 5 if self.doc else 8, (H, W)).astype(np.float32), (0, 0), 0.8)[..., None] for _ in range(6)]
         fog = cv2.GaussianBlur(self.rng.normal(0, 1, (900, 2400)).astype(np.float32), (0, 0), 40)
         self.fog_tex = (fog - fog.min()) / (fog.max() - fog.min())
 
@@ -203,6 +209,12 @@ class Renderer:
         soft = {"map", "journal", "card", "film", "split"}
         for prev, s in zip(self.shots, self.shots[1:]):
             want = s.get("transition")
+            if self.doc and want not in self.KINDS:
+                from . import documentaire as D
+                a, b = prev.get("type", "image"), s.get("type", "image")
+                out.append(("noir", D.NOIR) if any(abs(s["t0"] - r) < 0.6 for r in reperes) and "noir" not in (a, b)
+                           else ("cut", 0.0) if a == b == "film" and prev.get("film") == s.get("film")
+                           else ("fondu", D.FONDU)); continue
             if want in self.KINDS:
                 d = float(s.get("transition_s", self.KINDS[want] if self.fmt == "long" else min(0.22, self.KINDS[want])))
                 out.append((want, d)); continue
@@ -273,9 +285,14 @@ class Renderer:
             self.images[key] = self.grade(cv2.imread(str(self.ep / "img" / f"{key}.jpg"), cv2.IMREAD_COLOR)[..., ::-1])
         return self.images[key]
 
-    def grade(self, rgb: np.ndarray) -> np.ndarray:
+    def grade(self, rgb: np.ndarray, stretch: bool = True) -> np.ndarray:
         """Étalonnage de la chaîne, le même pour les images et les films (un film ne doit pas « sauter » à l'œil)."""
         a = rgb.astype(np.float32)
+        if self.doc:             # noir et blanc homogène : chaque document étalé sur la même plage de gris
+            y = cv2.cvtColor(np.ascontiguousarray(rgb), cv2.COLOR_RGB2GRAY).astype(np.float32)
+            lo, hi = np.percentile(y[::4, ::4], (1, 99.3)) if stretch else (0, 255)
+            y = 10 + np.clip((y - lo) / max(40.0, hi - lo), 0, 1) ** 1.06 * 222
+            return np.repeat(y[..., None], 3, axis=2).astype(np.uint8)
         g = a.mean(axis=2, keepdims=True)
         grade = self.plan.get("grade", "clair")
         if grade == "sepia":     # ancien rendu : sépia marqué, sombre
@@ -301,7 +318,10 @@ class Renderer:
         if rd is None:
             rd = self.readers[seg.name] = films.Reader(seg)
         idx = int(round(((t - s["t0"]) * float(s.get("speed", 1.0)) + float(s.get("decale", 0))) * films.FPS))
-        src = self.grade(rd.frame(idx))
+        src = self.grade(rd.frame(idx), stretch=False)       # niveaux fixes : pas de scintillement d'une image à l'autre
+        if self.doc:                              # le film entier dans son format, sur noir, sans ses bords abîmés
+            ih, iw = src.shape[:2]; my, mx = int(ih * 0.012), int(iw * 0.02)
+            return self.fenetre(src[my:ih - my, mx:iw - mx], *(s.get("keys") and keyed(s["keys"], u) or (.5, .5, 1.0)))
         cx, cy, h = keyed(s.get("keys") or [[0, .5, .5, 1.0], [1, .5, .5, .94]], u)
         if s.get("cadre") == "entier":
             ih, iw = src.shape[:2]; sc = min(W / iw, H / ih) * (1 / max(h, 0.5))
@@ -318,6 +338,26 @@ class Renderer:
             fr *= 1 - float(fx["dark"])
         return fr
 
+    def largeur(self, ratio: float) -> int:
+        """Largeur de la fenêtre d'un document montré dans son format (style documentaire), pleine à partir de ~16:9."""
+        return W if ratio > 1.7 else int(H * ratio) // 2 * 2
+
+    def fenetre(self, src: np.ndarray, cx: float, cy: float, h: float) -> np.ndarray:
+        ww = self.largeur(src.shape[1] / src.shape[0]); x0 = (W - ww) // 2
+        fr = np.zeros((H, W, 3), np.float32)
+        fr[:, x0:x0 + ww] = self.crop(None, cx, cy, h, ww, H, src=src)
+        return fr
+
+    def doc_x(self, s: dict) -> int:
+        """Bord gauche des légendes : dans l'image quand elle ne remplit pas l'écran, jamais à cheval sur son bord."""
+        ratio = 1.78
+        if s.get("type") == "film":
+            ratio = self.readers[self.film_path(s).name].ratio if self.film_path(s).name in self.readers else 4 / 3
+        elif s.get("cadre") == "entier" and s.get("image"):
+            a = self.img(s["image"]); ratio = a.shape[1] / a.shape[0]
+        ww = self.largeur(ratio)
+        return 90 if ww == W or ww < 1000 else (W - ww) // 2 + 44
+
     def crop(self, key, cx, cy, h, ow=None, oh=None, src: np.ndarray | None = None) -> np.ndarray:
         ow, oh = ow or W, oh or H               # taille du format choisi (pas celle connue au chargement du module)
         a = self.img(key) if src is None else src; ih, iw = a.shape[:2]
@@ -325,7 +365,7 @@ class Renderer:
         if cw > iw:
             cw = iw; ch = cw * oh / ow
         x0 = min(max(cx * iw - cw / 2, 0), iw - cw); y0 = min(max(cy * ih - ch / 2, 0), ih - ch); s = ow / cw
-        return cv2.warpAffine(a, np.float32([[s, 0, -x0 * s], [0, s, -y0 * s]]), (ow, oh), flags=cv2.INTER_LINEAR,
+        return cv2.warpAffine(a, np.float32([[s, 0, -x0 * s], [0, s, -y0 * s]]), (ow, oh), flags=cv2.INTER_CUBIC if self.doc else cv2.INTER_LINEAR,
                               borderMode=cv2.BORDER_REFLECT)
 
     def depth_of(self, key: str) -> np.ndarray | None:
@@ -339,6 +379,8 @@ class Renderer:
     def depth_strength(self, s: dict) -> float:
         """Relief du plan : `fx.depth` (0 à 1,5) ; par défaut 1 pour le premier plan (il doit bouger dès l'image 0)."""
         fx = s.get("fx", {})
+        if self.doc:
+            return 0.0                          # pas d'effet de relief : l'archive reste une photographie
         if s.get("type") == "journal":
             return 0.0                          # une page imprimée reste plate (le relief déformerait le texte)
         if "depth" in fx:
@@ -368,12 +410,24 @@ class Renderer:
         return np.asarray(out)
 
     def _label(self, text, size=42):
+        if self.doc:
+            return self._legende(text)
         f = font(MONT, size, "ExtraBold"); bw = f.getbbox(text)[2]
         im = Image.new("RGBA", (bw + 56, int(size * 1.9)), (14, 12, 10, 225))
         ImageDraw.Draw(im).text((28, int(size * 0.35)), text, font=f, fill=(245, 238, 222, 255))
         if im.width > L["MAXW"]:
             im = im.resize((L["MAXW"], int(im.height * L["MAXW"] / im.width)))
         return np.asarray(im)
+
+    def _legende(self, text: str, size: int = 30, var: tuple = (400, 100)) -> np.ndarray:
+        """Style documentaire : texte fin, sans cadre, avec une ombre douce pour rester lisible sur une image claire."""
+        f = font(ARCHIVO, size, var); p = 24
+        im = Image.new("RGBA", (int(f.getlength(text)) + 2 * p, int(size * 1.4) + 2 * p), (0, 0, 0, 0))
+        ImageDraw.Draw(im).text((p, p), text, font=f, fill=(228, 228, 228, 255))
+        sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        sh.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(7)).point(lambda v: min(200, int(v * 1.9))))
+        sh.alpha_composite(im)
+        return np.asarray(sh)
 
     def _hook(self, lines, date: str = ""):
         """Carton d'accroche des 3,6 premières secondes ; `hook_date` (« 1892 », « 1891 · KATANGA ») au-dessus, en très
@@ -593,6 +647,8 @@ class Renderer:
 
     def _who(self, qui: str, titre: str) -> np.ndarray:
         """Nom (carré rouge, blanc sur noir) et titre (gris sur noir) : qui parle, sans le son."""
+        if self.doc:                              # ligne fine : « Thomas Sankara, président de la Haute-Volta »
+            return self._legende(", ".join(x for x in (qui, titre) if x))
         fq = font(MONT, 54 if self.fmt == "short" else 40, "ExtraBold"); ft = font(MONT, 42 if self.fmt == "short" else 30, "SemiBold")
         wq = int(fq.getlength(qui)) + 110; wt = int(ft.getlength(titre)) + 50 if titre else 0
         hq, ht = int(fq.size * 1.55), (int(ft.size * 1.55) if titre else 0)
@@ -607,6 +663,17 @@ class Renderer:
 
     def _speech_sub(self, text: str) -> np.ndarray:
         """Les mots de la personne : blanc, italique (Montserrat), centré, ombré ; deux lignes équilibrées."""
+        if self.doc:
+            f = font(ARCHIVO, 44, (450, 100)); words = text.split(); rows = [text]
+            if f.getlength(text) > L["MAXW"]:
+                cut = min(range(1, len(words)), key=lambda i: abs(f.getlength(" ".join(words[:i])) - f.getlength(" ".join(words[i:]))))
+                rows = [" ".join(words[:cut]), " ".join(words[cut:])]
+            sp = [self._legende(r, 44, (450, 100)) for r in rows]
+            out = Image.new("RGBA", (max(x.shape[1] for x in sp), 58 * len(sp) + 52), (0, 0, 0, 0))
+            for i, x in enumerate(sp):
+                out.alpha_composite(Image.fromarray(x).crop((0, 0, x.shape[1], min(x.shape[0], out.height - i * 58))),
+                                    ((out.width - x.shape[1]) // 2, i * 58))
+            return np.asarray(out)
         f = font(MONT, 60 if self.fmt == "short" else 46, "Bold")       # pas d'italique dans la police : penché ensuite
         words = text.split(); best = [text]
         if f.getlength(text) > L["MAXW"]:
@@ -630,6 +697,12 @@ class Renderer:
     def draw_parole(self, fr: np.ndarray, p: dict, t: float) -> None:
         v = min(1.0, (t - p["t0"] + 0.15) / 0.3, (p["t1"] + 0.25 - t) / 0.3)
         name = p["name"]
+        if self.doc:                              # le nom les 5 premières secondes, ses mots en bas ; rien d'autre
+            paste(fr, name, W / 2, H - 205, v * min(1.0, max(0.0, (p["t0"] + 5 - t) / 0.6)))
+            sub = next((spr for s0, s1, spr in p["subs"] if s0 - 0.05 <= t < s1), None)
+            if sub is not None:
+                paste(fr, sub, W / 2, H - 130, v)
+            return
         ny = CAPTION_Y - 170 if self.fmt == "short" else H - 250
         nx = 70 + name.shape[1] / 2
         # onde rouge : barres verticales qui suivent la voix, de part et d'autre du nom
@@ -687,6 +760,8 @@ class Renderer:
     # ---------- plans ----------
     def shot_frame(self, s: dict, t: float) -> np.ndarray:
         u = (t - s["t0"]) / max(1e-6, s["t1"] - s["t0"]); kind = s.get("type", "image")
+        if kind == "noir":
+            return np.zeros((H, W, 3), np.float32)
         if kind == "fog":
             return self.fog(t)
         if kind == "split" and W > H:          # format long : gauche / droite
@@ -703,6 +778,9 @@ class Renderer:
             for txt, y in zip(s.get("labels", []), (H // 2 - 70, H // 2 + 80)):
                 paste(fr, self._label_cached(txt), W / 2, y)
             return fr
+        if kind == "map" and self.doc:
+            m = self.map_frame(s, t, u)
+            return np.repeat(m.mean(axis=2, keepdims=True), 3, axis=2).astype(np.float32)
         if kind == "map":
             return self.map_frame(s, t, u)
         if kind == "sign":
@@ -721,6 +799,8 @@ class Renderer:
         cx, cy, h = keyed(s["keys"], u); fx = s.get("fx", {})
         if fx.get("shake"):
             cx += 0.004 * math.sin(t * 37) + 0.003 * math.sin(t * 23); cy += 0.004 * math.sin(t * 29)
+        if self.doc and s.get("cadre") == "entier":
+            return self.fenetre(self.img(s["image"]), cx, cy, h)
         if s.get("cadre") == "entier":          # document ou objet en hauteur montré en entier, fond flou sur les côtés
             a = self.img(s["image"]); ih, iw = a.shape[:2]; sc = min(W / iw, H / ih) / max(h, 0.5)
             fit = cv2.resize(a, (max(2, int(iw * sc)), max(2, int(ih * sc))), interpolation=cv2.INTER_AREA)
@@ -985,18 +1065,23 @@ class Renderer:
         for fl in self.flashes:
             if fl - 0.05 <= t < fl + 0.2:
                 fr = fr + (255 - fr) * (1 - (t - fl + 0.05) / 0.25) * 0.85
-        flick = 1 + (0.025 if self.fmt == "short" else 0.008) * math.sin(t * 61) * math.sin(t * 13)   # long : plus discret
+        flick = 1 + (0.025 if self.fmt == "short" else 0 if self.doc else 0.008) * math.sin(t * 61) * math.sin(t * 13)   # long : plus discret
         fr = fr * self.vig * self.grad * flick + self.grain[fi % len(self.grain)]
         out = max(0.0, (t - tl.vo_end + 0.4) / 1.4)
         if out > 0:
-            fr = fr * (1 - 0.7 * min(1.0, out))
+            fr = fr * (1 - (1.0 if self.doc else 0.7) * min(1.0, out))
+        if self.doc and t < 0.9:                  # l'image sort du noir
+            fr = fr * (t / 0.9)
         for spr, t0, t1, y in self.stamps:
             if t0 <= t < t1 - 0.1:
                 v = min(1.0, (t - t0) / 0.12); paste(fr, spr, W / 2, y, min(1.0, v * 1.2), 1 + 0.5 * (1 - v))
         for spr, a, b, y in self.labels:
             if a <= t < b:
                 x = 90 + spr.shape[1] / 2 if L["LABEL_LEFT"] else W / 2
-                paste(fr, spr, x, y, min(1.0, (t - a) / 0.25, (b - t) / 0.25))
+                fade = 0.6 if self.doc else 0.25
+                if self.doc:
+                    x, y = self.doc_x(cur) - 24 + spr.shape[1] / 2, H - 88
+                paste(fr, spr, x, y, min(1.0, (t - a) / fade, (b - t) / fade))
         if self.hook is not None and t < self.hook_end + 0.3:
             v = min(1.0, t / 0.15) * min(1.0, (self.hook_end + 0.3 - t) / 0.3)
             paste(fr, self.hook, W / 2, self.hook_y, v, 1 + 0.03 * (1 - min(1.0, t / 0.3)))
@@ -1016,7 +1101,7 @@ class Renderer:
                 if a - 0.03 <= t < b:
                     pop = min(1.0, (t - a + 0.03) / 0.09); paste(fr, self.caption(i), W / 2, CAPTION_Y, 1, 0.86 + 0.14 * pop)
                     break
-        if t >= tl.vo_end - 0.1:
+        if t >= tl.vo_end - 0.1 and not self.doc:
             v = min(1.0, (t - tl.vo_end + 0.1) / 0.5); paste(fr, self.endcard, W / 2, L["END_Y"], v, 0.92 + 0.08 * v)
         if cur.get("type") == "reconstitution":     # tant que la reconstitution est à l'écran, sans exception
             b = self._recon_badge(); v = min(1.0, (t - cur["t0"]) / 0.2 + 0.5)

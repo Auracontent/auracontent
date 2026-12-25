@@ -32,6 +32,8 @@ import re
 import unicodedata
 from collections import Counter
 
+from . import documentaire
+
 MONTHS = ("janvier", "février", "fevrier", "mars", "avril", "mai", "juin", "juillet", "août", "aout", "septembre",
           "octobre", "novembre", "décembre", "decembre")
 # « Le 11 novembre 1918, … », « En 1420, … », « 1789. », « Au printemps 1940, … », « Dans les années 1930, … »
@@ -226,6 +228,7 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
     # paroles d'archives (paroles.py) : contrôlées à part ; les règles d'écriture ne portent que sur le narrateur
     err_paroles(plan, err)
     err_citations(shots or plan.get("shots", []), err)
+    full = plan
     has_parole = any(ln.get("parole") for ln in plan.get("lines", []))
     plan = dict(plan, lines=[ln for ln in plan.get("lines", []) if not ln.get("parole")])
 
@@ -249,6 +252,9 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
         err("hook", f"hook_date « {hd} » : une année (« 1892 »), avec le lieu au besoin (« 1891 · KATANGA »), "
                     "18 caractères au plus")
     long = plan.get("format") == "long"
+    doc = documentaire.concerne(plan, episode_date)
+    if doc:
+        documentaire.controler(full, shots, err, warnings)
     if not long and not plan.get("extrait_de") and history and episode_date and episode_date >= SHORT_LOOK_SINCE:
         prev = next((h for h in reversed(history) if h.get("format", "short") == "short" and not h.get("extrait_de")), None)
         if prev is not None and not any(ln.get("parole") for ln in prev.get("lines", [])) \
@@ -270,7 +276,7 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
                              "1re phrase reste à l'écran le temps qu'on le voie")
         if s0.get("type", "image") == "image" and s0.get("keys"):
             h = float(s0["keys"][0][3])
-            if h > FIRST_SHOT_MAX_H:
+            if h > FIRST_SHOT_MAX_H and not doc:
                 err("ouverture", f"1er plan trop large (h = {h:g} > {FIRST_SHOT_MAX_H}) : le sujet doit remplir "
                                  "au moins la moitié de l'écran dès la 1re image")
         # 22/12/2026 : la carte n'est plus obligatoire (une carte dans chaque vidéo fait « automatique ») ; elle vient
@@ -319,7 +325,7 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
             err("bruitage", f"bruitage « {b.get('son')} » inconnu (au choix : {', '.join(BRUITAGES)})")
     if long:                                        # un plan d'image très long fait diaporama : à couper
         for k, s in enumerate(shots):
-            if s.get("type", "image") in ("image", "reconstitution") and s["t1"] - s["t0"] > 12:
+            if s.get("type", "image") in ("image", "reconstitution") and s["t1"] - s["t0"] > (15 if doc else 12):
                 warnings.append(f"[rythme] plan {k} : image fixe de {s['t1'] - s['t0']:.0f} s : coupe-le en deux "
                                 "cadrages ou remplace une partie par un autre document")
 
@@ -368,6 +374,8 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
     for k, s in enumerate(shots):
         keys = s.get("keys") or []
         relief = s.get("fx", {}).get("depth", 1.0 if k == 0 else 0.0)
+        if doc:
+            break                                 # style documentaire : aucun effet de relief
         if s.get("image") and relief and len(keys) > 1:
             hs = [float(x[3]) for x in keys]
             if max(hs) - min(hs) > 0.12:
@@ -387,18 +395,20 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
                       "verdict et l'angle que les autres vidéos n'ont pas")
     if long:
         n_words = sum(len(re.findall(r"[\wÀ-ÿ'’-]+", ln.get("say") or ln.get("text", ""))) for ln in lines)  # noqa: RUF001
-        if n_words and not LONG_WORDS_MIN <= n_words <= LONG_WORDS_MAX:
-            err("longueur", f"voix de {n_words} mots : un épisode long en fait {LONG_WORDS_MIN} à {LONG_WORDS_MAX} "
+        words_min = documentaire.MOTS_MIN if doc else LONG_WORDS_MIN
+        if n_words and not words_min <= n_words <= LONG_WORDS_MAX:
+            err("longueur", f"voix de {n_words} mots : un épisode long en fait {words_min} à {LONG_WORDS_MAX} "
                             "(8 à 60 min)")
         if shots and n_words:                     # une vidéo longue avec peu d'images répète tout : refusée
             docs = {s.get("image") or s.get("film") for s in shots if s.get("image") or s.get("film")}
             docs |= {(s.get("top") or {}).get("image") for s in shots} - {None}
             docs |= {(s.get("bottom") or {}).get("image") for s in shots} - {None}
             docs |= {f"film:{s.get('film')}:{s.get('start')}" for s in shots if s.get("type") == "film"}
-            need = n_words / WORDS_PER_ARCHIVE
+            per = documentaire.MOTS_PAR_ARCHIVE if doc else WORDS_PER_ARCHIVE
+            need = n_words / per
             if len(docs) < need:
                 err("densite", f"{n_words} mots pour {len(docs)} archives différentes : il en faut au moins "
-                               f"{need:.0f} (une pour ~{WORDS_PER_ARCHIVE} mots). Trouve d'autres archives ou "
+                               f"{need:.0f} (une pour ~{per} mots). Trouve d'autres archives ou "
                                "raccourcis le récit : la longueur se mérite par la matière, pas par le texte")
         return errors, warnings                   # pas de boucle ni de limite de Short en format long
     if new:

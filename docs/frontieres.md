@@ -278,6 +278,7 @@ Ce qui rend la voix humaine (le moteur le fait seul) :
   et envoie la direction à part (`speechMetadata.style`). Une prise trop longue pour son texte est refusée.
 
 Ce que tu écris dans le plan :
+- (Épisodes longs : Charon, réglé par le moteur, section 12.)
 - `"name"` : **Orus**, toujours la même voix : elle fait reconnaître la chaîne.
 - `"style"` : une ou deux notes de jeu en anglais **propres à l'histoire**, dans le ton de la section 2 (« sober, no
   pity, just the facts; slower and lower on the refusal »). Courtes : laisser de la marge au modèle sonne plus naturel
@@ -618,6 +619,38 @@ Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits i
      son `id`. Les deux vont dans les secrets GitHub, jamais ailleurs.
 
 ## 12. Le format long (8 à ~60 min, 16:9) : un récit continu
+
+**Style documentaire (25/12/2026, choisi par le créateur sur l'extrait test Lumumba ; prime sur tout le reste de cette
+section et du document pour les épisodes longs datés du 26/12/2026 et après).** Référence : un documentaire d'Arte. Le
+moteur l'applique seul (`documentaire.py`), `lint` refuse ce qui en sort. Les Shorts ne changent pas.
+- **Seulement des archives de qualité** : photographies et films d'époque d'abord ; pour un sujet ancien, manuscrits,
+  gravures, objets de musée. Jamais d'image générée (pas de reconstitution), pas de photo d'aujourd'hui au milieu d'une
+  scène du passé (seulement à la fin). Tout passe en noir et blanc homogène. Une archive ne revient jamais. Un film ou
+  une photo en hauteur se montre dans son format, sur noir (`"cadre": "entier"` pour une image). Un portrait pris à un
+  autre moment que la scène racontée est permis si sa légende dit le vrai lieu et la vraie date.
+- **Rien d'ajouté à l'écran** : pas de carton de date, de plaque de rue, de carton citation, de fausse page de journal
+  (montre le vrai journal en image), d'écran partagé, de tampon, d'accroche, de flash, de fumée ni de relief
+  (`[sobriete]`). La voix dit les dates et les citations. `labels` : une légende fine, en minuscules, seulement pour
+  situer (« Léopoldville, juillet 1960 »), 4 à 5 s (`[legende]`).
+- **Pas de carte par défaut** : une seule, si le récit est incompréhensible sans elle, avec la raison dans
+  `"pourquoi"` (`[carte]`).
+- **Lent** : 6 à 12 s par document (`[lenteur]`), un seul mouvement doux par plan, fondus enchaînés ; coupe franche entre
+  deux passages du même film. Passage au noir : automatique à chaque `repere`, ou un plan `"type": "noir"` de 1 à 2 s.
+- **Voix** : Gemini **Charon**, grave, basse, posée (réglée par le moteur : n'écris ni `name` ni `rythme`). Phrases
+  courtes. **De vrais silences** : `pause` de 1 à 2 s d'ordinaire, 2,5 à 6 s après un moment fort, pendant que l'archive ou
+  le film continue.
+- **Ni musique ni bruitage** : la voix, les vraies voix, le silence (`music` et `bruitages` sont ignorés).
+- **Les vraies voix d'abord** : cherche-les avant d'écrire (carnet, `sources --paroles`, `ecouter`) et construis le récit
+  autour : plusieurs passages de 10 à 25 s si les archives existent. Le narrateur se tait. Voix en français : seule,
+  sous-titrée. Autre langue : l'interprète français par-dessus (voix `Orus`, puisque Charon raconte). `"qui"` et
+  `"titre"` en minuscules. Sans voix libre : `"note_voix_archives"` dit ce qui a été écouté (`[voix]`). Jamais une voix
+  sans licence (INA, RTBF, ONU…), jamais une voix recréée.
+- **Durée : 15 à 30 minutes**, soit 1 500 à 3 300 mots (~110 mots par minute, silences compris ; `lint` refuse sous
+  1 500), avec une archive différente pour ~22 mots. C'est la matière qui décide : peu d'archives nettes = un autre
+  sujet, pas des images répétées.
+- Restent vrais : l'ouverture sur la scène la plus forte, la question avant ~40 s, l'image qui montre ce que dit la voix,
+  la netteté, les faits sourcés, le filigrane de la chaîne en haut à gauche, la fin qui revient à l'ouverture (fondu au
+  noir, sans carton de titre).
 
 Lancé avec `frontieres_format: long` : dossier `episodes/frontieres/longs/<date>-<slug>/`, `"format": "long"` dans
 `plan.json`. La référence, ce sont les grandes chaînes d'histoire racontée de YouTube (millions d'abonnés) : **une
