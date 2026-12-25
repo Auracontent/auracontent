@@ -261,8 +261,9 @@ Rois, reines, guerriers, explorateurs, commerçants, savants, diplomates et pers
 - [ ] Julius Nyerere : le projet politique de l'unité tanzanienne
 - [ ] Jomo Kenyatta : de la lutte anticoloniale à la présidence du Kenya
 - [ ] Ahmed Ben Bella : les débuts de l'Algérie indépendante
-- [ ] Gamal Abdel Nasser : l'Égypte et le mouvement des non-alignés — la nationalisation du canal de Suez (1956) ▶ prochain XXe (choisi le 23/12/2026 : sa vraie voix est au carnet, Suez très filmé par les actualités libres)
+- [x] Gamal Abdel Nasser : l'Égypte et le mouvement des non-alignés — la nationalisation du canal de Suez (1956) ▶ prochain XXe (choisi le 23/12/2026 : sa vraie voix est au carnet, Suez très filmé par les actualités libres)
   - short : 2026-12-23-nasser-mansheya-1954
+  - long : 2026-12-25-suez-1956-nasser-deux-empires
   - **prochain épisode long, choisi par le créateur le 25/12/2026** (passe avant Kouroukan Fouga) : la crise de Suez, 1956,
     20 à 30 minutes, style documentaire. Fil : l'homme seul face à deux empires, l'accord secret, l'invasion, la menace
     soviétique, le retournement. À vérifier comme le reste (deux sources).

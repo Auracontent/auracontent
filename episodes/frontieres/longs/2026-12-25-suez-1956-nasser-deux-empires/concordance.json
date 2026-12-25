@@ -1,0 +1,122 @@
+[
+ {
+  "plan": 8,
+  "accord": "partiel",
+  "vu": "Caravane de chameaux et charrette dans le désert",
+  "pourquoi": "L'image montre un convoi dans le désert, pas le canal.",
+  "t": 61.4775,
+  "dit": "Ce canal, ce sont des ouvriers égyptiens qui l'ont creusé, pour une compagnie en grande partie française, dirigée par Ferdinand de Lesseps. Il s'ouvre en 1869."
+ },
+ {
+  "plan": 9,
+  "accord": "partiel",
+  "vu": "Une locomotive à vapeur de chantier Ernest Goüin",
+  "pourquoi": "Machine liée aux travaux mais ne montrant pas le creusement.",
+  "t": 67.4825,
+  "dit": "Ce canal, ce sont des ouvriers égyptiens qui l'ont creusé, pour une compagnie en grande partie française, dirigée par Ferdinand de Lesseps. Il s'ouvre en 1869."
+ },
+ {
+  "plan": 10,
+  "accord": "oui",
+  "vu": "Titre financier de coupons d'actions gouvernement égyptien",
+  "pourquoi": "Le document illustre directement les parts financières égyptiennes évoquées.",
+  "t": 76.1,
+  "dit": "L'Égypte, endettée, vend ses parts à l'État britannique en 1875 : quarante-quatre pour cent du capital, pour quatre millions de livres."
+ },
+ {
+  "plan": 11,
+  "accord": "non",
+  "vu": "Une action du Canal Maritime de Suez",
+  "pourquoi": "Titre financier sans rapport avec l'occupation militaire britannique de 1882.",
+  "t": 85.935,
+  "dit": "Sept ans plus tard, en 1882, l'armée britannique occupe le pays. Elle ne le quittera que soixante-quatorze ans après."
+ },
+ {
+  "plan": 12,
+  "accord": "oui",
+  "vu": "Navires à quai sur le canal de Suez",
+  "pourquoi": "Illustre le passage des navires mentionné par le commentaire.",
+  "t": 92.86500000000001,
+  "dit": "Les actions de la Compagnie se négocient à Paris et à Londres. Les bateaux passent, les droits de passage partent à l'étranger, et les Égyptiens regardent."
+ },
+ {
+  "plan": 13,
+  "accord": "oui",
+  "vu": "Bateaux amarrés le long du canal maritime",
+  "pourquoi": "L'image montre bien les navires transitant par le canal.",
+  "t": 98.285,
+  "dit": "Les actions de la Compagnie se négocient à Paris et à Londres. Les bateaux passent, les droits de passage partent à l'étranger, et les Égyptiens regardent."
+ },
+ {
+  "plan": 14,
+  "accord": "oui",
+  "vu": "Statue monumentale de Ferdinand de Lesseps à Port-Saïd",
+  "pourquoi": "La statue citée et son emplacement sont directement visibles.",
+  "t": 106.33,
+  "dit": "À l'entrée du canal, à Port-Saïd, se dresse la statue de Lesseps. Après la nationalisation, elle sera retirée."
+ },
+ {
+  "plan": 15,
+  "accord": "partiel",
+  "vu": "Scène de rue urbaine animée en Égypte",
+  "pourquoi": "Vue du quotidien égyptien, sans Nasser ni les officiers.",
+  "t": 116.43,
+  "dit": "En 1952, de jeunes officiers renversent le roi Farouk. Parmi eux, un lieutenant-colonel de trente-quatre ans : Gamal Abdel Nasser."
+ },
+ {
+  "plan": 120,
+  "accord": "oui",
+  "vu": "Dwight Eisenhower assis à son bureau officiel",
+  "pourquoi": "Le président Eisenhower mentionné dans le texte apparaît à l'écran.",
+  "t": 860.9575,
+  "dit": "Washington comble le vide. Le 5 janvier 1957, Eisenhower demande au Congrès le droit d'envoyer des troupes au Moyen-Orient, à la demande d'un pays menacé par Moscou."
+ },
+ {
+  "plan": 121,
+  "accord": "partiel",
+  "vu": "Moshe Dayan passant en revue des troupes israéliennes",
+  "pourquoi": "L'image montre l'armée israélienne en 1956, pas en 1967.",
+  "t": 866.482,
+  "dit": "Onze ans plus tard, en juin 1967, cette idée lui coûtera le Sinaï, repris par Israël en six jours."
+ },
+ {
+  "plan": 122,
+  "accord": "partiel",
+  "vu": "Moshe Dayan passant en revue des soldats israéliens",
+  "pourquoi": "Archive de Dayan en 1956 illustrant la guerre de 1967.",
+  "t": 872.326,
+  "dit": "Onze ans plus tard, en juin 1967, cette idée lui coûtera le Sinaï, repris par Israël en six jours."
+ },
+ {
+  "plan": 123,
+  "accord": "oui",
+  "vu": "Gamal Abdel Nasser prononçant un discours nocturne",
+  "pourquoi": "Nasser est filmé lors de son discours historique de 1956.",
+  "t": 879.3230000000001,
+  "dit": "Le soir du 26 juillet 1956, quand il prononce le nom de Lesseps, Nasser croit parler à la fin d'un empire. Il avait raison."
+ },
+ {
+  "plan": 124,
+  "accord": "oui",
+  "vu": "Gamal Abdel Nasser de dos devant des micros",
+  "pourquoi": "Archive montrant le discours de Nasser mentionné par la voix.",
+  "t": 886.273,
+  "dit": "Le soir du 26 juillet 1956, quand il prononce le nom de Lesseps, Nasser croit parler à la fin d'un empire. Il avait raison."
+ },
+ {
+  "plan": 125,
+  "accord": "non",
+  "vu": "Caisses en bois empilées sur des quais",
+  "pourquoi": "Des caisses portuaires ne montrent ni or ni obligations financières.",
+  "t": 893.2429999999999,
+  "dit": "Mais ce n'est pas lui qui l'a fait tomber. Ce sont des réserves d'or, des obligations américaines et une livre qui flanchait. Qui, ce soir-là, avait vraiment gagné ?"
+ },
+ {
+  "plan": 126,
+  "accord": "non",
+  "vu": "Un homme observant un navire marchand naviguer",
+  "pourquoi": "Un cargo ne montre pas la crise de la livre.",
+  "t": 900.683,
+  "dit": "Mais ce n'est pas lui qui l'a fait tomber. Ce sont des réserves d'or, des obligations américaines et une livre qui flanchait. Qui, ce soir-là, avait vraiment gagné ?"
+ }
+]

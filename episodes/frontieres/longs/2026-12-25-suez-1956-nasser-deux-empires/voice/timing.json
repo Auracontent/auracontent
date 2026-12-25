@@ -1,0 +1,406 @@
+{
+ "duration": 901.903,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 11.16,
+   "text": "À Alexandrie, un soir de juillet, un homme parle à la radio devant une foule immense. Au milieu de son discours, il prononce un nom : Ferdinand de Lesseps."
+  },
+  {
+   "t0": 13.76,
+   "t1": 22.19,
+   "text": "Ce nom n'est pas un hommage, c'est un mot de code. Il ordonne à des officiers et à des ingénieurs égyptiens de prendre le contrôle du canal de Suez."
+  },
+  {
+   "t0": 24.29,
+   "t1": 32.53,
+   "text": "Ce 26 juillet 1956, Nasser a trente-huit ans. Il est au pouvoir depuis quatre ans, et il vient de tout miser sur cette phrase."
+  },
+  {
+   "t0": 34.63,
+   "t1": 43.78,
+   "text": "Le canal le plus important du monde vient de changer de mains, sans un coup de feu. Comment un seul homme a-t-il pu défier à la fois la Grande-Bretagne et la France ?"
+  },
+  {
+   "t0": 47.38,
+   "t1": 53.25,
+   "text": "Et pourquoi, trois mois plus tard, ces deux empires ont-ils reculé, alors que leurs soldats avaient gagné chaque bataille ?"
+  },
+  {
+   "t0": 58.75,
+   "t1": 68.66,
+   "text": "Ce canal, ce sont des ouvriers égyptiens qui l'ont creusé, pour une compagnie en grande partie française, dirigée par Ferdinand de Lesseps. Il s'ouvre en 1869."
+  },
+  {
+   "t0": 70.76,
+   "t1": 78.84,
+   "text": "L'Égypte, endettée, vend ses parts à l'État britannique en 1875 : quarante-quatre pour cent du capital, pour quatre millions de livres."
+  },
+  {
+   "t0": 80.94,
+   "t1": 88.13,
+   "text": "Sept ans plus tard, en 1882, l'armée britannique occupe le pays. Elle ne le quittera que soixante-quatorze ans après."
+  },
+  {
+   "t0": 90.43,
+   "t1": 99.17,
+   "text": "Les actions de la Compagnie se négocient à Paris et à Londres. Les bateaux passent, les droits de passage partent à l'étranger, et les Égyptiens regardent."
+  },
+  {
+   "t0": 101.27,
+   "t1": 108.29,
+   "text": "À l'entrée du canal, à Port-Saïd, se dresse la statue de Lesseps. Après la nationalisation, elle sera retirée."
+  },
+  {
+   "t0": 110.89,
+   "t1": 119.37,
+   "text": "En 1952, de jeunes officiers renversent le roi Farouk. Parmi eux, un lieutenant-colonel de trente-quatre ans : Gamal Abdel Nasser."
+  },
+  {
+   "t0": 121.47,
+   "t1": 128.39,
+   "text": "Il veut d'abord chasser les Britanniques. En octobre 1954, un accord prévoit leur départ de la zone du canal, par étapes."
+  },
+  {
+   "t0": 130.49,
+   "t1": 136.65,
+   "text": "Le 26 octobre, quelques jours plus tard, il fête cet accord devant la foule d'Alexandrie. Huit coups de feu éclatent."
+  },
+  {
+   "t0": 139.65,
+   "t1": 142.93,
+   "text": "Hommes, que chacun reste à sa place !",
+   "parole": "nasser54"
+  },
+  {
+   "t0": 146.53,
+   "t1": 159.43,
+   "text": "Le tireur, un Frère musulman, le manque. Nasser sort grandi de l'attentat. Il écrase la confrérie, écarte le général Naguib, et gouverne désormais seul."
+  },
+  {
+   "t0": 161.53,
+   "t1": 171.55,
+   "text": "En juin 1956, les derniers soldats britanniques quittent l'Égypte. Dans la rue, l'armée défile avec des chars et des canons venus de l'Est."
+  },
+  {
+   "t0": 173.65,
+   "t1": 183.88,
+   "text": "Car Nasser s'est armé. En 1955, il a acheté des armes à la Tchécoslovaquie, c'est-à-dire à Moscou. Washington s'inquiète, Londres aussi."
+  },
+  {
+   "t0": 185.98,
+   "t1": 194.76,
+   "text": "En avril, le secrétaire général de l'ONU, Dag Hammarskjöld, vient lui parler. Il n'obtient qu'une trêve fragile entre l'Égypte et Israël."
+  },
+  {
+   "t0": 196.86,
+   "t1": 206.15,
+   "text": "Reste son grand projet : le haut barrage d'Assouan, sur le Nil, qui doit irriguer le pays et lui donner de l'électricité. Mais qui paiera ?"
+  },
+  {
+   "t0": 209.15,
+   "t1": 216.45,
+   "text": "Le 16 mai, Nasser reconnaît la Chine communiste. Le 19 juillet, les États-Unis retirent leur offre de financer le barrage."
+  },
+  {
+   "t0": 218.55,
+   "t1": 227.39,
+   "text": "Nasser apprend la nouvelle à Brioni, en Yougoslavie, où il est avec Nehru et Tito : trois dirigeants qui refusent de choisir entre l'Ouest et l'Est."
+  },
+  {
+   "t0": 229.49,
+   "t1": 240.097,
+   "text": "Sept jours plus tard, il répond : le canal paiera le barrage. Il annonce que ses recettes nettes, environ trente-cinq millions de livres égyptiennes par an, iront à Assouan."
+  },
+  {
+   "t0": 244.597,
+   "t1": 253.077,
+   "text": "À Londres, le Premier ministre Anthony Eden reçoit la nouvelle comme une gifle. Une grande partie du pétrole de l'Europe passe par cette voie d'eau."
+  },
+  {
+   "t0": 255.177,
+   "t1": 264.927,
+   "text": "À Paris, le président du Conseil Guy Mollet accuse Nasser d'armer les indépendantistes algériens. Israël, lui, subit depuis Gaza les raids des fedayin."
+  },
+  {
+   "t0": 267.027,
+   "t1": 274.517,
+   "text": "Dès le début d'août, la France et la Grande-Bretagne envoient leurs navires vers la Méditerranée orientale. Une force d'invasion se prépare."
+  },
+  {
+   "t0": 276.617,
+   "t1": 285.017,
+   "text": "Du 16 au 23 août, vingt-deux pays se réunissent à Londres. Ils proposent de confier le canal à une gestion internationale. Nasser refuse."
+  },
+  {
+   "t0": 287.117,
+   "t1": 295.977,
+   "text": "Le diplomate Ivone Kirkpatrick avertit Eden dans une lettre, le 10 septembre : « Si nos réserves d'or disparaissent, la zone sterling se disloque. »"
+  },
+  {
+   "t0": 300.477,
+   "t1": 306.667,
+   "text": "Un empire peut-il se permettre une guerre dont sa propre monnaie ne veut pas ? Personne, à Londres, ne semble se poser la question."
+  },
+  {
+   "t0": 309.267,
+   "t1": 316.627,
+   "text": "En septembre, les pilotes européens de la Compagnie quittent leur poste, persuadés que le canal s'arrêtera. Des pilotes égyptiens prennent leur place."
+  },
+  {
+   "t0": 318.727,
+   "t1": 326.907,
+   "text": "Du 22 au 24 octobre, en secret, près de Paris, à Sèvres, des hommes se réunissent. Rien de ce qui s'y dit ne doit être écrit ou raconté."
+  },
+  {
+   "t0": 329.007,
+   "t1": 335.557,
+   "text": "Il y a là le chef du gouvernement israélien, David Ben Gourion, le Français Christian Pineau et le Britannique Patrick Dean."
+  },
+  {
+   "t0": 337.657,
+   "t1": 347.577,
+   "text": "Le plan est simple. Israël attaquera l'Égypte dans le Sinaï. Londres et Paris exigeront alors que les deux armées s'éloignent du canal, puis enverront leurs troupes « protéger » la voie d'eau."
+  },
+  {
+   "t0": 350.177,
+   "t1": 358.097,
+   "text": "L'ultimatum est écrit d'avance. Le monde croira à une guerre qui éclate. En réalité, tout est déjà décidé. Un secret pareil peut-il tenir ?"
+  },
+  {
+   "t0": 362.597,
+   "t1": 371.557,
+   "text": "Les Britanniques voulaient ne rien signer. Ben Gourion exige un texte écrit, et le protocole est signé. Dans les semaines suivantes, Londres tentera de nier son existence."
+  },
+  {
+   "t0": 375.157,
+   "t1": 382.307,
+   "text": "Le 29 octobre, vers quinze heures, des Mustang israéliens attaquent dans le Sinaï. L'opération porte un nom biblique : Kadesh."
+  },
+  {
+   "t0": 384.407,
+   "t1": 392.547,
+   "text": "Des parachutistes sautent près du col de Mitla. Les blindés israéliens enfoncent les défenses égyptiennes et foncent vers le canal."
+  },
+  {
+   "t0": 394.647,
+   "t1": 404.867,
+   "text": "Le 30 octobre, l'ultimatum franco-britannique tombe : Égyptiens et Israéliens doivent se retirer à quinze kilomètres du canal. Nasser refuse."
+  },
+  {
+   "t0": 406.967,
+   "t1": 415.067,
+   "text": "Le lendemain, les bombardiers franco-britanniques détruisent les aérodromes égyptiens. En deux jours, l'Égypte perd plus de deux cents avions."
+  },
+  {
+   "t0": 417.167,
+   "t1": 424.577,
+   "text": "Cette nuit-là, Nasser ordonne à ses troupes du Sinaï de se replier vers le canal. Il abandonne le désert pour tenir les villes."
+  },
+  {
+   "t0": 426.677,
+   "t1": 430.967,
+   "text": "Le 1er novembre, Eden déclare aux Communes : « Nous sommes en conflit armé. »"
+  },
+  {
+   "t0": 433.067,
+   "t1": 440.167,
+   "text": "L'Assemblée générale de l'ONU exige un cessez-le-feu le 2 novembre, par soixante-quatre voix contre cinq. Londres et Paris poursuivent."
+  },
+  {
+   "t0": 442.267,
+   "t1": 452.047,
+   "text": "En cinq jours, les Israéliens prennent Rafah, El-Arich, Khan Younès. Le 5 novembre, Charm el-Cheikh se rend : 864 prisonniers égyptiens."
+  },
+  {
+   "t0": 454.147,
+   "t1": 460.369,
+   "text": "Nasser parle d'une « guerre du peuple ». À Port-Saïd, on distribue des armes aux civils. La ville attend."
+  },
+  {
+   "t0": 463.969,
+   "t1": 473.609,
+   "text": "Au matin du 5 novembre, des parachutistes britanniques sautent sur l'aérodrome d'El-Gamil, à Port-Saïd. Des parachutistes français prennent pied plus au sud."
+  },
+  {
+   "t0": 475.709,
+   "t1": 484.449,
+   "text": "Le 6, à l'aube, les commandos des Royal Marines débarquent sur les plages. Pour la première fois, des hélicoptères déposent des soldats britanniques en plein combat."
+  },
+  {
+   "t0": 486.549,
+   "t1": 493.739,
+   "text": "Des avions décollent des porte-avions qui croisent au large. Des navires de guerre tirent sur la côte. La ville brûle."
+  },
+  {
+   "t0": 495.839,
+   "t1": 504.859,
+   "text": "Les actualités filment des rues criblées d'impacts, des quais couverts de gravats, des habitants penchés sur des blessés. Les morts civils se comptent par centaines."
+  },
+  {
+   "t0": 507.459,
+   "t1": 513.819,
+   "text": "Port-Saïd tombe presque. Les militaires britanniques estiment qu'il leur faut vingt-quatre heures pour tenir tout le canal."
+  },
+  {
+   "t0": 515.919,
+   "t1": 524.079,
+   "text": "Vingt-quatre heures. C'est le temps qui sépare Eden de la victoire. Mais ailleurs, d'autres capitales ont décidé qu'il n'aurait pas ce temps."
+  },
+  {
+   "t0": 529.579,
+   "t1": 538.169,
+   "text": "À Moscou, le chef du gouvernement soviétique, Nikolaï Boulganine, écrit à Eden, à Mollet et à Ben Gourion. La menace est écrite noir sur blanc."
+  },
+  {
+   "t0": 540.269,
+   "t1": 548.999,
+   "text": "Si les troupes ne se retirent pas, des fusées frapperont Londres et Paris. L'Union soviétique n'a pas encore les missiles pour le faire. L'Occident l'ignore."
+  },
+  {
+   "t0": 551.599,
+   "t1": 560.819,
+   "text": "Au même moment, les chars soviétiques écrasent la révolution hongroise, à Budapest. Washington ne peut pas condamner Moscou en Hongrie et approuver Londres en Égypte."
+  },
+  {
+   "t0": 562.919,
+   "t1": 571.799,
+   "text": "Le président Eisenhower se fait réélire le 6 novembre. Il n'a pas été prévenu du plan. Il est furieux. Comment faire plier un allié sans tirer un coup de feu ?"
+  },
+  {
+   "t0": 573.899,
+   "t1": 580.989,
+   "text": "Washington frappe la livre sterling. Entre le 30 octobre et le 2 novembre, la Banque d'Angleterre perd quarante-cinq millions de dollars de réserves."
+  },
+  {
+   "t0": 583.089,
+   "t1": 591.619,
+   "text": "Eisenhower fait préparer la vente d'une partie des obligations britanniques détenues par le Trésor américain. Le Fonds monétaire international refuse son aide à Londres."
+  },
+  {
+   "t0": 593.719,
+   "t1": 602.309,
+   "text": "L'Arabie saoudite coupe le pétrole à la Grande-Bretagne et à la France. Et les États-Unis refusent de combler le manque, tant que leurs troupes ne partent pas."
+  },
+  {
+   "t0": 604.409,
+   "t1": 616.419,
+   "text": "Le chancelier de l'Échiquier, Harold Macmillan, prévient Eden : les réserves ne tiendront pas devant la dévaluation qui viendrait. En septembre, la lettre de Kirkpatrick disait déjà tout."
+  },
+  {
+   "t0": 621.919,
+   "t1": 631.739,
+   "text": "Le 6 novembre, Eden annonce le cessez-le-feu. Il ne prévient ni Paris ni Israël. À Paris, on apprend l'arrêt de la guerre en même temps que le monde."
+  },
+  {
+   "t0": 633.839,
+   "t1": 642.279,
+   "text": "Il prend effet à deux heures du matin. Les Britanniques sont alors à quelques kilomètres au nord d'El-Kantara, et les chars attendent l'ordre d'avancer."
+  },
+  {
+   "t0": 644.379,
+   "t1": 653.989,
+   "text": "Entre 1 650 et 3 000 Égyptiens sont morts. Les agresseurs comptent 10 morts français, une vingtaine de britanniques et environ 170 israéliens."
+  },
+  {
+   "t0": 656.989,
+   "t1": 666.099,
+   "text": "Nasser a perdu l'armée du Sinaï, ses avions, ses villes du canal. Il a fait bloquer la voie d'eau : elle ne rouvrira qu'au printemps 1957."
+  },
+  {
+   "t0": 668.199,
+   "t1": 674.039,
+   "text": "Sur le papier, il a tout perdu. Pourquoi, dans le monde arabe, passe-t-il pour le vainqueur ?"
+  },
+  {
+   "t0": 680.039,
+   "t1": 693.709,
+   "text": "L'ONU installe une force d'urgence entre les armées. C'est la première fois : on les appellera les Casques bleus. Le Canadien Lester Pearson en a eu l'idée, et recevra le prix Nobel de la paix."
+  },
+  {
+   "t0": 695.809,
+   "t1": 703.109,
+   "text": "Dag Hammarskjöld, le secrétaire général, organise la force en quelques jours. Elle n'a jamais existé auparavant."
+  },
+  {
+   "t0": 705.209,
+   "t1": 711.929,
+   "text": "Les premières unités sont danoises et colombiennes. D'autres viendront de Norvège, de Finlande, de Yougoslavie."
+  },
+  {
+   "t0": 714.029,
+   "t1": 724.839,
+   "text": "Elles s'installent sur la frontière, côté égyptien. Pendant dix ans, rien ne bouge. En mai 1967, Nasser leur demandera de partir."
+  },
+  {
+   "t0": 727.439,
+   "t1": 738.239,
+   "text": "Le 22 décembre 1956, le dernier soldat franco-britannique quitte l'Égypte. En mars 1957, Israël se retire à son tour du Sinaï et de Gaza."
+  },
+  {
+   "t0": 740.339,
+   "t1": 752.169,
+   "text": "Avant de partir, l'armée israélienne détruit routes et voies ferrées dans le Sinaï. En janvier 1957, quatre soldats israéliens sont échangés contre 520 Égyptiens, à Rafah."
+  },
+  {
+   "t0": 754.269,
+   "t1": 763.249,
+   "text": "À Londres, Eden est accusé d'avoir menti au Parlement. Il démissionne le 9 janvier 1957. Harold Macmillan lui succède."
+  },
+  {
+   "t0": 765.349,
+   "t1": 775.259,
+   "text": "En France, l'essence est rationnée du 29 novembre 1956 à juillet 1957. Aux Pays-Bas, les voitures restent au garage le dimanche."
+  },
+  {
+   "t0": 777.359,
+   "t1": 787.089,
+   "text": "La leçon est brutale. Ni la Grande-Bretagne ni la France ne peuvent plus mener une guerre sans l'accord des États-Unis. L'ère des empires s'achève, et le dit enfin."
+  },
+  {
+   "t0": 789.689,
+   "t1": 801.429,
+   "text": "Macmillan accélère la décolonisation. En mars 1957, le Ghana devient le premier pays d'Afrique noire indépendant. Dans les années qui suivent, des dizaines de colonies le suivront."
+  },
+  {
+   "t0": 803.529,
+   "t1": 811.039,
+   "text": "Au Caire, le vaincu est devenu un héros pour tout le monde arabe, et pour une Afrique qui cherche à son tour à se libérer."
+  },
+  {
+   "t0": 813.639,
+   "t1": 823.599,
+   "text": "Il en paie aussi le prix. Environ soixante-quinze mille Juifs d'Égypte sont poussés à partir, après une proclamation qui les désigne comme des ennemis de l'État."
+  },
+  {
+   "t0": 828.099,
+   "t1": 838.725,
+   "text": "Nasser ne remercie pas Eisenhower. En public, il dit devoir son salut à Khrouchtchev. En privé, il admet que la pression économique américaine l'a sauvé."
+  },
+  {
+   "t0": 840.825,
+   "t1": 849.525,
+   "text": "Le haut barrage d'Assouan sera construit avec l'aide soviétique. Un historien note que le dénouement a donné à Nasser une idée exagérée de sa propre force."
+  },
+  {
+   "t0": 851.625,
+   "t1": 862.335,
+   "text": "Washington comble le vide. Le 5 janvier 1957, Eisenhower demande au Congrès le droit d'envoyer des troupes au Moyen-Orient, à la demande d'un pays menacé par Moscou."
+  },
+  {
+   "t0": 864.435,
+   "t1": 871.623,
+   "text": "Onze ans plus tard, en juin 1967, cette idée lui coûtera le Sinaï, repris par Israël en six jours."
+  },
+  {
+   "t0": 876.123,
+   "t1": 887.923,
+   "text": "Le soir du 26 juillet 1956, quand il prononce le nom de Lesseps, Nasser croit parler à la fin d'un empire. Il avait raison."
+  },
+  {
+   "t0": 890.023,
+   "t1": 901.903,
+   "text": "Mais ce n'est pas lui qui l'a fait tomber. Ce sont des réserves d'or, des obligations américaines et une livre qui flanchait. Qui, ce soir-là, avait vraiment gagné ?"
+  }
+ ]
+}

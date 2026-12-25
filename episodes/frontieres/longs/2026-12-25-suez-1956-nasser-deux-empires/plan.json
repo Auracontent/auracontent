@@ -1,0 +1,2654 @@
+{
+ "slug": "suez-1956-nasser-deux-empires",
+ "format": "long",
+ "style": "documentaire",
+ "structure": "compte à rebours",
+ "collection": "Batailles et résistances",
+ "title": "Nasser perd la guerre de Suez en 1956 et fait plier deux empires",
+ "miniature": [
+  "NASSER",
+  "LA GUERRE QU'IL A PERDUE",
+  "Comment il a fait plier deux empires"
+ ],
+ "miniature_date": "1956 — LA CRISE DE SUEZ",
+ "miniature_image": "nas_cheer",
+ "miniature_visage": [
+  0.57,
+  0.32,
+  0.5
+ ],
+ "miniature_fond": "cairo3",
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/MhYICa50fEo",
+   "vues": 4100000,
+   "reprend": "un seul sujet humain qui remplit le cadre et bouge dès la 1re image, sans décor ni carte : ici Nasser au micro, film d'époque, à la 1re seconde (transcription indisponible : jugé sur la miniature et le titre ; ce Short dure 21 s, l'épisode long suit la structure des documentaires d'histoire)."
+  },
+  {
+   "url": "https://www.youtube.com/shorts/BHOorJ6h0BA",
+   "vues": 809000,
+   "reprend": "un titre qui pose une question et un chiffre concret (80 % / 20 %), répondu à la fin : ici « comment un seul homme a-t-il pu défier deux empires », puis la réponse par les chiffres (réserves de la Banque d'Angleterre : 45 millions de dollars perdus en quatre jours). Transcription indisponible : jugé sur la miniature et le titre."
+  }
+ ],
+ "rarete": {
+  "recherche": "crise de Suez 1956 Nasser",
+  "verdict": "saturé",
+  "videos": [
+   "https://www.youtube.com/watch?v=9qJAUPcbat8",
+   "https://www.youtube.com/watch?v=WQ-sAUzvkw8",
+   "https://www.youtube.com/watch?v=R7W5tm8l3JM"
+  ],
+  "angle": "Sujet imposé par le créateur (25/12/2026). Les vidéos françaises racontent la crise vue de Londres et de Paris (« fiasco », « pacte secret »). Celle-ci la suit depuis l'Égypte et à travers l'argent : la lettre de Kirkpatrick du 10 septembre (« si nos réserves d'or disparaissent… »), les 45 millions de dollars perdus par la Banque d'Angleterre entre le 30 octobre et le 2 novembre, le cessez-le-feu à vingt-quatre heures de la victoire ; uniquement des actualités et photographies d'époque, la vraie voix de Nasser en 1954, et la suite africaine (le Ghana en 1957, la décolonisation)."
+ },
+ "notes_journaux": "Aucun extrait de journal fabriqué : la une d'Al-Ahram du 27 juillet 1956 (Commons) est montrée en image, telle quelle.",
+ "notes_films": "Actualités Universal-International de 1956 (Internet Archive, collection universal_newsreels, domaine public) : 1956-07-30 Suez Canal Seized ; 1956-08-06 Suez Crisis ; 1956-08-09 Press Parley ; 1956-04-12 Full Scale War Looms ; 1956-06-25 Reds Withdraw ; 1956-11-01 War in Egypt ; 1956-11-05 Eisenhower Re-Elected (Cease Fire) ; 1956-11-12 Near East Crisis. Chaque bobine contient d'autres sujets : seuls les passages sur l'Égypte, Suez, Eisenhower et Eden sont pris, sans le son du film. Les copies Commons de 300 lignes sont refusées.",
+ "note_voix_archives": "Aucun enregistrement libre de Nasser en 1956 : Commons (catégorie « Audio files of Gamal Abdel Nasser »), Library of Congress et Internet Archive ont été cherchés le 25/12/2026 ; seuls existent « Nasser speech at mansheya » (26 octobre 1954, 6 min 38 s) et « Nasser mansheya incident » (même jour), ce dernier déjà vérifié au carnet (passage « Hommes, que chacun reste à sa place », 48,4–51,6 s), qui sert ici à raconter l'attentat de 1954. Aucune voix libre d'Eden, de Mollet ni de Ben Gourion trouvée ; les actualités américaines de 1956 ont un commentaire de studio sur la bande son (Ed Herlihy) qu'on ne reprend pas. Écoute Gemini indisponible ce jour (modèle 404), Whisper en secours.",
+ "paroles": {
+  "nasser54": {
+   "file": "File:Nasser mansheya incident.oga",
+   "qui": "Gamal Abdel Nasser",
+   "titre": "Premier ministre d'Égypte",
+   "quand": "26 octobre 1954",
+   "ou": "Alexandrie"
+  }
+ },
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Crise_du_canal_de_Suez (chronologie : 19 juillet 1956 retrait américain du financement du barrage d'Assouan, 26 juillet nationalisation et mot de code « Lesseps », accord de Sèvres du 21 au 24 octobre entre Pineau, Dean et Ben Gourion, 29 octobre Kadesh, 30 octobre ultimatum à 15 km du canal, 31 octobre bombardements, 260 avions égyptiens détruits, 5 novembre Port-Saïd, Banque d'Angleterre : −45 millions de dollars du 30 octobre au 2 novembre, refus du FMI, embargo saoudien, FUNU, 22 décembre retrait franco-britannique, rationnement de l'essence en France du 29 novembre 1956 à juillet 1957, 75 000 Juifs quittent l'Égypte, démission d'Eden)",
+  "https://en.wikipedia.org/wiki/Suez_Crisis (1869 ouverture ; 1875 vente de 44 % des parts pour 4 millions de livres ; 1882 occupation ; octobre 1954 accord d'évacuation ; Mustang à 15 h le 29 octobre ; 31 octobre Nasser ordonne le repli sur le canal ; 1er novembre « We are in armed conflict » ; résolution 997 du 2 novembre par 64 voix contre 5 et 6 abstentions ; lettres de Boulganine du 5 novembre, l'URSS n'avait pas les missiles ; Eisenhower fait préparer la vente d'obligations britanniques ; Macmillan prévient Eden ; cessez-le-feu à 2 h le 6 novembre, 4 miles au nord d'El-Kantara ; Nixon sur la Hongrie ; Eden accusé d'avoir trompé le Parlement, démission le 9 janvier 1957 ; doctrine Eisenhower du 5 janvier 1957 ; Nasser remercie publiquement Khrouchtchev et admet en privé que la pression économique américaine l'a sauvé ; D. R. Thorpe : « une idée exagérée de sa propre force » ; pertes : Égypte 1 650 à 3 000, Royaume-Uni 22, France 10, Israël 172 ; Pearson, prix Nobel 1957 ; canal rouvert en avril 1957)",
+  "https://history.state.gov/historicaldocuments/frus1955-57v15/d511 (télégramme de l'ambassade des États-Unis au Caire : Nasser dit que le haut barrage sera bâti avec 35 millions de livres égyptiennes de revenu net annuel du canal)",
+  "https://www.rafmuseum.org.uk/research/research-enquiries/history-of-aviation-timeline/british-military-aviation/1956-2 (13 juin 1956 : le Royaume-Uni achève le retrait de ses troupes d'Égypte, après 74 ans de présence)",
+  "https://en.wikipedia.org/wiki/Attempted_assassination_of_Gamal_Abdel_Nasser (26 octobre 1954, Alexandrie, huit coups, Frère musulman, Naguib écarté) ; https://commons.wikimedia.org/wiki/File:Nasser_mansheya_incident.oga (voix, domaine public)",
+  "https://archive.org/details/1956-07-30_Suez_Canal_Seized ; https://archive.org/details/1956-11-05_Eisenhower_Re-Elected ; https://archive.org/details/1956-11-12_Near_East_Crisis (actualités Universal, domaine public)"
+ ],
+ "caption": "Le 26 juillet 1956, Nasser prononce un nom, Lesseps, et le canal de Suez change de mains. Trois mois plus tard, la Grande-Bretagne, la France et Israël l'attaquent selon un plan secret, gagnent chaque bataille… et perdent la guerre, sans qu'un seul coup soit tiré contre eux par les Soviétiques ni les Américains. Qui a vraiment fait plier les deux empires ? #histoire #Egypte #Suez",
+ "voice": {
+  "style": "Grave subject told plainly, a historian laying out a secret agreement and how it came apart. Dry and precise on dates, names and sums of money; slower and lower on the questions and on the last two lines.",
+  "pause": 1.0
+ },
+ "images": {
+  "nas_brioni": "File:Naser, Nehru in Tito na Brionih. 1956.png",
+  "nas_cheer": "File:Nasser cheered by supporters in 1956.jpg",
+  "nas55": "File:Gamal Abdel Nasser 1955.jpg",
+  "naguib": "File:Mohamed Naguib1952.jpg",
+  "cairo1": "File:Cairo 1950's.tif",
+  "cairo2": "File:Cairo Life 1950's.tif",
+  "cairo3": "File:Cairo Panorama 1950's.tif",
+  "cairo4": "File:Cairo Street 1950's.tif",
+  "alex1": "File:Auto's op de kade in de haven van Alexandrië, Bestanddeelnr 255-6596.jpg",
+  "alex2": "File:Balen katoen op de kade van de haven van Alexandrië, Bestanddeelnr 255-6592.jpg",
+  "lesseps": "File:Ferdinand de Lesseps, 1888, ND2950.jpg",
+  "canal1889": "File:Canal Maritime de Suez 1889.jpg",
+  "canal1924": "File:Canal Maritime de Suez 1924.jpg",
+  "canal1867": "File:Canale maritime des Suez No. 4, Ateliers Ernest Gouin & Cie Paris 683 1867.jpg",
+  "tour63": "File:Le Tour du monde-08-p006.jpg",
+  "frith": "File:Francis Frith - Port Said and entrance to the Suez Canal 72 MP early albumen photograph (Egypt 1856-1860, Polona F.20315).jpg",
+  "lessepsRP": "File:Portret van Ferdinand de Lesseps, RP-F-F00670-C.jpg",
+  "canal1869": "File:Le Canal Maritime de Suez 1869 (148057694).jpg",
+  "statue": "File:Statue of de Lesseps.jpg",
+  "anefo123": "File:Collectie Fotocollectiie Afdrukken ANEFO Rousel, fotonummer 157-0123, Bestanddeelnr 157-0123.jpg",
+  "anefo124": "File:Collectie Fotocollectiie Afdrukken ANEFO Rousel, fotonummer 157-0124, Bestanddeelnr 157-0124.jpg",
+  "anefo563": "File:Collectie Fotocollectiie Afdrukken ANEFO Rousel, fotonummer 157-0563, Bestanddeelnr 157-0563.jpg",
+  "anefo564": "File:Collectie Fotocollectiie Afdrukken ANEFO Rousel, fotonummer 157-0564, Bestanddeelnr 157-0564.jpg",
+  "mollet": "File:Guy Mollet 1956.jpg",
+  "jeanbart1": "File:Kwestie Suezkanaal. Slagschip Jean Bart van de Franse marine, Bestanddeelnr 907-9214.jpg",
+  "jeanbart2": "File:French battleship Jean Bart in the Suez Canal.jpg",
+  "luns": "File:Vertrek minister Juna en echtgenote naar Saer conferent Londen (Schiphol), Bestanddeelnr 907-9488.jpg",
+  "musketeer": "File:Operation Musketeer.jpg",
+  "ps_air": "File:Port Said from air.jpg",
+  "tanks_ps": "File:British tanks in Port Said.jpg",
+  "paras": "File:Troops of 3rd Battalion Parachute Regiment escort a captured Egyptian soldier on the beach at Port Said.jpg",
+  "blockade": "File:Suez blockade.jpg",
+  "venom": "File:Suez Sea Venom.jpg",
+  "seahawk": "File:Sea Hawk 899 NAS on cat HMS Eagle (R05) Suez 1956.jpg",
+  "naval810": "File:810 Naval Air Squadron bombing.jpg",
+  "tanks_sinai": "File:Tanks Destroyed Sinai.jpg",
+  "archer": "File:Abandoned Egyptian Archer.jpg",
+  "pows": "File:Egyptians POWs ,Suez Crisis.jpg",
+  "armoured": "File:ARMOURED COLUMN ADVANCING FROM ABU AGEILA IN DIRECTION OF ZUEZ CANAL.jpg",
+  "d329": "File:D329-060 SHAREM A-SHEIKH.jpg",
+  "tolk": "File:Dan Tolkovsky (85068).jpg",
+  "il_troops": "File:Israeli troops in sinai war.jpg",
+  "hadani": "File:Dan Hadani collection (990044326380205171).jpg",
+  "simchoni": "File:Asaf Simchoni 1956.jpg",
+  "generals": "File:The Sinai War Generals.jpg",
+  "meitar1": "File:Meitar Collection (997009157357805171.jpg",
+  "meitar2": "File:Meitar Collection (997009157359105171.jpg",
+  "kadesh26": "File:Operation Kadesh. XXVI.jpg",
+  "amb1": "File:Ambulance car being lowered from flight deck; Suez crisis Wellcome L0024925.jpg",
+  "amb2": "File:Suez Crisis; invasion of Egypt, ambulance car Wellcome L0024933.jpg",
+  "wd1": "File:Sinai Campaign withdrawl 15-01-1957.jpg",
+  "wd2": "File:Sinai Campaign withdrawl5-12-1956.jpg",
+  "terug": "File:Terugtocht Israelische troepen uit Egypte (Sinai), Bestanddeelnr 908-1923.jpg",
+  "inruil": "File:Inruil 4 Israelische soldaten voor 520 Egyptenaren bij Rafah, Bestanddeelnr 908-2839.jpg",
+  "colomb": "File:Colombian trops Sinaí 1957.jpg",
+  "yugo": "File:UNEF Yugoslav soldiers 15-01-1957.jpg",
+  "unef1": "File:UNEF in Sinai (1).tif",
+  "unef5": "File:UNEF in Sinai (5).tif",
+  "unef9": "File:UNEF in Sinai (9).tif",
+  "unefrest": "File:UNEF Soldiers in Sinai Resting (1).tif",
+  "finn": "File:Finland's first UN troops to Suez 1957 (7494G; JOKAHBL3D H03-1).tif",
+  "cart1": "File:Uneasy lies the head...? - DPLA - 2ca567ca6a0a67113b0b8c8a9acf8024.jpg",
+  "cart2": "File:Monopolizing the Water Hole - DPLA - 2980c0b83e539225116ffd14513a44c5.jpg",
+  "cart3": "File:Et Tu...? - DPLA - 110ea256cfc907ace3fbb0939d7e81d5.jpg",
+  "cart4": "File:Dummy, Dummy...Who's Got the Dummy? - DPLA - 527f0e10d3c8d9d0bc1fa2777de834b9.jpg",
+  "ahram": "File:Al-Ahram Newspaper Publish Suez Canal Nationalization.jpg",
+  "hamm_lod": "File:MR. Dag Hammarskjöld ARRIVES AT LOD AIRPORT, 1956.jpg",
+  "hamm": "File:Dag Hammarskjöld.jpg",
+  "bg1": "File:13 - Eshkol,Spir,BenGurion.jpg",
+  "bg2": "File:Yitzhak Navon and David Ben-Gurion.jpg",
+  "bandung": "File:Plenary session during the Bandung Conference.png",
+  "zond1": "File:Zondags rijverbod. Controle door Rijkspolitie, Bestanddeelnr 908-1623.jpg",
+  "zond2": "File:Zondags rijverbod. Controle door Rijkspolitie, Bestanddeelnr 908-1624.jpg",
+  "zond3": "File:Geen autos rijverbod met Kerstmis Autos op Utrechtseweg, Bestanddeelnr 908-2102.jpg",
+  "simchoni2": "File:Simchoni Dayan Yafe IDF Lineup.jpg",
+  "pecar_suez1": "File:Zdravko Pečar Suez Crisis (1).tif",
+  "pecar_suez2": "File:Zdravko Pečar Suez Crisis (2).tif",
+  "pecar_cairo": "File:Zdravko Pečar in Cairo.tif",
+  "pecar_giza": "File:Zdravko Pečar in Giza (1).tif",
+  "pecar_egyptian": "File:Zdravko Pečar with an Egyptian (1).tif",
+  "pecar_nile": "File:Zdravko Pečar on the Nile.tif",
+  "dam64": "File:Aswan High Dam, Construction, 1964 (1).jpg",
+  "dam64b": "File:Aswan High Dam, Construction, 1964 (2).jpg",
+  "stamp_gha": "File:GHA 1957 MiNr0006 pm B002.jpg",
+  "telkebir": "File:Henri-Louis Dupray - Bataille de Tel-el-Kebir.jpg"
+ },
+ "films": {
+  "seized": "ia:1956-07-30_Suez_Canal_Seized",
+  "crisis": "ia:1956-08-06_Suez_Crisis",
+  "egypt": "ia:1956-11-01_War_in_Egypt",
+  "neareast": "ia:1956-11-12_Near_East_Crisis",
+  "cease": "ia:1956-11-05_Eisenhower_Re-Elected",
+  "fleet": "ia:1956-09-17_Fleet_Review",
+  "reds": "ia:1956-06-25_Reds_Withdraw",
+  "press": "ia:1956-08-09_Press_Parley",
+  "scale": "ia:1956-04-12_Full_Scale_War_Looms"
+ },
+ "lines": [
+  {
+   "text": "À Alexandrie, un soir de juillet, un homme parle à la radio devant une foule immense. Au milieu de son discours, il prononce un nom : Ferdinand de Lesseps.",
+   "pause": 2.6,
+   "repere": "Le nom de Lesseps"
+  },
+  {
+   "text": "Ce nom n'est pas un hommage, c'est un mot de code. Il ordonne à des officiers et à des ingénieurs égyptiens de prendre le contrôle du canal de Suez.",
+   "pause": 2.1
+  },
+  {
+   "text": "Ce 26 juillet 1956, Nasser a trente-huit ans. Il est au pouvoir depuis quatre ans, et il vient de tout miser sur cette phrase.",
+   "say": "Ce vingt-six juillet mille neuf cent cinquante-six, Nasser a trente-huit ans. Il est au pouvoir depuis quatre ans, et il vient de tout miser sur cette phrase.",
+   "pause": 2.1
+  },
+  {
+   "text": "Le canal le plus important du monde vient de changer de mains, sans un coup de feu. Comment un seul homme a-t-il pu défier à la fois la Grande-Bretagne et la France ?",
+   "pause": 3.6
+  },
+  {
+   "text": "Et pourquoi, trois mois plus tard, ces deux empires ont-ils reculé, alors que leurs soldats avaient gagné chaque bataille ?",
+   "pause": 5.5
+  },
+  {
+   "text": "Ce canal, ce sont des ouvriers égyptiens qui l'ont creusé, pour une compagnie en grande partie française, dirigée par Ferdinand de Lesseps. Il s'ouvre en 1869.",
+   "say": "Ce canal, ce sont des ouvriers égyptiens qui l'ont creusé, pour une compagnie en grande partie française, dirigée par Ferdinand de Lesseps. Il s'ouvre en mille huit cent soixante-neuf.",
+   "pause": 2.1,
+   "repere": "Un canal qui n'est pas à eux"
+  },
+  {
+   "text": "L'Égypte, endettée, vend ses parts à l'État britannique en 1875 : quarante-quatre pour cent du capital, pour quatre millions de livres.",
+   "say": "L'Égypte, endettée, vend ses parts à l'État britannique en mille huit cent soixante-quinze : quarante-quatre pour cent du capital, pour quatre millions de livres.",
+   "pause": 2.1
+  },
+  {
+   "text": "Sept ans plus tard, en 1882, l'armée britannique occupe le pays. Elle ne le quittera que soixante-quatorze ans après.",
+   "say": "Sept ans plus tard, en mille huit cent quatre-vingt-deux, l'armée britannique occupe le pays. Elle ne le quittera que soixante-quatorze ans après.",
+   "pause": 2.3
+  },
+  {
+   "text": "Les actions de la Compagnie se négocient à Paris et à Londres. Les bateaux passent, les droits de passage partent à l'étranger, et les Égyptiens regardent.",
+   "pause": 2.1
+  },
+  {
+   "text": "À l'entrée du canal, à Port-Saïd, se dresse la statue de Lesseps. Après la nationalisation, elle sera retirée.",
+   "say": "À l'entrée du canal, à Port-Saïde, se dresse la statue de Lesseps. Après la nationalisation, elle sera retirée.",
+   "pause": 2.6
+  },
+  {
+   "text": "En 1952, de jeunes officiers renversent le roi Farouk. Parmi eux, un lieutenant-colonel de trente-quatre ans : Gamal Abdel Nasser.",
+   "say": "En mille neuf cent cinquante-deux, de jeunes officiers renversent le roi Farouk. Parmi eux, un lieutenant-colonel de trente-quatre ans : Gamal Abdel Nasser.",
+   "pause": 2.1
+  },
+  {
+   "text": "Il veut d'abord chasser les Britanniques. En octobre 1954, un accord prévoit leur départ de la zone du canal, par étapes.",
+   "say": "Il veut d'abord chasser les Britanniques. En octobre mille neuf cent cinquante-quatre, un accord prévoit leur départ de la zone du canal, par étapes.",
+   "pause": 2.1
+  },
+  {
+   "text": "Le 26 octobre, quelques jours plus tard, il fête cet accord devant la foule d'Alexandrie. Huit coups de feu éclatent.",
+   "say": "Le vingt-six octobre, quelques jours plus tard, il fête cet accord devant la foule d'Alexandrie. Huit coups de feu éclatent.",
+   "pause": 3.0
+  },
+  {
+   "parole": "nasser54",
+   "start": 48.4,
+   "end": 51.6,
+   "text": "أيها الرجال، ليبقَ كلٌّ في مكانه",
+   "traduction": "Hommes, que chacun reste à sa place !",
+   "pause": 3.6
+  },
+  {
+   "text": "Le tireur, un Frère musulman, le manque. Nasser sort grandi de l'attentat. Il écrase la confrérie, écarte le général Naguib, et gouverne désormais seul.",
+   "pause": 2.1
+  },
+  {
+   "text": "En juin 1956, les derniers soldats britanniques quittent l'Égypte. Dans la rue, l'armée défile avec des chars et des canons venus de l'Est.",
+   "say": "En juin mille neuf cent cinquante-six, les derniers soldats britanniques quittent l'Égypte. Dans la rue, l'armée défile avec des chars et des canons venus de l'Est.",
+   "pause": 2.1
+  },
+  {
+   "text": "Car Nasser s'est armé. En 1955, il a acheté des armes à la Tchécoslovaquie, c'est-à-dire à Moscou. Washington s'inquiète, Londres aussi.",
+   "say": "Car Nasser s'est armé. En mille neuf cent cinquante-cinq, il a acheté des armes à la Tchécoslovaquie, c'est-à-dire à Moscou. Washington s'inquiète, Londres aussi.",
+   "pause": 2.1
+  },
+  {
+   "text": "En avril, le secrétaire général de l'ONU, Dag Hammarskjöld, vient lui parler. Il n'obtient qu'une trêve fragile entre l'Égypte et Israël.",
+   "pause": 2.1
+  },
+  {
+   "text": "Reste son grand projet : le haut barrage d'Assouan, sur le Nil, qui doit irriguer le pays et lui donner de l'électricité. Mais qui paiera ?",
+   "pause": 3.0
+  },
+  {
+   "text": "Le 16 mai, Nasser reconnaît la Chine communiste. Le 19 juillet, les États-Unis retirent leur offre de financer le barrage.",
+   "say": "Le seize mai, Nasser reconnaît la Chine communiste. Le dix-neuf juillet, les États-Unis retirent leur offre de financer le barrage.",
+   "pause": 2.1
+  },
+  {
+   "text": "Nasser apprend la nouvelle à Brioni, en Yougoslavie, où il est avec Nehru et Tito : trois dirigeants qui refusent de choisir entre l'Ouest et l'Est.",
+   "pause": 2.1
+  },
+  {
+   "text": "Sept jours plus tard, il répond : le canal paiera le barrage. Il annonce que ses recettes nettes, environ trente-cinq millions de livres égyptiennes par an, iront à Assouan.",
+   "pause": 4.5
+  },
+  {
+   "text": "À Londres, le Premier ministre Anthony Eden reçoit la nouvelle comme une gifle. Une grande partie du pétrole de l'Europe passe par cette voie d'eau.",
+   "say": "À Londres, le Premier ministre Anthony Éden reçoit la nouvelle comme une gifle. Une grande partie du pétrole de l'Europe passe par cette voie d'eau.",
+   "pause": 2.1,
+   "repere": "Trois capitales"
+  },
+  {
+   "text": "À Paris, le président du Conseil Guy Mollet accuse Nasser d'armer les indépendantistes algériens. Israël, lui, subit depuis Gaza les raids des fedayin.",
+   "pause": 2.1
+  },
+  {
+   "text": "Dès le début d'août, la France et la Grande-Bretagne envoient leurs navires vers la Méditerranée orientale. Une force d'invasion se prépare.",
+   "pause": 2.1
+  },
+  {
+   "text": "Du 16 au 23 août, vingt-deux pays se réunissent à Londres. Ils proposent de confier le canal à une gestion internationale. Nasser refuse.",
+   "pause": 2.1
+  },
+  {
+   "text": "Le diplomate Ivone Kirkpatrick avertit Eden dans une lettre, le 10 septembre : « Si nos réserves d'or disparaissent, la zone sterling se disloque. »",
+   "say": "Le diplomate Ivone Keurk-patrique avertit Éden dans une lettre, le dix septembre : « Si nos réserves d'or disparaissent, la zone sterling se disloque. »",
+   "pause": 4.5
+  },
+  {
+   "text": "Un empire peut-il se permettre une guerre dont sa propre monnaie ne veut pas ? Personne, à Londres, ne semble se poser la question.",
+   "pause": 2.6
+  },
+  {
+   "text": "En septembre, les pilotes européens de la Compagnie quittent leur poste, persuadés que le canal s'arrêtera. Des pilotes égyptiens prennent leur place.",
+   "pause": 2.1
+  },
+  {
+   "text": "Du 22 au 24 octobre, en secret, près de Paris, à Sèvres, des hommes se réunissent. Rien de ce qui s'y dit ne doit être écrit ou raconté.",
+   "say": "Du vingt-deux au vingt-quatre octobre, en secret, près de Paris, à Sèvres, des hommes se réunissent. Rien de ce qui s'y dit ne doit être écrit ou raconté.",
+   "pause": 2.1,
+   "repere": "Sèvres"
+  },
+  {
+   "text": "Il y a là le chef du gouvernement israélien, David Ben Gourion, le Français Christian Pineau et le Britannique Patrick Dean.",
+   "pause": 2.1
+  },
+  {
+   "text": "Le plan est simple. Israël attaquera l'Égypte dans le Sinaï. Londres et Paris exigeront alors que les deux armées s'éloignent du canal, puis enverront leurs troupes « protéger » la voie d'eau.",
+   "pause": 2.6
+  },
+  {
+   "text": "L'ultimatum est écrit d'avance. Le monde croira à une guerre qui éclate. En réalité, tout est déjà décidé. Un secret pareil peut-il tenir ?",
+   "pause": 4.5
+  },
+  {
+   "text": "Les Britanniques voulaient ne rien signer. Ben Gourion exige un texte écrit, et le protocole est signé. Dans les semaines suivantes, Londres tentera de nier son existence.",
+   "pause": 3.6
+  },
+  {
+   "text": "Le 29 octobre, vers quinze heures, des Mustang israéliens attaquent dans le Sinaï. L'opération porte un nom biblique : Kadesh.",
+   "say": "Le vingt-neuf octobre, vers quinze heures, des Mustang israéliens attaquent dans le Sinaï. L'opération porte un nom biblique : Kadèche.",
+   "pause": 2.1,
+   "repere": "Le 29 octobre"
+  },
+  {
+   "text": "Des parachutistes sautent près du col de Mitla. Les blindés israéliens enfoncent les défenses égyptiennes et foncent vers le canal.",
+   "pause": 2.1
+  },
+  {
+   "text": "Le 30 octobre, l'ultimatum franco-britannique tombe : Égyptiens et Israéliens doivent se retirer à quinze kilomètres du canal. Nasser refuse.",
+   "say": "Le trente octobre, l'ultimatum franco-britannique tombe : Égyptiens et Israéliens doivent se retirer à quinze kilomètres du canal. Nasser refuse.",
+   "pause": 2.1
+  },
+  {
+   "text": "Le lendemain, les bombardiers franco-britanniques détruisent les aérodromes égyptiens. En deux jours, l'Égypte perd plus de deux cents avions.",
+   "pause": 2.1
+  },
+  {
+   "text": "Cette nuit-là, Nasser ordonne à ses troupes du Sinaï de se replier vers le canal. Il abandonne le désert pour tenir les villes.",
+   "pause": 2.1
+  },
+  {
+   "text": "Le 1er novembre, Eden déclare aux Communes : « Nous sommes en conflit armé. »",
+   "say": "Le premier novembre, Éden déclare aux Communes : « Nous sommes en conflit armé. » ",
+   "pause": 2.1
+  },
+  {
+   "text": "L'Assemblée générale de l'ONU exige un cessez-le-feu le 2 novembre, par soixante-quatre voix contre cinq. Londres et Paris poursuivent.",
+   "say": "L'Assemblée générale de l'ONU exige un cessez-le-feu le deux novembre, par soixante-quatre voix contre cinq. Londres et Paris poursuivent.",
+   "pause": 2.1
+  },
+  {
+   "text": "En cinq jours, les Israéliens prennent Rafah, El-Arich, Khan Younès. Le 5 novembre, Charm el-Cheikh se rend : 864 prisonniers égyptiens.",
+   "say": "En cinq jours, les Israéliens prennent Rafah, El-Arich, Khan Younès. Le cinq novembre, Charm el-Cheikh se rend : huit cent soixante-quatre prisonniers égyptiens.",
+   "pause": 2.1
+  },
+  {
+   "text": "Nasser parle d'une « guerre du peuple ». À Port-Saïd, on distribue des armes aux civils. La ville attend.",
+   "pause": 3.6
+  },
+  {
+   "text": "Au matin du 5 novembre, des parachutistes britanniques sautent sur l'aérodrome d'El-Gamil, à Port-Saïd. Des parachutistes français prennent pied plus au sud.",
+   "say": "Au matin du cinq novembre, des parachutistes britanniques sautent sur l'aérodrome d'El-Gamil, à Port-Saïde. Des parachutistes français prennent pied plus au sud.",
+   "pause": 2.1,
+   "repere": "Port-Saïd"
+  },
+  {
+   "text": "Le 6, à l'aube, les commandos des Royal Marines débarquent sur les plages. Pour la première fois, des hélicoptères déposent des soldats britanniques en plein combat.",
+   "say": "Le six, à l'aube, les commandos des Royal Marines débarquent sur les plages. Pour la première fois, des hélicoptères déposent des soldats britanniques en plein combat.",
+   "pause": 2.1
+  },
+  {
+   "text": "Des avions décollent des porte-avions qui croisent au large. Des navires de guerre tirent sur la côte. La ville brûle.",
+   "pause": 2.1
+  },
+  {
+   "text": "Les actualités filment des rues criblées d'impacts, des quais couverts de gravats, des habitants penchés sur des blessés. Les morts civils se comptent par centaines.",
+   "pause": 2.6
+  },
+  {
+   "text": "Port-Saïd tombe presque. Les militaires britanniques estiment qu'il leur faut vingt-quatre heures pour tenir tout le canal.",
+   "say": "Port-Saïde tombe presque. Les militaires britanniques estiment qu'il leur faut vingt-quatre heures pour tenir tout le canal.",
+   "pause": 2.1
+  },
+  {
+   "text": "Vingt-quatre heures. C'est le temps qui sépare Eden de la victoire. Mais ailleurs, d'autres capitales ont décidé qu'il n'aurait pas ce temps.",
+   "pause": 5.5
+  },
+  {
+   "text": "À Moscou, le chef du gouvernement soviétique, Nikolaï Boulganine, écrit à Eden, à Mollet et à Ben Gourion. La menace est écrite noir sur blanc.",
+   "pause": 2.1,
+   "repere": "Moscou et Washington"
+  },
+  {
+   "text": "Si les troupes ne se retirent pas, des fusées frapperont Londres et Paris. L'Union soviétique n'a pas encore les missiles pour le faire. L'Occident l'ignore.",
+   "pause": 2.6
+  },
+  {
+   "text": "Au même moment, les chars soviétiques écrasent la révolution hongroise, à Budapest. Washington ne peut pas condamner Moscou en Hongrie et approuver Londres en Égypte.",
+   "pause": 2.1
+  },
+  {
+   "text": "Le président Eisenhower se fait réélire le 6 novembre. Il n'a pas été prévenu du plan. Il est furieux. Comment faire plier un allié sans tirer un coup de feu ?",
+   "say": "Le président Aïzenhaoueur se fait réélire le six novembre. Il n'a pas été prévenu du plan. Il est furieux. Comment faire plier un allié sans tirer un coup de feu ?",
+   "pause": 2.1
+  },
+  {
+   "text": "Washington frappe la livre sterling. Entre le 30 octobre et le 2 novembre, la Banque d'Angleterre perd quarante-cinq millions de dollars de réserves.",
+   "say": "Washington frappe la livre sterling. Entre le trente octobre et le deux novembre, la Banque d'Angleterre perd quarante-cinq millions de dollars de réserves.",
+   "pause": 2.1
+  },
+  {
+   "text": "Eisenhower fait préparer la vente d'une partie des obligations britanniques détenues par le Trésor américain. Le Fonds monétaire international refuse son aide à Londres.",
+   "pause": 2.1
+  },
+  {
+   "text": "L'Arabie saoudite coupe le pétrole à la Grande-Bretagne et à la France. Et les États-Unis refusent de combler le manque, tant que leurs troupes ne partent pas.",
+   "pause": 2.1
+  },
+  {
+   "text": "Le chancelier de l'Échiquier, Harold Macmillan, prévient Eden : les réserves ne tiendront pas devant la dévaluation qui viendrait. En septembre, la lettre de Kirkpatrick disait déjà tout.",
+   "say": "Le chancelier de l'Échiquier, Harold Mac-Millane, prévient Éden : les réserves ne tiendront pas devant la dévaluation qui viendrait. En septembre, la lettre de Keurk-patrique disait déjà tout.",
+   "pause": 5.5
+  },
+  {
+   "text": "Le 6 novembre, Eden annonce le cessez-le-feu. Il ne prévient ni Paris ni Israël. À Paris, on apprend l'arrêt de la guerre en même temps que le monde.",
+   "say": "Le six novembre, Éden annonce le cessez-le-feu. Il ne prévient ni Paris ni Israël. À Paris, on apprend l'arrêt de la guerre en même temps que le monde.",
+   "pause": 2.1,
+   "repere": "Le cessez-le-feu"
+  },
+  {
+   "text": "Il prend effet à deux heures du matin. Les Britanniques sont alors à quelques kilomètres au nord d'El-Kantara, et les chars attendent l'ordre d'avancer.",
+   "pause": 2.1
+  },
+  {
+   "text": "Entre 1 650 et 3 000 Égyptiens sont morts. Les agresseurs comptent 10 morts français, une vingtaine de britanniques et environ 170 israéliens.",
+   "say": "Entre mille six cent cinquante et trois mille Égyptiens sont morts. Les agresseurs comptent dix morts français, une vingtaine de britanniques et environ cent soixante-dix israéliens.",
+   "pause": 3.0
+  },
+  {
+   "text": "Nasser a perdu l'armée du Sinaï, ses avions, ses villes du canal. Il a fait bloquer la voie d'eau : elle ne rouvrira qu'au printemps 1957.",
+   "pause": 2.1
+  },
+  {
+   "text": "Sur le papier, il a tout perdu. Pourquoi, dans le monde arabe, passe-t-il pour le vainqueur ?",
+   "pause": 6.0
+  },
+  {
+   "text": "L'ONU installe une force d'urgence entre les armées. C'est la première fois : on les appellera les Casques bleus. Le Canadien Lester Pearson en a eu l'idée, et recevra le prix Nobel de la paix.",
+   "say": "L'ONU installe une force d'urgence entre les armées. C'est la première fois : on les appellera les Casques bleus. Le Canadien Lester Pirsonne en a eu l'idée, et recevra le prix Nobel de la paix.",
+   "pause": 2.1,
+   "repere": "Le retournement"
+  },
+  {
+   "text": "Dag Hammarskjöld, le secrétaire général, organise la force en quelques jours. Elle n'a jamais existé auparavant.",
+   "pause": 2.1
+  },
+  {
+   "text": "Les premières unités sont danoises et colombiennes. D'autres viendront de Norvège, de Finlande, de Yougoslavie.",
+   "pause": 2.1
+  },
+  {
+   "text": "Elles s'installent sur la frontière, côté égyptien. Pendant dix ans, rien ne bouge. En mai 1967, Nasser leur demandera de partir.",
+   "say": "Elles s'installent sur la frontière, côté égyptien. Pendant dix ans, rien ne bouge. En mai mille neuf cent soixante-sept, Nasser leur demandera de partir.",
+   "pause": 2.6
+  },
+  {
+   "text": "Le 22 décembre 1956, le dernier soldat franco-britannique quitte l'Égypte. En mars 1957, Israël se retire à son tour du Sinaï et de Gaza.",
+   "say": "Le vingt-deux décembre mille neuf cent cinquante-six, le dernier soldat franco-britannique quitte l'Égypte. En mars mille neuf cent cinquante-sept, Israël se retire à son tour du Sinaï et de Gaza.",
+   "pause": 2.1
+  },
+  {
+   "text": "Avant de partir, l'armée israélienne détruit routes et voies ferrées dans le Sinaï. En janvier 1957, quatre soldats israéliens sont échangés contre 520 Égyptiens, à Rafah.",
+   "say": "Avant de partir, l'armée israélienne détruit routes et voies ferrées dans le Sinaï. En janvier mille neuf cent cinquante-sept, quatre soldats israéliens sont échangés contre cinq cent vingt Égyptiens, à Rafah.",
+   "pause": 2.1
+  },
+  {
+   "text": "À Londres, Eden est accusé d'avoir menti au Parlement. Il démissionne le 9 janvier 1957. Harold Macmillan lui succède.",
+   "say": "À Londres, Éden est accusé d'avoir menti au Parlement. Il démissionne le neuf janvier mille neuf cent cinquante-sept. Harold Mac-Millane lui succède.",
+   "pause": 2.1
+  },
+  {
+   "text": "En France, l'essence est rationnée du 29 novembre 1956 à juillet 1957. Aux Pays-Bas, les voitures restent au garage le dimanche.",
+   "say": "En France, l'essence est rationnée du vingt-neuf novembre mille neuf cent cinquante-six à juillet mille neuf cent cinquante-sept. Aux Pays-Bas, les voitures restent au garage le dimanche.",
+   "pause": 2.1
+  },
+  {
+   "text": "La leçon est brutale. Ni la Grande-Bretagne ni la France ne peuvent plus mener une guerre sans l'accord des États-Unis. L'ère des empires s'achève, et le dit enfin.",
+   "pause": 2.6
+  },
+  {
+   "text": "Macmillan accélère la décolonisation. En mars 1957, le Ghana devient le premier pays d'Afrique noire indépendant. Dans les années qui suivent, des dizaines de colonies le suivront.",
+   "say": "Mac-Millane accélère la décolonisation. En mars mille neuf cent cinquante-sept, le Ghana devient le premier pays d'Afrique noire indépendant. Dans les années qui suivent, des dizaines de colonies le suivront.",
+   "pause": 2.1
+  },
+  {
+   "text": "Au Caire, le vaincu est devenu un héros pour tout le monde arabe, et pour une Afrique qui cherche à son tour à se libérer.",
+   "pause": 2.6
+  },
+  {
+   "text": "Il en paie aussi le prix. Environ soixante-quinze mille Juifs d'Égypte sont poussés à partir, après une proclamation qui les désigne comme des ennemis de l'État.",
+   "pause": 4.5
+  },
+  {
+   "text": "Nasser ne remercie pas Eisenhower. En public, il dit devoir son salut à Khrouchtchev. En privé, il admet que la pression économique américaine l'a sauvé.",
+   "say": "Nasser ne remercie pas Aïzenhaoueur. En public, il dit devoir son salut à Khrouchtchev. En privé, il admet que la pression économique américaine l'a sauvé.",
+   "pause": 2.1
+  },
+  {
+   "text": "Le haut barrage d'Assouan sera construit avec l'aide soviétique. Un historien note que le dénouement a donné à Nasser une idée exagérée de sa propre force.",
+   "pause": 2.1
+  },
+  {
+   "text": "Washington comble le vide. Le 5 janvier 1957, Eisenhower demande au Congrès le droit d'envoyer des troupes au Moyen-Orient, à la demande d'un pays menacé par Moscou.",
+   "say": "Washington comble le vide. Le cinq janvier mille neuf cent cinquante-sept, Aïzenhaoueur demande au Congrès le droit d'envoyer des troupes au Moyen-Orient, à la demande d'un pays menacé par Moscou.",
+   "pause": 2.1
+  },
+  {
+   "text": "Onze ans plus tard, en juin 1967, cette idée lui coûtera le Sinaï, repris par Israël en six jours.",
+   "say": "Onze ans plus tard, en juin mille neuf cent soixante-sept, cette idée lui coûtera le Sinaï, repris par Israël en six jours.",
+   "pause": 4.5
+  },
+  {
+   "text": "Le soir du 26 juillet 1956, quand il prononce le nom de Lesseps, Nasser croit parler à la fin d'un empire. Il avait raison.",
+   "say": "Le soir du vingt-six juillet mille neuf cent cinquante-six, quand il prononce le nom de Lesseps, Nasser croit parler à la fin d'un empire. Il avait raison.",
+   "pause": 2.1,
+   "repere": "Le nom de Lesseps, encore"
+  },
+  {
+   "text": "Mais ce n'est pas lui qui l'a fait tomber. Ce sont des réserves d'or, des obligations américaines et une livre qui flanchait. Qui, ce soir-là, avait vraiment gagné ?",
+   "pause": 6.0
+  }
+ ],
+ "shots": [
+  {
+   "type": "film",
+   "film": "seized",
+   "start": "0:10.0",
+   "cadre": "entier",
+   "from": 0,
+   "to": "L0@0.5"
+  },
+  {
+   "type": "film",
+   "film": "seized",
+   "start": "0:16.9",
+   "cadre": "entier",
+   "from": "L0@0.5",
+   "to": "L1"
+  },
+  {
+   "image": "lessepsRP",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L1",
+   "to": "L2"
+  },
+  {
+   "type": "film",
+   "film": "seized",
+   "start": "0:09.5",
+   "speed": 0.8,
+   "cadre": "entier",
+   "from": "L2",
+   "to": "L3"
+  },
+  {
+   "type": "film",
+   "film": "seized",
+   "start": "0:20.0",
+   "cadre": "entier",
+   "from": "L3",
+   "to": "L3@0.5"
+  },
+  {
+   "type": "film",
+   "film": "seized",
+   "start": "0:26.4",
+   "cadre": "entier",
+   "from": "L3@0.5",
+   "to": "L4"
+  },
+  {
+   "image": "ahram",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L4",
+   "to": "L4@0.5"
+  },
+  {
+   "image": "ahram",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.92
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.8600000000000001
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L4@0.5",
+   "to": "L5"
+  },
+  {
+   "image": "tour63",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L5",
+   "to": "L5@0.5"
+  },
+  {
+   "image": "canal1867",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L5@0.5",
+   "to": "L6"
+  },
+  {
+   "image": "canal1889",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L6",
+   "to": "L7"
+  },
+  {
+   "image": "telkebir",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L7",
+   "to": "L8"
+  },
+  {
+   "image": "frith",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L8",
+   "to": "L8@0.5"
+  },
+  {
+   "image": "frith",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.92
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.8600000000000001
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L8@0.5",
+   "to": "L9"
+  },
+  {
+   "image": "statue",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L9",
+   "to": "L10"
+  },
+  {
+   "image": "cairo4",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L10",
+   "to": "L11"
+  },
+  {
+   "image": "pecar_cairo",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.9
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L11",
+   "to": "L12"
+  },
+  {
+   "image": "alex1",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L12",
+   "to": "L13"
+  },
+  {
+   "image": "alex2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L13",
+   "to": "L14"
+  },
+  {
+   "image": "cairo2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L14",
+   "to": "L14@0.5"
+  },
+  {
+   "image": "cairo2",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.5,
+     0.85
+    ],
+    [
+     1,
+     0.45,
+     0.5,
+     0.7999999999999999
+    ]
+   ],
+   "from": "L14@0.5",
+   "to": "L15"
+  },
+  {
+   "type": "film",
+   "film": "reds",
+   "start": "1:04.0",
+   "cadre": "entier",
+   "from": "L15",
+   "to": "L15@0.5"
+  },
+  {
+   "type": "film",
+   "film": "reds",
+   "start": "1:10.1",
+   "cadre": "entier",
+   "from": "L15@0.5",
+   "to": "L16"
+  },
+  {
+   "type": "film",
+   "film": "reds",
+   "start": "1:28.0",
+   "cadre": "entier",
+   "from": "L16",
+   "to": "L16@0.5"
+  },
+  {
+   "type": "film",
+   "film": "reds",
+   "start": "1:34.2",
+   "cadre": "entier",
+   "from": "L16@0.5",
+   "to": "L17"
+  },
+  {
+   "type": "film",
+   "film": "scale",
+   "start": "1:04.0",
+   "cadre": "entier",
+   "from": "L17",
+   "to": "L17@0.5"
+  },
+  {
+   "type": "film",
+   "film": "scale",
+   "start": "1:09.4",
+   "cadre": "entier",
+   "from": "L17@0.5",
+   "to": "L18"
+  },
+  {
+   "image": "dam64b",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L18",
+   "to": "L18@0.5"
+  },
+  {
+   "image": "dam64b",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.92
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.8600000000000001
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L18@0.5",
+   "to": "L19"
+  },
+  {
+   "image": "cart4",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L19",
+   "to": "L20"
+  },
+  {
+   "image": "nas_brioni",
+   "keys": [
+    [
+     0,
+     0.3,
+     0.28,
+     0.5
+    ],
+    [
+     1,
+     0.3,
+     0.28,
+     0.45
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L20",
+   "to": "L20@0.5"
+  },
+  {
+   "image": "nas_brioni",
+   "keys": [
+    [
+     0,
+     0.3,
+     0.28,
+     0.45
+    ],
+    [
+     1,
+     0.3,
+     0.28,
+     0.8
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L20@0.5",
+   "to": "L21"
+  },
+  {
+   "type": "film",
+   "film": "egypt",
+   "start": "0:30.0",
+   "speed": 0.5,
+   "cadre": "entier",
+   "from": "L21",
+   "to": "L21@0.5"
+  },
+  {
+   "image": "canal1869",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L21@0.5",
+   "to": "L22"
+  },
+  {
+   "type": "film",
+   "film": "cease",
+   "start": "1:22.0",
+   "cadre": "entier",
+   "from": "L22",
+   "to": "L23"
+  },
+  {
+   "image": "mollet",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L23",
+   "to": "L23@0.5"
+  },
+  {
+   "image": "mollet",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.92
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.8600000000000001
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L23@0.5",
+   "to": "L24"
+  },
+  {
+   "image": "jeanbart2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L24",
+   "to": "L25"
+  },
+  {
+   "image": "anefo123",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L25",
+   "to": "L25@0.5"
+  },
+  {
+   "image": "luns",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L25@0.5",
+   "to": "L26"
+  },
+  {
+   "image": "anefo563",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L26",
+   "to": "L26@0.5"
+  },
+  {
+   "image": "anefo563",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.5,
+     0.85
+    ],
+    [
+     1,
+     0.45,
+     0.5,
+     0.7999999999999999
+    ]
+   ],
+   "from": "L26@0.5",
+   "to": "L27"
+  },
+  {
+   "image": "cart2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L27",
+   "to": "L28"
+  },
+  {
+   "type": "film",
+   "film": "seized",
+   "start": "0:26.0",
+   "cadre": "entier",
+   "from": "L28",
+   "to": "L29"
+  },
+  {
+   "image": "bg2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L29",
+   "to": "L30"
+  },
+  {
+   "image": "bg1",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L30",
+   "to": "L31"
+  },
+  {
+   "image": "generals",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L31",
+   "to": "L31@0.5"
+  },
+  {
+   "image": "generals",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.5,
+     0.85
+    ],
+    [
+     1,
+     0.45,
+     0.5,
+     0.7999999999999999
+    ]
+   ],
+   "from": "L31@0.5",
+   "to": "L32"
+  },
+  {
+   "image": "tolk",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L32",
+   "to": "L32@0.5"
+  },
+  {
+   "image": "tolk",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.5,
+     0.85
+    ],
+    [
+     1,
+     0.45,
+     0.5,
+     0.7999999999999999
+    ]
+   ],
+   "from": "L32@0.5",
+   "to": "L33"
+  },
+  {
+   "image": "simchoni",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L33",
+   "to": "L33@0.5"
+  },
+  {
+   "image": "simchoni",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.5,
+     0.85
+    ],
+    [
+     1,
+     0.45,
+     0.5,
+     0.7999999999999999
+    ]
+   ],
+   "from": "L33@0.5",
+   "to": "L34"
+  },
+  {
+   "image": "il_troops",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L34",
+   "to": "L35"
+  },
+  {
+   "image": "armoured",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L35",
+   "to": "L36"
+  },
+  {
+   "image": "hadani",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L36",
+   "to": "L36@0.5"
+  },
+  {
+   "image": "hadani",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.5,
+     0.85
+    ],
+    [
+     1,
+     0.45,
+     0.5,
+     0.7999999999999999
+    ]
+   ],
+   "from": "L36@0.5",
+   "to": "L37"
+  },
+  {
+   "image": "naval810",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L37",
+   "to": "L38"
+  },
+  {
+   "image": "tanks_sinai",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L38",
+   "to": "L39"
+  },
+  {
+   "type": "film",
+   "film": "cease",
+   "start": "1:35.0",
+   "cadre": "entier",
+   "from": "L39",
+   "to": "L40"
+  },
+  {
+   "type": "film",
+   "film": "egypt",
+   "start": "2:30.0",
+   "cadre": "entier",
+   "from": "L40",
+   "to": "L41"
+  },
+  {
+   "image": "d329",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L41",
+   "to": "L41@0.5"
+  },
+  {
+   "image": "d329",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.5,
+     0.85
+    ],
+    [
+     1,
+     0.45,
+     0.5,
+     0.7999999999999999
+    ]
+   ],
+   "from": "L41@0.5",
+   "to": "L42"
+  },
+  {
+   "image": "pecar_suez1",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L42",
+   "to": "L43"
+  },
+  {
+   "image": "musketeer",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L43",
+   "to": "L43@0.5"
+  },
+  {
+   "type": "film",
+   "film": "neareast",
+   "start": "0:05.0",
+   "cadre": "entier",
+   "from": "L43@0.5",
+   "to": "L44"
+  },
+  {
+   "image": "paras",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L44",
+   "to": "L44@0.5"
+  },
+  {
+   "image": "paras",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.5,
+     0.85
+    ],
+    [
+     1,
+     0.45,
+     0.5,
+     0.7999999999999999
+    ]
+   ],
+   "from": "L44@0.5",
+   "to": "L45"
+  },
+  {
+   "image": "seahawk",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L45",
+   "to": "L45@0.5"
+  },
+  {
+   "image": "venom",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L45@0.5",
+   "to": "L46"
+  },
+  {
+   "type": "film",
+   "film": "neareast",
+   "start": "0:30.0",
+   "cadre": "entier",
+   "from": "L46",
+   "to": "L46@0.5"
+  },
+  {
+   "type": "film",
+   "film": "neareast",
+   "start": "0:35.8",
+   "cadre": "entier",
+   "from": "L46@0.5",
+   "to": "L47"
+  },
+  {
+   "image": "ps_air",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L47",
+   "to": "L48"
+  },
+  {
+   "type": "film",
+   "film": "neareast",
+   "start": "0:56.0",
+   "cadre": "entier",
+   "from": "L48",
+   "to": "L48@0.5"
+  },
+  {
+   "type": "film",
+   "film": "neareast",
+   "start": "1:02.8",
+   "cadre": "entier",
+   "from": "L48@0.5",
+   "to": "L49"
+  },
+  {
+   "image": "bandung",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L49",
+   "to": "L50"
+  },
+  {
+   "image": "cart3",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L50",
+   "to": "L50@0.5"
+  },
+  {
+   "image": "cart3",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.92
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.8600000000000001
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L50@0.5",
+   "to": "L51"
+  },
+  {
+   "type": "film",
+   "film": "neareast",
+   "start": "1:20.0",
+   "cadre": "entier",
+   "from": "L51",
+   "to": "L51@0.5"
+  },
+  {
+   "type": "film",
+   "film": "neareast",
+   "start": "1:25.7",
+   "cadre": "entier",
+   "from": "L51@0.5",
+   "to": "L52"
+  },
+  {
+   "type": "film",
+   "film": "egypt",
+   "start": "1:40.0",
+   "cadre": "entier",
+   "from": "L52",
+   "to": "L52@0.5"
+  },
+  {
+   "type": "film",
+   "film": "egypt",
+   "start": "1:55.0",
+   "cadre": "entier",
+   "from": "L52@0.5",
+   "to": "L53"
+  },
+  {
+   "image": "cart1",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L53",
+   "to": "L54"
+  },
+  {
+   "type": "film",
+   "film": "egypt",
+   "start": "1:25.0",
+   "cadre": "entier",
+   "from": "L54",
+   "to": "L55"
+  },
+  {
+   "image": "zond1",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L55",
+   "to": "L56"
+  },
+  {
+   "image": "anefo124",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L56",
+   "to": "L56@0.5"
+  },
+  {
+   "image": "anefo124",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.5,
+     0.85
+    ],
+    [
+     1,
+     0.45,
+     0.5,
+     0.7999999999999999
+    ]
+   ],
+   "from": "L56@0.5",
+   "to": "L57"
+  },
+  {
+   "type": "film",
+   "film": "cease",
+   "start": "1:45.0",
+   "cadre": "entier",
+   "from": "L57",
+   "to": "L57@0.5"
+  },
+  {
+   "type": "film",
+   "film": "cease",
+   "start": "1:51.0",
+   "cadre": "entier",
+   "from": "L57@0.5",
+   "to": "L58"
+  },
+  {
+   "image": "tanks_ps",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L58",
+   "to": "L59"
+  },
+  {
+   "image": "pows",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L59",
+   "to": "L59@0.5"
+  },
+  {
+   "image": "pows",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.5,
+     0.85
+    ],
+    [
+     1,
+     0.45,
+     0.5,
+     0.7999999999999999
+    ]
+   ],
+   "from": "L59@0.5",
+   "to": "L60"
+  },
+  {
+   "image": "blockade",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L60",
+   "to": "L60@0.5"
+  },
+  {
+   "image": "blockade",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.5,
+     0.85
+    ],
+    [
+     1,
+     0.45,
+     0.5,
+     0.7999999999999999
+    ]
+   ],
+   "from": "L60@0.5",
+   "to": "L61"
+  },
+  {
+   "image": "nas_cheer",
+   "keys": [
+    [
+     0,
+     0.6,
+     0.4,
+     0.95
+    ],
+    [
+     1,
+     0.6,
+     0.4,
+     1.0
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L61",
+   "to": "L61@0.5"
+  },
+  {
+   "image": "nas_cheer",
+   "keys": [
+    [
+     0,
+     0.6,
+     0.4,
+     1.0
+    ],
+    [
+     1,
+     0.6,
+     0.4,
+     0.94
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L61@0.5",
+   "to": "L62"
+  },
+  {
+   "image": "pecar_suez2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L62",
+   "to": "L62@0.5"
+  },
+  {
+   "image": "unefrest",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L62@0.5",
+   "to": "L63"
+  },
+  {
+   "image": "hamm",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L63",
+   "to": "L64"
+  },
+  {
+   "image": "colomb",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L64",
+   "to": "L65"
+  },
+  {
+   "image": "unef9",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L65",
+   "to": "L65@0.5"
+  },
+  {
+   "image": "unef9",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.5,
+     0.85
+    ],
+    [
+     1,
+     0.45,
+     0.5,
+     0.7999999999999999
+    ]
+   ],
+   "from": "L65@0.5",
+   "to": "L66"
+  },
+  {
+   "image": "wd2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L66",
+   "to": "L66@0.5"
+  },
+  {
+   "image": "wd1",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L66@0.5",
+   "to": "L67"
+  },
+  {
+   "image": "inruil",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L67",
+   "to": "L67@0.5"
+  },
+  {
+   "image": "terug",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L67@0.5",
+   "to": "L68"
+  },
+  {
+   "type": "film",
+   "film": "cease",
+   "start": "1:55.0",
+   "cadre": "entier",
+   "from": "L68",
+   "to": "L68@0.5"
+  },
+  {
+   "type": "film",
+   "film": "cease",
+   "start": "2:00.5",
+   "cadre": "entier",
+   "from": "L68@0.5",
+   "to": "L69"
+  },
+  {
+   "image": "zond2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L69",
+   "to": "L69@0.5"
+  },
+  {
+   "image": "zond2",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.5,
+     0.85
+    ],
+    [
+     1,
+     0.45,
+     0.5,
+     0.7999999999999999
+    ]
+   ],
+   "from": "L69@0.5",
+   "to": "L70"
+  },
+  {
+   "image": "zond3",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L70",
+   "to": "L70@0.5"
+  },
+  {
+   "image": "zond3",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.5,
+     0.85
+    ],
+    [
+     1,
+     0.45,
+     0.5,
+     0.7999999999999999
+    ]
+   ],
+   "from": "L70@0.5",
+   "to": "L71"
+  },
+  {
+   "image": "stamp_gha",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L71",
+   "to": "L71@0.5"
+  },
+  {
+   "image": "stamp_gha",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.92
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.8600000000000001
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L71@0.5",
+   "to": "L72"
+  },
+  {
+   "image": "cairo3",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L72",
+   "to": "L73"
+  },
+  {
+   "image": "pecar_egyptian",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L73",
+   "to": "L73@0.5"
+  },
+  {
+   "image": "pecar_egyptian",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.5,
+     0.85
+    ],
+    [
+     1,
+     0.45,
+     0.5,
+     0.7999999999999999
+    ]
+   ],
+   "from": "L73@0.5",
+   "to": "L74"
+  },
+  {
+   "type": "film",
+   "film": "press",
+   "start": "0:20.0",
+   "cadre": "entier",
+   "from": "L74",
+   "to": "L74@0.5"
+  },
+  {
+   "type": "film",
+   "film": "press",
+   "start": "0:26.4",
+   "cadre": "entier",
+   "from": "L74@0.5",
+   "to": "L75"
+  },
+  {
+   "image": "dam64",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ],
+   "cadre": "entier",
+   "from": "L75",
+   "to": "L76"
+  },
+  {
+   "type": "film",
+   "film": "egypt",
+   "start": "2:08.0",
+   "cadre": "entier",
+   "from": "L76",
+   "to": "L76@0.5"
+  },
+  {
+   "type": "film",
+   "film": "egypt",
+   "start": "2:14.4",
+   "cadre": "entier",
+   "from": "L76@0.5",
+   "to": "L77"
+  },
+  {
+   "image": "simchoni2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "from": "L77",
+   "to": "L77@0.5"
+  },
+  {
+   "image": "simchoni2",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.5,
+     0.85
+    ],
+    [
+     1,
+     0.45,
+     0.5,
+     0.7999999999999999
+    ]
+   ],
+   "from": "L77@0.5",
+   "to": "L78"
+  },
+  {
+   "type": "film",
+   "film": "seized",
+   "start": "0:12.5",
+   "cadre": "entier",
+   "from": "L78",
+   "to": "L78@0.5"
+  },
+  {
+   "type": "film",
+   "film": "seized",
+   "start": "0:19.4",
+   "cadre": "entier",
+   "from": "L78@0.5",
+   "to": "L79"
+  },
+  {
+   "type": "film",
+   "film": "seized",
+   "start": "0:29.5",
+   "speed": 0.5,
+   "cadre": "entier",
+   "from": "L79",
+   "to": "L79@0.5"
+  },
+  {
+   "type": "film",
+   "film": "seized",
+   "start": "0:35.6",
+   "speed": 0.5,
+   "cadre": "entier",
+   "from": "L79@0.5",
+   "to": "fin"
+  }
+ ],
+ "labels": [
+  {
+   "text": "Alexandrie, juillet 1956",
+   "from": "L0@0.1",
+   "to": "L0@0.5"
+  },
+  {
+   "text": "Al-Ahram, 27 juillet 1956",
+   "from": "L4@0.1",
+   "to": "L4@0.6"
+  },
+  {
+   "text": "Statue de Lesseps, Port-Saïd",
+   "from": "L9@0.1",
+   "to": "L9@0.7"
+  },
+  {
+   "text": "Le Caire, vers 1955",
+   "from": "L10@0.1",
+   "to": "L10@0.6"
+  },
+  {
+   "text": "Le port d'Alexandrie, vers 1950",
+   "from": "L12@0.1",
+   "to": "L12@0.6"
+  },
+  {
+   "text": "Le Caire, vers 1955",
+   "from": "L14@0.1",
+   "to": "L14@0.6"
+  },
+  {
+   "text": "Chantier du haut barrage, 1964",
+   "from": "L18@0.1",
+   "to": "L18@0.6"
+  },
+  {
+   "text": "Timbre de l'indépendance du Ghana, mars 1957",
+   "from": "L71@0.1",
+   "to": "L71@0.6"
+  },
+  {
+   "text": "Brioni, juillet 1956",
+   "from": "L20@0.1",
+   "to": "L20@0.6"
+  },
+  {
+   "text": "Londres, août 1956",
+   "from": "L25@0.1",
+   "to": "L25@0.45"
+  },
+  {
+   "text": "Charm el-Cheikh, 6 novembre 1956",
+   "from": "L41@0.1",
+   "to": "L41@0.6"
+  },
+  {
+   "text": "Port-Saïd, 5 novembre 1956",
+   "from": "L43@0.1",
+   "to": "L43@0.45"
+  },
+  {
+   "text": "Pays-Bas, novembre 1956",
+   "from": "L55@0.1",
+   "to": "L55@0.6"
+  },
+  {
+   "text": "Sinaï, 1957",
+   "from": "L64@0.1",
+   "to": "L64@0.6"
+  },
+  {
+   "text": "Rafah, janvier 1957",
+   "from": "L67@0.1",
+   "to": "L67@0.45"
+  },
+  {
+   "text": "Pays-Bas, novembre 1956",
+   "from": "L69@0.1",
+   "to": "L69@0.6"
+  }
+ ]
+}
