@@ -1,0 +1,572 @@
+{
+ "miniature": [
+  "IL BRISE UNE ARMÉE",
+  "EN UNE MATINÉE"
+ ],
+ "miniature_date": "1896 • ADOUA",
+ "miniature_image": "portrait2",
+ "miniature_visage": [
+  0.5,
+  0.33,
+  0.3
+ ],
+ "slug": "adoua-menelik-1896",
+ "format": "short",
+ "frontieres_format": "short",
+ "structure": "bataille",
+ "collection": "Batailles et résistances",
+ "title": "Adoua : Ménélik II a brisé l'armée italienne en une matinée, 1896",
+ "images": {
+  "portrait": "File:Emperor Menelik (Sahala Mariem).png",
+  "portrait2": "File:Emperor Menelik II.png",
+  "peinture": "File:Bataille d'Adoua peinture éthiopienne.jpg",
+  "peinture2": "File:Ethiopian painting, Battle of Adwa, 1896.jpg",
+  "tapisserie": "File:Battle of Adwa tapestry at Smithsonian 2.png",
+  "adoua1": "File:Adoua 1.jpg",
+  "canon": "File:Musée national d'Ethiopie-Canon de la bataille d'Adwa (2).jpg",
+  "arimondi": "File:Adwa arimondi ellena.jpg",
+  "taytu_pj": "File:Taytu Betul.jpg",
+  "crispi": "File:Ritratto di Francesco Crispi.jpg"
+ },
+ "lines": [
+  {
+   "text": "En une seule matinée, un empereur africain brise une armée européenne.",
+   "pause": 0.6,
+   "direction": "Dry, low, a little incredulous."
+  },
+  {
+   "text": "Comment l'Éthiopie a-t-elle battu l'Italie, en plein partage de l'Afrique ?",
+   "pause": 0.5
+  },
+  {
+   "text": "Le 1er mars 1896, près d'Adoua, Ménélik II aligne plus de 70 000 hommes.",
+   "pause": 0.4,
+   "say": "Le premier mars mille huit cent quatre-vingt-seize, près d'Adoua, Ménélik deux aligne plus de soixante-dix mille hommes."
+  },
+  {
+   "text": "Face à lui, moins de 18 000 soldats italiens, avec leurs canons.",
+   "pause": 0.6,
+   "say": "Face à lui, moins de dix-huit mille soldats italiens, avec leurs canons."
+  },
+  {
+   "text": "Tout part d'un traité, signé en 1889 à Wuchale.",
+   "pause": 0.4,
+   "say": "Tout part d'un traité, signé en mille huit cent quatre-vingt-neuf à Ouchalé."
+  },
+  {
+   "text": "L'article 17 existe en deux versions.",
+   "pause": 0.5,
+   "say": "L'article dix-sept existe en deux versions."
+  },
+  {
+   "text": "En amharique, l'Éthiopie peut passer par l'Italie pour ses relations avec l'Europe.",
+   "pause": 0.5
+  },
+  {
+   "text": "En italien, elle doit : c'est un protectorat.",
+   "pause": 0.7,
+   "direction": "Slower, dry, the word 'doit' held."
+  },
+  {
+   "text": "Ménélik dénonce le traité en 1893.",
+   "pause": 0.4,
+   "say": "Ménélik dénonce le traité en mille huit cent quatre-vingt-treize."
+  },
+  {
+   "text": "En septembre 1895, il appelle tout le pays aux armes.",
+   "pause": 0.5,
+   "say": "En septembre mille huit cent quatre-vingt-quinze, il appelle tout le pays aux armes."
+  },
+  {
+   "text": "Selon son chroniqueur, l'impératrice Taytu conduit une colonne ; son artillerie bombarde le centre italien.",
+   "pause": 0.8,
+   "say": "Selon son chroniqueur, l'impératrice Taïtou conduit une colonne ; son artillerie bombarde le centre italien."
+  },
+  {
+   "text": "À midi, la bataille est jouée.",
+   "pause": 0.9,
+   "direction": "Almost whispered, flat, final."
+  },
+  {
+   "text": "Plus de 6 000 morts dans l'armée italienne, dont deux généraux de brigade.",
+   "pause": 0.6,
+   "say": "Plus de six mille morts dans l'armée italienne, dont deux généraux de brigade."
+  },
+  {
+   "text": "Le chef du gouvernement italien, Francesco Crispi, démissionne.",
+   "pause": 0.5
+  },
+  {
+   "text": "Le 26 octobre 1896, le traité d'Addis-Abeba annule celui de Wuchale.",
+   "pause": 0.5,
+   "say": "Le vingt-six octobre mille huit cent quatre-vingt-seize, le traité d'Addis-Abeba annule celui de Ouchalé."
+  },
+  {
+   "text": "L'Italie reconnaît l'indépendance de l'Éthiopie.",
+   "pause": 0.7
+  },
+  {
+   "text": "Entre « peut » et « doit », Ménélik a choisi la guerre, et gagné sa liberté.",
+   "pause": 0.4,
+   "direction": "Quiet, final."
+  }
+ ],
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "portrait2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.34,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.33,
+     0.44
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "tapisserie",
+   "keys": [
+    [
+     0,
+     0.75,
+     0.3,
+     0.85
+    ],
+    [
+     1,
+     0.7,
+     0.3,
+     0.8
+    ]
+   ],
+   "fx": {
+    "depth": 0,
+    "atmo": "poussiere",
+    "atmo_force": 0.5
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "peinture2",
+   "keys": [
+    [
+     0,
+     0.25,
+     0.4,
+     0.6
+    ],
+    [
+     1,
+     0.32,
+     0.45,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "adoua1",
+   "keys": [
+    [
+     0,
+     0.6,
+     0.5,
+     0.8
+    ],
+    [
+     1,
+     0.6,
+     0.45,
+     0.65
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L6",
+   "image": "portrait",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.35,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.3,
+     0.42
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L8",
+   "image": "peinture",
+   "keys": [
+    [
+     0,
+     0.3,
+     0.3,
+     0.6
+    ],
+    [
+     1,
+     0.2,
+     0.3,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L10",
+   "image": "tapisserie",
+   "keys": [
+    [
+     0,
+     0.25,
+     0.6,
+     0.85
+    ],
+    [
+     1,
+     0.3,
+     0.6,
+     0.8
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L10",
+   "to": "L11",
+   "image": "taytu_pj",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.42,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.4
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L11",
+   "to": "L12",
+   "image": "peinture2",
+   "keys": [
+    [
+     0,
+     0.75,
+     0.65,
+     0.5
+    ],
+    [
+     1,
+     0.68,
+     0.7,
+     0.45
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L12",
+   "to": "L13",
+   "image": "arimondi",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.4,
+     0.55,
+     0.75
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L13",
+   "to": "L14",
+   "image": "crispi",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.35,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.33,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L14",
+   "to": "L16",
+   "image": "canon",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.45,
+     0.5,
+     0.8
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L16",
+   "to": "fin",
+   "image": "portrait2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.33,
+     0.44
+    ],
+    [
+     1,
+     0.5,
+     0.34,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  }
+ ],
+ "stamps": [
+  {
+   "text": "70 000 CONTRE 18 000",
+   "at": "L2@0.8",
+   "until": "L3",
+   "size": 84,
+   "y": 900
+  },
+  {
+   "text": "6 000 MORTS",
+   "at": "L12@0.3",
+   "until": "L13",
+   "size": 100,
+   "y": 900
+  }
+ ],
+ "labels": [
+  {
+   "text": "LE PETIT JOURNAL · 29 MARS 1896",
+   "from": "L10+0.2",
+   "to": "L11-0.1"
+  },
+  {
+   "text": "PEINTURE ÉTHIOPIENNE DE LA BATAILLE",
+   "from": "L2+0.2",
+   "to": "L3-0.1"
+  },
+  {
+   "text": "ILLUSTRATION DE THE GRAPHIC, 1896",
+   "from": "L3+0.2",
+   "to": "L4-0.1"
+  },
+  {
+   "text": "FRANCESCO CRISPI",
+   "from": "L13+0.2",
+   "to": "L14-0.1"
+  },
+  {
+   "text": "CANON D'ADOUA · MUSÉE NATIONAL D'ÉTHIOPIE",
+   "from": "L14+0.2",
+   "to": "L16-0.1"
+  }
+ ],
+ "flash": [
+  "L11"
+ ],
+ "music": {
+  "region": "ethiopie",
+  "sections": [
+   [
+    0,
+    "L2",
+    "mineur",
+    4.2,
+    1
+   ],
+   [
+    "L2",
+    "L6",
+    "mineur",
+    3.8,
+    2
+   ],
+   [
+    "L6",
+    "L11",
+    "mineur",
+    3.6,
+    2
+   ],
+   [
+    "L11",
+    "L13",
+    "majeur",
+    3.8,
+    3
+   ],
+   [
+    "L13",
+    "fin",
+    "sauta",
+    4.2,
+    1
+   ]
+  ],
+  "drone": [
+   [
+    "L12",
+    "L13"
+   ]
+  ],
+  "hits": [
+   [
+    "L11-0.03",
+    0.9
+   ]
+  ]
+ },
+ "hook_date": "1896 · ADOUA",
+ "hook": [
+  "UN EMPEREUR AFRICAIN",
+  "BRISE UNE ARMÉE"
+ ],
+ "header": "ADOUA · ÉTHIOPIE 1896",
+ "end_title": "ADOUA, 1ER MARS 1896",
+ "grade": "sombre",
+ "sous_titres": "bandeaux",
+ "keywords": [
+  "Ménélik II",
+  "Adoua",
+  "1896",
+  "Wuchale",
+  "1889",
+  "article 17",
+  "protectorat",
+  "Taytu",
+  "Crispi",
+  "Addis-Abeba",
+  "70 000",
+  "18 000",
+  "6 000"
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, sober and quiet, a historian telling a story to a friend. Dry and a little incredulous on the first line, steady and factual through the treaty, held on the word 'doit', flat and final after the battle.",
+  "pause": 0.4
+ },
+ "caption": "1er mars 1896 : en une matinée, l'armée de l'empereur Ménélik II brise l'armée italienne à Adoua, et l'Éthiopie reste indépendante. Tout partait d'un seul mot, « peut » ou « doit », dans un traité. Tu connaissais cette histoire ? #histoire #ethiopie",
+ "choix_short": {
+  "candidates": [
+   "Suez 1956 (sujet de l'épisode long de la semaine) : Nasser et le canal ; sa vraie voix n'est pas libre et Nasser a déjà un Short (Mansheya 1954)",
+   "Adoua 1896 (série 9, sujets.md) : un empereur africain bat l'armée italienne en une matinée ; scène reconnue en 2 s, chiffres concrets, nombreuses archives libres",
+   "Une personnalité à vraie voix libre : conseil du jour = « libre » (pas de voix imposée) ; Sankara, Sélassié et Nasser déjà faits, aucune nouvelle voix libre pour un autre sujet"
+  ],
+  "pris": "Adoua 1896 : Ménélik II brise l'armée italienne",
+  "pourquoi": "Victoire improbable d'un souverain africain face à une armée européenne, la mécanique des Shorts qui font 100 000 vues dans la niche ; chocs chiffrés (70 000 contre 18 000, 6 000 morts) ; ouvre par un visage reconnaissable, comme nos meilleurs Shorts (date + lieu + défi, Sélassié 1936) ; région et époque nouvelles pour la semaine (Corne de l'Afrique, XIXe siècle, après Égypte, Afrique du Sud, Angola, Burkina) ; jamais fait en Short."
+ },
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/MhYICa50fEo",
+   "vues": 4100000,
+   "reprend": "un seul visage qui remplit le cadre dès la 1re image et bouge : ici Ménélik II en gros plan, en tenue impériale ; format court dense. Transcription indisponible : jugé sur titre et miniature."
+  },
+  {
+   "url": "https://www.youtube.com/shorts/OqbVyIfT2Uw",
+   "vues": 510000,
+   "reprend": "un titre en question sur un fait que chacun peut vérifier, ouverte dès la 2e phrase (« Comment l'Éthiopie a-t-elle battu l'Italie… ») et résolue à la fin ; ~70 s. Transcription indisponible."
+  },
+  {
+   "url": "https://www.youtube.com/shorts/KryMz9n19Eg",
+   "vues": 600000,
+   "reprend": "des chiffres dits secs et un adversaire nommé (70 000 contre 18 000, 6 000 morts). Transcription indisponible."
+  }
+ ],
+ "rarete": {
+  "recherche": "Adoua 1896 Ménélik Italie bataille traité de Wuchale",
+  "verdict": "traité",
+  "videos": [],
+  "angle": "Pas la bataille racontée en tactique : un seul mot d'un traité, « peut » en amharique, « doit » en italien, qui a déclenché la guerre ; peintures éthiopiennes de l'époque comme preuves."
+ },
+ "note_voix_archives": "paroles conseil du 26/12/2026 : « libre ». Aucun enregistrement de voix n'existe pour 1896 (ni Ménélik ni Taytu) : pas de phrase « parole ». Aucune voix recréée.",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Bataille_d%27Adoua (1er mars 1896 ; contact vers 5-6 h, issue claire vers midi ; Éthiopiens 73 000 à plus de 100 000 ; Italiens 14 500 à 17 700 ; 6 000 à 7 000 morts italiens ; Dabormida, Arimondi, Galliano tués, Albertone prisonnier ; Taytu : colonne avec le clergé, artillerie sur le centre italien selon le chroniqueur Gebre Selassie ; Wuchale 2 mai 1889, art. 17 ; dénonciation 12 février 1893 ; traité d'Addis-Abeba 26 octobre 1896)",
+  "https://en.wikipedia.org/wiki/Battle_of_Adwa (Ethiopian 73,000-100,000+, Italian 14,519-17,770 ; art. 17 amharique « may », italien protectorat ; awaj de septembre 1895 ; défaite et chute du gouvernement Crispi ; traité d'Addis-Abeba reconnaît l'indépendance)",
+  "Calcul : « plus de 70 000 » = bas de la fourchette 73 000-100 000+ ; « moins de 18 000 » = haut de la fourchette 14 519-17 770"
+ ]
+}

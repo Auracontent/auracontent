@@ -225,6 +225,7 @@ Rois, reines, guerriers, explorateurs, commerçants, savants, diplomates et pers
 - [ ] La conférence de Berlin (1884-1885) : comment les puissances européennes organisèrent le partage colonial de l'Afrique — épisode phare : le nom de la chaîne
   ↳ va de pair avec les frontières africaines (série 11)
 - [ ] La bataille d'Adoua : comment l'Éthiopie résista à l'invasion italienne — le 1er mars 1896
+  - short : 2026-12-26-adoua-menelik-1896
   ↳ recoupe Menelik II (série 4)
 - [ ] La guerre des Zoulous contre les Britanniques : la bataille d'Isandlwana
   ↳ même guerre et mêmes jours que Rorke's Drift : à fusionner, ou Rorke's Drift sous l'angle de la mémoire
