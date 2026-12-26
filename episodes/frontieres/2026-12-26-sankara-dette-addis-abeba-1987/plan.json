@@ -1,0 +1,562 @@
+{
+ "slug": "sankara-dette-addis-abeba-1987",
+ "format": "short",
+ "frontieres_format": "short",
+ "images": {
+  "cia": "File:Photo of Thomas Sankara by CIA.png",
+  "photo": "File:Thomas Sankara photo.png",
+  "harlem": "File:Thomas Sankara in Harlem (1984).png",
+  "militant": "File:Thomas Sankara in the Militant, 1987.jpg",
+  "hall": "File:Africa Hall at UNECA in Addis Ababa (198999494).jpg",
+  "hall2": "File:Africa Hall at UNECA in Addis Ababa (198999920).jpg",
+  "addis": "File:Addis Ababa, Ethiopian capital city, in 1980s.jpg",
+  "berlin": "File:Berlin Conference, 1884–85.jpg",
+  "salle": "File:Salle du conseil de l’entente du Mémorial Thomas Sankara.jpg",
+  "compaore": "File:Blaise Compaoré 2010 monochrome.jpg",
+  "theatre": "File:COLLECTIE TROPENMUSEUM Het grote theater in Ouagadougou met twee standbeelden van olifanten aan weerszijden TMnr 20010437.jpg"
+ },
+ "lines": [
+  {
+   "text": "Devant les chefs d'État d'Afrique, un homme annonce qu'il ne sera plus là.",
+   "pause": 0.6,
+   "direction": "Dry, low, a little incredulous."
+  },
+  {
+   "text": "Thomas Sankara a 37 ans, il préside le Burkina Faso, et il parle de dette.",
+   "pause": 0.5,
+   "say": "Thomas Sankara a trente-sept ans, il préside le Burkina Faso, et il parle de dette."
+  },
+  {
+   "text": "Le 29 juillet 1987, à Addis-Abeba, il prend la parole au sommet de l'OUA.",
+   "pause": 0.5,
+   "say": "Le vingt-neuf juillet mille neuf cent quatre-vingt-sept, à Addis-Abeba, il prend la parole au sommet de l'O.U.A."
+  },
+  {
+   "text": "Pour lui, la dette remonte aux origines du colonialisme.",
+   "pause": 0.5
+  },
+  {
+   "text": "Il le dit sans détour : son pays n'a pas de quoi payer.",
+   "pause": 0.4
+  },
+  {
+   "text": "Si nous ne payons pas, dit-il, nos bailleurs de fonds ne mourront pas.",
+   "pause": 0.5
+  },
+  {
+   "text": "Il réclame donc un front commun, pour que personne ne tombe seul.",
+   "pause": 0.6
+  },
+  {
+   "text": "Puis il prévient : « Si le Burkina Faso tout seul refuse de payer la dette,",
+   "pause": 0.1,
+   "direction": "Steady, quoting him, slower on the last words."
+  },
+  {
+   "text": "je ne serai pas là à la prochaine conférence ! »",
+   "pause": 0.9,
+   "direction": "Almost flat, held."
+  },
+  {
+   "text": "Avec le soutien de tous, ajoute-t-il, l'Afrique pourrait éviter de payer.",
+   "pause": 0.7
+  },
+  {
+   "text": "Le 15 octobre 1987, 78 jours plus tard, Sankara est tué à Ouagadougou.",
+   "pause": 0.9,
+   "say": "Le quinze octobre mille neuf cent quatre-vingt-sept, soixante-dix-huit jours plus tard, Sankara est tué à Ouagadougou.",
+   "direction": "Slow and low, flat, no emphasis."
+  },
+  {
+   "text": "Douze autres personnes meurent avec lui, au Conseil de l'entente.",
+   "pause": 0.6
+  },
+  {
+   "text": "Son compagnon Blaise Compaoré lui succède et gouverne jusqu'en 2014.",
+   "pause": 0.5,
+   "say": "Son compagnon Blaise Compaoré lui succède et gouverne jusqu'en deux mille quatorze."
+  },
+  {
+   "text": "Il n'y aura pas de prochaine conférence pour l'homme qui avait rebaptisé son pays.",
+   "pause": 0.4,
+   "direction": "Quiet, final."
+  }
+ ],
+ "shots": [
+  {
+   "image": "photo",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.43,
+     0.56
+    ]
+   ],
+   "fx": {
+    "depth": 0,
+    "atmo": "poussiere"
+   },
+   "atmo_force": 0.5,
+   "from": 0,
+   "to": "L1"
+  },
+  {
+   "image": "harlem",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.46,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "from": "L1",
+   "to": "L2",
+   "cadre": "entier"
+  },
+  {
+   "image": "addis",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.86
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   },
+   "from": "L2",
+   "to": "L3"
+  },
+  {
+   "image": "berlin",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier",
+   "from": "L3",
+   "to": "L4"
+  },
+  {
+   "image": "hall",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.46,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "from": "L4",
+   "to": "L5",
+   "cadre": "entier"
+  },
+  {
+   "image": "cia",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.46,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "from": "L5",
+   "to": "L6",
+   "cadre": "entier"
+  },
+  {
+   "image": "militant",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.46,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "from": "L6",
+   "to": "L7",
+   "cadre": "entier"
+  },
+  {
+   "type": "citation",
+   "image": "cia",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.4,
+     1.0
+    ],
+    [
+     1,
+     0.55,
+     0.4,
+     0.9
+    ]
+   ],
+   "text": "Si le Burkina Faso tout seul refuse de payer la dette, je ne serai pas là à la prochaine conférence !",
+   "qui": "THOMAS SANKARA",
+   "source": "ADDIS-ABEBA · 29 JUILLET 1987",
+   "from": "L7",
+   "to": "L9"
+  },
+  {
+   "image": "militant",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.46,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "from": "L9",
+   "to": "L10",
+   "cadre": "entier"
+  },
+  {
+   "image": "theatre",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier",
+   "from": "L10",
+   "to": "L11"
+  },
+  {
+   "image": "salle",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.3,
+     0.6
+    ],
+    [
+     1,
+     0.45,
+     0.27,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "from": "L11",
+   "to": "L12"
+  },
+  {
+   "image": "compaore",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.6,
+     0.9
+    ],
+    [
+     1,
+     0.45,
+     0.58,
+     0.8
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "from": "L12",
+   "to": "L13"
+  },
+  {
+   "image": "photo",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.85
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "from": "L13",
+   "to": "fin"
+  }
+ ],
+ "structure": "compte à rebours",
+ "collection": "Souverains",
+ "anniversaire": "07-29",
+ "title": "Sankara défie l'OUA sur la dette en 1987 : 78 jours avant sa mort",
+ "miniature": [
+  "IL REFUSE LA DETTE",
+  "78 JOURS AVANT SA MORT"
+ ],
+ "miniature_date": "1987 • ADDIS-ABEBA",
+ "miniature_image": "harlem",
+ "miniature_visage": [
+  0.4,
+  0.3,
+  0.45
+ ],
+ "stamps": [
+  {
+   "text": "78 JOURS",
+   "at": "L10@0.5",
+   "until": "L11",
+   "size": 100,
+   "y": 900
+  }
+ ],
+ "labels": [
+  {
+   "text": "ADDIS-ABEBA · ANNÉES 1980",
+   "from": "L2+0.2",
+   "to": "L3-0.1"
+  },
+  {
+   "text": "CARICATURE · BERLIN 1884-85",
+   "from": "L3+0.2",
+   "to": "L4-0.1"
+  },
+  {
+   "text": "AFRICA HALL · PHOTO RÉCENTE",
+   "from": "L4+0.2",
+   "to": "L5-0.1"
+  },
+  {
+   "text": "THÉÂTRE · OUAGADOUGOU",
+   "from": "L10+0.2",
+   "to": "L11-0.1"
+  },
+  {
+   "text": "MÉMORIAL THOMAS SANKARA",
+   "from": "L11+0.2",
+   "to": "L12-0.1"
+  },
+  {
+   "text": "BLAISE COMPAORÉ · 2010",
+   "from": "L12+0.2",
+   "to": "L13-0.1"
+  }
+ ],
+ "flash": [
+  "L10"
+ ],
+ "music": {
+  "region": "sahel",
+  "sections": [
+   [
+    0,
+    "L3",
+    "mineur",
+    4.2,
+    1
+   ],
+   [
+    "L3",
+    "L7",
+    "mineur",
+    3.8,
+    2
+   ],
+   [
+    "L7",
+    "L10",
+    "mineur",
+    3.6,
+    3
+   ],
+   [
+    "L10",
+    "L12",
+    "mineur",
+    4.2,
+    2
+   ],
+   [
+    "L12",
+    "fin",
+    "sauta",
+    4.2,
+    1
+   ]
+  ],
+  "drone": [
+   [
+    "L11",
+    "L12"
+   ]
+  ],
+  "hits": [
+   [
+    "L10-0.03",
+    0.9
+   ]
+  ]
+ },
+ "hook_date": "1987 · ADDIS-ABEBA",
+ "hook": [
+  "DEVANT TOUS LES CHEFS",
+  "IL ANNONCE SON ABSENCE"
+ ],
+ "header": "SANKARA · LA DETTE 1987",
+ "end_title": "LA PROCHAINE CONFÉRENCE",
+ "grade": "sombre",
+ "sous_titres": "bandeaux",
+ "keywords": [
+  "Sankara",
+  "Addis-Abeba",
+  "OUA",
+  "1987",
+  "37 ans",
+  "dette",
+  "colonialisme",
+  "78 jours",
+  "Compaoré",
+  "2014"
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, sober and quiet, a historian telling a story to a friend. Dry and a little incredulous on the first line, steady and factual on the argument, slower and flat on the quoted warning and the killing, quiet and final on the last line.",
+  "pause": 0.4
+ },
+ "caption": "29 juillet 1987, Addis-Abeba : Thomas Sankara dit aux chefs d'État africains que la dette remonte au colonialisme, et qu'il ne sera pas là à la prochaine conférence si son pays refuse seul de payer. Il est tué 78 jours plus tard. Tu connaissais cette histoire ? #histoire #burkinafaso #sankara",
+ "choix_short": {
+  "candidates": [
+   "Adoua 1896 : Ménélik brise l'armée italienne (fait la veille, pas de voix libre)",
+   "Sankara 1987 : le discours sur la dette à Addis-Abeba et la phrase sur la prochaine conférence, 78 jours avant son assassinat (sujet imposé)",
+   "Mandela / Sélassié : voix libres déjà utilisées en Short"
+  ],
+  "pris": "Sankara 1987, la dette devant l'OUA (sujet imposé au lancement)",
+  "pourquoi": "Sujet imposé, qui passe avant tout. Choc concret et compte à rebours (78 jours), personnage reconnu en 2 s, conflit contre les créanciers ; le Short du 25/12 racontait le changement de nom de 1984, pas cette scène."
+ },
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/MhYICa50fEo",
+   "vues": 4100000,
+   "reprend": "21 s, un seul visage qui remplit le cadre dès la 1re image : ici le visage de Sankara en gros plan qui bouge. Transcription indisponible : jugé sur titre et miniature."
+  },
+  {
+   "url": "https://www.youtube.com/shorts/KryMz9n19Eg",
+   "vues": 600000,
+   "reprend": "un chef d'État africain reconnu en 2 s, chiffres dits sec (37 ans, 78 jours, 2014). Transcription indisponible."
+  },
+  {
+   "url": "https://www.youtube.com/shorts/BHOorJ6h0BA",
+   "vues": 810000,
+   "reprend": "une question ouverte dès le début (pourquoi annonce-t-il son absence ?) dont la réponse arrive à la fin, ~60-70 s."
+  }
+ ],
+ "rarete": {
+  "recherche": "Sankara discours dette OUA 1987 Addis-Abeba prochaine conférence",
+  "verdict": "traité",
+  "videos": [],
+  "angle": "Une seule phrase du discours, citée mot pour mot d'après la transcription, puis le compte à rebours : 78 jours."
+ },
+ "note_voix_archives": "Le 26/12/2026 : seul fichier libre trouvé pour Sankara, « Thomas Sankara voice.ogg » (Commons, PD-VOA, entretien de 1984 à Ouagadougou, déjà utilisé le 25/12 pour le changement de nom). Réécoute impossible ce jour (Gemini 404, Whisper ne lit pas le format) ; l'écoute du 25/12 n'y a trouvé aucun passage sur la dette. Aucun enregistrement libre du discours d'Addis-Abeba (1987) : ses mots passent en carton citation, d'après la transcription publiée par le CADTM.",
+ "sources": [
+  "https://www.cadtm.org/Un-front-uni-contre-la-dette (transcription du discours du 29 juillet 1987 : « Les origines de la dette remontent aux origines du colonialisme », « Nous ne pouvons pas rembourser la dette parce que nous n'avons pas de quoi payer », « nos bailleurs de fonds ne mourront pas », « Si le Burkina Faso tout seul refuse de payer la dette, je ne serai pas là à la prochaine conférence ! », puis « avec le soutien de tous, nous pourrons éviter de payer »)",
+  "https://www.marxists.org/archive/sankara/1987/july/29.htm (traduction anglaise du même discours, OUA, Addis-Abeba, 29 juillet 1987)",
+  "https://fr.wikipedia.org/wiki/Thomas_Sankara (né le 21 décembre 1949 : 37 ans en juillet 1987 ; tué le 15 octobre 1987 à Ouagadougou avec douze autres personnes ; discours de l'OUA)",
+  "https://burkina24.com/2016/07/29/29-juillet-1987-le-discours-sur-la-dette-de-thomas-sankara-il-y-a-29-ans/",
+  "Calcul : du 29 juillet au 15 octobre 1987 = 78 jours (2 + 31 + 30 + 15)",
+  "Compaoré au pouvoir jusqu'au 31 octobre 2014 (fr.wikipedia.org/wiki/Blaise_Compaoré)"
+ ]
+}

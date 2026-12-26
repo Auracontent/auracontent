@@ -1,0 +1,66 @@
+[
+ {
+  "plan": 0,
+  "accord": "partiel",
+  "vu": "gros plan sur le visage de Thomas Sankara",
+  "pourquoi": "Portrait de Sankara seul, pas de chefs d'État visibles.",
+  "t": 2.185,
+  "dit": "Devant les chefs d'État d'Afrique, un homme annonce qu'il ne sera plus là."
+ },
+ {
+  "plan": 1,
+  "accord": "oui",
+  "vu": "portrait en uniforme de Thomas Sankara",
+  "pourquoi": "Portrait direct de Thomas Sankara président du Burkina Faso.",
+  "t": 6.9,
+  "dit": "Thomas Sankara a 37 ans, il préside le Burkina Faso, et il parle de dette."
+ },
+ {
+  "plan": 2,
+  "accord": "partiel",
+  "vu": "rue animée d'Addis-Abeba dans les années 1980",
+  "pourquoi": "Vue d'Addis-Abeba mais pas de Sankara ni du sommet.",
+  "t": 12.375,
+  "dit": "Le 29 juillet 1987, à Addis-Abeba, il prend la parole au sommet de l'OUA."
+ },
+ {
+  "plan": 3,
+  "accord": "oui",
+  "vu": "caricature de la conférence coloniale de Berlin",
+  "pourquoi": "Archive illustrant directement le partage colonial de l'Afrique.",
+  "t": 17.134999999999998,
+  "dit": "Pour lui, la dette remonte aux origines du colonialisme."
+ },
+ {
+  "plan": 4,
+  "accord": "partiel",
+  "vu": "sélecteur de traduction à l'Africa Hall",
+  "pourquoi": "Équipement de la salle de conférence, pas l'orateur.",
+  "t": 20.41,
+  "dit": "Il le dit sans détour : son pays n'a pas de quoi payer."
+ },
+ {
+  "plan": 5,
+  "accord": "oui",
+  "vu": "portrait très contrasté de Thomas Sankara",
+  "pourquoi": "Portrait de Thomas Sankara qui prononce ces paroles.",
+  "t": 23.835,
+  "dit": "Si nous ne payons pas, dit-il, nos bailleurs de fonds ne mourront pas."
+ },
+ {
+  "plan": 6,
+  "accord": "oui",
+  "vu": "gros plan sur le visage de Sankara",
+  "pourquoi": "Portrait rapproché de Sankara réclamant ce front commun.",
+  "t": 27.575000000000003,
+  "dit": "Il réclame donc un front commun, pour que personne ne tombe seul."
+ },
+ {
+  "plan": 7,
+  "accord": "oui",
+  "vu": "portrait de Sankara avec citation textuelle incrustée",
+  "pourquoi": "Portrait de Sankara accompagné textuellement de sa citation exacte.",
+  "t": 32.735,
+  "dit": "Puis il prévient : « Si le Burkina Faso tout seul refuse de payer la dette, je ne serai pas là à la prochaine conférence ! »"
+ }
+]
