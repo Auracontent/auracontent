@@ -1,0 +1,68 @@
+{
+ "p98": {
+  "title": "File:Marie Curie c. 1898.jpg",
+  "author": "Unknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Marie_Curie_c._1898.jpg"
+ },
+ "lab1": {
+  "title": "File:Pierre and Marie Curie at work.jpg",
+  "author": "Unknown author",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pierre_and_Marie_Curie_at_work.jpg"
+ },
+ "p03": {
+  "title": "File:Marie Curie 1903.jpg",
+  "author": "Nobel foundation",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Marie_Curie_1903.jpg"
+ },
+ "lab2": {
+  "title": "File:Marie and Pierre Curie (centre) in their laboratory, Paris Wellcome V0030700.jpg",
+  "author": "",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Marie_and_Pierre_Curie_(centre)_in_their_laboratory,_Paris_Wellcome_V0030700.jpg"
+ },
+ "lab3": {
+  "title": "File:Marie Curie in her laboratory.jpg",
+  "author": "Unknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Marie_Curie_in_her_laboratory.jpg"
+ },
+ "bnf1": {
+  "title": "File:Fronton d'entrée de la Bibliothèque nationale de France - rue de Richelieu.jpg",
+  "author": "Adelphilos",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fronton_d%27entr%C3%A9e_de_la_Biblioth%C3%A8que_nationale_de_France_-_rue_de_Richelieu.jpg"
+ },
+ "bnf2": {
+  "title": "File:Bibliothèque nationale de France (Richelieu) - oculi cour Vivienne 2.jpg",
+  "author": "Remi Mathis",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Biblioth%C3%A8que_nationale_de_France_(Richelieu)_-_oculi_cour_Vivienne_2.jpg"
+ },
+ "bnf3": {
+  "title": "File:Bibliothèque nationale France Richelieu Louvois Paris 2.jpg",
+  "author": "Chabe01",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Biblioth%C3%A8que_nationale_France_Richelieu_Louvois_Paris_2.jpg"
+ },
+ "pant": {
+  "title": "File:El Panteón de París, Francia (29284060100).jpg",
+  "author": "Edgardo W. Olivera from Montevideo, Uruguay",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:El_Pante%C3%B3n_de_Par%C3%ADs,_Francia_(29284060100).jpg"
+ },
+ "p95": {
+  "title": "File:Pierre Curie et Marie Sklodowska Curie 1895.jpg",
+  "author": "Unknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Pierre_Curie_et_Marie_Sklodowska_Curie_1895.jpg"
+ },
+ "nobel": {
+  "title": "File:Marie Curie (Nobel-Chem).jpg",
+  "author": "Fotograv. - Generalstabens Litografiska Anstalt Stockholm",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Marie_Curie_(Nobel-Chem).jpg"
+ }
+}

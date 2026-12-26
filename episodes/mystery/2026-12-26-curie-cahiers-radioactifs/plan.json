@@ -1,0 +1,448 @@
+{
+ "slug": "curie-cahiers-radioactifs",
+ "title": "Marie Curie a laissé des cahiers radioactifs pour des siècles",
+ "caption": "Il y a 128 ans jour pour jour, Marie Curie annonçait le radium. Ses cahiers, eux, sont toujours contaminés à la Bibliothèque nationale. Tu savais qu'on ne les lit que sous protocole ? #histoire #mariecurie",
+ "anniversaire": "12-26",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Marie_Curie",
+  "https://fr.wikipedia.org/wiki/Radium",
+  "https://www.bnf.fr/fr/les-cahiers-de-marie-curie-conserves-la-bnf-sont-ils-radioactifs",
+  "https://www.bnf.fr/fr/un-heritage-qui-rayonne-les-carnets-de-marie-curie"
+ ],
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/T7WQWit2H0A",
+   "vues": 1400000,
+   "reprend": "format très court (~35 s), objet célèbre vu en gros plan (tombeau de Napoléon) et paradoxe affirmé dès la 1re phrase ; sans transcription, jugé sur titre et miniature"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/FefwaijUFtM",
+   "vues": 934000,
+   "reprend": "archives en noir et blanc, accroche en 2 lignes dont la 2e en rouge (le choc), sujet compris sans le son"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/smgotFzYxZE",
+   "vues": 1700000,
+   "reprend": "un grand nom connu de tous + un chiffre-choc, la question ouverte dès l'accroche"
+  }
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, hushed and a little uneasy, like revealing something still dangerous. Slow and grave on the radium discovery, dry on the Panthéon precaution, a long silence before the last line.",
+  "tempo": 0.97,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Marie Curie a laissé des cahiers encore radioactifs.",
+   "pause": 0.4
+  },
+  {
+   "text": "Pour combien de siècles ?",
+   "pause": 0.45
+  },
+  {
+   "text": "Le 26 décembre 1898, elle annonce la découverte du radium.",
+   "pause": 0.35,
+   "say": "Le vingt-six décembre mille huit cent quatre-vingt-dix-huit, elle annonce la découverte du radium."
+  },
+  {
+   "text": "Avec Pierre Curie et Gustave Bémont, elle l'extrait de la pechblende.",
+   "pause": 0.4
+  },
+  {
+   "text": "La poussière du minerai s'incruste dans le papier de ses cahiers.",
+   "pause": 0.4
+  },
+  {
+   "text": "Depuis 1967, ils sont à la Bibliothèque nationale.",
+   "pause": 0.3,
+   "say": "Depuis mille neuf cent soixante-sept, ils sont à la Bibliothèque nationale."
+  },
+  {
+   "text": "On ne les consulte que sous protocole strict.",
+   "pause": 0.4
+  },
+  {
+   "text": "En 1995, Marie Curie entre au Panthéon, dans une sépulture plombée.",
+   "pause": 0.8,
+   "say": "En mille neuf cent quatre-vingt-quinze, Marie Curie entre au Panthéon, dans une sépulture plombée."
+  },
+  {
+   "text": "Précaution inutile : les mesures y trouvent très peu de radioactivité.",
+   "pause": 0.7
+  },
+  {
+   "text": "Le radium 226 met 1 600 ans à perdre la moitié de la sienne.",
+   "pause": 0.8,
+   "say": "Le radium deux cent vingt-six met seize cents ans à perdre la moitié de la sienne."
+  },
+  {
+   "text": "Ses cahiers, eux, sont encore radioactifs.",
+   "pause": 0.4,
+   "direction": "Quiet, final, almost a whisper."
+  }
+ ],
+ "keywords": [
+  "marie",
+  "curie",
+  "cahiers",
+  "radioactifs",
+  "radium",
+  "pechblende",
+  "bémont",
+  "gustave",
+  "pierre",
+  "bibliothèque",
+  "nationale",
+  "panthéon",
+  "plombée",
+  "siècles",
+  "26",
+  "1898",
+  "1967",
+  "1995",
+  "226"
+ ],
+ "hook": [
+  "SES CAHIERS",
+  "SONT ENCORE",
+  "RADIOACTIFS"
+ ],
+ "header": "MARIE CURIE · 1898",
+ "end_title": "LES CAHIERS DE MARIE CURIE",
+ "miniature": {
+  "texte": [
+   "ELLE A LAISSÉ",
+   "DES CAHIERS",
+   "*RADIOACTIFS*"
+  ],
+  "image": "p98"
+ },
+ "images": {
+  "p98": "File:Marie Curie c. 1898.jpg",
+  "lab1": "File:Pierre and Marie Curie at work.jpg",
+  "p03": "File:Marie Curie 1903.jpg",
+  "lab2": "File:Marie and Pierre Curie (centre) in their laboratory, Paris Wellcome V0030700.jpg",
+  "lab3": "File:Marie Curie in her laboratory.jpg",
+  "bnf1": "File:Fronton d'entrée de la Bibliothèque nationale de France - rue de Richelieu.jpg",
+  "bnf3": "File:Bibliothèque nationale France Richelieu Louvois Paris 2.jpg",
+  "pant": "File:El Panteón de París, Francia (29284060100).jpg",
+  "p95": "File:Pierre Curie et Marie Sklodowska Curie 1895.jpg",
+  "nobel": "File:Marie Curie (Nobel-Chem).jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "nobel",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.62
+    ],
+    [
+     1,
+     0.5,
+     0.48,
+     0.55
+    ]
+   ]
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "lab1",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.45,
+     0.92
+    ],
+    [
+     1,
+     0.55,
+     0.42,
+     0.86
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "p03",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.75
+    ],
+    [
+     1,
+     0.5,
+     0.38,
+     0.62
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "lab2",
+   "keys": [
+    [
+     0,
+     0.42,
+     0.35,
+     0.75
+    ],
+    [
+     1,
+     0.8,
+     0.45,
+     0.7
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "lab3",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.42,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.42,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "bnf1",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "bnf3",
+   "keys": [
+    [
+     0,
+     0.53,
+     0.6,
+     0.95
+    ],
+    [
+     1,
+     0.53,
+     0.62,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "pant",
+   "keys": [
+    [
+     0,
+     0.6,
+     0.5,
+     0.92
+    ],
+    [
+     1,
+     0.6,
+     0.5,
+     0.86
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "p95",
+   "keys": [
+    [
+     0,
+     0.6,
+     0.3,
+     0.7
+    ],
+    [
+     1,
+     0.62,
+     0.3,
+     0.6
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "p98",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.7
+    ],
+    [
+     1,
+     0.5,
+     0.28,
+     0.6
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L10",
+   "to": "fin",
+   "image": "nobel",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.48,
+     0.55
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.62
+    ]
+   ]
+  }
+ ],
+ "stamps": [
+  {
+   "text": "PROTOCOLE STRICT",
+   "at": "L6",
+   "until": "L7",
+   "size": 100,
+   "y": 950
+  }
+ ],
+ "labels": [
+  {
+   "text": "26 DÉCEMBRE 1898",
+   "from": "L2+0.3",
+   "to": "L3-0.2"
+  },
+  {
+   "text": "BIBLIOTHÈQUE NATIONALE",
+   "from": "L5+0.3",
+   "to": "L6-0.2"
+  },
+  {
+   "text": "PANTHÉON · 1995",
+   "from": "L7+0.3",
+   "to": "L8-0.2"
+  }
+ ],
+ "flash": [
+  "L8"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L8",
+    "Dm",
+    4.5
+   ],
+   [
+    "L8",
+    "fin",
+    "Am",
+    3.8
+   ]
+  ],
+  "pulse": [
+   [
+    "L3",
+    "L8",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L6",
+    "L8"
+   ]
+  ],
+  "drone": [
+   [
+    "L8",
+    "L10"
+   ]
+  ],
+  "hits": [
+   [
+    "L8-0.03",
+    0.9
+   ],
+   [
+    "L10-0.03",
+    0.8
+   ]
+  ]
+ },
+ "grade": "clair"
+}

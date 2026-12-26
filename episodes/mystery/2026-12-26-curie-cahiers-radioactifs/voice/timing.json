@@ -1,0 +1,60 @@
+{
+ "duration": 46.088,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 4.087,
+   "text": "Marie Curie a laissé des cahiers encore radioactifs."
+  },
+  {
+   "t0": 4.487,
+   "t1": 5.782,
+   "text": "Pour combien de siècles ?"
+  },
+  {
+   "t0": 6.232,
+   "t1": 11.324,
+   "text": "Le 26 décembre 1898, elle annonce la découverte du radium."
+  },
+  {
+   "t0": 11.674,
+   "t1": 15.795,
+   "text": "Avec Pierre Curie et Gustave Bémont, elle l'extrait de la pechblende."
+  },
+  {
+   "t0": 16.195,
+   "t1": 19.341,
+   "text": "La poussière du minerai s'incruste dans le papier de ses cahiers."
+  },
+  {
+   "t0": 19.741,
+   "t1": 23.641,
+   "text": "Depuis 1967, ils sont à la Bibliothèque nationale."
+  },
+  {
+   "t0": 23.941,
+   "t1": 26.165,
+   "text": "On ne les consulte que sous protocole strict."
+  },
+  {
+   "t0": 26.565,
+   "t1": 31.535,
+   "text": "En 1995, Marie Curie entre au Panthéon, dans une sépulture plombée."
+  },
+  {
+   "t0": 32.335,
+   "t1": 35.881,
+   "text": "Précaution inutile : les mesures y trouvent très peu de radioactivité."
+  },
+  {
+   "t0": 36.581,
+   "t1": 43.144,
+   "text": "Le radium 226 met 1 600 ans à perdre la moitié de la sienne."
+  },
+  {
+   "t0": 43.944,
+   "t1": 46.088,
+   "text": "Ses cahiers, eux, sont encore radioactifs."
+  }
+ ]
+}
