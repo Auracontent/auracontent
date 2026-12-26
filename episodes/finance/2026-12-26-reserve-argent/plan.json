@@ -1,0 +1,673 @@
+{
+ "slug": "reserve-argent",
+ "format": "vertical",
+ "theme": "blanc",
+ "sous_titres": true,
+ "suite_de": "2026-12-25-taux-usure",
+ "title": "Ta réserve d'argent n'est pas ton argent (crédit renouvelable)",
+ "caption": "Le crédit renouvelable : une réserve que tu rembourses, et qui coûte plus cher quand la mensualité est petite. #finance #argent #credit #creditrenouvelable #lefricenclair",
+ "mood": "calme",
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/swwEXJm0frA",
+   "vues": 266000,
+   "reprend": "gros chiffre énorme et promesse concrète sur la 1re image, 62 s ; ici ~50 s, chiffre dès l'image 0 ; transcriptions refusées par YouTube : jugé sur titres et miniatures (recette reprise, ni sujet ni images)"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/SC1ctUZZLak",
+   "vues": 292000,
+   "reprend": "problème d'argent vécu par tous, adresse directe « tu », ~41 s, ton franc ; ici une image neuve toutes les 1 à 3 s et une fin qui annonce la suite"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/iqOZdPLnskk",
+   "vues": 211000,
+   "reprend": "question de coût écrite en gros en haut de la 1re image (« combien nous a coûté ? ») : on garde le coût chiffré visible tôt, sous-titres lisibles"
+  }
+ ],
+ "sources": {
+  "inc": {
+   "name": "INC, Le crédit renouvelable : réserve utilisable à tout moment, « Vous ne devez aucun intérêt tant que vous ne l'utilisez pas » ; mensualité = capital, intérêts, assurance ; mensualités faibles = durée plus longue = coût total plus élevé ; 36 mois maximum jusqu'à 3 000 €",
+   "url": "https://www.inc-conso.fr/content/le-credit-renouvelable"
+  },
+  "justice": {
+   "name": "Justice.fr, Crédit renouvelable (crédit revolving) : « réserve d'argent », mensualité minimale de 15 €, contrat d'un an renouvelable, 36 mois maximum jusqu'à 3 000 €",
+   "url": "https://www.justice.fr/fiche/credit-renouvelable-credit-revolving"
+  }
+ },
+ "voice": {
+  "engine": "gemini",
+  "name": "Achird",
+  "pause": 0.2,
+  "tempo": 1.03,
+  "style": "Casual, warm, frank French voice, like a big brother telling his friend that the 'reserve of money' on his store card is actually a loan, a bit amused and a bit indignant. Natural conversational rhythm, not a radio announcer: relaxed, brisk on the explanations, a tiny pause before the twist, then land the numbers clearly."
+ },
+ "lines": [
+  {
+   "text": "Ta réserve d'argent n'est pas ton argent.",
+   "pause": 0.5
+  },
+  {
+   "text": "C'est un crédit renouvelable."
+  },
+  {
+   "text": "Tu l'utilises quand tu veux, en tout ou partie.",
+   "source": "inc"
+  },
+  {
+   "text": "Et elle se reconstitue quand tu rembourses.",
+   "source": "inc"
+  },
+  {
+   "text": "Tant que tu n'y touches pas, aucun intérêt.",
+   "source": "inc"
+  },
+  {
+   "text": "Dès que tu pioches, les intérêts courent.",
+   "source": "inc"
+  },
+  {
+   "text": "Chaque mois : capital, intérêts, assurance.",
+   "source": "inc"
+  },
+  {
+   "text": "Imagine 1 000 € utilisés, à 20 % par an.",
+   "say": "Imagine mille euros utilisés, à vingt pour cent par an.",
+   "exemple": true
+  },
+  {
+   "text": "Avec 40 € par mois, ça dure 33 mois.",
+   "say": "Avec quarante euros par mois, ça dure trente-trois mois.",
+   "exemple": true,
+   "calc": "n = -ln(1 - 0,2/12 x 1000/40) / ln(1 + 0,2/12) = 32,6 mois"
+  },
+  {
+   "text": "Tu rends environ 1 300 € pour 1 000 € reçus.",
+   "say": "Tu rends environ mille trois cents euros pour mille euros reçus.",
+   "exemple": true,
+   "calc": "32,6 x 40 = 1 304",
+   "pause": 0.5
+  },
+  {
+   "text": "Le problème, ce n'est pas la mensualité. C'est qu'elle soit petite.",
+   "direction": "Slower, the twist, a hint of irony."
+  },
+  {
+   "text": "Plus elle est petite, plus ça dure, plus ça coûte.",
+   "source": "inc"
+  },
+  {
+   "text": "Jusqu'à 3 000 €, la loi limite à 36 mois.",
+   "say": "Jusqu'à trois mille euros, la loi limite à trente-six mois.",
+   "source": "inc"
+  },
+  {
+   "text": "L'astuce : fixe-toi une mensualité plus haute que le minimum."
+  },
+  {
+   "text": "La suite : tes 14 jours pour dire non à un crédit.",
+   "say": "La suite : tes quatorze jours pour dire non à un crédit.",
+   "source": "inc",
+   "pause": 0.3
+  }
+ ],
+ "scenes": [
+  {
+   "type": "objets",
+   "from": 0,
+   "items": [
+    {
+     "objet": "billets",
+     "at": 0,
+     "pos": [
+      620,
+      320
+     ],
+     "taille": 360,
+     "prix": true,
+     "yeux": "choc"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "banquier",
+     "at": "w:pas@L0",
+     "pos": [
+      880,
+      560
+     ],
+     "expr": "malin",
+     "arms": "hanches",
+     "flip": true,
+     "bulle": "c'est prêté !",
+     "bulle_at": "w:ton@L0"
+    }
+   ],
+   "bonhomme": {
+    "expr": "choc",
+    "arms": "tete",
+    "taille": 0.62,
+    "reactions": [
+     {
+      "at": "w:argent@L0",
+      "expr": "stresse",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L1",
+   "items": [
+    {
+     "objet": "tableau",
+     "at": "L1",
+     "pos": [
+      660,
+      280
+     ],
+     "taille": 560,
+     "texte": "réserve = crédit",
+     "texte_at": "w:crédit@L1"
+    }
+   ],
+   "bonhomme": {
+    "expr": "pense",
+    "arms": "montre",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:renouvelable@L1",
+      "expr": "malin",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L2",
+   "items": [
+    {
+     "objet": "tirelire",
+     "at": "L2",
+     "pos": [
+      620,
+      310
+     ],
+     "taille": 330,
+     "label": "réserve",
+     "yeux": "content"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "vendeuse",
+     "at": "w:veux@L2",
+     "pos": [
+      175,
+      560
+     ],
+     "expr": "content",
+     "arms": "montre",
+     "bulle": "pioche !",
+     "bulle_at": "w:veux@L2"
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L3",
+   "items": [
+    {
+     "objet": "tirelire",
+     "at": "L3",
+     "pos": [
+      620,
+      310
+     ],
+     "taille": 330,
+     "label": "elle se remplit",
+     "yeux": "content"
+    }
+   ],
+   "fleches": {
+    "at": "w:reconstitue@L3",
+    "n": 3,
+    "pos": [
+     900,
+     480
+    ],
+    "hauteur": 260
+   },
+   "bonhomme": {
+    "expr": "content",
+    "arms": "montre",
+    "taille": 0.5,
+    "reactions": [
+     {
+      "at": "w:rembourses@L3",
+      "expr": "pense",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L4",
+   "citation": {
+    "texte": "Vous ne devez aucun intérêt tant que vous ne l'utilisez pas.",
+    "surligne": "aucun intérêt",
+    "source": "INC, Le crédit renouvelable",
+    "at": "L4",
+    "surligne_at": "w:aucun@L4",
+    "y": 20
+   },
+   "items": [
+    {
+     "objet": "bureau",
+     "at": "L4",
+     "pos": [
+      175,
+      470
+     ],
+     "taille": 270,
+     "devant": true
+    }
+   ],
+   "persos": [
+    {
+     "perso": "etat",
+     "at": "w:touches@L4",
+     "pos": [
+      820,
+      560
+     ],
+     "taille": 0.5,
+     "expr": "content",
+     "arms": "pouce"
+    }
+   ],
+   "bonhomme": {
+    "expr": "content",
+    "arms": "bas",
+    "taille": 0.5,
+    "reactions": [
+     {
+      "at": "w:aucun@L4",
+      "expr": "fier"
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L5",
+   "items": [
+    {
+     "objet": "billets",
+     "at": "L5",
+     "pos": [
+      450,
+      320
+     ],
+     "taille": 260,
+     "yeux": "triste"
+    },
+    {
+     "objet": "monstre",
+     "at": "w:intérêts@L5",
+     "pos": [
+      790,
+      330
+     ],
+     "taille": 320
+    }
+   ],
+   "bonhomme": {
+    "expr": "stresse",
+    "arms": "tete",
+    "taille": 0.5,
+    "reactions": [
+     {
+      "at": "w:courent@L5",
+      "expr": "choc",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L6",
+   "items": [
+    {
+     "objet": "factures",
+     "at": "w:capital@L6",
+     "pos": [
+      400,
+      320
+     ],
+     "taille": 300,
+     "label": "à rembourser",
+     "yeux": "neutre"
+    },
+    {
+     "objet": "salaire",
+     "at": "L6",
+     "pos": [
+      690,
+      310
+     ],
+     "taille": 250,
+     "label": "/ mois",
+     "yeux": "triste"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "banquier",
+     "at": "w:assurance@L6",
+     "pos": [
+      900,
+      560
+     ],
+     "expr": "malin",
+     "arms": "montre",
+     "flip": true,
+     "bulle": "et l'assurance",
+     "bulle_at": "w:assurance@L6"
+    }
+   ],
+   "bonhomme": {
+    "expr": "pense",
+    "arms": "montre",
+    "taille": 0.45,
+    "reactions": [
+     {
+      "at": "w:intérêts@L6",
+      "expr": "stresse"
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L7",
+   "chiffre": "20 %",
+   "chiffre_at": "w:20@L7",
+   "chiffre_pos": [
+    560,
+    70
+   ],
+   "items": [
+    {
+     "objet": "billets",
+     "at": "L7",
+     "pos": [
+      560,
+      340
+     ],
+     "taille": 300,
+     "label": "1 000 € utilisés",
+     "yeux": "neutre"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "mamie",
+     "at": "w:Imagine@L7",
+     "pos": [
+      175,
+      560
+     ],
+     "expr": "pense",
+     "arms": "menton"
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L8",
+   "chiffre": "33 mois",
+   "chiffre_at": "w:33@L8",
+   "chiffre_pos": [
+    560,
+    70
+   ],
+   "items": [
+    {
+     "objet": "calendrier",
+     "at": "L8",
+     "pos": [
+      450,
+      320
+     ],
+     "taille": 280,
+     "label": "40 € / mois",
+     "yeux": "triste"
+    },
+    {
+     "objet": "salaire",
+     "at": "w:40@L8",
+     "pos": [
+      800,
+      320
+     ],
+     "taille": 240,
+     "prix": "-40 €",
+     "yeux": "triste"
+    }
+   ],
+   "bonhomme": {
+    "expr": "stresse",
+    "arms": "tete",
+    "taille": 0.5,
+    "reactions": [
+     {
+      "at": "w:33@L8",
+      "expr": "choc",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L9",
+   "chiffre": "1 300 €",
+   "chiffre_at": "w:300@L9",
+   "chiffre_pos": [
+    560,
+    70
+   ],
+   "items": [
+    {
+     "objet": "billets",
+     "at": "w:reçus@L9",
+     "pos": [
+      780,
+      340
+     ],
+     "taille": 240,
+     "label": "1 000 € reçus",
+     "yeux": "content"
+    },
+    {
+     "objet": "monstre",
+     "at": "w:rends@L9",
+     "pos": [
+      470,
+      340
+     ],
+     "taille": 300
+    }
+   ],
+   "bonhomme": {
+    "expr": "choc",
+    "arms": "tete",
+    "taille": 0.5,
+    "reactions": [
+     {
+      "at": "w:300@L9",
+      "expr": "stresse",
+      "hop": true,
+      "zoom": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L10",
+   "items": [
+    {
+     "objet": "tableau",
+     "at": "L10",
+     "pos": [
+      660,
+      280
+     ],
+     "taille": 560,
+     "texte": "mensualité petite = piège",
+     "texte_at": "w:petite@L10"
+    }
+   ],
+   "bonhomme": {
+    "expr": "colere",
+    "arms": "montre",
+    "taille": 0.6,
+    "reactions": [
+     {
+      "at": "w:petite@L10",
+      "expr": "malin",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L11",
+   "items": [
+    {
+     "objet": "calendrier",
+     "at": "w:dure@L11",
+     "pos": [
+      440,
+      310
+     ],
+     "taille": 270,
+     "label": "plus long",
+     "yeux": "triste"
+    },
+    {
+     "objet": "factures",
+     "at": "w:coûte@L11",
+     "pos": [
+      790,
+      310
+     ],
+     "taille": 270,
+     "label": "plus cher",
+     "yeux": "mechant"
+    }
+   ],
+   "bonhomme": {
+    "expr": "pense",
+    "arms": "montre",
+    "taille": 0.45,
+    "reactions": [
+     {
+      "at": "w:coûte@L11",
+      "expr": "choc",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L12",
+   "chiffre": "36 mois",
+   "chiffre_at": "w:36@L12",
+   "chiffre_pos": [
+    560,
+    70
+   ],
+   "items": [
+    {
+     "objet": "calendrier",
+     "at": "L12",
+     "pos": [
+      450,
+      330
+     ],
+     "taille": 270,
+     "label": "max jusqu'à 3 000 €",
+     "yeux": "neutre"
+    }
+   ],
+   "persos": [
+    {
+     "perso": "etat",
+     "at": "w:loi@L12",
+     "pos": [
+      850,
+      560
+     ],
+     "taille": 0.5,
+     "expr": "content",
+     "arms": "pouce",
+     "bulle": "36 mois max",
+     "bulle_at": "w:limite@L12"
+    }
+   ],
+   "bonhomme": {
+    "cache": true
+   }
+  },
+  {
+   "type": "objets",
+   "from": "L13",
+   "items": [
+    {
+     "objet": "ordi",
+     "at": "L13",
+     "pos": [
+      640,
+      320
+     ],
+     "taille": 330,
+     "label": "mensualité + haute",
+     "yeux": "content"
+    }
+   ],
+   "bonhomme": {
+    "expr": "fier",
+    "arms": "piece",
+    "taille": 0.55,
+    "reactions": [
+     {
+      "at": "w:haute@L13",
+      "expr": "malin",
+      "hop": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "fin",
+   "from": "L14",
+   "kicker": "la suite :",
+   "next": "tes 14 jours pour dire non à un crédit"
+  }
+ ]
+}

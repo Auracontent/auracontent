@@ -1,0 +1,81 @@
+{
+ "duration": 40.983,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 2.309,
+   "text": "Ta réserve d'argent n'est pas ton argent."
+  },
+  {
+   "t0": 2.809,
+   "t1": 4.247,
+   "text": "C'est un crédit renouvelable."
+  },
+  {
+   "t0": 4.447,
+   "t1": 6.801,
+   "text": "Tu l'utilises quand tu veux, en tout ou partie."
+  },
+  {
+   "t0": 7.001,
+   "t1": 8.966,
+   "text": "Et elle se reconstitue quand tu rembourses."
+  },
+  {
+   "t0": 9.165,
+   "t1": 11.136,
+   "text": "Tant que tu n'y touches pas, aucun intérêt."
+  },
+  {
+   "t0": 11.336,
+   "t1": 13.238,
+   "text": "Dès que tu pioches, les intérêts courent."
+  },
+  {
+   "t0": 13.438,
+   "t1": 16.33,
+   "text": "Chaque mois : capital, intérêts, assurance."
+  },
+  {
+   "t0": 16.53,
+   "t1": 19.356,
+   "text": "Imagine 1 000 € utilisés, à 20 % par an."
+  },
+  {
+   "t0": 19.556,
+   "t1": 22.153,
+   "text": "Avec 40 € par mois, ça dure 33 mois."
+  },
+  {
+   "t0": 22.353,
+   "t1": 25.097,
+   "text": "Tu rends environ 1 300 € pour 1 000 € reçus."
+  },
+  {
+   "t0": 25.597,
+   "t1": 28.959,
+   "text": "Le problème, ce n'est pas la mensualité. C'est qu'elle soit petite."
+  },
+  {
+   "t0": 29.159,
+   "t1": 31.501,
+   "text": "Plus elle est petite, plus ça dure, plus ça coûte."
+  },
+  {
+   "t0": 31.701,
+   "t1": 34.501,
+   "text": "Jusqu'à 3 000 €, la loi limite à 36 mois."
+  },
+  {
+   "t0": 34.701,
+   "t1": 38.035,
+   "text": "L'astuce : fixe-toi une mensualité plus haute que le minimum."
+  },
+  {
+   "t0": 38.235,
+   "t1": 40.983,
+   "text": "La suite : tes 14 jours pour dire non à un crédit."
+  }
+ ],
+ "source": "gemini"
+}
