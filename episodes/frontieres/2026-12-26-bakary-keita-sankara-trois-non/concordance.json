@@ -1,0 +1,130 @@
+[
+ {
+  "plan": 0,
+  "accord": "partiel",
+  "vu": "Gros plan sur le visage d'un homme",
+  "pourquoi": "Un seul des trois hommes évoqués apparaît à l'écran.",
+  "t": 2.915,
+  "dit": "Trois hommes ont dit non à plus fort qu'eux. Aucun n'a gardé le pouvoir."
+ },
+ {
+  "plan": 1,
+  "accord": "oui",
+  "vu": "Portrait en gros plan de Charles de Gaulle",
+  "pourquoi": "Charles de Gaulle, mentionné par la voix, est directement visible.",
+  "t": 8.344999999999999,
+  "dit": "En 1958, au Niger, de Gaulle propose une Communauté dirigée par la France."
+ },
+ {
+  "plan": 2,
+  "accord": "non",
+  "vu": "Écran textuel mentionnant le nom de Djibo Bakary",
+  "pourquoi": "Aucune image ou archive de Bakary ni du scrutin.",
+  "t": 13.379999999999999,
+  "dit": "Djibo Bakary appelle à voter non, mais le oui l'emporte le 28 septembre."
+ },
+ {
+  "plan": 3,
+  "accord": "oui",
+  "vu": "Portrait photographique du dirigeant nigérien Hamani Diori",
+  "pourquoi": "Hamani Diori, successeur cité dans la phrase, est visible.",
+  "t": 18.89,
+  "dit": "Trois semaines plus tard, il démissionne. Son remplaçant, Hamani Diori, est son cousin."
+ },
+ {
+  "plan": 4,
+  "accord": "non",
+  "vu": "Texte écrit sur un fond uni sombre",
+  "pourquoi": "Simple titrage textuel sans document visuel illustrant l'exil.",
+  "t": 24.77,
+  "dit": "Son parti est dissous en 1959, et il reste en exil jusqu'en 1974."
+ },
+ {
+  "plan": 5,
+  "accord": "oui",
+  "vu": "Portrait de Modibo Keïta sur pagne imprimé",
+  "pourquoi": "Modibo Keïta, dont parle la phrase, est clairement représenté.",
+  "t": 30.534999999999997,
+  "dit": "En 1962, au Mali, Modibo Keïta quitte la zone franc et crée le franc malien."
+ },
+ {
+  "plan": 6,
+  "accord": "non",
+  "vu": "Modibo Keïta en visite officielle à Washington",
+  "pourquoi": "Visite diplomatique sans rapport avec les pénuries et paysans.",
+  "t": 35.769999999999996,
+  "dit": "Les approvisionnements manquent, les prix montent, la colère gagne paysans et commerçants."
+ },
+ {
+  "plan": 7,
+  "accord": "partiel",
+  "vu": "Modibo Keïta assis aux côtés de Nasser",
+  "pourquoi": "Même dirigeant à cette époque, mais pas la dévaluation.",
+  "t": 39.980000000000004,
+  "dit": "En 1967, le franc malien est dévalué de moitié."
+ },
+ {
+  "plan": 8,
+  "accord": "partiel",
+  "vu": "Modibo Keïta avec Kennedy à Washington",
+  "pourquoi": "Montre le président malien mais pas son renversement militaire",
+  "t": 43.965,
+  "dit": "Le 19 novembre 1968, des militaires le renversent."
+ },
+ {
+  "plan": 9,
+  "accord": "partiel",
+  "vu": "Mémorial dédié à Modibo Keïta à Bamako",
+  "pourquoi": "Montre un monument commémoratif, pas sa mort en détention",
+  "t": 48.415,
+  "dit": "Modibo Keïta meurt en détention le 16 mai 1977."
+ },
+ {
+  "plan": 10,
+  "accord": "oui",
+  "vu": "Portrait en noir et blanc de Thomas Sankara",
+  "pourquoi": "Thomas Sankara, sujet de la phrase, est clairement visible",
+  "t": 53.785,
+  "dit": "En 1987, au Burkina Faso, Thomas Sankara demande à l'Afrique de ne pas payer sa dette."
+ },
+ {
+  "plan": 11,
+  "accord": "oui",
+  "vu": "Citation écrite du discours d'Addis-Abeba de Sankara",
+  "pourquoi": "L'image retranscrit mot pour mot la déclaration de Sankara",
+  "t": 58.57,
+  "dit": "Il prévient qu'il ne sera pas là à la prochaine conférence."
+ },
+ {
+  "plan": 12,
+  "accord": "partiel",
+  "vu": "Gros plan sur le visage de Thomas Sankara",
+  "pourquoi": "Portrait de Sankara mais sans montrer son assassinat politique",
+  "t": 62.894999999999996,
+  "dit": "Le 15 octobre, 78 jours plus tard, il est tué lors d'un coup d'État."
+ },
+ {
+  "plan": 13,
+  "accord": "partiel",
+  "vu": "Portrait militaire en uniforme de Thomas Sankara",
+  "pourquoi": "Montre un seul dirigeant au lieu des trois cités",
+  "t": 67.22,
+  "dit": "Trois refus, trois chutes, trois pays voisins."
+ },
+ {
+  "plan": 14,
+  "accord": "partiel",
+  "vu": "Plat artisanal tressé avec le sigle AES",
+  "pourquoi": "Objet artisanal illustrant le thème de l'alliance politique naissante",
+  "t": 71.00999999999999,
+  "dit": "Depuis 2023, ces trois pays forment une alliance : l'AES."
+ },
+ {
+  "plan": 15,
+  "accord": "partiel",
+  "vu": "Gros plan sur le visage de Modibo Keïta",
+  "pourquoi": "Ne montre qu'un seul des trois hommes dont on parle",
+  "t": 74.97,
+  "dit": "Trois hommes ont dit non : lequel connaissais-tu ?"
+ }
+]

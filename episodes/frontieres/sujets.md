@@ -26,6 +26,7 @@ Le réalisateur reste libre de valider, reporter ou écarter un sujet en fonctio
 
 **Déjà faits hors liste :**
 - [x] Blood River (1838) : les Voortrekkers face au royaume zoulou de Dingane → 2026-12-13-blood-river
+- [x] Trois refus au Sahel : Bakary 1958, Keïta 1962, Sankara 1987 (Short) → 2026-12-26-bakary-keita-sankara-trois-non
 
 Ajoute, retire ou réordonne les lignes quand tu veux (sur GitHub : crayon ✏️ en haut à droite de ce fichier).
 
