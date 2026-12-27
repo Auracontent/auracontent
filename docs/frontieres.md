@@ -660,6 +660,25 @@ moteur l'applique seul (`documentaire.py`), `lint` refuse ce qui en sort. Les Sh
 - **Durée : 15 à 30 minutes**, soit 1 500 à 3 300 mots (~110 mots par minute, silences compris ; `lint` refuse sous
   1 500), avec une archive différente pour ~22 mots. C'est la matière qui décide : peu d'archives nettes = un autre
   sujet, pas des images répétées.
+- **Le récit** (`"recit"`, 27/12/2026, demande du créateur ; épisodes datés du 28/12/2026 et après ; `lint`, vérifié avant la
+  voix). **Écris-le avant les phrases.** Raconter moins de choses, mais mieux :
+  - `"question"` : UNE question pour tout l'épisode (« Que coûte un non à la France ? »), dite mot pour mot dans les 12
+    premières phrases ; la fin y répond. `"parties"` : pour chaque `repere`, en quoi il y répond. Un fait intéressant qui
+    n'y répond pas sort du texte.
+  - `"point_de_vue"` : une phrase, depuis qui on raconte et ce que l'épisode veut montrer. Un point de vue n'est pas un parti
+    pris : les faits gênants pour lui sont dits aussi.
+  - `"scenes"` (`[scenes]`) : 4 à 6 moments précis (`ligne`, `ou`, `qui`, `decision`), pas un résumé chronologique. On entre
+    dans la scène, on laisse vivre l'image, puis on explique.
+  - `"voix"` (`[temoins]`) : au moins 3 personnes de 2 camps (`ligne`, `qui`, `camp`). D'abord de vrais enregistrements libres
+    (dirigeants, témoins, historiens : deux au moins, sinon `"note_voix_archives"`) ; à défaut, le narrateur lit leurs mots
+    exacts entre « », en les nommant (lettre, journal, mémoires, historien), avec `"source"`. Jamais une citation
+    reconstituée ni un témoin inventé.
+  - `"doute"` (`[doute]`) : la `ligne` où l'on dit ce qu'on ne sait pas ou ce que les historiens discutent, et la `source`.
+  - **L'image est une preuve** : si l'archive de la chose dite n'existe pas, on change la phrase, pas l'image.
+- **Contrôle image / voix obligatoire** (`concordance.py`, mêmes épisodes) : 90 % des plans jugés, au plus 8 % de « non ». Sans
+  réponse de Gemini, `stills` sort avec le code 75 et laisse `images_a_verifier.json` : l'épisode attend le lancement suivant,
+  qui ne redemande que les plans manquants. Après 3 lancements, c'est au réalisateur de regarder ces plans et de remplir
+  `concordance.json` (`"par": "realisateur"`), honnêtement.
 - Restent vrais : l'ouverture sur la scène la plus forte, la question avant ~40 s, l'image qui montre ce que dit la voix,
   la netteté, les faits sourcés, le filigrane de la chaîne en haut à gauche, la fin qui revient à l'ouverture (fondu au
   noir, sans carton de titre).

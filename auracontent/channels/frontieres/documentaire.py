@@ -8,6 +8,7 @@ petite légende fine quand il faut situer le document. Les Shorts et les épisod
 """
 from __future__ import annotations
 
+import re
 import statistics
 
 SINCE = "2026-12-25"              # épisodes longs datés de ce jour ou après
@@ -23,6 +24,8 @@ MOTS_MIN = 1500                   # ~14 min à ce rythme (~110 mots par minute, 
 MOTS_PAR_ARCHIVE = 22             # une archive différente pour ~12 s
 PLAN_MIN, PLAN_MEDIAN = 4.0, 5.5  # secondes, archives fixes
 LEGENDE_MAX = 60
+RECIT_SINCE = "2026-12-28"        # question unique, scènes, voix, doute (demande du créateur, 27/12/2026)
+SCENES, VOIX_MIN, CAMPS_MIN = (4, 6), 3, 2
 MODES_AUTO = ("mineur", "sauta")  # une couleur par grand moment, à tour de rôle
 INTERDITS = {"card": "carton de texte ou de date", "sign": "plaque de rue", "citation": "carton citation",
              "journal": "page de journal fabriquée", "split": "écran partagé", "fog": "fond de brume",
@@ -94,8 +97,72 @@ def appliquer(plan: dict, date: str | None = None) -> dict:
     return out
 
 
-def controler(plan: dict, shots: list[dict], err, warnings: list[str]) -> None:
+def _mots(t) -> list[str]:
+    return re.findall(r"\w+", str(t or "").lower())
+
+
+def controler_recit(plan: dict, err) -> None:
+    """`"recit"` : l'épisode répond à UNE question, par des scènes, avec plusieurs voix, et dit ce qu'on ne sait pas.
+
+    Les numéros de `ligne` sont ceux de `"lines"` (paroles d'archives comprises, à partir de 0). docs/frontieres.md, section 12."""
+    r = plan.get("recit")
     lines = plan.get("lines", [])
+    if not isinstance(r, dict):
+        err("recit", "\"recit\" absent : question, point_de_vue, parties, scenes, voix, doute (docs/frontieres.md, section 12)")
+        return
+
+    def ligne(e) -> int | None:
+        n = e.get("ligne") if isinstance(e, dict) else None
+        return n if isinstance(n, int) and not isinstance(n, bool) and 0 <= n < len(lines) else None
+
+    q = str(r.get("question") or "").strip()
+    debut = " ".join(_mots(" ".join(ln.get("text", "") for ln in lines[:12] if not ln.get("parole"))))
+    if not q.endswith("?") or not 4 <= len(_mots(q)) <= 25:
+        err("recit", "\"question\" : une seule question, courte (25 mots au plus), qui finit par « ? »")
+    elif " ".join(_mots(q)) not in debut:
+        err("recit", f"la question « {q} » n'est pas dite, mot pour mot, dans l'ouverture (12 premières phrases)")
+    if len(_mots(r.get("point_de_vue"))) < 8:
+        err("recit", "\"point_de_vue\" : une phrase qui dit depuis qui on raconte et ce que l'épisode veut montrer")
+    reperes = [str(ln["repere"]).strip() for ln in lines if str(ln.get("repere") or "").strip()]
+    dites = {str(p.get("repere", "")).strip() for p in r.get("parties") or [] if len(_mots(p.get("repond"))) >= 5}
+    perdues = [x for x in reperes if x not in dites]
+    if perdues:
+        err("recit", f"\"parties\" : dis en quoi « {perdues[0]} » répond à la question (\"repere\", \"repond\") ; une partie qui "
+                     "n'y répond pas se supprime")
+
+    scenes = r.get("scenes") or []
+    if not SCENES[0] <= len(scenes) <= SCENES[1]:
+        err("scenes", f"{len(scenes)} scène(s) : il en faut {SCENES[0]} à {SCENES[1]}, des moments précis plutôt qu'un résumé")
+    nums = [ligne(s) for s in scenes]
+    if any(n is None for n in nums) or any(not str(s.get(k) or "").strip() for s in scenes if isinstance(s, dict)
+                                           for k in ("ou", "qui", "decision")):
+        err("scenes", "chaque scène dit sa \"ligne\", \"ou\" (lieu et date), \"qui\" et \"decision\" (ce qui se joue)")
+    elif nums and (nums != sorted(set(nums)) or nums[0] > 2):
+        err("scenes", "les scènes sont dans l'ordre des lignes, et la première ouvre l'épisode (ligne 0 à 2)")
+
+    voix = [v for v in r.get("voix") or [] if isinstance(v, dict)]
+    for v in voix:
+        n = ligne(v)
+        if n is None or not str(v.get("qui") or "").strip() or not str(v.get("camp") or "").strip():
+            err("temoins", f"voix « {v.get('qui', '?')} » : \"ligne\", \"qui\" et \"camp\" (d'où il parle) obligatoires")
+        elif not lines[n].get("parole") and (not str(v.get("source") or "").strip() or "«" not in lines[n].get("text", "")):
+            err("temoins", f"voix « {v['qui']} », ligne {n} : le narrateur lit ses mots exacts entre « », avec leur \"source\"")
+    if len({" ".join(_mots(v.get("qui"))) for v in voix}) < VOIX_MIN or len({" ".join(_mots(v.get("camp"))) for v in voix}) < CAMPS_MIN:
+        err("temoins", f"\"voix\" : au moins {VOIX_MIN} personnes de {CAMPS_MIN} camps (enregistrement libre d'abord, sinon lettre, "
+                       "journal, mémoires ou historien cités mot pour mot par le narrateur)")
+    if sum(bool(ln.get("parole")) for ln in lines) < 2 and not plan.get("note_voix_archives"):
+        err("temoins", "moins de 2 vrais enregistrements : écris dans \"note_voix_archives\" ce que tu as cherché et écouté")
+
+    doutes = r.get("doute") or []
+    doutes = [doutes] if isinstance(doutes, dict) else doutes
+    if not any(ligne(d) is not None and str(d.get("source") or "").strip() for d in doutes):
+        err("doute", "\"doute\" : la ligne où l'épisode dit ce qu'on ne sait pas ou ce que les historiens discutent, avec la source")
+
+
+def controler(plan: dict, shots: list[dict], err, warnings: list[str], date: str | None = None) -> None:
+    lines = plan.get("lines", [])
+    if date and date >= RECIT_SINCE:
+        controler_recit(plan, err)
     if not any(ln.get("parole") for ln in lines) and not plan.get("note_voix_archives"):
         err("voix", "aucune vraie voix : cherche et écoute (paroles.py : carnet, sources --paroles, ecouter) ; si rien n'est "
                     "libre, écris ce que tu as écouté dans \"note_voix_archives\"")

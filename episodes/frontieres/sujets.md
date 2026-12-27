@@ -261,11 +261,20 @@ Rois, reines, guerriers, explorateurs, commerçants, savants, diplomates et pers
 - [ ] Félix-Roland Moumié : le combat pour l'indépendance du Cameroun — empoisonné à Genève (1960)
   ↳ recoupe Ruben Um Nyobè
 - [ ] Ruben Um Nyobè : le dirigeant nationaliste camerounais assassiné pendant la guerre d'indépendance
-- [ ] Sékou Touré : l'indépendance de la Guinée en 1958 — le « non » au référendum
+- [ ] Sékou Touré : l'indépendance de la Guinée en 1958 — le « non » au référendum ▶ prochain XXe
+  - **prochain épisode long, pilote de la méthode « Le récit »** (accepté par le créateur le 27/12/2026 ; passe avant la série
+    du Mali) : question proposée « Que coûte un non à la France ? », style documentaire, champ `"recit"` (doc section 12).
+  - **Condition, à vérifier AVANT d'écrire** : compter les archives libres et nettes (photos, films, voix) ; il en faut une
+    différente pour ~22 mots, soit ~70 pour 1 500 mots. Si elles manquent, ne force pas : note ici ce qui a été trouvé, retire
+    « ▶ prochain XXe » et reprends l'alternance normale.
+  - pistes, licences à contrôler une par une : Eisenhower Library (visite d'octobre 1959, National Park Service, domaine
+    public), Universal Newsreel et Archives nationales américaines (Internet Archive), Commons (Guinée, de Gaulle 1958). Les films
+    et photos de l'ONU, de l'AFP et de l'INA ne sont pas libres.
+  - deux faces à raconter : le refus et son prix, mais aussi le régime autoritaire de Sékou Touré ensuite (camp Boiro).
 - [ ] Julius Nyerere : le projet politique de l'unité tanzanienne
 - [ ] Jomo Kenyatta : de la lutte anticoloniale à la présidence du Kenya
 - [ ] Ahmed Ben Bella : les débuts de l'Algérie indépendante
-- [x] Gamal Abdel Nasser : l'Égypte et le mouvement des non-alignés — la nationalisation du canal de Suez (1956) ▶ prochain XXe (choisi le 23/12/2026 : sa vraie voix est au carnet, Suez très filmé par les actualités libres)
+- [x] Gamal Abdel Nasser : l'Égypte et le mouvement des non-alignés — la nationalisation du canal de Suez (1956)
   - short : 2026-12-23-nasser-mansheya-1954
   - long : 2026-12-25-suez-1956-nasser-deux-empires
   - **prochain épisode long, choisi par le créateur le 25/12/2026** (passe avant Kouroukan Fouga) : la crise de Suez, 1956,

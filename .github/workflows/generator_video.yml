@@ -431,7 +431,9 @@ jobs:
           if [ "$rc" = 75 ]; then echo "Voix à finir demain : pas de planche ni de rendu aujourd'hui."; exit 0; fi
           [ "$rc" = 0 ] || exit "$rc"
           if [ "$SHORTS_SEULS" = true ]; then exit 0; fi   # pas de planche de la vidéo longue : seulement ses Shorts
-          if ! uv run python -m auracontent.channels.frontieres.cli "$E" stills > "$RUNNER_TEMP/stills.log" 2>&1; then
+          set +e; uv run python -m auracontent.channels.frontieres.cli "$E" stills > "$RUNNER_TEMP/stills.log" 2>&1; rc=$?; set -e
+          if [ "$rc" = 75 ]; then cat "$RUNNER_TEMP/stills.log"; echo "Contrôle des images à finir au prochain lancement : pas de rendu aujourd'hui."; exit 0; fi
+          if [ "$rc" != 0 ]; then
             cat "$RUNNER_TEMP/stills.log"
             # la voix est complète mais le plan ne passe pas les règles : le réalisateur corrigera au prochain lancement
             { echo "# La planche refuse le plan (voix complète, montage en attente)"; echo; echo '```'; tail -n 40 "$RUNNER_TEMP/stills.log"; echo '```';
@@ -481,7 +483,7 @@ jobs:
             ouverte, fin, titre) et fais pareil ; note-le dans plan.json, champ "inspiration". Ne copie ni texte, ni titre,
             ni image : ton histoire, tes faits sourcés, tes archives Commons.
             ${{ github.event.inputs.topic != '' && format('Affaire imposée : « {0} ».', github.event.inputs.topic) || (env.FORMAT == 'long' && 'Sujet : ALTERNANCE (en tête de episodes/frontieres/sujets.md) : regarde le dernier épisode de episodes/frontieres/longs/ ; s''il était d''une série, prends un sujet du XXe siècle (la ligne « ▶ prochain XXe », sinon le premier non coché des séries 9 à 11 riche en films), sinon le premier non coché de la série en cours ; un épisode annoncé à la fin du précédent passe avant tout. Annonce finale : « Dans deux semaines : … » pour la série, le prochain de la série pour un sujet du XXe siècle. Liste du créateur (séries dans l''ordre : c''est la liste des épisodes longs ; lis aussi .stats/frontieres/stats.md pour l''angle, le titre et la miniature) ; liste vide : choisis toi-même (docs/frontieres.md, section 1), sans reprendre un sujet de episodes/frontieres/longs/. Vérifie la rareté sur YouTube (rarete.py) et note "rarete" dans plan.json ; coche ensuite la ligne de sujets.md et commite-la avec l''épisode.' || 'Sujet du Short (docs/frontieres.md, section 14, « Le sujet du Short ») : lis d''abord .stats/frontieres/stats.md (nos chiffres), puis compare au moins 3 scènes candidates (une du sujet long de la semaine, une d''un autre sujet de episodes/frontieres/sujets.md, une personnalité dont la vraie voix est libre) et prends la PLUS FORTE (reconnue en 2 s, un choc concret, proche de ce qui marche dans nos chiffres) ; note le choix dans plan.json ("choix_short") ; jamais une scène déjà faite en Short (dossiers de episodes/frontieres/ et lignes « short : »). Ne coche JAMAIS une ligne de sujets.md (seul l''épisode long coche) : ajoute sous la ligne du sujet « - short : <dossier> », ou une ligne dans « Déjà faits hors liste » pour un sujet hors liste, et commite-la avec le Short.') }}
-            ${{ env.FORMAT == 'long' && 'FORMAT LONG : les commandes fetch, voice et stills peuvent durer 10 à 40 min : lance-les au premier plan avec un délai long et ATTENDS leur fin (jamais en arrière-plan), puis continue. Ne termine jamais ta session avant le commit final. Ce n''est PAS un Short. Suis la section 12 de docs/frontieres.md en commençant par « Style documentaire », qui prime sur tout le reste (épisode en 16:9 de 15 à 30 min, "format": "long", "style": "documentaire", repères ; archives seules, en noir et blanc, plans de 6 à 12 s, vrais silences, voix Charon réglée par le moteur, vraies voix cherchées avant d''écrire ; musique instrumentale de la région de l''histoire : écris toujours le champ "music" avec sa "region" (doc sections 9 et 12), aucun carton de date ou de citation, aucune plaque, aucune image générée, aucune carte sauf une seule indispensable). La section 0 (tendances) vaut pour les Shorts : ici, inspire-toi de la structure des documentaires d''histoire. Dans tout ce qui suit, « le short » veut dire cet épisode long.' || '' }}
+            ${{ env.FORMAT == 'long' && 'FORMAT LONG : les commandes fetch, voice et stills peuvent durer 10 à 40 min : lance-les au premier plan avec un délai long et ATTENDS leur fin (jamais en arrière-plan), puis continue. Ne termine jamais ta session avant le commit final. Ce n''est PAS un Short. Suis la section 12 de docs/frontieres.md en commençant par « Style documentaire », qui prime sur tout le reste (épisode en 16:9 de 15 à 30 min, "format": "long", "style": "documentaire", repères ; archives seules, en noir et blanc, plans de 6 à 12 s, vrais silences, voix Charon réglée par le moteur, vraies voix cherchées avant d''écrire ; musique instrumentale de la région de l''histoire : écris toujours le champ "music" avec sa "region" (doc sections 9 et 12) ; écris le champ "recit" AVANT les phrases (doc section 12, « Le récit ») : une seule question, un point de vue, 4 à 6 scènes, au moins 3 voix de 2 camps, un doute dit ; aucun carton de date ou de citation, aucune plaque, aucune image générée, aucune carte sauf une seule indispensable). La section 0 (tendances) vaut pour les Shorts : ici, inspire-toi de la structure des documentaires d''histoire. Dans tout ce qui suit, « le short » veut dire cet épisode long.' || '' }}
 
             ${{ env.FORMAT == 'short' && 'SHORT NATIF : suis la section 14 de docs/frontieres.md (« Les Shorts natifs ») avant tout le reste : un Short écrit pour être un Short, jamais un extrait d''épisode long ; titre « date : qui a fait quoi contre qui » ; hook_date et hook ; durée selon l''histoire ; fin qui reboucle.' || '' }}
             ${{ env.FORMAT == 'short' && 'VRAIE VOIX (section 14, « Trouver une voix ») : lance d''abord uv run python -m auracontent.channels.frontieres.paroles conseil. Si la réponse est « voix » : regarde le carnet (paroles carnet), cherche la personne du sujet (sources "<nom>" --paroles), ÉCOUTE chaque fichier libre (paroles ecouter "File:…") pour savoir qui parle vraiment et à quelle seconde, et mets l''extrait en phrase "parole". Si le sujet du jour n''a aucune voix libre, prends un sujet du carnet ou une personnalité dont une voix libre existe. Sans voix trouvée, carton citation et "note_voix_archives" (fichiers écoutés, ce qu''on y entend). Tout est automatique : ne demande rien à personne.' || '' }}
@@ -498,6 +500,8 @@ jobs:
             n'est PAS un problème. Saute stills (la planche demande la voix complète), commite et termine normalement,
             SANS PROBLEME.md : le workflow lit la suite de la voix les jours suivants, puis fait la planche (règles
             vérifiées), le montage et le dépôt. Vérifie donc bien cadrages et règles (section 10) avant de commiter.
+            FORMAT LONG : si stills s'arrête avec le code 75 (contrôle image / voix sans réponse de Gemini), ce n'est PAS un
+            problème non plus : relis la planche, commite et termine, SANS PROBLEME.md, en gardant images_a_verifier.json.
             Lis stills.jpg, corrige plan.json et relance stills jusqu'à ce que la planche soit propre (section 9).
             Ne relance « voice » que si tu as changé le texte d'une phrase.
             Ne lance PAS « render » ni « upload » : l'étape suivante du workflow s'en charge.
@@ -540,6 +544,11 @@ jobs:
             echo "::notice::Voix lue en partie ($(cat "$E/voice/incomplet.json")) : la suite au prochain lancement, puis montage."
             exit 0
           fi
+          if [ -f "$E/images_a_verifier.json" ] && [ "$SHORTS_SEULS" != true ]; then
+            echo "complete=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Contrôle image / voix à finir ($(cat "$E/images_a_verifier.json")) : la suite au prochain lancement, puis montage."
+            exit 0
+          fi
           # Reprise par le réalisateur : voice.wav n'est pas versionné ; il se réassemble à partir des blocs déjà lus
           # (restaurés du cache), sans nouvel appel à Gemini si le texte n'a pas changé (Soumaoro, 16/12/2026)
           if [ ! -f "$E/voice/voice.wav" ] && [ "$SHORTS_SEULS" != true ]; then
@@ -558,7 +567,12 @@ jobs:
           done
           if [ ! -f "$E/stills.jpg" ]; then
             echo "::warning::le réalisateur n'a pas fait la planche : le workflow la fait (règles vérifiées), à relire"
-            uv run python -m auracontent.channels.frontieres.cli "$E" stills
+            set +e; uv run python -m auracontent.channels.frontieres.cli "$E" stills; rc=$?; set -e
+            if [ "$rc" = 75 ]; then
+              echo "complete=false" >> "$GITHUB_OUTPUT"; git add "$E"; git commit -q -m "chore(frontieres): contrôle des images à finir ($(basename "$E"))" && (git pull -q --rebase --autostash && git push -q || true)
+              exit 0
+            fi
+            [ "$rc" = 0 ] || exit "$rc"
           fi
           echo "dir=$E" >> "$GITHUB_OUTPUT"
 

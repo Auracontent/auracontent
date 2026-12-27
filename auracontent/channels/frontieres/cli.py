@@ -81,6 +81,7 @@ def _date(ep: Path) -> str | None:
     return ep.name[:10] if re.match(r"\d{4}-\d{2}-\d{2}-", ep.name) else None
 
 
+IMAGES_A_VERIFIER, IMAGES_ESSAIS = "images_a_verifier.json", 3   # contrôle image / voix en attente (concordance.py)
 NETTETE_SINCE = "2026-12-24"   # épisodes datés de ce jour ou après : archives trop petites refusées
 NETTETE_MIN = {"long": (1200, 1600), "short": (900, 1200)}   # (refus, avertissement) : plus grand côté en pixels
 
@@ -150,8 +151,21 @@ def stills(episode: Path) -> Path:
     print(f"   planche : {out} ({len(ims)} images, temps dans stills_times.json)")
     # l'image montre-t-elle ce que dit la voix ? (concordance.py, 23/12/2026)
     from . import concordance
-    errs, warns = concordance.check(r, tl, lambda t: Image.fromarray(r.frame(int(t * FPS))).resize((tw * 2, th * 2)),
-                                    _date(r.ep))
+    attente = episode / IMAGES_A_VERIFIER
+    try:
+        errs, warns = concordance.check(r, tl, lambda t: Image.fromarray(r.frame(int(t * FPS))).resize((tw * 2, th * 2)),
+                                        _date(r.ep))
+    except concordance.Incomplet as e:              # contrôle obligatoire des épisodes longs : on attend, on ne passe pas
+        essais = 1 + (json.loads(attente.read_text()).get("essais", 0) if attente.exists() else 0)
+        if essais >= IMAGES_ESSAIS:
+            attente.unlink(missing_ok=True)
+            raise SystemExit(f"{e}\n   ❌ [concordance] Gemini n'a pas répondu en {essais} lancements. Réalisateur : regarde toi-même "
+                             "(Read sur stills.jpg et les archives) chaque plan sans réponse de concordance.json, et remplis "
+                             "\"accord\" (oui, partiel, non), \"vu\" et \"par\": \"realisateur\", honnêtement, sans toucher à \"dit\" "
+                             "ni \"cle\" ; change les images « non », puis relance stills.") from e
+        attente.write_text(json.dumps({"essais": essais, "manquants": len(e.manquants), "plans": e.total}))
+        raise
+    attente.unlink(missing_ok=True)
     for w in warns:
         print(f"   ⚠️ {w}")
     if errs:
@@ -464,7 +478,12 @@ def main(argv=None) -> int:
                 print(f"   ⏸️ {e}")
                 return VOIX_INCOMPLETE
         elif s == "stills":
-            stills(ep)
+            from .concordance import Incomplet
+            try:
+                stills(ep)
+            except Incomplet as e:                  # quota Gemini : même code que la voix à finir
+                print(f"   ⏸️ {e}")
+                return VOIX_INCOMPLETE
         elif s == "shorts":                          # Shorts tirés de l'épisode long (shorts.py)
             from . import shorts as _shorts
             for d in _shorts.make(ep):

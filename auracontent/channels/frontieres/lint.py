@@ -257,7 +257,7 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
         short_public(plan, history, err)
     doc = documentaire.concerne(plan, episode_date)
     if doc:
-        documentaire.controler(full, shots, err, warnings)
+        documentaire.controler(full, shots, err, warnings, episode_date)
     if not long and not plan.get("extrait_de") and history and episode_date and episode_date >= SHORT_LOOK_SINCE:
         prev = next((h for h in reversed(history) if h.get("format", "short") == "short" and not h.get("extrait_de")), None)
         if prev is not None and not any(ln.get("parole") for ln in prev.get("lines", [])) \
@@ -523,7 +523,7 @@ def short_public(plan: dict, history: list[dict], err) -> None:
 
 
 TEXT_RULES = ("tic", "date", "longueur", "titre", "question", "annonce", "parole", "citation", "look", "voix", "collection",
-              "accroche", "reaction", "serie")
+              "accroche", "reaction", "serie", "recit", "scenes", "temoins", "doute")
 
 
 def text_errors(plan: dict, history: list[dict] | None = None, episode_date: str | None = None) -> list[str]:

@@ -49,6 +49,8 @@ vraies voix étrangères, section 14) ; planche obligatoire, PROBLEME.md si ça 
 Épisodes longs (depuis le 25/12/2026) : **style documentaire** (docs/frontieres.md, début de la section 12) : archives seules en noir et
 blanc, lent, voix Charon, vraies voix, musique instrumentale discrète de la région de l'histoire (27/12/2026 ; `"music": {"region": "…"}`,
 placée par le moteur), ni bruitage, ni carton, ni plaque, ni carte par défaut.
+Depuis le 28/12/2026 : champ `"recit"` écrit avant les phrases (une seule question, un point de vue, 4 à 6 scènes, 3 voix de 2 camps, un
+doute dit) et contrôle image / voix obligatoire (doc section 12).
 Voix : Gemini Orus (modèle 3.8, dirigé comme un comédien, souffle de pièce), Chatterbox contrôlé en secours pour tout
 l'épisode si Gemini ne répond pas (`voice/moteur.json`).
 Positionnement validé le 16/12/2026 (section « Positionnement » de la doc, prime sur le reste) : un seul épisode
