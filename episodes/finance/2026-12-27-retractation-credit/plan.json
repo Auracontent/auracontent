@@ -1,0 +1,151 @@
+{
+ "slug": "retractation-credit",
+ "format": "vertical",
+ "theme": "blanc",
+ "sous_titres": true,
+ "suite_de": "2026-12-26-reserve-argent",
+ "title": "Tu as signé un crédit ? La loi te laisse 14 jours pour annuler",
+ "caption": "Un crédit à la consommation se rétracte en 14 jours calendaires, sans pénalité : formulaire détachable, recommandé, et on garde la preuve. #finance #argent #credit #retractation #lefricenclair",
+ "mood": "calme",
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/O25xueo0Lf4",
+   "vues": 505000,
+   "reprend": "gros chiffre qui claque au centre de la 1re image et promesse concrète dès la 1re seconde ; ici « 14 jours » énorme dès l'image 0, ~45 s, une image neuve toutes les 1 à 3 s ; transcription refusée par YouTube : jugé sur titre et miniature"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/iqOZdPLnskk",
+   "vues": 225000,
+   "reprend": "question de coût / de décision écrite en gros en haut de la 1re image : ici la phrase clé du titre est lisible sans le son"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/mfDqYbw2KpU",
+   "vues": 167000,
+   "reprend": "titre-conseil pratique du quotidien (« pourquoi il faut toujours… ») et sous-titres blancs gros et lisibles ; ici une astuce concrète à retenir, une fin qui annonce la suite"
+  }
+ ],
+ "sources": {
+  "inc": {
+   "name": "INC, Le crédit renouvelable : rétractation dans les 14 jours calendaires à compter de l'acceptation de l'offre, formulaire détachable, lettre recommandée avec accusé de réception, aucune indemnité due au prêteur, remboursement du capital et des intérêts courus",
+   "url": "https://www.inc-conso.fr/content/le-credit-renouvelable"
+  },
+  "justice": {
+   "name": "Justice.fr, Crédit à la consommation : droit de rétractation : « dans un délai de 14 jours calendaires à partir de la date de la signature », formulaire détachable, courrier recommandé avec accusé de réception ; passé ce délai, plus de rétractation",
+   "url": "https://www.justice.fr/fiche/credit-consommation-droit-retractation"
+  }
+ },
+ "voice": {
+  "engine": "gemini",
+  "name": "Achird",
+  "pause": 0.2,
+  "tempo": 1.03,
+  "style": "Casual, warm, frank French voice, like a big brother telling a friend, with a grin, that he still has a way out of the loan he just signed. Natural conversational rhythm, not a radio announcer: relaxed and brisk, a little relieved and conspiratorial, a tiny pause before the twist, then land the number of days clearly."
+ },
+ "lines": [
+  {"text": "Tu as signé un crédit ? Tu peux encore annuler.", "pause": 0.5},
+  {"text": "La loi te donne 14 jours pour changer d'avis.", "say": "La loi te donne quatorze jours pour changer d'avis.", "source": "justice"},
+  {"text": "Sans te justifier.", "source": "inc"},
+  {"text": "Prêt perso ou crédit renouvelable : c'est pareil.", "source": "inc"},
+  {"text": "Le compte à rebours démarre le jour de ta signature.", "source": "justice"},
+  {"text": "Tu remplis le formulaire détachable, joint à l'offre.", "source": "inc"},
+  {"text": "Tu l'envoies en recommandé, avec accusé de réception.", "source": "inc"},
+  {"text": "Le courrier doit partir avant le dernier jour.", "source": "inc"},
+  {"text": "Aucune indemnité pour le prêteur.", "source": "inc"},
+  {"text": "Tu rends l'argent reçu, plus les intérêts des jours écoulés.", "source": "inc", "pause": 0.5},
+  {"text": "Le problème, ce n'est pas le délai. C'est de l'oublier.", "direction": "Slower, the twist, a hint of irony."},
+  {"text": "Passé 14 jours, c'est trop tard.", "say": "Passé quatorze jours, c'est trop tard.", "source": "justice"},
+  {"text": "L'astuce : le jour de la signature, note la date limite dans ton agenda."},
+  {"text": "Et garde la preuve de ton envoi."},
+  {"text": "La suite : ce que cache le TAEG d'une offre de crédit.", "pause": 0.3}
+ ],
+ "scenes": [
+  {
+   "type": "objets", "from": 0,
+   "chiffre": "14 JOURS", "chiffre_at": "w:annuler@L0", "chiffre_pos": [560, 70],
+   "items": [{"objet": "factures", "at": 0, "pos": [600, 330], "taille": 340, "label": "crédit signé", "yeux": "choc"}],
+   "bonhomme": {"expr": "choc", "arms": "tete", "taille": 0.62, "reactions": [{"at": "w:annuler@L0", "expr": "malin", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L1",
+   "items": [{"objet": "calendrier", "at": "L1", "pos": [600, 310], "taille": 320, "label": "14 jours", "yeux": "content"}],
+   "persos": [{"perso": "etat", "at": "w:loi@L1", "pos": [850, 560], "taille": 0.5, "expr": "content", "arms": "pouce", "bulle": "changer d'avis", "bulle_at": "w:changer@L1"}],
+   "bonhomme": {"cache": true}
+  },
+  {
+   "type": "objets", "from": "L2",
+   "items": [{"objet": "tableau", "at": "L2", "pos": [660, 280], "taille": 560, "texte": "sans te justifier", "texte_at": "w:justifier@L2"}],
+   "bonhomme": {"expr": "malin", "arms": "montre", "taille": 0.6, "reactions": [{"at": "w:justifier@L2", "expr": "fier", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L3",
+   "items": [
+    {"objet": "billets", "at": "w:Prêt@L3", "pos": [440, 320], "taille": 260, "label": "prêt perso", "yeux": "content"},
+    {"objet": "tirelire", "at": "w:crédit@L3", "pos": [780, 320], "taille": 260, "label": "renouvelable", "yeux": "content"}
+   ],
+   "bonhomme": {"expr": "content", "arms": "montre", "taille": 0.45, "reactions": [{"at": "w:pareil@L3", "expr": "pense", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L4",
+   "citation": {"texte": "à compter du jour de l'acceptation de l'offre de contrat de crédit.", "surligne": "jour de l'acceptation", "source": "INC, Le crédit renouvelable", "at": "L4", "surligne_at": "w:signature@L4", "y": 20},
+   "items": [{"objet": "bureau", "at": "L4", "pos": [175, 470], "taille": 270, "devant": true}],
+   "persos": [{"perso": "banquier", "at": "w:signature@L4", "pos": [830, 560], "taille": 0.5, "expr": "malin", "arms": "hanches", "flip": true}],
+   "bonhomme": {"expr": "pense", "arms": "bas", "taille": 0.5, "reactions": [{"at": "w:démarre@L4", "expr": "choc"}]}
+  },
+  {
+   "type": "objets", "from": "L5",
+   "items": [{"objet": "factures", "at": "w:formulaire@L5", "pos": [620, 320], "taille": 320, "label": "formulaire détachable", "yeux": "content"}],
+   "bonhomme": {"expr": "content", "arms": "montre", "taille": 0.5, "reactions": [{"at": "w:remplis@L5", "expr": "malin", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L6",
+   "items": [{"objet": "telephone", "at": "L6", "pos": [450, 320], "taille": 250, "label": "recommandé + AR", "yeux": "content"}],
+   "persos": [{"perso": "vendeuse", "at": "w:recommandé@L6", "pos": [850, 560], "taille": 0.5, "expr": "content", "arms": "pouce", "bulle": "tampon !", "bulle_at": "w:accusé@L6"}],
+   "bonhomme": {"expr": "pense", "arms": "montre", "taille": 0.45, "reactions": [{"at": "w:accusé@L6", "expr": "fier"}]}
+  },
+  {
+   "type": "objets", "from": "L7",
+   "items": [{"objet": "calendrier", "at": "L7", "pos": [620, 320], "taille": 300, "label": "dernier jour", "yeux": "choc"}],
+   "bonhomme": {"expr": "stresse", "arms": "tete", "taille": 0.5, "reactions": [{"at": "w:dernier@L7", "expr": "choc", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L8",
+   "items": [{"objet": "billets", "at": "L8", "pos": [600, 320], "taille": 300, "label": "aucune pénalité", "yeux": "content"}],
+   "persos": [{"perso": "banquier", "at": "w:indemnité@L8", "pos": [880, 560], "taille": 0.5, "expr": "triste", "arms": "bas", "flip": true, "bulle": "zut…", "bulle_at": "w:prêteur@L8"}],
+   "bonhomme": {"expr": "fier", "arms": "piece", "taille": 0.5, "reactions": [{"at": "w:Aucune@L8", "expr": "content", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L9",
+   "items": [
+    {"objet": "billets", "at": "w:rends@L9", "pos": [450, 320], "taille": 260, "label": "argent reçu", "yeux": "neutre"},
+    {"objet": "monstre", "at": "w:intérêts@L9", "pos": [800, 330], "taille": 290}
+   ],
+   "bonhomme": {"expr": "pense", "arms": "montre", "taille": 0.45, "reactions": [{"at": "w:intérêts@L9", "expr": "stresse"}]}
+  },
+  {
+   "type": "objets", "from": "L10",
+   "items": [{"objet": "tableau", "at": "L10", "pos": [660, 280], "taille": 560, "texte": "le piège : l'oublier", "texte_at": "w:oublier@L10"}],
+   "bonhomme": {"expr": "colere", "arms": "montre", "taille": 0.6, "reactions": [{"at": "w:oublier@L10", "expr": "choc", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L11",
+   "chiffre": "14 jours max", "chiffre_at": "w:tard@L11", "chiffre_pos": [560, 70],
+   "items": [{"objet": "calendrier", "at": "L11", "pos": [600, 330], "taille": 290, "label": "après : trop tard", "yeux": "triste"}],
+   "bonhomme": {"expr": "triste", "arms": "bas", "taille": 0.5, "reactions": [{"at": "w:tard@L11", "expr": "choc", "hop": true, "zoom": true}]}
+  },
+  {
+   "type": "objets", "from": "L12",
+   "items": [{"objet": "telephone", "at": "w:agenda@L12", "pos": [620, 320], "taille": 280, "label": "date limite", "yeux": "content"}],
+   "bonhomme": {"expr": "content", "arms": "montre", "taille": 0.5, "reactions": [{"at": "w:note@L12", "expr": "malin", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L13",
+   "items": [{"objet": "factures", "at": "w:preuve@L13", "pos": [620, 320], "taille": 300, "label": "preuve d'envoi", "yeux": "content"}],
+   "bonhomme": {"expr": "fier", "arms": "piece", "taille": 0.55, "reactions": [{"at": "w:preuve@L13", "expr": "malin", "hop": true}]}
+  },
+  {
+   "type": "fin", "from": "L14",
+   "kicker": "la suite :",
+   "next": "ce que cache le TAEG d'une offre de crédit"
+  }
+ ]
+}
