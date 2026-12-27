@@ -1,0 +1,458 @@
+{
+ "slug": "lumiere-patron-refuse-20-pour-cent",
+ "title": "Les frères Lumière offrent 20 % du cinéma. Le patron refuse.",
+ "anniversaire": "12-28",
+ "caption": "Il y a 131 ans, presque jour pour jour (28 décembre 1895), le cinéma payant naissait au sous-sol du Grand Café, à Paris. Son propriétaire a préféré 30 francs par jour à 20 % de la recette. Tu aurais pris quoi ? #histoire #freresLumiere #cinema",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Salon_indien_du_Grand_Caf%C3%A9",
+  "https://en.wikipedia.org/wiki/Salon_Indien_du_Grand_Caf%C3%A9",
+  "https://www.herodote.net/28_decembre_1895-evenement-18951228.php",
+  "https://lecerveau.mcgill.ca/flash/capsules/articles_pdf/premiere_seance.pdf",
+  "https://fr.academic.com/dic.nsf/frwiki/13150"
+ ],
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/smgotFzYxZE",
+   "vues": 1700000,
+   "reprend": "un grand nom connu de tous + un chiffre-choc (6 pays / 20 %) dès l'accroche, 2 lignes dont la clé en couleur ; sans transcription, jugé sur titre et miniature"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/T7WQWit2H0A",
+   "vues": 1500000,
+   "reprend": "format court (~35 s), objet célèbre, paradoxe affirmé dès la 1re phrase ; ici durée 35-40 s au lieu de 60 s car notre doc le demande"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/FefwaijUFtM",
+   "vues": 950000,
+   "reprend": "archives en noir et blanc, accroche courte avec le choc en rouge, sujet compris sans le son"
+  }
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, dry and amused, a storyteller who lets the numbers speak. Brisk on the offer, a flat beat of incredulity on the 30 francs, a long silence before the figures, then deadpan.",
+  "tempo": 1.0,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Les frères Lumière offrent 20 % du cinéma à un patron. Il refuse.",
+   "pause": 0.45
+  },
+  {
+   "text": "Il s'appelle Volpini et possède le Grand Café, à Paris.",
+   "pause": 0.3
+  },
+  {
+   "text": "Les Lumière veulent montrer leur Cinématographe dans son sous-sol.",
+   "pause": 0.35
+  },
+  {
+   "text": "Entrée : un franc. Dix films, dont L'Arroseur arrosé.",
+   "pause": 0.35
+  },
+  {
+   "text": "Pour le loyer, deux choix : 30 francs par jour, ou 20 % de la recette.",
+   "pause": 0.4
+  },
+  {
+   "text": "Volpini prend les 30 francs, de peur de perdre de l'argent.",
+   "pause": 0.85,
+   "direction": "Dry, flat, a quiet beat of incredulity."
+  },
+  {
+   "text": "Le 28 décembre 1895, une trentaine de curieux paient leur franc.",
+   "pause": 0.35,
+   "say": "Le vingt-huit décembre mille huit cent quatre-vingt-quinze, une trentaine de curieux paient leur franc."
+  },
+  {
+   "text": "Bouche-à-oreille : la police doit contenir la foule.",
+   "pause": 0.35
+  },
+  {
+   "text": "Après trois semaines, la recette atteint 2 000 francs par jour.",
+   "pause": 0.7,
+   "say": "Après trois semaines, la recette atteint deux mille francs par jour."
+  },
+  {
+   "text": "Son loyer, lui, ne bouge pas : 30 francs.",
+   "pause": 0.7,
+   "say": "Son loyer, lui, ne bouge pas : trente francs."
+  },
+  {
+   "text": "Ces vingt pour cent, il les avait refusés.",
+   "pause": 0.3,
+   "direction": "Almost whispered, final."
+  }
+ ],
+ "keywords": [
+  "lumière",
+  "volpini",
+  "grand",
+  "café",
+  "cinématographe",
+  "20",
+  "30",
+  "francs",
+  "refuse",
+  "capucines",
+  "arroseur",
+  "1895",
+  "28",
+  "décembre",
+  "2",
+  "000",
+  "trois",
+  "semaines",
+  "police",
+  "foule",
+  "vingt",
+  "pour",
+  "cent"
+ ],
+ "hook": [
+  "LES LUMIÈRE OFFRENT",
+  "20 % DU CINÉMA",
+  "LE PATRON REFUSE"
+ ],
+ "header": "LES FRÈRES LUMIÈRE · 1895",
+ "end_title": "LE PREMIER CINÉMA PAYANT",
+ "miniature": {
+  "texte": [
+   "IL A REFUSÉ",
+   "*20 %* DU",
+   "CINÉMA"
+  ],
+  "image": "louis"
+ },
+ "images": {
+  "bros": "File:Auguste and Louis Lumière.jpg",
+  "poster": "File:Poster Cinematographe Lumiere.jpg",
+  "louis": "File:Louis Lumière in 1890 ca.jpg",
+  "scribe": "File:Hôtel Scribe, 14 boulevard des Capucines, Sep 2017.jpg",
+  "machine": "File:Le cinématographe des Frères Lumière.JPG",
+  "arroseur": "File:L'Arroseur arrosé, film de Louis Lumière (1895).jpg",
+  "plaque": "File:Plaque Lumière.jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "bros",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.55
+    ],
+    [
+     1,
+     0.5,
+     0.38,
+     0.5
+    ]
+   ]
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "scribe",
+   "keys": [
+    [
+     0,
+     0.4,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.45,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "machine",
+   "keys": [
+    [
+     0,
+     0.42,
+     0.6,
+     0.92
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.86
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "arroseur",
+   "keys": [
+    [
+     0,
+     0.4,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.55,
+     0.55,
+     0.8
+    ]
+   ],
+   "fx": {
+    "depth": 0,
+    "gray": 1
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "poster",
+   "keys": [
+    [
+     0,
+     0.22,
+     0.45,
+     0.9
+    ],
+    [
+     1,
+     0.7,
+     0.35,
+     0.75
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "scribe",
+   "keys": [
+    [
+     0,
+     0.2,
+     0.55,
+     0.9
+    ],
+    [
+     1,
+     0.28,
+     0.55,
+     0.86
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "plaque",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.55,
+     0.8
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.7
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "poster",
+   "keys": [
+    [
+     0,
+     0.15,
+     0.6,
+     0.7
+    ],
+    [
+     1,
+     0.5,
+     0.6,
+     0.95
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "machine",
+   "keys": [
+    [
+     0,
+     0.7,
+     0.7,
+     0.88
+    ],
+    [
+     1,
+     0.62,
+     0.68,
+     0.86
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "louis",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.35,
+     0.65
+    ],
+    [
+     1,
+     0.45,
+     0.33,
+     0.58
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L10",
+   "to": "fin",
+   "image": "bros",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.38,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.42,
+     0.6
+    ]
+   ]
+  }
+ ],
+ "stamps": [
+  {
+   "text": "30 FRANCS",
+   "at": "w:30@L5",
+   "until": "L6",
+   "size": 120,
+   "y": 1000
+  },
+  {
+   "text": "2 000 F PAR JOUR",
+   "at": "w:2@L8",
+   "until": "L9",
+   "size": 100,
+   "y": 1000
+  }
+ ],
+ "labels": [
+  {
+   "text": "14 BD DES CAPUCINES · PARIS",
+   "from": "L1+0.3",
+   "to": "L2-0.2"
+  },
+  {
+   "text": "28 DÉCEMBRE 1895",
+   "from": "L6+0.2",
+   "to": "L7-0.2"
+  },
+  {
+   "text": "LOUIS LUMIÈRE",
+   "from": "L9+0.3",
+   "to": "L10-0.2"
+  }
+ ],
+ "grade": "clair",
+ "flash": [
+  "L8"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L5",
+    "Am",
+    4.5
+   ],
+   [
+    "L5",
+    "fin",
+    "Dm",
+    3.8
+   ]
+  ],
+  "pulse": [
+   [
+    "L3",
+    "L8",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L6",
+    "L8"
+   ]
+  ],
+  "drone": [
+   [
+    "L8",
+    "L10"
+   ]
+  ],
+  "hits": [
+   [
+    "L8-0.03",
+    0.9
+   ],
+   [
+    "L10-0.03",
+    0.8
+   ]
+  ]
+ }
+}

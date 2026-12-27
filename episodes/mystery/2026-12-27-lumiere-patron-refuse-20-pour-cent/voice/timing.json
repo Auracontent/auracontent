@@ -1,0 +1,60 @@
+{
+ "duration": 44.0,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 5.26,
+   "text": "Les frères Lumière offrent 20 % du cinéma à un patron. Il refuse."
+  },
+  {
+   "t0": 5.71,
+   "t1": 8.86,
+   "text": "Il s'appelle Volpini et possède le Grand Café, à Paris."
+  },
+  {
+   "t0": 9.16,
+   "t1": 14.12,
+   "text": "Les Lumière veulent montrer leur Cinématographe dans son sous-sol."
+  },
+  {
+   "t0": 14.47,
+   "t1": 17.55,
+   "text": "Entrée : un franc. Dix films, dont L'Arroseur arrosé."
+  },
+  {
+   "t0": 17.9,
+   "t1": 22.2,
+   "text": "Pour le loyer, deux choix : 30 francs par jour, ou 20 % de la recette."
+  },
+  {
+   "t0": 22.6,
+   "t1": 25.24,
+   "text": "Volpini prend les 30 francs, de peur de perdre de l'argent."
+  },
+  {
+   "t0": 26.09,
+   "t1": 32.8,
+   "text": "Le 28 décembre 1895, une trentaine de curieux paient leur franc."
+  },
+  {
+   "t0": 33.15,
+   "t1": 34.59,
+   "text": "Bouche-à-oreille : la police doit contenir la foule."
+  },
+  {
+   "t0": 34.94,
+   "t1": 37.88,
+   "text": "Après trois semaines, la recette atteint 2 000 francs par jour."
+  },
+  {
+   "t0": 38.58,
+   "t1": 41.08,
+   "text": "Son loyer, lui, ne bouge pas : 30 francs."
+  },
+  {
+   "t0": 41.78,
+   "t1": 44.0,
+   "text": "Ces vingt pour cent, il les avait refusés."
+  }
+ ]
+}
