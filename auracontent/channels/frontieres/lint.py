@@ -31,6 +31,7 @@ import json
 import re
 import unicodedata
 from collections import Counter
+from pathlib import Path
 
 from . import documentaire
 
@@ -252,6 +253,8 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
         err("hook", f"hook_date « {hd} » : une année (« 1892 »), avec le lieu au besoin (« 1891 · KATANGA »), "
                     "18 caractères au plus")
     long = plan.get("format") == "long"
+    if not long and not plan.get("extrait_de") and history is not None and episode_date and episode_date >= SHORT_PUBLIC_SINCE:
+        short_public(plan, history, err)
     doc = documentaire.concerne(plan, episode_date)
     if doc:
         documentaire.controler(full, shots, err, warnings)
@@ -469,7 +472,58 @@ def long_story_rules(lines: list[dict], err, warnings: list[str]) -> None:
                             "vient à la fin (« ce qu'il en reste »)")
 
 
-TEXT_RULES = ("tic", "date", "longueur", "titre", "question", "annonce", "parole", "citation", "look", "voix", "collection")
+SHORT_PUBLIC_SINCE = "2026-12-27"   # Shorts datés de ce jour ou après : 10 accroches, vraie question, série du créateur
+ACCROCHES_MIN, ACCROCHE_MOTS = 10, 9
+QUESTION_VIDE = re.compile(r"\b(?:connaissai[st]|savai[st]|connaissiez|saviez|connais|savez)(?:\s+|-)?(?:tu|vous)\b"
+                           r"|\b(?:tu|vous)\s+(?:le\s+|la\s+|les\s+)?(?:connaissais|savais|connaissiez|saviez)\b", re.IGNORECASE)
+SUJETS = Path(__file__).resolve().parents[3] / "episodes" / "frontieres" / "sujets.md"
+
+
+def series(path: Path = SUJETS) -> list[str]:
+    """Noms des séries du créateur, lus dans les titres de sujets.md (« ## Série 9 : La colonisation… », « ## Hors série : … »)."""
+    if not path.exists():
+        return []
+    return re.findall(r"^## (?:Série \d+|Hors série) : (.+?)\s*$", path.read_text(encoding="utf-8"), re.MULTILINE)
+
+
+def _plat(t: str) -> str:
+    t = unicodedata.normalize("NFKD", t.lower())
+    return " ".join(re.findall(r"\w+", "".join(c for c in t if not unicodedata.combining(c))))
+
+
+def _question(plan: dict) -> str:
+    """Dernière phrase de la légende, hashtags retirés."""
+    text = re.sub(r"\s*#\w+", "", plan.get("caption") or "").strip()
+    return re.split(r"(?<=[.!?…])\s+", text)[-1] if text else ""
+
+
+def short_public(plan: dict, history: list[dict], err) -> None:
+    """Short natif (27/12/2026, demande du créateur) : l'accroche est choisie parmi 10, la légende pose une question qui se
+    discute, et le Short appartient à une série de sujets.md (docs/frontieres.md, section 14)."""
+    acc = [str(a) for a in plan.get("accroches") or []]
+    if len({_plat(a) for a in acc}) < ACCROCHES_MIN:
+        err("accroche", f"\"accroches\" : {len(acc)} proposition(s), il en faut {ACCROCHES_MIN} différentes avant de choisir le hook")
+    longues = [a for a in acc if len(a.split()) > ACCROCHE_MOTS]
+    if longues:
+        err("accroche", f"accroche de plus de {ACCROCHE_MOTS} mots : « {longues[0]} »")
+    hook = _plat(" ".join(plan.get("hook") or []))
+    if acc and hook not in {_plat(a) for a in acc}:
+        err("accroche", "le \"hook\" à l'écran doit être une des \"accroches\" proposées, mot pour mot")
+    q = _question(plan)
+    if not q.endswith("?"):
+        err("reaction", "la légende finit par une question (avant les hashtags)")
+    elif QUESTION_VIDE.search(q):
+        err("reaction", f"« {q} » se répond par oui ou non : pose un choix de l'histoire qui se discute (« Ménélik devait-il "
+                        "faire la guerre pour un seul mot ? »)")
+    elif _plat(q) in {_plat(_question(h)) for h in history}:
+        err("reaction", f"question déjà posée dans un épisode précédent : « {q} »")
+    noms = series()
+    if noms and (plan.get("serie") or {}).get("nom") not in noms:
+        err("serie", "\"serie\": {\"nom\": …} : la série du sujet, telle qu'écrite dans sujets.md : " + " ; ".join(noms))
+
+
+TEXT_RULES = ("tic", "date", "longueur", "titre", "question", "annonce", "parole", "citation", "look", "voix", "collection",
+              "accroche", "reaction", "serie")
 
 
 def text_errors(plan: dict, history: list[dict] | None = None, episode_date: str | None = None) -> list[str]:

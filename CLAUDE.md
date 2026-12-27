@@ -64,7 +64,8 @@ ressemblent jamais (`"structure"` différente des 2 précédentes, musique qui c
 Format long, ce qui retient (21/12/2026, doc section 12) : une question avant le 110e mot, aucune annonce dans la 1re
 minute, pas de détour par le présent dans l'ouverture, titre, miniature et 1re image sur la même scène, voix
 `"rythme": "vivant"`. Shorts : écrits pour être des Shorts (`frontieres_format` = `short`, doc section 14), plus
-d'extraits automatiques de l'épisode long ; déposés dans la file `frontieres_shorts`. Tous les Shorts (depuis le 23/12/2026) : archives sombres (`"grade": "sombre"`, `"sous_titres": "bandeaux"`), cartons
+d'extraits automatiques de l'épisode long ; déposés dans la file `frontieres_shorts`. Depuis le 27/12/2026 : 10 `"accroches"` avant
+de choisir le `hook`, une légende qui finit sur une question qui se discute, et la `"serie"` du sujet, prise dans `sujets.md` (jamais inventée). Tous les Shorts (depuis le 23/12/2026) : archives sombres (`"grade": "sombre"`, `"sous_titres": "bandeaux"`), cartons
 `citation` et vraie voix des personnalités (`"parole"`, paroles.py : libre ou sous licence prouvée, jamais clonée par IA ;
 un Short sur deux, trouvée automatiquement : `paroles conseil`, carnet `voix_verifiees.json`, `sources --paroles`, `paroles ecouter`),
 doc section 14. Publication séparée (22/12/2026) :

@@ -586,8 +586,8 @@ Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits i
   milliers de morts de l'autre » (notre meilleure vidéo longue) plutôt que « Soumaoro Kanté n'a jamais parlé » (il
   faut savoir qui il est). Forme qui marche en Short : « <date> : <qui> a <fait quoi> contre <qui> » (section 14). Jamais « Découvrez le secret… », « mystère »,
   « caché » seuls, pas d'emoji, pas de majuscules d'emphase, pas de hashtag.
-- `"caption"` : 1 ou 2 phrases qui donnent envie, puis **une question courte** qui appelle un commentaire (« Tu
-  connaissais cette histoire ? », « On t'en avait parlé à l'école ? »), puis **2 ou 3 hashtags** au plus :
+- `"caption"` : 1 ou 2 phrases qui donnent envie, puis **une question courte** qui appelle un commentaire (« Ménélik devait-il faire
+  la guerre pour un seul mot ? », jamais « Tu connaissais cette histoire ? »), puis **2 ou 3 hashtags** au plus :
   `#histoire` + le royaume ou le pays. Le hashtag de marque `#avantlesfrontieres` est ajouté à l'upload.
 - **Miniature personnalisée** (22/12/2026, automatique) : `upload` fabrique `out/cover.jpg` (`Renderer.cover`) et la
   dépose avec la vidéo ; après la publication, `publisher.yml` la pose sur YouTube une fois la vidéo traitée
@@ -875,6 +875,20 @@ lumière chaude ; jamais une carte, un texte d'archive à lire ou un paysage vid
 **Le titre** (`"title"`, 70 caractères au plus) : « <date> : <qui> a <fait quoi> contre <qui> » ou le paradoxe affirmé
 de la section 11 : « 1892 : le roi qui a brûlé son palais plutôt que de le livrer ». La légende (`"caption"`) finit sur
 une question qui appelle un commentaire.
+
+**Accroche, question, série** (27/12/2026, demande du créateur ; `lint`, vérifié avant la voix) :
+- **Dix accroches avant de choisir** (`[accroche]`) : écris dans `"accroches"` 10 propositions vraiment différentes, de
+  9 mots au plus chacune (un refus, un chiffre, un objet, une conséquence, un paradoxe…). Garde pour `"hook"` la plus
+  claire et la plus surprenante **parmi celles que les sources prouvent**, mot pour mot. Un visiteur qui ne connaît ni la
+  personne ni le pays doit comprendre. Jamais une opinion choquante ni une exagération pour faire réagir.
+- **Une vraie question** (`[reaction]`) : jamais « Tu connaissais cette histoire ? ». Demande de prendre parti sur un choix
+  de l'histoire, sans supposer un fait non prouvé et sans pousser une réponse : « Ménélik devait-il faire la guerre pour un
+  seul mot ? ». Une question différente à chaque Short.
+- **La série du créateur** (`[serie]`) : `"serie": {"nom": "…"}`, le titre exact de la série de `sujets.md` où se trouve
+  le sujet (séries 1 à 11, ou hors série). **N'invente jamais de série.** Écris-la dans la légende, avant la question :
+  « Série : La colonisation et les résistances africaines. ». Pas de numéro d'épisode ni de `suivant` : l'ordre des séries
+  reste celui des épisodes longs. `stats.py` compare les séries ; à force égale, prends celle qui retient le mieux.
+  La playlist du Short reste sa `collection`.
 
 **Archives sombres, citations et vraies voix** (22/12/2026 ; témoins, historiens, chefs traditionnels et griots aussi,
 le 23/12, s'ils sont enregistrés sous licence libre : `"qualite"` dans `"paroles"`, carnet `paroles carnet --qualite`). Pour les sujets graves (un discours, une guerre, une
