@@ -686,7 +686,8 @@ en format long, 900 (1 200) en Short (`[nettete]`) ; même pour les époques loi
 l'objet en entier (`"cadre": "entier"`). **Pas d'archive déjà vue** (23/12/2026) : au plus 15 % des archives d'un épisode long ont déjà servi
 dans un épisode long précédent (`[deja_vu]`, la liste est donnée) ; une série sur un même lieu cherche d'autres photos
 du lieu, d'autres objets, d'autres gravures. Refaire les images d'un épisode déposé, voix gardée :
-`frontieres_refaire_images` avec `frontieres_episode`. Avant d'écrire long, cherche d'abord les archives ; écris ensuite à leur mesure.
+`frontieres_refaire_images` avec `frontieres_episode`. Remonter un épisode déposé sans rien
+réécrire (musique, moteur) : `frontieres_refaire_montage` avec `frontieres_episode` et `frontieres_format` = `long`. Avant d'écrire long, cherche d'abord les archives ; écris ensuite à leur mesure.
 
 **Écriture** :
 - **Ouverture (30 à 60 s)** : on entre au milieu de la scène la plus forte, au présent (« La nuit du 16 novembre 1892,

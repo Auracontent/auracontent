@@ -35,6 +35,10 @@ on:
         description: "frontieres : avec frontieres_episode, retire la vidéo déposée (pas encore publiée), GARDE la voix, et le réalisateur remplace les archives refusées par la planche (déjà vues ailleurs, etc.), puis remonte et redépose"
         type: boolean
         default: false
+      frontieres_refaire_montage:
+        description: "frontieres : avec frontieres_episode, retire la vidéo déposée (pas encore publiée), GARDE la voix et les images, puis remonte et redépose (musique ou moteur changés)"
+        type: boolean
+        default: false
       frontieres_auto:
         description: "frontieres : mode automatique, appel quotidien de cron-job (10 h 17) : écrit l'épisode de la semaine le lundi, avance la voix chaque jour, monte et dépose quand elle est complète"
         type: boolean
@@ -392,6 +396,19 @@ jobs:
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A "$E" episodes/frontieres/shorts
           git diff --cached --quiet || (git commit -q -m "chore(frontieres): $(basename "$E") retiré, images à refaire" && git pull -q --rebase --autostash && git push -q)
+
+      # Montage à refaire, sans rien réécrire (27/12/2026 : musique remise dans les longs) : dépôt retiré, voix et plan gardés ;
+      # la reprise directe réassemble la voix depuis ses blocs, puis planche, rendu et dépôt
+      - name: Refaire le montage (retrait du dépôt, voix et images gardées)
+        if: ${{ steps.ep.outputs.action == 'reprise' && inputs.frontieres_refaire_montage == true && inputs.frontieres_refaire_voix != true && steps.ep.outputs.episode != '' }}
+        env:
+          E: ${{ steps.ep.outputs.episode }}
+        run: |
+          E="${E%/}"
+          uv run python -m auracontent.channels.frontieres.cli "$E" retirer --garder-voix
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A "$E" episodes/frontieres/shorts
+          git diff --cached --quiet || (git commit -q -m "chore(frontieres): $(basename "$E") retiré, montage à refaire" && git pull -q --rebase --autostash && git push -q)
 
       # Blocs de voix déjà lus (format long) : gardés d'un lancement à l'autre, pour ne pas relire après un quota épuisé
       # (sauf voix à refaire : les anciens blocs sont justement ceux qui sont faux)
