@@ -643,7 +643,15 @@ moteur l'applique seul (`documentaire.py`), `lint` refuse ce qui en sort. Les Sh
 - **Voix** : Gemini **Charon**, grave, basse, posée (réglée par le moteur : n'écris ni `name` ni `rythme`). Phrases
   courtes. **De vrais silences** : `pause` de 1 à 2 s d'ordinaire, 2,5 à 6 s après un moment fort, pendant que l'archive ou
   le film continue.
-- **Ni musique ni bruitage** : la voix, les vraies voix, le silence (`music` et `bruitages` sont ignorés).
+- **Musique instrumentale de la région de l'histoire** (27/12/2026, demande du créateur ; remplace « ni musique »).
+  Principe : le pays du récit choisit les instruments (section 9 : kora et ngoni pour le Mali ou le Burkina, oud et bendir
+  pour l'Égypte, krar pour l'Éthiopie, mbira pour l'Afrique australe…). Écris toujours `"music": {"region": "…"}` ; sinon le
+  moteur la devine d'après le texte. C'est la région **où se passe l'histoire**, pas celle du personnage en visite.
+  - Le moteur place la musique seul : l'ouverture, chaque `repere`, la fin. Pour décider toi-même : `sections`
+    (`[début, fin, mode, pas_s, intensité]`, intensité 0 ou 1), pas plus de la moitié de l'épisode.
+  - Très douce sous la voix, elle remonte dans les silences et **se tait sous les vraies voix d'archives**.
+  - `"music": false` : épisode sans musique (sujet qui le demande). `hits`, `rise` et `pulse` sont ignorés.
+- **Pas de bruitage** (`bruitages` est ignoré).
 - **Les vraies voix d'abord** : cherche-les avant d'écrire (carnet, `sources --paroles`, `ecouter`) et construis le récit
   autour : plusieurs passages de 10 à 25 s si les archives existent. Le narrateur se tait. Voix en français : seule,
   sous-titrée. Autre langue : l'interprète français par-dessus (voix `Orus`, puisque Charon raconte). `"qui"` et

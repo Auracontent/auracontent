@@ -47,7 +47,8 @@ jamais générés ou retouchés par IA, toujours montés avec notre récit, sect
 vraies voix étrangères, section 14) ; planche obligatoire, PROBLEME.md si ça bloque). Modèle : `episodes/frontieres/essais/abomey-tresors-royaux/plan.json`. L'habillage
 (filigrane, noir, blanc et rouge, médaillon de l'Afrique, titres en Archivo ; carton final sans « abonne-toi » ; charte propre en cours, sans référence à une autre chaîne) vient de `config/channels/frontieres.yaml`.
 Épisodes longs (depuis le 25/12/2026) : **style documentaire** (docs/frontieres.md, début de la section 12) : archives seules en noir et
-blanc, lent, voix Charon, vraies voix, ni musique, ni carton, ni plaque, ni carte par défaut.
+blanc, lent, voix Charon, vraies voix, musique instrumentale discrète de la région de l'histoire (27/12/2026 ; `"music": {"region": "…"}`,
+placée par le moteur), ni bruitage, ni carton, ni plaque, ni carte par défaut.
 Voix : Gemini Orus (modèle 3.8, dirigé comme un comédien, souffle de pièce), Chatterbox contrôlé en secours pour tout
 l'épisode si Gemini ne répond pas (`voice/moteur.json`).
 Positionnement validé le 16/12/2026 (section « Positionnement » de la doc, prime sur le reste) : un seul épisode

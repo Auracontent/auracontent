@@ -37,6 +37,7 @@ SR = 44100
 # Place pour la voix : la musique est adoucie au-dessus de 5,5 kHz et creusée autour de 2,8 kHz (là où se comprend
 # la voix), avant d'être glissée dessous.
 MUSIC_LEVEL = 0.24     # avant : 0,42 (12/12 : « musique trop forte ») ; la voix l'abaisse encore quand elle parle
+MUSIC_LEVEL_DOC = 0.20 # épisodes longs, style documentaire : encore plus discrète
 MUSIC_EQ = "lowpass=f=5500,equalizer=f=2800:t=q:w=1.4:g=-5,equalizer=f=220:t=q:w=1:g=1.5"
 ROOT = 50                                    # ré grave : la tonique de la chaîne
 MODES = {"mineur": [0, 2, 3, 5, 7, 9, 10], "majeur": [0, 2, 4, 5, 7, 9, 11], "sauta": [0, 2, 4, 6, 7, 9, 11]}
@@ -144,6 +145,15 @@ class Synth:
     def whoosh(self, dur=0.7, amp=0.07):
         m = int(dur * SR)
         return amp * self.lp(self.rng.normal(0, 1, m), 14) * np.sin(np.linspace(0, np.pi, m)) ** 2
+
+
+def _lisse(x: np.ndarray, k: int) -> np.ndarray:
+    """Moyenne glissante sur k échantillons, comme np.convolve(x, ones(k)/k, "same") mais en temps linéaire (un épisode de
+    15 min demandait 5 min de calcul)."""
+    if len(x) < k:
+        return np.convolve(x, np.ones(k) / k, mode="same")
+    c = np.cumsum(np.concatenate([np.zeros(k - (k - 1) // 2), x, np.zeros((k - 1) // 2)]))
+    return np.clip((c[k:] - c[:-k]) / k, 0, None)
 
 
 def _pan(x: np.ndarray, pan: float) -> np.ndarray:
@@ -274,14 +284,17 @@ def compose(tl: Timeline, shot_starts: list[float], stamp_times: list[float],
         put(sfx, s0, sy.tama(hz(50), 0.45, dur=0.6, bend=0.6))
     for s0 in (shot_starts[1:] if swooshes is None else swooshes):
         put(sfx, s0 - 0.35, sy.whoosh())
+    if tl.plan.get("style") == "documentaire":       # les vraies voix d'archives s'écoutent seules
+        for a, b, *_ in tl.paroles:
+            gate[max(0, int((a - 1.0) * SR)):int((b + 0.8) * SR)] = 0
     # entrées et sorties de musique en fondu (1,2 s) : jamais de coupure sèche, et rien hors des sections
     k = int(1.2 * SR)
-    env = np.convolve(gate, np.ones(k) / k, mode="same")
+    env = _lisse(gate, k)
     for th in breaths:
         a0, a1 = int((th - 0.9) * SR), int((th + 0.15) * SR)
         env[max(0, a0):max(0, a1)] *= 0.0
         k2 = int(0.25 * SR)
-        env = np.convolve(env, np.ones(k2) / k2, mode="same") if k2 else env
+        env = _lisse(env, k2)
     env = env * np.clip(t / 0.3, 0, 1) * np.clip((D - t) / 1.5, 0, 1)
     mus *= env[:, None]
     return reverb(mus), sfx
@@ -309,17 +322,38 @@ def reverb(x: np.ndarray, rt60: float = 1.7, wet: float = 0.22, predelay: float 
     return x + wet * out[:n]
 
 
+def build_documentaire(episode: Path, tl: Timeline) -> Path:
+    """Mixage du style documentaire : la voix d'abord, la musique de la région glissée dessous, -16 LUFS, pas de bruitage."""
+    import json
+    work = episode / "build"; work.mkdir(exist_ok=True)
+    mix = work / "mix.wav"
+    voice = ["-i", str(episode / "voice" / "voice.wav")]
+    end = ["-t", f"{tl.dur:.3f}", "-ar", "48000", "-ac", "2", str(mix)]
+    delay, loud = f"adelay={int(LEAD_IN * 1000)}:all=1,apad", "loudnorm=I=-16:TP=-1.5:LRA=11"
+    sons = {"credits": [], "sons": []}
+    if not (tl.plan.get("music") or {}).get("sections"):       # "music": false
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *voice, "-af", f"{delay},{loud}", *end], check=True)
+    else:
+        mus, _ = compose(tl, [], [], [])
+        lib = compose.used
+        sons = {"credits": lib.credits(), "sons": sorted(lib.used)}
+        mus = mus / max(1e-9, np.abs(mus).max()) * 0.8
+        with wave.open(str(work / "music.wav"), "wb") as w:
+            w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+            w.writeframes((mus * 32767).astype(np.int16).tobytes())
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *voice, "-i", str(work / "music.wav"), "-filter_complex",
+                        f"[0:a]{delay},asplit[v1][v2];[1:a]{MUSIC_EQ},volume={MUSIC_LEVEL_DOC}[m];"
+                        "[m][v1]sidechaincompress=threshold=0.015:ratio=8:attack=60:release=900[md];"
+                        f"[md][v2]amix=inputs=2:duration=shortest:weights=1 2.2:normalize=0,{loud}", *end], check=True)
+    (work / "sons.json").write_text(json.dumps(sons, ensure_ascii=False))
+    return mix
+
+
 def build(episode: Path, tl: Timeline, shot_starts: list[float], stamp_times: list[float],
           swooshes: list[float] | None = None) -> Path:
     import json
-    if tl.plan.get("style") == "documentaire":     # ni musique ni bruitage : la voix, les vraies voix, le silence
-        work = episode / "build"; work.mkdir(exist_ok=True)
-        (work / "sons.json").write_text(json.dumps({"credits": [], "sons": []}))
-        mix = work / "mix.wav"
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(episode / "voice" / "voice.wav"), "-af",
-                        f"adelay={int(LEAD_IN * 1000)}:all=1,apad,loudnorm=I=-16:TP=-1.5:LRA=11",
-                        "-t", f"{tl.dur:.3f}", "-ar", "48000", "-ac", "2", str(mix)], check=True)
-        return mix
+    if tl.plan.get("style") == "documentaire":     # la voix, les vraies voix, la musique de la région ; aucun bruitage
+        return build_documentaire(episode, tl)
     mus, sfx = compose(tl, shot_starts, stamp_times, swooshes)
     lib = getattr(compose, "used", None)
     (episode / "build").mkdir(exist_ok=True)

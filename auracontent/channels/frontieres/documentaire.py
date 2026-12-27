@@ -1,7 +1,7 @@
 """Style « documentaire » des épisodes longs (25/12/2026, choix du créateur sur l'extrait test Lumumba).
 
 Seulement des archives, en noir et blanc homogène, plans lents, vrais silences, voix grave et posée (Gemini Charon),
-sans musique ni habillage : pas de carton de date, de plaque bleue, de carton citation, de carte systématique ; une
+une musique instrumentale discrète de la région de l'histoire (27/12/2026, demande du créateur), sans bruitage ni habillage : pas de carton de date, de plaque bleue, de carton citation, de carte systématique ; une
 petite légende fine quand il faut situer le document. Les Shorts et les épisodes longs d'avant ne changent pas.
 
 `appliquer` complète le plan au chargement (rendu et voix) ; `controler` ajoute les règles (lint.py).
@@ -23,6 +23,7 @@ MOTS_MIN = 1500                   # ~14 min à ce rythme (~110 mots par minute, 
 MOTS_PAR_ARCHIVE = 22             # une archive différente pour ~12 s
 PLAN_MIN, PLAN_MEDIAN = 4.0, 5.5  # secondes, archives fixes
 LEGENDE_MAX = 60
+MODES_AUTO = ("mineur", "sauta")  # une couleur par grand moment, à tour de rôle
 INTERDITS = {"card": "carton de texte ou de date", "sign": "plaque de rue", "citation": "carton citation",
              "journal": "page de journal fabriquée", "split": "écran partagé", "fog": "fond de brume",
              "reconstitution": "image générée"}
@@ -37,8 +38,47 @@ def concerne(plan: dict, date: str | None = None) -> bool:
     return bool(date) and date >= SINCE
 
 
+def musique(plan: dict) -> dict | bool:
+    """La musique de l'épisode : instruments de la région de l'histoire (palettes.py), douce, aux moments forts.
+
+    `music.region` l'impose, sinon elle est devinée d'après le texte. Sans `sections`, le moteur les place seul :
+    l'ouverture, chaque `repere` (nouvelle partie), la fin. Ni impacts ni montées (`hits`, `rise`, `pulse`) dans ce style ;
+    elle se tait sous les vraies voix d'archives (score.compose). `"music": false` : épisode sans musique."""
+    from .palettes import infer_region
+    m = plan.get("music")
+    if m is False:
+        return False
+    m = m or {}
+    out = {"region": m.get("region") or infer_region(plan), "sections": m.get("sections") or sections_auto(plan)}
+    return {**out, **{k: m[k] for k in ("tonique", "drone") if m.get(k)}}
+
+
+def sections_auto(plan: dict) -> list[list]:
+    """Ouverture, début de chaque partie (`repere`), fin ; deux passages qui se touchent n'en font qu'un."""
+    lines = plan.get("lines", [])
+    n = len(lines)
+    if n < 8:
+        return [[0, "fin", "mineur", 4.8, 1]] if n else []
+    starts = [i for i, ln in enumerate(lines) if str(ln.get("repere") or "").strip() and 3 < i < n - 3]
+    spans = [[0, 3]] + [[i - 1, i + 2] for i in starts] + [[n - 3, n - 1]]
+    merged = [spans[0]]
+    for a, b in spans[1:]:
+        if a <= merged[-1][1] + 1:
+            merged[-1][1] = max(b, merged[-1][1])
+        else:
+            merged.append([a, b])
+    out = []
+    for k, (a, b) in enumerate(merged):
+        last = k == len(merged) - 1
+        # fin d'une partie : la musique entre dans le silence qui suit la phrase, avant le passage au noir
+        out.append([0 if a == 0 else f"L{a}.end", "fin" if last else f"L{b}.end",
+                    "sauta" if last else MODES_AUTO[k % 2] if k else "mineur", (4.8, 4.4, 5.0)[k % 3], 1])
+    return out
+
+
 def appliquer(plan: dict, date: str | None = None) -> dict:
-    """Le plan complété : voix, image, silence. Musique, bruitages, tampons et carton final du plan sont ignorés."""
+    """Le plan complété : voix, image, silence. Bruitages, tampons et carton final du plan sont ignorés ;
+    la musique est celle de la région (`musique`)."""
     if not concerne(plan, date):
         return plan
     v = plan.get("voice") or {}
@@ -48,7 +88,7 @@ def appliquer(plan: dict, date: str | None = None) -> dict:
     paroles = {k: {**e, "interprete": INTERPRETE if e.get("interprete") in (None, VOIX) else e["interprete"]}
                for k, e in (plan.get("paroles") or {}).items()}
     out = {**plan, "style": "documentaire", "grade": "documentaire", "voice": voice, "end_title": "", "end_sub": [],
-           "end_card_seconds": FIN, "music": {}, "bruitages": [], "stamps": [], "flash": [], "hook": [], "header": ""}
+           "end_card_seconds": FIN, "music": musique(plan), "bruitages": [], "stamps": [], "flash": [], "hook": [], "header": ""}
     if paroles:
         out["paroles"] = paroles
     return out
@@ -59,6 +99,10 @@ def controler(plan: dict, shots: list[dict], err, warnings: list[str]) -> None:
     if not any(ln.get("parole") for ln in lines) and not plan.get("note_voix_archives"):
         err("voix", "aucune vraie voix : cherche et écoute (paroles.py : carnet, sources --paroles, ecouter) ; si rien n'est "
                     "libre, écris ce que tu as écouté dans \"note_voix_archives\"")
+    from .palettes import PALETTES
+    m = plan.get("music") or {}
+    if m.get("region") and m["region"] not in PALETTES:
+        err("musique", f"région « {m['region']} » inconnue : {', '.join(PALETTES)}")
     for lb in plan.get("labels", []):
         tx = str(lb.get("text", ""))
         if tx.isupper() or len(tx) > LEGENDE_MAX:

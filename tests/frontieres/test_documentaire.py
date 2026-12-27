@@ -1,10 +1,13 @@
 """Style documentaire des épisodes longs (documentaire.py, 25/12/2026)."""
+import wave
+
 import cv2
 import numpy as np
 import pytest
 
 from auracontent.channels.frontieres import documentaire as D
-from auracontent.channels.frontieres import frames, lint, timeline
+from auracontent.channels.frontieres import frames, lint, score, timeline
+from auracontent.channels.frontieres.palettes import infer_region
 
 
 @pytest.fixture(autouse=True)
@@ -20,14 +23,60 @@ def test_seulement_les_longs_recents():
     assert not D.concerne({"format": "long"}, None) and D.concerne({"format": "long", "style": "documentaire"}, None)
 
 
-def test_voix_sans_musique_et_interprete_different():
+def test_voix_sans_bruitage_et_interprete_different():
     p = D.appliquer({"format": "long", "music": {"sections": [1]}, "bruitages": [1], "voice": {"name": "Orus", "rythme": "vivant"},
                      "paroles": {"x": {"file": "File:x.ogg"}}}, "2026-12-28")
-    assert p["voice"]["name"] == "Charon" and "rythme" not in p["voice"] and p["music"] == {} and p["bruitages"] == []
+    assert p["voice"]["name"] == "Charon" and "rythme" not in p["voice"] and p["bruitages"] == []
     assert p["paroles"]["x"]["interprete"] != p["voice"]["name"]
     assert D.appliquer(p, "2026-12-28")["voice"] == p["voice"]       # deux passages : même direction
     old = {"format": "long", "music": {"a": 1}}
     assert D.appliquer(old, "2026-12-23") is old
+
+
+def _plan(**kw):
+    lines = [{"text": f"Phrase {i} à Tombouctou."} for i in range(20)]
+    lines[10]["repere"] = "La suite"
+    return {"format": "long", "style": "documentaire", "title": "t", "lines": lines, **kw}
+
+
+def test_musique_de_la_region():
+    p = D.appliquer(_plan())
+    assert p["music"]["region"] == "sahel"                            # devinée d'après le texte
+    assert [s[:2] for s in p["music"]["sections"]] == [[0, "L3.end"], ["L9.end", "L12.end"], ["L17.end", "fin"]]
+    assert D.appliquer(p)["music"] == p["music"]
+    q = D.appliquer(_plan(music={"region": "ethiopie", "sections": [[0, "L2", "mineur", 4.0, 0]], "hits": [["L3", 1]]}))
+    assert q["music"] == {"region": "ethiopie", "sections": [[0, "L2", "mineur", 4.0, 0]]}
+    off = D.appliquer(_plan(music=False))
+    assert off["music"] is False and D.appliquer(off)["music"] is False
+    bad = lint.check(_plan(music={"region": "mars"}), [], None, "2026-12-28")[0]
+    assert any(e.startswith("[musique]") for e in bad)
+
+
+@pytest.mark.parametrize("texte,region", [
+    ("Mandela est jugé à Pretoria, en Afrique du Sud.", "australe"), ("Nkrumah parle à Accra.", "golfe"),
+    ("Thomas Sankara, à Ouagadougou.", "sahel"), ("À Port-Saïd, Nasser attend.", "nord"), ("Lumumba, à Léopoldville.", "centre")])
+def test_region_du_xxe_siecle(texte, region):
+    assert infer_region({"title": "t", "lines": [{"text": texte}]}) == region
+
+
+@pytest.mark.parametrize("music", [None, False])
+def test_mixage(tmp_path, music):
+    """Musique dans ses passages, silence hors d'eux et sous les vraies voix ; `false` : aucune musique."""
+    plan = D.appliquer(_plan(**({} if music is None else {"music": music})))
+    lines = [(0.25 + 3 * i, 0.25 + 3 * i + 2, "Phrase.") for i in range(20)]
+    tl = timeline.Timeline(plan=plan, lines=lines, vo_end=59.0)
+    tl.paroles = [(33.25, 35.25, "x", "…")]                           # phrase 11 : voix d'archives
+    (tmp_path / "voice").mkdir()
+    with wave.open(str(tmp_path / "voice" / "voice.wav"), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(b"\0\0" * 24000 * 59)
+    assert score.build(tmp_path, tl, [], []).exists()
+    if music is False:
+        assert not (tmp_path / "build" / "music.wav").exists(); return
+    with wave.open(str(tmp_path / "build" / "music.wav")) as w:
+        x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float)[::2]
+    niv = lambda a, b: np.sqrt(np.mean(x[int(a * score.SR):int(b * score.SR)] ** 2))   # noqa: E731
+    assert niv(3, 9) > 20 * niv(18, 26)                               # ouverture / récit sans musique
+    assert niv(3, 9) > 20 * niv(34, 35.2)                             # vraie voix seule
 
 
 def _regles(shots, **kw):
