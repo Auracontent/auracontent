@@ -1,0 +1,151 @@
+{
+ "slug": "taeg-frais-caches",
+ "format": "vertical",
+ "theme": "blanc",
+ "sous_titres": true,
+ "suite_de": "2026-12-27-retractation-credit",
+ "title": "Le taux de ton crédit ment : regarde le TAEG",
+ "caption": "Le taux affiché oublie des frais : le TAEG les compte (frais de dossier, assurance obligatoire). Compare les TAEG, pas les mensualités. #finance #argent #credit #taeg #lefricenclair",
+ "mood": "calme",
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/O25xueo0Lf4",
+   "vues": 525000,
+   "reprend": "gros chiffre qui claque au centre de la 1re image ; ici « TAEG 9 % » énorme dès l'image 0, ~50 s, une image neuve toutes les 1 à 3 s ; transcription refusée par YouTube : jugé sur titre et miniature"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/iqOZdPLnskk",
+   "vues": 241000,
+   "reprend": "question de coût écrite en gros en haut de la 1re image (« combien nous a coûté ? ») : ici la phrase clé du titre est lisible sans le son"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/mfDqYbw2KpU",
+   "vues": 171000,
+   "reprend": "titre-conseil pratique du quotidien et sous-titres blancs gros et lisibles ; ici une astuce concrète et une fin qui annonce la suite"
+  }
+ ],
+ "sources": {
+  "justice": {
+   "name": "Justice.fr, « Taux annuel effectif global (TAEG) » : coût total d'un crédit en pourcentage annuel ; inclut les intérêts, les frais de dossier, les honoraires d'intermédiaires, les assurances et garanties obligatoires ; permet de comparer différentes offres sur une base équitable",
+   "url": "https://www.justice.fr/fiche/taux-annuel-effectif-globaltaeg"
+  },
+  "sp": {
+   "name": "service-public.gouv.fr, « Crédit à la consommation : obligations de la banque » : la banque doit fournir le TAEG avant le contrat, préciser si l'assurance emprunteur est obligatoire ou facultative, et maintenir son offre au moins 15 jours calendaires",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2440"
+  }
+ },
+ "voice": {
+  "engine": "gemini",
+  "name": "Achird",
+  "pause": 0.2,
+  "tempo": 1.03,
+  "style": "Casual, warm, frank French voice, like a big brother who just caught the bank's little trick in a loan ad and is telling his friend about it with a grin. Natural conversational rhythm, not a radio announcer: relaxed and brisk, a knowing smile, a tiny pause before the twist, then land the numbers clearly."
+ },
+ "lines": [
+  {"text": "Le taux affiché n'est pas ce que tu paies.", "pause": 0.5},
+  {"text": "L'affiche promet un petit taux. Les frais, elle n'en parle pas."},
+  {"text": "Le TAEG, lui, compte tout.", "source": "justice"},
+  {"text": "Les intérêts, les frais de dossier, l'assurance obligatoire.", "source": "justice"},
+  {"text": "Même le courtier, s'il y en a un.", "source": "justice", "pause": 0.4},
+  {"text": "Imagine deux offres avec la même mensualité.", "exemple": true},
+  {"text": "L'une affiche un TAEG de 6 %. L'autre, de 9 %.", "say": "L'une affiche un TAEG de six pour cent. L'autre, de neuf pour cent.", "exemple": true},
+  {"text": "Même mensualité. Pas du tout le même prix.", "direction": "A little dry, revealing the trick."},
+  {"text": "Le problème, ce n'est pas la mensualité. C'est le TAEG que tu ne regardes pas.", "pause": 0.5},
+  {"text": "La banque doit te le donner avant que tu signes.", "source": "sp"},
+  {"text": "Et elle doit garder son offre quinze jours minimum.", "text": "Et elle doit garder son offre 15 jours minimum.", "say": "Et elle doit garder son offre quinze jours minimum.", "source": "sp"},
+  {"text": "L'astuce : mets deux offres côte à côte et compare les TAEG."},
+  {"text": "Regarde aussi si l'assurance est obligatoire ou facultative.", "source": "sp", "pause": 0.5},
+  {"text": "La suite : choisir une autre assurance pour ton crédit.", "pause": 0.3}
+ ],
+ "scenes": [
+  {
+   "type": "objets", "from": 0,
+   "chiffre": "TAEG 9 %", "chiffre_at": "w:paies@L0", "chiffre_pos": [560, 70],
+   "items": [{"objet": "factures", "at": 0, "pos": [600, 330], "taille": 340, "label": "offre de crédit", "yeux": "choc"}],
+   "bonhomme": {"expr": "choc", "arms": "tete", "taille": 0.62, "reactions": [{"at": "w:paies@L0", "expr": "stresse", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L1",
+   "items": [{"objet": "tableau", "at": "L1", "pos": [590, 280], "taille": 480, "texte": "petit taux !*", "texte_at": "w:promet@L1"}],
+   "persos": [{"perso": "banquier", "at": "w:affiche@L1", "pos": [900, 560], "taille": 0.5, "expr": "malin", "arms": "hanches", "flip": true, "bulle": "chut…", "bulle_at": "w:frais@L1"}],
+   "bonhomme": {"expr": "pense", "arms": "montre", "taille": 0.5, "reactions": [{"at": "w:frais@L1", "expr": "choc", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L2",
+   "items": [{"objet": "monstre", "at": "w:compte@L2", "pos": [680, 320], "taille": 330}],
+   "bonhomme": {"expr": "malin", "arms": "montre", "taille": 0.55, "reactions": [{"at": "w:TAEG@L2", "expr": "fier", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L3",
+   "items": [
+    {"objet": "billets", "at": "w:intérêts@L3", "pos": [370, 330], "taille": 190, "label": "intérêts", "yeux": "content"},
+    {"objet": "factures", "at": "w:dossier@L3", "pos": [610, 330], "taille": 190, "label": "frais", "yeux": "triste"},
+    {"objet": "tirelire", "at": "w:assurance@L3", "pos": [850, 330], "taille": 190, "label": "assurance", "yeux": "choc"}
+   ],
+   "bonhomme": {"expr": "content", "arms": "montre", "taille": 0.4, "reactions": [{"at": "w:assurance@L3", "expr": "choc"}]}
+  },
+  {
+   "type": "objets", "from": "L4",
+   "citation": {"texte": "les honoraires d'intermédiaires (par exemple un courtier)", "surligne": "honoraires d'intermédiaires", "source": "Justice.fr, TAEG", "at": "L4", "surligne_at": "w:courtier@L4", "y": 20},
+   "items": [{"objet": "bureau", "at": "L4", "pos": [175, 470], "taille": 270, "devant": true}],
+   "persos": [{"perso": "patron", "at": "w:courtier@L4", "pos": [830, 560], "taille": 0.5, "expr": "content", "arms": "montre", "flip": true}],
+   "bonhomme": {"expr": "pense", "arms": "bas", "taille": 0.5, "reactions": [{"at": "w:Même@L4", "expr": "choc"}]}
+  },
+  {
+   "type": "objets", "from": "L5",
+   "items": [
+    {"objet": "factures", "at": "w:deux@L5", "pos": [420, 330], "taille": 250, "label": "offre A", "yeux": "content"},
+    {"objet": "factures", "at": "w:deux@L5+0.3", "pos": [780, 330], "taille": 250, "label": "offre B", "yeux": "content"}
+   ],
+   "bonhomme": {"expr": "pense", "arms": "montre", "taille": 0.4, "reactions": [{"at": "w:mensualité@L5", "expr": "malin", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L6",
+   "items": [
+    {"objet": "factures", "at": "L6", "pos": [420, 330], "taille": 250, "prix": "6 %", "label": "offre A", "yeux": "content"},
+    {"objet": "factures", "at": "w:autre@L6", "pos": [780, 330], "taille": 250, "prix": "9 %", "label": "offre B", "yeux": "mechant"}
+   ],
+   "bonhomme": {"expr": "stresse", "arms": "tete", "taille": 0.4, "reactions": [{"at": "w:9@L6", "expr": "choc", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L7",
+   "chiffre": "même mensualité", "chiffre_at": "w:Même@L7", "chiffre_pos": [560, 70],
+   "items": [{"objet": "billets", "at": "L7", "pos": [600, 340], "taille": 280, "yeux": "triste", "reactions": [{"at": "w:prix@L7", "yeux": "choc"}]}],
+   "bonhomme": {"expr": "malin", "arms": "montre", "taille": 0.5, "reactions": [{"at": "w:prix@L7", "expr": "colere", "hop": true, "zoom": true}]}
+  },
+  {
+   "type": "objets", "from": "L8",
+   "items": [{"objet": "tableau", "at": "L8", "pos": [660, 280], "taille": 560, "texte": "regarde le TAEG", "texte_at": "w:TAEG@L8"}],
+   "bonhomme": {"expr": "colere", "arms": "montre", "taille": 0.6, "reactions": [{"at": "w:TAEG@L8", "expr": "choc", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L9",
+   "items": [{"objet": "factures", "at": "L9", "pos": [600, 330], "taille": 320, "label": "TAEG écrit", "yeux": "content"}],
+   "persos": [{"perso": "banquier", "at": "w:banque@L9", "pos": [860, 560], "taille": 0.5, "expr": "triste", "arms": "bas", "flip": true, "bulle": "obligé…", "bulle_at": "w:signes@L9"}],
+   "bonhomme": {"expr": "fier", "arms": "piece", "taille": 0.5, "reactions": [{"at": "w:signes@L9", "expr": "malin", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L10",
+   "items": [{"objet": "calendrier", "at": "L10", "pos": [620, 320], "taille": 300, "label": "offre : 15 jours", "yeux": "content"}],
+   "bonhomme": {"expr": "content", "arms": "montre", "taille": 0.5, "reactions": [{"at": "w:15@L10", "expr": "malin", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L11",
+   "items": [
+    {"objet": "factures", "at": "w:deux@L11", "pos": [420, 330], "taille": 240, "label": "offre A", "yeux": "content"},
+    {"objet": "factures", "at": "w:côte@L11", "pos": [780, 330], "taille": 240, "label": "offre B", "yeux": "content"}
+   ],
+   "bonhomme": {"expr": "fier", "arms": "pouce", "taille": 0.4, "reactions": [{"at": "w:compare@L11", "expr": "malin", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L12",
+   "items": [{"objet": "tableau", "at": "L12", "pos": [660, 280], "taille": 560, "texte": "assurance : obligatoire ?", "texte_at": "w:obligatoire@L12"}],
+   "bonhomme": {"expr": "pense", "arms": "montre", "taille": 0.55, "reactions": [{"at": "w:facultative@L12", "expr": "malin", "hop": true}]}
+  },
+  {
+   "type": "fin", "from": "L13",
+   "kicker": "la suite :",
+   "next": "choisir une autre assurance pour ton crédit"
+  }
+ ]
+}

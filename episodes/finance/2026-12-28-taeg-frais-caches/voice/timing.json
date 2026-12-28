@@ -1,0 +1,76 @@
+{
+ "duration": 41.335,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 2.186,
+   "text": "Le taux affiché n'est pas ce que tu paies."
+  },
+  {
+   "t0": 2.686,
+   "t1": 6.023,
+   "text": "L'affiche promet un petit taux. Les frais, elle n'en parle pas."
+  },
+  {
+   "t0": 6.223,
+   "t1": 8.025,
+   "text": "Le TAEG, lui, compte tout."
+  },
+  {
+   "t0": 8.225,
+   "t1": 11.43,
+   "text": "Les intérêts, les frais de dossier, l'assurance obligatoire."
+  },
+  {
+   "t0": 11.63,
+   "t1": 13.139,
+   "text": "Même le courtier, s'il y en a un."
+  },
+  {
+   "t0": 13.539,
+   "t1": 16.204,
+   "text": "Imagine deux offres avec la même mensualité."
+  },
+  {
+   "t0": 16.404,
+   "t1": 20.17,
+   "text": "L'une affiche un TAEG de 6 %. L'autre, de 9 %."
+  },
+  {
+   "t0": 20.37,
+   "t1": 22.575,
+   "text": "Même mensualité. Pas du tout le même prix."
+  },
+  {
+   "t0": 22.775,
+   "t1": 26.643,
+   "text": "Le problème, ce n'est pas la mensualité. C'est le TAEG que tu ne regardes pas."
+  },
+  {
+   "t0": 27.143,
+   "t1": 29.446,
+   "text": "La banque doit te le donner avant que tu signes."
+  },
+  {
+   "t0": 29.646,
+   "t1": 31.694,
+   "text": "Et elle doit garder son offre 15 jours minimum."
+  },
+  {
+   "t0": 31.894,
+   "t1": 35.203,
+   "text": "L'astuce : mets deux offres côte à côte et compare les TAEG."
+  },
+  {
+   "t0": 35.403,
+   "t1": 38.402,
+   "text": "Regarde aussi si l'assurance est obligatoire ou facultative."
+  },
+  {
+   "t0": 38.902,
+   "t1": 41.335,
+   "text": "La suite : choisir une autre assurance pour ton crédit."
+  }
+ ],
+ "source": "gemini"
+}
