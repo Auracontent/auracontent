@@ -55,6 +55,8 @@ Des débuts de l'histoire mandingue à la fin de l'empire du Mali. Faits à vér
 - [x] Soundiata Keïta : l'enfant qui ne marchait pas et la bataille de Kirina — l'épopée des griots, Balla Fasséké → 2026-12-20-soundiata-trois-morts
   ↳ recoupe la série 4 (Sundiata Keïta) : ici le récit de l'épopée, là-bas ce que l'on peut vérifier
 - [ ] Kouroukan Fouga : la charte du Manden — les traditions relatives à cette charte et sa transmission orale
+  - reporté (28/12/2026) : un épisode documentaire (1 500 mots, ~70 archives, sans image générée) n'a pas de matière visuelle : charte
+    orale transcrite en 1998, aucune archive d'époque ; Commons ne donne que des cartes et des drapeaux de l'empire du Mali.
   - short : 2026-12-21-charte-kouroukan-fouga (l'épisode long reste à faire : annoncé à la fin de Soundiata)
 - [ ] Abou Bakari II et l'océan — ce que Mansa Moussa aurait raconté au Caire (récit d'al-Umari ; hypothèse à examiner)
   - short : 2026-12-22-mali-2000-navires
@@ -261,7 +263,12 @@ Rois, reines, guerriers, explorateurs, commerçants, savants, diplomates et pers
 - [ ] Félix-Roland Moumié : le combat pour l'indépendance du Cameroun — empoisonné à Genève (1960)
   ↳ recoupe Ruben Um Nyobè
 - [ ] Ruben Um Nyobè : le dirigeant nationaliste camerounais assassiné pendant la guerre d'indépendance
-- [ ] Sékou Touré : l'indépendance de la Guinée en 1958 — le « non » au référendum ▶ prochain XXe
+- [ ] Sékou Touré : l'indépendance de la Guinée en 1958 — le « non » au référendum
+  - reporté (28/12/2026) : condition d'archives non remplie. Commons : 28 fichiers sur Sékou Touré, tous des portraits de visites
+    ultérieures (Kennedy 1962, Ljubljana 1961, Ceaușescu 1979, Carter, Reagan) et aucune photo ni film de 1958 libre ; la
+    catégorie « Guinea in 1958 » est vide ; aucune voix libre de Touré ni de de Gaulle (Commons : un seul mot prononcé par un
+    contributeur) ; Library of Congress : des conférences de 2014, pas des archives ; les clés NARA et Flickr étaient absentes
+    ce jour-là. À reprendre si des films ou photos libres de 1958-1959 sont trouvés (Eisenhower Library, Universal Newsreel).
   - **prochain épisode long, pilote de la méthode « Le récit »** (accepté par le créateur le 27/12/2026 ; passe avant la série
     du Mali) : question proposée « Que coûte un non à la France ? », style documentaire, champ `"recit"` (doc section 12).
   - **Condition, à vérifier AVANT d'écrire** : compter les archives libres et nettes (photos, films, voix) ; il en faut une
