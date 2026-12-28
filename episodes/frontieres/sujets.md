@@ -244,6 +244,16 @@ Rois, reines, guerriers, explorateurs, commerçants, savants, diplomates et pers
 - [ ] La bataille de Rorke's Drift et la guerre anglo-zouloue : entre histoire et mémoire — comment un film a fabriqué la mémoire
 - [ ] La colonisation du Congo : le système de Léopold II et ses conséquences humaines — les photographies d'Alice Seeley Harris qui alertèrent l'Europe
 - [ ] L'Éthiopie sous occupation italienne : la résistance et la guerre de 1935-1941
+  - **prochain épisode long, choisi par le créateur le 28/12/2026**, pilote de la méthode « Le récit » (doc section 12). Question
+    proposée : « Que peut un pays quand le monde l'abandonne ? ». Fil : l'invasion d'octobre 1935, les gaz, Genève (30 juin 1936),
+    l'occupation et la résistance (Addis-Abeba, février 1937), le retour de 1941.
+  - **Condition** : compter les archives libres et nettes AVANT d'écrire (~70 différentes pour 1 500 mots) ; sinon PROBLEME.md.
+  - pistes, licences à contrôler une par une : actualités américaines de 1935-1936 (Internet Archive : Fox Movietone « Italo-Ethiopian
+    War » 1935, dit du domaine public par Commons ; Universal Newsreel), catégories Commons de la seconde guerre italo-éthiopienne et de
+    Haïlé Sélassié, Library of Congress. Getty, Reuters, British Movietone, Istituto Luce et la Croix-Rouge ne sont pas présumés libres.
+  - voix : Haïlé Sélassié au carnet (message de 1968 : le dire, ce n'est PAS le discours de Genève). Texte du discours du 30 juin 1936 à la
+    Library of Congress (loc.gov/item/2021667904), à citer mot pour mot par le narrateur.
+  - les images de propagande italienne se présentent comme telles (qui filme, pour qui) ; l'autre camp parle aussi par ses documents.
   ↳ recoupe Haïlé Sélassié (série 4) et l'obélisque d'Aksoum (série 2)
 - [ ] Les révoltes contre la colonisation française en Afrique de l'Ouest — la guerre du Bani-Volta (1915-1916)
 
