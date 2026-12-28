@@ -176,5 +176,33 @@
   "notes": [
    "2026-12-27-kaunda-defaite-1991 : Fichier « Straight Talk Africa w Kenneth KAUNDA PART ONE.webm » (Commons, VOA, domaine public, entretien enregistré en août 2017, diffusé le 28/12/2017) écouté le 27/12/2026 par Gemini 3.8 et Whisper (mots horodatés) : de 0:00 à 0:59 le présentateur (VOA) ; Kaunda parle à partir de 0:59,5 : « Zambia has, of course, kept me busy, even after retirement » (60,4 à 69,7 s), puis visites de provinces, chant, unité africaine, Nelson Mandela. Extrait retenu 60,4-69,7 s."
   ]
+ },
+ {
+  "source": "File:Haile Selassie.ogg",
+  "ecoute": {
+   "debut": 0.0,
+   "duree": 600.0,
+   "segments": [
+    {
+     "t0": 0.0,
+     "t1": 2.0,
+     "texte": "مرحبًا لدينا مرحبًا"
+    }
+   ]
+  }
+ },
+ {
+  "source": "File:Ras Teferi Mekonnen.ogg",
+  "ecoute": {
+   "debut": 0.0,
+   "duree": 600.0,
+   "segments": [
+    {
+     "t0": 0.0,
+     "t1": 5.0,
+     "texte": "راس تفريم كنن"
+    }
+   ]
+  }
  }
 ]

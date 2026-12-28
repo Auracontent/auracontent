@@ -1,0 +1,1946 @@
+{
+ "slug": "ethiopie-mussolini-1935-1941",
+ "format": "long",
+ "style": "documentaire",
+ "structure": "procès",
+ "collection": "Batailles et résistances",
+ "title": "Haïlé Sélassié : cinquante États votent des sanctions, aucun n'agit",
+ "miniature": [
+  "HAÏLÉ SÉLASSIÉ",
+  "LE MONDE L'ABANDONNE",
+  "L'Éthiopie face à Mussolini"
+ ],
+ "miniature_date": "1936 — GENÈVE",
+ "miniature_image": "haile_selassie_i_1935",
+ "miniature_visage": [
+  0.47,
+  0.34,
+  0.5
+ ],
+ "miniature_fond": "emperor_haile_selassie_leagu",
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/MhYICa50fEo",
+   "vues": 4200000,
+   "reprend": "un seul sujet humain qui remplit le cadre dès la première image, sans décor ni carte : ici le visage de l'empereur, portrait net de 1935 (transcription indisponible : jugé sur la miniature et le titre ; l'épisode long suit la structure des documentaires d'histoire)."
+  },
+  {
+   "url": "https://www.youtube.com/shorts/BHOorJ6h0BA",
+   "vues": 812000,
+   "reprend": "un titre qui pose un chiffre concret et une question répondue à la fin : ici « cinquante États votent, aucun n'agit » et la question « que peut un pays quand le monde l'abandonne ? », dite avant le 110e mot et reprise en conclusion."
+  },
+  {
+   "url": "https://www.youtube.com/shorts/CZy2oXYvXiI",
+   "vues": 992000,
+   "reprend": "une histoire vraie racontée par un fait concret et une fin qui répond : ici chaque partie se clôt sur un fait (le plan Hoare-Laval qui fuit, le disque de la croix rouge troué) et la fin donne trois réponses simples."
+  }
+ ],
+ "rarete": {
+  "recherche": "Éthiopie Mussolini 1935 Haïlé Sélassié Genève",
+  "verdict": "traité",
+  "videos": [
+   "https://www.youtube.com/watch?v=7pYkhA4tTLo",
+   "https://www.youtube.com/watch?v=sh4hmSZPeCM",
+   "https://www.youtube.com/watch?v=H9ofxicGr4U"
+  ],
+  "angle": "Sujet imposé par le créateur (28/12/2026). Les vidéos françaises racontent surtout le duel Sélassié–Mussolini et le gaz moutarde. Celle-ci raconte l'abandon comme un procès : le monde regarde (journaux de Londres et de Rome filmés en 1935), l'avis de De Bono sur l'esclavage lu dans son texte, les bombes de Dessié et de Dolo filmées sur place, l'empereur qui retourne la salle de Genève, puis les cinq années où l'Éthiopie tient sans eux, jusqu'à 1941. Uniquement des archives d'époque ; les désaccords sur les chiffres sont dits."
+ },
+ "notes_journaux": "Aucun extrait de journal fabriqué : les journaux de Londres et de Rome sont montrés dans les actualités d'époque, telles quelles.",
+ "notes_films": "Films libres des Archives nationales américaines (Internet Archive, FedFlix et Universal Newsreels) : Movietone « Italian-Ethiopian War » (Dessié, 1935), Universal Newsreel du 12/02/1936 (Croix-Rouge bombardée, Dolo), mt-mtt-172lm (Londres, 1935), mt-mtt-207c (Addis-Abeba, début octobre 1935), mt-mtt-186a (Rome, 1935). Sans le son des films. Écartés : mt-mtt-588eg (code temporel incrusté), les films de l'Istituto Luce (non présumés libres).",
+ "note_voix_archives": "Aucun enregistrement libre de Haïlé Sélassié en 1935-1941 ni de Mussolini en 1935 : Commons (« Haile Selassie.ogg », 2 s, mots isolés ; « Ras Teferi Mekonnen.ogg », 5 s, son nom ; « Haile Selassie Spoken.wav » ; discours de 1955, 62 s, hors sujet ; message de 1968 du carnet, hors sujet), Library of Congress (le discours de Genève n'y est qu'en texte, loc.gov/item/2021667904) et Internet Archive ont été cherchés le 28/12/2026. Les mots de l'empereur, de De Bono et de Titulescu sont lus par le narrateur, entre « », avec leur source.",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Second_Italo-Ethiopian_War (3 octobre 1935 Mareb ; Adoua 6 octobre ; sanctions du 18 novembre 1935 par 50 États, pétrole, charbon, acier exclus, Suez ouvert ; plan Hoare-Laval, fuite du 13 décembre, démission de Hoare ; ypérite autorisée le 28 décembre 1935, 330 tonnes en quatre mois, lac Achangui 4 avril 1936 ; Maïtchéou 31 mars 1936, 31 000 Éthiopiens contre 40 000 Italiens et coloniaux ; départ de l'empereur 2 mai, Badoglio à Addis-Abeba 5 mai, annexion annoncée le 9 mai 1936 ; 250 000 à 270 000 morts éthiopiens, estimation discutée ; armée éthiopienne : fusils à répétition, 150 cartouches, 13 avions et 4 pilotes)",
+  "https://en.wikipedia.org/wiki/Haile_Selassie%27s_speech_to_the_League_of_Nations_(1936) (30 juin 1936, huées des journalistes italiens, cri de Titulescu, expulsion ; levée des sanctions le 4 juillet 1936)",
+  "https://en.wikisource.org/wiki/Appeal_to_The_League_of_Nations (texte anglais : « soldiers, women, children, cattle, rivers, lakes and pastures were drenched continually with this deadly rain », « What reply shall I have to take back to my people? », « God and history will remember your judgment »)",
+  "Commons « Bando contro lo schiavismo in Tigrè » (avis du Comando Superiore A.O., Adoua, 14 octobre 1935, signé De Bono)",
+  "https://en.wikipedia.org/wiki/Yekatit_12 (19 février 1937 : grenades d'Abraha Deboch et Mogus Asgedom, Graziani blessé, le général Liotta perd une jambe ; Cortese, trois jours ; estimations de 1 400 à 30 000 morts ; Debré Libanos, 20 mai 1937 : 297 moines et 23 laïcs selon les archives italiennes, 1 200 à 2 000 selon d'autres sources)",
+  "Documents américains de décembre 1935 (history.state.gov, FRUS 1935 vol. I, télégrammes 765.84/2937 et suivants) : Dessié bombardée le 6 décembre vers 8-9 h par une dizaine d'avions ; l'Italie dit viser un point de concentration militaire et nie avoir touché la Croix-Rouge",
+  "https://en.wikipedia.org/wiki/Dolo_hospital_airstrike (hôpital de campagne de la Croix-Rouge suédoise détruit à Dolo le 30 décembre 1935, 22 à 30 morts)",
+  "https://origins.osu.edu/milestones/may-2016-emperor-haile-selassie-i-returns-triumphant-ethiopia et https://en.wikipedia.org/wiki/Gideon_Force (entrée à Addis-Abeba le 5 mai 1941 ; Um Idla, 20 janvier 1941 ; Wingate, Gideon Force)",
+  "https://en.wikipedia.org/wiki/East_African_campaign_(World_War_II) (arrivée en Égypte en juin 1940, Soudan en juillet, reconnaissance britannique ; reddition de Gondar en novembre 1941)",
+  "Carnevale, « Proteste inascoltate », Sapienza, 2023 (iris.uniroma1.it) : débat sur l'usage des gaz éteint en 1996 avec la reconnaissance italienne ; Del Boca (dir.), I gas di Mussolini, 1996",
+  "episodes/frontieres/sujets.md (obélisque d'Aksoum emporté à Rome en 1937, rendu en 2005)"
+ ],
+ "caption": "Genève, 30 juin 1936 : l'empereur d'Éthiopie se lève devant la Société des Nations et des journalistes italiens le sifflent. Cinquante États avaient voté des sanctions, aucun n'a arrêté la guerre. Cinq ans plus tard, il revenait à Addis-Abeba. Que peut un pays quand le monde l'abandonne ? #histoire #Ethiopie",
+ "voice": {
+  "style": "Grave subject told plainly, a historian laying out a trial: dry and precise on dates and figures, slower and lower on the quotations and on the last lines.",
+  "pause": 1.0
+ },
+ "music": {
+  "region": "ethiopie"
+ },
+ "images": {
+  "a_dubat_checkpoint": "File:A Dubat checkpoint.png",
+  "ao_etiopia_1936_a_artiglieri": "File:AO-Etiopia-1936-A-artiglieria-nel-Tembien.jpg",
+  "ao_etiopia_1936_b_batterie_2": "File:AO-Etiopia-1936-B-batterie-28-ottobre.jpg",
+  "ao_etiopia_1936_h_cavalleria": "File:AO-Etiopia-1936-H-Cavalleria-indigena-verso-Addis-Abeba.jpg",
+  "ao_etiopia_1936_c_mitraglier": "File:AO-Etiopia-1936-C-mitraglieri-Alpini-sull-Amba-Aradam.jpg",
+  "campagna_di_etiopia_battagli": "File:Campagna di Etiopia - Battaglia dell'Amba Aradam - 01.jpg",
+  "campagna_di_etiopia_battagli5": "File:Campagna di Etiopia - Battaglia dell'Amba Aradam - 05.jpg",
+  "campagna_di_etiopia_battagli6": "File:Campagna di Etiopia - Battaglia dell'Amba Aradam - 06.jpg",
+  "addis_ababa_ethiopia_medical": "File:Addis Ababa, Ethiopia. Medical supplies for the front, including bales of cotton.jpg",
+  "bombed_british_red_cross_ten": "File:Bombed British Red Cross Tent in Ethiopia (1936).jpg",
+  "depiction_of_mussolini_in_me": "File:Depiction of Mussolini in Mekelle.jpg",
+  "ethiopian_soldier_carrying_h": "File:Ethiopian Soldier carrying his wounded colleague.jpg",
+  "ethiopian_warriors_on_their": "File:Ethiopian Warriors on their way to the Northern Front.jpg",
+  "fascist_fasces_symbol_in_oga": "File:Fascist Fasces Symbol in Ogaden during the Ethiopian War.jpg",
+  "military_parade_of_italian_t": "File:Military Parade of Italian Troops in Addis Ababa (1936).jpg",
+  "ras_desta_damtew_as_prisoner": "File:Ras Desta Damtew as prisoner (1937).jpg",
+  "italian_passenger_liner_satu": "File:Italian passenger liner Saturnia passing through the Suez Canal, September 1935 (matpc.22371).jpg",
+  "soldatietiopia": "File:Soldatietiopia.jpg",
+  "ethiopian_soldiers_1935": "File:Ethiopian soldiers 1935.jpg",
+  "abyssinian_soldiers_1936_142": "File:Abyssinian-soldiers-1936-142348340618.jpg",
+  "italian_ca_111_bombers_over": "File:Italian Ca-111 bombers over Ethiopia.jpg",
+  "italian_troops_marching_in_e": "File:Italian troops marching in Ethiopia.jpg",
+  "column_of_italian_colonial_t": "File:Column of Italian colonial troops in Ethiopia.jpg",
+  "dire_dawa_station_blackshirt": "File:Dire Dawa Station Blackshirts 1936.jpg",
+  "selassieinjerusalem": "File:SelassieInJerusalem.jpg",
+  "arrival_of_the_negus_to_haif": "File:Arrival of the Negus to Haifa LOC matpc.20215.jpg",
+  "arrival_of_the_negus_to_haif4": "File:Arrival of the Negus to Haifa LOC matpc.20221.jpg",
+  "arrival_of_the_negus_to_haif5": "File:Arrival of the Negus to Haifa LOC matpc.20223.jpg",
+  "emperor_haile_selassie_leagu": "File:Emperor Haile Selassie League of Nations speech.png",
+  "haile_selassie_time_cover_19": "File:Haile Selassie Time cover 1936.jpg",
+  "haile_selassie_i_on_a_horse": "File:Haile Selassie I on a horse during 1935.png",
+  "haile_selassie_i_1935": "File:Haile Selassie I 1935.jpg",
+  "graziani_decora_fossa_addis": "File:Graziani decora Fossa Addis Abeba.jpg",
+  "dc_1936_52_d": "File:DC-1936-52-d.jpg",
+  "l_illustration_16_mai_1936": "File:L'Illustration 16 mai 1936.jpg",
+  "l_illustration_10_ao_t_1935": "File:L'Illustration 10 août 1935 (4).jpg",
+  "tweede_wereldoorlog_sfa02280": "File:Tweede Wereldoorlog, SFA022804529.jpg",
+  "luce_aoi_1": "File:Luce-AOI-1.jpg",
+  "arbegnuoc_1": "File:Arbegnuoc 1.jpg",
+  "arbegnuoc2": "File:Arbegnuoc2.jpg",
+  "haile_selassie_emperor_of_ab": "File:Haile Selassie, Emperor of Abyssinia, with Brigadier Daniel Arthur Sandford (left) and Colonel Wingate (right) in Dambacha Fort, after it had been captured, 15 April 1941. E2462.jpg",
+  "addis_ababa_8e00855u": "File:Addis Ababa-8e00855u.jpg",
+  "haille_salassie_enters_addis": "File:Haille Salassie Enters Addis Addis E3056.jpg",
+  "axum_obelisk_in_rome_unveili": "File:Axum obelisk in Rome unveiling 1937.png",
+  "winckel_ontmoet_haile_selass": "File:Winckel ontmoet Haile Selassi.jpg",
+  "bando_contro_lo_schiavismo_i": "File:Bando contro lo schiavismo in Tigrè.jpg",
+  "war_office_second_world_war": "File:War Office Second World War Official Collection E1141.jpg",
+  "italie_abyssinie": "File:Italie-Abyssinie.jpg",
+  "giggiga_bombardamento": "File:24 marzo 1936. Bombardamento di Giggiga (Etiopia).jpg",
+  "agenda_re_imperatore": "File:1936-agenda-081-Re-imperatore-coloniale.jpg"
+ },
+ "films": {
+  "movietone": "ia:MovietoneItalianEthiopianWar",
+  "croixrouge": "ia:1936-02-12_Red_Cross_Unit_Bombed_In_Ethiopia",
+  "londres": "ia:mt-mtt-172lm",
+  "maskal": "ia:mt-mtt-207c",
+  "rome": "ia:mt-mtt-186a"
+ },
+ "lines": [
+  {
+   "text": "L'empereur d'Éthiopie se lève devant les délégués du monde entier, et dans la salle, des journalistes italiens le sifflent. Nous sommes à Genève, le 30 juin 1936, à la Société des Nations.",
+   "pause": 1.2,
+   "say": "L'empereur d'Éthiopie se lève devant les délégués du monde entier, et dans la salle, des journalistes italiens le sifflent. Nous sommes à Genève, le trente juin mille neuf cent trente-six, à la Société des Nations.",
+   "repere": "La tribune de Genève"
+  },
+  {
+   "text": "Le délégué roumain, Nicolae Titulescu, se lève à son tour et crie : « À la porte les sauvages ! » Les journalistes sont expulsés de la salle, et l'Italie retire sa délégation.",
+   "pause": 2.0
+  },
+  {
+   "text": "L'empereur reprend alors la parole, en amharique : « Je suis ici aujourd'hui pour réclamer la justice qui est due à mon peuple. »",
+   "pause": 2.5
+  },
+  {
+   "text": "Cet homme règne sur un pays que personne n'est venu défendre. Alors la question de cette histoire tient en une phrase : que peut un pays quand le monde l'abandonne ?",
+   "pause": 3.5
+  },
+  {
+   "text": "Le 3 octobre 1935, à cinq heures du matin, des troupes italiennes franchissent le fleuve Mareb, depuis l'Érythrée. Aucune guerre n'a été déclarée.",
+   "pause": 1.2,
+   "say": "Le trois octobre mille neuf cent trente-cinq, à cinq heures du matin, des troupes italiennes franchissent le fleuve Mareb, depuis l'Érythrée. Aucune guerre n'a été déclarée.",
+   "repere": "L'invasion"
+  },
+  {
+   "text": "Trois jours plus tard, elles entrent à Adoua, la ville où l'armée italienne avait été vaincue en 1896. Pour Mussolini, c'est une revanche attendue depuis près de quarante ans.",
+   "pause": 1.5,
+   "say": "Trois jours plus tard, elles entrent à Adoua, la ville où l'armée italienne avait été vaincue en mille huit cent quatre-vingt-seize. Pour Mussolini, c'est une revanche attendue depuis près de quarante ans."
+  },
+  {
+   "text": "Le 14 octobre, à Adoua, le général De Bono, qui commande l'armée, fait afficher un avis aux habitants : « Vous savez que là où flotte le drapeau d'Italie, là est la liberté. »",
+   "pause": 2.0,
+   "say": "Le quatorze octobre, à Adoua, le général De Bono, qui commande l'armée, fait afficher un avis aux habitants : « Vous savez que là où flotte le drapeau d'Italie, là est la liberté. »"
+  },
+  {
+   "text": "Ce texte abolit l'esclavage au Tigré. C'est l'un des grands arguments de la propagande fasciste : l'Italie se présente comme une libératrice, pas comme un agresseur.",
+   "pause": 1.5
+  },
+  {
+   "text": "En face, l'Éthiopie aligne plusieurs centaines de milliers d'hommes. La plupart n'ont qu'un fusil à répétition et environ cent cinquante cartouches.",
+   "pause": 1.0
+  },
+  {
+   "text": "L'armée de l'air compte treize avions et quatre pilotes. L'Italie, elle, engage près de deux cent mille hommes au départ, des chars, des canons et des centaines d'avions.",
+   "pause": 1.2
+  },
+  {
+   "text": "À Addis-Abeba, au début d'octobre, des défilés et des rassemblements se succèdent dans les rues. L'empereur a ordonné la mobilisation générale.",
+   "pause": 1.2
+  },
+  {
+   "text": "Dans les campagnes, les chefs rassemblent leurs hommes et les envoient vers le nord, à pied, par les routes de montagne.",
+   "pause": 2.0
+  },
+  {
+   "text": "Ce pays n'est pas seul au monde. Il est membre de la Société des Nations depuis 1923, et l'article dix de son Pacte engage chaque membre à défendre l'intégrité des autres contre une agression.",
+   "pause": 1.2,
+   "say": "Ce pays n'est pas seul au monde. Il est membre de la Société des Nations depuis mille neuf cent vingt-trois, et l'article dix de son Pacte engage chaque membre à défendre l'intégrité des autres contre une agression.",
+   "repere": "Le monde regarde"
+  },
+  {
+   "text": "Le 18 novembre 1935, cinquante États votent des sanctions économiques contre l'Italie. Mais le pétrole, le charbon et l'acier ne figurent pas sur la liste.",
+   "pause": 1.2,
+   "say": "Le dix-huit novembre mille neuf cent trente-cinq, cinquante États votent des sanctions économiques contre l'Italie. Mais le pétrole, le charbon et l'acier ne figurent pas sur la liste."
+  },
+  {
+   "text": "Et le canal de Suez, par où passent les paquebots italiens chargés d'hommes et de matériel, reste ouvert.",
+   "pause": 1.5
+  },
+  {
+   "text": "À Londres comme à Rome, les journaux suivent la crise heure par heure, et chacun y lit la guerre à sa manière.",
+   "pause": 1.2
+  },
+  {
+   "text": "Les gouvernements pensent à autre chose. Londres redoute une guerre en Méditerranée et envoie des renforts à Malte. Paris veut garder l'Italie contre l'Allemagne d'Hitler.",
+   "pause": 1.2
+  },
+  {
+   "text": "En décembre 1935, le ministre britannique Samuel Hoare et le Français Pierre Laval préparent un plan en secret : laisser à l'Italie une grande partie de l'Éthiopie.",
+   "pause": 0.4,
+   "say": "En décembre mille neuf cent trente-cinq, le ministre britannique Samuel Hoare et le Français Pierre Laval préparent un plan en secret : laisser à l'Italie une grande partie de l'Éthiopie."
+  },
+  {
+   "text": "Le plan fuit dans la presse le 13 décembre. L'indignation est telle que Hoare doit démissionner.",
+   "pause": 1.2,
+   "say": "Le plan fuit dans la presse le treize décembre. L'indignation est telle que Hoare doit démissionner."
+  },
+  {
+   "text": "Le plan est abandonné. Mais pendant que Genève discute, la guerre continue sur le terrain.",
+   "pause": 2.5
+  },
+  {
+   "text": "À Dessié, au nord de la capitale, l'empereur a installé son quartier général. C'est là que la Fox Movietone le filme, casque colonial sur la tête.",
+   "pause": 1.2,
+   "repere": "Les bombes"
+  },
+  {
+   "text": "Le 6 décembre 1935, vers huit heures du matin, une dizaine d'avions italiens bombardent la ville. Les premières images du bombardement sont tournées sur place.",
+   "pause": 1.2,
+   "say": "Le six décembre mille neuf cent trente-cinq, vers huit heures du matin, une dizaine d'avions italiens bombardent la ville. Les premières images du bombardement sont tournées sur place."
+  },
+  {
+   "text": "Des hommes courent entre les arbres. D'autres portent des blessés sur des civières, jusqu'à des tentes marquées d'une croix rouge.",
+   "pause": 1.5
+  },
+  {
+   "text": "L'Italie répond que Dessié est un camp militaire et que ses avions n'ont pas touché les bâtiments de la Croix-Rouge.",
+   "pause": 2.0
+  },
+  {
+   "text": "Le 30 décembre, c'est un hôpital de campagne de la Croix-Rouge suédoise, à Dolo, dans le sud, qui est détruit par l'aviation italienne. Il y a entre vingt-deux et trente morts, presque tous éthiopiens.",
+   "pause": 1.2,
+   "say": "Le trente décembre, c'est un hôpital de campagne de la Croix-Rouge suédoise, à Dolo, dans le sud, qui est détruit par l'aviation italienne. Il y a entre vingt-deux et trente morts, presque tous éthiopiens."
+  },
+  {
+   "text": "Les images sont tournées par Howard Winner, cameraman de l'Universal Newsreel, au péril de sa vie. Dans le disque de la croix rouge peinte sur une toile, une main montre un trou.",
+   "pause": 2.5
+  },
+  {
+   "text": "Le 28 décembre, Mussolini a autorisé l'emploi de l'ypérite, un gaz qui brûle la peau et les poumons. En quatre mois, l'aviation italienne en répandra environ trois cent trente tonnes.",
+   "pause": 2.5,
+   "say": "Le vingt-huit décembre, Mussolini a autorisé l'emploi de l'ypérite, un gaz qui brûle la peau et les poumons. En quatre mois, l'aviation italienne en répandra environ trois cent trente tonnes."
+  },
+  {
+   "text": "Pendant des décennies, l'Italie niera l'emploi de ces gaz.",
+   "pause": 3.0
+  },
+  {
+   "text": "Les Éthiopiens ne se contentent pas de reculer. Le 15 décembre 1935, environ vingt mille hommes, sous les ordres de Ras Imru, avancent depuis le Bégemder : c'est ce qu'on appellera l'offensive de Noël.",
+   "pause": 1.2,
+   "say": "Les Éthiopiens ne se contentent pas de reculer. Le quinze décembre mille neuf cent trente-cinq, environ vingt mille hommes, sous les ordres de Ras Imru, avancent depuis le Bégemder : c'est ce qu'on appellera l'offensive de Noël.",
+   "repere": "L'armée brisée"
+  },
+  {
+   "text": "Il reste une chance : une grande bataille. Le 31 mars 1936, à Maïtchéou, trente et un mille Éthiopiens, dont la garde impériale, affrontent une armée italienne et coloniale d'environ quarante mille hommes.",
+   "pause": 1.2,
+   "say": "Il reste une chance : une grande bataille. Le trente et un mars mille neuf cent trente-six, à Maïtchéou, trente et un mille Éthiopiens, dont la garde impériale, affrontent une armée italienne et coloniale d'environ quarante mille hommes."
+  },
+  {
+   "text": "Contre les mitrailleuses, l'artillerie et l'aviation, les charges ne passent pas. Le soir, l'armée impériale se disloque dans la retraite.",
+   "pause": 1.2
+  },
+  {
+   "text": "Quelques jours plus tard, près du lac Achangui, les colonnes en retraite sont attaquées à l'ypérite par l'aviation italienne.",
+   "pause": 1.5
+  },
+  {
+   "text": "En avril 1936, c'est une tente de la Croix-Rouge britannique qui est bombardée. Une infirmière fouille les débris.",
+   "pause": 2.5,
+   "say": "En avril mille neuf cent trente-six, c'est une tente de la Croix-Rouge britannique qui est bombardée. Une infirmière fouille les débris."
+  },
+  {
+   "text": "Le 15 avril 1936, les troupes italiennes entrent dans Dessié, la ville qu'elles avaient bombardée en décembre. Une délégation de notables se rend à un officier italien, drapeau blanc en tête.",
+   "pause": 2.0,
+   "say": "Le quinze avril mille neuf cent trente-six, les troupes italiennes entrent dans Dessié, la ville qu'elles avaient bombardée en décembre. Une délégation de notables se rend à un officier italien, drapeau blanc en tête."
+  },
+  {
+   "text": "Le 2 mai 1936, l'empereur quitte Addis-Abeba pour l'exil. Un navire de guerre britannique l'emmène vers la Palestine, où de grandes foules l'accueillent.",
+   "pause": 1.2,
+   "say": "Le deux mai mille neuf cent trente-six, l'empereur quitte Addis-Abeba pour l'exil. Un navire de guerre britannique l'emmène vers la Palestine, où de grandes foules l'accueillent.",
+   "repere": "L'exil et la conquête"
+  },
+  {
+   "text": "Le 5 mai, le maréchal Badoglio entre dans la capitale à la tête de ses troupes.",
+   "pause": 1.5,
+   "say": "Le cinq mai, le maréchal Badoglio entre dans la capitale à la tête de ses troupes."
+  },
+  {
+   "text": "Le 9 mai, devant la foule de Rome, Mussolini annonce l'annexion de l'Éthiopie. Le roi d'Italie devient empereur d'Éthiopie.",
+   "pause": 2.5,
+   "say": "Le neuf mai, devant la foule de Rome, Mussolini annonce l'annexion de l'Éthiopie. Le roi d'Italie devient empereur d'Éthiopie."
+  },
+  {
+   "text": "Dans la salle de Genève, l'empereur décrit des avions munis de pulvérisateurs. Selon lui, « soldats, femmes, enfants, bétail, rivières, lacs et pâturages furent arrosés sans cesse de cette pluie mortelle ».",
+   "pause": 3.0,
+   "repere": "Le procès de Genève"
+  },
+  {
+   "text": "Il demande ce que valent les promesses faites aux petits États : « Quelle réponse devrai-je rapporter à mon peuple ? »",
+   "pause": 3.0
+  },
+  {
+   "text": "Puis il conclut : « Dieu et l'histoire se souviendront de votre jugement. »",
+   "pause": 5.0
+  },
+  {
+   "text": "Le 4 juillet 1936, l'assemblée de la Société des Nations met fin aux sanctions contre l'Italie.",
+   "pause": 1.2,
+   "say": "Le quatre juillet mille neuf cent trente-six, l'assemblée de la Société des Nations met fin aux sanctions contre l'Italie."
+  },
+  {
+   "text": "À Rome, la presse célèbre l'empire. En décembre 1936, la une de la Domenica del Corriere montre des hommes aux bras levés devant un soldat et son drapeau : c'est de la propagande, pas un témoignage.",
+   "pause": 2.0,
+   "say": "À Rome, la presse célèbre l'empire. En décembre mille neuf cent trente-six, la une de la Domenica del Corriere montre des hommes aux bras levés devant un soldat et son drapeau : c'est de la propagande, pas un témoignage."
+  },
+  {
+   "text": "Mais l'Éthiopie n'est pas conquise. Dans les campagnes, des combattants, les arbegnoch, les « patriotes », refusent de déposer les armes.",
+   "pause": 1.5,
+   "repere": "Les patriotes"
+  },
+  {
+   "text": "Le 19 février 1937, à Addis-Abeba, le maréchal Graziani, vice-roi, distribue des aumônes devant le palais.",
+   "pause": 1.2,
+   "say": "Le dix-neuf février mille neuf cent trente-sept, à Addis-Abeba, le maréchal Graziani, vice-roi, distribue des aumônes devant le palais."
+  },
+  {
+   "text": "Deux jeunes Érythréens, Abraha Deboch et Mogus Asgedom, lancent des grenades. Graziani est blessé, et un général perd une jambe.",
+   "pause": 1.5
+  },
+  {
+   "text": "Un responsable du parti fasciste, Guido Cortese, aurait alors donné trois jours de carte blanche à ses hommes. Dans la ville, des civils sont tués et des maisons brûlées.",
+   "pause": 1.5
+  },
+  {
+   "text": "Combien de morts ? Les sources éthiopiennes parlent de trente mille. Les historiens Angelo Del Boca et Anthony Mockler retiennent environ trois mille, la presse de l'époque entre mille quatre cents et six mille, et une étude de 2017 avance dix-neuf mille deux cents. Personne ne tranche.",
+   "pause": 3.5,
+   "say": "Combien de morts ? Les sources éthiopiennes parlent de trente mille. Les historiens Angelo Del Boca et Anthony Mockler retiennent environ trois mille, la presse de l'époque entre mille quatre cents et six mille, et une étude de deux mille dix-sept avance dix-neuf mille deux cents. Personne ne tranche."
+  },
+  {
+   "text": "Mussolini finira par remplacer Graziani par le duc d'Aoste. Dans le sud, les chefs de la résistance tombent un à un : Ras Desta Damtew est fait prisonnier.",
+   "pause": 1.5
+  },
+  {
+   "text": "Le 20 mai 1937, les archives italiennes comptent deux cent quatre-vingt-dix-sept moines et vingt-trois laïcs fusillés près du monastère de Debré Libanos. D'autres sources parlent de mille deux cents à deux mille morts.",
+   "pause": 3.0,
+   "say": "Le vingt mai mille neuf cent trente-sept, les archives italiennes comptent deux cent quatre-vingt-dix-sept moines et vingt-trois laïcs fusillés près du monastère de Debré Libanos. D'autres sources parlent de mille deux cents à deux mille morts."
+  },
+  {
+   "text": "Dans les mois qui suivent, des milliers d'Éthiopiens sont envoyés dans des camps, à Danane, en Somalie italienne, et à Nokra, sur une île de la mer Rouge.",
+   "pause": 2.0
+  },
+  {
+   "text": "Pendant ce temps, l'Italie emporte à Rome l'obélisque d'Aksoum, qu'elle dresse en 1937 dans la capitale. Il ne reviendra en Éthiopie qu'en 2005.",
+   "pause": 2.0,
+   "say": "Pendant ce temps, l'Italie emporte à Rome l'obélisque d'Aksoum, qu'elle dresse en mille neuf cent trente-sept dans la capitale. Il ne reviendra en Éthiopie qu'en deux mille cinq."
+  },
+  {
+   "text": "Le magazine Time a désigné l'empereur homme de l'année 1935. Cela ne lui apporte ni armes ni alliés, et pendant quatre ans, il attend en exil.",
+   "pause": 1.2,
+   "say": "Le magazine Time a désigné l'empereur homme de l'année mille neuf cent trente-cinq. Cela ne lui apporte ni armes ni alliés, et pendant quatre ans, il attend en exil.",
+   "repere": "Le retour"
+  },
+  {
+   "text": "En juin 1940, l'Italie entre dans la guerre aux côtés de l'Allemagne. L'empereur arrive en Égypte, puis au Soudan, et les Britanniques le reconnaissent de nouveau comme empereur.",
+   "pause": 1.2,
+   "say": "En juin mille neuf cent quarante, l'Italie entre dans la guerre aux côtés de l'Allemagne. L'empereur arrive en Égypte, puis au Soudan, et les Britanniques le reconnaissent de nouveau comme empereur."
+  },
+  {
+   "text": "Un jeune officier britannique, Orde Wingate, réunit des soldats soudanais, des Éthiopiens et des officiers britanniques dans la Gideon Force. Leur mission : soutenir les patriotes de l'intérieur.",
+   "pause": 1.2
+  },
+  {
+   "text": "Le 20 janvier 1941, l'empereur franchit la frontière du Soudan, à Um Idla, et rejoint ses soldats.",
+   "pause": 1.5,
+   "say": "Le vingt janvier mille neuf cent quarante et un, l'empereur franchit la frontière du Soudan, à Um Idla, et rejoint ses soldats."
+  },
+  {
+   "text": "Le 5 mai 1941, cinq ans jour pour jour après l'entrée des Italiens à Addis-Abeba, l'empereur y revient, escorté de combattants patriotes.",
+   "pause": 3.5,
+   "say": "Le cinq mai mille neuf cent quarante et un, cinq ans jour pour jour après l'entrée des Italiens à Addis-Abeba, l'empereur y revient, escorté de combattants patriotes."
+  },
+  {
+   "text": "Les derniers soldats italiens ne se rendront qu'en novembre 1941, à Gondar.",
+   "pause": 2.0,
+   "say": "Les derniers soldats italiens ne se rendront qu'en novembre mille neuf cent quarante et un, à Gondar."
+  },
+  {
+   "text": "Que peut un pays quand le monde l'abandonne ? Il peut perdre. L'Éthiopie a perdu ses armées, ses villes et, selon l'estimation la plus citée, entre deux cent cinquante mille et deux cent soixante-dix mille de ses habitants. Ce chiffre reste discuté.",
+   "pause": 2.5,
+   "repere": "Ce que peut un pays"
+  },
+  {
+   "text": "Il peut tenir. Pendant cinq ans, l'Italie n'a jamais cessé de combattre les patriotes, et elle n'a jamais gouverné l'Éthiopie en paix.",
+   "pause": 1.5
+  },
+  {
+   "text": "Il peut obliger l'histoire à répondre : ce n'est qu'en 1996 que l'Italie reconnaît publiquement l'emploi des gaz.",
+   "pause": 2.5,
+   "say": "Il peut obliger l'histoire à répondre : ce n'est qu'en mille neuf cent quatre-vingt-seize que l'Italie reconnaît publiquement l'emploi des gaz."
+  },
+  {
+   "text": "À Genève, ce 30 juin 1936, la salle n'a pas répondu à l'empereur. La réponse est venue de ceux qui, cinq ans durant, n'ont pas déposé les armes.",
+   "pause": 4.0,
+   "say": "À Genève, ce trente juin mille neuf cent trente-six, la salle n'a pas répondu à l'empereur. La réponse est venue de ceux qui, cinq ans durant, n'ont pas déposé les armes."
+  }
+ ],
+ "shots": [
+  {
+   "image": "haile_selassie_i_1935",
+   "from": 0,
+   "to": "L0@0.50",
+   "keys": [
+    [
+     0,
+     0.47,
+     0.36,
+     0.6
+    ],
+    [
+     1,
+     0.47,
+     0.34,
+     0.5
+    ]
+   ]
+  },
+  {
+   "image": "haile_selassie_i_1935",
+   "from": "L0@0.50",
+   "to": "L1",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.42,
+     0.85
+    ]
+   ]
+  },
+  {
+   "image": "emperor_haile_selassie_leagu",
+   "from": "L1",
+   "to": "L2",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "addis_ababa_8e00855u",
+   "from": "L2",
+   "to": "L3",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "ethiopian_soldier_carrying_h",
+   "from": "L3",
+   "to": "L4",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "italian_troops_marching_in_e",
+   "from": "L4",
+   "to": "L5",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "luce_aoi_1",
+   "from": "L5",
+   "to": "L5@0.50",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "depiction_of_mussolini_in_me",
+   "from": "L5@0.50",
+   "to": "L6",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "bando_contro_lo_schiavismo_i",
+   "from": "L6",
+   "to": "L7",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "italie_abyssinie",
+   "from": "L7",
+   "to": "L8",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "ethiopian_soldiers_1935",
+   "from": "L8",
+   "to": "L9",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "ao_etiopia_1936_a_artiglieri",
+   "from": "L9",
+   "to": "L9@0.50",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "l_illustration_10_ao_t_1935",
+   "from": "L9@0.50",
+   "to": "L10",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "type": "film",
+   "film": "maskal",
+   "start": "1:00.0",
+   "cadre": "entier",
+   "from": "L10",
+   "to": "L10@0.50"
+  },
+  {
+   "type": "film",
+   "film": "maskal",
+   "start": "1:20.0",
+   "cadre": "entier",
+   "from": "L10@0.50",
+   "to": "L11"
+  },
+  {
+   "image": "ethiopian_warriors_on_their",
+   "from": "L11",
+   "to": "L12",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "type": "film",
+   "film": "londres",
+   "start": "5:08.0",
+   "cadre": "entier",
+   "from": "L12",
+   "to": "L12@0.50"
+  },
+  {
+   "type": "film",
+   "film": "londres",
+   "start": "5:36.0",
+   "cadre": "entier",
+   "from": "L12@0.50",
+   "to": "L13"
+  },
+  {
+   "type": "film",
+   "film": "londres",
+   "start": "6:46.0",
+   "cadre": "entier",
+   "from": "L13",
+   "to": "L13@0.50"
+  },
+  {
+   "type": "film",
+   "film": "londres",
+   "start": "1:38.0",
+   "cadre": "entier",
+   "from": "L13@0.50",
+   "to": "L14"
+  },
+  {
+   "image": "italian_passenger_liner_satu",
+   "from": "L14",
+   "to": "L15",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "type": "film",
+   "film": "rome",
+   "start": "2:48.0",
+   "cadre": "entier",
+   "from": "L15",
+   "to": "L16"
+  },
+  {
+   "type": "film",
+   "film": "londres",
+   "start": "7:28.0",
+   "cadre": "entier",
+   "from": "L16",
+   "to": "L16@0.50"
+  },
+  {
+   "type": "film",
+   "film": "londres",
+   "start": "9:48.0",
+   "cadre": "entier",
+   "from": "L16@0.50",
+   "to": "L17"
+  },
+  {
+   "type": "film",
+   "film": "londres",
+   "start": "3:02.0",
+   "cadre": "entier",
+   "from": "L17",
+   "to": "L17@0.50"
+  },
+  {
+   "type": "film",
+   "film": "londres",
+   "start": "8:24.0",
+   "cadre": "entier",
+   "from": "L17@0.50",
+   "to": "L18"
+  },
+  {
+   "type": "film",
+   "film": "londres",
+   "start": "6:18.0",
+   "cadre": "entier",
+   "from": "L18",
+   "to": "L19"
+  },
+  {
+   "image": "soldatietiopia",
+   "from": "L19",
+   "to": "L20",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "type": "film",
+   "film": "movietone",
+   "start": "0:12.0",
+   "cadre": "entier",
+   "from": "L20",
+   "to": "L20@0.50"
+  },
+  {
+   "type": "film",
+   "film": "movietone",
+   "start": "0:36.0",
+   "cadre": "entier",
+   "from": "L20@0.50",
+   "to": "L21"
+  },
+  {
+   "type": "film",
+   "film": "movietone",
+   "start": "1:30.0",
+   "cadre": "entier",
+   "from": "L21",
+   "to": "L21@0.50"
+  },
+  {
+   "type": "film",
+   "film": "movietone",
+   "start": "1:42.0",
+   "cadre": "entier",
+   "from": "L21@0.50",
+   "to": "L22"
+  },
+  {
+   "type": "film",
+   "film": "movietone",
+   "start": "1:24.0",
+   "cadre": "entier",
+   "from": "L22",
+   "to": "L22@0.50"
+  },
+  {
+   "type": "film",
+   "film": "movietone",
+   "start": "3:18.0",
+   "cadre": "entier",
+   "from": "L22@0.50",
+   "to": "L23"
+  },
+  {
+   "type": "film",
+   "film": "movietone",
+   "start": "1:06.0",
+   "cadre": "entier",
+   "from": "L23",
+   "to": "L24"
+  },
+  {
+   "type": "film",
+   "film": "croixrouge",
+   "start": "1:30.0",
+   "cadre": "entier",
+   "from": "L24",
+   "to": "L24@0.50"
+  },
+  {
+   "type": "film",
+   "film": "croixrouge",
+   "start": "1:42.0",
+   "cadre": "entier",
+   "from": "L24@0.50",
+   "to": "L25"
+  },
+  {
+   "type": "film",
+   "film": "croixrouge",
+   "start": "2:06.0",
+   "cadre": "entier",
+   "from": "L25",
+   "to": "L25@0.50"
+  },
+  {
+   "type": "film",
+   "film": "croixrouge",
+   "start": "2:00.0",
+   "cadre": "entier",
+   "from": "L25@0.50",
+   "to": "L26"
+  },
+  {
+   "image": "italian_ca_111_bombers_over",
+   "from": "L26",
+   "to": "L27",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "tweede_wereldoorlog_sfa02280",
+   "from": "L27",
+   "to": "L28",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "type": "film",
+   "film": "movietone",
+   "start": "4:18.0",
+   "cadre": "entier",
+   "from": "L28",
+   "to": "L28@0.50"
+  },
+  {
+   "type": "film",
+   "film": "movietone",
+   "start": "4:24.0",
+   "cadre": "entier",
+   "from": "L28@0.50",
+   "to": "L29"
+  },
+  {
+   "image": "abyssinian_soldiers_1936_142",
+   "from": "L29",
+   "to": "L30",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "ao_etiopia_1936_b_batterie_2",
+   "from": "L30",
+   "to": "L30@0.50",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "ao_etiopia_1936_c_mitraglier",
+   "from": "L30@0.50",
+   "to": "L31",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "giggiga_bombardamento",
+   "from": "L31",
+   "to": "L32",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "bombed_british_red_cross_ten",
+   "from": "L32",
+   "to": "L33",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "type": "film",
+   "film": "movietone",
+   "start": "4:54.0",
+   "cadre": "entier",
+   "from": "L33",
+   "to": "L33@0.50"
+  },
+  {
+   "type": "film",
+   "film": "movietone",
+   "start": "5:06.0",
+   "cadre": "entier",
+   "from": "L33@0.50",
+   "to": "L34"
+  },
+  {
+   "image": "arrival_of_the_negus_to_haif",
+   "from": "L34",
+   "to": "L34@0.50",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "arrival_of_the_negus_to_haif4",
+   "from": "L34@0.50",
+   "to": "L35",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "military_parade_of_italian_t",
+   "from": "L35",
+   "to": "L36",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "l_illustration_16_mai_1936",
+   "from": "L36",
+   "to": "L36@0.50",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "agenda_re_imperatore",
+   "from": "L36@0.50",
+   "to": "L37",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "selassieinjerusalem",
+   "from": "L37",
+   "to": "L37@0.50",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "arrival_of_the_negus_to_haif5",
+   "from": "L37@0.50",
+   "to": "L38",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "winckel_ontmoet_haile_selass",
+   "from": "L38",
+   "to": "L39",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "haile_selassie_i_on_a_horse",
+   "from": "L39",
+   "to": "L40",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "type": "film",
+   "film": "rome",
+   "start": "3:24.0",
+   "cadre": "entier",
+   "from": "L40",
+   "to": "L41"
+  },
+  {
+   "image": "dc_1936_52_d",
+   "from": "L41",
+   "to": "L41@0.50",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.9
+    ]
+   ]
+  },
+  {
+   "image": "dc_1936_52_d",
+   "from": "L41@0.50",
+   "to": "L42",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.7,
+     0.8
+    ],
+    [
+     1,
+     0.5,
+     0.65,
+     0.7
+    ]
+   ]
+  },
+  {
+   "image": "arbegnuoc_1",
+   "from": "L42",
+   "to": "L43",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "graziani_decora_fossa_addis",
+   "from": "L43",
+   "to": "L44",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "a_dubat_checkpoint",
+   "from": "L44",
+   "to": "L45",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "dire_dawa_station_blackshirt",
+   "from": "L45",
+   "to": "L46",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "addis_ababa_ethiopia_medical",
+   "from": "L46",
+   "to": "L46@0.30",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.9
+    ]
+   ]
+  },
+  {
+   "image": "addis_ababa_ethiopia_medical",
+   "from": "L46@0.30",
+   "to": "L46@0.60",
+   "keys": [
+    [
+     0,
+     0.35,
+     0.5,
+     0.6
+    ],
+    [
+     1,
+     0.4,
+     0.5,
+     0.55
+    ]
+   ]
+  },
+  {
+   "type": "film",
+   "film": "maskal",
+   "start": "3:20.0",
+   "cadre": "entier",
+   "from": "L46@0.60",
+   "to": "L47"
+  },
+  {
+   "image": "ras_desta_damtew_as_prisoner",
+   "from": "L47",
+   "to": "L48",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "type": "film",
+   "film": "maskal",
+   "start": "4:10.0",
+   "cadre": "entier",
+   "from": "L48",
+   "to": "L48@0.50"
+  },
+  {
+   "type": "film",
+   "film": "maskal",
+   "start": "2:00.0",
+   "cadre": "entier",
+   "from": "L48@0.50",
+   "to": "L49"
+  },
+  {
+   "image": "column_of_italian_colonial_t",
+   "from": "L49",
+   "to": "L50",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "axum_obelisk_in_rome_unveili",
+   "from": "L50",
+   "to": "L51",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "haile_selassie_time_cover_19",
+   "from": "L51",
+   "to": "L52",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "war_office_second_world_war",
+   "from": "L52",
+   "to": "L53",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "haile_selassie_emperor_of_ab",
+   "from": "L53",
+   "to": "L54",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "arbegnuoc2",
+   "from": "L54",
+   "to": "L55",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "haille_salassie_enters_addis",
+   "from": "L55",
+   "to": "L56",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "campagna_di_etiopia_battagli",
+   "from": "L56",
+   "to": "L57",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "ao_etiopia_1936_h_cavalleria",
+   "from": "L57",
+   "to": "L57@0.50",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "campagna_di_etiopia_battagli6",
+   "from": "L57@0.50",
+   "to": "L58",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "campagna_di_etiopia_battagli5",
+   "from": "L58",
+   "to": "L59",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "fascist_fasces_symbol_in_oga",
+   "from": "L59",
+   "to": "L60",
+   "cadre": "entier",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "image": "haile_selassie_i_1935",
+   "from": "L60",
+   "to": "fin",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.92
+    ]
+   ]
+  }
+ ],
+ "labels": [
+  {
+   "text": "Haïlé Sélassié, 1935",
+   "from": "L0@0.55",
+   "to": "L0@0.95"
+  },
+  {
+   "text": "Société des Nations, Genève, 1936",
+   "from": "L1@0.1",
+   "to": "L1@0.55"
+  },
+  {
+   "text": "Avis de De Bono, Adoua, 14 octobre 1935",
+   "from": "L6@0.1",
+   "to": "L6@0.5"
+  },
+  {
+   "text": "Addis-Abeba, octobre 1935",
+   "from": "L10@0.05",
+   "to": "L10@0.45"
+  },
+  {
+   "text": "Légation d'Éthiopie, Londres, 1935",
+   "from": "L12@0.05",
+   "to": "L12@0.45"
+  },
+  {
+   "text": "Le Saturnia dans le canal de Suez, septembre 1935",
+   "from": "L14@0.1",
+   "to": "L14@0.6"
+  },
+  {
+   "text": "Dessié, 1935",
+   "from": "L20@0.05",
+   "to": "L20@0.45"
+  },
+  {
+   "text": "Dolo, hôpital suédois, décembre 1935",
+   "from": "L24@0.05",
+   "to": "L24@0.4"
+  },
+  {
+   "text": "Jijiga, 24 mars 1936",
+   "from": "L31@0.1",
+   "to": "L31@0.55"
+  },
+  {
+   "text": "Croix-Rouge britannique, avril 1936",
+   "from": "L32@0.1",
+   "to": "L32@0.6"
+  },
+  {
+   "text": "Haïfa, mai 1936",
+   "from": "L34@0.05",
+   "to": "L34@0.45"
+  },
+  {
+   "text": "Rome, mai 1936",
+   "from": "L36@0.1",
+   "to": "L36@0.6"
+  },
+  {
+   "text": "La Domenica del Corriere, 27 décembre 1936",
+   "from": "L41@0.1",
+   "to": "L41@0.55"
+  },
+  {
+   "text": "Rodolfo Graziani, Addis-Abeba",
+   "from": "L43@0.1",
+   "to": "L43@0.5"
+  },
+  {
+   "text": "Ras Desta Damtew, prisonnier, février 1937",
+   "from": "L47@0.1",
+   "to": "L47@0.55"
+  },
+  {
+   "text": "Obélisque d'Aksoum, Rome, 1937",
+   "from": "L50@0.1",
+   "to": "L50@0.55"
+  },
+  {
+   "text": "Haïlé Sélassié, Wingate et Sandford, Dambacha, avril 1941",
+   "from": "L53@0.1",
+   "to": "L53@0.6"
+  },
+  {
+   "text": "Addis-Abeba, 5 mai 1941",
+   "from": "L55@0.1",
+   "to": "L55@0.6"
+  }
+ ],
+ "recit": {
+  "question": "Que peut un pays quand le monde l'abandonne ?",
+  "point_de_vue": "On raconte depuis l'Éthiopie et depuis la salle de Genève, avec les documents des deux camps, pour montrer ce que coûte un abandon et ce qu'un pays peut encore faire.",
+  "parties": [
+   {
+    "repere": "La tribune de Genève",
+    "repond": "La scène d'ouverture montre un chef d'État devant des délégués qui le sifflent : l'abandon commence par l'indifférence."
+   },
+   {
+    "repere": "L'invasion",
+    "repond": "L'Italie attaque sans déclaration de guerre et se dit libératrice : c'est le point de départ de l'abandon."
+   },
+   {
+    "repere": "Le monde regarde",
+    "repond": "Cinquante États votent des sanctions qui épargnent le pétrole et Suez : le monde agit sans arrêter la guerre."
+   },
+   {
+    "repere": "Les bombes",
+    "repond": "Les bombardements et les gaz montrent ce que coûte, sur le terrain, un abandon diplomatique."
+   },
+   {
+    "repere": "L'armée brisée",
+    "repond": "Maïtchéou montre ce que peut une armée mal équipée, seule contre l'aviation et l'artillerie."
+   },
+   {
+    "repere": "L'exil et la conquête",
+    "repond": "L'empereur part, Rome annonce l'annexion : le pays perd ce que le monde n'a pas défendu."
+   },
+   {
+    "repere": "Le procès de Genève",
+    "repond": "L'empereur retourne la salle en procès : ce que peut un pays sans armes, c'est dire ce qu'il subit."
+   },
+   {
+    "repere": "Les patriotes",
+    "repond": "La résistance et la répression de 1937 montrent ce que peut un peuple qui refuse d'être conquis."
+   },
+   {
+    "repere": "Le retour",
+    "repond": "Le retour de 1941, avec les patriotes et les Britanniques, montre que l'abandon n'a pas été le dernier mot."
+   },
+   {
+    "repere": "Ce que peut un pays",
+    "repond": "La fin répond à la question : perdre, tenir, obliger l'histoire à répondre."
+   }
+  ],
+  "scenes": [
+   {
+    "ligne": 0,
+    "ou": "Genève, salle de la Société des Nations, 30 juin 1936",
+    "qui": "Haïlé Sélassié",
+    "decision": "parler devant des délégués qui le sifflent, pour obtenir une aide qu'on ne lui donnera pas"
+   },
+   {
+    "ligne": 21,
+    "ou": "Dessié, 6 décembre 1935",
+    "qui": "L'empereur et son état-major",
+    "decision": "tenir un quartier général sous les bombes italiennes"
+   },
+   {
+    "ligne": 29,
+    "ou": "Maïtchéou, 31 mars 1936",
+    "qui": "L'armée impériale",
+    "decision": "tenter une bataille décisive contre une armée équipée d'avions et d'artillerie"
+   },
+   {
+    "ligne": 43,
+    "ou": "Addis-Abeba, 19 février 1937",
+    "qui": "Graziani et les fascistes d'Addis-Abeba",
+    "decision": "répondre à l'attentat par trois jours de violences"
+   },
+   {
+    "ligne": 55,
+    "ou": "Addis-Abeba, 5 mai 1941",
+    "qui": "Haïlé Sélassié et les patriotes",
+    "decision": "rentrer dans la capitale cinq ans jour pour jour après les Italiens"
+   }
+  ],
+  "voix": [
+   {
+    "ligne": 1,
+    "qui": "Nicolae Titulescu",
+    "camp": "Roumanie, délégué à la Société des Nations",
+    "source": "Wikipédia, article sur le discours de Haïlé Sélassié à la Société des Nations (1936), qui rapporte le cri du délégué roumain"
+   },
+   {
+    "ligne": 2,
+    "qui": "Haïlé Sélassié",
+    "camp": "Éthiopie",
+    "source": "Appel à la Société des Nations, 30 juin 1936, texte anglais publié (Wikisource), traduit par nous ; discours prononcé en amharique, texte et traduction française à la Library of Congress (loc.gov/item/2021667904)"
+   },
+   {
+    "ligne": 6,
+    "qui": "Emilio De Bono",
+    "camp": "Italie",
+    "source": "Bando di soppressione della schiavitù in Tigré, Comando Superiore A.O., Adoua, 14 octobre 1935 (Commons : Bando contro lo schiavismo in Tigrè), traduit de l'italien par nous"
+   },
+   {
+    "ligne": 37,
+    "qui": "Haïlé Sélassié",
+    "camp": "Éthiopie",
+    "source": "Appel à la Société des Nations, texte anglais (Wikisource), traduit par nous"
+   },
+   {
+    "ligne": 38,
+    "qui": "Haïlé Sélassié",
+    "camp": "Éthiopie",
+    "source": "Appel à la Société des Nations, texte anglais (Wikisource), traduit par nous"
+   },
+   {
+    "ligne": 39,
+    "qui": "Haïlé Sélassié",
+    "camp": "Éthiopie",
+    "source": "Appel à la Société des Nations, texte anglais (Wikisource), traduit par nous"
+   }
+  ],
+  "doute": [
+   {
+    "ligne": 46,
+    "ce_quon_ne_sait_pas": "Le nombre de morts d'Addis-Abeba en février 1937 : de 1 400 à 30 000 selon les sources.",
+    "source": "https://en.wikipedia.org/wiki/Yekatit_12 (sources éthiopiennes 30 000 ; presse 1 400 à 6 000 ; Del Boca et Mockler environ 3 000 ; Ian Campbell 2017 environ 19 200)"
+   },
+   {
+    "ligne": 48,
+    "ce_quon_ne_sait_pas": "Le bilan de Debré Libanos : 320 selon les archives italiennes, 1 200 à 2 000 selon d'autres sources.",
+    "source": "https://en.wikipedia.org/wiki/Yekatit_12"
+   },
+   {
+    "ligne": 57,
+    "ce_quon_ne_sait_pas": "Le total des morts éthiopiens de la guerre : 250 000 à 270 000 selon l'estimation la plus citée, discutée.",
+    "source": "https://en.wikipedia.org/wiki/Second_Italo-Ethiopian_War"
+   }
+  ]
+ }
+}
