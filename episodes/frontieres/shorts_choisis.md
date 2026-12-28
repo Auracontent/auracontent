@@ -11,7 +11,7 @@ Les lignes `[x]` sont faites, les lignes `[-]` sont reportées, avec la raison. 
 
 ## La liste
 
-- [ ] Cetshwayo, roi des Zoulous, Londres 1882 — son armée a battu les Britanniques ; prisonnier, il va voir la reine Victoria et obtient de retrouver son trône
+- [x] Cetshwayo, roi des Zoulous, Londres 1882 — son armée a battu les Britanniques ; prisonnier, il va voir la reine Victoria et obtient de retrouver son trône → 2026-12-28-cetshwayo-londres-1882
   - série : La colonisation et les résistances africaines
   - images : portrait de Bassano (Londres, 1882) et photo vers 1875 sur Commons ; gravures de presse de 1879-1882
   - à dire aussi : le retour de 1883 tourne mal, ses rivaux le battent peu après

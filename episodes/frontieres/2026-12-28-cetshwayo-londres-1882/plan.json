@@ -1,0 +1,596 @@
+{
+ "slug": "cetshwayo-londres-1882",
+ "format": "short",
+ "frontieres_format": "short",
+ "structure": "double destin",
+ "collection": "Batailles et résistances",
+ "serie": {
+  "nom": "La colonisation et les résistances africaines"
+ },
+ "anniversaire": "08-14",
+ "title": "Le roi zoulou qui a battu les Britanniques, reçu par Victoria en 1882",
+ "miniature": [
+  "ROI ZOULOU",
+  "REÇU PAR LA REINE"
+ ],
+ "miniature_date": "1882 • LONDRES",
+ "miniature_image": "sohn",
+ "miniature_visage": [
+  0.5,
+  0.33,
+  0.4
+ ],
+ "accroches": [
+  "VAINQUEUR DES ANGLAIS REÇU PAR LA REINE",
+  "Il vainc les Britanniques, la reine le reçoit",
+  "1 300 morts britanniques, puis une audience royale",
+  "Le roi zoulou invité par Victoria",
+  "Il a détruit un camp, la reine le reçoit",
+  "Capturé en 1879, reçu à Osborne en 1882",
+  "Un roi vaincu demande son trône à Londres",
+  "Isandlwana puis Osborne House : trois ans",
+  "Il perd la guerre et gagne une audience",
+  "Le roi que Londres rétablit, puis lâche"
+ ],
+ "choix_short": {
+  "candidates": [
+   "Cetshwayo, Londres 1882 (choisi par le créateur : sujet de la semaine dans shorts_choisis.md ; portrait de Sohn 1882, gravures et peinture d'Isandlwana, caricature Vanity Fair)",
+   "Jaja d'Opobo, 1887 (2e sujet du créateur : un seul archive de presse libre incertaine)",
+   "Hendrik Witbooi (3e sujet : portraits mais lettre à citer, pas de scène visible)"
+  ],
+  "pris": "Cetshwayo, Londres 1882",
+  "pourquoi": "Choisi par le créateur (shorts_choisis.md) : sujet passé en priorité, notes vérifiées. Un paradoxe qu'on comprend en 2 secondes (le vainqueur d'Isandlwana reçu par la reine), un portrait peint en 1882 pour l'ouverture et dix archives libres. Aucune voix : aucun enregistrement de Cetshwayo n'existe (paroles conseil : « libre »)."
+ },
+ "images": {
+  "sohn": "File:Cetshwayo, King of the Zulus (d. 1884), Carl Rudolph Sohn, 1882.jpg",
+  "photo75": "File:Cetshwayo-c1875.jpg",
+  "fripp": "File:Charles Edwin Fripp (1854-1906) - The Battle of Isandlwana, 22 January 1879 - NAM. 1960-11-182 - National Army Museum.jpg",
+  "zulu_att": "File:A-Zulu-regiment-attacking-at-iSandlwana.jpg",
+  "paget": "File:Henry Marriott Paget - Surrender of Cetewayo.jpg",
+  "vf": "File:Cetshwayo kaMpande, Vanity Fair, 1882-08-26.jpg",
+  "iy": "File:IY188 pg379 CETYWAYO.jpg",
+  "kampande": "File:Cetshwayo ka Mpande.jpg",
+  "osborne": "File:Osborne House, 2010.jpg"
+ },
+ "lines": [
+  {
+   "text": "Son armée a anéanti les Britanniques. Il est maintenant l'invité de leur reine.",
+   "pause": 0.6,
+   "direction": "Dry, low, a little incredulous."
+  },
+  {
+   "text": "Pourquoi la reine reçoit-elle le roi qui a détruit son camp à Isandlwana ?",
+   "say": "Pourquoi la reine reçoit-elle le roi qui a détruit son camp à Izandlwana ?",
+   "pause": 0.5
+  },
+  {
+   "text": "Le 22 janvier 1879, ses guerriers tuent plus de 1 300 hommes du camp britannique.",
+   "say": "Le vingt-deux janvier mille huit cent soixante-dix-neuf, ses guerriers tuent plus de mille trois cents hommes du camp britannique.",
+   "pause": 0.5
+  },
+  {
+   "text": "Le 4 juillet, Ulundi, sa capitale, est prise et brûlée.",
+   "say": "Le quatre juillet, Oulounndi, sa capitale, est prise et brûlée.",
+   "pause": 0.4
+  },
+  {
+   "text": "Cetshwayo est capturé le 28 août 1879, puis envoyé au Cap.",
+   "say": "Kétchwayo est capturé le vingt-huit août mille huit cent soixante-dix-neuf, puis envoyé au Cap.",
+   "pause": 0.8
+  },
+  {
+   "text": "Août 1882 : le roi vaincu débarque en Angleterre.",
+   "say": "Août mille huit cent quatre-vingt-deux : le roi vaincu débarque en Angleterre.",
+   "pause": 0.5
+  },
+  {
+   "text": "Devant sa maison de Kensington, la foule l'acclame.",
+   "pause": 0.5
+  },
+  {
+   "text": "Il rencontre le Premier ministre Gladstone, et dit que cette guerre n'aurait jamais dû avoir lieu.",
+   "pause": 0.9
+  },
+  {
+   "text": "Le 14 août, à Osborne House, la reine Victoria le reçoit.",
+   "say": "Le quatorze août, à Ozborn House, la reine Victoria le reçoit.",
+   "pause": 0.8,
+   "direction": "Slower, quiet, one fact."
+  },
+  {
+   "text": "Londres accepte de le rétablir, mais avec seulement un tiers de ses terres.",
+   "pause": 0.5
+  },
+  {
+   "text": "En juillet 1883, son rival Zibhebhu attaque sa résidence et le blesse.",
+   "say": "En juillet mille huit cent quatre-vingt-trois, son rival Zibébou attaque sa résidence et le blesse.",
+   "pause": 0.6
+  },
+  {
+   "text": "Il meurt le 8 février 1884. Crise cardiaque, dit-on ; on a parlé de poison.",
+   "say": "Il meurt le huit février mille huit cent quatre-vingt-quatre. Crise cardiaque, dit-on ; on a parlé de poison.",
+   "pause": 0.8,
+   "direction": "Quiet, grave."
+  },
+  {
+   "text": "Il avait anéanti leur camp ; Londres lui a rendu son trône, pour un peu plus d'un an.",
+   "pause": 0.4,
+   "direction": "Quiet, final."
+  }
+ ],
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "sohn",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.38,
+     0.55
+    ],
+    [
+     1,
+     0.5,
+     0.38,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 1,
+    "atmo": "lueur",
+    "atmo_force": 0.5
+   }
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "photo75",
+   "keys": [
+    [
+     0,
+     0.47,
+     0.2,
+     0.55
+    ],
+    [
+     1,
+     0.47,
+     0.2,
+     0.45
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L2@0.5",
+   "image": "fripp",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L2@0.5",
+   "to": "L3",
+   "image": "zulu_att",
+   "keys": [
+    [
+     0,
+     0.4,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.4,
+     0.5,
+     0.85
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L5",
+   "image": "paget",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.55,
+     0.5,
+     0.85
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "vf",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "kampande",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.4,
+     0.85
+    ],
+    [
+     1,
+     0.55,
+     0.4,
+     0.75
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "iy",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.35,
+     0.7
+    ],
+    [
+     1,
+     0.55,
+     0.35,
+     0.6
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "osborne",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "kampande",
+   "keys": [
+    [
+     0,
+     0.6,
+     0.42,
+     0.55
+    ],
+    [
+     1,
+     0.6,
+     0.42,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L10",
+   "to": "L11",
+   "image": "photo75",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.7
+    ],
+    [
+     1,
+     0.5,
+     0.3,
+     0.6
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L11",
+   "to": "L12",
+   "image": "iy",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.3,
+     0.55
+    ],
+    [
+     1,
+     0.55,
+     0.3,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L12",
+   "to": "fin",
+   "image": "sohn",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.38,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.38,
+     0.56
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  }
+ ],
+ "stamps": [
+  {
+   "text": "14 AOÛT 1882",
+   "at": "L8@0.4",
+   "until": "L9",
+   "size": 90,
+   "y": 1250
+  },
+  {
+   "text": "1884",
+   "at": "L11@0.5",
+   "until": "L12",
+   "size": 100,
+   "y": 1250
+  }
+ ],
+ "labels": [
+  {
+   "text": "CETSHWAYO · PHOTO VERS 1875",
+   "from": "L1+0.2",
+   "to": "L2-0.1"
+  },
+  {
+   "text": "ISANDLWANA · PEINTURE DE FRIPP",
+   "from": "L2+0.2",
+   "to": "L2@0.5"
+  },
+  {
+   "text": "GRAVURE DE C. E. FRIPP",
+   "from": "L2@0.55",
+   "to": "L3-0.1"
+  },
+  {
+   "text": "LA CAPTURE · GRAVURE TARDIVE",
+   "from": "L3+0.3",
+   "to": "L5-0.1"
+  },
+  {
+   "text": "VANITY FAIR · 26 AOÛT 1882",
+   "from": "L5+0.2",
+   "to": "L6-0.1"
+  },
+  {
+   "text": "PHOTO BASSANO · LONDRES",
+   "from": "L6+0.2",
+   "to": "L7-0.1"
+  },
+  {
+   "text": "ILLUSTRATION · XIXe SIÈCLE",
+   "from": "L7+0.2",
+   "to": "L8-0.1"
+  },
+  {
+   "text": "OSBORNE HOUSE · AUJOURD'HUI",
+   "from": "L8+0.2",
+   "to": "L9-0.1"
+  },
+  {
+   "text": "PHOTO BASSANO · LONDRES",
+   "from": "L9+0.2",
+   "to": "L10-0.1"
+  }
+ ],
+ "flash": [
+  "L8"
+ ],
+ "music": {
+  "region": "australe",
+  "sections": [
+   [
+    0,
+    "L2",
+    "mineur",
+    4.2,
+    1
+   ],
+   [
+    "L2",
+    "L5",
+    "mineur",
+    3.8,
+    2
+   ],
+   [
+    "L5",
+    "L8",
+    "mineur",
+    3.8,
+    2
+   ],
+   [
+    "L8",
+    "L9",
+    "majeur",
+    3.6,
+    3
+   ],
+   [
+    "L9",
+    "L12",
+    "mineur",
+    4.0,
+    2
+   ],
+   [
+    "L12",
+    "fin",
+    "sauta",
+    4.2,
+    1
+   ]
+  ],
+  "drone": [
+   [
+    "L11",
+    "L12"
+   ]
+  ],
+  "hits": [
+   [
+    "L8-0.03",
+    0.9
+   ]
+  ]
+ },
+ "hook_date": "1882 · LONDRES",
+ "hook": [
+  "VAINQUEUR DES ANGLAIS",
+  "REÇU PAR LA REINE"
+ ],
+ "header": "CETSHWAYO · LONDRES 1882",
+ "end_title": "LE ROI ZOULOU À LONDRES",
+ "grade": "sombre",
+ "sous_titres": "bandeaux",
+ "keywords": [
+  "Cetshwayo",
+  "Isandlwana",
+  "1 300",
+  "Ulundi",
+  "1879",
+  "Gladstone",
+  "Osborne House",
+  "14 août",
+  "un tiers",
+  "Zibhebhu",
+  "1884"
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, sober and quiet, a historian telling a story to a friend. Dry and incredulous on the opening line, factual and unhurried on the war, a little warmer on London, quiet and final on the last line.",
+  "pause": 0.4
+ },
+ "caption": "Août 1882 : le roi zoulou dont les guerriers ont détruit un camp britannique à Isandlwana est reçu par la reine Victoria, puis Londres accepte de le rétablir. Il mourra moins de deux ans plus tard. Série : La colonisation et les résistances africaines. Londres devait-il rendre son trône à celui qui avait anéanti ses soldats ? #histoire #zoulou #afriquedusud",
+ "rarete": {
+  "recherche": "Cetshwayo Londres 1882 reine Victoria Osborne",
+  "verdict": "non vérifié (Short, outil rarete non lancé)",
+  "videos": [],
+  "angle": "La seule scène de l'audience à Osborne, avec ce qui la précède (Isandlwana, Ulundi, captivité) et ce qui la suit (un tiers des terres, Zibhebhu, mort en 1884)."
+ },
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/CZy2oXYvXiI",
+   "vues": 1000000,
+   "reprend": "un seul personnage réel qui remplit le cadre dès la 1re image, titre-paradoxe de 6 mots, durée ~75 s (le plus vu fait 80 s), question gardée pour la fin ; leurs transcriptions étant indisponibles, jugé sur titre et miniature"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/MhYICa50fEo",
+   "vues": 4200000,
+   "reprend": "un visage en gros plan qui bouge dès la 1re seconde : ici le portrait peint par Sohn en 1882, relief et lueur"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/OqbVyIfT2Uw",
+   "vues": 513000,
+   "reprend": "question posée dès la 2e phrase (« Pourquoi… ? »), réponse en phrases courtes et fin qui reboucle sur le début (armée anéantie / trône rendu)"
+  }
+ ],
+ "note_voix_archives": "Aucune voix libre : aucun enregistrement de Cetshwayo (mort en 1884) n'existe. paroles conseil : « libre : le Short précédent avait une vraie voix ». Pas de carton citation : une seule citation de lui est connue par la presse en traduction (« there never ought to have been any war »), non vérifiée sur un texte d'origine.",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Cetshwayo_kaMpande (couronné en 1873 ; guerre anglo-zouloue ; Ulundi pris le 4 juillet 1879 ; rétabli en 1882-1883 ; attaque de Zibhebhu en juillet 1883 ; mort le 8 février 1884 à Eshowe, crise cardiaque probable, rumeurs d'empoisonnement)",
+  "https://en.wikipedia.org/wiki/Cetshwayo (capturé le 28 août 1879 et envoyé au Cap ; plaque bleue au 18 Melbury Road, Kensington ; mort le 8 février 1884)",
+  "https://en.wikipedia.org/wiki/Battle_of_Isandlwana (22 janvier 1879 ; plus de 1 300 morts du côté britannique et auxiliaires, dont 52 officiers, 690 réguliers, 343 auxiliaires africains et 133 coloniaux européens)",
+  "https://english-heritage.org.uk/visit/blue-plaques/cetshwayo (débarque à Southampton le 4 août 1882 ; Kensington ; Gladstone ; reine Victoria à Osborne House, rétablissement accepté ; retour en janvier 1883 ; foule : « greeted with cheers » selon The Times)",
+  "https://www.english-heritage.org.uk/members-area/past-lives/king-cetshwayo/ (reçu par la reine Victoria le 14 août 1882 à Osborne)",
+  "https://branchcollective.org/?p=2436 (T. J. Tallie : « never ought to have been any war » ; Gladstone ; un tiers environ de ses anciennes terres ; destruction de son campement par Zibhebhu en 1883)"
+ ]
+}

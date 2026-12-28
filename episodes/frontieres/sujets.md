@@ -262,6 +262,7 @@ Rois, reines, guerriers, explorateurs, commerçants, savants, diplomates et pers
   ↳ recoupe les Herero et les Nama : ici ses mots, là-bas le génocide
 - [ ] Cetshwayo : le roi zoulou, de la guerre de 1879 à son voyage à Londres (1882)
   ↳ recoupe Isandlwana et Rorke's Drift : ici le roi, avant et après la guerre
+  - short : 2026-12-28-cetshwayo-londres-1882
 - [ ] Nehanda : l'autorité spirituelle devenue symbole de la première Chimurenga (Zimbabwe, 1896-1897)
 - [ ] Mekatilili wa Menza : la femme qui mobilisa les Giriama contre l'administration britannique (Kenya, 1913-1914)
 
