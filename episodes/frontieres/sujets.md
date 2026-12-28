@@ -155,6 +155,8 @@ Rois, reines, guerriers, explorateurs, commerçants, savants, diplomates et pers
   ↳ recoupe la série 1 (Kirina)
 - [ ] Nandi : la mère de Shaka Zulu et son rôle dans l'histoire zouloue
   ↳ recoupe Shaka : ici l'histoire vue par elle
+- [ ] Ranavalona III : la dernière reine de Madagascar — la conquête française, l'abolition de la monarchie et l'exil (1897)
+- [ ] Jaja d'Opobo : l'ancien esclave devenu roi et marchand d'huile de palme — invité à négocier sur un navire britannique, puis déporté (1887)
 
 ## Série 5 : Les explorations, voyages et grandes routes africaines
 
@@ -256,6 +258,12 @@ Rois, reines, guerriers, explorateurs, commerçants, savants, diplomates et pers
   - les images de propagande italienne se présentent comme telles (qui filme, pour qui) ; l'autre camp parle aussi par ses documents.
   ↳ recoupe Haïlé Sélassié (série 4) et l'obélisque d'Aksoum (série 2)
 - [ ] Les révoltes contre la colonisation française en Afrique de l'Ouest — la guerre du Bani-Volta (1915-1916)
+- [ ] Hendrik Witbooi : le chef nama qui écrivait aux Allemands — ses lettres, inscrites au registre Mémoire du monde de l'UNESCO
+  ↳ recoupe les Herero et les Nama : ici ses mots, là-bas le génocide
+- [ ] Cetshwayo : le roi zoulou, de la guerre de 1879 à son voyage à Londres (1882)
+  ↳ recoupe Isandlwana et Rorke's Drift : ici le roi, avant et après la guerre
+- [ ] Nehanda : l'autorité spirituelle devenue symbole de la première Chimurenga (Zimbabwe, 1896-1897)
+- [ ] Mekatilili wa Menza : la femme qui mobilisa les Giriama contre l'administration britannique (Kenya, 1913-1914)
 
 ## Série 10 : Les indépendances et les grandes figures contemporaines
 
@@ -309,6 +317,9 @@ Rois, reines, guerriers, explorateurs, commerçants, savants, diplomates et pers
 - [ ] Le panafricanisme : comment les intellectuels et dirigeants africains ont imaginé l'unité du continent
 - [ ] L'OUA : la naissance de l'Organisation de l'unité africaine en 1963
   ↳ recoupe l'Union africaine (série 11) : à fusionner si l'un est fait
+- [ ] Diallo Telli : premier secrétaire général de l'OUA, mort dans les prisons de Sékou Touré (1977) — archives libres à trouver
+- [ ] Wangari Maathai : le Green Belt Movement et le prix Nobel de la paix (2004)
+- [ ] Cheikh Anta Diop : l'historien qui voulait écrire l'Afrique depuis ses sources — le laboratoire de Dakar, et les débats sur ses thèses
 
 ## Série 11 : Les grands événements de l'Afrique contemporaine
 

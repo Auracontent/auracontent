@@ -857,7 +857,14 @@ plus récent pas encore publié d'abord) et ne prend jamais le créneau de l'ép
 l'épisode long (`GEMINI_API_KEY_FRONTIERES`) ; un Short coûte une seule requête, mais le jour où le quota est épuisé,
 la voix de l'épisode long reprend le lendemain (rien d'anormal, section 12 « Le rythme »).
 
-**Le sujet du Short** (23/12/2026) : une scène tirée de `sujets.md`, **sans jamais cocher la ligne** (la liste est
+**Le sujet choisi par le créateur passe d'abord** (28/12/2026) : lance `uv run python -m auracontent.channels.frontieres.choisis`. S'il
+donne un sujet, c'est celui du jour, avant la règle « un Short sur deux avec une vraie voix » (cherche quand même sa voix) ; ses
+notes sont des pistes à vérifier. Un seul par semaine : la commande répond « libre » ensuite. Quand le Short est fait, remplace dans
+`episodes/frontieres/shorts_choisis.md` son `[ ]` par `[x]` et ajoute ` → <dossier>` au bout de la ligne, dans le même commit (et la ligne
+`  - short :` dans `sujets.md` si le sujet y est). Si les archives libres ou les faits ne suffisent pas : `[-]`, la raison en dessous, et
+prends le suivant. Note le choix dans `choix_short` (« choisi par le créateur »). Un sujet imposé au lancement (`topic`) reste prioritaire.
+
+**Sinon, le sujet du Short** (23/12/2026) : une scène tirée de `sujets.md`, **sans jamais cocher la ligne** (la liste est
 celle des épisodes longs, section 1). **La force de la scène passe avant tout le reste** : lis d'abord
 `.stats/frontieres/stats.md` (« Nos chiffres », écrit par `stats.py` avant chaque lancement : vues, × médiane, % regardé,
 abonnés gagnés de nos vidéos, et ce que chacune avait), puis compare **au moins 3 scènes candidates** : une du sujet
