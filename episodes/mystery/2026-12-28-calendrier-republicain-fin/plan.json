@@ -1,0 +1,407 @@
+{
+ "slug": "calendrier-republicain-fin",
+ "title": "Napoléon a effacé le calendrier de la Révolution, en une nuit",
+ "caption": "Il y a 221 ans jour pour jour, le 31 décembre 1805, la France date son journal pour la dernière fois du 10 nivôse an XIV. Pourquoi Napoléon a-t-il supprimé le calendrier de la Révolution ? Tu connaissais cette histoire ? #histoire #napoleon #calendrierrepublicain",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Calendrier_r%C3%A9publicain",
+  "https://fr.wikipedia.org/wiki/Fabre_d%27%C3%89glantine",
+  "https://fr.wikipedia.org/wiki/Pierre-Simon_de_Laplace"
+ ],
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/-llI2mRoMZw",
+   "vues": 1800000,
+   "reprend": "Napoléon en tête dès la 1re phrase avec un verbe fort, accroche en 3 lignes dont la dernière (jaune) porte le choc, miniature en buste"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/T7WQWit2H0A",
+   "vues": 1600000,
+   "reprend": "format court (~35 s), objet connu de tous (ici le calendrier) et paradoxe de pouvoir ; transcriptions indisponibles : jugé sur titres et miniatures"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/FefwaijUFtM",
+   "vues": 959000,
+   "reprend": "archives sobres, fond sombre, mot rouge sur la ligne du choc"
+  }
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, dry and a little incredulous, explaining how an emperor rewrote time itself. Measured on the dates, a half-smile on the irony about the man who named the months, a flat final line like a verdict.",
+  "tempo": 0.98,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Napoléon supprime le calendrier de la Révolution. Pourquoi ?",
+   "pause": 0.4
+  },
+  {
+   "text": "Le Moniteur du 31 décembre 1805 porte une dernière date : 10 nivôse an XIV.",
+   "say": "Le Moniteur du trente et un décembre dix-huit cent cinq porte une dernière date : dix nivôse, an quatorze.",
+   "pause": 0.4
+  },
+  {
+   "text": "Douze ans plus tôt, la Convention avait renommé les mois et les jours.",
+   "pause": 0.35
+  },
+  {
+   "text": "Un seul jour de repos, le décadi, tous les dix jours.",
+   "pause": 0.4
+  },
+  {
+   "text": "Dès 1802, Bonaparte rend aux Français Noël, l'Assomption et la Toussaint.",
+   "say": "Dès dix-huit cent deux, Bonaparte rend aux Français Noël, l'Assomption et la Toussaint.",
+   "pause": 0.4
+  },
+  {
+   "text": "Le 9 septembre 1805, le Sénat vote la fin du calendrier.",
+   "say": "Le neuf septembre dix-huit cent cinq, le Sénat vote la fin du calendrier.",
+   "pause": 0.4
+  },
+  {
+   "text": "Le rapporteur, Laplace, avoue : peu importe le plus simple.",
+   "pause": 0.7
+  },
+  {
+   "text": "Et l'homme qui avait nommé les mois, Fabre d'Églantine, était guillotiné depuis 1794.",
+   "say": "Et l'homme qui avait nommé les mois, Fabre d'Églantine, était guillotiné depuis dix-sept cent quatre-vingt-quatorze.",
+   "pause": 0.8,
+   "direction": "Flat, almost amused, one beat slower."
+  },
+  {
+   "text": "Pourquoi ? Il était « odieux à Rome », estime un contemporain, Thibaudeau.",
+   "pause": 0.35
+  }
+ ],
+ "keywords": [
+  "Napoléon",
+  "Moniteur",
+  "nivôse",
+  "Convention",
+  "décadi",
+  "Bonaparte",
+  "Noël",
+  "Sénat",
+  "Laplace",
+  "Fabre",
+  "Églantine",
+  "guillotiné",
+  "Rome",
+  "Thibaudeau",
+  "calendrier"
+ ],
+ "hook": [
+  "NAPOLÉON EFFACE",
+  "LE CALENDRIER",
+  "DE LA RÉVOLUTION"
+ ],
+ "header": "LE CALENDRIER DE LA RÉVOLUTION · 1805",
+ "end_title": "LE CALENDRIER RÉPUBLICAIN",
+ "images": {
+  "nap": "File:Francois Gerard - Napoleon Ier en costume du Sacre.jpg",
+  "cal": "File:Calendrier Républicain, G.4140.jpg",
+  "bona": "File:Bonaparte premier Consul Gérard Chantilly.jpg",
+  "laplace": "File:Portrait ministre de l'Intérieur Laplace - Archives nationales (France).png",
+  "fabre": "File:Fabre d'Églantine - Greuze.jpg",
+  "danton": "File:Exécution de Danton.jpg",
+  "cal2": "File:Calendrier Républicain. Sur un sommet élevé, la Philosophie . G.24518.jpg",
+  "fete": "File:Fête de l'Etre suprême, 8 juin 1794, ND2306.jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "nap",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.2,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.17,
+     0.42
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "cal2",
+   "keys": [
+    [
+     0,
+     0.35,
+     0.6,
+     0.5
+    ],
+    [
+     1,
+     0.4,
+     0.66,
+     0.42
+    ]
+   ]
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "cal",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.35,
+     0.7
+    ],
+    [
+     1,
+     0.55,
+     0.4,
+     0.55
+    ]
+   ]
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "fete",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.52,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "bona",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.7
+    ],
+    [
+     1,
+     0.5,
+     0.28,
+     0.62
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "cal",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.75,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.68,
+     0.42
+    ]
+   ],
+   "fx": {
+    "gray": 1
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "laplace",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.35,
+     0.8
+    ],
+    [
+     1,
+     0.45,
+     0.32,
+     0.7
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L7@0.55",
+   "image": "fabre",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.85
+    ],
+    [
+     1,
+     0.5,
+     0.36,
+     0.78
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L7@0.55",
+   "to": "L8",
+   "image": "danton",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.85
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.7
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L8",
+   "to": "fin",
+   "image": "nap",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.2,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.17,
+     0.42
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  }
+ ],
+ "stamps": [
+  {
+   "text": "SUPPRIMÉ",
+   "at": "L5",
+   "until": "L6",
+   "size": 120,
+   "y": 1100
+  }
+ ],
+ "labels": [
+  {
+   "text": "31 DÉCEMBRE 1805",
+   "from": "L1+0.3",
+   "to": "L2-0.2"
+  },
+  {
+   "text": "9 SEPTEMBRE 1805 · LE SÉNAT",
+   "from": "L5+0.3",
+   "to": "L6-0.2"
+  }
+ ],
+ "miniature": {
+  "texte": [
+   "IL A *EFFACÉ*",
+   "LE CALENDRIER",
+   "DE LA RÉVOLUTION"
+  ],
+  "image": "nap",
+  "cadre": [
+   0.5,
+   0.2,
+   1.7
+  ]
+ },
+ "flash": [
+  "L7"
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L7",
+    "Am",
+    4.5
+   ],
+   [
+    "L7",
+    "fin",
+    "Dm",
+    3.8
+   ]
+  ],
+  "pulse": [
+   [
+    "L3",
+    "L7",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L5",
+    "L7"
+   ]
+  ],
+  "drone": [
+   [
+    "L7",
+    "L8+1"
+   ]
+  ],
+  "hits": [
+   [
+    "L7-0.03",
+    0.9
+   ]
+  ]
+ },
+ "anniversaire": "12-31",
+ "grade": "clair"
+}
