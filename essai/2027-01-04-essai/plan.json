@@ -1,0 +1,46 @@
+{
+ "format": "long",
+ "style": "documentaire",
+ "reconstitutions": {
+  "lettre": {
+   "connu": "essai technique",
+   "invente": "toute la scène",
+   "sources": [
+    "essai technique, non publié"
+   ],
+   "style": "realiste",
+   "sujet": "Une main signe une lettre, 1960",
+   "prompt": "an African man's hand in a dark suit sleeve and white cuff signing a letter with a fountain pen on a dark polished wooden desk, brass desk lamp, evening, 1960, paper filling the lower part of the frame"
+  },
+  "radio": {
+   "connu": "essai technique",
+   "invente": "toute la scène",
+   "sources": [
+    "essai technique, non publié"
+   ],
+   "style": "realiste",
+   "sujet": "Un poste de radio allumé dans une maison, 1961",
+   "prompt": "a 1950s wooden valve radio set with glowing dial on a small table in a modest house in Central Africa at night, warm light from the dial, open window with palm trees in the dark, 1961"
+  },
+  "piste": {
+   "connu": "essai technique",
+   "invente": "toute la scène",
+   "sources": [
+    "essai technique, non publié"
+   ],
+   "style": "realiste",
+   "sujet": "Un avion à hélices sur une piste au crépuscule, 1961",
+   "prompt": "a four-engine propeller airliner of the 1950s parked on a wet tropical runway at dusk, seen from a distance, low clouds, savanna behind, empty tarmac, 1961"
+  },
+  "discours": {
+   "connu": "essai technique",
+   "invente": "toute la scène",
+   "sources": [
+    "essai technique, non publié"
+   ],
+   "style": "encre",
+   "sujet": "Un orateur de dos face à une salle, 1960",
+   "prompt": "a slim man in a dark suit seen from behind at a lectern with microphones, facing a large parliament hall, 1960, strong light from above"
+  }
+ }
+}
