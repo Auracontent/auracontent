@@ -42,6 +42,11 @@ class StoredVideo:
         return self.url.removesuffix(".mp4") + ".playlist"
 
     @property
+    def comment_url(self) -> str:
+        """1er commentaire YouTube écrit pour cette vidéo (`.comment`, champ `"commentaire"` du plan)."""
+        return self.url.removesuffix(".mp4") + ".comment"
+
+    @property
     def date(self) -> str:
         return self.path_in_repo.rsplit("/", 1)[-1][:8]
 
@@ -59,6 +64,7 @@ def upload_video(
     title: str | None = None,
     cover: str | None = None,
     playlist: str | None = None,
+    comment: str | None = None,
 ) -> str:
     """Envoie la vidéo (et sa légende, son titre, sa miniature `cover` en JPEG) sur le dataset. Retourne le chemin
     dans le dépôt. La miniature (`<vidéo>.jpg`) est posée sur YouTube après la publication (youtube_thumbs.py)."""
@@ -84,6 +90,9 @@ def upload_video(
     if playlist:   # playlist YouTube décidée par l'épisode (collection ou série), lue par cli/publish.py
         _upload_with_retry(api, playlist.strip().encode("utf-8"), path_in_repo.removesuffix(".mp4") + ".playlist",
                            repo_id, f"Add playlist for: {safe_topic}")
+    if comment and comment.strip():   # 1er commentaire YouTube propre à la vidéo, lu par cli/publish.py
+        _upload_with_retry(api, comment.strip().encode("utf-8"), path_in_repo.removesuffix(".mp4") + ".comment",
+                           repo_id, f"Add comment for: {safe_topic}")
     if caption:
         caption_path = path_in_repo.removesuffix(".mp4") + ".txt"
         _upload_with_retry(api, caption.encode("utf-8"), caption_path, repo_id, f"Add caption for: {safe_topic}")
@@ -202,7 +211,8 @@ def withdraw_video(repo_id: str, path_in_repo: str) -> bool:
     if stem + ".publie" in files:
         print(f"⚠️ {path_in_repo} est déjà publiée : laissée en place")
         return False
-    gone = [f for f in (path_in_repo, stem + ".txt", stem + ".title", stem + ".jpg") if f in files]
+    gone = [f for f in (path_in_repo, stem + ".txt", stem + ".title", stem + ".jpg", stem + ".playlist",
+                        stem + ".comment") if f in files]
     for f in gone:
         api.delete_file(f, repo_id=repo_id, repo_type="dataset", commit_message=f"Withdraw: {f}")
     print(f"🗑️ retiré de Hugging Face : {', '.join(gone) or 'rien (déjà absent)'}")

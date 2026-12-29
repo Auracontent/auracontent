@@ -139,7 +139,7 @@ def upload(episode: Path, channel: str) -> str:
     # ponctuation : « Le maréchal Ney a été fusillé et il serait mort e ») et miniature (l'accroche, posée sur YouTube
     # une fois la vidéo traitée : youtube_thumbs.py)
     return upload_video(str(videos[-1]), title, cfg["hf_repo"], cfg.get("hf_folder", channel), caption, title=title,
-                        cover=str(make_cover(videos[-1], episode)))
+                        cover=str(make_cover(videos[-1], episode)), comment=plan.get("commentaire"))
 
 
 COVER_AT = 1.2   # s : le carton d'accroche est entier (plein dès 0,15 s, jusqu'à hook_seconds, 3,6 s par défaut)

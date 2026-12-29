@@ -13,7 +13,12 @@ publish:
   delay_between_platforms: 15
   # 1er commentaire publié par la chaîne sous chaque vidéo YouTube (à épingler) : les demandes de villes
   # donnent une raison de s'abonner (« la prochaine est peut-être chez moi ») et de futurs sujets.
-  first_comment: "📍 Dis-moi ta ville en commentaire : la prochaine histoire se passera peut-être chez toi."
+  # Il suit la question de la légende ; le titre de la vidéo choisit la phrase (services/publishing/caption.py).
+  first_comment:
+    - "📍 Dis-moi ta ville : la prochaine histoire se passera peut-être chez toi."
+    - "🏰 Quel lieu près de chez toi cache une histoire que personne ne raconte ?"
+    - "🕯️ Quel personnage de l'histoire de France veux-tu voir ensuite ?"
+    - "🗣️ Quelle histoire t'a-t-on racontée sur ta ville ?"
   stats:                              # boucle de feedback Zernio (bandit des hooks)
     platform: null                    # tiktok | youtube | null = toutes
     account_env: null                 # ex : TIKTOK_ACCOUNT_ID_MYSTERY pour ne lire qu'un compte

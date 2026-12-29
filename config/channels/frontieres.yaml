@@ -83,7 +83,12 @@ publish:
     refresh_token_env: YT_REFRESH_TOKEN_FRONTIERES
     jours: 30   # rattrapage : les épisodes déposés avant les miniatures (cli … miniatures) passent aussi
     attente_min: 15
-  first_comment: "🗺️ Quel royaume, quel roi, quel objet veux-tu voir dans la prochaine vidéo ? Dis-le en commentaire."
+  # 1er commentaire : suit la question de la légende ; le titre de la vidéo choisit la phrase (services/publishing/caption.py).
+  # Un "commentaire" écrit dans plan.json passe avant.
+  first_comment:
+    - "🗺️ Quel royaume, quel roi, quel objet veux-tu voir dans la prochaine vidéo ?"
+    - "📜 Quel passage t'a le plus surpris ? Donne la minute."
+    - "🔎 Une source ou un récit de famille à ajouter ? Partage-le ici."
   stats:
     platform: null
     account_env: null

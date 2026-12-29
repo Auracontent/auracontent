@@ -212,7 +212,7 @@ def upload(ep: Path, channel: str = "finance") -> str:
         raise RuntimeError("aucune vidéo dans out/ : lancer render d'abord")
     cfg = load_channel_config(channel).get("publish", {})
     return upload_video(str(videos[-1]), plan["title"], cfg["hf_repo"], cfg.get("hf_folder", channel),
-                        caption(plan, channel))
+                        caption(plan, channel), comment=plan.get("commentaire"))
 
 
 def main(argv=None) -> int:

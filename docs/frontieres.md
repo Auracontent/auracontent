@@ -589,6 +589,10 @@ Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits i
 - `"caption"` : 1 ou 2 phrases qui donnent envie, puis **une question courte** qui appelle un commentaire (« Ménélik devait-il faire
   la guerre pour un seul mot ? », jamais « Tu connaissais cette histoire ? »), puis **2 ou 3 hashtags** au plus :
   `#histoire` + le royaume ou le pays. Le hashtag de marque `#avantlesfrontieres` est ajouté à l'upload.
+- `"commentaire"` : le 1er commentaire YouTube, **écrit pour cette vidéo** (28/12/2026), 200 caractères au plus. Un choix
+  précis où chaque réponse se défend, avec les noms de l'histoire (« Cetshwayo : mort naturelle ou empoisonné ? Dis pourquoi »), jamais une phrase qui irait sous n'importe quelle
+  vidéo, ni un fait absent de la voix. Sans ce champ, la question de la légende part, suivie d'une relance de la chaîne
+  (`publish.first_comment`). Il reste à épingler à la main.
 - **Miniature personnalisée** (22/12/2026, automatique) : `upload` fabrique `out/cover.jpg` (`Renderer.cover`) et la
   dépose avec la vidéo ; après la publication, `publisher.yml` la pose sur YouTube une fois la vidéo traitée
   (`youtube_thumbs.py`, section `publish.miniatures` des deux YAML ; reprise chaque jour tant que YouTube traite
@@ -898,9 +902,10 @@ le carton reste dans la bande que YouTube garde pour la miniature des Shorts (y 
 **La 1re image** : le sujet remplit le cadre et **bouge déjà** (relief, mouvement de caméra, `fx.atmo` honnête), en
 lumière chaude ; jamais une carte, un texte d'archive à lire ou un paysage vide.
 
-**Le titre** (`"title"`, 70 caractères au plus) : « <date> : <qui> a <fait quoi> contre <qui> » ou le paradoxe affirmé
-de la section 11 : « 1892 : le roi qui a brûlé son palais plutôt que de le livrer ». La légende (`"caption"`) finit sur
-une question qui appelle un commentaire.
+**Le titre** (`"title"`, 70 caractères au plus ; vise 50, le reste est souvent coupé dans le fil des Shorts) : « <date> : <qui> a <fait quoi> contre <qui> » ou le paradoxe affirmé
+de la section 11 : « 1892 : le roi qui a brûlé son palais plutôt que de le livrer ». La légende (`"caption"`) s'ouvre sur
+le paradoxe en une phrase courte (la seule visible sans ouvrir la description) et finit sur une question qui appelle un
+commentaire. Le 1er commentaire (`"commentaire"`) est propre à chaque Short, section 11.
 
 **Accroche, question, série** (27/12/2026, demande du créateur ; `lint`, vérifié avant la voix) :
 - **Dix accroches avant de choisir** (`[accroche]`) : écris dans `"accroches"` 10 propositions vraiment différentes, de
