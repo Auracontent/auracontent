@@ -44,7 +44,7 @@
   "L'AMBASSADE AMÉRICAINE"
  ],
  "header": "OLYMPIO · LOMÉ",
- "end_title": "SYLVANUS OLYMPIO, 1963",
+ "end_title": "QUI A TUÉ OLYMPIO ?",
  "grade": "sombre",
  "sous_titres": "bandeaux",
  "voice": {
@@ -108,37 +108,39 @@
    "pause": 0.6
   },
   {
-   "text": "Son successeur n'a ouvert aucune enquête sur la mort d'Olympio, devant l'ambassade américaine.",
+   "text": "Alors, qui a vraiment tué Sylvanus Olympio ?",
    "pause": 0.4,
-   "direction": "Quiet, final."
+   "say": "Alors, qui a vraiment tué Silvanusse Olympio ?",
+   "direction": "Quiet, open, a real question."
   }
  ],
  "shots": [
   {
    "from": 0,
-   "to": "L1",
-   "image": "jfk",
+   "to": "L2",
+   "image": "o1",
    "keys": [
     [
      0,
-     0.38,
-     0.36,
-     0.55
+     0.5,
+     0.4,
+     0.6
     ],
     [
      1,
-     0.38,
-     0.34,
-     0.48
+     0.5,
+     0.4,
+     0.5
     ]
    ],
    "fx": {
     "depth": 0
-   }
+   },
+   "cadre": "entier"
   },
   {
-   "from": "L1",
-   "to": "L2",
+   "from": "L2",
+   "to": "L3",
    "image": "gift",
    "keys": [
     [
@@ -157,29 +159,6 @@
    "fx": {
     "depth": 1
    }
-  },
-  {
-   "from": "L2",
-   "to": "L3",
-   "image": "o1",
-   "keys": [
-    [
-     0,
-     0.5,
-     0.5,
-     1
-    ],
-    [
-     1,
-     0.5,
-     0.5,
-     0.95
-    ]
-   ],
-   "fx": {
-    "depth": 0
-   },
-   "cadre": "entier"
   },
   {
    "from": "L3",
@@ -356,24 +335,25 @@
   {
    "from": "L12",
    "to": "fin",
-   "image": "jfk",
+   "image": "o1",
    "keys": [
     [
      0,
-     0.38,
-     0.34,
-     0.48
+     0.5,
+     0.4,
+     0.5
     ],
     [
      1,
-     0.38,
-     0.36,
-     0.55
+     0.5,
+     0.4,
+     0.6
     ]
    ],
    "fx": {
     "depth": 0
-   }
+   },
+   "cadre": "entier"
   }
  ],
  "music": {
@@ -434,11 +414,6 @@
  "labels": [
   {
    "text": "OLYMPIO ET KENNEDY · 20 MARS 1962",
-   "from": "L1+0.2",
-   "to": "L2-0.1"
-  },
-  {
-   "text": "MAISON-BLANCHE · MARS 1962",
    "from": "L2+0.2",
    "to": "L3-0.1"
   },
@@ -490,7 +465,7 @@
   "pris": "Olympio, Lomé 1963",
   "pourquoi": "Affaire imposée au lancement : un président connu, un choc concret dès la phrase 0, un conflit (armée, monnaie, France) et un doute dit : tireur et rôle de la France discutés."
  },
- "note_voix_archives": "Aucune voix libre d'Olympio ni d'Eyadéma trouvée sur Commons à la date du 29/12/2026 (recherche saturée, catégories listées) : pas de parole, récit au narrateur seul.",
+ "note_voix_archives": "29/12/2026 : le site de la Bibliothèque Kennedy répond 403 (jfk:USG-01-L et jfk:JFKWHA-082-001 non écoutables, rien entendu). Aucune voix libre d'Olympio ni d'Eyadéma trouvée sur Commons : pas de parole, récit au narrateur seul.",
  "inspiration": [
   {
    "url": "https://www.youtube.com/shorts/CZy2oXYvXiI",

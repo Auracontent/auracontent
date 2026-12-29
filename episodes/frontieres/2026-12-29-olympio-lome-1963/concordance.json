@@ -1,0 +1,83 @@
+[
+ {
+  "plan": 0,
+  "accord": "oui",
+  "vu": "Portrait en noir et blanc de Sylvanus Olympio",
+  "pourquoi": "L'image montre le président Sylvanus Olympio mentionné par l'extrait",
+  "t": 4.17,
+  "dit": "Le premier président du Togo est abattu devant l'ambassade américaine. Qui a tué Sylvanus Olympio, et pourquoi ?",
+  "cle": "1440fd9997ea"
+ },
+ {
+  "plan": 1,
+  "accord": "oui",
+  "vu": "John Kennedy et Sylvanus Olympio en 1962",
+  "pourquoi": "L'image illustre directement la rencontre entre Kennedy et Olympio",
+  "t": 10.44,
+  "dit": "En mars 1962, John Kennedy le reçoit à la Maison-Blanche.",
+  "cle": "f9b4c0e7429d"
+ },
+ {
+  "plan": 2,
+  "accord": "oui",
+  "vu": "Sylvanus Olympio discutant avec un officiel en 1961",
+  "pourquoi": "Montre Olympio au pouvoir à l'époque mentionnée",
+  "t": 16.075,
+  "dit": "Premier ministre à l'indépendance, en 1960, puis président en 1961, il reste dans la zone franc CFA.",
+  "cle": "ce80729b7cf6"
+ },
+ {
+  "plan": 3,
+  "accord": "partiel",
+  "vu": "Sylvanus Olympio lors d'une réception en Allemagne",
+  "pourquoi": "Même personnage et époque, mais pas la banque centrale",
+  "t": 21.92,
+  "dit": "Mais il prépare une banque centrale togolaise et envisage de quitter la zone franc.",
+  "cle": "7ae951652a24"
+ },
+ {
+  "plan": 4,
+  "accord": "partiel",
+  "vu": "Sylvanus Olympio marchant dans un bâtiment officiel",
+  "pourquoi": "Montre Olympio mais pas l'armée ni les soldats",
+  "t": 27.145,
+  "dit": "Il refuse aussi d'enrôler les anciens soldats de l'armée française : l'armée togolaise compte 250 hommes.",
+  "cle": "17c20d3e3208"
+ },
+ {
+  "plan": 5,
+  "accord": "partiel",
+  "vu": "Le monument de l'Indépendance à Lomé",
+  "pourquoi": "Même ville de Lomé, mais pas la maison attaquée",
+  "t": 32.825,
+  "dit": "Dans la nuit du 12 au 13 janvier 1963, des militaires attaquent sa maison, à Lomé.",
+  "cle": "394e81b58aac"
+ },
+ {
+  "plan": 7,
+  "accord": "oui",
+  "vu": "Portrait d'Étienne Eyadéma en uniforme militaire",
+  "pourquoi": "L'image montre la personne citée, Étienne Eyadéma",
+  "t": 43.894999999999996,
+  "dit": "Étienne Eyadéma dit avoir tiré. En 1992, sur RFI, il se rétracte.",
+  "cle": "c03579567843"
+ },
+ {
+  "plan": 10,
+  "accord": "partiel",
+  "vu": "Femmes en deuil après l'assassinat en 1963",
+  "pourquoi": "Thème lié à l'assassinat, mais pas les archives",
+  "t": 59.06,
+  "dit": "Les commanditaires n'ont jamais été identifiés, et l'opposition réclame toujours les archives françaises.",
+  "cle": "f56daf523c2a"
+ },
+ {
+  "plan": 11,
+  "accord": "oui",
+  "vu": "Portrait en noir et blanc de Sylvanus Olympio",
+  "pourquoi": "L'image montre précisément le portrait de Sylvanus Olympio cité.",
+  "t": 63.98649999999999,
+  "dit": "Alors, qui a vraiment tué Sylvanus Olympio ?",
+  "cle": "5e7d3815a688"
+ }
+]
