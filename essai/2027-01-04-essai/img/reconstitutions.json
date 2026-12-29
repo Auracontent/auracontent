@@ -3,7 +3,7 @@
   "sujet": "Une main signe une lettre, 1960",
   "model": "@cf/black-forest-labs/flux-2-klein-4b",
   "licence": "FLUX.2 [klein] 4B, Black Forest Labs, Apache-2.0",
-  "prompt": "an African man's hand in a dark suit sleeve and white cuff signing a letter with a fountain pen on a dark polished wooden desk, brass desk lamp, evening, 1960, paper filling the lower part of the frame. modern documentary re-enactment, realistic, natural light, shallow depth of field, muted natural colours, accurate period objects, any person seen only from behind, in silhouette or as hands, no recognizable face, no text, no letters, no logo, no watermark",
+  "prompt": "an African man's hand in a dark suit sleeve and white cuff signing a letter with a fountain pen on a dark polished wooden desk, brass desk lamp, evening, 1960, paper filling the lower part of the frame, the person seen only from behind, in silhouette or as hands, no recognizable face. modern documentary re-enactment, realistic, natural light, shallow depth of field, muted natural colours, accurate period objects, no text, no letters, no logo, no watermark",
   "seed": 155461285,
   "date": "2026-12-29"
  },
@@ -11,7 +11,7 @@
   "sujet": "Un poste de radio allumé dans une maison, 1961",
   "model": "@cf/black-forest-labs/flux-2-klein-4b",
   "licence": "FLUX.2 [klein] 4B, Black Forest Labs, Apache-2.0",
-  "prompt": "a 1950s wooden valve radio set with glowing dial on a small table in a modest house in Central Africa at night, warm light from the dial, open window with palm trees in the dark, 1961. modern documentary re-enactment, realistic, natural light, shallow depth of field, muted natural colours, accurate period objects, any person seen only from behind, in silhouette or as hands, no recognizable face, no text, no letters, no logo, no watermark",
+  "prompt": "a 1950s wooden valve radio set with glowing dial on a small table in a modest house in Central Africa at night, warm light from the dial, open window with palm trees in the dark, 1961, empty scene without anyone, nobody, no people, no hands. modern documentary re-enactment, realistic, natural light, shallow depth of field, muted natural colours, accurate period objects, no text, no letters, no logo, no watermark",
   "seed": 222506037,
   "date": "2026-12-29"
  },
@@ -19,8 +19,16 @@
   "sujet": "Un avion à hélices sur une piste au crépuscule, 1961",
   "model": "@cf/black-forest-labs/flux-2-klein-4b",
   "licence": "FLUX.2 [klein] 4B, Black Forest Labs, Apache-2.0",
-  "prompt": "a four-engine propeller airliner of the 1950s parked on a wet tropical runway at dusk, seen from a distance, low clouds, savanna behind, empty tarmac, 1961. modern documentary re-enactment, realistic, natural light, shallow depth of field, muted natural colours, accurate period objects, any person seen only from behind, in silhouette or as hands, no recognizable face, no text, no letters, no logo, no watermark",
+  "prompt": "a silver propeller airliner with four engines, two on each wing, of the 1950s parked on a wet tropical runway at dusk, seen from a distance, low clouds, savanna behind, empty tarmac, 1961, empty scene without anyone, nobody, no people, no hands. modern documentary re-enactment, realistic, natural light, shallow depth of field, muted natural colours, accurate period objects, no text, no letters, no logo, no watermark",
   "seed": 37371856,
+  "date": "2026-12-29"
+ },
+ "discours": {
+  "sujet": "Un orateur de dos face à une salle, 1960",
+  "model": "@cf/black-forest-labs/flux-2-klein-4b",
+  "licence": "FLUX.2 [klein] 4B, Black Forest Labs, Apache-2.0",
+  "prompt": "a slim man in a dark suit seen from behind at a lectern with microphones, facing a large parliament hall, 1960, strong light from above. charcoal and ink wash drawing on rough paper, expressive hand-drawn strokes, deep blacks, documentary illustration, respectful depiction, no text, no letters, no watermark, not a photograph",
+  "seed": 261675571,
   "date": "2026-12-29"
  }
 }

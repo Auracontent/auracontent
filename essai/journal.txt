@@ -3,6 +3,6 @@ Device set to use cpu
    reconstitution « lettre » générée (Une main signe une lettre, 1960)
    reconstitution « radio » générée (Un poste de radio allumé dans une maison, 1961)
    reconstitution « piste » générée (Un avion à hélices sur une piste au crépuscule, 1961)
-   3 reconstitution(s) à choisir : regarde build/reconstitutions.jpg, puis écris dans chaque fiche le "seed" du tirage le plus juste et relance fetch
-INDISPONIBLE reconstitutions manquantes : discours : Cloudflare HTTP 400 : {"errors":[{"message":"AiError: Bad input: Error: Additional or unevaluated properties '/seed' at '/' not allowed (7d4a0bcc-655c-43a7-b07d-e7568cf6dc29)","code":5006}],"success":false,"result":{},"mes
-   profondeur : 9 carte(s) calculée(s) (LiheYoung/depth-anything-small-hf)
+   reconstitution « discours » générée (Un orateur de dos face à une salle, 1960)
+   4 reconstitution(s) à choisir : regarde build/reconstitutions.jpg, puis écris dans chaque fiche le "seed" du tirage le plus juste et relance fetch
+   profondeur : 12 carte(s) calculée(s) (LiheYoung/depth-anything-small-hf)
