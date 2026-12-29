@@ -1,0 +1,151 @@
+{
+ "slug": "assurance-credit-ailleurs",
+ "format": "vertical",
+ "theme": "blanc",
+ "sous_titres": true,
+ "suite_de": "2026-12-28-taeg-frais-caches",
+ "title": "Ton assurance de crédit, tu peux la choisir ailleurs",
+ "caption": "Pour ton crédit, la banque te propose son assurance, mais tu peux en choisir une autre aux garanties équivalentes (à tout moment pour un crédit immobilier). Compare. #finance #argent #credit #assurance #lefricenclair",
+ "commentaire": "Tu as déjà comparé l'assurance de ton crédit avec un autre devis ? Qu'est-ce que tu as trouvé ?",
+ "mood": "calme",
+ "inspiration": [
+  {"url": "https://www.youtube.com/shorts/O25xueo0Lf4", "vues": 543000, "reprend": "gros montant qui claque au centre de la 1re image et une image neuve toutes les 1 à 3 s ; ici le calcul 3 600 € en gros sur l'écran ; transcription refusée par YouTube : jugé sur titre et miniature"},
+  {"url": "https://www.youtube.com/shorts/iqOZdPLnskk", "vues": 256000, "reprend": "question de coût écrite en gros en haut de la 1re image : ici la phrase clé du titre, lisible sans le son"},
+  {"url": "https://www.youtube.com/shorts/mfDqYbw2KpU", "vues": 180000, "reprend": "titre-conseil pratique du quotidien, sous-titres blancs gros et lisibles, ~50 s ; ici une astuce concrète puis la suite annoncée"}
+ ],
+ "sources": {
+  "sp": {
+   "name": "service-public.gouv.fr, « Crédit à la consommation : obligations de la banque » : le prêteur doit préciser si l'assurance emprunteur est obligatoire ou facultative ; l'emprunteur « demeure libre de choisir un autre assureur pour [son] crédit », à condition d'un niveau de garantie équivalent",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2440"
+  },
+  "anil": {
+   "name": "ANIL, « Puis-je changer d'assurance emprunteur ? » (loi Lemoine, depuis le 1er septembre 2022) : résiliation à tout moment, sans préavis ni frais, garanties au moins équivalentes, la banque modifie le prêt dans les 10 jours de la réception du courrier",
+   "url": "https://www.anil.org/parole-expert-logement-changer-assurance-emprunteur/"
+  }
+ },
+ "voice": {
+  "engine": "gemini",
+  "name": "Achird",
+  "pause": 0.2,
+  "tempo": 1.03,
+  "style": "Casual, warm, frank French voice, like a big brother who just realized the bank never told him he could pick his own loan insurance, and is telling a friend with a grin. Natural conversational rhythm, not a radio announcer: relaxed and brisk, a knowing smile, a tiny pause before the twist, then land the numbers clearly."
+ },
+ "lines": [
+  {"text": "Ton assurance de crédit, tu peux la choisir ailleurs.", "pause": 0.5},
+  {"text": "Ta banque ne le crie pas sur les toits."},
+  {"text": "Elle te propose son contrat. C'est pratique, c'est déjà prêt."},
+  {"text": "Mais la loi te laisse choisir un autre assureur.", "source": "sp"},
+  {"text": "À une condition : des garanties équivalentes.", "source": "sp", "pause": 0.4},
+  {"text": "Pour un crédit immobilier, c'est même possible à tout moment.", "source": "anil"},
+  {"text": "Sans préavis, sans frais, sans pénalité.", "source": "anil", "pause": 0.4},
+  {"text": "Imagine que l'assurance de ta banque coûte 40 € par mois.", "say": "Imagine que l'assurance de ta banque coûte quarante euros par mois.", "exemple": true},
+  {"text": "Un contrat équivalent ailleurs : 25 €.", "say": "Un contrat équivalent ailleurs : vingt-cinq euros.", "exemple": true},
+  {"text": "Ça fait 15 € de moins, chaque mois.", "say": "Ça fait quinze euros de moins, chaque mois.", "calc": "40 - 25 = 15"},
+  {"text": "Sur 20 ans, ça fait 3 600 €.", "say": "Sur vingt ans, ça fait trois mille six cents euros.", "calc": "15 x 12 x 20 = 3600", "direction": "A beat of disbelief, then land the number."},
+  {"text": "Le problème, ce n'est pas l'assurance. C'est de ne jamais comparer.", "pause": 0.5},
+  {"text": "La banque a 10 jours pour modifier ton prêt.", "say": "La banque a dix jours pour modifier ton prêt.", "source": "anil"},
+  {"text": "Elle peut refuser si les garanties sont moins bonnes.", "source": "anil"},
+  {"text": "L'astuce : demande un devis ailleurs, et compare les garanties ligne par ligne."},
+  {"text": "La suite : le fichier FICP, qui y est inscrit et pour combien de temps.", "pause": 0.3}
+ ],
+ "scenes": [
+  {
+   "type": "objets", "from": 0,
+   "title": "TON ASSURANCE : TU CHOISIS", "title_color": "rouge",
+   "items": [{"objet": "factures", "at": 0, "pos": [620, 330], "taille": 330, "label": "assurance du crédit", "yeux": "choc"}],
+   "bonhomme": {"expr": "choc", "arms": "tete", "taille": 0.62, "reactions": [{"at": "w:ailleurs@L0", "expr": "malin", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L1",
+   "items": [{"objet": "tableau", "at": "L1", "pos": [560, 280], "taille": 440, "texte": "chut…", "texte_at": "w:crie@L1"}],
+   "persos": [{"perso": "banquier", "at": "L1", "pos": [880, 560], "taille": 0.5, "expr": "malin", "arms": "hanches", "flip": true, "bulle": "pas un mot", "bulle_at": "w:toits@L1"}],
+   "bonhomme": {"expr": "pense", "arms": "montre", "taille": 0.5, "reactions": [{"at": "w:crie@L1", "expr": "choc", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L2",
+   "items": [{"objet": "factures", "at": "w:contrat@L2", "pos": [600, 330], "taille": 300, "label": "contrat de la banque", "yeux": "content"}],
+   "persos": [{"perso": "banquier", "at": "L2", "pos": [880, 560], "taille": 0.5, "expr": "content", "arms": "montre", "flip": true, "bulle": "tout est prêt !", "bulle_at": "w:prêt@L2"}],
+   "bonhomme": {"expr": "content", "arms": "bas", "taille": 0.45, "reactions": [{"at": "w:prêt@L2", "expr": "pense"}]}
+  },
+  {
+   "type": "objets", "from": "L3",
+   "items": [
+    {"objet": "factures", "at": "L3", "pos": [400, 330], "taille": 230, "label": "ta banque", "yeux": "neutre"},
+    {"objet": "factures", "at": "w:autre@L3", "pos": [780, 330], "taille": 230, "label": "un autre", "yeux": "content"}
+   ],
+   "bonhomme": {"expr": "fier", "arms": "pouce", "taille": 0.4, "reactions": [{"at": "w:autre@L3", "expr": "malin", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L4",
+   "citation": {"texte": "demeurez libre de choisir un autre assureur pour votre crédit", "surligne": "libre de choisir un autre assureur", "source": "service-public.gouv.fr", "at": "L4", "surligne_at": "w:garanties@L4", "y": 20},
+   "items": [{"objet": "bureau", "at": "L4", "pos": [175, 470], "taille": 270, "devant": true}],
+   "persos": [{"perso": "banquier", "at": "w:garanties@L4", "pos": [830, 560], "taille": 0.5, "expr": "triste", "arms": "bas", "flip": true}],
+   "bonhomme": {"expr": "pense", "arms": "bas", "taille": 0.5, "reactions": [{"at": "w:condition@L4", "expr": "malin"}]}
+  },
+  {
+   "type": "objets", "from": "L5",
+   "items": [
+    {"objet": "maison", "at": "L5", "pos": [450, 320], "taille": 280, "label": "crédit immobilier", "yeux": "content"},
+    {"objet": "calendrier", "at": "w:moment@L5", "pos": [830, 320], "taille": 240, "label": "n'importe quand", "yeux": "content"}
+   ],
+   "bonhomme": {"expr": "content", "arms": "montre", "taille": 0.4, "reactions": [{"at": "w:moment@L5", "expr": "fier", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L6",
+   "items": [{"objet": "tableau", "at": "L6", "pos": [660, 280], "taille": 560, "texte": "0 préavis, 0 frais", "texte_at": "w:frais@L6"}],
+   "bonhomme": {"expr": "fier", "arms": "pouce", "taille": 0.55, "reactions": [{"at": "w:pénalité@L6", "expr": "malin", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L7",
+   "items": [{"objet": "factures", "at": "w:40@L7", "pos": [600, 330], "taille": 300, "prix": "40 €", "label": "assurance banque", "yeux": "triste"}],
+   "bonhomme": {"expr": "stresse", "arms": "tete", "taille": 0.45, "reactions": [{"at": "w:40@L7", "expr": "choc", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L8",
+   "items": [
+    {"objet": "factures", "at": 0, "pos": [400, 330], "taille": 230, "prix": "40 €", "label": "banque", "yeux": "triste"},
+    {"objet": "factures", "at": "w:25@L8", "pos": [780, 330], "taille": 230, "prix": "25 €", "label": "ailleurs", "yeux": "content"}
+   ],
+   "bonhomme": {"expr": "pense", "arms": "montre", "taille": 0.4, "reactions": [{"at": "w:25@L8", "expr": "content", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L9",
+   "items": [{"objet": "tirelire", "at": "L9", "pos": [600, 320], "taille": 300, "prix": "-15 €", "label": "chaque mois", "yeux": "content"}],
+   "bonhomme": {"expr": "content", "arms": "piece", "taille": 0.5, "reactions": [{"at": "w:15@L9", "expr": "fier", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L10",
+   "chiffre": "3 600 €", "chiffre_at": "w:600@L10", "chiffre_pos": [560, 70],
+   "items": [{"objet": "billets", "at": "L10", "pos": [600, 340], "taille": 300, "yeux": "choc"}],
+   "bonhomme": {"expr": "choc", "arms": "tete", "taille": 0.5, "reactions": [{"at": "w:600@L10", "expr": "choc", "hop": true, "zoom": true}]}
+  },
+  {
+   "type": "objets", "from": "L11",
+   "items": [{"objet": "tableau", "at": "L11", "pos": [660, 280], "taille": 560, "texte": "il faut comparer", "texte_at": "w:comparer@L11"}],
+   "bonhomme": {"expr": "colere", "arms": "montre", "taille": 0.6, "reactions": [{"at": "w:comparer@L11", "expr": "choc", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L12",
+   "citation": {"texte": "dans un délai de 10 jours à compter de la réception de votre courrier", "surligne": "10 jours", "source": "ANIL, loi Lemoine", "at": "L12", "surligne_at": "w:10@L12", "y": 20},
+   "items": [{"objet": "bureau", "at": "L12", "pos": [175, 470], "taille": 270, "devant": true}],
+   "persos": [{"perso": "banquier", "at": "w:banque@L12", "pos": [830, 560], "taille": 0.5, "expr": "triste", "arms": "bas", "flip": true, "bulle": "d'accord…", "bulle_at": "w:modifier@L12"}],
+   "bonhomme": {"expr": "pense", "arms": "bas", "taille": 0.5, "reactions": [{"at": "w:10@L12", "expr": "malin"}]}
+  },
+  {
+   "type": "objets", "from": "L13",
+   "items": [{"objet": "factures", "at": "L13", "pos": [600, 330], "taille": 300, "label": "garanties moins bonnes", "yeux": "mechant"}],
+   "persos": [{"perso": "banquier", "at": "w:refuser@L13", "pos": [880, 560], "taille": 0.5, "expr": "malin", "arms": "montre", "flip": true, "bulle": "refusé", "bulle_at": "w:moins@L13"}],
+   "bonhomme": {"expr": "pense", "arms": "montre", "taille": 0.45, "reactions": [{"at": "w:refuser@L13", "expr": "choc", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L14",
+   "items": [{"objet": "tableau", "at": "L14", "pos": [660, 280], "taille": 560, "texte": "2 devis = je compare", "texte_at": "w:devis@L14"}],
+   "bonhomme": {"expr": "fier", "arms": "pouce", "taille": 0.55, "reactions": [{"at": "w:compare@L14", "expr": "malin", "hop": true}]}
+  },
+  {
+   "type": "fin", "from": "L15",
+   "kicker": "la suite :",
+   "next": "le fichier FICP : qui y est inscrit et pour combien de temps"
+  }
+ ]
+}

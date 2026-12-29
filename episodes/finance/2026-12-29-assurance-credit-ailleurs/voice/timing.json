@@ -1,0 +1,86 @@
+{
+ "duration": 41.334,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 2.222,
+   "text": "Ton assurance de crédit, tu peux la choisir ailleurs."
+  },
+  {
+   "t0": 2.722,
+   "t1": 4.22,
+   "text": "Ta banque ne le crie pas sur les toits."
+  },
+  {
+   "t0": 4.42,
+   "t1": 7.021,
+   "text": "Elle te propose son contrat. C'est pratique, c'est déjà prêt."
+  },
+  {
+   "t0": 7.221,
+   "t1": 9.247,
+   "text": "Mais la loi te laisse choisir un autre assureur."
+  },
+  {
+   "t0": 9.447,
+   "t1": 11.734,
+   "text": "À une condition : des garanties équivalentes."
+  },
+  {
+   "t0": 12.134,
+   "t1": 14.326,
+   "text": "Pour un crédit immobilier, c'est même possible à tout moment."
+  },
+  {
+   "t0": 14.526,
+   "t1": 16.82,
+   "text": "Sans préavis, sans frais, sans pénalité."
+  },
+  {
+   "t0": 17.22,
+   "t1": 19.837,
+   "text": "Imagine que l'assurance de ta banque coûte 40 € par mois."
+  },
+  {
+   "t0": 20.037,
+   "t1": 22.123,
+   "text": "Un contrat équivalent ailleurs : 25 €."
+  },
+  {
+   "t0": 22.323,
+   "t1": 23.949,
+   "text": "Ça fait 15 € de moins, chaque mois."
+  },
+  {
+   "t0": 24.149,
+   "t1": 26.595,
+   "text": "Sur 20 ans, ça fait 3 600 €."
+  },
+  {
+   "t0": 26.795,
+   "t1": 29.46,
+   "text": "Le problème, ce n'est pas l'assurance. C'est de ne jamais comparer."
+  },
+  {
+   "t0": 29.96,
+   "t1": 31.682,
+   "text": "La banque a 10 jours pour modifier ton prêt."
+  },
+  {
+   "t0": 31.882,
+   "t1": 33.787,
+   "text": "Elle peut refuser si les garanties sont moins bonnes."
+  },
+  {
+   "t0": 33.987,
+   "t1": 37.502,
+   "text": "L'astuce : demande un devis ailleurs, et compare les garanties ligne par ligne."
+  },
+  {
+   "t0": 37.702,
+   "t1": 41.334,
+   "text": "La suite : le fichier FICP, qui y est inscrit et pour combien de temps."
+  }
+ ],
+ "source": "gemini"
+}
