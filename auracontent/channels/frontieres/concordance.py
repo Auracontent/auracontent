@@ -23,7 +23,7 @@ import time
 
 import requests
 
-MODELS = ["gemini-3.8-flash", "gemini-3.1-flash", "gemini-2.5-flash"]
+MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]
 BATCH = 8
 MAX_NON = 0.15
 SINCE = "2026-12-24"

@@ -462,7 +462,7 @@ def loc_media(item_id: str) -> dict:
 ASR_MODEL = "openai/whisper-small"     # multilingue, tourne sur processeur (dépendances IA du workflow)
 # Écoute par Gemini d'abord (23/12/2026 : Whisper small ne sait pas l'amharique, Haïlé Sélassié était illisible) :
 # transcription dans la langue d'origine, traduction française et qui parle, segment par segment.
-LISTEN_MODELS = ["gemini-3.8-flash", "gemini-3.1-flash", "gemini-2.5-flash"]
+LISTEN_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]
 LISTEN_PROMPT = (
     "Tu écoutes une archive sonore (discours, actualité filmée, interview). Pour chaque prise de parole, de 3 à 15 s, "
     "rends un objet JSON : debut et fin (secondes depuis le début de ce fichier, à 0,1 s près, sur des silences), "
