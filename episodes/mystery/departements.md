@@ -1,0 +1,32 @@
+# La série : 101 départements, 101 histoires
+
+Validée par le créateur le 29/12/2026. Règles : docs/mystery.md, section 1 bis. **Test de 15 épisodes**, puis bilan (en bas).
+
+Le réalisateur prend le premier département non fait, sauf si l'épisode précédent en a annoncé un autre (`suivant`) : la promesse passe
+d'abord. `[x]` = fait (`→ dossier`), `[-]` = reporté, avec la raison. Les pistes sont à vérifier dans deux sources ; les textes « validés »
+peuvent être ajustés si un fait est faux ou si une règle de la doc l'exige.
+
+- [ ] 60 Oise : le wagon de Compiègne
+  - texte validé : « Ce wagon a humilié deux pays. / 11 novembre 1918. À l'intérieur, l'Allemagne vaincue signe l'armistice. / 22 ans plus
+    tard, Hitler gagne. Et il exige le même wagon. / Il le fait sortir du musée et remettre au même endroit. / Cette fois, c'est la France
+    qui signe. / Aujourd'hui, tu peux visiter ce wagon, dans la forêt de Compiègne. / Ce n'est pas le vrai. / Le vrai a brûlé en Allemagne,
+    en 1945. / Prochain épisode, à Paris : l'homme qui a vendu la tour Eiffel. »
+  - retournement : « Ce n'est pas le vrai. » ; sources : cheminsdememoire.gouv.fr (wagon brûlé en avril 1945, voiture de la même série
+    au musée), Wikipédia « Compiègne Wagon »
+- [ ] 75 Paris : Victor Lustig vend la tour Eiffel (1925)
+  - texte validé : « Il a vendu la tour Eiffel. Et l'acheteur a payé. / 1925. Victor Lustig se fait passer pour un haut fonctionnaire : la
+    tour serait vendue à la ferraille. / Mais l'acheteur commence à douter. / Alors Lustig lui réclame un pot-de-vin. / Et ça le rassure :
+    seul un vrai fonctionnaire oserait demander ça ! / Trop honteux, il n'aurait jamais porté plainte. / Alors Lustig revient… et tente de
+    la vendre une deuxième fois. / Prochain épisode : … »
+  - retournement : le pot-de-vin ; à dire « on raconte que » : des sources parlent d'une escroquerie supposée (Futura) ; Smithsonian, Slate
+- [ ] 55 Meuse : Louis XVI arrêté à Varennes (juin 1791)
+  - piste, à vérifier : comment le roi en fuite est reconnu
+- [ ] 24 Dordogne : la grotte de Lascaux (1940)
+  - piste, à vérifier : fermée au public en 1963 parce que les visiteurs l'abîmaient ; ne pas refaire la chute « ce n'est pas le vrai »
+- [ ] 76 Seine-Maritime : Jeanne d'Arc à Rouen (1431)
+  - piste, à vérifier : les fausses reliques analysées dans les années 2000 (conservées à Chinon)
+
+## Bilan après 15 épisodes
+
+Seuils fixés avec le créateur : 65 % continuent de regarder, 50 % encore là à la fin, 1 abonné pour 300 vues (avant : 43 à 68 %, 30 à 50 %,
+1 pour 790). Si les abonnés ne bougent pas, la série s'arrête. C'est le créateur qui décide.

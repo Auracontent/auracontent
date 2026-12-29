@@ -86,6 +86,54 @@ def tics(plan: dict, history: list[dict]) -> list[str]:
     return out
 
 
+# Série « 101 départements, 101 histoires » (validée par le créateur le 29/12/2026) : docs/mystery.md, section 1 bis
+SERIE_SINCE = "2026-12-29"
+DEPARTEMENTS = ({f"{n:02d}" for n in range(1, 96) if n != 20} | {"2A", "2B", "971", "972", "973", "974", "976"})
+ACCROCHE_MOTS = 8                 # 1re phrase, jusqu'au premier point
+RETOURNEMENT = (0.50, 0.92)       # part des mots dits avant le retournement
+
+
+def _mots(text: str) -> int:
+    return len(re.findall(r"[\wÀ-ÿ'’-]+", text))  # noqa: RUF001
+
+
+def serie(plan: dict, shots: list[dict], history: list[dict], err) -> None:
+    """Un département, une accroche courte, un retournement tardif, et la promesse de l'épisode suivant, tenue."""
+    dep, suiv = plan.get("departement") or {}, plan.get("suivant") or {}
+    lines = plan.get("lines", [])
+    if dep.get("code") not in DEPARTEMENTS or not dep.get("nom"):
+        err("serie", "\"departement\": {\"code\": \"60\", \"nom\": \"Oise\"} manque ou est faux (docs/mystery.md, section 1 bis)")
+        return
+    faits = [h for h in history if (h.get("departement") or {}).get("code")]
+    if dep["code"] in {h["departement"]["code"] for h in faits}:
+        err("serie", f"le département {dep['code']} a déjà son épisode")
+    promis = (faits[-1].get("suivant") or {}).get("code") if faits else None
+    if promis and promis != dep["code"]:
+        err("promesse", f"l'épisode précédent a promis le {promis} : tiens la promesse")
+    if dep["code"] not in str(plan.get("header", "")):
+        err("serie", f"le bandeau (\"header\") porte le département : « {dep['nom'].upper()} · {dep['code']} »")
+    if not lines:
+        return
+    premiere = re.split(r"(?<=[.!?…])\s", lines[0].get("text", "").strip())[0]
+    if _mots(premiere) > ACCROCHE_MOTS:
+        err("accroche", f"accroche de {_mots(premiere)} mots (maximum {ACCROCHE_MOTS}) : « {premiere} »")
+    n = plan.get("retournement")
+    if not isinstance(n, int) or isinstance(n, bool) or not 0 < n < len(lines) - 1:
+        err("retournement", "\"retournement\" : le numéro de la phrase (à partir de 0) qui change ce qu'on croyait")
+    else:
+        total = sum(_mots(x.get("text", "")) for x in lines[:-1]) or 1
+        part = sum(_mots(x.get("text", "")) for x in lines[:n]) / total
+        if not RETOURNEMENT[0] <= part <= RETOURNEMENT[1]:
+            err("retournement", f"il arrive à {part:.0%} du récit : place-le entre {RETOURNEMENT[0]:.0%} et {RETOURNEMENT[1]:.0%}")
+    accroche = _norm(str(suiv.get("accroche", "")))
+    if suiv.get("code") not in DEPARTEMENTS or suiv.get("code") == dep["code"] or not accroche:
+        err("promesse", "\"suivant\": {\"code\": \"75\", \"accroche\": \"l'homme qui a vendu la tour Eiffel\"} manque")
+    elif accroche not in _norm(lines[-1].get("text", "")):
+        err("promesse", "la dernière phrase annonce l'épisode suivant avec son accroche, mot pour mot")
+    if shots and not any(s.get("aujourdhui") for s in shots[len(shots) // 2:]):
+        err("aujourdhui", "un plan de la 2e moitié montre le lieu aujourd'hui (\"aujourdhui\": true) : c'est la signature de la série")
+
+
 def _has_emoji(text: str) -> bool:
     return any(unicodedata.category(c) in ("So", "Sk", "Cs") or 0x1F000 <= ord(c) <= 0x1FFFF for c in text)
 
@@ -110,6 +158,8 @@ def check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> t
     if history is not None:
         for m in tics(plan, history):
             err("tic", m)
+    if history is not None and str(plan.get("slug", ""))[:10] >= SERIE_SINCE:
+        serie(plan, shots, history, err)
     # miniature (23/12/2026) : portrait en buste + phrase-choc, épisodes datés du 24/12/2026 ou après
     if str(plan.get("slug", ""))[:10] >= "2026-12-24":
         mi = plan.get("miniature") or {}
@@ -191,7 +241,7 @@ def check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> t
         elif n_words < WORDS_MIN:
             warnings.append(f"[longueur] voix de {n_words} mots seulement (visé : {WORDS_MIN} à {WORDS_MAX})")
     img_shots = [s for s in shots if s.get("image")]
-    if len(img_shots) > 1 and img_shots[-1]["image"] != img_shots[0]["image"]:
+    if not plan.get("departement") and len(img_shots) > 1 and img_shots[-1]["image"] != img_shots[0]["image"]:
         msg = ("la dernière archive n'est pas celle du début : une fin qui renvoie à la 1re image donne envie de "
                "revoir (les revisionnages comptent énormément pour un Short)")
         if new:
@@ -201,7 +251,7 @@ def check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> t
     return errors, warnings
 
 
-TEXT_RULES = ("tic", "date", "longueur", "titre", "miniature")
+TEXT_RULES = ("tic", "date", "longueur", "titre", "miniature", "serie", "accroche", "retournement", "promesse")
 
 
 def text_errors(plan: dict, history: list[dict] | None = None) -> list[str]:

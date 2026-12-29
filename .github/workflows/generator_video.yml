@@ -150,7 +150,7 @@ jobs:
             que font les plus vus (accroche des 2 premières secondes, première image, durée et mots par seconde, question
             ouverte, fin, titre) et fais pareil ; note-le dans plan.json, champ "inspiration". Ne copie ni texte, ni titre,
             ni image : ton histoire, tes faits sourcés, tes archives Commons.
-            ${{ github.event.inputs.topic != '' && format('Affaire imposée : « {0} ».', github.event.inputs.topic) || 'Choisis toi-même l''affaire (section 1), sans reprendre un sujet de episodes/mystery/.' }}
+            ${{ github.event.inputs.topic != '' && format('Affaire imposée : « {0} ».', github.event.inputs.topic) || 'Série « 101 départements, 101 histoires » (docs/mystery.md, section 1 bis, qui prime) : prends le département promis par l''épisode précédent, sinon le premier non fait de episodes/mystery/departements.md, sans reprendre un sujet de episodes/mystery/ ; coche sa ligne dans le même commit que l''épisode.' }}
 
             Crée le dossier episodes/mystery/${{ steps.ep.outputs.date }}-<slug court>/ et réalise le short :
             recherche et vérification des faits (WebSearch, WebFetch), plan.json complet (voix, archives Commons, plans,
@@ -162,7 +162,7 @@ jobs:
             Lis stills.jpg, corrige plan.json et relance stills jusqu'à ce que la planche soit propre (section 9).
             Ne relance « voice » que si tu as changé le texte d'une phrase.
             Ne lance PAS « render » ni « upload » : l'étape suivante du workflow s'en charge.
-            Termine par : git add <dossier> ; git commit -m "feat(mystery): short d'archives <slug>" ; git pull --rebase ; git push.
+            Termine par : git add <dossier> episodes/mystery/departements.md ; git commit -m "feat(mystery): short d'archives <slug>" ; git pull --rebase ; git push.
             Si quelque chose bloque, écris <dossier>/PROBLEME.md, commite-le et arrête-toi.
 
       - name: Retrouver l'épisode réalisé

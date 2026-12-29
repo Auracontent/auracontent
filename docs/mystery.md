@@ -84,6 +84,31 @@ de la niche ce mois-ci, et fais de même avec ce que tu trouves.
 - Pas de doublon : lis les `plan.json` de `episodes/mystery/` (titres et sources) et évite le même sujet, le même lieu
   ou la même époque que les 3 derniers épisodes.
 
+## 1 bis. La série « 101 départements, 101 histoires » (validée par le créateur le 29/12/2026)
+
+**Prime sur les sections 1, 3 et 10 en cas de contradiction.** Pourquoi : les Shorts récents retiennent bien (Lumière : 68 % ont continué),
+mais presque personne ne s'abonne (1 pour 790 vues, 0 % de spectateurs réguliers). La série donne une raison de revenir.
+
+- **Un épisode = un département**, le premier non fait de `episodes/mystery/departements.md`, ou celui que l'épisode précédent a promis.
+  Liste épuisée : choisis un département et ajoute sa ligne. Le jour pour jour devient un bonus pour choisir le `suivant`. Une affaire
+  imposée au lancement (`topic`) garde la série : trouve son département.
+- **Le département n'est jamais l'accroche** : un nom ou un monument que tout le monde connaît, et un choc (section 1). Un village
+  inconnu seul ne marche pas. Trois épisodes de suite ne portent pas sur le même personnage ni la même époque ; Napoléon, une fois par semaine au plus.
+- **0-2 s, accroche** (`[accroche]`) : 8 mots au plus, le choc est déjà à l'image. **2-10 s** : un deuxième fait encore plus fort, pas de
+  contexte (Noël 1914 y a perdu la moitié des gens).
+- **Retournement** (`"retournement"` : numéro de la phrase) : après la moitié du récit, jamais annoncé avant. Il change ce qu'on
+  croyait, il n'ajoute pas un détail. Vrai et sourcé, sinon change d'affaire. Pas deux épisodes de suite avec la même mécanique.
+- **Le lieu aujourd'hui** : dans la 2e moitié, un plan du lieu tel qu'il est (photo libre récente de Commons), avec `"aujourdhui": true`.
+- **Le bandeau** (`"header"`) porte le département : « OISE · 60 ». Pas de carte de France à chaque épisode (section 6 : même carte, impression
+  de chaîne automatique).
+- **La promesse** (`[promesse]`) : la dernière phrase annonce l'épisode suivant, « Prochain épisode, à Paris : l'homme qui a vendu la tour
+  Eiffel. », jamais « demain » (la date de sortie peut bouger). `"suivant": {"code": "75", "accroche": "l'homme qui a vendu la tour Eiffel"}`.
+  Vérifie avant que le suivant est faisable (faits et 6 archives libres) : la promesse sera tenue. Elle remplace la fin qui boucle.
+- `"departement": {"code": "60", "nom": "Oise"}`. La légende finit par une question : « Quel département ensuite ? », ou un choix de
+  l'histoire à discuter ; jamais « Tu connaissais cette histoire ? ».
+- Épisode fait : dans le même commit, `[x]` et ` → <dossier>` dans `departements.md`, et la ligne du suivant s'il n'y est pas.
+- **Au 15e épisode**, signale dans le message de commit que le test est fini : le créateur fait le bilan et décide.
+
 ## 2. Vérifier les faits
 
 - Source principale : l'article Wikipédia FR, plus au moins une autre source (Wikipédia EN, musée, archives, presse).
