@@ -1,5 +1,221 @@
 [
  {
+  "plan": 56,
+  "accord": "non",
+  "vu": "Foule et voitures alignées dans une cour",
+  "pourquoi": "Ne montre ni Genève ni les avions pulvérisateurs cités.",
+  "t": 412.1855,
+  "dit": "Dans la salle de Genève, l'empereur décrit des avions munis de pulvérisateurs. Selon lui, « soldats, femmes, enfants, bétail, rivières, lacs et pâturages furent arrosés sans cesse de cette pluie mortelle ».",
+  "cle": "a62ec60c7369"
+ },
+ {
+  "plan": 57,
+  "accord": "partiel",
+  "vu": "Hailé Sélassié entouré d'officiers en extérieur",
+  "pourquoi": "Montre l'empereur sur le front, non son discours.",
+  "t": 421.443,
+  "dit": "Il demande ce que valent les promesses faites aux petits États : « Quelle réponse devrai-je rapporter à mon peuple ? »",
+  "cle": "e002b5939960"
+ },
+ {
+  "plan": 58,
+  "accord": "partiel",
+  "vu": "L'empereur Hailé Sélassié montant à cheval",
+  "pourquoi": "Montre l'orateur à cheval plutôt qu'à la SDN.",
+  "t": 430.01800000000003,
+  "dit": "Puis il conclut : « Dieu et l'histoire se souviendront de votre jugement. »",
+  "cle": "1b56bbc853d1"
+ },
+ {
+  "plan": 59,
+  "accord": "partiel",
+  "vu": "Foule romaine devant un kiosque à journaux",
+  "pourquoi": "Montre Rome et sa presse, non l'assemblée internationale.",
+  "t": 437.828,
+  "dit": "Le 4 juillet 1936, l'assemblée de la Société des Nations met fin aux sanctions contre l'Italie.",
+  "cle": "a870142705c6"
+ },
+ {
+  "plan": 60,
+  "accord": "oui",
+  "vu": "Une entière du journal La Domenica del Corriere",
+  "pourquoi": "Montre précisément la une de presse mentionnée en voix.",
+  "t": 444.7005,
+  "dit": "À Rome, la presse célèbre l'empire. En décembre 1936, la une de la Domenica del Corriere montre des hommes aux bras levés devant un soldat et son drapeau : c'est de la propagande, pas un témoignage.",
+  "cle": "75621a14ab20"
+ },
+ {
+  "plan": 61,
+  "accord": "oui",
+  "vu": "Illustration d'un soldat et d'Éthiopiens bras levés",
+  "pourquoi": "Représente fidèlement le dessin de propagande décrit en détail.",
+  "t": 452.4755,
+  "dit": "À Rome, la presse célèbre l'empire. En décembre 1936, la une de la Domenica del Corriere montre des hommes aux bras levés devant un soldat et son drapeau : c'est de la propagande, pas un témoignage.",
+  "cle": "1a03b7b2fbb7"
+ },
+ {
+  "plan": 62,
+  "accord": "oui",
+  "vu": "Trois combattants éthiopiens arbegnoch en armes",
+  "pourquoi": "Montre précisément des patriotes éthiopiens armés refusant la conquête.",
+  "t": 461.603,
+  "dit": "Mais l'Éthiopie n'est pas conquise. Dans les campagnes, des combattants, les arbegnoch, les « patriotes », refusent de déposer les armes.",
+  "cle": "6a8f2220c07f"
+ },
+ {
+  "plan": 63,
+  "accord": "partiel",
+  "vu": "Graziani remettant une médaille à un officier",
+  "pourquoi": "Montre le maréchal décorant un militaire, pas distribuant l'aumône.",
+  "t": 470.738,
+  "dit": "Le 19 février 1937, à Addis-Abeba, le maréchal Graziani, vice-roi, distribue des aumônes devant le palais.",
+  "cle": "2df63012e900"
+ },
+ {
+  "plan": 64,
+  "accord": "partiel",
+  "vu": "Combattants maniant une mitrailleuse dans une tranchée",
+  "pourquoi": "Montre des combattants, mais pas l'attentat à la grenade.",
+  "t": 480.078,
+  "dit": "Deux jeunes Érythréens, Abraha Deboch et Mogus Asgedom, lancent des grenades. Graziani est blessé, et un général perd une jambe.",
+  "cle": "d0f39958d51a"
+ },
+ {
+  "plan": 65,
+  "accord": "partiel",
+  "vu": "Troupes armées au garde-à-vous devant une gare",
+  "pourquoi": "Montre des soldats, non les exactions contre les civils.",
+  "t": 490.20799999999997,
+  "dit": "Un responsable du parti fasciste, Guido Cortese, aurait alors donné trois jours de carte blanche à ses hommes. Dans la ville, des civils sont tués et des maisons brûlées.",
+  "cle": "c51c98e11709"
+ },
+ {
+  "plan": 66,
+  "accord": "partiel",
+  "vu": "Distribution de matériel et couvertures à une foule",
+  "pourquoi": "Scène de distribution, sans rapport avec le bilan humain.",
+  "t": 498.3885,
+  "dit": "Combien de morts ? Les sources éthiopiennes parlent de trente mille. Les historiens Angelo Del Boca et Anthony Mockler retiennent environ trois mille, la presse de l'époque entre mille quatre cents et six mille, et une étude de 2017 avance dix-neuf mille deux cents. Personne ne tranche.",
+  "cle": "bf7775187949"
+ },
+ {
+  "plan": 67,
+  "accord": "partiel",
+  "vu": "Foule rassemblée lors d'une distribution de biens",
+  "pourquoi": "Même image de distribution, n'illustrant pas les pertes humaines.",
+  "t": 504.3795,
+  "dit": "Combien de morts ? Les sources éthiopiennes parlent de trente mille. Les historiens Angelo Del Boca et Anthony Mockler retiennent environ trois mille, la presse de l'époque entre mille quatre cents et six mille, et une étude de 2017 avance dix-neuf mille deux cents. Personne ne tranche.",
+  "cle": "f1b1486486a2"
+ },
+ {
+  "plan": 68,
+  "accord": "partiel",
+  "vu": "Foule éthiopienne marchant sur une route bordée d'arbres",
+  "pourquoi": "Montre des civils marchant, pas les victimes du massacre.",
+  "t": 513.119,
+  "dit": "Combien de morts ? Les sources éthiopiennes parlent de trente mille. Les historiens Angelo Del Boca et Anthony Mockler retiennent environ trois mille, la presse de l'époque entre mille quatre cents et six mille, et une étude de 2017 avance dix-neuf mille deux cents. Personne ne tranche.",
+  "cle": "fe17e38f6328"
+ },
+ {
+  "plan": 69,
+  "accord": "oui",
+  "vu": "Ras Desta Damtew prisonnier entouré de soldats",
+  "pourquoi": "C'est la photographie historique du ras Desta fait prisonnier.",
+  "t": 525.1980000000001,
+  "dit": "Mussolini finira par remplacer Graziani par le duc d'Aoste. Dans le sud, les chefs de la résistance tombent un à un : Ras Desta Damtew est fait prisonnier.",
+  "cle": "3b7495e9266e"
+ },
+ {
+  "plan": 70,
+  "accord": "partiel",
+  "vu": "Un homme en veste entouré de plusieurs personnes",
+  "pourquoi": "Ne montre ni le monastère ni le massacre cité.",
+  "t": 534.913,
+  "dit": "Le 20 mai 1937, les archives italiennes comptent deux cent quatre-vingt-dix-sept moines et vingt-trois laïcs fusillés près du monastère de Debré Libanos. D'autres sources parlent de mille deux cents à deux mille morts.",
+  "cle": "08e5a3120433"
+ },
+ {
+  "plan": 71,
+  "accord": "non",
+  "vu": "Une haute tour d'horloge sous le ciel",
+  "pourquoi": "Une tour d'horloge sans rapport avec le monastère évoqué.",
+  "t": 543.173,
+  "dit": "Le 20 mai 1937, les archives italiennes comptent deux cent quatre-vingt-dix-sept moines et vingt-trois laïcs fusillés près du monastère de Debré Libanos. D'autres sources parlent de mille deux cents à deux mille morts.",
+  "cle": "f31d086eb716"
+ },
+ {
+  "plan": 72,
+  "accord": "non",
+  "vu": "troupes armées en marche dans le désert",
+  "pourquoi": "L'image montre des troupes marchant, pas des camps de prisonniers.",
+  "t": 553.248,
+  "dit": "Dans les mois qui suivent, des milliers d'Éthiopiens sont envoyés dans des camps, à Danane, en Somalie italienne, et à Nokra, sur une île de la mer Rouge.",
+  "cle": "55917f6eed06"
+ },
+ {
+  "plan": 73,
+  "accord": "oui",
+  "vu": "l'obélisque d'Aksoum érigé devant une foule",
+  "pourquoi": "L'obélisque d'Aksoum installé à Rome est clairement visible.",
+  "t": 564.543,
+  "dit": "Pendant ce temps, l'Italie emporte à Rome l'obélisque d'Aksoum, qu'elle dresse en 1937 dans la capitale. Il ne reviendra en Éthiopie qu'en 2005.",
+  "cle": "cf484d63fe6e"
+ },
+ {
+  "plan": 74,
+  "accord": "oui",
+  "vu": "couverture du magazine Time avec Haïlé Sélassié",
+  "pourquoi": "C'est exactement la couverture du Time désignant l'empereur.",
+  "t": 577.258,
+  "dit": "Le magazine Time a désigné l'empereur homme de l'année 1935. Cela ne lui apporte ni armes ni alliés, et pendant quatre ans, il attend en exil.",
+  "cle": "da167fb0c934"
+ },
+ {
+  "plan": 75,
+  "accord": "oui",
+  "vu": "Haïlé Sélassié en uniforme avec deux officiers",
+  "pourquoi": "Haïlé Sélassié apparaît en uniforme colonial auprès d'officiers.",
+  "t": 589.983,
+  "dit": "En juin 1940, l'Italie entre dans la guerre aux côtés de l'Allemagne. L'empereur arrive en Égypte, puis au Soudan, et les Britanniques le reconnaissent de nouveau comme empereur.",
+  "cle": "9e7e340d4e5a"
+ },
+ {
+  "plan": 76,
+  "accord": "oui",
+  "vu": "Haïlé Sélassié et Orde Wingate autour d'une carte",
+  "pourquoi": "Orde Wingate et l'empereur sont directement identifiés et montrés.",
+  "t": 602.913,
+  "dit": "Un jeune officier britannique, Orde Wingate, réunit des soldats soudanais, des Éthiopiens et des officiers britanniques dans la Gideon Force. Leur mission : soutenir les patriotes de l'intérieur.",
+  "cle": "3021678ca7c7"
+ },
+ {
+  "plan": 77,
+  "accord": "partiel",
+  "vu": "Haïlé Sélassié parmi des combattants éthiopiens",
+  "pourquoi": "On voit l'empereur et ses combattants, frontière non identifiable.",
+  "t": 613.8679999999999,
+  "dit": "Le 20 janvier 1941, l'empereur franchit la frontière du Soudan, à Um Idla, et rejoint ses soldats.",
+  "cle": "347e70d334f6"
+ },
+ {
+  "plan": 78,
+  "accord": "oui",
+  "vu": "Haïlé Sélassié descendant d'une voiture officielle",
+  "pourquoi": "Photo historique du retour de l'empereur à Addis-Abeba.",
+  "t": 624.6030000000001,
+  "dit": "Le 5 mai 1941, cinq ans jour pour jour après l'entrée des Italiens à Addis-Abeba, l'empereur y revient, escorté de combattants patriotes.",
+  "cle": "90fb0c4b7ad1"
+ },
+ {
+  "plan": 79,
+  "accord": "partiel",
+  "vu": "colonne de soldats marchant sur une colline",
+  "pourquoi": "Soldats en campagne, mais sans reddition visible à Gondar.",
+  "t": 634.548,
+  "dit": "Les derniers soldats italiens ne se rendront qu'en novembre 1941, à Gondar.",
+  "cle": "bfdaeec7f59f"
+ },
+ {
   "plan": 0,
   "accord": "",
   "vu": "",
@@ -229,7 +445,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 202.685,
+  "t": 202.28500000000003,
   "dit": "En décembre 1935, le ministre britannique Samuel Hoare et le Français Pierre Laval préparent un plan en secret : laisser à l'Italie une grande partie de l'Éthiopie.",
   "cle": "0a0058b1c480"
  },
@@ -238,7 +454,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 209.49,
+  "t": 208.69,
   "dit": "Le plan fuit dans la presse le 13 décembre. L'indignation est telle que Hoare doit démissionner.",
   "cle": "0e10ba46dca0"
  },
@@ -247,7 +463,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 217.00650000000002,
+  "t": 216.2065,
   "dit": "Le plan est abandonné. Mais pendant que Genève discute, la guerre continue sur le terrain.",
   "cle": "3db03dfe5ab6"
  },
@@ -256,7 +472,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 223.568,
+  "t": 222.768,
   "dit": "À Dessié, au nord de la capitale, l'empereur a installé son quartier général. C'est là que la Fox Movietone le filme, casque colonial sur la tête.",
   "cle": "ff5e19895df4"
  },
@@ -265,7 +481,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 228.978,
+  "t": 228.178,
   "dit": "À Dessié, au nord de la capitale, l'empereur a installé son quartier général. C'est là que la Fox Movietone le filme, casque colonial sur la tête.",
   "cle": "d44c55461135"
  },
@@ -274,7 +490,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 234.353,
+  "t": 233.553,
   "dit": "Le 6 décembre 1935, vers huit heures du matin, une dizaine d'avions italiens bombardent la ville. Les premières images du bombardement sont tournées sur place.",
   "cle": "adbd5ee736a9"
  },
@@ -283,7 +499,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 239.693,
+  "t": 238.893,
   "dit": "Le 6 décembre 1935, vers huit heures du matin, une dizaine d'avions italiens bombardent la ville. Les premières images du bombardement sont tournées sur place.",
   "cle": "67ec7760ba6e"
  },
@@ -292,7 +508,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 244.1455,
+  "t": 243.34550000000002,
   "dit": "Des hommes courent entre les arbres. D'autres portent des blessés sur des civières, jusqu'à des tentes marquées d'une croix rouge.",
   "cle": "59ae8789bc50"
  },
@@ -301,7 +517,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 247.8605,
+  "t": 247.0605,
   "dit": "Des hommes courent entre les arbres. D'autres portent des blessés sur des civières, jusqu'à des tentes marquées d'une croix rouge.",
   "cle": "a7cf4927f696"
  },
@@ -310,7 +526,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 253.748,
+  "t": 252.948,
   "dit": "L'Italie répond que Dessié est un camp militaire et que ses avions n'ont pas touché les bâtiments de la Croix-Rouge.",
   "cle": "f7a0f6b974b8"
  },
@@ -319,7 +535,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 260.2805,
+  "t": 259.4805,
   "dit": "Le 30 décembre, c'est un hôpital de campagne de la Croix-Rouge suédoise, à Dolo, dans le sud, qui est détruit par l'aviation italienne. Il y a entre vingt-deux et trente morts, presque tous éthiopiens.",
   "cle": "581cec84c7dd"
  },
@@ -328,7 +544,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 266.6355,
+  "t": 265.8355,
   "dit": "Le 30 décembre, c'est un hôpital de campagne de la Croix-Rouge suédoise, à Dolo, dans le sud, qui est détruit par l'aviation italienne. Il y a entre vingt-deux et trente morts, presque tous éthiopiens.",
   "cle": "b9ba613c370c"
  },
@@ -337,7 +553,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 272.578,
+  "t": 271.778,
   "dit": "Les images sont tournées par Howard Winner, cameraman de l'Universal Newsreel, au péril de sa vie. Dans le disque de la croix rouge peinte sur une toile, une main montre un trou.",
   "cle": "42cd50c9c443"
  },
@@ -346,7 +562,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 278.75800000000004,
+  "t": 277.95799999999997,
   "dit": "Les images sont tournées par Howard Winner, cameraman de l'Universal Newsreel, au péril de sa vie. Dans le disque de la croix rouge peinte sur une toile, une main montre un trou.",
   "cle": "bfdee4c8ba4e"
  },
@@ -355,7 +571,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 288.87800000000004,
+  "t": 288.078,
   "dit": "Le 28 décembre, Mussolini a autorisé l'emploi de l'ypérite, un gaz qui brûle la peau et les poumons. En quatre mois, l'aviation italienne en répandra environ trois cent trente tonnes.",
   "cle": "272b32e70f89"
  },
@@ -364,7 +580,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 298.363,
+  "t": 297.563,
   "dit": "Pendant des décennies, l'Italie niera l'emploi de ces gaz.",
   "cle": "a3a39c8def70"
  },
@@ -373,7 +589,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 304.2155,
+  "t": 303.41549999999995,
   "dit": "Les Éthiopiens ne se contentent pas de reculer. Le 15 décembre 1935, environ vingt mille hommes, sous les ordres de Ras Imru, avancent depuis le Bégemder : c'est ce qu'on appellera l'offensive de Noël.",
   "cle": "e0b5f9d0c62f"
  },
@@ -382,7 +598,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 310.3605,
+  "t": 309.5605,
   "dit": "Les Éthiopiens ne se contentent pas de reculer. Le 15 décembre 1935, environ vingt mille hommes, sous les ordres de Ras Imru, avancent depuis le Bégemder : c'est ce qu'on appellera l'offensive de Noël.",
   "cle": "fd17ce13a7bf"
  },
@@ -391,7 +607,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 320.368,
+  "t": 319.568,
   "dit": "Il reste une chance : une grande bataille. Le 31 mars 1936, à Maïtchéou, trente et un mille Éthiopiens, dont la garde impériale, affrontent une armée italienne et coloniale d'environ quarante mille hommes.",
   "cle": "c145dd13352c"
  },
@@ -400,7 +616,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 328.943,
+  "t": 328.143,
   "dit": "Contre les mitrailleuses, l'artillerie et l'aviation, les charges ne passent pas. Le soir, l'armée impériale se disloque dans la retraite.",
   "cle": "3de733a6341f"
  },
@@ -409,7 +625,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 333.423,
+  "t": 332.623,
   "dit": "Contre les mitrailleuses, l'artillerie et l'aviation, les charges ne passent pas. Le soir, l'armée impériale se disloque dans la retraite.",
   "cle": "d85feef9b089"
  },
@@ -418,7 +634,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 339.663,
+  "t": 338.863,
   "dit": "Quelques jours plus tard, près du lac Achangui, les colonnes en retraite sont attaquées à l'ypérite par l'aviation italienne.",
   "cle": "ed3263e04f9b"
  },
@@ -427,7 +643,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 348.953,
+  "t": 348.153,
   "dit": "En avril 1936, c'est une tente de la Croix-Rouge britannique qui est bombardée. Une infirmière fouille les débris.",
   "cle": "6181d7dcd728"
  },
@@ -436,7 +652,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 358.0955,
+  "t": 357.29549999999995,
   "dit": "Le 15 avril 1936, les troupes italiennes entrent dans Dessié, la ville qu'elles avaient bombardée en décembre. Une délégation de notables se rend à un officier italien, drapeau blanc en tête.",
   "cle": "24dcef77e365"
  },
@@ -445,7 +661,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 366.20050000000003,
+  "t": 365.40049999999997,
   "dit": "Le 15 avril 1936, les troupes italiennes entrent dans Dessié, la ville qu'elles avaient bombardée en décembre. Une délégation de notables se rend à un officier italien, drapeau blanc en tête.",
   "cle": "5d1d7f88219e"
  },
@@ -454,7 +670,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 373.66549999999995,
+  "t": 372.8655,
   "dit": "Le 2 mai 1936, l'empereur quitte Addis-Abeba pour l'exil. Un navire de guerre britannique l'emmène vers la Palestine, où de grandes foules l'accueillent.",
   "cle": "12838a509b92"
  },
@@ -463,7 +679,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 380.0905,
+  "t": 379.2905,
   "dit": "Le 2 mai 1936, l'empereur quitte Addis-Abeba pour l'exil. Un navire de guerre britannique l'emmène vers la Palestine, où de grandes foules l'accueillent.",
   "cle": "cc6d0fab4251"
  },
@@ -472,7 +688,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 386.89300000000003,
+  "t": 386.09299999999996,
   "dit": "Le 5 mai, le maréchal Badoglio entre dans la capitale à la tête de ses troupes.",
   "cle": "d21b8fb3eb96"
  },
@@ -481,7 +697,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 392.253,
+  "t": 391.453,
   "dit": "Le 9 mai, devant la foule de Rome, Mussolini annonce l'annexion de l'Éthiopie. Le roi d'Italie devient empereur d'Éthiopie.",
   "cle": "e9723f8b1f66"
  },
@@ -490,7 +706,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 397.64300000000003,
+  "t": 396.843,
   "dit": "Le 9 mai, devant la foule de Rome, Mussolini annonce l'annexion de l'Éthiopie. Le roi d'Italie devient empereur d'Éthiopie.",
   "cle": "03065f563987"
  },
@@ -499,232 +715,16 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 404.4705,
+  "t": 403.6705,
   "dit": "Dans la salle de Genève, l'empereur décrit des avions munis de pulvérisateurs. Selon lui, « soldats, femmes, enfants, bétail, rivières, lacs et pâturages furent arrosés sans cesse de cette pluie mortelle ».",
   "cle": "299356fbf460"
- },
- {
-  "plan": 56,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 412.9855,
-  "dit": "Dans la salle de Genève, l'empereur décrit des avions munis de pulvérisateurs. Selon lui, « soldats, femmes, enfants, bétail, rivières, lacs et pâturages furent arrosés sans cesse de cette pluie mortelle ».",
-  "cle": "a62ec60c7369"
- },
- {
-  "plan": 57,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 422.243,
-  "dit": "Il demande ce que valent les promesses faites aux petits États : « Quelle réponse devrai-je rapporter à mon peuple ? »",
-  "cle": "e002b5939960"
- },
- {
-  "plan": 58,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 430.818,
-  "dit": "Puis il conclut : « Dieu et l'histoire se souviendront de votre jugement. »",
-  "cle": "1b56bbc853d1"
- },
- {
-  "plan": 59,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 438.628,
-  "dit": "Le 4 juillet 1936, l'assemblée de la Société des Nations met fin aux sanctions contre l'Italie.",
-  "cle": "a870142705c6"
- },
- {
-  "plan": 60,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 445.5005,
-  "dit": "À Rome, la presse célèbre l'empire. En décembre 1936, la une de la Domenica del Corriere montre des hommes aux bras levés devant un soldat et son drapeau : c'est de la propagande, pas un témoignage.",
-  "cle": "75621a14ab20"
- },
- {
-  "plan": 61,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 453.2755,
-  "dit": "À Rome, la presse célèbre l'empire. En décembre 1936, la une de la Domenica del Corriere montre des hommes aux bras levés devant un soldat et son drapeau : c'est de la propagande, pas un témoignage.",
-  "cle": "1a03b7b2fbb7"
- },
- {
-  "plan": 62,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 462.403,
-  "dit": "Mais l'Éthiopie n'est pas conquise. Dans les campagnes, des combattants, les arbegnoch, les « patriotes », refusent de déposer les armes.",
-  "cle": "6a8f2220c07f"
- },
- {
-  "plan": 63,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 471.538,
-  "dit": "Le 19 février 1937, à Addis-Abeba, le maréchal Graziani, vice-roi, distribue des aumônes devant le palais.",
-  "cle": "2df63012e900"
- },
- {
-  "plan": 64,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 480.878,
-  "dit": "Deux jeunes Érythréens, Abraha Deboch et Mogus Asgedom, lancent des grenades. Graziani est blessé, et un général perd une jambe.",
-  "cle": "d0f39958d51a"
- },
- {
-  "plan": 65,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 491.008,
-  "dit": "Un responsable du parti fasciste, Guido Cortese, aurait alors donné trois jours de carte blanche à ses hommes. Dans la ville, des civils sont tués et des maisons brûlées.",
-  "cle": "c51c98e11709"
- },
- {
-  "plan": 66,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 499.1885,
-  "dit": "Combien de morts ? Les sources éthiopiennes parlent de trente mille. Les historiens Angelo Del Boca et Anthony Mockler retiennent environ trois mille, la presse de l'époque entre mille quatre cents et six mille, et une étude de 2017 avance dix-neuf mille deux cents. Personne ne tranche.",
-  "cle": "bf7775187949"
- },
- {
-  "plan": 67,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 505.17949999999996,
-  "dit": "Combien de morts ? Les sources éthiopiennes parlent de trente mille. Les historiens Angelo Del Boca et Anthony Mockler retiennent environ trois mille, la presse de l'époque entre mille quatre cents et six mille, et une étude de 2017 avance dix-neuf mille deux cents. Personne ne tranche.",
-  "cle": "f1b1486486a2"
- },
- {
-  "plan": 68,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 513.919,
-  "dit": "Combien de morts ? Les sources éthiopiennes parlent de trente mille. Les historiens Angelo Del Boca et Anthony Mockler retiennent environ trois mille, la presse de l'époque entre mille quatre cents et six mille, et une étude de 2017 avance dix-neuf mille deux cents. Personne ne tranche.",
-  "cle": "fe17e38f6328"
- },
- {
-  "plan": 69,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 525.998,
-  "dit": "Mussolini finira par remplacer Graziani par le duc d'Aoste. Dans le sud, les chefs de la résistance tombent un à un : Ras Desta Damtew est fait prisonnier.",
-  "cle": "3b7495e9266e"
- },
- {
-  "plan": 70,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 535.713,
-  "dit": "Le 20 mai 1937, les archives italiennes comptent deux cent quatre-vingt-dix-sept moines et vingt-trois laïcs fusillés près du monastère de Debré Libanos. D'autres sources parlent de mille deux cents à deux mille morts.",
-  "cle": "08e5a3120433"
- },
- {
-  "plan": 71,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 543.973,
-  "dit": "Le 20 mai 1937, les archives italiennes comptent deux cent quatre-vingt-dix-sept moines et vingt-trois laïcs fusillés près du monastère de Debré Libanos. D'autres sources parlent de mille deux cents à deux mille morts.",
-  "cle": "f31d086eb716"
- },
- {
-  "plan": 72,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 554.048,
-  "dit": "Dans les mois qui suivent, des milliers d'Éthiopiens sont envoyés dans des camps, à Danane, en Somalie italienne, et à Nokra, sur une île de la mer Rouge.",
-  "cle": "55917f6eed06"
- },
- {
-  "plan": 73,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 565.3430000000001,
-  "dit": "Pendant ce temps, l'Italie emporte à Rome l'obélisque d'Aksoum, qu'elle dresse en 1937 dans la capitale. Il ne reviendra en Éthiopie qu'en 2005.",
-  "cle": "cf484d63fe6e"
- },
- {
-  "plan": 74,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 578.058,
-  "dit": "Le magazine Time a désigné l'empereur homme de l'année 1935. Cela ne lui apporte ni armes ni alliés, et pendant quatre ans, il attend en exil.",
-  "cle": "da167fb0c934"
- },
- {
-  "plan": 75,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 590.783,
-  "dit": "En juin 1940, l'Italie entre dans la guerre aux côtés de l'Allemagne. L'empereur arrive en Égypte, puis au Soudan, et les Britanniques le reconnaissent de nouveau comme empereur.",
-  "cle": "9e7e340d4e5a"
- },
- {
-  "plan": 76,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 603.713,
-  "dit": "Un jeune officier britannique, Orde Wingate, réunit des soldats soudanais, des Éthiopiens et des officiers britanniques dans la Gideon Force. Leur mission : soutenir les patriotes de l'intérieur.",
-  "cle": "3021678ca7c7"
- },
- {
-  "plan": 77,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 614.668,
-  "dit": "Le 20 janvier 1941, l'empereur franchit la frontière du Soudan, à Um Idla, et rejoint ses soldats.",
-  "cle": "347e70d334f6"
- },
- {
-  "plan": 78,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 625.403,
-  "dit": "Le 5 mai 1941, cinq ans jour pour jour après l'entrée des Italiens à Addis-Abeba, l'empereur y revient, escorté de combattants patriotes.",
-  "cle": "90fb0c4b7ad1"
- },
- {
-  "plan": 79,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 635.348,
-  "dit": "Les derniers soldats italiens ne se rendront qu'en novembre 1941, à Gondar.",
-  "cle": "bfdaeec7f59f"
  },
  {
   "plan": 80,
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 642.748,
+  "t": 641.9480000000001,
   "dit": "Que peut un pays quand le monde l'abandonne ? Il peut perdre. L'Éthiopie a perdu ses armées, ses villes et, selon l'estimation la plus citée, entre deux cent cinquante mille et deux cent soixante-dix mille de ses habitants. Ce chiffre reste discuté.",
   "cle": "357ea02980bf"
  },
@@ -733,7 +733,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 652.108,
+  "t": 651.308,
   "dit": "Que peut un pays quand le monde l'abandonne ? Il peut perdre. L'Éthiopie a perdu ses armées, ses villes et, selon l'estimation la plus citée, entre deux cent cinquante mille et deux cent soixante-dix mille de ses habitants. Ce chiffre reste discuté.",
   "cle": "868c8918c6e8"
  },
@@ -742,7 +742,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 662.238,
+  "t": 661.4380000000001,
   "dit": "Il peut tenir. Pendant cinq ans, l'Italie n'a jamais cessé de combattre les patriotes, et elle n'a jamais gouverné l'Éthiopie en paix.",
   "cle": "a0bbff01bd7e"
  },
@@ -751,7 +751,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 672.158,
+  "t": 671.358,
   "dit": "Il peut obliger l'histoire à répondre : ce n'est qu'en 1996 que l'Italie reconnaît publiquement l'emploi des gaz.",
   "cle": "05e235f133d5"
  },
@@ -760,7 +760,7 @@
   "accord": "",
   "vu": "",
   "pourquoi": "",
-  "t": 683.768,
+  "t": 682.968,
   "dit": "À Genève, ce 30 juin 1936, la salle n'a pas répondu à l'empereur. La réponse est venue de ceux qui, cinq ans durant, n'ont pas déposé les armes.",
   "cle": "3828b706abf5"
  }

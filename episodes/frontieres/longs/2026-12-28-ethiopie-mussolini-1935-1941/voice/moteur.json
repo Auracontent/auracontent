@@ -1,6 +1,6 @@
 {
  "moteur": "gemini",
  "voix": "Charon",
- "modele": "gemini-3.8-flash-tts",
+ "modele": null,
  "echecs_avant": null
 }
