@@ -326,7 +326,7 @@ des autres chaînes), sinon `GEMINI_API_KEY`.
   même document comptent pour un passage ; seule l'image d'ouverture peut revenir à la fin. Soumaoro (16/12) montrait
   29 archives deux fois en 7 minutes : le spectateur le voit. Manque de documents ? Cherche dans les cinq sources, en
   français et en anglais, des objets, des lieux, des gravures, des photos anciennes ; sinon raccourcis le passage.
-- **Cartes : seulement le plan `map` du moteur** (fond papier, noms en français, pins, trajets). Pas de carte moderne
+- **Cartes : seulement le plan `map` du moteur** (carte animée sombre depuis le 30/12/2026, noms en français, pins, trajets). Pas de carte moderne
   téléchargée : leurs styles se mélangent et beaucoup sont en anglais (« ANCIENT GHANA », « ATLANTIC OCEAN »).
 - **Un document qu'on doit lire se montre en entier** (cadrage `h` ≥ 0,9, sans zoom qui coupe le texte) ; un arbre
   généalogique ou un texte trop dense se recompose plutôt en carton (`card`) qui cite sa source.
@@ -374,7 +374,8 @@ Bornes en références de temps : `0`, `"L3"`, `"L3@0.5"`, `"L3.end"`, `"w:mot@L
 |---|---|
 | `image` | `keys: [[u, cx, cy, h], ...]` : la caméra va vers le sujet de la phrase. `h` 1,0 = image entière, 0,35 = détail. `fx`: `gray` (le passé), `dark`, `shake`, `depth` (relief 2.5D, 0 à 1,5 : voir plus bas) |
 | `split` | deux personnes ou avant/après : `top`, `bottom`, `labels` |
-| `map` | carte ancienne : `bbox`, `cam`, `pins` (apparaissent sur un mot), `route` (trajet, croix à l'arrivée), `names`, `fog` |
+| `map` | carte animée (30/12/2026, `carte.py`) : `zones` (territoire en rouge : `pays` `["COD"]`, `provinces` `["COD:Katanga"]` ou `points` avec leur `source` ; `label`, `at`), `pins`, `route` (trajet, croix à l'arrivée), `names`, `frontieres: false` (cache les frontières d'aujourd'hui). Sans `bbox` ni `cam`, la caméra part de l'Afrique entière et va seule au territoire |
+| `mots` | archive floutée (`background`, elle peut avoir déjà servi) et 1 à 3 `mots` (`text`, `at`), ou un seul chiffre en grand avec sa `source` |
 | `fog` | brouillard : disparition, océan, ellipse |
 | `sign` | plaque ou inscription : `lines` |
 | `card` | carton daté : `title`, `sub` |
@@ -631,6 +632,26 @@ Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits i
 **Style documentaire (25/12/2026, choisi par le créateur sur l'extrait test Lumumba ; prime sur tout le reste de cette
 section et du document pour les épisodes longs datés du 25/12/2026 et après).** Référence : un documentaire d'Arte. Le
 moteur l'applique seul (`documentaire.py`), `lint` refuse ce qui en sort. Les Shorts ne changent pas.
+- **Images variées (30/12/2026, demande du créateur ; prime sur les points ci-dessous pour les épisodes longs datés du
+  30/12/2026 et après).** On regarde un film, pas un diaporama. Le noir et blanc, la lenteur, la voix, la musique et les
+  faits sourcés ne changent pas.
+  - **Une preuve d'abord** (`[preuve]`) : le 1er plan montre un objet, un document ou un film de la scène.
+  - **L'adversaire dans la première minute** (`[adversaire]`) : une des `"voix"` du `recit` porte `"adversaire": true` et ses
+    mots exacts, sourcés, viennent avant le 110e mot.
+  - **Changer de nature d'image** (`[nature]`, `[variete]`) : chaque plan image dit sa `"nature"` (`portrait`, `photo`,
+    `document`, `objet`, `lieu`, `gravure`) ; jamais plus de 4 plans de même nature de suite, 2 ou 3 de préférence.
+  - **`plaques`** (`[plaque]`, 4 au moins) : `{"text": "LÉOPOLDVILLE", "sub": "30 juin 1960", "from": "L4", "to": "L4+4"}`,
+    à chaque nouvelle scène (lieu, date) et à chaque nouveau personnage (nom, fonction, âge) ; 2,5 à 7 s, jamais par-dessus une
+    légende, une citation, une carte ou une vraie voix.
+  - **Phrases et chiffres forts à l'écran** (`[ecrits]`, `[mots]`) : 3 à 12 plans `citation` (les mots exacts, « qui » et
+    « source ») ou `mots` (1 à 3 mots-clés sur une archive floutée pour une idée difficile, ou un chiffre avec sa source).
+  - **Carte animée** (`[carte]`) quand un territoire est en jeu : 4 au plus, avec `"pourquoi"`. Les frontières dessinées sont
+    celles d'aujourd'hui : dis-le, ou mets `"frontieres": false` pour une époque ancienne. Un royaume ou une frontière disparue
+    se trace avec `points`, d'après un atlas ou un historien cité.
+  - **Reconstitution signalée** d'un objet ou d'un lieu quand l'archive manque (fiche, section 7) : jamais un visage, jamais une
+    scène de foule ou de violence qu'on prendrait pour une archive ; 25 % du temps au plus.
+  - **Interviews** (historien, université) : seulement en CC BY vérifiée ou avec un accord écrit. « À titre éducatif » n'est pas
+    une autorisation. Sinon le narrateur cite l'historien, nommé et sourcé.
 - **Seulement des archives de qualité** : photographies et films d'époque d'abord ; pour un sujet ancien, manuscrits,
   gravures, objets de musée. Jamais d'image générée (pas de reconstitution), pas de photo d'aujourd'hui au milieu d'une
   scène du passé (seulement à la fin). Tout passe en noir et blanc homogène. Une archive ne revient jamais. Un film ou

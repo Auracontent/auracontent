@@ -120,6 +120,10 @@ def check_plan(r: Renderer) -> None:
     if r.plan.get("format") == "long" and r.plan.get("shorts"):   # passages choisis pour les Shorts (shorts.py)
         from . import shorts as _shorts
         errors += [f"[shorts] {m}" for m in _shorts.problems(r.plan, r.tl)]
+    if r.plan.get("varie"):
+        from . import documentaire as _doc
+        ok = r.plan.get("lint_ok") or {}
+        _doc.controler_plaques(r.plan, r.shots, r.tl, lambda k, m: k in ok or errors.append(f"[{k}] {m}"))
     errors += sharpness(r, warnings)
     for w in warnings:
         print(f"   ⚠️ {w}")

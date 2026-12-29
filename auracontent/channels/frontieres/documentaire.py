@@ -4,6 +4,9 @@ Seulement des archives, en noir et blanc homogène, plans lents, vrais silences,
 une musique instrumentale discrète de la région de l'histoire (27/12/2026, demande du créateur), sans bruitage ni habillage : pas de carton de date, de plaque bleue, de carton citation, de carte systématique ; une
 petite légende fine quand il faut situer le document. Les Shorts et les épisodes longs d'avant ne changent pas.
 
+Depuis le 30/12/2026 (demande du créateur après l'étude d'AllThingsAfro) : images **variées** (`varie`, `controler_varie`) :
+plaques, citations, mots-clés, cartes animées et reconstitutions signalées, et jamais plus de 4 plans de même nature de suite.
+
 `appliquer` complète le plan au chargement (rendu et voix) ; `controler` ajoute les règles (lint.py).
 """
 from __future__ import annotations
@@ -30,6 +33,20 @@ MODES_AUTO = ("mineur", "sauta")  # une couleur par grand moment, à tour de rô
 INTERDITS = {"card": "carton de texte ou de date", "sign": "plaque de rue", "citation": "carton citation",
              "journal": "page de journal fabriquée", "split": "écran partagé", "fog": "fond de brume",
              "reconstitution": "image générée"}
+
+VARIE_SINCE = "2026-12-30"        # images variées (demande du créateur, 29/12/2026)
+NATURES = ("portrait", "photo", "document", "objet", "lieu", "gravure")      # clé "nature" des plans image
+PREUVES = ("objet", "document", "film")                                      # nature du 1er plan
+SUITE_MAX = 4                     # plans de même nature à la suite
+PLAQUES_MIN, PLAQUE_S, PLAQUE_MAX = 4, (2.5, 7.0), 40
+ECRITS = (3, 12)                  # plans « citation » et « mots » dans l'épisode
+CARTES_MAX = 4
+MOT_MAX = 24
+ADVERSAIRE_MOTS = 110             # ~la première minute
+
+
+def varie(plan: dict, date: str | None = None) -> bool:
+    return bool(plan.get("varie")) or bool(date) and date >= VARIE_SINCE
 
 
 def concerne(plan: dict, date: str | None = None) -> bool:
@@ -94,6 +111,10 @@ def appliquer(plan: dict, date: str | None = None) -> dict:
            "end_card_seconds": FIN, "music": musique(plan), "bruitages": [], "stamps": [], "flash": [], "hook": [], "header": ""}
     if paroles:
         out["paroles"] = paroles
+    if varie(plan, date):
+        out["varie"] = True
+    else:
+        out.pop("plaques", None)
     return out
 
 
@@ -159,10 +180,84 @@ def controler_recit(plan: dict, err) -> None:
         err("doute", "\"doute\" : la ligne où l'épisode dit ce qu'on ne sait pas ou ce que les historiens discutent, avec la source")
 
 
+def controler_adversaire(plan: dict, err) -> None:
+    """Une voix de `recit.voix` marquée `"adversaire": true` s'entend dans la première minute."""
+    lines = plan.get("lines", [])
+    mots = lambda n: sum(len(_mots(ln.get("text"))) for ln in lines[:n])      # noqa: E731
+    ok = [v for v in (plan.get("recit") or {}).get("voix") or [] if isinstance(v, dict) and v.get("adversaire")
+          and isinstance(v.get("ligne"), int) and mots(v["ligne"]) <= ADVERSAIRE_MOTS]
+    if not ok:
+        err("adversaire", "une des \"voix\" porte \"adversaire\": true et parle dans la première minute (avant le "
+                          f"{ADVERSAIRE_MOTS}e mot) : ses mots exacts, sourcés, face au personnage")
+
+
+def nature(s: dict) -> str:
+    k = s.get("type", "image")
+    return str(s.get("nature") or "") if k == "image" else k
+
+
+def controler_varie(plan: dict, shots: list[dict], err) -> None:
+    """Images variées : nature de chaque plan, plaques, citations et mots-clés, cartes sourcées, preuve en ouverture."""
+    sans = [k for k, s in enumerate(shots) if s.get("type", "image") == "image" and s.get("nature") not in NATURES]
+    if sans:
+        err("nature", f"plans {', '.join(map(str, sans[:12]))} : \"nature\" manquante ({', '.join(NATURES)})")
+    if nature(shots[0]) not in PREUVES:
+        err("preuve", "le 1er plan montre un objet, un document ou un film de la scène (la preuve), pas "
+                      f"« {nature(shots[0]) or '?'} »")
+    suite, avant = 0, None
+    for k, s in enumerate(shots):
+        n = nature(s)
+        if n == "noir":
+            continue
+        suite = suite + 1 if n == avant else 1
+        avant = n
+        if n and suite == SUITE_MAX + 1:
+            err("variete", f"plans {k - SUITE_MAX} à {k} : plus de {SUITE_MAX} « {n} » de suite ; change de nature d'image "
+                           "(film, portrait, document, carte, objet, citation, mots)")
+    plaques = plan.get("plaques") or []
+    if len(plaques) < PLAQUES_MIN:
+        err("plaque", f"{len(plaques)} plaque(s) : au moins {PLAQUES_MIN} (\"plaques\" : date, lieu ou nom, à chaque "
+                      "nouvelle scène et à chaque nouveau personnage)")
+    for p in plaques:
+        if not str(p.get("text") or "").strip() or len(str(p["text"])) > PLAQUE_MAX or len(str(p.get("sub", ""))) > LEGENDE_MAX:
+            err("plaque", f"plaque « {str(p.get('text'))[:40]} » : {PLAQUE_MAX} signes au plus, \"sub\" {LEGENDE_MAX} au plus")
+    for k, s in enumerate(shots):
+        if s.get("type") == "mots":
+            ms = s.get("mots") or []
+            if not 1 <= len(ms) <= 3 or not s.get("background") or any(
+                    not isinstance(m, dict) or not 0 < len(str(m.get("text", ""))) <= MOT_MAX for m in ms):
+                err("mots", f"plan {k} : \"background\" (une archive) et 1 à 3 \"mots\" de {MOT_MAX} signes au plus")
+            elif any(re.search(r"\d", str(m["text"])) for m in ms) and not str(s.get("source") or "").strip():
+                err("mots", f"plan {k} : un chiffre à l'écran porte sa \"source\"")
+    n = sum(s.get("type") in ("citation", "mots") for s in shots)
+    if not ECRITS[0] <= n <= ECRITS[1]:
+        err("ecrits", f"{n} plan(s) « citation » ou « mots » : de {ECRITS[0]} à {ECRITS[1]}, pour les phrases et les chiffres forts")
+
+
+def controler_plaques(plan: dict, shots: list[dict], tl, err) -> None:
+    """Durée et place des plaques, une fois la voix lue : jamais sur un plan déjà écrit, une légende ou une vraie voix."""
+    pris = [(s["t0"], s["t1"], f"le plan « {s['type']} »") for s in shots if s.get("type") in ("citation", "mots", "map", "noir")]
+    pris += [(tl.t(x["from"]), tl.t(x["to"]), f"la légende « {x['text']} »") for x in plan.get("labels", [])]
+    pris += [(a, b, "une vraie voix sous-titrée") for a, b, *_ in getattr(tl, "paroles", [])]
+    for p in plan.get("plaques") or []:
+        a, b = tl.t(p["from"]), tl.t(p["to"])
+        if not PLAQUE_S[0] <= b - a <= PLAQUE_S[1]:
+            err("plaque", f"plaque « {p['text']} » : {b - a:.1f} s à l'écran ({PLAQUE_S[0]:g} à {PLAQUE_S[1]:g} s)")
+        for x, y, quoi in pris:
+            if min(b, y) - max(a, x) > 0.5:
+                err("plaque", f"plaque « {p['text']} » ({a:.0f} s) par-dessus {quoi}")
+        pris.append((a, b, f"la plaque « {p['text']} »"))
+
+
 def controler(plan: dict, shots: list[dict], err, warnings: list[str], date: str | None = None) -> None:
     lines = plan.get("lines", [])
     if date and date >= RECIT_SINCE:
         controler_recit(plan, err)
+    libre = varie(plan, date)
+    if libre:
+        controler_adversaire(plan, err)
+        if shots:
+            controler_varie(plan, shots, err)
     if not any(ln.get("parole") for ln in lines) and not plan.get("note_voix_archives"):
         err("voix", "aucune vraie voix : cherche et écoute (paroles.py : carnet, sources --paroles, ecouter) ; si rien n'est "
                     "libre, écris ce que tu as écouté dans \"note_voix_archives\"")
@@ -181,14 +276,15 @@ def controler(plan: dict, shots: list[dict], err, warnings: list[str], date: str
                            "Haute-Volta »)")
     for k, s in enumerate(shots):
         what = INTERDITS.get(s.get("type", "image"))
-        if what:
+        if what and not (libre and s.get("type") in ("citation", "reconstitution")):
             err("sobriete", f"plan {k} : {what} : la voix dit la date ou la citation, l'écran garde une archive (ou un "
                             "court passage au noir, \"type\": \"noir\")")
         if s.get("fx", {}).get("atmo") or s.get("fx", {}).get("shake"):
             err("sobriete", f"plan {k} : effet ajouté sur l'archive : le document reste tel quel")
     maps = [s for s in shots if s.get("type") == "map"]
-    if len(maps) > 1 or any(not str(s.get("pourquoi", "")).strip() for s in maps):
-        err("carte", f"{len(maps)} carte(s) : aucune par défaut ; une seule si le récit est incompréhensible sans elle, avec "
+    if len(maps) > (CARTES_MAX if libre else 1) or any(not str(s.get("pourquoi", "")).strip() for s in maps):
+        err("carte", f"{len(maps)} carte(s) : " + (f"{CARTES_MAX} au plus, quand un territoire est en jeu, avec " if libre
+                     else "aucune par défaut ; une seule si le récit est incompréhensible sans elle, avec ") +
                      "la raison dans \"pourquoi\"")
     still = [s["t1"] - s["t0"] for s in shots if s.get("type", "image") == "image" and "t0" in s]
     if still:

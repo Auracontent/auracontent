@@ -33,7 +33,7 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
-from . import documentaire
+from . import carte, documentaire
 
 MONTHS = ("janvier", "février", "fevrier", "mars", "avril", "mai", "juin", "juillet", "août", "aout", "septembre",
           "octobre", "novembre", "décembre", "decembre")
@@ -322,6 +322,10 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
 
     err_films(plan, shots, err)
     err_reconstitutions(plan, shots, err)
+    if episode_date and episode_date >= carte.SINCE:
+        for k, x in enumerate(shots):
+            for m in carte.problemes(x) if x.get("type") == "map" else []:
+                err("carte", f"plan {k} : {m}")
     from .sons import BRUITAGES
     for b in plan.get("bruitages", []):
         if b.get("son") not in BRUITAGES:
@@ -523,7 +527,7 @@ def short_public(plan: dict, history: list[dict], err) -> None:
 
 
 TEXT_RULES = ("tic", "date", "longueur", "titre", "question", "annonce", "parole", "citation", "look", "voix", "collection",
-              "accroche", "reaction", "serie", "recit", "scenes", "temoins", "doute")
+              "accroche", "reaction", "serie", "recit", "scenes", "temoins", "doute", "adversaire")
 
 
 def text_errors(plan: dict, history: list[dict] | None = None, episode_date: str | None = None) -> list[str]:

@@ -107,9 +107,11 @@ def with_brand(plan: dict) -> dict:
 
 
 def load(episode: Path) -> Timeline:
-    from . import documentaire
+    from . import carte, documentaire
     plan = json.loads((episode / "plan.json").read_text(encoding="utf-8"))
     plan = with_brand(documentaire.appliquer(plan, date_of(episode)))
+    if (date_of(episode) or "") >= carte.SINCE:       # épisodes d'avant, rendus à nouveau : leur carte d'origine
+        plan.setdefault("carte", "animee")
     timing = json.loads((episode / "voice" / "timing.json").read_text(encoding="utf-8"))
     lines = [(LEAD_IN + x["t0"], LEAD_IN + x["t1"], x["text"]) for x in timing["lines"]]
     tl = Timeline(plan=plan, lines=lines, vo_end=LEAD_IN + timing["duration"])

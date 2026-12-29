@@ -28,6 +28,8 @@ Ambiances (fx.atmo, plans image, reconstitution et film) : "fumee" (fumée qui m
 lueur de feu qui vacille), "poussiere" (poussière dans la lumière), "lueur" (lumière chaude qui vacille) ;
 fx.atmo_force 0,3 à 1,5 (1 par défaut). Sur une archive, fumée et braises seulement si le document montre déjà un
 feu ou une fumée (fx.atmo_source le dit, lint.py) : on n'ajoute pas un incendie à une photo.
+  mots   archive floutée et 1 à 3 mots-clés ou un chiffre, l'un après l'autre : {"background": clé,
+         "mots": [{"text": "91 %", "at": réf}, ...], "source": "..." (petite ligne, obligatoire avec un chiffre)}
   noir   court passage au noir (style documentaire des épisodes longs, documentaire.py)
 Look (22/12/2026) : `"grade": "sombre"` (noir et blanc contrasté, grain marqué, bords sombres : archives graves) ;
 `"sous_titres": "bandeaux"` (la phrase du narrateur en bandeaux noirs sur blanc, au lieu des mots qui défilent).
@@ -47,7 +49,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from config.settings import ASSETS_DIR
 
-from . import affiche, charte, depth, films
+from . import affiche, carte, charte, depth, films
 from .timeline import FPS, H, W, Timeline
 
 FONTS = ASSETS_DIR / "frontieres" / "fonts"
@@ -160,6 +162,9 @@ class Renderer:
                         int(s.get("y", STAMP_Y))) for s in self.plan.get("stamps", [])]
         self.labels = [(self._label(s["text"]), tl.t(s["from"]), tl.t(s["to"]), int(s.get("y", LABEL_Y)))
                        for s in self.plan.get("labels", [])]
+        self.plaques = [(self._plaque(str(p["text"]), str(p.get("sub", ""))), tl.t(p["from"]), tl.t(p["to"]))
+                        for p in self.plan.get("plaques", [])]
+        self.cartes: dict[int, carte.Carte] = {}
         self.flashes = [tl.t(x) for x in self.plan.get("flash", [])]
         hook = self.plan.get("hook") or []
         self.hook = self._hook(hook, str(self.plan.get("hook_date", "")).strip()) if hook else None
@@ -428,6 +433,63 @@ class Renderer:
         sh.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(7)).point(lambda v: min(200, int(v * 1.9))))
         sh.alpha_composite(im)
         return np.asarray(sh)
+
+    def _plaque(self, text: str, sub: str = "") -> np.ndarray:
+        """Qui, où, quand (29/12/2026) : capitales blanches étroites, petite ligne grise, filet rouge à gauche."""
+        size = 66
+        while font(ARCHIVO, size, (800, 78)).getlength(text) > W * 0.62 and size > 40:
+            size -= 2
+        f, fs = font(ARCHIVO, size, (800, 78)), font(ARCHIVO, 32, (450, 100)); p = 30
+        h = int(size * 1.12) + (48 if sub else 0); w = int(max(f.getlength(text), fs.getlength(sub))) + 30
+        im = Image.new("RGBA", (w + 2 * p, h + 2 * p), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.rectangle([p, p, p + 6, p + h], fill=self.accent + (255,))
+        d.text((p + 28, p + int(size * 0.94)), text, font=f, fill=(246, 246, 244, 255), anchor="ls")
+        if sub:
+            d.text((p + 28, p + h - 9), sub, font=fs, fill=(205, 205, 202, 255), anchor="ls")
+        sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        sh.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(11)).point(lambda v: min(210, int(v * 2.0))))
+        sh.alpha_composite(im)
+        return np.asarray(sh)
+
+    @lru_cache(maxsize=32)
+    def _mot(self, text: str, seul: bool) -> np.ndarray:
+        size = 190 if seul else 96
+        while font(ARCHIVO, size, (820, 78)).getlength(text) > W * 0.78 and size > 44:
+            size -= 4
+        return self._legende(text, size, (820, 78))
+
+    def mots_frame(self, s: dict, t: float, u: float) -> np.ndarray:
+        """Une idée difficile en 1 à 3 mots (ou un chiffre), sur une archive floutée qui avance doucement."""
+        q = 4
+        a = self.crop(s["background"], .5, .5, 1 - 0.08 * u, W // q, H // q).astype(np.float32)
+        fr = cv2.resize(cv2.GaussianBlur(a, (0, 0), 4.5), (W, H), interpolation=cv2.INTER_CUBIC).clip(0, 255) * 0.42
+        ms = s.get("mots") or []; seul = len(ms) == 1
+        sp = [self._mot(str(m["text"]), seul) for m in ms]; pas = 132
+        x0 = int(W * 0.12); y0 = H / 2 - (len(ms) - 1) * pas / 2
+        for i, (m, im) in enumerate(zip(ms, sp)):
+            ta = self.tl.t(m["at"]) if m.get("at") is not None else s["t0"] + 0.5 + 0.9 * i
+            v = ease((t - ta) / 0.5)
+            if v <= 0:
+                continue
+            y = y0 + i * pas
+            if seul:
+                paste(fr, im, W / 2, y + (1 - v) * 16, v)
+                continue
+            haut = int(38 * v); fr[int(y) - haut:int(y) + haut, x0 - 8:x0] = self.accent
+            paste(fr, im, x0 + 12 + im.shape[1] / 2, y, v)
+        if s.get("source"):
+            im = self._mot_source(str(s["source"])); paste(fr, im, W / 2 if seul else x0 + im.shape[1] / 2, H - 120, ease(u * 4 - 0.5))
+        return fr
+
+    @lru_cache(maxsize=16)
+    def _mot_source(self, text: str) -> np.ndarray:
+        return self._legende(text, 28)
+
+    def carte_frame(self, s: dict, t: float) -> np.ndarray:
+        k = id(s)
+        if k not in self.cartes:
+            self.cartes[k] = carte.Carte(s, self.tl.t, (W, H))
+        return self.cartes[k].frame(t, paste)
 
     def _hook(self, lines, date: str = ""):
         """Carton d'accroche des 3,6 premières secondes ; `hook_date` (« 1892 », « 1891 · KATANGA ») au-dessus, en très
@@ -778,6 +840,10 @@ class Renderer:
             for txt, y in zip(s.get("labels", []), (H // 2 - 70, H // 2 + 80)):
                 paste(fr, self._label_cached(txt), W / 2, y)
             return fr
+        if kind == "mots":
+            return self.mots_frame(s, t, u)
+        if kind == "map" and self.plan.get("carte") == "animee":
+            return self.carte_frame(s, t)
         if kind == "map" and self.doc:
             m = self.map_frame(s, t, u)
             return np.repeat(m.mean(axis=2, keepdims=True), 3, axis=2).astype(np.float32)
@@ -1082,6 +1148,12 @@ class Renderer:
                 if self.doc:
                     x, y = self.doc_x(cur) - 24 + spr.shape[1] / 2, H - 88
                 paste(fr, spr, x, y, min(1.0, (t - a) / fade, (b - t) / fade))
+        for spr, a, b in self.plaques:
+            if a <= t < b:
+                e = ease((t - a) / 0.5)
+                n = 330; ombre = np.linspace(0, 0.55 * min(e, (b - t) / 0.4), n, dtype=np.float32)[:, None, None]
+                fr[H - n:] *= 1 - ombre * np.linspace(1, 0, W, dtype=np.float32)[None, :, None]     # bas gauche assombri
+                paste(fr, spr, 60 + spr.shape[1] / 2 - (1 - e) * 18, H - 60 - spr.shape[0] / 2, min(e, (b - t) / 0.4))
         if self.hook is not None and t < self.hook_end + 0.3:
             v = min(1.0, t / 0.15) * min(1.0, (self.hook_end + 0.3 - t) / 0.3)
             paste(fr, self.hook, W / 2, self.hook_y, v, 1 + 0.03 * (1 - min(1.0, t / 0.3)))
@@ -1107,6 +1179,8 @@ class Renderer:
             b = self._recon_badge(); v = min(1.0, (t - cur["t0"]) / 0.2 + 0.5)
             x = 60 + b.shape[1] / 2
             y = H - 40 - b.shape[0] / 2 if self.fmt == "long" else L["HEADER_Y"] + 110
+            if self.plan.get("varie"):              # la plaque occupe le bas à gauche
+                x, y = W - 60 - b.shape[1] / 2, 40 + b.shape[0] / 2
             paste(fr, b, x, y, v)
         if self.wm:
             spr, op, x, y = self.wm; paste(fr, spr, x + spr.shape[1] / 2, y + spr.shape[0] / 2, op)

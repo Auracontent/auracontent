@@ -112,7 +112,7 @@ def check(r, tl, frame_of, episode_date: str | None) -> tuple[list[str], list[st
     """(erreurs, avertissements). `frame_of(t)` rend l'image PIL du film à l'instant t (petite taille)."""
     plans = []
     for i, s in enumerate(r.shots):
-        if s.get("type", "image") in ("fog", "black", "noir"):
+        if s.get("type", "image") in ("fog", "black", "noir", "mots"):          # « mots » : archive floutée, rien à reconnaître
             continue
         t0, t1 = float(s["t0"]), float(min(s["t1"], tl.dur))
         text = said(tl, t0, t1)

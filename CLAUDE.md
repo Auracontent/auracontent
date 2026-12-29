@@ -50,7 +50,10 @@ vraies voix étrangères, section 14) ; planche obligatoire, PROBLEME.md si ça 
 (filigrane, noir, blanc et rouge, médaillon de l'Afrique, titres en Archivo ; carton final sans « abonne-toi » ; charte propre en cours, sans référence à une autre chaîne) vient de `config/channels/frontieres.yaml`.
 Épisodes longs (depuis le 25/12/2026) : **style documentaire** (docs/frontieres.md, début de la section 12) : archives seules en noir et
 blanc, lent, voix Charon, vraies voix, musique instrumentale discrète de la région de l'histoire (27/12/2026 ; `"music": {"region": "…"}`,
-placée par le moteur), ni bruitage, ni carton, ni plaque, ni carte par défaut.
+placée par le moteur), ni bruitage.
+Depuis le 30/12/2026 (demande du créateur) : **images variées** (doc section 12) : `"nature"` de chaque image, jamais plus de 4 plans de même
+nature de suite, 1er plan sur une preuve, adversaire dans la 1re minute, `plaques`, `citation`, `mots`, reconstitutions signalées ;
+**carte animée** (`carte.py`, longs et Shorts), qui remplace la carte « papier ».
 Depuis le 28/12/2026 : champ `"recit"` écrit avant les phrases (une seule question, un point de vue, 4 à 6 scènes, 3 voix de 2 camps, un
 doute dit) et contrôle image / voix obligatoire (doc section 12).
 Voix : Gemini Orus (modèle 3.8, dirigé comme un comédien, souffle de pièce), Chatterbox contrôlé en secours pour tout
