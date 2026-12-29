@@ -6,7 +6,7 @@ Le réalisateur prend le premier département non fait, sauf si l'épisode préc
 d'abord. `[x]` = fait (`→ dossier`), `[-]` = reporté, avec la raison. Les pistes sont à vérifier dans deux sources ; les textes « validés »
 peuvent être ajustés si un fait est faux ou si une règle de la doc l'exige.
 
-- [ ] 60 Oise : le wagon de Compiègne
+- [x] 60 Oise : le wagon de Compiègne → episodes/mystery/2026-12-29-wagon-compiegne
   - texte validé : « Ce wagon a humilié deux pays. / 11 novembre 1918. À l'intérieur, l'Allemagne vaincue signe l'armistice. / 22 ans plus
     tard, Hitler gagne. Et il exige le même wagon. / Il le fait sortir du musée et remettre au même endroit. / Cette fois, c'est la France
     qui signe. / Aujourd'hui, tu peux visiter ce wagon, dans la forêt de Compiègne. / Ce n'est pas le vrai. / Le vrai a brûlé en Allemagne,

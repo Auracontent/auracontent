@@ -1,0 +1,55 @@
+{
+ "duration": 44.84,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 6.217,
+   "text": "Ce wagon a humilié deux pays."
+  },
+  {
+   "t0": 6.617,
+   "t1": 13.347,
+   "text": "Le 11 novembre 1918, à l'aube, l'Allemagne vaincue y signe l'armistice."
+  },
+  {
+   "t0": 13.747,
+   "t1": 18.214,
+   "text": "En 1940, Hitler gagne. Il exige le même wagon."
+  },
+  {
+   "t0": 18.614,
+   "t1": 21.695,
+   "text": "Il le fait sortir du musée, et replacer au même endroit."
+  },
+  {
+   "t0": 22.095,
+   "t1": 26.704,
+   "text": "Le 22 juin 1940, cette fois, c'est la France qui signe."
+  },
+  {
+   "t0": 27.104,
+   "t1": 29.462,
+   "text": "Puis il l'expose à Berlin, comme un trophée."
+  },
+  {
+   "t0": 29.862,
+   "t1": 33.144,
+   "text": "Aujourd'hui, tu peux visiter ce wagon, dans la forêt de Compiègne."
+  },
+  {
+   "t0": 33.944,
+   "t1": 37.071,
+   "text": "Ce n'est pas le vrai."
+  },
+  {
+   "t0": 37.871,
+   "t1": 40.778,
+   "text": "Le vrai a été détruit en Allemagne, en 1945."
+  },
+  {
+   "t0": 41.278,
+   "t1": 44.84,
+   "text": "Prochain épisode, à Paris : l'homme qui a vendu la tour Eiffel."
+  }
+ ]
+}

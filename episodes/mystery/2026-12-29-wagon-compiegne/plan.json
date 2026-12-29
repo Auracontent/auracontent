@@ -1,0 +1,433 @@
+{
+ "slug": "wagon-compiegne",
+ "title": "Hitler a exigé le wagon de 1918 pour humilier la France",
+ "caption": "En 1918, l'Allemagne y signe sa défaite. En 1940, Hitler fait sortir le même wagon du musée pour que la France y signe la sienne. Celui qu'on visite aujourd'hui n'est pourtant pas l'original. Quel département ensuite ? #histoire #armistice #101departements",
+ "commentaire": "Un wagon sorti du musée pour une revanche : Hitler a-t-il eu raison de rejouer la scène, ou est-ce la preuve qu'il n'a rien compris à 1918 ? Et pour l'Oise, tu visites ?",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Wagon_de_l%27armistice",
+  "https://en.wikipedia.org/wiki/Compi%C3%A8gne_Wagon",
+  "https://fr.wikipedia.org/wiki/Armistice_du_22_juin_1940"
+ ],
+ "departement": {
+  "code": "60",
+  "nom": "Oise"
+ },
+ "suivant": {
+  "code": "75",
+  "accroche": "l'homme qui a vendu la tour Eiffel"
+ },
+ "retournement": 7,
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/-llI2mRoMZw",
+   "vues": 1900000,
+   "reprend": "personnage célèbre et phrase-choc courte en tête, miniature à 3 lignes dont la dernière en jaune"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/T7WQWit2H0A",
+   "vues": 1700000,
+   "reprend": "un objet que tout le monde connaît (ici le wagon) avec un paradoxe de pouvoir, format court ; transcriptions indisponibles, jugé sur titres et miniatures"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/FefwaijUFtM",
+   "vues": 970000,
+   "reprend": "archives noir et blanc sobres, titre à date et mot rouge sur le choc"
+  }
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, grave and controlled, telling a revenge staged in the very same place. Slow on the two dates, a cold beat on 'cette fois', then a flat, almost whispered verdict on the fake wagon, and a lighter, inviting tone for the last teaser.",
+  "tempo": 0.97,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Ce wagon a humilié deux pays.",
+   "pause": 0.4
+  },
+  {
+   "text": "Le 11 novembre 1918, à l'aube, l'Allemagne vaincue y signe l'armistice.",
+   "say": "Le onze novembre dix-neuf cent dix-huit, à l'aube, l'Allemagne vaincue y signe l'armistice.",
+   "pause": 0.4
+  },
+  {
+   "text": "En 1940, Hitler gagne. Il exige le même wagon.",
+   "say": "En dix-neuf cent quarante, Hitler gagne. Il exige le même wagon.",
+   "pause": 0.4
+  },
+  {
+   "text": "Il le fait sortir du musée, et replacer au même endroit.",
+   "pause": 0.4
+  },
+  {
+   "text": "Le 22 juin 1940, cette fois, c'est la France qui signe.",
+   "say": "Le vingt-deux juin dix-neuf cent quarante, cette fois, c'est la France qui signe.",
+   "pause": 0.4,
+   "direction": "Cold, one beat slower on 'cette fois'."
+  },
+  {
+   "text": "Puis il l'expose à Berlin, comme un trophée.",
+   "pause": 0.4
+  },
+  {
+   "text": "Aujourd'hui, tu peux visiter ce wagon, dans la forêt de Compiègne.",
+   "pause": 0.8
+  },
+  {
+   "text": "Ce n'est pas le vrai.",
+   "pause": 0.8,
+   "direction": "Almost whispered, flat, final."
+  },
+  {
+   "text": "Le vrai a été détruit en Allemagne, en 1945.",
+   "say": "Le vrai a été détruit en Allemagne, en dix-neuf cent quarante-cinq.",
+   "pause": 0.5
+  },
+  {
+   "text": "Prochain épisode, à Paris : l'homme qui a vendu la tour Eiffel.",
+   "pause": 0.3
+  }
+ ],
+ "keywords": [
+  "wagon",
+  "humilié",
+  "armistice",
+  "Allemagne",
+  "Hitler",
+  "musée",
+  "France",
+  "Berlin",
+  "trophée",
+  "Compiègne",
+  "vrai",
+  "détruit",
+  "Paris",
+  "tour",
+  "Eiffel"
+ ],
+ "hook": [
+  "CE WAGON A",
+  "HUMILIÉ",
+  "DEUX PAYS"
+ ],
+ "header": "OISE · 60",
+ "end_title": "LE WAGON DE COMPIÈGNE",
+ "images": {
+  "wagon": "File:Foch train.jpg",
+  "sign": "File:Signature de l'armistice à Rethondes, le 11 novembre 1918.jpg",
+  "hitler": "File:Bundesarchiv Bild 183-M1112-500, Waffenstillstand von Compiègne, Hitler, Göring.jpg",
+  "wagon40": "File:Fochs Railway Car Second Time Around 1940.jpg",
+  "huntziger": "File:Bundesarchiv B 145 Bild-P50284, Compiègne, Waffenstillstandvertrag, Huntziger.jpg",
+  "berlin": "File:Juin 1940 Wagon de l'armistice frachissant la porte de Brandebourg à Berlin.jpg",
+  "aujourdhui": "File:Wagon de l'Armistice à Compiègne (Oise) 01.jpg",
+  "interieur": "File:Intérieur du Wagon de l'Armistice.jpg",
+  "crawinkel": "File:Waffenstillstandswagon von Compiegne (Crawinkel) 1.JPG"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "wagon",
+   "keys": [
+    [
+     0,
+     0.62,
+     0.58,
+     0.6
+    ],
+    [
+     1,
+     0.55,
+     0.6,
+     0.52
+    ]
+   ]
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "sign",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.6,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.45
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "hitler",
+   "keys": [
+    [
+     0,
+     0.7,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.72,
+     0.48,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "wagon40",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.55,
+     0.95
+    ],
+    [
+     1,
+     0.45,
+     0.58,
+     0.86
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "huntziger",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.45,
+     0.9
+    ],
+    [
+     1,
+     0.45,
+     0.42,
+     0.8
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "berlin",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.6,
+     0.8
+    ],
+    [
+     1,
+     0.55,
+     0.62,
+     0.7
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "aujourdhui",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.55,
+     0.95
+    ],
+    [
+     1,
+     0.55,
+     0.55,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   },
+   "aujourdhui": true
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "interieur",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.62,
+     0.7
+    ],
+    [
+     1,
+     0.5,
+     0.56,
+     0.62
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "crawinkel",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.4,
+     0.5,
+     0.86
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L9",
+   "to": "fin",
+   "image": "wagon",
+   "keys": [
+    [
+     0,
+     0.62,
+     0.58,
+     0.6
+    ],
+    [
+     1,
+     0.55,
+     0.6,
+     0.52
+    ]
+   ]
+  }
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L7",
+    "Dm",
+    4.0
+   ],
+   [
+    "L7",
+    "fin",
+    "Am",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L2",
+    "L7",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L5",
+    "L7"
+   ]
+  ],
+  "drone": [
+   [
+    "L7",
+    "L8+1"
+   ]
+  ],
+  "hits": [
+   [
+    "L7-0.03",
+    0.9
+   ]
+  ]
+ },
+ "grade": "clair",
+ "stamps": [
+  {
+   "text": "FAUX",
+   "at": "L7",
+   "until": "L8",
+   "size": 150,
+   "y": 1060
+  }
+ ],
+ "labels": [
+  {
+   "text": "11 NOVEMBRE 1918",
+   "from": "L1+0.3",
+   "to": "L2-0.2"
+  },
+  {
+   "text": "22 JUIN 1940",
+   "from": "L4+0.3",
+   "to": "L5-0.2"
+  },
+  {
+   "text": "MUSÉE DE L'ARMISTICE",
+   "from": "L6+0.3",
+   "to": "L7-0.2"
+  },
+  {
+   "text": "CRAWINKEL · 1945",
+   "from": "L8+0.3",
+   "to": "L9-0.2"
+  }
+ ],
+ "flash": [
+  "L7"
+ ],
+ "miniature": {
+  "texte": [
+   "HITLER EXIGE",
+   "LE *MÊME*",
+   "WAGON"
+  ],
+  "image": "hitler",
+  "cadre": [
+   0.72,
+   0.38,
+   1.8
+  ]
+ }
+}

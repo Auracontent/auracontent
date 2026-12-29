@@ -1,0 +1,68 @@
+{
+ "wagon": {
+  "title": "File:Foch train.jpg",
+  "author": "Unknown, US Army Signal Corps photo",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Foch_train.jpg"
+ },
+ "sign": {
+  "title": "File:Signature de l'armistice à Rethondes, le 11 novembre 1918.jpg",
+  "author": "Claude Pupier (1877-1938)",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Signature_de_l%27armistice_%C3%A0_Rethondes,_le_11_novembre_1918.jpg"
+ },
+ "hitler": {
+  "title": "File:Bundesarchiv Bild 183-M1112-500, Waffenstillstand von Compiègne, Hitler, Göring.jpg",
+  "author": "Unknown author",
+  "license": "CC BY-SA 3.0 de",
+  "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-M1112-500,_Waffenstillstand_von_Compi%C3%A8gne,_Hitler,_G%C3%B6ring.jpg"
+ },
+ "wagon40": {
+  "title": "File:Fochs Railway Car Second Time Around 1940.jpg",
+  "author": "None given, German armed forces (DieWehrmacht)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Fochs_Railway_Car_Second_Time_Around_1940.jpg"
+ },
+ "huntziger": {
+  "title": "File:Bundesarchiv B 145 Bild-P50284, Compiègne, Waffenstillstandvertrag, Huntziger.jpg",
+  "author": "Carl Weinrother",
+  "license": "CC BY-SA 3.0 de",
+  "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_B_145_Bild-P50284,_Compi%C3%A8gne,_Waffenstillstandvertrag,_Huntziger.jpg"
+ },
+ "berlin": {
+  "title": "File:Juin 1940 Wagon de l'armistice frachissant la porte de Brandebourg à Berlin.jpg",
+  "author": "Unknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Juin_1940_Wagon_de_l%27armistice_frachissant_la_porte_de_Brandebourg_%C3%A0_Berlin.jpg"
+ },
+ "musee": {
+  "title": "File:Compiègne - musée de l'Armistice 07.jpg",
+  "author": "Fab5669",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Compi%C3%A8gne_-_mus%C3%A9e_de_l%27Armistice_07.jpg"
+ },
+ "clairiere": {
+  "title": "File:Compiègne - clairière de l'Armistice 10.jpg",
+  "author": "Fab5669",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Compi%C3%A8gne_-_clairi%C3%A8re_de_l%27Armistice_10.jpg"
+ },
+ "aujourdhui": {
+  "title": "File:Wagon de l'Armistice à Compiègne (Oise) 01.jpg",
+  "author": "Jean de l'Auxois",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wagon_de_l%27Armistice_%C3%A0_Compi%C3%A8gne_(Oise)_01.jpg"
+ },
+ "interieur": {
+  "title": "File:Intérieur du Wagon de l'Armistice.jpg",
+  "author": "Van Der Meulen Christofle",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Int%C3%A9rieur_du_Wagon_de_l%27Armistice.jpg"
+ },
+ "crawinkel": {
+  "title": "File:Waffenstillstandswagon von Compiegne (Crawinkel) 1.JPG",
+  "author": "Giorno2",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Waffenstillstandswagon_von_Compiegne_(Crawinkel)_1.JPG"
+ }
+}
