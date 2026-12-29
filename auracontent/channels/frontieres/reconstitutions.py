@@ -39,6 +39,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import shutil
 import time
 from pathlib import Path
@@ -64,14 +65,17 @@ STYLES = {
     "encre": ("charcoal and ink wash drawing on rough paper, expressive hand-drawn strokes, deep blacks, documentary "
               "illustration, respectful depiction, no text, no letters, no watermark, not a photograph"),
     "realiste": ("modern documentary re-enactment, realistic, natural light, shallow depth of field, muted natural colours, "
-                 "accurate period objects, any person seen only from behind, in silhouette or as hands, no recognizable face, "
-                 "no text, no letters, no logo, no watermark"),
+                 "accurate period objects, no text, no letters, no logo, no watermark"),
 }
 # style réaliste : ce qui en ferait une fausse archive, et ce qu'on ne fabrique jamais
 FAUX_WORDS = ("archive", "archival", "vintage", "newsreel", "old photo", "historical photo", "press photo", "black and white",
               "monochrome", "sepia", "film grain", "grainy", "footage")
 INTERDITS_REALISTE = ("portrait", "face", "close-up of a man", "close-up of a woman", "corpse", "dead body", "bodies", "blood", "execution",
                       "hanging", "lynching", "massacre", "torture", "slave", "slaves", "battle", "riot", "crowd", "child", "children")
+# personne demandée dans le prompt : jamais de visage ; sinon la scène est vide (essai du 29/12 : des gens s'y ajoutaient)
+HUMAIN = re.compile(r"\b(man|woman|men|women|person|people|hands?|silhouettes?|figures?|soldiers?|officers?|worker?s?|driver|clerk|speaker)\b", re.I)
+AVEC, SANS = ("the person seen only from behind, in silhouette or as hands, no recognizable face",
+              "empty scene without anyone, nobody, no people, no hands")
 TIRAGES, FICHES_MAX = 3, 12       # 36 images réalistes = ~7 500 des 10 000 neurons gratuits du jour
 FIELDS = ("sujet", "prompt", "connu", "invente", "sources")
 
@@ -92,6 +96,8 @@ def full_prompt(fiche: dict) -> str:
     p = fiche["prompt"].strip().rstrip(".")
     if fiche.get("personnage"):                  # personne réelle sans portrait : jamais un visage inventé en gros plan
         p += ", the person seen from behind or in silhouette, face in shadow, no close-up portrait"
+    if style_of(fiche) == "realiste":
+        p += ", " + (AVEC if HUMAIN.search(p) else SANS)
     return f"{p}. {STYLES[style_of(fiche)]}"[:2048]
 
 
@@ -100,8 +106,9 @@ def style_of(fiche: dict) -> str:
     return s if s in STYLES else "gravure"          # style inconnu : refusé par lint.py
 
 
-def model_of(fiche: dict) -> tuple[str, str]:
-    return (MODEL_REALISTE, LICENCE_REALISTE) if style_of(fiche) == "realiste" else (MODEL, LICENCE)
+def model_of(fiche: dict, choix: bool = False) -> tuple[str, str]:
+    """Avec choix du tirage, le modèle qui suit la graine : le même « seed » redonne la même image."""
+    return (MODEL_REALISTE, LICENCE_REALISTE) if choix or style_of(fiche) == "realiste" else (MODEL, LICENCE)
 
 
 def seed_for(key: str, fiche: dict) -> int:
@@ -119,7 +126,7 @@ def generate_one(prompt: str, seed: int, timeout: int = 120, model: str = MODEL)
         corps = {"files": {k: (None, str(v)) for k, v in
                            {"prompt": prompt, "width": w, "height": h, "seed": seed}.items()}}
     else:
-        corps = {"json": {"prompt": prompt, "steps": STEPS, "seed": seed}}
+        corps = {"json": {"prompt": prompt, "steps": STEPS}}     # il refuse « seed » (HTTP 400, essai du 29/12/2026)
     for wait in (5, 20, None):
         try:
             r = requests.post(url, headers={"Authorization": f"Bearer {tok}"},
@@ -186,7 +193,7 @@ def generate(episode: Path, plan: dict | None = None, force: bool = False) -> di
     for key, fiche in wanted.items():
         path = out / f"{key}.jpg"
         prompt, seed = full_prompt(fiche), seed_for(key, fiche)
-        model, licence = model_of(fiche)
+        model, licence = model_of(fiche, choix)
         same = reg.get(key, {}).get("prompt") == prompt and reg.get(key, {}).get("seed") == seed
         sig = hashlib.sha1(prompt.encode()).hexdigest()[:8]
         garde = lambda s, k=key, g=sig: cache / f"{k}-{g}-{s}.jpg"      # noqa: E731

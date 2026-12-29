@@ -82,6 +82,7 @@ def test_generation_par_cloudflare(tmp_path, monkeypatch):
     plan = {"reconstitutions": {"feu": FICHE}}
     reg = reconstitutions.generate(tmp_path, plan)
     assert (tmp_path / "img" / "feu.jpg").exists() and Image.open(tmp_path / "img" / "feu.jpg").width == reconstitutions.WIDTH
+    assert set(calls[0][1]["json"]) == {"prompt", "steps"}   # une clé de plus : HTTP 400
     assert "flux-1-schnell" in calls[0][0] and calls[0][1]["json"]["steps"] == reconstitutions.STEPS
     assert reg["feu"]["sujet"] == FICHE["sujet"] and json.loads((tmp_path / "img" / "reconstitutions.json").read_text())
     reconstitutions.generate(tmp_path, plan)                 # déjà faite, même prompt : pas de nouvel appel
