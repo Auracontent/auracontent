@@ -677,9 +677,9 @@ def err_paroles(plan: dict, err) -> None:
                 if not str(e.get(f, "")).strip():
                     err("parole", f"parole {key} : enregistrement hors Commons sans « {f} » : sans licence écrite du "
                                   "titulaire, ses mots passent en carton citation")
-        elif not str(e.get("file", "") or e.get("loc", "") or e.get("nara", "")).strip():
+        elif not str(e.get("file", "") or e.get("loc", "") or e.get("nara", "") or e.get("jfk", "")).strip():
             err("parole", f"parole {key} : ni « file » (Wikimedia Commons), ni « loc » (Library of Congress), ni "
-                          "« nara » (Archives nationales américaines), ni « fichier » (sous licence)")
+                          "« nara » (Archives nationales américaines), ni « jfk » (Bibliothèque Kennedy), ni « fichier » (sous licence)")
         for f in ("qui", "titre"):
             if not str(e.get(f, "")).strip():
                 err("parole", f"parole {key} : champ « {f} » manquant (affiché à l'écran : qui parle)")

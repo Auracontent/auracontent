@@ -32,6 +32,7 @@ Ce qui est refusé (règles d'or de la chaîne) :
 
     "<clé3>": {"loc": "<identifiant Library of Congress>", "qui": …}   son ou film « no known restrictions »
     "<clé4>": {"nara": "<naId>", "qui": …}   Archives nationales américaines, « Unrestricted » (discours, visites, VOA)
+    "<clé5>": {"jfk": "JFKWHA-082-001", "qui": …}   Bibliothèque Kennedy, « Public Domain » (jfk.py)
 Témoignages (23/12/2026) : pas seulement les dirigeants. Un témoin, un historien, un chef traditionnel, un griot
 enregistré sous licence libre a sa place : "qualite": "témoin" (ou "historien", "chef traditionnel", "griot"),
 "langue", et "qui" / "titre" tels qu'affichés (« UN HABITANT D'ACCRA » / « TÉMOIN DE L'INDÉPENDANCE, 1957 »).
@@ -114,6 +115,7 @@ def carnet_save(entries: list[dict], root: Path | None = None) -> None:
 
 def _source_of(e: dict) -> str:
     return (e.get("file") or (f"loc:{e['loc']}" if e.get("loc") else "") or (f"nara:{e['nara']}" if e.get("nara") else "")
+            or (f"jfk:{e['jfk']}" if e.get("jfk") else "")
             or e.get("fichier", ""))
 
 
@@ -131,6 +133,23 @@ def nara_media(ident: str) -> dict:
             raise NotUsable(f"NARA {ident} : voix recréée par IA (« {hit.group(0)} »)")
         return m
     raise NotUsable(str(last) if last else f"NARA {ident} : ni son ni film")
+
+
+def jfk_media(ident: str) -> dict:
+    """Son (sinon film) de la Bibliothèque Kennedy, seulement « Public Domain » (jfk.py)."""
+    from . import jfk
+    try:
+        m = jfk.info(ident)
+    except ValueError as e:
+        raise NotUsable(str(e)) from e
+    if not m["license"].startswith("Public domain"):
+        raise NotUsable(f"Bibliothèque Kennedy {ident} : droits non libres ou inconnus ({m['license']})")
+    if not m["audio"]:
+        raise NotUsable(f"Bibliothèque Kennedy {ident} : ni son ni film téléchargeable")
+    hit = VOICE_AI.search(m["text"])
+    if hit:
+        raise NotUsable(f"Bibliothèque Kennedy {ident} : voix recréée par IA (« {hit.group(0)} »)")
+    return {**m, "url": m["audio"]}
 
 
 def carnet_note(source: str, root: Path | None = None, **fields) -> dict:
@@ -233,9 +252,9 @@ def fetch(episode: Path, plan: dict, credits: dict) -> list[str]:
               for k, e in entries.items() if not licensed(e) and e.get("file")}
     loc = {}
     for k, e in entries.items():
-        if not licensed(e) and not e.get("file") and (e.get("loc") or e.get("nara")):
+        if not licensed(e) and not e.get("file") and (e.get("loc") or e.get("nara") or e.get("jfk")):
             try:
-                loc[k] = loc_media(e["loc"]) if e.get("loc") else nara_media(e["nara"])
+                loc[k] = loc_media(e["loc"]) if e.get("loc") else nara_media(e["nara"]) if e.get("nara") else jfk_media(e["jfk"])
             except (requests.RequestException, NotUsable) as ex:
                 problems.append(f"parole {k} : {ex}")
     meta = {}
@@ -257,7 +276,7 @@ def fetch(episode: Path, plan: dict, credits: dict) -> list[str]:
         elif key in loc:
             m = loc[key]; why = []; src = m["url"]
             cred = {"title": _source_of(e), **{k: m.get(k) for k in ("author", "license", "page")}}
-        elif e.get("loc") or e.get("nara"):
+        elif e.get("loc") or e.get("nara") or e.get("jfk"):
             continue                                   # refusé plus haut (droits, fichier)
         else:
             problems.append(f"parole {key} : ni « file » (Commons) ni « fichier » (sous licence)")
@@ -481,6 +500,8 @@ def media_url(source: str) -> str:
         return loc_media(source[4:])["url"]
     if source.startswith("nara:"):
         return nara_media(source[5:])["url"]
+    if source.startswith("jfk:"):
+        return jfk_media(source[4:])["url"]
     return source
 
 

@@ -360,6 +360,11 @@ des autres chaînes), sinon `GEMINI_API_KEY`.
   CC BY-SA (`FLICKR_API_KEY`).
 - **Archives nationales américaines** (`nara:`) : photos, films de l'USIA et de la Maison-Blanche (visites de
   Nkrumah, Sélassié, Sékou Touré, Lumumba…), sons ; seulement « Unrestricted » (`NARA_API_KEY`).
+- **Bibliothèque Kennedy** (`jfk:`, 29/12/2026) : films et sons des visites de dirigeants africains (1961-1963), seulement les
+  notices « Copyright Status : Public Domain ». `"films": {"visite": "jfk:USG-01-L"}`, `"paroles": {"k": {"jfk": "JFKWHA-082-001", …}}`.
+  Écoute d'abord : `paroles ecouter "jfk:…"` (la notice ne dit pas toujours qui parle). Pas de recherche automatique : cherche
+  l'identifiant (« Digital Identifier ») sur jfklibrary.org. Olympio, mars 1962 : `USG-01-L` (film de la visite, sonore, en
+  couleur) et `JFKWHA-082-001` (Kennedy l'accueille).
 - **Voice of America** : ses propres vidéos et sons sont dans le domaine public ; on les prend sur Commons
   (licence « PD-USGov-VOA »), jamais ce qu'elle diffuse sous licence d'agence (AP, AFP, Reuters).
 Une clé absente fait seulement sauter la source. Pour les époques sans photo, ces sources servent surtout pour les

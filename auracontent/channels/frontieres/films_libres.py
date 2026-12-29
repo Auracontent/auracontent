@@ -8,6 +8,7 @@ plan.json, "films" :
   "geneve36": "loc:<identifiant>"                      Library of Congress : « no known restrictions »
   "congo60":  "europeana:/2051906/data_euscreenXL_…"   Europeana : rights = domaine public, CC0, CC BY, CC BY-SA
                                                         (clé gratuite : EUROPEANA_API_KEY)
+  "visite62": "jfk:USG-01-L"                           Bibliothèque Kennedy, « Public Domain » seulement (jfk.py)
 Chaque fonction rend les mêmes métadonnées que films.info (url, page, mediatype, height, duration, license,
 author, text, derivatives) : films.check et films.sources_for s'appliquent sans changement.
 """
@@ -21,7 +22,7 @@ import requests
 
 from .commons import UA
 
-PREFIXES = ("ia:", "loc:", "europeana:", "nara:")
+PREFIXES = ("ia:", "loc:", "europeana:", "nara:", "jfk:")
 # Internet Archive : seules ces collections sont sûres (domaine public vérifié par l'archive ou par la loi
 # américaine) ; ailleurs, seulement une licence Creative Commons libre écrite dans la notice.
 IA_FREE_COLLECTIONS = {"prelinger", "universal_newsreels", "fedflix", "nasa", "usgovernmentdocuments",
@@ -136,6 +137,9 @@ def info(ref: str) -> dict:
             return sources_plus.nara_info(ident, "video")
         except sources_plus.NotFree:
             return {}
+    if kind == "jfk":                          # Bibliothèque Kennedy (jfk.py)
+        from . import jfk
+        return jfk.info(ident)
     return {"ia": ia_info, "loc": loc_info, "europeana": europeana_info}[kind](ident)
 
 
