@@ -397,7 +397,7 @@ class Renderer:
         fx = s.get("fx", {})
         if self.doc:                            # pas d'effet de relief : l'archive reste une photographie
             ok = self.plan.get("varie") and s.get("type") == "reconstitution" and s.get("cadre") != "entier"
-            return min(1.0, float(fx.get("depth", 0.6))) if ok else 0.0      # l'image générée, elle, prend vie
+            return min(0.5, float(fx.get("depth", 0.25))) if ok else 0.0      # l'image générée, elle, prend vie
         if s.get("type") == "journal":
             return 0.0                          # une page imprimée reste plate (le relief déformerait le texte)
         if "depth" in fx:
@@ -909,6 +909,8 @@ class Renderer:
         if kind not in ATMOS:
             return fr
         k = float(fx.get("atmo_force", 1.0))
+        if kind == "poussiere" and self.realiste(s.get("image")):
+            k *= 0.3                                               # à pleine force, on dirait de la neige (essai du 29/12)
         flick = 0.5 + 0.5 * math.sin(t * 9.1) * math.sin(t * 3.7 + 1.3)          # vacillement d'un feu
         if kind == "lueur":
             warm = self._warm_mask() * (0.10 + 0.08 * flick) * k

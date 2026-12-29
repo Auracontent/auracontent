@@ -649,7 +649,7 @@ moteur l'applique seul (`documentaire.py`), `lint` refuse ce qui en sort. Les Sh
     celles d'aujourd'hui : dis-le, ou mets `"frontieres": false` pour une époque ancienne. Un royaume ou une frontière disparue
     se trace avec `points`, d'après un atlas ou un historien cité.
   - **Reconstitutions, trois styles** (`"style"` dans la fiche, section 7), quand l'archive manque ; 12 fiches et 25 % du temps
-    au plus ; elles prennent du relief (`fx.depth`, 0,6 par défaut) et une ambiance si besoin (`fx.atmo`), jamais les archives :
+    au plus ; elles prennent du relief (`fx.depth`, 0,25 par défaut, 0,5 au plus : au-delà les objets se tordent) et une ambiance si besoin (`fx.atmo`), jamais les archives :
     - `"realiste"` (demande du créateur) : comme une scène filmée. Un objet, un lieu, des mains, une silhouette (une lettre qu'on
       signe, un bureau vide la nuit, une valise, un poste de radio, une piste d'aérodrome). **En couleurs sourdes, avec
       « RECONSTITUTION · IMAGE IA » à l'écran** (posé par le moteur) : l'archive est en noir et blanc, le public ne doit jamais

@@ -164,7 +164,7 @@ def test_realiste_en_couleur_et_etiquete(tmp_path):
     r = frames.Renderer(ep, timeline.load(ep))
     ecart = lambda f: np.ptp(f[400:600, 800:1100].astype(int).mean((0, 1)))    # noqa: E731
     assert ecart(r.frame(60)) < 2 and ecart(r.frame(240)) > 40               # archive grise, reconstitution en couleur
-    assert r._recon_badge(True).shape[1] > r._recon_badge(False).shape[1] and r.depth_strength(r.shots[1]) == 0.6
+    assert r._recon_badge(True).shape[1] > r._recon_badge(False).shape[1] and r.depth_strength(r.shots[1]) == 0.25
     assert r.depth_strength(r.shots[0]) == 0
 
 
