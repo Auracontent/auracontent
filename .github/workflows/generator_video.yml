@@ -405,7 +405,7 @@ jobs:
           E="${E%/}"
           uv run python -m auracontent.channels.frontieres.cli "$E" retirer
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A "$E" episodes/frontieres/shorts
+          git add -A episodes/frontieres   # l'épisode et ses Shorts ; « shorts » peut ne pas exister (Olympio, 29/12/2026)
           git diff --cached --quiet || (git commit -q -m "chore(frontieres): $(basename "$E") retiré, voix à refaire" && git pull -q --rebase --autostash && git push -q)
 
       # Images à refaire sur un épisode déjà déposé (23/12/2026) : dépôt retiré avant qu'il parte sur YouTube, voix gardée ;
@@ -423,7 +423,7 @@ jobs:
             echo "du même lieu, du même objet ou de la même époque ; relance fetch puis stills jusqu'à une planche propre,"
             echo "supprime ce fichier, commite." ; } > "$E/PROBLEME.md"
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A "$E" episodes/frontieres/shorts
+          git add -A episodes/frontieres   # l'épisode et ses Shorts ; « shorts » peut ne pas exister (Olympio, 29/12/2026)
           git diff --cached --quiet || (git commit -q -m "chore(frontieres): $(basename "$E") retiré, images à refaire" && git pull -q --rebase --autostash && git push -q)
 
       # Montage à refaire, sans rien réécrire (27/12/2026 : musique remise dans les longs) : dépôt retiré, voix et plan gardés ;
@@ -436,7 +436,7 @@ jobs:
           E="${E%/}"
           uv run python -m auracontent.channels.frontieres.cli "$E" retirer --garder-voix
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A "$E" episodes/frontieres/shorts
+          git add -A episodes/frontieres   # l'épisode et ses Shorts ; « shorts » peut ne pas exister (Olympio, 29/12/2026)
           git diff --cached --quiet || (git commit -q -m "chore(frontieres): $(basename "$E") retiré, montage à refaire" && git pull -q --rebase --autostash && git push -q)
 
       # Blocs de voix déjà lus (format long) : gardés d'un lancement à l'autre, pour ne pas relire après un quota épuisé

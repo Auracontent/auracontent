@@ -14,7 +14,7 @@
   "L'AMBASSADE AMÉRICAINE"
  ],
  "miniature_date": "1963 • LOMÉ",
- "miniature_image": "jfk",
+ "miniature_image": "o1",
  "images": {
   "o1": "File:Sylvanus Olympio on March 20, 1962 (cropped).jpg",
   "gift": "File:Olympio presents gift to Kennedy.jpg",
@@ -68,9 +68,9 @@
    "pause": 0.4
   },
   {
-   "text": "Président depuis l'indépendance du 27 avril 1960, il reste dans la zone franc CFA.",
+   "text": "Premier ministre à l'indépendance, en 1960, puis président en 1961, il reste dans la zone franc CFA.",
    "pause": 0.4,
-   "say": "Président depuis l'indépendance du vingt-sept avril mille neuf cent soixante, il reste dans la zone franc C F A."
+   "say": "Premier ministre à l'indépendance, en mille neuf cent soixante, puis président en mille neuf cent soixante et un, il reste dans la zone franc C F A."
   },
   {
    "text": "Mais il prépare une banque centrale togolaise et envisage de quitter la zone franc.",

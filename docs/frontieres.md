@@ -613,6 +613,8 @@ Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits i
     `"miniature_fond": "<clé>"` : une 2e archive de l'épisode (lieu, foule) fondue dans la brume, à droite ;
   - `"miniature_image": "<clé>"` : un portrait net **du héros lui-même**, tête entière, 500 px au moins. Pas de portrait
     connu : un objet ou une scène avec `"miniature_visage": false` et `"miniature_keys"`, jamais le portrait d'un autre ;
+    **jamais une photo où il y a plusieurs personnes** (Olympio, 29/12/2026 : l'outil a pris le visage de Kennedy), sauf si
+    `"miniature_visage"` désigne la tête du héros, vérifiée à l'œil ;
   - la date est celle de l'accroche (Nkrumah est élu en prison en 1951, pas en 1957) ; `"miniature_visage": [cx, cy, h]`
     en fractions de l'archive si la tête est mal placée. Le visage vient toujours de l'archive, jamais d'une IA. Il faut l'accès YouTube
   de la chaîne une fois (secrets `YT_CLIENT_ID_FRONTIERES`, `YT_CLIENT_SECRET_FRONTIERES`, `YT_REFRESH_TOKEN_FRONTIERES`,
