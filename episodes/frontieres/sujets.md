@@ -28,6 +28,7 @@ Le réalisateur reste libre de valider, reporter ou écarter un sujet en fonctio
 - [x] Blood River (1838) : les Voortrekkers face au royaume zoulou de Dingane → 2026-12-13-blood-river
 - [x] Trois refus au Sahel : Bakary 1958, Keïta 1962, Sankara 1987 (Short) → 2026-12-26-bakary-keita-sankara-trois-non
 - [x] Kenneth Kaunda : la défaite électorale de 1991 et le pouvoir rendu, vraie voix VOA de 2017 (Short, série 10) → 2026-12-27-kaunda-defaite-1991
+- [x] Sylvanus Olympio : abattu devant l'ambassade américaine, Lomé 1963 (Short, sujet imposé, série 10) → 2026-12-29-olympio-lome-1963
 
 Ajoute, retire ou réordonne les lignes quand tu veux (sur GitHub : crayon ✏️ en haut à droite de ce fichier).
 

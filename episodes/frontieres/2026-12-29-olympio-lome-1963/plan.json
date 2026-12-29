@@ -1,0 +1,524 @@
+{
+ "slug": "olympio-lome-1963",
+ "format": "short",
+ "frontieres_format": "short",
+ "structure": "enquête",
+ "collection": "Batailles et résistances",
+ "serie": {
+  "nom": "Les indépendances et les grandes figures contemporaines"
+ },
+ "anniversaire": "01-13",
+ "title": "Le président du Togo est abattu devant l'ambassade américaine",
+ "miniature": [
+  "ABATTU DEVANT",
+  "L'AMBASSADE AMÉRICAINE"
+ ],
+ "miniature_date": "1963 • LOMÉ",
+ "miniature_image": "jfk",
+ "images": {
+  "o1": "File:Sylvanus Olympio on March 20, 1962 (cropped).jpg",
+  "gift": "File:Olympio presents gift to Kennedy.jpg",
+  "jfk": "File:JFKWHP-KN-C20580.jpg",
+  "mun": "File:Bundesarchiv B 145 Bild-F010355-0005, München, Präsident von Togo.jpg",
+  "essen": "File:Bundesarchiv B 145 Bild-F010287-0003, Villa Hügel Essen, Präsident von Togo.jpg",
+  "soldat": "File:Bundesarchiv B 145 Bild-F010364-0005, Würzburg, Präsident von Togo.jpg",
+  "monu": "File:ASC Leiden - NSAG - van Es 16a - 018 - Le monument de l'indépendance. Une sculpture blanche du torse d'une femme - Lomé, Togo - février 1962 (cropped).tif",
+  "eya": "File:Gnassingbé Eyadema, 1972.jpg",
+  "mourn": "File:African-women-mourn-president-Olympio-1963-142353797830.jpg"
+ },
+ "accroches": [
+  "ABATTU DEVANT L'AMBASSADE AMÉRICAINE",
+  "Un président tué à un mètre d'une grille",
+  "Reçu par Kennedy, abattu dix mois plus tard",
+  "Sa monnaie devait naître : il est tué",
+  "250 soldats, un refus, un président mort",
+  "Qui a tiré sur Olympio ?",
+  "Eyadéma dit avoir tiré, puis se rétracte",
+  "Un témoin accuse un soldat français",
+  "Premier coup d'État d'Afrique noire francophone",
+  "Quatre ans après, jour pour jour, il règne"
+ ],
+ "hook_date": "1963 · LOMÉ",
+ "hook": [
+  "ABATTU DEVANT",
+  "L'AMBASSADE AMÉRICAINE"
+ ],
+ "header": "OLYMPIO · LOMÉ",
+ "end_title": "SYLVANUS OLYMPIO, 1963",
+ "grade": "sombre",
+ "sous_titres": "bandeaux",
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, sober and quiet, a historian telling a story to a friend. Dry and a little incredulous on the first line, steady and factual through the story, slower and flat on the death at the gate, careful and neutral on the disputed versions, quiet and final on the last line.",
+  "pause": 0.4
+ },
+ "lines": [
+  {
+   "text": "Le premier président du Togo est abattu devant l'ambassade américaine.",
+   "pause": 0.6,
+   "direction": "Dry, low, almost incredulous."
+  },
+  {
+   "text": "Qui a tué Sylvanus Olympio, et pourquoi ?",
+   "pause": 0.5,
+   "say": "Qui a tué Silvanusse Olympio, et pourquoi ?"
+  },
+  {
+   "text": "En mars 1962, John Kennedy le reçoit à la Maison-Blanche.",
+   "pause": 0.4
+  },
+  {
+   "text": "Président depuis l'indépendance du 27 avril 1960, il reste dans la zone franc CFA.",
+   "pause": 0.4,
+   "say": "Président depuis l'indépendance du vingt-sept avril mille neuf cent soixante, il reste dans la zone franc C F A."
+  },
+  {
+   "text": "Mais il prépare une banque centrale togolaise et envisage de quitter la zone franc.",
+   "pause": 0.4
+  },
+  {
+   "text": "Il refuse aussi d'enrôler les anciens soldats de l'armée française : l'armée togolaise compte 250 hommes.",
+   "pause": 0.6
+  },
+  {
+   "text": "Dans la nuit du 12 au 13 janvier 1963, des militaires attaquent sa maison, à Lomé.",
+   "pause": 0.4,
+   "say": "Dans la nuit du douze au treize janvier mille neuf cent soixante-trois, des militaires attaquent sa maison, à Lomé."
+  },
+  {
+   "text": "Il s'enfuit vers l'ambassade. Son corps est retrouvé à l'aube, à un mètre de la grille.",
+   "pause": 0.8,
+   "direction": "Slower, flat, then a silence."
+  },
+  {
+   "text": "Étienne Eyadéma dit avoir tiré. En 1992, sur RFI, il se rétracte.",
+   "pause": 0.6,
+   "say": "Étienne Eyadéma dit avoir tiré. En mille neuf cent quatre-vingt-douze, sur R F I, il se rétracte."
+  },
+  {
+   "text": "Un témoin affirme qu'un soldat français aurait tiré. Cette version reste discutée.",
+   "pause": 0.5
+  },
+  {
+   "text": "Quatre ans plus tard, jour pour jour, Eyadéma prend le pouvoir pour trente-huit ans.",
+   "pause": 0.5
+  },
+  {
+   "text": "Les commanditaires n'ont jamais été identifiés, et l'opposition réclame toujours les archives françaises.",
+   "pause": 0.6
+  },
+  {
+   "text": "Son successeur n'a ouvert aucune enquête sur la mort d'Olympio, devant l'ambassade américaine.",
+   "pause": 0.4,
+   "direction": "Quiet, final."
+  }
+ ],
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "jfk",
+   "keys": [
+    [
+     0,
+     0.38,
+     0.36,
+     0.55
+    ],
+    [
+     1,
+     0.38,
+     0.34,
+     0.48
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "gift",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "o1",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "mun",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "essen",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "soldat",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "monu",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "type": "mots",
+   "background": "o1",
+   "mots": [
+    {
+     "text": "13 JANVIER 1963",
+     "at": "L7+0.3"
+    }
+   ]
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "eya",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.95
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "type": "mots",
+   "background": "essen",
+   "mots": [
+    {
+     "text": "VERSION DISCUTÉE",
+     "at": "L9+0.8"
+    }
+   ]
+  },
+  {
+   "from": "L10",
+   "to": "L11",
+   "type": "mots",
+   "background": "monu",
+   "mots": [
+    {
+     "text": "13 JANVIER 1967",
+     "at": "L10+0.3"
+    }
+   ]
+  },
+  {
+   "from": "L11",
+   "to": "L12",
+   "image": "mourn",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L12",
+   "to": "fin",
+   "image": "jfk",
+   "keys": [
+    [
+     0,
+     0.38,
+     0.34,
+     0.48
+    ],
+    [
+     1,
+     0.38,
+     0.36,
+     0.55
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  }
+ ],
+ "music": {
+  "region": "golfe",
+  "sections": [
+   [
+    0,
+    "L2",
+    "mineur",
+    4.4,
+    1
+   ],
+   [
+    "L2",
+    "L7",
+    "mineur",
+    4.0,
+    2
+   ],
+   [
+    "L7",
+    "L8",
+    "mineur",
+    3.6,
+    3
+   ],
+   [
+    "L8",
+    "L12",
+    "mineur",
+    4.0,
+    2
+   ],
+   [
+    "L12",
+    "fin",
+    "sauta",
+    4.2,
+    1
+   ]
+  ],
+  "drone": [
+   [
+    "L7",
+    "L8"
+   ]
+  ],
+  "hits": [
+   [
+    "L7-0.03",
+    0.9
+   ]
+  ]
+ },
+ "flash": [
+  "L7"
+ ],
+ "labels": [
+  {
+   "text": "OLYMPIO ET KENNEDY · 20 MARS 1962",
+   "from": "L1+0.2",
+   "to": "L2-0.1"
+  },
+  {
+   "text": "MAISON-BLANCHE · MARS 1962",
+   "from": "L2+0.2",
+   "to": "L3-0.1"
+  },
+  {
+   "text": "OLYMPIO · MAI 1961",
+   "from": "L3+0.2",
+   "to": "L4-0.1"
+  },
+  {
+   "text": "OLYMPIO EN ALLEMAGNE · 1961",
+   "from": "L4+0.2",
+   "to": "L6-0.1"
+  },
+  {
+   "text": "LE MONUMENT DE L'INDÉPENDANCE · LOMÉ 1962",
+   "from": "L6+0.2",
+   "to": "L7-0.1"
+  },
+  {
+   "text": "ÉTIENNE EYADÉMA · 1972",
+   "from": "L8+0.2",
+   "to": "L9-0.1"
+  },
+  {
+   "text": "DEUIL APRÈS LA MORT D'OLYMPIO · 1963",
+   "from": "L11+0.2",
+   "to": "L12-0.1"
+  }
+ ],
+ "stamps": [],
+ "keywords": [
+  "Olympio",
+  "Lomé",
+  "1963",
+  "Eyadéma",
+  "Kennedy",
+  "franc CFA",
+  "Togo",
+  "250"
+ ],
+ "caption": "Lomé, 13 janvier 1963 : Sylvanus Olympio, premier président du Togo, est abattu devant l'ambassade américaine, et le tireur comme le rôle de la France restent discutés. Série : Les indépendances et les grandes figures contemporaines. Fallait-il rouvrir les archives pour savoir qui a vraiment décidé ? #histoire #togo",
+ "commentaire": "Olympio : Eyadéma, un soldat français ou un autre tireur ? Dis quelle version te paraît la plus crédible, et pourquoi.",
+ "choix_short": {
+  "candidates": [
+   "Sujet de l'épisode long de la semaine (série 1, Mali) : pas de scène neuve, Kouroukan Fouga déjà fait en Short",
+   "Une personnalité à vraie voix libre : conseil « libre », aucune voix libre d'Olympio trouvée",
+   "Sylvanus Olympio, abattu devant l'ambassade américaine (13/01/1963) : sujet imposé"
+  ],
+  "pris": "Olympio, Lomé 1963",
+  "pourquoi": "Affaire imposée au lancement : un président connu, un choc concret dès la phrase 0, un conflit (armée, monnaie, France) et un doute dit : tireur et rôle de la France discutés."
+ },
+ "note_voix_archives": "Aucune voix libre d'Olympio ni d'Eyadéma trouvée sur Commons à la date du 29/12/2026 (recherche saturée, catégories listées) : pas de parole, récit au narrateur seul.",
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/CZy2oXYvXiI",
+   "vues": 1400000,
+   "reprend": "un seul personnage, un choc en une phrase, titre-paradoxe concret, ~70 s ; ici le président abattu devant l'ambassade. Transcription indisponible : jugé sur titre et miniature."
+  },
+  {
+   "url": "https://www.youtube.com/shorts/MhYICa50fEo",
+   "vues": 4300000,
+   "reprend": "un visage unique qui remplit le cadre et bouge dès la 1re image (Olympio en ouverture et en fermeture, la fin reboucle). Transcription indisponible."
+  },
+  {
+   "url": "https://www.youtube.com/shorts/KryMz9n19Eg",
+   "vues": 674000,
+   "reprend": "les chefs d'État africains : un nom d'État qui intrigue, ici le tout premier coup d'État de l'Afrique francophone."
+  }
+ ],
+ "rarete": {
+  "recherche": "Sylvanus Olympio assassinat 1963 ambassade",
+  "verdict": "non vérifié (Short)",
+  "videos": [],
+  "angle": "La scène de la grille, puis les versions du tireur dites comme discutées, sans trancher."
+ },
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Sylvanus_Olympio (indépendance 27 avril 1960 ; banque centrale, envisage de quitter la zone franc ; nuit du 12 au 13 janvier 1963 ; tué devant l'ambassade américaine ; Eyadéma revendique puis se rétracte sur RFI en 1992 ; un témoin affirme qu'un soldat français aurait tué Olympio ; Grunitzky n'engage pas d'enquête)",
+  "https://en.wikipedia.org/wiki/1963_Togolese_coup_d'état (armée de 250 hommes, refus d'enrôler les anciens soldats ; corps retrouvé à l'aube à environ un mètre de la grille ; tireur « not clearly established »)",
+  "https://blogs.lse.ac.uk/africaatlse/2013/08/19/remembering-sub-saharan-africas-first-military-coup-detat-fifty-years-on (abattu devant l'ambassade ; Eyadéma renverse Grunitzky le 13 janvier 1967, au pouvoir jusqu'en 2005)",
+  "https://fr.allafrica.com/stories/202601140336.html (l'ANC demande l'ouverture des archives françaises, janvier 2026)",
+  "https://commons.wikimedia.org/wiki/File:Sylvanus_Olympio_on_March_20,_1962_(cropped).jpg (reçu par Kennedy le 20 mars 1962)"
+ ]
+}
