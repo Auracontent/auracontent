@@ -17,6 +17,10 @@ def _short_after():
     frames.configure("short")
 
 
+FICHE = {"sujet": "Une lettre signée", "prompt": "a hand signing a letter with a fountain pen on a wooden desk, 1960", "seed": 2,
+         "connu": "la lettre existe", "invente": "le bureau, la main", "sources": ["archives"], "style": "realiste"}
+
+
 def _shots():
     im = lambda n: {"type": "image", "image": f"{n}{next(c)}", "nature": n, "keys": [[0, .5, .5, .9], [1, .5, .5, .7]]}   # noqa: E731
     c = iter(range(99))
@@ -30,14 +34,15 @@ def _shots():
 def _plan(**kw):
     return {"format": "long", "title": "t", "lines": [{"text": "Il dit : « Non. »"}], "note_voix_archives": "rien",
             "recit": {"voix": [{"ligne": 0, "qui": "Baudouin", "camp": "Belgique", "source": "1960", "adversaire": True}]},
-            "plaques": [{"text": "Léopoldville", "sub": "30 juin 1960"}] * 4, **kw}
+            "plaques": [{"text": "Léopoldville", "sub": "30 juin 1960"}] * 4,
+            "reconstitutions": {"r": FICHE}, **kw}
 
 
 def _regles(shots=None, date=DATE, **kw):
     return {e.split("]")[0][1:] for e in lint.check(_plan(**kw), shots or _shots(), None, date)[0]}
 
 
-NOUVELLES = {"nature", "preuve", "variete", "plaque", "mots", "ecrits", "adversaire", "carte", "sobriete"}
+NOUVELLES = {"nature", "preuve", "variete", "plaque", "mots", "ecrits", "adversaire", "carte", "sobriete", "reconstitution"}
 
 
 def test_plan_varie_accepte_et_anciens_inchanges():
@@ -110,3 +115,54 @@ def test_rendu_des_nouveaux_plans(tmp_path):
     assert rouge(f(2)[850:, :400]) > 200 and rouge(f(3.8)[850:, :400]) == 0             # filet rouge de la plaque
     assert f(7)[400:700, 700:1200].max() > 225 and f(7)[100:300].mean() < 90   # chiffre net sur archive assombrie
     assert rouge(f(12)) > 5000                                              # la carte garde son rouge
+
+
+@pytest.mark.parametrize("change", [
+    {"prompt": "vintage photo of a desk"}, {"prompt": "portrait of a minister"}, {"prompt": "a crowd in the street"},
+    {"personnage": "Lumumba"}, {"style": "photo"}, {"seed": None}])
+def test_realiste_jamais_une_fausse_archive(change):
+    f = {k: v for k, v in {**FICHE, **change}.items() if v is not None}
+    assert "reconstitution" in _regles(reconstitutions={"r": f})
+
+
+def test_realiste_reserve_aux_nouveaux_longs_et_hors_miniature():
+    assert "reconstitution" in _regles(date="2026-12-28") and "reconstitution" in _regles(format="short")
+    assert "reconstitution" in _regles(miniature_image="r")
+    s = _shots(); s[8]["fx"] = {"atmo": "poussiere"}
+    assert "sobriete" not in _regles(s)
+    s[1]["fx"] = {"atmo": "poussiere"}
+    assert "sobriete" in _regles(s)                                         # jamais sur une archive
+
+
+def test_trois_tirages_puis_celui_choisi(tmp_path, monkeypatch):
+    from auracontent.channels.frontieres import reconstitutions as R
+    from tests.frontieres.test_reconstitutions import _Resp
+    calls = []
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "acc"); monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "tok")
+    monkeypatch.setattr(R.requests, "post", lambda url, **kw: calls.append((url, kw)) or _Resp())
+    ep = tmp_path / f"{DATE}-essai"; ep.mkdir()
+    f = {k: v for k, v in FICHE.items() if k != "seed"}
+    plan = {"format": "long", "reconstitutions": {"r": f}}
+    reg = R.generate(ep, plan)
+    assert len(calls) == R.TIRAGES and "flux-2-klein-4b" in calls[0][0] and calls[0][1]["files"]["width"] == (None, "1920")
+    assert (ep / "build" / "reconstitutions.jpg").exists() and "re-enactment" in reg["r"]["prompt"]
+    reg = R.generate(ep, {**plan, "reconstitutions": {"r": {**f, "seed": reg["r"]["seed"] + 1}}})
+    assert len(calls) == R.TIRAGES and (ep / "img" / "r.jpg").exists()       # le tirage choisi est déjà là
+
+
+def test_realiste_en_couleur_et_etiquete(tmp_path):
+    ep = tmp_path / f"{DATE}-essai"
+    (ep / "img").mkdir(parents=True); (ep / "voice").mkdir()
+    a = np.zeros((900, 1600, 3), np.uint8); a[:] = (40, 90, 170)
+    for k in ("r", "p"):
+        cv2.imwrite(str(ep / "img" / f"{k}.jpg"), a)
+    keys = [[0, .5, .5, 1.]]
+    (ep / "plan.json").write_text(json.dumps({"format": "long", "lines": [{"text": "Une phrase."}], "reconstitutions": {"r": FICHE}, "shots": [
+        {"type": "image", "image": "p", "keys": keys, "from": 0, "to": 5},
+        {"type": "reconstitution", "image": "r", "keys": keys, "from": 5, "to": "fin"}]}))
+    (ep / "voice" / "timing.json").write_text(json.dumps({"lines": [{"t0": 0, "t1": 10, "text": "Une phrase."}], "duration": 10}))
+    r = frames.Renderer(ep, timeline.load(ep))
+    ecart = lambda f: np.ptp(f[400:600, 800:1100].astype(int).mean((0, 1)))    # noqa: E731
+    assert ecart(r.frame(60)) < 2 and ecart(r.frame(240)) > 40               # archive grise, reconstitution en couleur
+    assert r._recon_badge(True).shape[1] > r._recon_badge(False).shape[1] and r.depth_strength(r.shots[1]) == 0.6
+    assert r.depth_strength(r.shots[0]) == 0

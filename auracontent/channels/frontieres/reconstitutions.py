@@ -17,6 +17,13 @@ plan.json :
   plan : {"type": "reconstitution", "image": "<clé>", "keys": [...], "fx": {...}} ; le rendu ajoute l'étiquette
   « RECONSTITUTION » tant que l'image est à l'écran.
 
+Style réaliste (30/12/2026, demande du créateur ; épisodes longs « images variées » seulement) : `"style": "realiste"` dans la
+fiche. Scène filmée d'aujourd'hui, en couleurs sourdes, jamais une fausse archive : l'archive est en noir et blanc, la
+reconstitution en couleur avec « RECONSTITUTION · IMAGE IA » à l'écran. Objets, lieux, mains, silhouettes ; ni visage, ni personne
+réelle, ni violence. `"style": "encre"` : dessin au fusain (XXe siècle, personnages de dos). Sans clé : gravure.
+Dans ces épisodes, une fiche sans `seed` donne 3 tirages et la planche `build/reconstitutions.jpg` : le réalisateur écrit
+dans la fiche le `seed` du plus juste.
+
 Sortie : img/<clé>.jpg et img/reconstitutions.json (modèle, prompt envoyé, graine, date ; repris dans la description).
 Le style est imposé (gravure ou peinture d'histoire, jamais une photo) : le modèle rapide rate les visages et les
 détails, et une reconstitution ne doit jamais pouvoir passer pour une photographie d'archive.
@@ -32,6 +39,7 @@ import hashlib
 import io
 import json
 import os
+import shutil
 import time
 from pathlib import Path
 
@@ -47,6 +55,24 @@ STYLE = ("19th-century engraving style historical illustration, fine cross-hatch
 # mots qui pousseraient vers une fausse photo d'archive : refusés dans le prompt (lint)
 PHOTO_WORDS = ("photo", "photograph", "photorealistic", "realistic", "hyperrealistic", "8k", "dslr", "camera",
                "cinematic still", "film still")
+# style réaliste : modèle plus fidèle, en vrai 16:9, libre pour un usage commercial (Apache-2.0) ; ~210 neurons par image
+MODEL_REALISTE = "@cf/black-forest-labs/flux-2-klein-4b"
+LICENCE_REALISTE = "FLUX.2 [klein] 4B, Black Forest Labs, Apache-2.0"
+TAILLE_REALISTE = (1920, 1088)
+STYLES = {
+    "gravure": STYLE,
+    "encre": ("charcoal and ink wash drawing on rough paper, expressive hand-drawn strokes, deep blacks, documentary "
+              "illustration, respectful depiction, no text, no letters, no watermark, not a photograph"),
+    "realiste": ("modern documentary re-enactment, realistic, natural light, shallow depth of field, muted natural colours, "
+                 "accurate period objects, any person seen only from behind, in silhouette or as hands, no recognizable face, "
+                 "no text, no letters, no logo, no watermark"),
+}
+# style réaliste : ce qui en ferait une fausse archive, et ce qu'on ne fabrique jamais
+FAUX_WORDS = ("archive", "archival", "vintage", "newsreel", "old photo", "historical photo", "press photo", "black and white",
+              "monochrome", "sepia", "film grain", "grainy", "footage")
+INTERDITS_REALISTE = ("portrait", "face", "close-up of a man", "close-up of a woman", "corpse", "dead body", "bodies", "blood", "execution",
+                      "hanging", "lynching", "massacre", "torture", "slave", "slaves", "battle", "riot", "crowd", "child", "children")
+TIRAGES, FICHES_MAX = 3, 12       # 36 images réalistes = ~7 500 des 10 000 neurons gratuits du jour
 FIELDS = ("sujet", "prompt", "connu", "invente", "sources")
 
 
@@ -66,7 +92,16 @@ def full_prompt(fiche: dict) -> str:
     p = fiche["prompt"].strip().rstrip(".")
     if fiche.get("personnage"):                  # personne réelle sans portrait : jamais un visage inventé en gros plan
         p += ", the person seen from behind or in silhouette, face in shadow, no close-up portrait"
-    return f"{p}. {STYLE}"[:2048]
+    return f"{p}. {STYLES[style_of(fiche)]}"[:2048]
+
+
+def style_of(fiche: dict) -> str:
+    s = fiche.get("style") or "gravure"
+    return s if s in STYLES else "gravure"          # style inconnu : refusé par lint.py
+
+
+def model_of(fiche: dict) -> tuple[str, str]:
+    return (MODEL_REALISTE, LICENCE_REALISTE) if style_of(fiche) == "realiste" else (MODEL, LICENCE)
 
 
 def seed_for(key: str, fiche: dict) -> int:
@@ -75,14 +110,20 @@ def seed_for(key: str, fiche: dict) -> int:
     return int(hashlib.sha1(key.encode()).hexdigest()[:7], 16)
 
 
-def generate_one(prompt: str, seed: int, timeout: int = 120) -> bytes:
+def generate_one(prompt: str, seed: int, timeout: int = 120, model: str = MODEL) -> bytes:
     """Une image (octets JPEG) ; Indisponible si Cloudflare refuse ou ne répond pas."""
     acc, tok = _secrets()
-    url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{MODEL}"
+    url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}"
+    if model == MODEL_REALISTE:                  # ce modèle attend un formulaire, pas du JSON
+        w, h = TAILLE_REALISTE
+        corps = {"files": {k: (None, str(v)) for k, v in
+                           {"prompt": prompt, "width": w, "height": h, "seed": seed}.items()}}
+    else:
+        corps = {"json": {"prompt": prompt, "steps": STEPS, "seed": seed}}
     for wait in (5, 20, None):
         try:
             r = requests.post(url, headers={"Authorization": f"Bearer {tok}"},
-                              json={"prompt": prompt, "steps": STEPS}, timeout=timeout)
+                              timeout=timeout, **corps)
         except requests.RequestException as e:
             if wait is None:
                 raise Indisponible(f"Cloudflare injoignable ({type(e).__name__})") from e
@@ -110,6 +151,27 @@ def _save(data: bytes, path: Path) -> None:
     im.save(path, quality=92)
 
 
+def _planche(rows: list[tuple[str, list[tuple[int, Path]]]], out: Path) -> None:
+    """Les tirages de chaque fiche côte à côte, avec leur graine : le réalisateur choisit en regardant."""
+    from PIL import Image, ImageDraw, ImageFont
+    w, h, tete = 620, 349, 34
+    im = Image.new("RGB", (w * TIRAGES, (h + tete) * len(rows)), (18, 18, 18)); d = ImageDraw.Draw(im)
+    f = ImageFont.load_default(20)
+    for j, (key, tirages) in enumerate(rows):
+        for i, (seed, p) in enumerate(tirages):
+            t = Image.open(p).convert("RGB"); t.thumbnail((w - 6, h))
+            im.paste(t, (i * w, j * (h + tete) + tete)); d.text((i * w + 8, j * (h + tete) + 5), f'{key}   "seed": {seed}', font=f, fill="white")
+    im.save(out, quality=88)
+
+
+def _choix(episode: Path, plan: dict) -> bool:
+    """Épisode long « images variées » : trois tirages par fiche sans graine."""
+    from . import documentaire
+    from .timeline import date_of
+    d = date_of(episode)
+    return documentaire.concerne(plan, d) and documentaire.varie(plan, d)
+
+
 def generate(episode: Path, plan: dict | None = None, force: bool = False) -> dict:
     """Génère les reconstitutions de plan.json qui manquent dans img/. Retourne le registre (img/reconstitutions.json).
     Lève Indisponible si une image manque encore à la fin."""
@@ -119,20 +181,39 @@ def generate(episode: Path, plan: dict | None = None, force: bool = False) -> di
     reg_f = out / "reconstitutions.json"
     reg = json.loads(reg_f.read_text(encoding="utf-8")) if reg_f.exists() else {}
     missing = []
+    choix, planche = _choix(episode, plan), []
+    cache = episode / "build" / "reconstitutions"
     for key, fiche in wanted.items():
         path = out / f"{key}.jpg"
         prompt, seed = full_prompt(fiche), seed_for(key, fiche)
+        model, licence = model_of(fiche)
         same = reg.get(key, {}).get("prompt") == prompt and reg.get(key, {}).get("seed") == seed
+        sig = hashlib.sha1(prompt.encode()).hexdigest()[:8]
+        garde = lambda s, k=key, g=sig: cache / f"{k}-{g}-{s}.jpg"      # noqa: E731
         if path.exists() and same and not force:
             continue
         try:
-            _save(generate_one(prompt, seed), path)
+            if choix:
+                cache.mkdir(parents=True, exist_ok=True)
+                seeds = [seed] if "seed" in fiche else [seed + i for i in range(TIRAGES)]
+                for s in seeds:
+                    if force or not garde(s).exists():
+                        _save(generate_one(prompt, s, model=model), garde(s))
+                shutil.copy(garde(seed), path)
+                if len(seeds) > 1:
+                    planche.append((key, [(s, garde(s)) for s in seeds]))
+            else:
+                _save(generate_one(prompt, seed, model=model), path)
         except Indisponible as e:
             missing.append(f"{key} : {e}")
             continue
-        reg[key] = {"sujet": fiche.get("sujet", ""), "model": MODEL, "licence": LICENCE, "prompt": prompt,
+        reg[key] = {"sujet": fiche.get("sujet", ""), "model": model, "licence": licence, "prompt": prompt,
                     "seed": seed, "date": datetime.date.today().isoformat()}
         print(f"   reconstitution « {key} » générée ({fiche.get('sujet', '')})")
+    if planche:
+        _planche(planche, episode / "build" / "reconstitutions.jpg")
+        print(f"   {len(planche)} reconstitution(s) à choisir : regarde build/reconstitutions.jpg, puis écris dans chaque fiche "
+              "le \"seed\" du tirage le plus juste et relance fetch")
     for key in list(reg):
         if key not in wanted:
             del reg[key]

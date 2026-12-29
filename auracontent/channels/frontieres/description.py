@@ -70,7 +70,7 @@ def reconstitutions_line(episode: Path, plan: dict) -> str:
         return ""
     reg_f = episode / "img" / "reconstitutions.json"
     reg = json.loads(reg_f.read_text(encoding="utf-8")) if reg_f.exists() else {}
-    model = next((r.get("licence") for r in reg.values() if r.get("licence")), "modèle FLUX.1 [schnell]")
+    model = " ; ".join(dict.fromkeys(r["licence"] for r in reg.values() if r.get("licence"))) or "modèle FLUX.1 [schnell]"
     return ("Reconstitutions (images générées par IA d'après les sources, signalées « RECONSTITUTION » à l'écran ; "
             f"ce ne sont pas des archives) : {' ; '.join(sujets)}. Modèle : {model}.")
 

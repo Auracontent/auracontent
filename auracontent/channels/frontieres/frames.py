@@ -287,8 +287,19 @@ class Renderer:
     # ---------- sources ----------
     def img(self, key: str) -> np.ndarray:
         if key not in self.images:
-            self.images[key] = self.grade(cv2.imread(str(self.ep / "img" / f"{key}.jpg"), cv2.IMREAD_COLOR)[..., ::-1])
+            rgb = cv2.imread(str(self.ep / "img" / f"{key}.jpg"), cv2.IMREAD_COLOR)[..., ::-1]
+            self.images[key] = self.sourd(rgb) if self.doc and self.realiste(key) else self.grade(rgb)
         return self.images[key]
+
+    def realiste(self, key: str | None) -> bool:
+        return ((self.plan.get("reconstitutions") or {}).get(key) or {}).get("style") == "realiste"
+
+    @staticmethod
+    def sourd(rgb: np.ndarray) -> np.ndarray:
+        """Reconstitution réaliste : couleurs sourdes. L'archive est en noir et blanc : on ne confond pas les deux."""
+        a = rgb.astype(np.float32); g = a.mean(axis=2, keepdims=True)
+        a = 255 * (np.clip(g + (a - g) * 0.72, 0, 255) / 255) ** 1.12
+        return np.clip(a * 0.94 + 4, 0, 255).astype(np.uint8)
 
     def grade(self, rgb: np.ndarray, stretch: bool = True) -> np.ndarray:
         """Étalonnage de la chaîne, le même pour les images et les films (un film ne doit pas « sauter » à l'œil)."""
@@ -384,8 +395,9 @@ class Renderer:
     def depth_strength(self, s: dict) -> float:
         """Relief du plan : `fx.depth` (0 à 1,5) ; par défaut 1 pour le premier plan (il doit bouger dès l'image 0)."""
         fx = s.get("fx", {})
-        if self.doc:
-            return 0.0                          # pas d'effet de relief : l'archive reste une photographie
+        if self.doc:                            # pas d'effet de relief : l'archive reste une photographie
+            ok = self.plan.get("varie") and s.get("type") == "reconstitution" and s.get("cadre") != "entier"
+            return min(1.0, float(fx.get("depth", 0.6))) if ok else 0.0      # l'image générée, elle, prend vie
         if s.get("type") == "journal":
             return 0.0                          # une page imprimée reste plate (le relief déformerait le texte)
         if "depth" in fx:
@@ -948,18 +960,17 @@ class Renderer:
         lay = np.maximum(lay, glow * 1.6)
         return cv2.resize(lay, (W, H), interpolation=cv2.INTER_LINEAR)[..., None]
 
-    def _recon_badge(self) -> np.ndarray:
+    @lru_cache(maxsize=2)
+    def _recon_badge(self, ia: bool = False) -> np.ndarray:
         """« RECONSTITUTION » : IBM Plex Mono, parchemin sur bandeau encre, en bas à gauche (en haut à gauche en Short,
         le bas étant couvert par l'interface des plateformes)."""
-        if not hasattr(self, "_badge"):
-            size = 30 if self.fmt == "long" else 34
-            f = ImageFont.truetype(str(MONO), size)
-            txt = "RECONSTITUTION"
-            bb = f.getbbox(txt); w, h = bb[2] + 36, bb[3] + 22
-            im = Image.new("RGBA", (w, h), ENCRE + (190,)); d = ImageDraw.Draw(im)
-            d.text((18, 9), txt, font=f, fill=PARCHEMIN + (255,))
-            self._badge = np.array(im)
-        return self._badge
+        size = 30 if self.fmt == "long" else 34
+        f = ImageFont.truetype(str(MONO), size)
+        txt = "RECONSTITUTION · IMAGE IA" if ia else "RECONSTITUTION"
+        bb = f.getbbox(txt); w, h = bb[2] + 36, bb[3] + 22
+        im = Image.new("RGBA", (w, h), ENCRE + (190,)); d = ImageDraw.Draw(im)
+        d.text((18, 9), txt, font=f, fill=PARCHEMIN + (255,))
+        return np.array(im)
 
     @lru_cache(maxsize=32)
     def _label_cached(self, txt):
@@ -1176,7 +1187,7 @@ class Renderer:
         if t >= tl.vo_end - 0.1 and not self.doc:
             v = min(1.0, (t - tl.vo_end + 0.1) / 0.5); paste(fr, self.endcard, W / 2, L["END_Y"], v, 0.92 + 0.08 * v)
         if cur.get("type") == "reconstitution":     # tant que la reconstitution est à l'écran, sans exception
-            b = self._recon_badge(); v = min(1.0, (t - cur["t0"]) / 0.2 + 0.5)
+            b = self._recon_badge(self.realiste(cur.get("image"))); v = min(1.0, (t - cur["t0"]) / 0.2 + 0.5)
             x = 60 + b.shape[1] / 2
             y = H - 40 - b.shape[0] / 2 if self.fmt == "long" else L["HEADER_Y"] + 110
             if self.plan.get("varie"):              # la plaque occupe le bas à gauche

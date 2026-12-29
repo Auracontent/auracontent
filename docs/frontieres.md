@@ -432,7 +432,7 @@ puis le plan `{"type": "reconstitution", "image": "abomey_feu", "keys": […], "
   la durée, `lint` : `[reconstitution]`). Cherche toujours dans les cinq sources avant d'en écrire une.
 - **Le prompt en anglais**, concret et sourcé : matériaux, architecture, vêtements, objets, paysage, lumière, tels que
   les décrivent les sources de la fiche. Ce qui n'est pas attesté reste générique ou dans l'ombre. **Jamais** « photo »,
-  « realistic », « cinematic » : le style **gravure du XIXe siècle** (traits croisés, ocres, latérite, sépia) est ajouté
+  « realistic », « cinematic » (sauf `"style": "realiste"`, épisodes longs, section 12) : le style **gravure du XIXe siècle** (traits croisés, ocres, latérite, sépia) est ajouté
   seul, pour qu'aucune reconstitution ne passe pour une photographie d'archive.
 - **Une personne réelle sans portrait authentique** (Soundiata, Soumaoro, Mansa Moussa) : `"personnage": "Soundiata"` ;
   elle est montrée de dos, en silhouette ou dans l'ombre (ajouté seul au prompt), jamais un visage inventé en gros
@@ -648,8 +648,17 @@ moteur l'applique seul (`documentaire.py`), `lint` refuse ce qui en sort. Les Sh
   - **Carte animée** (`[carte]`) quand un territoire est en jeu : 4 au plus, avec `"pourquoi"`. Les frontières dessinées sont
     celles d'aujourd'hui : dis-le, ou mets `"frontieres": false` pour une époque ancienne. Un royaume ou une frontière disparue
     se trace avec `points`, d'après un atlas ou un historien cité.
-  - **Reconstitution signalée** d'un objet ou d'un lieu quand l'archive manque (fiche, section 7) : jamais un visage, jamais une
-    scène de foule ou de violence qu'on prendrait pour une archive ; 25 % du temps au plus.
+  - **Reconstitutions, trois styles** (`"style"` dans la fiche, section 7), quand l'archive manque ; 12 fiches et 25 % du temps
+    au plus ; elles prennent du relief (`fx.depth`, 0,6 par défaut) et une ambiance si besoin (`fx.atmo`), jamais les archives :
+    - `"realiste"` (demande du créateur) : comme une scène filmée. Un objet, un lieu, des mains, une silhouette (une lettre qu'on
+      signe, un bureau vide la nuit, une valise, un poste de radio, une piste d'aérodrome). **En couleurs sourdes, avec
+      « RECONSTITUTION · IMAGE IA » à l'écran** (posé par le moteur) : l'archive est en noir et blanc, le public ne doit jamais
+      confondre. Jamais de personne réelle, de visage, de foule, de violence ni d'enfant ; jamais « vintage », « archive »,
+      « black and white » dans le prompt ; jamais en miniature.
+    - `"encre"` : fusain, pour une scène du XXe siècle avec un personnage réel (de dos, `"personnage"`).
+    - `"gravure"` (par défaut) : avant 1900.
+    - **Choisir le tirage** : sans `"seed"`, `fetch` fait 3 tirages et la planche `build/reconstitutions.jpg`. Lis-la, écris dans
+      chaque fiche le `"seed"` du plus juste (objets d'époque, mains, architecture), relance `fetch`. Trois ratés : change le prompt.
   - **Interviews** (historien, université) : seulement en CC BY vérifiée ou avec un accord écrit. « À titre éducatif » n'est pas
     une autorisation. Sinon le narrateur cite l'historien, nommé et sourcé.
 - **Seulement des archives de qualité** : photographies et films d'époque d'abord ; pour un sujet ancien, manuscrits,

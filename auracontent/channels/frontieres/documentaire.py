@@ -279,7 +279,7 @@ def controler(plan: dict, shots: list[dict], err, warnings: list[str], date: str
         if what and not (libre and s.get("type") in ("citation", "reconstitution")):
             err("sobriete", f"plan {k} : {what} : la voix dit la date ou la citation, l'écran garde une archive (ou un "
                             "court passage au noir, \"type\": \"noir\")")
-        if s.get("fx", {}).get("atmo") or s.get("fx", {}).get("shake"):
+        if (s.get("fx", {}).get("atmo") and not (libre and s.get("type") == "reconstitution")) or s.get("fx", {}).get("shake"):
             err("sobriete", f"plan {k} : effet ajouté sur l'archive : le document reste tel quel")
     maps = [s for s in shots if s.get("type") == "map"]
     if len(maps) > (CARTES_MAX if libre else 1) or any(not str(s.get("pourquoi", "")).strip() for s in maps):

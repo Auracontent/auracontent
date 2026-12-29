@@ -321,7 +321,7 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
                            "choisis un autre passage, ou dis dans la voix ce qu'écrivait la presse sans l'afficher")
 
     err_films(plan, shots, err)
-    err_reconstitutions(plan, shots, err)
+    err_reconstitutions(plan, shots, err, doc and documentaire.varie(plan, episode_date))
     if episode_date and episode_date >= carte.SINCE:
         for k, x in enumerate(shots):
             for m in carte.problemes(x) if x.get("type") == "map" else []:
@@ -539,11 +539,11 @@ def text_errors(plan: dict, history: list[dict] | None = None, episode_date: str
     return [e for e in errors if e.startswith(tuple(f"[{r}]" for r in TEXT_RULES))]
 
 
-def err_reconstitutions(plan: dict, shots: list[dict], err) -> None:
+def err_reconstitutions(plan: dict, shots: list[dict], err, libre: bool = False) -> None:
     """Images générées (reconstitutions.py) : une fiche complète, l'étiquette à l'écran, jamais une fausse photo,
     jamais plus d'un quart de la durée ; ambiances (fx.atmo) honnêtes sur les archives."""
     from .frames import ATMOS
-    from .reconstitutions import FIELDS, PHOTO_WORDS
+    from .reconstitutions import FAUX_WORDS, FICHES_MAX, FIELDS, INTERDITS_REALISTE, PHOTO_WORDS, STYLES
     fiches = plan.get("reconstitutions") or {}
     archives = set(plan.get("images") or {})
     for key, f in fiches.items():
@@ -554,13 +554,34 @@ def err_reconstitutions(plan: dict, shots: list[dict], err) -> None:
             err("reconstitution", f"fiche « {key} » incomplète ({', '.join(manque)}) : sujet, prompt, ce qui est "
                                   "connu, ce qui est inventé et au moins une source")
         low = (f.get("prompt") or "").lower()
-        photo = [w for w in PHOTO_WORDS if re.search(rf"\b{re.escape(w)}", low)]
+        style = f.get("style") or "gravure"
+        if style not in STYLES:
+            err("reconstitution", f"fiche « {key} » : style « {style} » inconnu ({', '.join(STYLES)})")
+        if libre and "seed" not in f:
+            err("reconstitution", f"fiche « {key} » : regarde les 3 tirages (build/reconstitutions.jpg) et écris le \"seed\" du plus juste")
+        if style == "realiste":
+            if not libre:
+                err("reconstitution", f"fiche « {key} » : le style réaliste est réservé aux épisodes longs du 30/12/2026 et après")
+            if f.get("personnage"):
+                err("reconstitution", f"fiche « {key} » : jamais une personne réelle en style réaliste ({f['personnage']}) : \"encre\" ou \"gravure\"")
+            faux = [w for w in FAUX_WORDS if re.search(rf"\b{re.escape(w)}", low)]
+            if faux:
+                err("reconstitution", f"fiche « {key} » : « {faux[0]} » dans le prompt en ferait une fausse archive")
+            non = [w for w in INTERDITS_REALISTE if re.search(rf"\b{re.escape(w)}\b", low)]
+            if non:
+                err("reconstitution", f"fiche « {key} » : « {non[0]} » : en style réaliste, seulement un objet, un lieu, des mains ou une "
+                                      "silhouette ; ni visage, ni foule, ni violence, ni enfant")
+            if plan.get("miniature_image") == key:
+                err("reconstitution", f"« {key} » en miniature : la miniature est une archive, pas une image réaliste générée")
+        photo = [] if style == "realiste" else [w for w in PHOTO_WORDS if re.search(rf"\b{re.escape(w)}", low)]
         if photo:
             err("reconstitution", f"fiche « {key} » : « {photo[0]} » dans le prompt ; une reconstitution ne doit "
                                   "jamais imiter une photographie (le style gravure est ajouté seul)")
         if f.get("personnage") and re.search(r"\b(portrait|close-up|face|visage)\b", low):
             err("reconstitution", f"fiche « {key} » : {f['personnage']} n'a pas de portrait authentique ; pas de "
                                   "visage inventé en gros plan (de dos, en silhouette, dans l'ombre)")
+    if libre and len(fiches) > FICHES_MAX:
+        err("reconstitution", f"{len(fiches)} reconstitutions (maximum {FICHES_MAX}) : elles complètent les archives")
     total = sum(s["t1"] - s["t0"] for s in shots) or 1.0
     recon = 0.0
     for k, s in enumerate(shots):
