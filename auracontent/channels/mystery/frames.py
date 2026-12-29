@@ -88,7 +88,9 @@ class Renderer:
         self.flashes = [tl.t(x) for x in self.plan.get("flash", [])]
         self.hook = self._hook(self.plan["hook"]); self.hook_end = float(self.plan.get("hook_seconds", 3.6))
         self.header = self._header(self.plan.get("header", ""))
-        self.endcard = self._endcard(self.plan.get("end_title", ""), self.plan.get("end_sub", ["ABONNE-TOI : LA PROCHAINE", "EST PEUT-ÊTRE CHEZ TOI"]))
+        suivant = self.plan.get("suivant") or {}          # série des départements : le carton tient la promesse de la voix
+        self.endcard = self._endcard_suivant(suivant["nom"], suivant["accroche"]) if suivant.get("nom") and suivant.get("accroche") \
+            else self._endcard(self.plan.get("end_title", ""), self.plan.get("end_sub", ["ABONNE-TOI : LA PROCHAINE", "EST PEUT-ÊTRE CHEZ TOI"]))
         self.wm = self._watermark()
         self.caps: dict[int, np.ndarray] = {}
         self.maps: dict[int, tuple] = {}
@@ -205,6 +207,26 @@ class Renderer:
         f = font(ANTON, 60); bw = f.getbbox(tx)[2]
         im = Image.new("RGBA", (bw + 60, 104), (0, 0, 0, 0))
         ImageDraw.Draw(im).text((30, 10), tx, font=f, fill=(250, 246, 236, 255), stroke_width=6, stroke_fill=INK + (255,))
+        return np.asarray(im)
+
+    def _endcard_suivant(self, nom: str, accroche: str):
+        """« PROCHAIN ÉPISODE · PARIS », l'accroche du suivant sur 1 à 3 lignes, puis l'invitation à s'abonner."""
+        def taille(path, lignes, depart, var=None):
+            size = depart
+            while max(font(path, size, var).getbbox(x)[2] for x in lignes) > W - 120:
+                size -= 4
+            return font(path, size, var)
+        mots, lignes = accroche.upper().split(), [""]
+        for m in mots:
+            if lignes[-1] and len(lignes[-1]) + 1 + len(m) > 20 and len(lignes) < 3:
+                lignes.append("")
+            lignes[-1] = f"{lignes[-1]} {m}".strip()
+        titre, bas = f"PROCHAIN ÉPISODE · {nom.upper()}", "ABONNE-TOI POUR NE PAS LE RATER"
+        ft, fa, fb = taille(ANTON, [titre], 110), taille(MONT, lignes, 76, "Black"), taille(MONT, [bas], 46, "Black")
+        rows = [(titre, ft, WHITE, 0)] + [(x, fa, YEL, 185 + 95 * i) for i, x in enumerate(lignes)] + [(bas, fb, WHITE, 480)]
+        im = Image.new("RGBA", (W, 560), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        for tx, f, c, y in rows:
+            d.text(((W - f.getbbox(tx)[2]) // 2, y), tx, font=f, fill=c + (255,), stroke_width=7, stroke_fill=INK + (255,))
         return np.asarray(im)
 
     def _endcard(self, title, sub):

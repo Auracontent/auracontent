@@ -104,6 +104,10 @@ mais presque personne ne s'abonne (1 pour 790 vues, 0 % de spectateurs régulier
 - **La promesse** (`[promesse]`) : la dernière phrase annonce l'épisode suivant, « Prochain épisode, à Paris : l'homme qui a vendu la tour
   Eiffel. », jamais « demain » (la date de sortie peut bouger). `"suivant": {"code": "75", "accroche": "l'homme qui a vendu la tour Eiffel"}`.
   Vérifie avant que le suivant est faisable (faits et 6 archives libres) : la promesse sera tenue. Elle remplace la fin qui boucle.
+- **La fin montre le prochain épisode** (à partir du 30/12/2026) : ajoute `"nom": "Paris"` dans `suivant`. Le carton s'écrit seul : « PROCHAIN
+  ÉPISODE · PARIS », l'accroche, « ABONNE-TOI POUR NE PAS LE RATER » (`end_title` n'est plus affiché). Le dernier plan, avec
+  `"prochain": true` (`[prochain]`), montre le lieu ou le personnage du suivant, dans une archive libre pas encore vue, dès que la voix
+  dit « Prochain épisode ». Il ne dévoile pas le retournement du suivant.
 - `"departement": {"code": "60", "nom": "Oise"}`. La légende finit par une question : « Quel département ensuite ? », ou un choix de
   l'histoire à discuter ; jamais « Tu connaissais cette histoire ? ».
 - Épisode fait : dans le même commit, `[x]` et ` → <dossier>` dans `departements.md`, et la ligne du suivant s'il n'y est pas.

@@ -15,7 +15,7 @@ TEXTES = ["Ce wagon a humilié deux pays.", "11 novembre 1918. À l'intérieur, 
           "Cette fois, c'est la France qui signe.", "Aujourd'hui, tu peux visiter ce wagon, dans la forêt de Compiègne.",
           "Ce n'est pas le vrai.", "Le vrai a brûlé en Allemagne, en 1945.",
           "Prochain épisode, à Paris : l'homme qui a vendu la tour Eiffel."]
-REGLES = {"serie", "accroche", "retournement", "promesse", "aujourdhui", "boucle", "tic", "date"}
+REGLES = {"serie", "accroche", "retournement", "promesse", "aujourdhui", "prochain", "boucle", "tic", "date"}
 
 
 def _plan(**kw):
@@ -119,3 +119,22 @@ def test_erreur_affichee_et_travail_sauve(tmp_path):
 def test_probleme_du_realisateur_respecte(tmp_path):
     p, ep, j, _ = _etape(tmp_path, probleme=True)
     assert p.returncode == 1 and "etape" not in j and "git push" in j and "invérifiables" in p.stdout
+
+
+def test_la_fin_montre_le_prochain():
+    p = _plan(); fin = [*_shots(), {"image": "eiffel", "t0": 6, "t1": 9, "prochain": True}]
+    assert _regles(p, date="2026-12-30") == {"promesse", "prochain"}
+    p["suivant"]["nom"] = "Paris"
+    assert not _regles(p, shots=fin, date="2026-12-30")
+    assert _regles(p, shots=[*_shots(), {**fin[-1], "image": "a"}], date="2026-12-30") == {"prochain"}
+    p["suivant"]["nom"] = "Lyon"
+    assert _regles(p, shots=fin, date="2026-12-30") == {"promesse"}
+
+
+@pytest.mark.parametrize("nom,accroche", [
+    ("Paris", "l'homme qui a vendu la tour Eiffel"), ("Alpes-de-Haute-Provence", "le roi"),
+    ("Seine-Maritime", "la sainte dont les reliques conservées depuis des siècles étaient complètement fausses")])
+def test_carton_dans_le_cadre(nom, accroche):
+    from auracontent.channels.mystery.frames import Renderer
+    a = Renderer._endcard_suivant(None, nom, accroche)[..., 3]
+    assert a.any() and not a[:, :30].any() and not a[:, -30:].any() and not a[-4:].any()

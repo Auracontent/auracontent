@@ -88,6 +88,7 @@ def tics(plan: dict, history: list[dict]) -> list[str]:
 
 # Série « 101 départements, 101 histoires » (validée par le créateur le 29/12/2026) : docs/mystery.md, section 1 bis
 SERIE_SINCE = "2026-12-29"
+SUITE_SINCE = "2026-12-30"        # carton et dernière image du prochain épisode (Compiègne finissait encore sur le wagon)
 DEPARTEMENTS = ({f"{n:02d}" for n in range(1, 96) if n != 20} | {"2A", "2B", "971", "972", "973", "974", "976"})
 ACCROCHE_MOTS = 8                 # 1re phrase, jusqu'au premier point
 RETOURNEMENT = (0.50, 0.92)       # part des mots dits avant le retournement
@@ -97,7 +98,7 @@ def _mots(text: str) -> int:
     return len(re.findall(r"[\wÀ-ÿ'’-]+", text))  # noqa: RUF001
 
 
-def serie(plan: dict, shots: list[dict], history: list[dict], err) -> None:
+def serie(plan: dict, shots: list[dict], history: list[dict], err, date: str = "") -> None:
     """Un département, une accroche courte, un retournement tardif, et la promesse de l'épisode suivant, tenue."""
     dep, suiv = plan.get("departement") or {}, plan.get("suivant") or {}
     lines = plan.get("lines", [])
@@ -132,6 +133,15 @@ def serie(plan: dict, shots: list[dict], history: list[dict], err) -> None:
         err("promesse", "la dernière phrase annonce l'épisode suivant avec son accroche, mot pour mot")
     if shots and not any(s.get("aujourdhui") for s in shots[len(shots) // 2:]):
         err("aujourdhui", "un plan de la 2e moitié montre le lieu aujourd'hui (\"aujourdhui\": true) : c'est la signature de la série")
+    if date >= SUITE_SINCE:
+        nom = str(suiv.get("nom", "")).strip()
+        if not nom:
+            err("promesse", "\"suivant\" : ajoute \"nom\", le lieu affiché sur le carton de fin (« Paris »)")
+        elif _norm(nom) not in _norm(lines[-1].get("text", "")):
+            err("promesse", f"la dernière phrase dit aussi le lieu du prochain épisode (« {nom} »)")
+        if shots and (not shots[-1].get("prochain") or shots[-1].get("image") in {s.get("image") for s in shots[:-1]}):
+            err("prochain", "le dernier plan montre le lieu ou le personnage du PROCHAIN épisode (\"prochain\": true), avec une image "
+                            "pas encore vue : c'est ce que dit la voix à ce moment-là")
 
 
 def _has_emoji(text: str) -> bool:
@@ -160,7 +170,7 @@ def check(plan: dict, shots: list[dict], history: list[dict] | None = None,
         for m in tics(plan, history):
             err("tic", m)
     if history is not None and re.match(r"\d{4}-\d{2}-\d{2}$", date) and date >= SERIE_SINCE:
-        serie(plan, shots, history, err)
+        serie(plan, shots, history, err, date)
     # miniature (23/12/2026) : portrait en buste + phrase-choc, épisodes datés du 24/12/2026 ou après
     if str(plan.get("slug", ""))[:10] >= "2026-12-24":
         mi = plan.get("miniature") or {}
