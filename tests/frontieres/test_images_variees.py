@@ -166,3 +166,9 @@ def test_realiste_en_couleur_et_etiquete(tmp_path):
     assert ecart(r.frame(60)) < 2 and ecart(r.frame(240)) > 40               # archive grise, reconstitution en couleur
     assert r._recon_badge(True).shape[1] > r._recon_badge(False).shape[1] and r.depth_strength(r.shots[1]) == 0.6
     assert r.depth_strength(r.shots[0]) == 0
+
+
+def test_realiste_vide_si_personne_n_est_demande():
+    from auracontent.channels.frontieres import reconstitutions as R
+    assert R.AVEC in R.full_prompt(FICHE) and R.SANS not in R.full_prompt(FICHE)
+    assert R.SANS in R.full_prompt({**FICHE, "prompt": "a radio set on a table"})
