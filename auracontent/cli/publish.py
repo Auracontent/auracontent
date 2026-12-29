@@ -16,7 +16,12 @@ import requests
 from dotenv import load_dotenv
 
 from auracontent.channels.config import channel_enabled, load_channel_config
-from auracontent.services.publishing.caption import apply_caption_footer, apply_hashtag_rules, choose_playlist
+from auracontent.services.publishing.caption import (
+    apply_caption_footer,
+    apply_hashtag_rules,
+    build_first_comment,
+    choose_playlist,
+)
 from auracontent.services.publishing.hf_storage import get_latest_video
 from auracontent.services.publishing.zernio import check_audio_loudness, ensure_playlist, publish_to_platform
 
@@ -49,6 +54,17 @@ def _fetch_title(title_url: str, fallback: str) -> str:
     except requests.RequestException:
         pass
     return fallback
+
+
+def _fetch_comment(comment_url: str) -> str:
+    """1er commentaire écrit pour cette vidéo (`.comment` à côté) ; "" s'il n'y en a pas."""
+    try:
+        r = requests.get(comment_url, timeout=15)
+        if r.status_code == 200:
+            return r.content.decode("utf-8", errors="replace").strip()
+    except requests.RequestException:
+        pass
+    return ""
 
 
 def publish_channel(channel: str) -> bool:
@@ -89,7 +105,10 @@ def publish_channel(channel: str) -> bool:
     print(f"📝 Légende :\n{caption}")
 
     delay = cfg.get("delay_between_platforms", 15)
-    first_comment = cfg.get("first_comment")   # YouTube seulement (à épingler à la main : l'API ne sait pas épingler)
+    # YouTube seulement (à épingler à la main : l'API ne sait pas épingler)
+    first_comment = build_first_comment(_fetch_comment(video.comment_url), caption, cfg.get("first_comment"), title)
+    if first_comment:
+        print(f"💬 1er commentaire :\n{first_comment}")
     all_ok = True
     for i, (platform, account_id) in enumerate(platforms):
         if i:

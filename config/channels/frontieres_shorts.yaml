@@ -23,7 +23,14 @@ publish:
     categoryId: "27"
     containsSyntheticMedia: true
   delay_between_platforms: 15
-  first_comment: "▶ D'autres histoires de l'Afrique d'avant les frontières sont sur la chaîne. Quel roi, quel royaume veux-tu voir ensuite ?"
+  # 1er commentaire : suit la question de la légende ; le titre de la vidéo choisit la phrase (services/publishing/caption.py).
+  # Un "commentaire" écrit dans plan.json passe avant.
+  first_comment:
+    - "👑 Et quel roi ou quelle reine d'Afrique veux-tu voir ensuite ?"
+    - "🗺️ De quel pays regardes-tu ? La prochaine histoire peut venir de chez toi."
+    - "📜 Quelle page de l'histoire africaine aurais-tu voulu apprendre à l'école ?"
+    - "⚔️ Quelle bataille ou quelle résistance mérite sa vidéo ?"
+    - "🏛️ Quel royaume devrait être raconté dans la prochaine vidéo ?"
   fallback_hashtags: "#histoire #afrique #histoireafricaine #avantlesfrontieres #shorts"
   brand_hashtag: "#avantlesfrontieres"
   # Page Facebook (23/12/2026), publiée en direct par l'API Graph (services/publishing/facebook.py), sans Zernio :

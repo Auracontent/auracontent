@@ -299,7 +299,7 @@ def upload(episode: Path, channel: str) -> str:
     except Exception as e:   # noqa: BLE001 : jamais bloquant, la vidéo part sans miniature
         print(f"   ⚠️ miniature impossible ({type(e).__name__}: {str(e)[:120]})")
     return upload_video(str(videos[-1]), title, cfg["hf_repo"], cfg.get("hf_folder", channel), caption, title=title,
-                        cover=cover, playlist=playlist_of(plan, cfg))
+                        cover=cover, playlist=playlist_of(plan, cfg), comment=plan.get("commentaire"))
 
 
 def playlist_of(plan: dict, cfg: dict) -> str:

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+import zlib
 
 HASHTAG_RE = re.compile(r"#[^\s#]+")
 
@@ -69,6 +70,32 @@ def _generate_caption(llm, title: str, scenes: list[dict], fallback_hashtags: st
     except Exception as e:
         print(f"⚠️ Légende IA impossible ({e}), légende de secours.")
         return fallback
+
+
+# questions passe-partout, identiques d'une vidéo à l'autre : elles ne lancent aucune discussion
+VAGUE_QUESTION_RE = re.compile(r"\b(tu (le |la |l')?(connaissais|savais)|le savais-tu|qu'en penses-tu)\b", re.IGNORECASE)
+
+
+def closing_question(caption: str) -> str:
+    """Question qui termine la légende (1er paragraphe, hashtags retirés) ; "" s'il n'y en a pas ou si elle est vague."""
+    text = HASHTAG_RE.sub("", (caption or "").strip().split("\n\n")[0])
+    text = " ".join(text.replace("\u00a0", " ").replace("\u202f", " ").split())
+    last = re.split(r"(?<=[.!?…])\s+(?=[^\s?!»])", text)[-1] if text else ""
+    return last if last.endswith("?") and not VAGUE_QUESTION_RE.search(last.replace("’", "'")) else ""
+
+
+def build_first_comment(own: str, caption: str, channel_comments, title: str = "") -> str | None:
+    """1er commentaire YouTube, propre à chaque vidéo : `"commentaire"` du plan s'il existe, tel quel ; sinon la question
+    de la légende, suivie d'une relance de la chaîne (`publish.first_comment` : une phrase, ou une liste où le titre
+    choisit toujours la même). Une chaîne sans `first_comment` ne publie que les commentaires écrits dans le plan."""
+    if own and own.strip():
+        return own.strip()
+    relances = [channel_comments] if isinstance(channel_comments, str) else list(channel_comments or [])
+    if not relances:
+        return None
+    relance = relances[zlib.crc32(title.encode("utf-8")) % len(relances)]
+    question = closing_question(caption)
+    return f"{question}\n\n{relance}" if question else relance
 
 
 def choose_playlist(rules: list[dict], title: str, caption: str) -> str | None:

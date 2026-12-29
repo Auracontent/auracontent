@@ -188,6 +188,8 @@ Après `voice` puis `stills`, lis `stills.jpg` (temps dans `stills_times.json`),
 - `"title"` : 70 caractères au plus, franc et direct (« Pourquoi t'es toujours à découvert (expliqué par un bonhomme) »).
 - `"caption"` : 1 ou 2 phrases, puis 4 à 6 hashtags (`#finance #argent` + le sujet). Les sources, la mention
   « pas un conseil » et `#lefricenclair` sont ajoutées à l'upload.
+- `"commentaire"` (facultatif) : le 1er commentaire YouTube, écrit pour cette vidéo : une question précise sur le sujet,
+  jamais un conseil. Sans ce champ, aucun commentaire n'est publié.
 
 ## 8. Variante « fond blanc » (objets dessinés, sous-titres mot à mot)
 

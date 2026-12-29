@@ -258,9 +258,13 @@ Après `stills`, lis `stills.jpg` (temps des images dans `stills_times.json`) et
   « La France a fêté une victoire qui n'a jamais existé » (72,8 % ont continué de regarder). Jamais « Découvrez le
   secret… », « mystère », « caché » seuls (36 % : nos pires), pas d'emoji, pas de majuscules d'emphase, pas de hashtag.
 - `"caption"` : 1 ou 2 phrases qui donnent envie, puis **une question courte** qui appelle un commentaire (« Tu
-  connaissais cette histoire ? », « Il est passé par chez toi ? »), puis **2 ou 3 hashtags** au plus : `#histoire` + le
+  aurais pris quoi ? », « Il est passé par chez toi ? » ; jamais « Tu connaissais cette histoire ? », la même partout), puis **2 ou 3 hashtags** au plus : `#histoire` + le
   sujet + la série s'il y en a une (au-delà de 3, les hashtags n'aident plus). Le hashtag de marque `#cestarriveici` est
   ajouté à l'upload.
+- `"commentaire"` : le 1er commentaire YouTube, **écrit pour cette vidéo** (28/12/2026), 200 caractères au plus. Un choix
+  précis où chaque réponse se défend, avec les noms de l'histoire (« 30 francs par jour ou 20 % de la recette : tu aurais pris quoi ? »), jamais une phrase qui irait sous n'importe quelle
+  vidéo, ni un fait absent de la voix. Sans ce champ, la question de la légende part, suivie d'une relance de la chaîne
+  (`publish.first_comment`). Il reste à épingler à la main.
 - **Miniature personnalisée** (22/12/2026 ; affiche composée depuis le 23/12, section 7) : `upload` dépose avec la vidéo
   `out/cover.jpg` (l'affiche de `miniature.py`, sinon l'image à 1,2 s) et le titre complet (`.title`, sinon YouTube reçoit le nom de fichier coupé à
   50 caractères). Après chaque publication, `publisher.yml` attend que YouTube ait traité la vidéo et pose la miniature
