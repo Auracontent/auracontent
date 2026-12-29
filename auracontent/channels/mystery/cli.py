@@ -60,6 +60,8 @@ def _history(ep: Path) -> list[dict] | None:
     root = ep.parent.parent if essai else ep.parent
     out = []
     for d in sorted(root.glob("[0-9][0-9][0-9][0-9]-*/")):
+        if (d / "PROBLEME.md").exists():             # essai arrêté, jamais publié : ni tic, ni département fait, ni promesse
+            continue
         if (essai or d.name < ep.name) and (d / "plan.json").exists():
             try:
                 out.append(json.loads((d / "plan.json").read_text()))

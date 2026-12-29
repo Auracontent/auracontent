@@ -125,7 +125,8 @@ jobs:
           D=$(date -u +%Y-%m-%d)
           echo "dir=episodes/mystery/$D-a-nommer" >> "$GITHUB_OUTPUT"
           echo "date=$D" >> "$GITHUB_OUTPUT"
-          ls -d episodes/mystery/$D-*/ 2>/dev/null | sort > "$RUNNER_TEMP/episodes_avant.txt" || true   # épisodes du jour déjà là (2e lancement)
+          # épisodes du jour déjà là (2e lancement) ; un essai arrêté (PROBLEME.md) n'en est pas un : il peut être repris
+          for d in episodes/mystery/$D-*/; do if [ -d "$d" ] && [ ! -f "$d/PROBLEME.md" ]; then echo "$d"; fi; done | sort > "$RUNNER_TEMP/episodes_avant.txt"
           if [ -z "$GEMINI_API_KEY" ]; then echo "::error::Secret GEMINI_API_KEY absent : pas de voix."; exit 1; fi
 
       # Ce qui marche sur YouTube : les Shorts récents les plus vus de la niche, lus par le réalisateur (docs/mystery.md, section 0)
@@ -170,15 +171,43 @@ jobs:
         env:
           REDO: ${{ inputs.mystery_episode }}
         run: |
-          git pull -q --rebase || git pull -q
+          git pull -q --rebase --autostash || git pull -q
           if [ -n "$REDO" ]; then
             E="${REDO%/}"   # reprise d'un épisode bloqué
           else
             # seulement un dossier créé par CE lancement : un 2e essai le même jour ne doit pas reprendre l'épisode du 1er
-            E=$(comm -13 "$RUNNER_TEMP/episodes_avant.txt" <(ls -d episodes/mystery/${{ steps.ep.outputs.date }}-*/ 2>/dev/null | sort) | tail -n 1)
+            NEW=$(comm -13 "$RUNNER_TEMP/episodes_avant.txt" <(ls -d episodes/mystery/${{ steps.ep.outputs.date }}-*/ 2>/dev/null | sort) || true)
+            E=$(for d in $NEW; do [ -f "$d/PROBLEME.md" ] || echo "$d"; done | tail -n 1)
+            [ -n "$E" ] || E=$(echo "$NEW" | tail -n 1)
             E=${E%/}
           fi
           [ -n "$E" ] || { echo "::error::Aucun épisode créé aujourd'hui."; exit 1; }
+          # le travail du réalisateur est toujours sauvé, même s'il s'est arrêté en route (Compiègne, 29/12/2026 : plan perdu)
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          sauver() {
+            git add "$E" episodes/mystery/departements.md
+            git diff --cached --quiet && return 0
+            git commit -q -m "chore(mystery): $1 ($(basename "$E"))" && git pull -q --rebase --autostash && git push -q || echo "::warning::sauvegarde non poussée"
+          }
+          # planche absente et pas de problème signalé : on termine ici, sans réalisateur ; l'erreur exacte s'affiche si ça bloque
+          if [ -f "$E/plan.json" ] && [ ! -f "$E/stills.jpg" ] && [ ! -f "$E/PROBLEME.md" ]; then
+            echo "::warning::Le réalisateur s'est arrêté avant la planche : étapes manquantes lancées automatiquement. Regarde la planche avant la publication."
+            etapes="fetch"; { [ -f "$E/voice/voice.wav" ] && [ -f "$E/voice/timing.json" ]; } || etapes="$etapes voice"
+            for s in $etapes stills; do
+              rc=0; uv run --no-sync python -m auracontent.channels.mystery.cli "$E" "$s" > "$RUNNER_TEMP/etape.log" 2>&1 || rc=$?
+              cat "$RUNNER_TEMP/etape.log"
+              if [ "$rc" != 0 ]; then
+                { echo "Le réalisateur s'est arrêté avant la planche ; l'étape « $s », lancée automatiquement, a échoué :"; echo '```'
+                  tail -n 40 "$RUNNER_TEMP/etape.log"; echo '```'; } > "$E/PROBLEME.md"
+                break
+              fi
+            done
+            if [ ! -f "$E/PROBLEME.md" ]; then        # épisode complet : son département est fait
+              CODE=$(python3 -c "import json,sys; print((json.load(open(sys.argv[1])).get('departement') or {}).get('code',''))" "$E/plan.json")
+              [ -z "$CODE" ] || sed -i "s|^- \[ \] $CODE \(.*\)$|- [x] $CODE \1 → $(basename "$E")|" episodes/mystery/departements.md
+            fi
+          fi
+          sauver "travail du réalisateur sauvé"
           if [ -f "$E/PROBLEME.md" ]; then echo "::error::Le réalisateur s'est arrêté :"; cat "$E/PROBLEME.md"; exit 1; fi
           for f in plan.json stills.jpg voice/timing.json voice/voice.wav; do
             [ -f "$E/$f" ] || { echo "::error::manque $E/$f"; exit 1; }
