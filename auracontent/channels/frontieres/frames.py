@@ -966,12 +966,13 @@ class Renderer:
     def _recon_badge(self, ia: bool = False) -> np.ndarray:
         """« RECONSTITUTION » : IBM Plex Mono, parchemin sur bandeau encre, en bas à gauche (en haut à gauche en Short,
         le bas étant couvert par l'interface des plateformes)."""
-        size = 30 if self.fmt == "long" else 34
+        size = 22 if self.plan.get("varie") else 30 if self.fmt == "long" else 34     # 22 : demande du créateur, 29/12/2026
         f = ImageFont.truetype(str(MONO), size)
         txt = "RECONSTITUTION · IMAGE IA" if ia else "RECONSTITUTION"
-        bb = f.getbbox(txt); w, h = bb[2] + 36, bb[3] + 22
+        bx, by = (12, 6) if size == 22 else (18, 9)
+        bb = f.getbbox(txt); w, h = bb[2] + 2 * bx, bb[3] + 2 * by + 4
         im = Image.new("RGBA", (w, h), ENCRE + (190,)); d = ImageDraw.Draw(im)
-        d.text((18, 9), txt, font=f, fill=PARCHEMIN + (255,))
+        d.text((bx, by), txt, font=f, fill=PARCHEMIN + (255,))
         return np.array(im)
 
     @lru_cache(maxsize=32)
@@ -1166,7 +1167,8 @@ class Renderer:
                 e = ease((t - a) / 0.5)
                 n = 330; ombre = np.linspace(0, 0.55 * min(e, (b - t) / 0.4), n, dtype=np.float32)[:, None, None]
                 fr[H - n:] *= 1 - ombre * np.linspace(1, 0, W, dtype=np.float32)[None, :, None]     # bas gauche assombri
-                paste(fr, spr, 60 + spr.shape[1] / 2 - (1 - e) * 18, H - 60 - spr.shape[0] / 2, min(e, (b - t) / 0.4))
+                haut = 24 if any(s.get("type") == "reconstitution" and s["t0"] < b and s["t1"] > a for s in self.shots) else 0
+                paste(fr, spr, 60 + spr.shape[1] / 2 - (1 - e) * 18, H - 60 - haut - spr.shape[0] / 2, min(e, (b - t) / 0.4))
         if self.hook is not None and t < self.hook_end + 0.3:
             v = min(1.0, t / 0.15) * min(1.0, (self.hook_end + 0.3 - t) / 0.3)
             paste(fr, self.hook, W / 2, self.hook_y, v, 1 + 0.03 * (1 - min(1.0, t / 0.3)))
@@ -1192,8 +1194,8 @@ class Renderer:
             b = self._recon_badge(self.realiste(cur.get("image"))); v = min(1.0, (t - cur["t0"]) / 0.2 + 0.5)
             x = 60 + b.shape[1] / 2
             y = H - 40 - b.shape[0] / 2 if self.fmt == "long" else L["HEADER_Y"] + 110
-            if self.plan.get("varie"):              # la plaque occupe le bas à gauche
-                x, y = W - 60 - b.shape[1] / 2, 40 + b.shape[0] / 2
+            if self.plan.get("varie"):              # tout en bas à gauche ; la plaque se place au-dessus
+                x, y = 90 + b.shape[1] / 2, H - 26 - b.shape[0] / 2
             paste(fr, b, x, y, v)
         if self.wm:
             spr, op, x, y = self.wm; paste(fr, spr, x + spr.shape[1] / 2, y + spr.shape[0] / 2, op)

@@ -166,6 +166,9 @@ def test_realiste_en_couleur_et_etiquete(tmp_path):
     assert ecart(r.frame(60)) < 2 and ecart(r.frame(240)) > 40               # archive grise, reconstitution en couleur
     assert r._recon_badge(True).shape[1] > r._recon_badge(False).shape[1] and r.depth_strength(r.shots[1]) == 0.25
     assert r.depth_strength(r.shots[0]) == 0
+    b = r._recon_badge(True); assert b.shape[0] < 45 and b.shape[1] < 420
+    f = r.frame(240)[1080 - 26 - b.shape[0]:1080 - 26, 90:90 + b.shape[1]]
+    assert f.max() > 190 and f.min() < 60                                    # lisible, en bas à gauche
 
 
 def test_realiste_vide_si_personne_n_est_demande():
