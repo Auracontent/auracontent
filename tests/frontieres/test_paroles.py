@@ -186,7 +186,8 @@ def test_library_of_congress_droits_controles(monkeypatch):
 def test_carnet_de_la_chaine_lisible():
     from config.settings import BASE_DIR
     entries = paroles.carnet_load(BASE_DIR / "episodes" / "frontieres")
-    assert entries and all(e.get("source") and e.get("qui") for e in entries)
+    # « ecouter » note aussi un enregistrement seulement écouté : pas encore de "qui", mais sa transcription
+    assert entries and all(e.get("source") and (e.get("qui") or e.get("ecoute")) for e in entries)
 
 
 def test_ecoute_gemini_traduit_et_dit_qui_parle(tmp_path, monkeypatch):
