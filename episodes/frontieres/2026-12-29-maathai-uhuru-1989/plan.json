@@ -1,0 +1,603 @@
+{
+ "slug": "maathai-uhuru-1989",
+ "format": "short",
+ "frontieres_format": "short",
+ "structure": "lettre",
+ "collection": "Batailles et résistances",
+ "serie": {
+  "nom": "Les indépendances et les grandes figures contemporaines"
+ },
+ "title": "Wangari Maathai arrête une tour de 60 étages au Kenya, en 1989",
+ "miniature": [
+  "60 ÉTAGES DANS UN PARC",
+  "ELLE DIT NON"
+ ],
+ "miniature_date": "1989 • NAIROBI",
+ "miniature_image": "w01",
+ "images": {
+  "mt": "File:Wangari Maathai portrait.jpg",
+  "w01": "File:Wangari Maathai no Brasil.jpg",
+  "moi2": "File:02 Visit of Daniel Arap Moi, President of Kenya, to the European Commission in 1989.jpg",
+  "moi1": "File:01 Visit of Daniel Arap Moi, President of Kenya, to the European Commission in 1989.jpg",
+  "gbm": "File:Wangari Maathai, 2006 (cropped).jpg",
+  "parl": "File:Parliament Buildings and Uhuru Park, Nairobi.jpg",
+  "lake": "File:A lake at Uhuru Park in Nairobi, Kenya, at sunset.jpg",
+  "city": "File:City view from Uhuru Park, Nairobi.jpg",
+  "garden": "File:Skyline of Nairobi city as seen from a lake in Uhuru Park.jpg"
+ },
+ "paroles": {
+  "maathai": {
+   "file": "File:Wangari Maathai BBC Radio4 Desert Island Discs 1 Jul 2007 b007rd3j.flac",
+   "qui": "WANGARI MAATHAI",
+   "titre": "PRIX NOBEL DE LA PAIX 2004",
+   "quand": "JUILLET 2007",
+   "ou": "BBC RADIO 4"
+  }
+ },
+ "accroches": [
+  "60 ÉTAGES DANS UN PARC ELLE DIT NON",
+  "60 étages, 2 000 places, une statue du président",
+  "Elle écrit à l'ONU contre le parti unique",
+  "Traitée de folle, elle gagne",
+  "Le tribunal refuse, les investisseurs partent",
+  "Un parc contre un parti",
+  "Des insectes dans la tête, dit le président",
+  "Une tour annulée par des lettres",
+  "Elle défend un parc, la police l'assomme",
+  "Une femme sans armée contre une tour"
+ ],
+ "hook_date": "1989 · NAIROBI",
+ "hook": [
+  "60 ÉTAGES DANS UN PARC",
+  "ELLE DIT NON"
+ ],
+ "header": "MAATHAI · LE PARC UHURU",
+ "end_title": "LE PARC UHURU, 1989",
+ "grade": "sombre",
+ "sous_titres": "bandeaux",
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, sober and quiet, a historian telling a story to a friend. Dry and a little incredulous on the first line, steady and factual through the fight, slower on the court ruling, quiet and final on the last line.",
+  "pause": 0.4
+ },
+ "lines": [
+  {
+   "text": "Une femme sans armée arrête un gratte-ciel de 60 étages dans un parc.",
+   "say": "Une femme sans armée arrête un gratte-ciel de soixante étages dans un parc.",
+   "pause": 0.6,
+   "direction": "Dry, low, a little incredulous."
+  },
+  {
+   "text": "Comment fait-elle plier un pouvoir qui la traite de folle ?",
+   "pause": 0.5
+  },
+  {
+   "text": "En octobre 1989, une tour de 60 étages est annoncée dans le parc Uhuru, à Nairobi.",
+   "say": "En octobre mille neuf cent quatre-vingt-neuf, une tour de soixante étages est annoncée dans le parc Ouhourou, à Nairobi.",
+   "pause": 0.4
+  },
+  {
+   "text": "Elle doit abriter le siège du parti unique, un parking de 2 000 places et une statue du président Moi.",
+   "say": "Elle doit abriter le siège du parti unique, un parking de deux mille places et une statue du président Moï.",
+   "pause": 0.4
+  },
+  {
+   "text": "Wangari Maathai, fondatrice du Green Belt Movement, écrit à l'ONU, à l'UNESCO, au haut-commissaire britannique.",
+   "say": "Wangari Maathaï, fondatrice du Grine Bèlte Mouvemeunte, écrit à l'O N U, à l'Unesco, au haut-commissaire britannique.",
+   "pause": 0.4
+  },
+  {
+   "text": "Le 8 novembre, le Parlement juge son mouvement bidon. Le 15, les terrassements commencent.",
+   "pause": 0.5
+  },
+  {
+   "text": "Le 11 décembre, la Haute Cour rejette sa demande de suspendre les travaux.",
+   "pause": 0.7,
+   "direction": "Slower, flat."
+  },
+  {
+   "text": "Le président Moi dit que ceux qui s'y opposent ont « des insectes dans la tête ».",
+   "say": "Le président Moï dit que ceux qui s'y opposent ont « des insectes dans la tête ».",
+   "pause": 0.6
+  },
+  {
+   "parole": "maathai",
+   "start": 4.3,
+   "end": 13.0,
+   "text": "But when you have a dictatorship, you'll be arrested anyway, no matter what you do, even within the law, because dictators are the law.",
+   "traduction": "Mais sous une dictature, on vous arrête de toute façon, même si vous respectez la loi, car les dictateurs sont la loi.",
+   "pause": 0.9
+  },
+  {
+   "text": "En janvier 1990, les investisseurs étrangers abandonnent le projet.",
+   "say": "En janvier mille neuf cent quatre-vingt-dix, les investisseurs étrangers abandonnent le projet.",
+   "pause": 0.8,
+   "direction": "Dry, one fact, then a silence."
+  },
+  {
+   "text": "Le 28 février 1992, elle fait une grève de la faim dans ce même parc, pour des prisonniers politiques.",
+   "say": "Le vingt-huit février mille neuf cent quatre-vingt-douze, elle fait une grève de la faim dans ce même parc, pour des prisonniers politiques.",
+   "pause": 0.5
+  },
+  {
+   "text": "Le 3 mars, la police charge : elle est assommée et hospitalisée.",
+   "pause": 0.7
+  },
+  {
+   "text": "Aucune tour n'a jamais été construite : le parc Uhuru est toujours ouvert à tous.",
+   "say": "Aucune tour n'a jamais été construite : le parc Ouhourou est toujours ouvert à tous.",
+   "pause": 0.5
+  },
+  {
+   "text": "Une femme sans armée a gardé un parc ouvert, au cœur de Nairobi.",
+   "pause": 0.4,
+   "direction": "Quiet, final."
+  }
+ ],
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "w01",
+   "keys": [
+    [
+     0,
+     0.42,
+     0.55,
+     0.55
+    ],
+    [
+     1,
+     0.42,
+     0.55,
+     0.48
+    ]
+   ],
+   "fx": {
+    "depth": 0,
+    "atmo": "lueur",
+    "atmo_force": 0.5
+   }
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "garden",
+   "keys": [
+    [
+     0,
+     0.4,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.6,
+     0.5,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "city",
+   "keys": [
+    [
+     0,
+     0.4,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.6,
+     0.5,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "moi2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.8
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "mt",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.43,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.43,
+     0.44
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "parl",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "lake",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "moi1",
+   "keys": [
+    [
+     0,
+     0.4,
+     0.4,
+     0.9
+    ],
+    [
+     1,
+     0.4,
+     0.4,
+     0.8
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "gbm",
+   "keys": [
+    [
+     0,
+     0.25,
+     0.57,
+     0.55
+    ],
+    [
+     1,
+     0.25,
+     0.57,
+     0.47
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "city",
+   "keys": [
+    [
+     0,
+     0.6,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.4,
+     0.5,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L10",
+   "to": "L11",
+   "image": "garden",
+   "keys": [
+    [
+     0,
+     0.6,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.4,
+     0.5,
+     0.85
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L11",
+   "to": "L12",
+   "image": "parl",
+   "keys": [
+    [
+     0,
+     0.6,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.4,
+     0.5,
+     0.85
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L12",
+   "to": "L13",
+   "image": "lake",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L13",
+   "to": "fin",
+   "image": "w01",
+   "keys": [
+    [
+     0,
+     0.42,
+     0.55,
+     0.48
+    ],
+    [
+     1,
+     0.42,
+     0.55,
+     0.55
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  }
+ ],
+ "music": {
+  "region": "swahili",
+  "sections": [
+   [
+    0,
+    "L2",
+    "mineur",
+    4.4,
+    1
+   ],
+   [
+    "L2",
+    "L8",
+    "mineur",
+    4.0,
+    2
+   ],
+   [
+    "L8",
+    "L9",
+    "mineur",
+    3.6,
+    3
+   ],
+   [
+    "L9",
+    "L12",
+    "majeur",
+    3.8,
+    2
+   ],
+   [
+    "L12",
+    "fin",
+    "sauta",
+    4.2,
+    1
+   ]
+  ],
+  "drone": [
+   [
+    "L9",
+    "L10"
+   ]
+  ],
+  "hits": [
+   [
+    "L9-0.03",
+    0.9
+   ]
+  ]
+ },
+ "flash": [
+  "L9"
+ ],
+ "labels": [
+  {
+   "text": "LE PARC UHURU AUJOURD'HUI",
+   "from": "L1+0.2",
+   "to": "L2"
+  },
+  {
+   "text": "NAIROBI AUJOURD'HUI",
+   "from": "L2+0.2",
+   "to": "L3-0.1"
+  },
+  {
+   "text": "DANIEL ARAP MOI · 1989",
+   "from": "L3+0.2",
+   "to": "L4-0.1"
+  },
+  {
+   "text": "PORTRAIT PEINT DE MAATHAI",
+   "from": "L4+0.2",
+   "to": "L5-0.1"
+  },
+  {
+   "text": "LE PARLEMENT AUJOURD'HUI",
+   "from": "L5+0.2",
+   "to": "L6-0.1"
+  },
+  {
+   "text": "LE PARC UHURU AUJOURD'HUI",
+   "from": "L6+0.2",
+   "to": "L7-0.1"
+  },
+  {
+   "text": "DANIEL ARAP MOI · 1989",
+   "from": "L7+0.2",
+   "to": "L8-0.1"
+  }
+ ],
+ "stamps": [
+  {
+   "text": "JANVIER 1990",
+   "at": "L9@0.3",
+   "until": "L10",
+   "size": 90,
+   "y": 640
+  }
+ ],
+ "keywords": [
+  "Wangari Maathai",
+  "Uhuru",
+  "Nairobi",
+  "1989",
+  "60 étages",
+  "Moi",
+  "Green Belt Movement",
+  "1990",
+  "1992"
+ ],
+ "caption": "Nairobi, 1989 : Wangari Maathai s'oppose à une tour de 60 étages dans le parc Uhuru, et le projet est abandonné en janvier 1990. Série : Les indépendances et les grandes figures contemporaines. Défendre un parc valait-il de braver un président ? #histoire #kenya",
+ "commentaire": "Une tour de 60 étages, un parking de 2 000 places et une statue du président dans un parc public : à ta place, aurais-tu écrit à l'ONU ou accepté le projet ?",
+ "choix_short": {
+  "candidates": [
+   "Le sujet de l'épisode long de la semaine (série 1, Mali) : pas de scène visible neuve, Kouroukan Fouga déjà fait en Short",
+   "Cheikh Anta Diop ou Diallo Telli (autres sujets de la liste) : aucune voix libre trouvée, peu d'archives",
+   "Wangari Maathai, parc Uhuru 1989 (série 10) : vraie voix libre (BBC Radio 4, CC BY 3.0, Commons) écoutée le 29/12/2026 qui parle justement de ce combat"
+  ],
+  "pris": "Wangari Maathai, parc Uhuru, 1989",
+  "pourquoi": "Jour « voix » et toutes les voix du carnet sont déjà utilisées en Short ; Maathai (Nobel 2004) est reconnue, le choc se comprend sans le son (60 étages contre un parc, une femme seule), chiffres concrets, conflit (tribunal, Parlement, président), et sa vraie voix dit exactement l'enjeu. Proche de nos meilleurs chiffres : un visage connu, une date et un lieu en accroche, un refus."
+ },
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/CZy2oXYvXiI",
+   "vues": 1400000,
+   "reprend": "un homme seul contre un désert devient une histoire vraie de persévérance en une phrase (« il a arrêté le désert avec des trous ») : ici une femme seule contre une tour, titre au paradoxe concret, ~70 s. Transcription indisponible : jugé sur le titre et la miniature."
+  },
+  {
+   "url": "https://www.youtube.com/shorts/MhYICa50fEo",
+   "vues": 4300000,
+   "reprend": "un seul visage qui remplit le cadre dès la 1re image et bouge (Maathai en ouverture et en fermeture). Transcription indisponible."
+  },
+  {
+   "url": "https://www.youtube.com/shorts/BHOorJ6h0BA",
+   "vues": 815000,
+   "reprend": "titre-question qui ouvre un « pourquoi » et y répond à la fin ; ici la question de la phrase 1 trouve sa réponse (les investisseurs partent, le parc reste). Transcription indisponible."
+  }
+ ],
+ "rarete": {
+  "recherche": "Wangari Maathai parc Uhuru 1989 tour Kenya Times Media Trust",
+  "verdict": "non vérifié (Short)",
+  "videos": [],
+  "angle": "Le combat de 1989 pour un parc, avant le Nobel, avec sa vraie voix qui explique pourquoi on l'arrête même en respectant la loi."
+ },
+ "note_voix_archives": "Fichier « Wangari Maathai BBC Radio4 Desert Island Discs 1 Jul 2007 b007rd3j.flac » (Commons, BBC Radio 4, CC BY 3.0) écouté le 29/12/2026 par Gemini : 0:00 à 0:39 c'est Maathai seule ; 4,3 à 13,0 s : « But when you have a dictatorship, you'll be arrested anyway… because dictators are the law » ; 13,9 à 22,8 s elle parle du parc Uhuru. Extrait retenu 4,3-13,0 s.",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Wangari_Maathai (octobre 1989 : tour de 60 étages Kenya Times Media Trust dans le parc Uhuru, siège de KANU, parking de 2 000 voitures, statue de Moi ; lettres à l'UNEP, l'UNESCO, au haut-commissaire britannique ; 8 novembre 1989 le Parlement juge le Green Belt Movement bidon ; 15 novembre terrassements ; 11 décembre 1989 la Haute Cour rejette l'injonction ; Moi : « insects in their heads » ; janvier 1990 les investisseurs étrangers annulent ; grève de la faim 28 février 1992 à Freedom Corner, 3 mars 1992 assommée et hospitalisée)",
+  "https://fr.wikipedia.org/wiki/Wangari_Maathai (mêmes dates : octobre 1989, 15 novembre, 11 décembre, janvier 1990, 28 février et 3 mars 1992)",
+  "https://greenbeltmovement.org/node/910 (le complexe est abandonné début 1990)",
+  "https://nation.africa/kenya/news/park-that-wangari-fought-hard-for-kenyans-to-enjoy-stroll-rest-209244 (le parc Uhuru reste un espace public)",
+  "https://commons.wikimedia.org/wiki/File:Wangari_Maathai_BBC_Radio4_Desert_Island_Discs_1_Jul_2007_b007rd3j.flac (voix, CC BY 3.0)"
+ ]
+}

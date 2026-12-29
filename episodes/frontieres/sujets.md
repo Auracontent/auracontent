@@ -320,6 +320,7 @@ Rois, reines, guerriers, explorateurs, commerçants, savants, diplomates et pers
   ↳ recoupe l'Union africaine (série 11) : à fusionner si l'un est fait
 - [ ] Diallo Telli : premier secrétaire général de l'OUA, mort dans les prisons de Sékou Touré (1977) — archives libres à trouver
 - [ ] Wangari Maathai : le Green Belt Movement et le prix Nobel de la paix (2004)
+  - short : 2026-12-29-maathai-uhuru-1989 (l'épisode long reste à faire)
 - [ ] Cheikh Anta Diop : l'historien qui voulait écrire l'Afrique depuis ses sources — le laboratoire de Dakar, et les débats sur ses thèses
 
 ## Série 11 : Les grands événements de l'Afrique contemporaine

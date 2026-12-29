@@ -204,5 +204,71 @@
     }
    ]
   }
+ },
+ {
+  "source": "File:Wangari Maathai BBC Radio4 Desert Island Discs 1 Jul 2007 b007rd3j.flac",
+  "ecoute": {
+   "debut": 0.0,
+   "duree": 600.0,
+   "segments": [
+    {
+     "t0": 0.0,
+     "t1": 4.1,
+     "texte": "I was always conscious of the fact that whatever I do, I must not break the law.",
+     "traduction": "J'avais toujours conscience que quoi que je fasse, je ne devais pas enfreindre la loi.",
+     "langue": "en",
+     "qui": "Wangari Muta Maathai",
+     "par": "gemini-3.8-flash"
+    },
+    {
+     "t0": 4.3,
+     "t1": 13.0,
+     "texte": "But when you have a dictatorship, you'll be arrested anyway, no matter what you do, even within the law, because dictators are the law.",
+     "traduction": "Mais sous une dictature, on vous arrête de toute façon, quoi que vous fassiez, même dans le respect de la loi, car les dictateurs sont la loi.",
+     "langue": "en",
+     "qui": "Wangari Muta Maathai",
+     "par": "gemini-3.8-flash"
+    },
+    {
+     "t0": 13.9,
+     "t1": 22.8,
+     "texte": "One time we were trying to stop the acquisition or the privatization of the Uhuru Park, the open space in, in Nairobi, and we were trying to say that Nairobi as a city needs a large, green, open space.",
+     "traduction": "Une fois, nous essayions d'empêcher l'acquisition ou la privatisation du parc Uhuru, l'espace ouvert de Nairobi, et nous tentions de faire comprendre que Nairobi a besoin, en tant que ville, d'un grand espace vert ouvert.",
+     "langue": "en",
+     "qui": "Wangari Muta Maathai",
+     "par": "gemini-3.8-flash"
+    },
+    {
+     "t0": 28.0,
+     "t1": 39.5,
+     "texte": "And so, we would demonstrate, we would try to ensure that the construction does not take place. So you get arrested for picketing, almost.",
+     "traduction": "Et donc, nous manifestions, nous essayions de nous assurer que la construction n'ait pas lieu. Alors on vous arrête presque pour avoir fait du piquet de grève.",
+     "langue": "en",
+     "qui": "Wangari Muta Maathai",
+     "par": "gemini-3.8-flash"
+    }
+   ]
+  },
+  "qui": "WANGARI MAATHAI",
+  "titre": "PRIX NOBEL DE LA PAIX 2004",
+  "quand": "JUILLET 2007",
+  "ou": "BBC RADIO 4",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wangari_Maathai_BBC_Radio4_Desert_Island_Discs_1_Jul_2007_b007rd3j.flac",
+  "qualite": "personnalité",
+  "passages": [
+   {
+    "start": 4.3,
+    "end": 13.0,
+    "text": "But when you have a dictatorship, you'll be arrested anyway, no matter what you do, even within the law, because dictators are the law.",
+    "traduction": "Mais sous une dictature, on vous arrête de toute façon, même si vous respectez la loi, car les dictateurs sont la loi."
+   }
+  ],
+  "utilise_par": [
+   "2026-12-29-maathai-uhuru-1989"
+  ],
+  "notes": [
+   "2026-12-29-maathai-uhuru-1989 : Fichier « Wangari Maathai BBC Radio4 Desert Island Discs 1 Jul 2007 b007rd3j.flac » (Commons, BBC Radio 4, CC BY 3.0) écouté le 29/12/2026 par Gemini : 0:00 à 0:39 c'est Maathai seule ; 4,3 à 13,0 s : « But when you have a dictatorship, you'll be arrested anyway… because dictators are the law » ; 13,9 à 22,8 s elle parle du parc Uhuru. Extrait retenu 4,3-13,0 s."
+  ]
  }
 ]
