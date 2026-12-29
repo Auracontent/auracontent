@@ -14,7 +14,7 @@ REGLES = {"serie", "accroche", "retournement", "promesse", "aujourdhui", "boucle
 
 
 def _plan(**kw):
-    return {"slug": "2026-12-30-wagon", "header": "OISE · 60", "departement": {"code": "60", "nom": "Oise"}, "retournement": 6,
+    return {"slug": "wagon-compiegne", "header": "OISE · 60", "departement": {"code": "60", "nom": "Oise"}, "retournement": 6,
             "suivant": {"code": "75", "accroche": "l'homme qui a vendu la tour Eiffel"},
             "lines": [{"text": t} for t in TEXTES], **copy.deepcopy(kw)}
 
@@ -23,8 +23,8 @@ def _shots(aujourdhui=True):
     return [{"image": "a", "t0": 0, "t1": 3}, {"image": "b", "t0": 3, "t1": 6, "aujourdhui": aujourdhui}]
 
 
-def _regles(plan, history=(), shots=None):
-    errs, _ = lint.check(plan, _shots() if shots is None else shots, list(history))
+def _regles(plan, history=(), shots=None, date="2026-12-29"):
+    errs, _ = lint.check(plan, _shots() if shots is None else shots, list(history), date)
     return {e.split("]")[0][1:] for e in errs} & REGLES
 
 
@@ -33,8 +33,9 @@ def test_texte_valide_par_le_createur():
 
 
 def test_anciens_episodes_inchanges():
-    p = {"slug": "2026-12-28-x", "lines": [{"text": "Un."}]}
-    assert _regles(p) == {"boucle"}                                   # l'ancienne règle vaut toujours pour eux
+    p = {"slug": "calendrier-republicain-fin", "lines": [{"text": "Un."}]}      # le slug n'a pas de date : c'est le dossier qui compte
+    assert _regles(p, date="2026-12-28") == {"boucle"} and "serie" in _regles(p)
+    assert _regles(p, date="essai-x") == {"boucle"}                                   # l'ancienne règle vaut toujours pour eux
 
 
 @pytest.mark.parametrize("change,regle", [

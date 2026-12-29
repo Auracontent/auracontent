@@ -70,7 +70,7 @@ def _history(ep: Path) -> list[dict] | None:
 
 def check_plan(r: Renderer) -> None:
     """Règles éditoriales (lint.py) : les avertissements s'affichent, les erreurs bloquent la planche."""
-    errors, warnings = lint.check(r.plan, r.shots, _history(r.ep))
+    errors, warnings = lint.check(r.plan, r.shots, _history(r.ep), r.ep.name[:10])
     for w in warnings:
         print(f"   ⚠️ {w}")
     if errors:
@@ -242,7 +242,7 @@ def main(argv=None) -> int:
         if s == "fetch":
             commons.fetch(ep)
         elif s == "voice":
-            errs = lint.text_errors(json.loads((ep / "plan.json").read_text(encoding="utf-8")), _history(ep))
+            errs = lint.text_errors(json.loads((ep / "plan.json").read_text(encoding="utf-8")), _history(ep), ep.name[:10])
             if errs:                                # avant Gemini : une voix refusée ensuite gâche le quota du jour
                 raise SystemExit("texte refusé avant la voix (docs/mystery.md) :\n" + "\n".join(f"   ❌ {e}" for e in errs)
                                  + "\nCorrige les phrases de plan.json et relance voice.")

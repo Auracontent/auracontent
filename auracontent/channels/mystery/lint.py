@@ -144,11 +144,12 @@ def opens_on_date(text: str) -> bool:
     return bool(DATE_OPENING.match(head))
 
 
-def check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> tuple[list[str], list[str]]:
+def check(plan: dict, shots: list[dict], history: list[dict] | None = None,
+          date: str = "") -> tuple[list[str], list[str]]:
     """(erreurs, avertissements) pour un plan dont les plans `shots` ont leurs temps `t0`/`t1` résolus.
 
     `history` : les plans des épisodes précédents (du plus ancien au plus récent) ; None = pas de contrôle des tics
-    (anciens épisodes rendus à nouveau)."""
+    (anciens épisodes rendus à nouveau). `date` : celle du dossier (AAAA-MM-JJ), pour les règles de la série."""
     errors, warnings = [], []
     ok = plan.get("lint_ok", {}) or {}
 
@@ -158,7 +159,7 @@ def check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> t
     if history is not None:
         for m in tics(plan, history):
             err("tic", m)
-    if history is not None and str(plan.get("slug", ""))[:10] >= SERIE_SINCE:
+    if history is not None and re.match(r"\d{4}-\d{2}-\d{2}$", date) and date >= SERIE_SINCE:
         serie(plan, shots, history, err)
     # miniature (23/12/2026) : portrait en buste + phrase-choc, épisodes datés du 24/12/2026 ou après
     if str(plan.get("slug", ""))[:10] >= "2026-12-24":
@@ -254,8 +255,8 @@ def check(plan: dict, shots: list[dict], history: list[dict] | None = None) -> t
 TEXT_RULES = ("tic", "date", "longueur", "titre", "miniature", "serie", "accroche", "retournement", "promesse")
 
 
-def text_errors(plan: dict, history: list[dict] | None = None) -> list[str]:
+def text_errors(plan: dict, history: list[dict] | None = None, date: str = "") -> list[str]:
     """Règles qui ne dépendent que du texte : vérifiées AVANT la voix, pour ne pas dépenser le quota Gemini sur une
     voix que la planche refusera ensuite (Abomey, 12/12 : 119 mots refusés après génération, quota épuisé)."""
-    errors, _ = check(plan, [], history)
+    errors, _ = check(plan, [], history, date)
     return [e for e in errors if e.startswith(tuple(f"[{r}]" for r in TEXT_RULES))]
