@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw
 from auracontent.channels.frontieres import affiche, description, lint, miniatures, stats, timeline
 
 J = "2026-12-31"
-BON = {"miniature": ["PLUTÔT LA CENDRE"], "miniature_style": "visage"}
+BON = {"miniature": ["CE ROI A BRÛLÉ", "SON PROPRE PALAIS"], "miniature_style": "visage", "miniature_idee": "Un roi africain a brûlé son palais"}
 
 
 def _errs(regle, plan, date=J, history=()):
@@ -20,7 +20,9 @@ def _lignes(*fin):
 
 
 @pytest.mark.parametrize("change", [
-    {"miniature": ["BÉHANZIN", "IL BRÛLE SON PALAIS"]}, {"miniature": ["CENDRE"]}, {"miniature": ["un deux trois quatre cinq"]},
+    {"miniature": ["CENDRE"]}, {"miniature": ["un deux trois quatre cinq six sept huit neuf"]}, {"miniature": ["a b", "c", "d", "e"]},
+    {"miniature_idee": ""}, {"miniature_couleurs": ["or"]}, {"miniature_couleurs": ["or", "vert"]}, {"miniature_date": "le 26 février 1885"},
+    {"miniature_style": "recit", "miniature_images": ["@carte"]},
     {"miniature_style": "droite"}, {"miniature_lueur": "bleue"}, {"miniature_accent": "FEU"},
     {"miniature_decor": {"prompt": "a king on his throne, portrait"}}, {"miniature_decor": {"prompt": "soldiers at night"}}, {"miniature_decor": {}}])
 def test_miniature_refusee(change):
@@ -52,7 +54,7 @@ def test_visage_de_l_archive_et_zones_libres(monkeypatch):
 def test_six_formats_de_short_sans_repetition(monkeypatch):
     monkeypatch.setenv("MINIATURE_SANS_IA", "1")
     st = miniatures.STYLES["short"]; h = [{"miniature_style": s} for s in st]
-    assert len(st) == 7 and not miniatures.problemes({**BON, "miniature_style": st[0]}, h)
+    assert len(st) == 8 and not miniatures.problemes({**BON, "miniature_style": st[0]}, h)
     h = h[:6]; st = st[:6]
     for s in st[-3:]:
         assert any("déjà prise" in e for e in miniatures.problemes({**BON, "miniature_style": s, "miniature_images": ["a", "b"], "images": {"a": 1, "b": 2}}, h))
@@ -87,6 +89,18 @@ def test_composition_libre_garde_l_identite_et_alerte(monkeypatch):
         assert o[..., 2].mean() < o[..., 0].mean() + 3                     # l'archive bleue passe au noir et blanc chaud de la chaîne
         al = []; miniatures.libre(fmt, cal, "QUI CROIRE ?", {"y": .38}, alertes=al); assert any("visage" in m for m in al)
     al = []; miniatures.libre("short", cal, "QUI CROIRE ?", {"y": .9}, alertes=al); assert any("YouTube" in m for m in al)
+
+
+def test_recit_deux_images_date_et_bande():
+    p = {**BON, "miniature_style": "recit", "miniature_images": ["a", "@carte"], "images": {"a": 1}, "miniature_couleurs": ["blanc", "bande"], "miniature_date": "1884"}
+    assert not miniatures.problemes(p)
+    carte = miniatures.dessin("@carte", 540, 500); sans = miniatures.dessin("@afrique", 540, 500)
+    assert np.abs(np.asarray(carte).astype(int) - np.asarray(sans)).mean() > 3                      # la règle
+    al = []; o = miniatures.recit(Image.new("RGB", (900, 700), (120, 120, 120)), carte, "QUI A TRACÉ\nLES FRONTIÈRES\nDE L'AFRIQUE ?", ("a", "@carte"),
+                                  couleurs=["blanc", "bande", "or"], date="1884", alertes=al).astype(int)
+    rouge = (o[..., 0] > 135) & (o[..., 1] < 55) & (o[..., 2] < 60)
+    assert o.shape == (1920, 1080, 3) and not al and rouge[640:820, :300].mean() > 0.3 and not rouge[:miniatures.HAUT].any() and rouge[950:1100].mean() > 0.2
+    bas = o[1400:1700, 350:700]; assert (bas[..., 0] - bas[..., 2]).mean() > 25                       # le papier garde sa couleur
 
 
 def test_decor_ia_facultatif(tmp_path, monkeypatch):

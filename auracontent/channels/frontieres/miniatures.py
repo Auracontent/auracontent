@@ -2,12 +2,18 @@
 une lumière. Prend la suite de affiche.py quand le plan porte `"miniature_style"` ; les épisodes d'avant gardent la leur.
 
 plan.json :
-  "miniature": ["PLUTÔT LA CENDRE"]          un seul texte, 2 à 4 mots
+  "miniature": ["PLUTÔT LA CENDRE"]          long : un seul texte, 2 à 4 mots ; Short : 1 à 3 lignes, 8 mots au plus
+                                             (["QUI A TRACÉ", "LES FRONTIÈRES", "DE L'AFRIQUE ?"])
+  "miniature_idee": "Des Européens ont tracé les frontières de l'Afrique"   Short : ce qu'un inconnu comprend en la voyant seule
+  "miniature_couleurs": ["blanc", "bande", "or"]   Short « recit » et « libre » : une par ligne (bande : blanc sur rouge)
+  "miniature_date": "1884"                   Short « recit » et « libre », facultatif : étiquette rouge collée au titre
   "miniature_style"   long : "affiche" (sujet au centre, texte en haut), "droite" (sujet à droite, texte à gauche),
                       "gauche" (l'inverse)
                       Short : "visage" (gros plan, texte dessous), "scene" (l'archive entière), "geant" (mots géants derrière la
                       tête), "bord" (demi-visage au bord, mots empilés), "trio" (2 ou 3 archives en colonnes,
-                      `"miniature_images": ["a", "b", "c"]`), "objet" (texte en haut, objet éclairé dessous)
+                      `"miniature_images": ["a", "b", "c"]`), "objet" (texte en haut, objet éclairé dessous), "recit" (deux images, l'une au-dessus et
+                      l'autre au-dessous du texte : `"miniature_images": ["conference", "@carte"]`)
+                      « @carte » : l'Afrique en papier et ses frontières sous une règle, dessinée ; « @afrique » : sans règle
   "miniature_style": "libre"                 le réalisateur compose lui-même (Short ou long), selon l'histoire :
      "miniature_calques": [                    du fond vers l'avant ; x, y, taille en fractions de l'image
         {"image": "foule", "plein": true, "ombre": 0.5},                       archive plein cadre, assombrie
@@ -32,12 +38,16 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 from . import affiche as A
 
 SINCE = "2026-12-31"                      # épisodes datés de ce jour ou après : style obligatoire (lint)
-STYLES = {"long": ("affiche", "droite", "gauche", "libre"), "short": ("visage", "scene", "geant", "bord", "trio", "objet", "libre")}
+STYLES = {"long": ("affiche", "droite", "gauche", "libre"), "short": ("visage", "scene", "geant", "bord", "trio", "objet", "recit", "libre")}
+DESSINS = ("@carte", "@afrique")
+COULEURS = {"blanc": (255, 252, 246), "bande": (255, 252, 246), "or": (222, 178, 92), "rouge": (214, 50, 44)}
+HAUT = 340                                # Short : aucun texte au-dessus (recadré ou couvert par YouTube : la date en haut ne se voyait pas)
+SANG = (168, 20, 24)                       # bande peinte des Shorts « recit » et « libre »
 ECART = {"long": 1, "short": 3}         # composition différente des n épisodes précédents du même format
 LUEURS = {"chaude": (226, 132, 58), "rouge": (190, 44, 40), "feu": (255, 112, 30)}
 ROUGE = (184, 58, 44)
@@ -54,7 +64,17 @@ def problemes(plan: dict, precedents: list[dict] | None = None) -> list[str]:
     from .reconstitutions import FAUX_WORDS, HUMAIN, INTERDITS_REALISTE
     fmt = plan.get("format", "short"); styles = STYLES.get(fmt, STYLES["short"]); out = []
     rows = [str(x) for x in plan.get("miniature") or [] if str(x).strip()]
-    if len(rows) != 1 or not MOTS[0] <= mots(rows[0]) <= MOTS[1]:
+    if fmt == "short":
+        if not 1 <= len(rows) <= 3 or not 2 <= mots(" ".join(rows)) <= 8:
+            out.append("\"miniature\" : 1 à 3 lignes, 2 à 8 mots en tout, comprises sans le titre (« QUI A TRACÉ / LES FRONTIÈRES / DE L'AFRIQUE ? »)")
+        if mots(str(plan.get("miniature_idee") or "")) < 5:
+            out.append("\"miniature_idee\" : la phrase qu'un inconnu dirait en voyant la miniature seule ; si elle ne raconte pas l'histoire, change la miniature")
+        coul = plan.get("miniature_couleurs")
+        if coul is not None and (len(coul) != len(rows) or set(coul) - set(COULEURS)):
+            out.append(f"\"miniature_couleurs\" : une par ligne, parmi {', '.join(COULEURS)}")
+        if len(str(plan.get("miniature_date") or "")) > 12:
+            out.append("\"miniature_date\" : 12 signes au plus (« 1884 »)")
+    elif len(rows) != 1 or not MOTS[0] <= mots(rows[0]) <= MOTS[1]:
         out.append(f"\"miniature\" : un seul texte de {MOTS[0]} à {MOTS[1]} mots (« PLUTÔT LA CENDRE »), sans date ni sous-ligne")
     st = plan.get("miniature_style")
     if st not in styles:
@@ -82,17 +102,19 @@ def problemes(plan: dict, precedents: list[dict] | None = None) -> list[str]:
         if st == "libre" and len(vues) < 2 or st != "libre" and not 1 <= len(vues) <= 3:
             out.append("long : montre d'autres photos de la vidéo, \"miniature_photos\" (1 à 3 archives, autres que le sujet), "
                        "ou au moins 2 archives dans les calques")
-    connues = {**(plan.get("images") or {}), **(plan.get("reconstitutions") or {})}
+    connues = {**(plan.get("images") or {}), **(plan.get("reconstitutions") or {}), **dict.fromkeys(DESSINS)}
     perdues = [k for k in [*photos, *(c.get("image") for c in cal if isinstance(c, dict))] if k and k not in connues]
     if perdues:
         out.append(f"miniature : absentes de \"images\" : {', '.join(map(str, perdues))}")
-    absentes = [k for k in plan.get("miniature_images") or [] if k not in (plan.get("images") or {})]
+    if st == "recit" and len(plan.get("miniature_images") or []) != 2:
+        out.append("\"recit\" : \"miniature_images\", l'image du haut puis celle du bas")
+    absentes = [k for k in plan.get("miniature_images") or [] if k not in connues]
     if absentes:
         out.append(f"\"miniature_images\" : absentes de \"images\" : {', '.join(absentes)}")
     if plan.get("miniature_lueur", "chaude") not in LUEURS:
         out.append(f"\"miniature_lueur\" : {', '.join(LUEURS)}")
     acc = str(plan.get("miniature_accent") or "").upper()
-    if acc and rows and acc not in rows[0].upper().split():
+    if acc and rows and acc not in " ".join(rows).upper().split():
         out.append(f"\"miniature_accent\" « {acc} » n'est pas un mot de la miniature")
     dec = plan.get("miniature_decor")
     if dec is not None:
@@ -190,6 +212,8 @@ def _pose_sujet(o: np.ndarray, rgba: Image.Image, s: float, x0: float, y0: float
 
 def _lignes(texte: str, n: int) -> list[str]:
     """Le texte en `n` lignes au plus, équilibrées ; un « ? » ou « ! » reste avec son mot."""
+    if "\n" in texte:                                    # lignes choisies par le réalisateur
+        return [x.strip() for r in texte.split("\n") if (x := re.sub(r" ([?!])", "\u00a0\\1", r)).strip()]
     ms: list[str] = []
     for m in texte.split():
         if ms and not any(c.isalnum() for c in m):
@@ -223,8 +247,71 @@ def _texte(im: Image.Image, lignes: list[str], police, taille: int, maxw: int, x
     return g, dr, int(y - hl * 0.30)
 
 
+def dessin(nom: str, W: int = 1080, H: int = 1000) -> Image.Image:
+    """L'Afrique découpée dans du papier, ses frontières d'aujourd'hui à l'encre, une règle posée dessus (« @carte »)."""
+    import json
+
+    from config.settings import ASSETS_DIR
+    lit = lambda f: json.loads((ASSETS_DIR / "frontieres" / f).read_text(encoding="utf-8"))     # noqa: E731
+    S = 2; w, h = W * S, H * S; r = np.random.default_rng(4)
+    veines = cv2.resize(r.normal(0, 1, (h // 5, 14)).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)
+    bois = np.array((44, 33, 26), np.float32) + veines[..., None] * np.array((7, 6, 5), np.float32)
+    k = h * 0.98 / 74; P = lambda c: [(w * 0.47 + (x - 17.5) * k, h * 0.50 - (y - 1.5) * k) for x, y in c]     # noqa: E731
+    m = Image.new("L", (w, h)); d = ImageDraw.Draw(m)
+    for t in lit("afrique.json"):
+        d.polygon(P(t), fill=255)
+    a = np.asarray(m).astype(np.float32) / 255
+    ombre = cv2.GaussianBlur(np.roll(a, (14 * S, 10 * S), (0, 1)), (0, 0), 14 * S) * 0.75
+    papier = np.array((205, 172, 126), np.float32) * (0.80 + 0.36 * A._brume(w, h, 260, 9)[..., None])
+    papier *= (1 - 0.30 * (cv2.GaussianBlur(1 - a, (0, 0), 12 * S) * a))[..., None]
+    o = bois * (1 - ombre[..., None]); o = o * (1 - a[..., None]) + papier * a[..., None]
+    im = Image.fromarray(np.clip(o, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
+    for t in lit("frontieres_actuelles.json"):
+        for c in (t if t and isinstance(t[0][0], list) else [t]):
+            d.line(P(c), fill=(52, 34, 22), width=3 * S, joint="curve")
+    if nom == "@carte":
+        lr, hr = int(w * 0.66), 92 * S; rg = Image.new("RGBA", (lr, hr), (0, 0, 0, 0)); q = ImageDraw.Draw(rg)
+        for y in range(hr):
+            v = int(176 - 46 * abs(y / hr - 0.35)); q.line((0, y, lr, y), fill=(v, v, v - 4, 255))
+        f = A._sans(600, 90)(20 * S)
+        for i in range(0, lr // (9 * S)):
+            x = i * 9 * S; q.line((x, 0, x, (30 if i % 10 == 0 else 20 if i % 5 == 0 else 12) * S), fill=(30, 28, 27, 255), width=S)
+            if i % 10 == 0:
+                q.text((x + 4 * S, 32 * S), str(i // 10), font=f, fill=(30, 28, 27, 255))
+        rg = rg.rotate(-19, expand=True, resample=Image.BICUBIC); pos = (int(w * 0.40), int(h * 0.24))
+        so = Image.new("L", im.size); so.paste(rg.getchannel("A"), (pos[0] + 8 * S, pos[1] + 16 * S))
+        im.paste(Image.new("RGB", im.size, (8, 5, 4)), (0, 0), so.filter(ImageFilter.GaussianBlur(9 * S)).point(lambda v: int(v * 0.7)))
+        im.paste(rg, pos, rg)
+    return im.resize((W, H), Image.LANCZOS)
+
+
+def _bande(im: Image.Image, x0: float, y0: float, x1: float, y1: float, graine: int = 0) -> None:
+    """Un coup de peinture rouge aux bords irréguliers."""
+    r = np.random.default_rng(graine); n = 46; e = (y1 - y0) * 0.055
+    haut = [(x0 + (x1 - x0) * i / n, y0 + r.normal(0, e) * 0.6) for i in range(n + 1)]
+    bas = [(x0 + (x1 - x0) * i / n, y1 + r.normal(0, e) * 0.6) for i in range(n, -1, -1)]
+    dr = [(x1 + r.uniform(-8, 26), y0 + (y1 - y0) * i / 9) for i in range(1, 9)]; ga = [(x0 - r.uniform(-8, 26), y1 - (y1 - y0) * i / 9) for i in range(1, 9)]
+    m = Image.new("L", im.size); ImageDraw.Draw(m).polygon([*haut, *dr, *bas, *ga], fill=255)
+    t = cv2.resize(r.normal(0, 1, (im.height // 3, 10)).astype(np.float32), im.size, interpolation=cv2.INTER_CUBIC)
+    c = np.clip(np.array(SANG, np.float32) * (1 + 0.10 * t[..., None]), 0, 255).astype(np.uint8)
+    im.paste(Image.fromarray(c), (0, 0), m.filter(ImageFilter.GaussianBlur(1.2)))
+
+
+def _serif_plein(t: int):
+    """Fraunces aux déliés épais : lisible en tout petit (le « 4 » de 1884 disparaissait)."""
+    return A._police("Fraunces-Variable.ttf", t, weight=900, optical=20)
+
+
+def recit(haut: Image.Image, bas: Image.Image, texte: str, noms: tuple[str, str] = ("haut", "bas"), **k) -> np.ndarray:
+    """Short : une image, la question, une seconde image qui y répond ou la complique."""
+    t = {"y": 0.535, "taille": 0.075, "police": "serif", **(k.pop("t", None) or {})}
+    return libre("short", [({"image": noms[0], "plein": True, "zone": [0, 0.53], "ombre": 0.12}, haut),
+                           ({"image": noms[1], "plein": True, "zone": [0.56, 1.0], "ombre": 0.05}, bas)], texte, t, **k)
+
+
 def libre(fmt: str, calques: list[tuple[dict, Image.Image]], texte: str, t: dict | None = None, accent: str = "", lueur: str = "chaude",
-          decor_im: Image.Image | None = None, alertes: list[str] | None = None) -> np.ndarray:
+          decor_im: Image.Image | None = None, alertes: list[str] | None = None, couleurs: list[str] | None = None,
+          date: str = "") -> np.ndarray:
     """Composition du réalisateur : ses calques, son texte ; la palette, les polices et la finition restent celles de la chaîne.
     `alertes` reçoit ce qui gêne la lecture (texte sur un visage, hors cadre, dans la zone de YouTube)."""
     long = fmt == "long"; W, H = (1920, 1080) if long else (1080, 1920); t = t or {}; al = alertes if alertes is not None else []
@@ -232,16 +319,25 @@ def libre(fmt: str, calques: list[tuple[dict, Image.Image]], texte: str, t: dict
     sujets = [c for c, _ in calques if not c.get("plein")]
     c0 = sujets[-1] if sujets else {"x": 0.5, "y": 0.4}
     o = _fond(W, H, c0["x"] * W, c0["y"] * H, LUEURS[lueur], decor_im, lueur == "feu")
-    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); zones = False
     for c, im in calques:
         im = im.convert("RGB"); coul = LUEURS[c.get("lumiere", lueur)]; clair = 1 - float(c.get("ombre", 0.45 if c.get("plein") else 0))
         if c.get("plein"):
-            g = _couvre(Image.fromarray(np.clip(A._nb(im), 0, 255).astype(np.uint8)).convert("RGB"), W, H)[..., 0]
-            p = A._ton(g) * clair
+            y0, y1 = (int(H * v) for v in c.get("zone", (0, 1)))
+            if str(c.get("image", "")).startswith("@") or c.get("couleur"):      # dessin du moteur : ses couleurs
+                b = _couvre(im, W, y1 - y0)
+            else:
+                b = A._ton(_couvre(Image.fromarray(np.clip(A._nb(im), 0, 255).astype(np.uint8)).convert("RGB"), W, y1 - y0)[..., 0])
+            p = np.zeros((H, W, 3), np.float32); p[y0:y1] = b * clair
             if c.get("lumiere"):                          # la couleur entre par un côté, comme une lampe
                 b = np.clip((xx / W if c.get("cote") != "gauche" else 1 - xx / W) - 0.5, 0, 1) * 1.8
                 p = p * (1 + b[..., None] * (np.array(coul, np.float32) / 128 - 1))
-            o = o * 0.10 + p * 0.90; continue
+            m = np.ones((H, W, 1), np.float32) * 0.90        # une zone se fond dans la nuit, côté texte
+            if y0 > 0:
+                m *= np.clip((yy - y0) / 150, 0, 1)[..., None]
+            if y1 < H:
+                m *= np.clip((y1 - yy) / 190, 0, 1)[..., None]
+            o = o * (1 - m) + p * m; zones = zones or "zone" in c; continue
         h, x, y = c["taille"] * H, c["x"] * W, c["y"] * H; d = face = None
         if c.get("detoure", True):
             try:
@@ -267,8 +363,8 @@ def libre(fmt: str, calques: list[tuple[dict, Image.Image]], texte: str, t: dict
             x0, y0 = x - (xs.min() + xs.max()) / 2 * s, y - (ys.min() + ys.max()) / 2 * s
         o2 = _pose_sujet(o, d, s, x0, y0, coul, not face, 1 if x >= W / 2 else -1); o = o2 * clair + o * (1 - clair)
     if not long:
-        o = A._voile(o, np.clip((yy - 1400) / 260, 0, 1) * 0.94)
-    serif = t.get("police", "serif" if long else "sans") == "serif"; pol = A._serif if serif else A._sans(900, 74)
+        o = A._voile(o, np.clip((yy - 1400) / 260, 0, 1) * (0.30 if zones else 0.94))
+    serif = t.get("police", "serif" if long else "sans") == "serif"; pol = A._sans(900, 74) if not serif else A._serif if long else _serif_plein
     ls = _lignes(texte, max(1, min(3, int(t.get("lignes", 2))))); centre = t.get("aligne", "centre") != "gauche"
     maxw = min(W - 110, int(float(t.get("largeur", 0.9)) * W)); taille = int(float(t.get("taille", 0.2 if long else 0.1)) * H * 1.35)
     f = min((A._ajuste(l, pol, taille, maxw) for l in ls), key=lambda f: f.size); b = f.getbbox("H"); hl = b[3] - b[1]
@@ -276,13 +372,30 @@ def libre(fmt: str, calques: list[tuple[dict, Image.Image]], texte: str, t: dict
     x, y = float(t.get("x", 0.5)) * W, float(t.get("y", 0.75 if long else 0.62)) * H - ht / 2
     bx = (x - lg / 2, y, x + lg / 2, y + ht) if centre else (x, y, x + lg, y + ht)
     o = A._voile(o, np.exp(-(((xx - (bx[0] + bx[2]) / 2) / (lg * 0.62 + 90)) ** 4 + ((yy - y - ht / 2) / (ht * 0.62 + 90)) ** 4)) * 0.45)
-    im = A._fini(o); g, dr, bas = _texte(im, ls, pol, f.size, maxw, x, y, accent, A.OR_DOUX if lueur == "feu" or not serif else ROUGE, centre)
+    im = A._fini(o)
+    if couleurs and len(couleurs) == len(ls):
+        for i, (l, q) in enumerate(zip(ls, couleurs)):
+            lw = f.getlength(l); xl = x - lw / 2 if centre else x; yl = y + i * hl * 1.42 - (0.05 * hl * len(ls))
+            if q == "bande":
+                _bande(im, max(-30, xl - 42), yl - hl * 0.26, min(W + 30, xl + lw + 42), yl + hl * 1.24, i)
+                ImageDraw.Draw(im).text((xl, yl - b[1]), l, font=f, fill=COULEURS[q])
+            else:
+                A._ecrit(im, (xl, yl - b[1]), l, f, COULEURS[q], flou=16)
+        g, dr, bas = int(bx[0]), int(bx[2]), int(bx[3])
+    else:
+        g, dr, bas = _texte(im, ls, pol, f.size, maxw, x, y, accent, A.OR_DOUX if lueur == "feu" or not serif else ROUGE, centre)
+    by = bx[1] - (0.31 * hl if couleurs and couleurs[0] == "bande" else 0)
+    if date:
+        fd = pol(120 if not long else 90); lw = fd.getlength(date); bd = fd.getbbox("0"); hd = bd[3] - bd[1]; yd = by - hd * 1.95
+        if yd < (HAUT if not long else 40):                 # pas la place au-dessus : sous le titre
+            yd = bas + hd * 0.75
+        _bande(im, -30, yd - hd * 0.32, 70 + lw + 56, yd + hd * 1.32, 7); ImageDraw.Draw(im).text((70, yd - bd[1]), date, font=fd, fill=COULEURS["blanc"])
     if t.get("trait"):
         ImageDraw.Draw(im).rectangle((max(g, 40), bas + 14, min(dr, W - 40), bas + 30), fill=A.BRIQUE)
     for nom, (a0, b0, a1, b1) in tetes:
         if min(a1, bx[2]) > max(a0, bx[0]) and min(b1, bx[3]) > max(b0, bx[1]):
             al.append(f"le texte couvre le visage de « {nom} » : déplace \"miniature_texte\"")
-    if bx[0] < 30 or bx[2] > W - 30 or bx[1] < (30 if long else 240):
+    if bx[0] < 30 or bx[2] > W - 30 or bx[1] < (30 if long else HAUT):
         al.append("le texte sort du cadre visible : déplace-le ou réduis-le")
     if not long and bx[3] > 1500 or long and bx[3] > H - 30 or long and bx[2] > W * 0.86 and bx[3] > H * 0.87:
         al.append("le texte passe sous l'interface de YouTube (quart bas d'un Short, minuteur en bas à droite d'un long)")
@@ -294,7 +407,7 @@ def _geant(dec, face, texte: str, accent: str, coul, decor_im, feu: bool) -> np.
     W, H = 1080, 1920; ls = _lignes(texte, 2)
     im = A._fini(_fond(W, H, W / 2, 900, coul, decor_im, feu))
     f = min((A._ajuste(t, A._sans(900, 68), 420, W - 90) for t in ls), key=lambda f: f.size)
-    _, _, bas = _texte(im, ls, A._sans(900, 68), f.size, W - 90, W / 2, 262, accent, A.OR_DOUX if feu else ROUGE, True)
+    _, _, bas = _texte(im, ls, A._sans(900, 68), f.size, W - 90, W / 2, HAUT, accent, A.OR_DOUX if feu else ROUGE, True)
     s = 760 / face[2]; haut = bas - 34                   # le sommet du crâne passe juste devant le bas des lettres
     x0, y0 = W / 2 - face[0] * s, haut - (face[1] - face[2] / 2) * s
     o = _pose_sujet(np.asarray(im).astype(np.float32), dec, s, x0, y0, coul, False, 1)
@@ -381,7 +494,7 @@ def compose(fmt: str, archive: Image.Image, texte: str, style: str, accent: str 
             ys, xs = np.nonzero(np.asarray(dec.getchannel("A")) > 128)
             bw, bh = xs.max() - xs.min() + 1, ys.max() - ys.min() + 1
             mw, mh, y1 = ((800, 960, 1020) if style != "affiche" else (1200, 760, 1050)) if long else (
-                (940, 830, 1490) if style == "objet" else (940, 1000, 1130))
+                (940, 760, 1500) if style == "objet" else (940, 1000, 1130))
             s = min(mw / bw, mh / bh); x0 = cx - (xs.min() + bw / 2) * s; y0 = y1 - (ys.min() + bh) * s
             cy = y1 - bh * s / 2
         o = _fond(W, H, cx, cy, coul, decor_im, lueur == "feu", photos)
@@ -418,7 +531,7 @@ def compose(fmt: str, archive: Image.Image, texte: str, style: str, accent: str 
         _texte(im, ls, A._sans(900, 74), f.size, 480, 106, y, accent, A.OR_DOUX, False)
         return np.asarray(im)
     if style == "objet":
-        g, dr, bas = _texte(im, _lignes(texte, 2), A._serif, 210, W - 120, W / 2, 270, accent, rouge, True)
+        g, dr, bas = _texte(im, _lignes(texte, 2), A._serif, 210, W - 120, W / 2, HAUT, accent, rouge, True)
         return np.asarray(im)
     ls = _lignes(texte, 2)
     y = H * (y_texte if y_texte is not None else 0.17) if dec is None else 1130
