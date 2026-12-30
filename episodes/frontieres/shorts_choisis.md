@@ -15,7 +15,7 @@ Les lignes `[x]` sont faites, les lignes `[-]` sont reportées, avec la raison. 
   - série : La colonisation et les résistances africaines
   - images : portrait de Bassano (Londres, 1882) et photo vers 1875 sur Commons ; gravures de presse de 1879-1882
   - à dire aussi : le retour de 1883 tourne mal, ses rivaux le battent peu après
-- [ ] 3 frontières africaines tracées à la règle qui n'ont aucun sens — Regardez cette ligne droite sur la carte : voici comment un coup de crayon a séparé des peuples entiers.
+- [x] 3 frontières africaines tracées à la règle qui n'ont aucun sens — Regardez cette ligne droite sur la carte : voici comment un coup de crayon a séparé des peuples entiers. → 2026-12-29-frontieres-a-la-regle
   - série : La colonisation et les résistances africaines
   - pistes : Égypte-Soudan (22e parallèle et Bir Tawil), Namibie-Botswana ; carte animée
   - à vérifier : pour chaque tracé, l'accord, sa date et le peuple réellement séparé
@@ -58,7 +58,7 @@ Les lignes `[x]` sont faites, les lignes `[-]` sont reportées, avec la raison. 
   - série : La colonisation et les résistances africaines
   - images : gravure de The Graphic (31 décembre 1887), portraits ; chercher un exemplaire libre, pas celui d'une agence
   - à vérifier : la promesse exacte de Johnston (sources : Hansard 1888, Cambridge University Press 2021)
-- [ ] Hendrik Witbooi, Namibie 1886-1894 — un chef africain répond par écrit aux Allemands, et ses lettres sont aujourd'hui protégées par l'UNESCO
+- [x] Hendrik Witbooi, Namibie 1886-1894 — un chef africain répond par écrit aux Allemands, et ses lettres sont aujourd'hui protégées par l'UNESCO → 2026-12-30-witbooi-ne-repond-qu-a-dieu
   - série : La colonisation et les résistances africaines
   - images : portraits, livre de Leutwein (Project Gutenberg 59088, 176 illustrations) ; citer une de ses lettres mot pour mot
 - [ ] Amílcar Cabral, Conakry, 20 janvier 1973 — il prépare l'indépendance pendant des années et est assassiné huit mois avant (semaine du 2027-01-18)
