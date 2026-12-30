@@ -1,0 +1,101 @@
+"""Miniatures « une idée », ouverture et fin nettes des Shorts, pont vers les longs (30/12/2026, demandes du créateur)."""
+import json
+
+import numpy as np
+import pytest
+from PIL import Image, ImageDraw
+
+from auracontent.channels.frontieres import affiche, description, lint, miniatures, stats, timeline
+
+J = "2026-12-31"
+BON = {"miniature": ["PLUTÔT LA CENDRE"], "miniature_style": "visage"}
+
+
+def _errs(regle, plan, date=J, history=()):
+    return [e for e in lint.text_errors(plan, list(history), date) if e.startswith(f"[{regle}]")]
+
+
+def _lignes(*fin):
+    return [{"text": t} for t in ("Un président perd l'élection et s'en va.", "Lusaka, 1991.", "Il obtient 24 % des voix.", *fin)]
+
+
+@pytest.mark.parametrize("change", [
+    {"miniature": ["BÉHANZIN", "IL BRÛLE SON PALAIS"]}, {"miniature": ["CENDRE"]}, {"miniature": ["un deux trois quatre cinq"]},
+    {"miniature_style": "droite"}, {"miniature_lueur": "bleue"}, {"miniature_accent": "FEU"},
+    {"miniature_decor": {"prompt": "a king on his throne, portrait"}}, {"miniature_decor": {"prompt": "soldiers at night"}}, {"miniature_decor": {}}])
+def test_miniature_refusee(change):
+    assert not miniatures.problemes(BON) and miniatures.problemes({**BON, **change})
+    assert _errs("miniature", {"lines": _lignes(), **BON, **change}) and not _errs("miniature", {"lines": _lignes(), **BON, **change}, "2026-12-30")
+
+
+def test_composition_differente_du_long_precedent():
+    p = {"format": "long", "miniature": ["QUI CROIRE ?"], "miniature_style": "droite"}
+    assert miniatures.problemes(p, p) and not miniatures.problemes(p, {**p, "miniature_style": "affiche"})
+    assert _errs("miniature", {**p, "lines": _lignes()}, history=[p, {"format": "short"}])
+
+
+def test_visage_de_l_archive_et_zones_libres(monkeypatch):
+    a = Image.new("L", (1000, 1400)); d = ImageDraw.Draw(a); d.ellipse((380, 200, 620, 540), fill=255); d.rectangle((300, 520, 700, 1400), fill=255)
+    im = Image.new("RGB", a.size, (128, 110, 90)); rgba = im.convert("RGBA"); rgba.putalpha(a)
+    monkeypatch.setattr(affiche, "detoure", lambda _: rgba)
+    for st in miniatures.STYLES["long"]:
+        o = miniatures.compose("long", im, "QUI CROIRE ?", st, visage=[.5, .26, .24])
+        creme = np.abs(o.astype(int) - np.array(affiche.CREME)).sum(-1) < 60
+        assert o.shape == (720, 1280, 3) and creme.mean() > 0.01
+        cx = {"affiche": .5, "droite": .735, "gauche": .265}[st]; cy = .648 if st == "affiche" else .444
+        assert not creme[int(720 * cy) - 90:int(720 * cy) + 90, int(1280 * cx) - 60:int(1280 * cx) + 60].any()     # rien sur le visage
+    o = miniatures.compose("short", im, "VICTOIRE SANS LENDEMAIN", "visage", visage=[.5, .26, .24])
+    creme = np.abs(o.astype(int) - np.array(affiche.CREME)).sum(-1) < 60
+    assert o.shape == (1920, 1080, 3) and creme[1100:1560].mean() > 0.02 and not creme[1600:].any()
+
+
+def test_decor_ia_facultatif(tmp_path, monkeypatch):
+    from auracontent.channels.frontieres import reconstitutions as R
+    p = {"miniature_decor": {"prompt": "earthen palace walls at night"}}
+    monkeypatch.setattr(R, "generate_one", lambda *a, **k: (_ for _ in ()).throw(R.Indisponible("quota")))
+    assert miniatures.decor(tmp_path, p) is None and miniatures.decor(tmp_path, {}) is None       # le moteur peint le fond
+    assert "IA" in description.miniature_line(p) and not description.miniature_line({})
+
+
+def test_fin_du_short():
+    q = {"question_ecran": "Ce président avait-il le choix ?"}
+    assert not _errs("chute", {"lines": _lignes("La Zambie change alors de drapeau politique."), **q})
+    assert _errs("chute", {"lines": _lignes("Le président perd l'élection de 1991 et s'en va."), **q})
+    assert _errs("chute", {"lines": _lignes("Qui l'a remplacé ?"), **q})
+    assert not _errs("chute", {"lines": _lignes("Le président perd l'élection de 1991 et s'en va."), **q}, "2026-12-30")
+    assert not _errs("ecran", {"lines": _lignes(), **q})
+    for m in ("", "Quel autre roi voulez-vous voir ?", "Tu connaissais ce président ?", "Ce président devait-il vraiment quitter le pouvoir après cette élection perdue ?"):
+        assert _errs("ecran", {"lines": _lignes(), "question_ecran": m})
+
+
+def test_short_net_seulement_les_nouveaux_shorts():
+    p = {"hook": ["A"], "end_title": "X"}
+    n = timeline.short_net(p, J)
+    assert n["net"] and n["end_title"] == "" and n["end_card_seconds"] == timeline.QUEUE_NETTE and n["hook"] == ["A"]
+    assert timeline.short_net(p, "2026-12-30") is p and timeline.short_net(p, None) is p
+    assert timeline.short_net({"format": "long"}, J) == {"format": "long"}
+
+
+def test_paroles_des_la_premiere_image(tmp_path):
+    from auracontent.channels.frontieres.frames import Renderer
+    ep = tmp_path / f"{J}-essai"; (ep / "img").mkdir(parents=True); (ep / "voice").mkdir()
+    Image.new("RGB", (1200, 1600), (20, 20, 20)).save(ep / "img" / "a.jpg")
+    t = ["Un président perd l'élection.", "Il s'en va."]
+    (ep / "voice" / "timing.json").write_text(json.dumps({"duration": 9.0, "lines": [
+        {"t0": 4.0 * i, "t1": 4.0 * i + 3, "text": x} for i, x in enumerate(t)]}))
+    (ep / "plan.json").write_text(json.dumps({"lines": [{"text": x} for x in t], "hook": ["IL PERD"], "hook_date": "1991", "end_title": "FIN",
+        "question_ecran": "Avait-il le choix ?", "shots": [{"from": 0, "to": "fin", "image": "a", "keys": [[0, .5, .5, .6]]}]}))
+    tl = timeline.load(ep); r = Renderer(ep, tl)
+    assert r.hook is None and abs(tl.dur - (timeline.LEAD_IN + 7.0 + timeline.QUEUE_NETTE)) < 0.01       # le silence de fin est coupé
+    assert (r.frame(0)[1150:1450, 70:700] > 235).all(-1).mean() > 0.1                                   # la phrase, dès l'image 0
+    rouge = lambda f: ((f[190:450, :, 0] > 170) & (f[190:450, :, 1] < 70)).mean()     # noqa: E731
+    assert rouge(r.frame(0)) < 0.01 < 0.08 < rouge(r.frame(tl.nframes - 1))
+
+
+def test_description_et_pont():
+    assert "À voir aussi : Suez\nhttps://" in description.video_liee({"video_liee": {"titre": "Suez", "url": "https://youtu.be/x"}})
+    assert _errs("video_liee", {"lines": _lignes(), "video_liee": {"titre": "x", "url": "http://ailleurs.fr"}})
+    v = lambda i, t, n, f: {"id": i, "title": t, "views": n, "fmt": f}     # noqa: E731
+    txt = "\n".join(stats.ponts([v("a", "Nkrumah libère le Ghana", 100, "short"), v("b", "Kaunda perd l'élection", 900, "short"),
+                                 v("c", "Un roi", 90, "short"), v("d", "Nkrumah : sa statue a été décapitée", 50, "long")]))
+    assert "**Relier** « Nkrumah" in txt and "watch?v=d" in txt and "**Prolonger** « Kaunda" in txt and "Un roi" not in txt

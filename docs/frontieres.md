@@ -82,8 +82,8 @@ lancé la chaîne).
   - **Signalement** : dans la vidéo, toute reconstitution porte l'étiquette « RECONSTITUTION » (IBM Plex Mono, en
     bas à gauche) tant qu'elle est à l'écran ; la description a une rubrique « Images » qui sépare archives et
     reconstitutions ; dès qu'une reconstitution réaliste apparaît (vidéo ou miniature), la case YouTube « contenu
-    modifié ou synthétique » est cochée (elle l'est déjà pour la voix). Sur la miniature, une petite mention
-    « reconstitution » discrète.
+    modifié ou synthétique » est cochée (elle l'est déjà pour la voix). Miniature avec un décor généré : la description
+    le dit (30/12/2026 : plus de petite mention sur l'image, illisible sur téléphone).
   - **Jamais** : retoucher ou « améliorer » une archive par IA (un visage agrandi par IA invente des traits), ni
     mélanger archive et éléments générés dans une même image sans le dire.
   - **Miniatures** : deux variantes en 1280 x 720 par épisode (pour « Tester et comparer »), avec leurs fiches,
@@ -243,12 +243,13 @@ durée suit la matière.
 - **Une info nouvelle toutes les 2 à 3 s** : chaque phrase apporte un fait qui fait avancer l'histoire ou monter la
   question. Rien qui plante seulement le décor.
 - **Une question ouverte dès l'accroche, résolue à la fin seulement** : le spectateur reste pour la réponse.
-- **Fin qui boucle** (refusée sinon : `[boucle]`) : la dernière archive est celle du début, et la dernière phrase
-  renvoie à la première, si bien qu'on enchaîne sur le début sans s'en rendre compte.
+- **Fin nette, boucle par l'image** (30/12/2026, conseils de YouTube Studio ; 11 de nos 17 fins redisaient l'accroche) : la
+  dernière archive est celle du début (`[boucle]`), mais la dernière phrase est **un fait nouveau ou une citation**, jamais un
+  résumé ni l'accroche redite (`[chute]`). La voix ne finit pas sur une question : elle est à l'écran (`"question_ecran"`).
 - **La phrase 0 ne commence jamais par une date** : elle dit le paradoxe en 9 à 14 mots, au présent ; la date vient
   en phrase 1 ou 2.
 - Structure : **accroche** paradoxale qui ouvre la question (phrase 0) → 2 ou 3 faits qui montent →
-  **retournement** sur sa propre ligne → **chute** courte qui répond à la question et renvoie à la 1re phrase.
+  **retournement** sur sa propre ligne → **chute** : le dernier fait, qui répond à la question. Puis plus rien.
 - **Le retournement n'a pas de formule** : c'est un **fait**, dit sec, que le silence d'avant (`pause` 0,6 à 0,9 s)
   suffit à annoncer : une date qui tombe, un chiffre, un nom, une action, une citation courte d'époque. Change de
   procédé d'un épisode à l'autre : relis les retournements des 3 derniers épisodes avant d'écrire le tien.
@@ -505,6 +506,7 @@ Couleurs, polices et filigrane sont ceux de la chaîne (moteur, et section `marq
 jaune ; charte du 23/12/2026, voir « Positionnement ») : mots clés en blanc sur bandeau rouge, titres en Archivo étroite comme le logo, disque « AF »
 en haut à gauche des Shorts ; sur un épisode long, le nom « AVANT LES FRONTIÈRES » (avec une ombre douce) en haut à gauche. Le carton final ne montre que le titre de l'histoire (`end_title`), sans « abonne-toi ».
 
+- Shorts datés du 31/12/2026 et après : `hook`, `hook_date` et `end_title` ne s'affichent plus (section 14) ; mets `"question_ecran"`.
 - `"hook"` : 2 ou 3 lignes de 22 caractères au plus, affichées 3,6 s ; la dernière (en or) est le retournement ; la 1re (ou la date) est sur la bande rouge.
 - `"header"` : le sujet et l'année (« LE ROI REQUIN D'ABOMEY · 1892 »), affiché ensuite en haut ; jamais le nom de la chaîne (déjà dans le filigrane : ignoré).
 - `"stamps"` : 1 à 3 tampons rouges au plus (`RENDU`, `129 ANS`), posés sur le mot, jamais sur un visage.
@@ -602,20 +604,24 @@ Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits i
 - **Miniature personnalisée** (22/12/2026, automatique) : `upload` fabrique `out/cover.jpg` (`Renderer.cover`) et la
   dépose avec la vidéo ; après la publication, `publisher.yml` la pose sur YouTube une fois la vidéo traitée
   (`youtube_thumbs.py`, section `publish.miniatures` des deux YAML ; reprise chaque jour tant que YouTube traite
-  encore). Style « documentaire » (`affiche.py`, choix du
-  créateur, 24/12/2026), Shorts et formats longs, esprit Arte : une archive en noir et blanc, des dégradés, trois lignes ;
-  **aucun logo**, aucun contour noir épais, aucun bloc opaque, **jamais de texte sur le visage**. À écrire dans `plan.json`
-  à chaque épisode, puis regarder `out/cover.jpg` :
-  - Short : `"miniature": ["ÉLU DEPUIS SA CELLULE", "COMMENT IL A LIBÉRÉ UN PAYS"]` (ligne choc de 2 à 4 mots, puis
-    sous-ligne) et `"miniature_date": "1951 • ACCRA"` ;
-  - Long : `"miniature": ["BÉHANZIN", "IL BRÛLE SON PALAIS", "L'ultime résistance face à l'invasion"]` (titre de 1 ou 2 mots,
-    accroche de 3 ou 4 mots, sous-titre court), `"miniature_date": "1892 — HISTOIRE DU DAHOMEY"` et
-    `"miniature_fond": "<clé>"` : une 2e archive de l'épisode (lieu, foule) fondue dans la brume, à droite ;
+  encore). Style « une idée » (`miniatures.py`, 30/12/2026, demande du créateur d'après YouTube Studio ; obligatoire pour les épisodes datés du
+  31/12/2026 et après, `[miniature]`) : **un sujet, un seul texte de 2 à 4 mots, une lumière**. Plus de date, de sous-ligne ni de
+  phrase grise. Le texte ne répète pas le titre : il ouvre une tension (« PLUTÔT LA CENDRE », « QUI CROIRE ? »). Jamais de texte sur un
+  visage, jamais une affirmation fausse. À écrire dans `plan.json` à chaque épisode, puis regarder `out/cover.jpg` :
+  - `"miniature": ["QUI CROIRE ?"]`, `"miniature_accent": "CROIRE"` (facultatif, le mot en couleur) ;
+  - `"miniature_style"` : long `affiche` (sujet au centre, texte en haut), `droite` (sujet à droite), `gauche` ; **jamais celle de
+    l'épisode long précédent**. Short : `visage` (gros plan) ou `scene` (l'archive entière ; `"miniature_y"` place le texte hors
+    des visages). Le quart bas du Short reste vide : YouTube y pose son titre ;
+  - `"miniature_lueur"` : `chaude`, `rouge` ou `feu` (braises : seulement si l'histoire parle d'un feu) ;
+  - `"miniature_decor": {"prompt": "earthen palace walls at night, smoke", "seed": 3}` : **décor généré par IA** (gratuit, Cloudflare ;
+    permis par le créateur le 30/12/2026) : un lieu, une matière, un ciel, sans personne. Facultatif ; sans réponse du service, le
+    moteur peint le fond. Une reconstitution (objet, lieu) peut aussi être le sujet (`miniature_image`). Le visage d'une personne
+    réelle, lui, vient toujours de l'archive : détouré et éclairé, jamais redessiné ;
   - `"miniature_image": "<clé>"` : un portrait net **du héros lui-même**, tête entière, 500 px au moins. Pas de portrait
     connu : un objet ou une scène avec `"miniature_visage": false` et `"miniature_keys"`, jamais le portrait d'un autre ;
     **jamais une photo où il y a plusieurs personnes** (Olympio, 29/12/2026 : l'outil a pris le visage de Kennedy), sauf si
     `"miniature_visage"` désigne la tête du héros, vérifiée à l'œil ;
-  - la date est celle de l'accroche (Nkrumah est élu en prison en 1951, pas en 1957) ; `"miniature_visage": [cx, cy, h]`
+  - `"miniature_visage": [cx, cy, h]`
     en fractions de l'archive si la tête est mal placée. Le visage vient toujours de l'archive, jamais d'une IA. Il faut l'accès YouTube
   de la chaîne une fois (secrets `YT_CLIENT_ID_FRONTIERES`, `YT_CLIENT_SECRET_FRONTIERES`, `YT_REFRESH_TOKEN_FRONTIERES`,
   `scripts/youtube_token.py`) et une chaîne validée par téléphone ; sans eux, la vidéo part sans miniature.
@@ -780,6 +786,9 @@ ceux qui passaient la 1re minute restaient jusqu'au bout. Donc :
 - **Aucune annonce dans la 1re minute** (« il faut remonter le temps », « pour comprendre… » : `[annonce]`, erreur).
 - **Pas de détour par le présent dans l'ouverture** (Ghana s'ouvrait sur Accra en 1957, titre sur un empire du
   Moyen Âge ; Soumaoro sur un balafon joué aujourd'hui, titre sur un roi : `[detour]`, avertissement).
+- **Une vidéo mène à une autre** (30/12/2026) : `"video_liee": {"titre": "…", "url": "https://www.youtube.com/watch?v=…"}`, une de nos
+  vidéos sur un thème proche, copiée de `.stats/frontieres/stats.md` ; le moteur l'écrit sous l'accroche de la description.
+  Les deux premières lignes de `"caption"` portent le nom, le lieu et l'année : ce sont les seules visibles.
 - **Le titre, la miniature et la 1re image racontent la même scène.** La miniature : un sujet fort (visage d'archive,
   objet, lieu) et **2 à 4 mots en très gros** qui posent la question ; jamais une étiquette d'archive
   (« BALAFON · CONCERT ») comme texte principal, jamais un sujet absent de l'ouverture.
@@ -929,12 +938,17 @@ faits sourcés, archives d'abord, reconstitutions signalées, jamais une image g
 - phrase 2 ou 3 : l'enjeu, avec un chiffre (« douze ans », « 400 fusils contre des lances ») ;
 - une relance au milieu (« Sauf que… ») ;
 - l'explication en 2 ou 3 phrases courtes, avec la source dite (« selon le récit du capitaine… ») ;
-- la dernière phrase : la chute, qui renvoie à la première image (la vidéo reboucle).
+- la dernière phrase : le dernier fait ou une citation (Kaunda : sa phrase de 2017, et on coupe). Rien après.
 
-**Le carton des 3,6 premières secondes** : `"hook_date"` en très gros (l'année seule ou l'année et le lieu :
-« 1892 », « 1891 · KATANGA ») au-dessus de `"hook"` (2 lignes de 22 caractères au plus, la 2e en rouge : le défi ou le
-paradoxe, « IL BRÛLE SON PALAIS / AVANT L'ENNEMI »). La date dit en une demi-seconde qu'il s'agit d'une histoire vraie ;
-le carton reste dans la bande que YouTube garde pour la miniature des Shorts (y 240 à 1680).
+**L'ouverture et la fin à l'écran** (30/12/2026, demande du créateur : « la vidéo commence toujours par la miniature alors que les
+paroles sont dans l'autre image » ; `timeline.short_net`, posé par le moteur) :
+- **Début** : aucun carton par-dessus l'image. La phrase 0 s'affiche en bandeaux dès la 1re image, avec l'en-tête (`"header"` : nom et
+  année). La 1re image montre donc **ce que dit la phrase 0**. `"hook"` et `"accroches"` restent obligatoires : ils servent à
+  choisir l'accroche, à écrire la phrase 0 et le titre.
+- **Fin** : coupe nette 0,5 s après la dernière syllabe, sans carton, sans impact ni musique seule.
+- `"question_ecran"` : une question de 9 mots et 48 signes au plus, affichée les 3 dernières secondes, sur cette histoire et avec un de ses
+  mots (« Kaunda avait-il le choix ? »), jamais « Quel dirigeant voulez-vous voir ? » (`[ecran]`). Elle peut reprendre, en plus
+  court, celle de la légende. Laisse le haut de la dernière archive libre (la question est à y 190 à 450).
 
 **La 1re image** : le sujet remplit le cadre et **bouge déjà** (relief, mouvement de caméra, `fx.atmo` honnête), en
 lumière chaude ; jamais une carte, un texte d'archive à lire ou un paysage vide.

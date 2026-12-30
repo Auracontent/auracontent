@@ -273,7 +273,8 @@ def compose(tl: Timeline, shot_starts: list[float], stamp_times: list[float],
         put(sfx, tl.t(a), sy.hit(32, 4.5, float(amp))); put(sfx, tl.t(a), sy.tama(hz(43), 0.4 * float(amp), dur=1.2))
         if float(amp) >= 0.7:                   # la musique se tait juste avant un retournement, puis repart
             breaths.append(tl.t(a))
-    put(sfx, tl.vo_end - 0.1, sy.hit(36, 4, 0.8))
+    if not tl.plan.get("net"):                 # Short coupé net : pas d'impact dont la résonance serait tranchée
+        put(sfx, tl.vo_end - 0.1, sy.hit(36, 4, 0.8))
     for b in tl.plan.get("bruitages", []):           # vrais bruitages (sons.py) : feu, foule, chevaux, canon…
         t0 = tl.t(b.get("de", b.get("at", 0))); t1 = tl.t(b.get("a", b.get("to", t0 + 6)))
         amb = lib.ambience(b["son"], max(0.5, t1 - t0), float(b.get("niveau", 0.25)))
@@ -374,6 +375,6 @@ def build(episode: Path, tl: Timeline, shot_starts: list[float], stamp_times: li
                     f"[0:a]adelay={int(LEAD_IN * 1000)}:all=1,apad,asplit[v1][v2];[1:a]{MUSIC_EQ},volume={MUSIC_LEVEL}[m];"
                     "[m][v1]sidechaincompress=threshold=0.015:ratio=8:attack=40:release=500[md];[2:a]volume=0.5[s];"
                     "[md][s][v2]amix=inputs=3:duration=shortest:weights=1 1 2.2:normalize=0,"
-                    "loudnorm=I=-14:TP=-1.5:LRA=11,volume=3dB,alimiter=limit=0.89",
+                    "loudnorm=I=-14:TP=-1.5:LRA=11,volume=3dB,alimiter=limit=0.89" + (f",afade=t=out:st={D - 0.2:.3f}:d=0.2" if tl.plan.get("net") else ""),
                     "-t", f"{D:.3f}", "-ar", "48000", "-ac", "2", str(mix)], check=True)
     return mix

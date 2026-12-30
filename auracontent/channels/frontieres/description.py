@@ -80,6 +80,16 @@ def chapters(episode: Path) -> list[str]:
     return [ln for ln in f.read_text(encoding="utf-8").splitlines() if ln.strip()] if f.exists() else []
 
 
+def video_liee(plan: dict) -> str:
+    """La vidéo de la chaîne à regarder ensuite (`"video_liee"`), juste sous l'accroche."""
+    v = plan.get("video_liee") or {}
+    return f"▶ À voir aussi : {v['titre']}\n{v['url']}" if isinstance(v, dict) and v.get("titre") and v.get("url") else ""
+
+
+def miniature_line(plan: dict) -> str:
+    return "Miniature : décor généré par IA, ce n'est pas une archive." if plan.get("miniature_decor") else ""
+
+
 def build(episode: Path, extra_hashtags: str = "") -> str:
     plan = json.loads((episode / "plan.json").read_text(encoding="utf-8"))
     cred_f = episode / "img" / "credits.json"
@@ -93,10 +103,10 @@ def build(episode: Path, extra_hashtags: str = "") -> str:
     from .paroles import credits_text
     paroles_line = credits_text(credits)
     credits = {k: v for k, v in credits.items() if not k.startswith("parole:")}
-    blocks = [hook, "\n".join(chapters(episode)), sources_line(plan), paroles_line, credits_line(credits),
-              reconstitutions_line(episode, plan), sound_line, SIGNATURE, tags]
+    blocks = [hook, video_liee(plan), "\n".join(chapters(episode)), sources_line(plan), paroles_line, credits_line(credits),
+              reconstitutions_line(episode, plan), miniature_line(plan), sound_line, SIGNATURE, tags]
     text = "\n\n".join(b for b in blocks if b)
     if len(text) > MAX_CHARS:                       # trop long : les sources détaillées sautent, jamais les crédits
-        blocks[2] = "Sources : voir les références citées dans la vidéo."
+        blocks[3] = "Sources : voir les références citées dans la vidéo."
         text = "\n\n".join(b for b in blocks if b)
     return text

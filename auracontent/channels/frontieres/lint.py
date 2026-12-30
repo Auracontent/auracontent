@@ -33,7 +33,8 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
-from . import carte, documentaire
+from . import carte, documentaire, miniatures
+from .timeline import SHORT_NET_SINCE
 
 MONTHS = ("janvier", "février", "fevrier", "mars", "avril", "mai", "juin", "juillet", "août", "aout", "septembre",
           "octobre", "novembre", "décembre", "decembre")
@@ -255,6 +256,15 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
     long = plan.get("format") == "long"
     if not long and not plan.get("extrait_de") and history is not None and episode_date and episode_date >= SHORT_PUBLIC_SINCE:
         short_public(plan, history, err)
+        if episode_date >= SHORT_NET_SINCE:
+            chute(full, err)
+    if not plan.get("extrait_de") and history is not None and episode_date and episode_date >= miniatures.SINCE:
+        meme = [h for h in history if h.get("format", "short") == plan.get("format", "short")]
+        for m in miniatures.problemes(plan, meme[-1] if meme else None):
+            err("miniature", m)
+    vl = plan.get("video_liee")
+    if vl and not (isinstance(vl, dict) and vl.get("titre") and re.match(r"https://(?:www\.)?(?:youtube\.com/|youtu\.be/)", str(vl.get("url", "")))):
+        err("video_liee", "\"video_liee\" : {\"titre\": …, \"url\": \"https://www.youtube.com/…\"}, copiés de .stats/frontieres/stats.md")
     doc = documentaire.concerne(plan, episode_date)
     if doc:
         documentaire.controler(full, shots, err, warnings, episode_date)
@@ -321,7 +331,8 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
                            "choisis un autre passage, ou dis dans la voix ce qu'écrivait la presse sans l'afficher")
 
     err_films(plan, shots, err)
-    err_reconstitutions(plan, shots, err, doc and documentaire.varie(plan, episode_date))
+    err_reconstitutions(plan, shots, err, doc and documentaire.varie(plan, episode_date),
+                        bool(episode_date and episode_date >= miniatures.SINCE))
     if episode_date and episode_date >= carte.SINCE:
         for k, x in enumerate(shots):
             for m in carte.problemes(x) if x.get("type") == "map" else []:
@@ -526,7 +537,40 @@ def short_public(plan: dict, history: list[dict], err) -> None:
         err("serie", "\"serie\": {\"nom\": …} : la série du sujet, telle qu'écrite dans sujets.md : " + " ; ".join(noms))
 
 
-TEXT_RULES = ("tic", "date", "longueur", "titre", "question", "annonce", "parole", "citation", "look", "voix", "collection",
+CHUTE_PARTAGE, CHUTE_REPRISE = 3, 0.60     # mots de l'accroche repris, part de mots déjà dits (17 Shorts relus le 30/12 : 11 au-delà)
+CHUTE_VIDES = set("avec dans pour mais leur leurs elle elles cette ceux celle celui sont etait avait avaient plus tard tres sans sous "
+                  "vers apres avant encore toujours aussi comme quand meme tout tous toute etre fait faire avoir depuis aujourd entre "
+                  "alors".split())
+ECRAN_MOTS, ECRAN_SIGNES = 9, 48
+
+
+def _pleins(t: str) -> set[str]:
+    """Mots pleins d'une phrase, ramenés à leurs 5 premières lettres (« peuple », « peuples »)."""
+    return {w[:5] for w in _plat(t).split() if (len(w) > 3 or w.isdigit()) and w not in CHUTE_VIDES}
+
+
+def chute(plan: dict, err) -> None:
+    """Fin d'un Short (30/12/2026) : le dernier fait ou la dernière parole, puis plus rien. Ni résumé, ni accroche redite ;
+    la question est à l'écran (`question_ecran`), pas dans la voix."""
+    lines = plan.get("lines") or []
+    if len(lines) > 3 and not lines[-1].get("parole"):
+        fin = str(lines[-1].get("text", "")); z = _pleins(fin)
+        debut = _pleins(f"{lines[0].get('text', '')} {' '.join(plan.get('hook') or [])}")
+        deja = set().union(*(_pleins(str(x.get("traduction") or x.get("text", ""))) for x in lines[:-1]))
+        if fin.rstrip(" »\"").endswith("?"):
+            err("chute", "la voix finit sur une question : finis sur le dernier fait, la question va dans \"question_ecran\"")
+        elif len(z & debut) >= CHUTE_PARTAGE or (len(z) > 2 and len(z & deja) / len(z) >= CHUTE_REPRISE):
+            err("chute", f"la dernière phrase redit ce qu'on vient d'entendre (« {fin[:70]} ») : supprime-la, ou finis sur un "
+                         "fait nouveau ou une citation. La boucle se fait par l'image (la 1re archive revient), pas par la phrase")
+    q = str(plan.get("question_ecran") or "").strip()
+    if not q.endswith("?") or len(q.split()) > ECRAN_MOTS or len(q) > ECRAN_SIGNES:
+        err("ecran", f"\"question_ecran\" : une question de {ECRAN_MOTS} mots et {ECRAN_SIGNES} signes au plus, lue en 3 s à la fin "
+                     "(« Kaunda avait-il le choix ? »)")
+    elif QUESTION_VIDE.search(q) or not _pleins(q) & set().union(*(_pleins(str(x.get("text", ""))) for x in lines or [{}])):
+        err("ecran", f"« {q} » irait sous n'importe quelle vidéo : pose-la sur cette histoire, avec un de ses noms")
+
+
+TEXT_RULES = ("chute", "ecran", "miniature", "video_liee", "tic", "date", "longueur", "titre", "question", "annonce", "parole", "citation", "look", "voix", "collection",
               "accroche", "reaction", "serie", "recit", "scenes", "temoins", "doute", "adversaire")
 
 
@@ -539,7 +583,7 @@ def text_errors(plan: dict, history: list[dict] | None = None, episode_date: str
     return [e for e in errors if e.startswith(tuple(f"[{r}]" for r in TEXT_RULES))]
 
 
-def err_reconstitutions(plan: dict, shots: list[dict], err, libre: bool = False) -> None:
+def err_reconstitutions(plan: dict, shots: list[dict], err, libre: bool = False, miniature_ia: bool = False) -> None:
     """Images générées (reconstitutions.py) : une fiche complète, l'étiquette à l'écran, jamais une fausse photo,
     jamais plus d'un quart de la durée ; ambiances (fx.atmo) honnêtes sur les archives."""
     from .frames import ATMOS
@@ -571,7 +615,7 @@ def err_reconstitutions(plan: dict, shots: list[dict], err, libre: bool = False)
             if non:
                 err("reconstitution", f"fiche « {key} » : « {non[0]} » : en style réaliste, seulement un objet, un lieu, des mains ou une "
                                       "silhouette ; ni visage, ni foule, ni violence, ni enfant")
-            if plan.get("miniature_image") == key:
+            if plan.get("miniature_image") == key and not miniature_ia:     # permise depuis le 31/12/2026 (créateur)
                 err("reconstitution", f"« {key} » en miniature : la miniature est une archive, pas une image réaliste générée")
         photo = [] if style == "realiste" else [w for w in PHOTO_WORDS if re.search(rf"\b{re.escape(w)}", low)]
         if photo:
