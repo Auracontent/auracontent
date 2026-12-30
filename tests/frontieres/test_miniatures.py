@@ -30,7 +30,7 @@ def test_miniature_refusee(change):
 
 def test_composition_differente_du_long_precedent():
     p = {"format": "long", "miniature": ["QUI CROIRE ?"], "miniature_style": "droite"}
-    assert miniatures.problemes(p, p) and not miniatures.problemes(p, {**p, "miniature_style": "affiche"})
+    assert miniatures.problemes(p, [p]) and not miniatures.problemes(p, [p, {**p, "miniature_style": "affiche"}])
     assert _errs("miniature", {**p, "lines": _lignes()}, history=[p, {"format": "short"}])
 
 
@@ -47,6 +47,21 @@ def test_visage_de_l_archive_et_zones_libres(monkeypatch):
     o = miniatures.compose("short", im, "VICTOIRE SANS LENDEMAIN", "visage", visage=[.5, .26, .24])
     creme = np.abs(o.astype(int) - np.array(affiche.CREME)).sum(-1) < 60
     assert o.shape == (1920, 1080, 3) and creme[1100:1560].mean() > 0.02 and not creme[1600:].any()
+
+
+def test_six_formats_de_short_sans_repetition(monkeypatch):
+    monkeypatch.setenv("MINIATURE_SANS_IA", "1")
+    st = miniatures.STYLES["short"]; h = [{"miniature_style": s} for s in st]
+    assert len(st) == 6 and not miniatures.problemes({**BON, "miniature_style": st[0]}, h)
+    for s in st[-3:]:
+        assert any("déjà prise" in e for e in miniatures.problemes({**BON, "miniature_style": s, "miniature_images": ["a", "b"], "images": {"a": 1, "b": 2}}, h))
+    assert not miniatures.problemes({**BON, "miniature_style": "trio", "miniature_images": ["a", "b"], "images": {"a": 1, "b": 2}})
+    assert miniatures.problemes({**BON, "miniature_style": "trio"}) and miniatures.problemes({**BON, "miniature_style": "trio", "miniature_images": ["a", "z"], "images": {"a": 1}})
+    im = Image.new("RGB", (900, 1200), (120, 100, 80))
+    for s in st:                                                            # sans modèle de détourage aussi, le quart bas reste vide
+        o = miniatures.compose("short", im, "ILS ONT DIT NON", s, accent="NON", autres=[im, im, im])
+        creme = np.abs(o.astype(int) - np.array(affiche.CREME)).sum(-1) < 60
+        assert o.shape == (1920, 1080, 3) and creme.mean() > 0.005 and not creme[1650:].any()
 
 
 def test_decor_ia_facultatif(tmp_path, monkeypatch):

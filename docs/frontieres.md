@@ -610,8 +610,11 @@ Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits i
   visage, jamais une affirmation fausse. À écrire dans `plan.json` à chaque épisode, puis regarder `out/cover.jpg` :
   - `"miniature": ["QUI CROIRE ?"]`, `"miniature_accent": "CROIRE"` (facultatif, le mot en couleur) ;
   - `"miniature_style"` : long `affiche` (sujet au centre, texte en haut), `droite` (sujet à droite), `gauche` ; **jamais celle de
-    l'épisode long précédent**. Short : `visage` (gros plan) ou `scene` (l'archive entière ; `"miniature_y"` place le texte hors
-    des visages). Le quart bas du Short reste vide : YouTube y pose son titre ;
+    l'épisode long précédent**. **Short : six formats, jamais un de ceux des 3 Shorts précédents** (30/12/2026, demande du créateur) : `visage` (gros plan, texte
+    dessous), `scene` (l'archive entière, foule, bataille, carte ; `"miniature_y"` place le texte hors des visages), `geant` (mots
+    géants derrière la tête), `bord` (demi-visage au bord, mots empilés), `trio` (2 ou 3 personnes en colonnes,
+    `"miniature_images": ["a", "b", "c"]`), `objet` (statue, couronne, lettre). Choisis celui que l'histoire appelle, change aussi la
+    lueur et le mot en couleur. Le quart bas du Short reste vide : YouTube y pose son titre ;
   - `"miniature_lueur"` : `chaude`, `rouge` ou `feu` (braises : seulement si l'histoire parle d'un feu) ;
   - `"miniature_decor": {"prompt": "earthen palace walls at night, smoke", "seed": 3}` : **décor généré par IA** (gratuit, Cloudflare ;
     permis par le créateur le 30/12/2026) : un lieu, une matière, un ciel, sans personne. Facultatif ; sans réponse du service, le

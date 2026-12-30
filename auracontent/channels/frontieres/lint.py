@@ -260,7 +260,7 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
             chute(full, err)
     if not plan.get("extrait_de") and history is not None and episode_date and episode_date >= miniatures.SINCE:
         meme = [h for h in history if h.get("format", "short") == plan.get("format", "short")]
-        for m in miniatures.problemes(plan, meme[-1] if meme else None):
+        for m in miniatures.problemes(plan, meme):
             err("miniature", m)
     vl = plan.get("video_liee")
     if vl and not (isinstance(vl, dict) and vl.get("titre") and re.match(r"https://(?:www\.)?(?:youtube\.com/|youtu\.be/)", str(vl.get("url", "")))):
