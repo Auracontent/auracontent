@@ -1,0 +1,1444 @@
+{
+ "slug": "vrai-prix-decouvert",
+ "format": "paysage",
+ "theme": "suisse",
+ "sujet": "Le découvert",
+ "title": "Combien te coûte vraiment un découvert ?",
+ "caption": "200 € de découvert pendant 10 jours : 0,99 € d'intérêts, mais jusqu'à 24 € de commissions d'intervention. Le plafond : 8 € par opération, 80 € par mois. #finance #argent #découvert #banque #fraisbancaires",
+ "commentaire": "Dans ton relevé, quelle ligne t'a le plus surpris : les agios ou la commission d'intervention ?",
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/iqOZdPLnskk",
+   "vues": 271000,
+   "reprend": "la question « Combien… coûte ? » écrite en toute première image, en lettres blanches, avant toute explication (transcription indisponible, jugé sur la miniature et le titre)"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/mfDqYbw2KpU",
+   "vues": 180000,
+   "reprend": "un titre qui annonce un bénéfice concret et quotidien (l'argent, l'objet de la vie courante) plutôt qu'un concept ; ici l'objet est le relevé et le téléphone (transcription indisponible)"
+  }
+ ],
+ "sources": {
+  "bdf": {
+   "name": "Banque de France : Les frais bancaires (plafonds de la commission d'intervention, clientèle fragile)",
+   "url": "https://www.banque-france.fr/fr/a-votre-service/particuliers/connaitre-pratiques-bancaires-assurance/compte-frais/les-frais-bancaires"
+  },
+  "sp": {
+   "name": "Service-Public : Autorisation de découvert bancaire (agios, formule, taux fixé librement)",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F31423"
+  }
+ },
+ "voice": {
+  "engine": "gemini",
+  "name": "Achird",
+  "pause": 0.25,
+  "tempo": 1.03,
+  "style": "Dry, frank, confident French voice, like a friend who has read the bank's fine print. Short sentences that land like facts, a hint of irony, never an advert. Calm and rhythmic; a real silence before each big number and before each new part."
+ },
+ "end_card_seconds": 2.6,
+ "lines": [
+  {
+   "text": "Imagine : tu es à découvert de 200 €.",
+   "say": "Imagine : tu es à découvert de deux cents euros.",
+   "pause": 0.25,
+   "repere": "Le vrai prix d'un découvert",
+   "exemple": true
+  },
+  {
+   "text": "Ça dure 10 jours.",
+   "say": "Ça dure dix jours.",
+   "pause": 0.6,
+   "exemple": true
+  },
+  {
+   "text": "Combien ça te coûte, vraiment ?",
+   "pause": 1.0
+  },
+  {
+   "text": "Pas de panique, on va le calculer ensemble.",
+   "pause": 0.3
+  },
+  {
+   "text": "Ton salaire arrive dans quelques jours. En attendant, ton compte est dans le rouge.",
+   "pause": 0.4
+  },
+  {
+   "text": "Tu te dis : pas grave, ça ne dure pas.",
+   "pause": 0.4
+  },
+  {
+   "text": "Sauf que ta banque, elle, a déjà ouvert la caisse.",
+   "pause": 0.6
+  },
+  {
+   "text": "Précision : les montants de cet exemple sont fictifs. Les règles, elles, sont réelles.",
+   "pause": 0.6
+  },
+  {
+   "text": "Tout le monde te répond la même chose.",
+   "pause": 0.3,
+   "repere": "Ce que tout le monde croit"
+  },
+  {
+   "text": "Un découvert, c'est cher, à cause des intérêts.",
+   "pause": 0.3
+  },
+  {
+   "text": "Un taux annuel, ça sonne énorme. Ça fait peur.",
+   "pause": 0.3
+  },
+  {
+   "text": "Mais ton découvert ne dure pas toute une année.",
+   "pause": 0.3
+  },
+  {
+   "text": "Les intérêts d'un découvert portent un nom : les agios.",
+   "pause": 0.3,
+   "source": "sp"
+  },
+  {
+   "text": "Ils se calculent selon deux choses : le montant, et la durée.",
+   "pause": 0.5,
+   "source": "sp"
+  },
+  {
+   "text": "Prenons un taux de 18 % par an, par exemple.",
+   "say": "Prenons un taux de dix-huit pour cent par an, par exemple.",
+   "pause": 0.3,
+   "exemple": true
+  },
+  {
+   "text": "Voyons ce que ça donne sur tes 200 € pendant 10 jours.",
+   "say": "Voyons ce que ça donne sur tes deux cents euros pendant dix jours.",
+   "pause": 0.5,
+   "exemple": true
+  },
+  {
+   "text": "Le calcul est simple : le montant, fois les jours, fois le taux, divisé par 365.",
+   "say": "Le calcul est simple : le montant, fois les jours, fois le taux, divisé par trois cent soixante-cinq.",
+   "pause": 0.3,
+   "source": "sp"
+  },
+  {
+   "text": "200 € fois 10 jours, fois 18 %, divisé par 365.",
+   "say": "Deux cents euros fois dix jours, fois dix-huit pour cent, divisé par trois cent soixante-cinq.",
+   "pause": 0.4,
+   "calc": "200 x 10 x 18 / 100 / 365 = 0,986"
+  },
+  {
+   "text": "Résultat : 99 centimes.",
+   "say": "Résultat : quatre-vingt-dix-neuf centimes.",
+   "pause": 1.0,
+   "calc": "0,986 arrondi à 0,99"
+  },
+  {
+   "text": "Moins qu'un café au comptoir.",
+   "pause": 0.5
+  },
+  {
+   "text": "Même un mois entier à 200 € coûterait 2,96 €.",
+   "say": "Même un mois entier à deux cents euros coûterait deux euros quatre-vingt-seize.",
+   "pause": 0.5,
+   "calc": "200 x 30 x 18 / 100 / 365 = 2,959"
+  },
+  {
+   "text": "Les intérêts, finalement, c'est le petit poste.",
+   "pause": 0.6
+  },
+  {
+   "text": "Un découvert prévu et autorisé reste un outil. Ce n'est pas une faute.",
+   "pause": 0.6
+  },
+  {
+   "text": "Il existe deux sortes de découvert.",
+   "pause": 0.3
+  },
+  {
+   "text": "L'autorisé, convenu à l'avance avec ta banque.",
+   "pause": 0.3,
+   "source": "sp"
+  },
+  {
+   "text": "Et le non autorisé : celui où tu dépasses.",
+   "pause": 0.4,
+   "source": "sp"
+  },
+  {
+   "text": "Dans les deux cas, les agios courent.",
+   "pause": 0.3,
+   "source": "bdf"
+  },
+  {
+   "text": "Et ta banque fixe librement son taux.",
+   "pause": 0.5,
+   "source": "sp"
+  },
+  {
+   "text": "Alors l'addition est ailleurs.",
+   "pause": 1.0
+  },
+  {
+   "text": "Reprenons tes 10 jours.",
+   "say": "Reprenons tes dix jours.",
+   "pause": 0.2,
+   "repere": "Ce qui se passe vraiment",
+   "exemple": true
+  },
+  {
+   "text": "Lundi, ton compte est à moins 105 €.",
+   "say": "Lundi, ton compte est à moins cent cinq euros.",
+   "pause": 0.3,
+   "exemple": true
+  },
+  {
+   "text": "Mardi, tu fais tes courses : 38 €.",
+   "say": "Mardi, tu fais tes courses : trente-huit euros.",
+   "pause": 0.2,
+   "exemple": true
+  },
+  {
+   "text": "Jeudi, ton abonnement passe : 12 €.",
+   "say": "Jeudi, ton abonnement passe : douze euros.",
+   "pause": 0.2,
+   "exemple": true
+  },
+  {
+   "text": "Samedi, tu fais le plein : 45 €.",
+   "say": "Samedi, tu fais le plein : quarante-cinq euros.",
+   "pause": 0.5,
+   "exemple": true
+  },
+  {
+   "text": "Au total, tu es à moins 200 €.",
+   "say": "Au total, tu es à moins deux cents euros.",
+   "pause": 0.4,
+   "calc": "105 + 38 + 12 + 45 = 200"
+  },
+  {
+   "text": "Trois paiements, alors que ton compte est déjà dans le rouge.",
+   "pause": 0.4
+  },
+  {
+   "text": "À chaque fois, ta banque examine l'opération. Et elle peut facturer cet examen.",
+   "pause": 0.5,
+   "source": "bdf"
+  },
+  {
+   "text": "Ça s'appelle la commission d'intervention.",
+   "pause": 0.6
+  },
+  {
+   "text": "Ce n'est pas un intérêt. C'est un prix par opération.",
+   "pause": 0.4
+  },
+  {
+   "text": "Elle se compte en paiements, pas en jours.",
+   "pause": 0.5
+  },
+  {
+   "text": "Ta banque gagne donc de deux façons.",
+   "pause": 0.3
+  },
+  {
+   "text": "D'abord les agios : le montant, multiplié par les jours.",
+   "pause": 0.3,
+   "source": "sp"
+  },
+  {
+   "text": "Ensuite la commission, comptée paiement après paiement.",
+   "pause": 0.7
+  },
+  {
+   "text": "Retiens ça : les intérêts suivent la durée, la commission suit les paiements.",
+   "pause": 0.7
+  },
+  {
+   "text": "Quand elle accepte un paiement qui met ton compte en irrégularité, elle peut facturer.",
+   "pause": 0.3,
+   "source": "bdf"
+  },
+  {
+   "text": "Elle le fait paiement par paiement. Sans te demander ton avis.",
+   "pause": 0.7
+  },
+  {
+   "text": "Pour le voir, ouvre le texte de la Banque de France.",
+   "pause": 0.3,
+   "repere": "Où c'est écrit"
+  },
+  {
+   "text": "Les commissions d'intervention ont un plafond.",
+   "pause": 0.3,
+   "source": "bdf"
+  },
+  {
+   "text": "8 € par opération, et 80 € par mois.",
+   "say": "Huit euros par opération, et quatre-vingts euros par mois.",
+   "pause": 0.6,
+   "source": "bdf"
+  },
+  {
+   "text": "Un plafond, ce n'est pas un tarif.",
+   "pause": 0.3
+  },
+  {
+   "text": "Ta banque fixe son prix elle-même, sous cette limite.",
+   "pause": 0.3
+  },
+  {
+   "text": "Chez toi, ça peut être ce plafond. Ça peut être moins.",
+   "pause": 0.6
+  },
+  {
+   "text": "Ce plafond, c'est un maximum. Pas une moyenne.",
+   "pause": 0.5
+  },
+  {
+   "text": "Sur ton relevé, 3 paiements dans le rouge font jusqu'à 24 €.",
+   "say": "Sur ton relevé, trois paiements dans le rouge font jusqu'à vingt-quatre euros.",
+   "pause": 0.6,
+   "calc": "3 x 8 = 24"
+  },
+  {
+   "text": "Plus les 99 centimes d'intérêts : 24,99 € au total.",
+   "say": "Plus les quatre-vingt-dix-neuf centimes d'intérêts : vingt-quatre euros quatre-vingt-dix-neuf au total.",
+   "pause": 0.7,
+   "calc": "0,99 + 24 = 24,99"
+  },
+  {
+   "text": "D'un côté, 99 centimes. De l'autre, 24 €.",
+   "say": "D'un côté, quatre-vingt-dix-neuf centimes. De l'autre, vingt-quatre euros.",
+   "pause": 0.7,
+   "calc": "0,99 et 3 x 8"
+  },
+  {
+   "text": "Ce qui coûte cher, ce n'est pas l'argent prêté.",
+   "pause": 0.2
+  },
+  {
+   "text": "C'est chaque paiement fait dans le rouge.",
+   "pause": 0.8
+  },
+  {
+   "text": "Le solde affiche ton découvert. Il n'affiche pas la facture qui va avec.",
+   "pause": 0.4
+  },
+  {
+   "text": "Le texte parle de chaque opération entraînant une irrégularité.",
+   "pause": 0.8,
+   "source": "bdf"
+  },
+  {
+   "text": "Maintenant, imagine que ça arrive chaque mois.",
+   "pause": 0.4,
+   "repere": "Sur une année",
+   "exemple": true
+  },
+  {
+   "text": "12 fois 24,99 €, ça fait presque 300 €.",
+   "say": "Douze fois vingt-quatre euros quatre-vingt-dix-neuf, ça fait presque trois cents euros.",
+   "pause": 1.0,
+   "calc": "12 x 24,99 = 299,88"
+  },
+  {
+   "text": "Pour 10 jours de gêne, chaque mois.",
+   "say": "Pour dix jours de gêne, chaque mois.",
+   "pause": 0.5,
+   "exemple": true
+  },
+  {
+   "text": "Dix jours sur trente, c'est un mois sur trois dans le rouge.",
+   "pause": 0.5
+  },
+  {
+   "text": "Sans les commissions, l'année te coûterait 12 fois 99 centimes : 11,88 €.",
+   "say": "Sans les commissions, l'année te coûterait douze fois quatre-vingt-dix-neuf centimes : onze euros quatre-vingt-huit.",
+   "pause": 0.7,
+   "calc": "12 x 0,99 = 11,88"
+  },
+  {
+   "text": "Avec les commissions, c'est plus de 25 fois plus.",
+   "say": "Avec les commissions, c'est plus de vingt-cinq fois plus.",
+   "pause": 0.8,
+   "calc": "299,88 / 11,88 = 25,2"
+  },
+  {
+   "text": "Dix jours par mois, c'est un exemple. Pour certains, c'est plus.",
+   "pause": 0.6
+  },
+  {
+   "text": "Et si les paiements s'enchaînent, le plafond entre en jeu.",
+   "pause": 0.4
+  },
+  {
+   "text": "À 10 paiements dans le mois, tu touches 80 €.",
+   "say": "À dix paiements dans le mois, tu touches quatre-vingts euros.",
+   "pause": 0.6,
+   "calc": "10 x 8 = 80"
+  },
+  {
+   "text": "80 € par mois, ça fait 960 € sur l'année.",
+   "say": "Quatre-vingts euros par mois, ça fait neuf cent soixante euros sur l'année.",
+   "pause": 1.0,
+   "calc": "80 x 12 = 960"
+  },
+  {
+   "text": "Sans que ton découvert ait grossi d'un seul euro.",
+   "pause": 0.6
+  },
+  {
+   "text": "Le montant du découvert change peu. Le nombre de paiements change tout.",
+   "pause": 0.7
+  },
+  {
+   "text": "Reprends le même découvert de 200 €, pendant 10 jours.",
+   "say": "Reprends le même découvert de deux cents euros, pendant dix jours.",
+   "pause": 0.4,
+   "exemple": true
+  },
+  {
+   "text": "Avec un seul paiement dans le rouge : 8,99 €.",
+   "say": "Avec un seul paiement dans le rouge : huit euros quatre-vingt-dix-neuf.",
+   "pause": 0.4,
+   "calc": "0,99 + 8 = 8,99"
+  },
+  {
+   "text": "Avec trois paiements : 24,99 €.",
+   "say": "Avec trois paiements : vingt-quatre euros quatre-vingt-dix-neuf.",
+   "pause": 0.4,
+   "calc": "0,99 + 3 x 8 = 24,99"
+  },
+  {
+   "text": "Avec dix paiements : 80,99 €.",
+   "say": "Avec dix paiements : quatre-vingts euros quatre-vingt-dix-neuf.",
+   "pause": 0.5,
+   "calc": "0,99 + 10 x 8 = 80,99"
+  },
+  {
+   "text": "Le découvert est le même. La facture, non.",
+   "pause": 0.9
+  },
+  {
+   "text": "Si ta banque te classe en situation de fragilité, le plafond baisse.",
+   "pause": 0.4,
+   "source": "bdf"
+  },
+  {
+   "text": "4 € par opération, et 20 € par mois.",
+   "say": "Quatre euros par opération, et vingt euros par mois.",
+   "pause": 0.5,
+   "source": "bdf"
+  },
+  {
+   "text": "Soit 240 € par an au maximum, contre 960 €.",
+   "say": "Soit deux cent quarante euros par an au maximum, contre neuf cent soixante euros.",
+   "pause": 0.8,
+   "calc": "20 x 12 = 240 ; 80 x 12 = 960"
+  },
+  {
+   "text": "Cette offre existe. Tu peux demander à ta banque si ta situation en relève.",
+   "pause": 0.7,
+   "source": "bdf"
+  },
+  {
+   "text": "Voici ce que tu peux faire, sans changer de salaire.",
+   "pause": 0.8,
+   "repere": "Ce que tu peux faire"
+  },
+  {
+   "text": "Un : cherche la ligne « commission d'intervention » dans le tarif de ta banque.",
+   "pause": 0.3
+  },
+  {
+   "text": "Elle est écrite noir sur blanc, au milieu de dix autres lignes que personne ne lit.",
+   "say": "Elle est écrite noir sur blanc, au milieu de dix autres lignes que personne ne lit.",
+   "pause": 0.4
+  },
+  {
+   "text": "Tu verras si elle facture le plafond, ou moins.",
+   "pause": 0.5
+  },
+  {
+   "text": "Deux : quand tu es dans le rouge, groupe tes achats en un seul paiement.",
+   "pause": 0.3
+  },
+  {
+   "text": "Une commission se compte par opération : moins d'opérations, moins de commissions.",
+   "pause": 0.5
+  },
+  {
+   "text": "Trois : active l'alerte de solde de ton appli, si elle en propose une.",
+   "pause": 0.3
+  },
+  {
+   "text": "Tu vois le négatif arriver, avant la facture.",
+   "pause": 0.5
+  },
+  {
+   "text": "Un solde qui baisse, ça se voit. Une commission, ça se découvre trop tard.",
+   "pause": 0.5
+  },
+  {
+   "text": "Quatre : relis ton relevé chaque mois, ligne par ligne.",
+   "pause": 0.3
+  },
+  {
+   "text": "Tu y trouveras le prix exact de ton découvert.",
+   "pause": 0.8
+  },
+  {
+   "text": "Pas pour te faire peur. Juste pour savoir ce que tu paies, et à qui.",
+   "pause": 0.5
+  },
+  {
+   "text": "Parce qu'un prix qu'on ne voit pas, on ne peut pas le discuter.",
+   "pause": 0.8
+  },
+  {
+   "text": "Cinq : demande à ta banque ce que coûte une commission d'intervention chez elle.",
+   "pause": 0.3
+  },
+  {
+   "text": "Poser la question ne coûte rien. Et la réponse te dit où tu en es.",
+   "pause": 0.9
+  },
+  {
+   "text": "La réponse, donc : presque rien en intérêts.",
+   "pause": 0.5,
+   "repere": "La réponse"
+  },
+  {
+   "text": "Dans notre exemple : 25 € sur le mois, presque 300 € sur l'année.",
+   "say": "Dans notre exemple : vingt-cinq euros sur le mois, presque trois cents euros sur l'année.",
+   "pause": 0.7,
+   "calc": "24,99 ; 12 x 24,99 = 299,88"
+  },
+  {
+   "text": "Un découvert ne coûte pas l'argent que tu empruntes.",
+   "pause": 0.3
+  },
+  {
+   "text": "Il coûte chaque paiement que tu fais dedans.",
+   "pause": 1.0
+  },
+  {
+   "text": "Alors regarde ton relevé comme une facture, pas comme un solde.",
+   "pause": 0.4
+  },
+  {
+   "text": "Et la prochaine fois que ton compte passe sous zéro, compte les paiements, pas les jours.",
+   "pause": 1.0
+  },
+  {
+   "text": "Un dernier extrait, pour la suite.",
+   "pause": 0.4
+  },
+  {
+   "text": "Passé 3 mois, le texte de Service-Public parle d'autre chose : un contrat de crédit à la consommation.",
+   "say": "Passé trois mois, le texte de Service-Public parle d'autre chose : un contrat de crédit à la consommation.",
+   "pause": 0.8,
+   "source": "sp"
+  },
+  {
+   "text": "Reste une question : que se passe-t-il quand il dure plus de 3 mois ?",
+   "say": "Reste une question : que se passe-t-il quand il dure plus de trois mois ?",
+   "pause": 0.4,
+   "source": "sp"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "objets",
+   "from": 0,
+   "titre": [
+    "200 €",
+    "de découvert"
+   ],
+   "objets": [
+    {
+     "objet": "telephone",
+     "titre": "Solde",
+     "de": 140,
+     "a": -200,
+     "compte_at": "L0@0.15"
+    }
+   ]
+  },
+  {
+   "type": "mots",
+   "from": "L2-0.1",
+   "fond": "noir",
+   "mots": [
+    "combien",
+    "ça coûte",
+    "vraiment ?"
+   ],
+   "rouge": 2,
+   "at": [
+    "L2",
+    "w:coûte@L2",
+    "w:vraiment@L2"
+   ]
+  },
+  {
+   "type": "objets",
+   "from": "L3",
+   "titre": [
+    "on le calcule",
+    "ensemble"
+   ],
+   "objets": [
+    {
+     "objet": "calendrier",
+     "montant": "10 jours"
+    }
+   ]
+  },
+  {
+   "type": "mots",
+   "from": "L6",
+   "mots": [
+    "la caisse",
+    "est ouverte"
+   ],
+   "rouge": 1,
+   "at": [
+    "L6",
+    "w:ouvert@L6"
+   ]
+  },
+  {
+   "type": "barres",
+   "from": "L8",
+   "titre": [
+    "tout le monde",
+    "te dit pareil"
+   ],
+   "valeurs": [
+    9,
+    7,
+    5,
+    3,
+    2
+   ],
+   "rouge": 0,
+   "at": [
+    "L8",
+    "L8@0.3",
+    "L8@0.6",
+    "L8@0.9",
+    "L8@1.2"
+   ]
+  },
+  {
+   "type": "objets",
+   "from": "L9",
+   "titre": [
+    "on croit",
+    "que c'est",
+    "les intérêts"
+   ],
+   "objets": [
+    {
+     "objet": "banque"
+    }
+   ]
+  },
+  {
+   "type": "mots",
+   "from": "L12",
+   "mots": [
+    "les intérêts",
+    "s'appellent",
+    "les agios"
+   ],
+   "rouge": 2,
+   "at": [
+    "L12",
+    "w:nom@L12",
+    "w:agios@L12"
+   ]
+  },
+  {
+   "type": "chiffre",
+   "from": "L14",
+   "valeur": "18",
+   "unite": "%",
+   "note": "taux annuel, pour l'exemple",
+   "valeur_at": "w:18@L14",
+   "note_at": "L14.end"
+  },
+  {
+   "type": "objets",
+   "from": "L15",
+   "titre": [
+    "200 €",
+    "10 jours"
+   ],
+   "objets": [
+    {
+     "objet": "calendrier",
+     "montant": "10 jours"
+    }
+   ]
+  },
+  {
+   "type": "tableau",
+   "from": "L16",
+   "fond": "blanc",
+   "titre": "agios",
+   "lignes": [
+    "montant du découvert",
+    "x nombre de jours",
+    "x taux d'intérêt",
+    "/ 365"
+   ],
+   "valeurs": [
+    "200 €",
+    "10",
+    "18 %",
+    "365"
+   ],
+   "rouge": 3,
+   "rouge_at": "w:365@L16"
+  },
+  {
+   "type": "chiffre",
+   "from": "L18",
+   "plein": false,
+   "valeur": "0,99",
+   "unite": "€",
+   "note": "200 € x 10 jours x 18 % / 365",
+   "valeur_at": "L18+0.2",
+   "note_at": "L18.end"
+  },
+  {
+   "type": "objets",
+   "from": "L19",
+   "titre": [
+    "moins",
+    "qu'un café"
+   ],
+   "objets": [
+    {
+     "objet": "cafe",
+     "montant": "0,99 €"
+    }
+   ]
+  },
+  {
+   "type": "face",
+   "from": "L20",
+   "gauche": {
+    "valeur": "0,99 €",
+    "nom": "10 jours"
+   },
+   "droite": {
+    "valeur": "2,96 €",
+    "nom": "30 jours"
+   },
+   "at": [
+    "L20",
+    "w:mois@L20"
+   ]
+  },
+  {
+   "type": "mots",
+   "from": "L23",
+   "debout": true,
+   "mots": [
+    "autorisé",
+    "non autorisé"
+   ],
+   "at": [
+    "L24",
+    "L25"
+   ]
+  },
+  {
+   "type": "citation",
+   "from": "L26",
+   "source": "sp",
+   "source_nom": "Service-Public",
+   "texte": "Les banques fixent librement le montant du taux d'intérêt et les frais qu'elles appliquent au découvert",
+   "surligne": "fixent librement le montant du taux d'intérêt",
+   "surligne_at": "L27"
+  },
+  {
+   "type": "mots",
+   "from": "L28",
+   "fond": "noir",
+   "mots": [
+    "l'addition",
+    "est ailleurs"
+   ],
+   "rouge": 1,
+   "at": [
+    "L28",
+    "w:ailleurs@L28"
+   ]
+  },
+  {
+   "type": "objets",
+   "from": "L29",
+   "objets": [
+    {
+     "objet": "telephone",
+     "titre": "Lundi",
+     "de": 60,
+     "a": -105,
+     "compte_at": "L30"
+    }
+   ]
+  },
+  {
+   "type": "objets",
+   "from": "L31",
+   "objets": [
+    {
+     "objet": "courses",
+     "montant": "38 €",
+     "nom": "mardi"
+    },
+    {
+     "objet": "abonnement",
+     "montant": "12 €",
+     "nom": "jeudi"
+    },
+    {
+     "objet": "essence",
+     "montant": "45 €",
+     "nom": "samedi"
+    }
+   ],
+   "at": [
+    "L31",
+    "L32",
+    "L33"
+   ]
+  },
+  {
+   "type": "barres",
+   "from": "L34",
+   "titre": [
+    "déjà",
+    "dans le rouge"
+   ],
+   "valeurs": [
+    -105,
+    -143,
+    -155,
+    -200
+   ],
+   "montre": [
+    "-105 €",
+    "-143 €",
+    "-155 €",
+    "-200 €"
+   ],
+   "noms": [
+    "lundi",
+    "mardi",
+    "jeudi",
+    "samedi"
+   ],
+   "rouge": 3,
+   "at": [
+    "L34",
+    "L34@0.4",
+    "L34@0.8",
+    "L34@1.2"
+   ]
+  },
+  {
+   "type": "objets",
+   "from": "L36",
+   "titre": [
+    "la banque",
+    "examine"
+   ],
+   "objets": [
+    {
+     "objet": "banque"
+    }
+   ]
+  },
+  {
+   "type": "mots",
+   "from": "L37",
+   "debout": true,
+   "mots": [
+    "commission",
+    "d'intervention"
+   ],
+   "at": [
+    "w:commission@L37-0.2",
+    "w:commission@L37+0.2"
+   ]
+  },
+  {
+   "type": "objets",
+   "from": "L38",
+   "titre": [
+    "un prix",
+    "par opération"
+   ],
+   "objets": [
+    {
+     "objet": "carte",
+     "montant": "+ frais",
+     "rouge": true
+    }
+   ]
+  },
+  {
+   "type": "tableau",
+   "from": "L40",
+   "fond": "blanc",
+   "titre": "ta banque gagne",
+   "lignes": [
+    "les agios, au jour",
+    "la commission, au paiement"
+   ],
+   "valeurs": [
+    "jours",
+    "paiements"
+   ],
+   "rouge": 1,
+   "rouge_at": "L42"
+  },
+  {
+   "type": "preuve",
+   "from": "L46",
+   "fond": "noir",
+   "source": "bdf",
+   "source_nom": "Banque de France",
+   "reference": "Les frais bancaires, commission d'intervention",
+   "texte": "Le montant des commissions d’intervention ne peut pas excéder 8 euros par opération et 80 euros par mois.",
+   "surligne": "8 euros par opération et 80 euros par mois",
+   "zoom_at": "L47",
+   "surligne_at": "w:8@L48",
+   "surligne_seconds": 2.4
+  },
+  {
+   "type": "mots",
+   "from": "L49",
+   "mots": [
+    "un plafond",
+    "n'est pas",
+    "un tarif"
+   ],
+   "rouge": 2,
+   "at": [
+    "L49",
+    "w:pas@L49",
+    "w:tarif@L49"
+   ]
+  },
+  {
+   "type": "objets",
+   "from": "L50",
+   "titre": [
+    "ton tarif,",
+    "pas le plafond"
+   ],
+   "objets": [
+    {
+     "objet": "contrat"
+    }
+   ]
+  },
+  {
+   "type": "carres",
+   "from": "L53",
+   "n": 3,
+   "vaut": "8 €",
+   "total": "24",
+   "secondes": 1.4,
+   "total_at": "w:24@L53"
+  },
+  {
+   "type": "objets",
+   "from": "L54",
+   "objets": [
+    {
+     "objet": "ticket",
+     "titre": "relevé",
+     "lignes": [
+      [
+       "intérêts",
+       "0,99 €"
+      ],
+      [
+       "commission",
+       "8 €"
+      ],
+      [
+       "commission",
+       "8 €"
+      ],
+      [
+       "commission",
+       "8 €"
+      ]
+     ],
+     "lignes_at": [
+      "L54",
+      "L54@0.4",
+      "L54@0.8",
+      "L54@1.2"
+     ],
+     "total": "24,99 €",
+     "total_at": "w:24,99@L54",
+     "rouge": true
+    }
+   ]
+  },
+  {
+   "type": "face",
+   "from": "L55",
+   "gauche": {
+    "valeur": "0,99 €",
+    "nom": "intérêts"
+   },
+   "droite": {
+    "valeur": "24 €",
+    "nom": "commissions d'intervention"
+   },
+   "rouge": 1,
+   "at": [
+    "L55",
+    "w:l'autre@L55"
+   ]
+  },
+  {
+   "type": "mots",
+   "from": "L56",
+   "fond": "noir",
+   "mots": [
+    "pas l'argent",
+    "prêté"
+   ],
+   "rouge": 1,
+   "at": [
+    "L56",
+    "w:prêté@L56"
+   ]
+  },
+  {
+   "type": "objets",
+   "from": "L57",
+   "titre": [
+    "chaque",
+    "paiement",
+    "compte"
+   ],
+   "objets": [
+    {
+     "objet": "carte",
+     "montant": "+ 8 €",
+     "rouge": true
+    }
+   ]
+  },
+  {
+   "type": "objets",
+   "from": "L60",
+   "titre": [
+    "chaque",
+    "mois"
+   ],
+   "objets": [
+    {
+     "objet": "calendrier",
+     "montant": "12 mois"
+    }
+   ]
+  },
+  {
+   "type": "chiffre",
+   "from": "L61",
+   "valeur": "300",
+   "unite": "€",
+   "note": "12 x 24,99 €, par an",
+   "valeur_at": "w:300@L61",
+   "note_at": "L62"
+  },
+  {
+   "type": "mots",
+   "from": "L63",
+   "mots": [
+    "un mois sur trois",
+    "dans le rouge"
+   ],
+   "rouge": 1,
+   "at": [
+    "L63",
+    "w:rouge@L63"
+   ]
+  },
+  {
+   "type": "face",
+   "from": "L64",
+   "gauche": {
+    "valeur": "11,88 €",
+    "nom": "sans commissions"
+   },
+   "droite": {
+    "valeur": "299,88 €",
+    "nom": "avec commissions"
+   },
+   "rouge": 1,
+   "at": [
+    "L64",
+    "L65"
+   ]
+  },
+  {
+   "type": "mots",
+   "from": "L67",
+   "mots": [
+    "le plafond",
+    "entre en jeu"
+   ],
+   "rouge": 1,
+   "at": [
+    "L67",
+    "w:plafond@L67"
+   ]
+  },
+  {
+   "type": "carres",
+   "from": "L68",
+   "n": 10,
+   "vaut": "8 €",
+   "total": "80",
+   "total_at": "w:80@L68"
+  },
+  {
+   "type": "chiffre",
+   "from": "L69",
+   "plein": false,
+   "valeur": "960",
+   "unite": "€",
+   "note": "12 mois x 80 €",
+   "valeur_at": "w:960@L69-0.1",
+   "note_at": "w:sur@L69"
+  },
+  {
+   "type": "mots",
+   "from": "L70",
+   "fond": "noir",
+   "mots": [
+    "même découvert,",
+    "autre facture"
+   ],
+   "rouge": 1,
+   "at": [
+    "L70",
+    "w:seul@L70"
+   ]
+  },
+  {
+   "type": "barres",
+   "from": "L71",
+   "titre": [
+    "le nombre",
+    "de paiements"
+   ],
+   "valeurs": [
+    8,
+    24,
+    80
+   ],
+   "montre": [
+    "8 €",
+    "24 €",
+    "80 €"
+   ],
+   "noms": [
+    "1 paiement",
+    "3 paiements",
+    "10 paiements"
+   ],
+   "rouge": 2,
+   "at": [
+    "L71",
+    "w:nombre@L71",
+    "w:tout@L71"
+   ]
+  },
+  {
+   "type": "tableau",
+   "from": "L72",
+   "fond": "blanc",
+   "titre": "même découvert",
+   "lignes": [
+    "1 paiement",
+    "3 paiements",
+    "10 paiements"
+   ],
+   "valeurs": [
+    "8,99 €",
+    "24,99 €",
+    "80,99 €"
+   ],
+   "rouge": 2,
+   "rouge_at": "L75"
+  },
+  {
+   "type": "preuve",
+   "from": "L77",
+   "fond": "noir",
+   "source": "bdf",
+   "source_nom": "Banque de France",
+   "reference": "Les frais bancaires, clientèle fragile",
+   "texte": "Une tarification spécifique, à hauteur de 4 euros par opération et 20 euros par mois, est appliquée",
+   "surligne": "4 euros par opération et 20 euros par mois",
+   "zoom_at": "L77+1.0",
+   "surligne_at": "w:4@L78",
+   "surligne_seconds": 2.2
+  },
+  {
+   "type": "face",
+   "from": "L79",
+   "gauche": {
+    "valeur": "240 €",
+    "nom": "plafond fragile, par an"
+   },
+   "droite": {
+    "valeur": "960 €",
+    "nom": "plafond classique, par an"
+   },
+   "rouge": 1,
+   "at": [
+    "L79",
+    "w:960@L79"
+   ]
+  },
+  {
+   "type": "objets",
+   "from": "L80",
+   "titre": [
+    "l'offre pour",
+    "clientèle",
+    "fragile"
+   ],
+   "objets": [
+    {
+     "objet": "contrat"
+    }
+   ]
+  },
+  {
+   "type": "mots",
+   "from": "L81",
+   "mots": [
+    "ce que",
+    "tu peux faire"
+   ],
+   "rouge": 1,
+   "at": [
+    "L81",
+    "w:faire@L81"
+   ]
+  },
+  {
+   "type": "tableau",
+   "from": "L82",
+   "fond": "blanc",
+   "titre": "tarifs",
+   "lignes": [
+    "Tenue de compte",
+    "Carte bancaire",
+    "Virement",
+    "Commission d'intervention",
+    "Opposition"
+   ],
+   "rouge": 3,
+   "rouge_at": "w:ligne@L82"
+  },
+  {
+   "type": "objets",
+   "from": "L84",
+   "titre": [
+    "le plafond",
+    "ou moins"
+   ],
+   "objets": [
+    {
+     "objet": "contrat"
+    }
+   ]
+  },
+  {
+   "type": "objets",
+   "from": "L85",
+   "titre": [
+    "un seul",
+    "paiement"
+   ],
+   "objets": [
+    {
+     "objet": "courses"
+    }
+   ]
+  },
+  {
+   "type": "barres",
+   "from": "L87",
+   "fond": "noir",
+   "valeurs": [
+    66,
+    58,
+    50,
+    42,
+    23
+   ],
+   "seuil": 25,
+   "seuil_at": "w:alerte@L87",
+   "seuil_nom": "alerte",
+   "at": [
+    "L87",
+    "L87@0.12",
+    "L87@0.24",
+    "L87@0.36",
+    "w:négatif@L88"
+   ]
+  },
+  {
+   "type": "objets",
+   "from": "L90",
+   "objets": [
+    {
+     "objet": "ticket",
+     "titre": "relevé",
+     "lignes": [
+      [
+       "intérêts",
+       "0,99 €"
+      ],
+      [
+       "commission",
+       "8 €"
+      ],
+      [
+       "commission",
+       "8 €"
+      ],
+      [
+       "commission",
+       "8 €"
+      ]
+     ],
+     "lignes_at": [
+      "L90",
+      "L90@0.5",
+      "L90@1.0",
+      "L91"
+     ],
+     "rouge": true
+    }
+   ]
+  },
+  {
+   "type": "objets",
+   "from": "L94",
+   "titre": [
+    "une question",
+    "à poser"
+   ],
+   "objets": [
+    {
+     "objet": "banque"
+    }
+   ]
+  },
+  {
+   "type": "mots",
+   "from": "L96",
+   "fond": "noir",
+   "mots": [
+    "presque rien",
+    "en intérêts"
+   ],
+   "rouge": 1,
+   "at": [
+    "L96",
+    "w:intérêts@L96"
+   ]
+  },
+  {
+   "type": "face",
+   "from": "L97",
+   "gauche": {
+    "valeur": "25 €",
+    "nom": "sur le mois"
+   },
+   "droite": {
+    "valeur": "300 €",
+    "nom": "sur l'année"
+   },
+   "rouge": 1,
+   "at": [
+    "L97",
+    "w:année@L97"
+   ]
+  },
+  {
+   "type": "mots",
+   "from": "L98",
+   "mots": [
+    "chaque paiement",
+    "dedans"
+   ],
+   "rouge": 0,
+   "at": [
+    "L99",
+    "w:dedans@L99"
+   ]
+  },
+  {
+   "type": "objets",
+   "from": "L100",
+   "titre": [
+    "ton relevé",
+    "= une facture"
+   ],
+   "objets": [
+    {
+     "objet": "contrat"
+    }
+   ]
+  },
+  {
+   "type": "citation",
+   "from": "L102",
+   "source": "sp",
+   "source_nom": "Service-Public",
+   "texte": "ses conditions d'utilisation sont fixées dans un contrat de crédit à la consommation",
+   "surligne": "un contrat de crédit à la consommation",
+   "surligne_at": "w:contrat@L103"
+  },
+  {
+   "type": "fin",
+   "from": "L104",
+   "rappel": [
+    {
+     "valeur": "0,99 €",
+     "note": "d'intérêts"
+    },
+    {
+     "valeur": "24 €",
+     "note": "de commissions"
+    },
+    {
+     "valeur": "960 €",
+     "note": "au plus par an"
+    }
+   ],
+   "next": "et s'il dure plus de 3 mois ?",
+   "kicker": "la question restée ouverte :"
+  }
+ ]
+}
