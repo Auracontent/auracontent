@@ -127,7 +127,7 @@ def test_realiste_jamais_une_fausse_archive(change):
 
 def test_realiste_reserve_aux_nouveaux_longs_et_hors_miniature():
     assert "reconstitution" in _regles(date="2026-12-28") and "reconstitution" in _regles(format="short")
-    assert "reconstitution" in _regles(miniature_image="r")
+    assert "reconstitution" in _regles(date="2026-12-30", miniature_image="r")      # permise depuis le 31/12/2026 (test_miniatures.py)
     s = _shots(); s[8]["fx"] = {"atmo": "poussiere"}
     assert "sobriete" not in _regles(s)
     s[1]["fx"] = {"atmo": "poussiere"}

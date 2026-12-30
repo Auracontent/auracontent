@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import statistics
 from datetime import date, datetime, timezone
@@ -100,6 +101,52 @@ def traits(plan: dict) -> str:
     return ", ".join(t) or "—"
 
 
+PONT_MIN = 1.5             # un Short au-dessus de 1,5 fois la médiane mérite un épisode long, ou le lien vers celui qui existe
+COMMUNS = {"histoire", "afrique", "africain", "africaine", "africains", "africaines", "royaume", "empire", "guerre", "contre", "entre",
+           "avant", "apres", "trois", "premier", "president", "pouvoir", "mort", "jamais", "discours", "devant", "france", "independance"}
+
+
+def _noms(t: str) -> set[str]:
+    import unicodedata
+    t = "".join(c for c in unicodedata.normalize("NFKD", t) if not unicodedata.combining(c))
+    return {w.lower() for w in re.findall(r"\b[A-Z][A-Za-z]{4,}", t)} - COMMUNS
+
+
+def ponts(rows: list[dict]) -> list[str]:
+    """Shorts forts à relier à un épisode long (« Vidéo associée » : à la main dans YouTube Studio, l'API ne le permet pas), ou à
+    prolonger par un épisode long. Un nom propre en commun dans les titres fait le lien ; à vérifier."""
+    shorts = [r for r in rows if r["fmt"] == "short"]
+    if not shorts:
+        return []
+    med = statistics.median(r["views"] for r in shorts) or 1
+    out = []
+    for r in sorted(shorts, key=lambda r: -r["views"]):
+        long = max((x for x in rows if x["fmt"] == "long" and _noms(x["title"]) & _noms(r["title"])), key=lambda x: x["views"], default=None)
+        lien = f"« {r['title'][:70]} » (https://www.youtube.com/shorts/{r['id']})"
+        if long:
+            out.append(f"- **Relier** {lien} → « {long['title'][:70]} » (https://www.youtube.com/watch?v={long['id']})")
+        elif r["views"] >= PONT_MIN * med:
+            out.append(f"- **Prolonger** {lien}, {r['views'] / med:.1f} × la médiane, sans épisode long : à proposer dans sujets.md")
+    return ["## Des Shorts vers les épisodes longs", "", "« Relier » : YouTube Studio, le Short, « Vidéo associée ». Rapprochement par les "
+            "noms propres des titres : à vérifier.", "", *out, ""] if out else []
+
+
+def themes(rows: list[dict]) -> list[str]:
+    """Séries et collections qui portent la chaîne : vues médianes et abonnés gagnés, dès 2 vidéos."""
+    gr: dict[tuple, list[dict]] = {}
+    for r in rows:
+        for t in filter(None, (r.get("serie"), r.get("collection"))):
+            gr.setdefault((r["fmt"], t), []).append(r)
+    ls = sorted(((f, t, rs) for (f, t), rs in gr.items() if len(rs) > 1), key=lambda x: -statistics.median(r["views"] for r in x[2]))
+    if not ls:
+        return []
+    return ["## Les thèmes qui portent", "", "Un thème fort mérite 2 ou 3 vidéos de plus sur la même époque ou le même pays. Moins de 4 vidéos : signal faible.", "",
+            "| Thème | Format | Vidéos | Vues médianes | Abonnés |", "|---|---|---|---|---|",
+            *(f"| {t} | {f} | {len(rs)} | {statistics.median(r['views'] for r in rs):g} | "
+              f"{int(sum(r['subscribersGained'] for r in rs if 'subscribersGained' in r)) if any('subscribersGained' in r for r in rs) else '—'} |"
+              for f, t, rs in ls), ""]
+
+
 def report(vids: list[dict], an: dict[str, dict], eps: list[tuple[Path, dict]], now: datetime | None = None) -> str:
     now = now or datetime.now(timezone.utc)
     rows = []
@@ -109,7 +156,7 @@ def report(vids: list[dict], an: dict[str, dict], eps: list[tuple[Path, dict]], 
             continue
         ep = next(((d, p) for d, p in eps if same_video(p.get("title", ""), v["title"])), (None, {}))
         rows.append({**v, "age_j": int(age // 24), "fmt": "long" if v["seconds"] > 180 else "short",
-                     "dir": ep[0].name if ep[0] else "", "traits": traits(ep[1]), **an.get(v["id"], {})})
+                     "dir": ep[0].name if ep[0] else "", "serie": (ep[1].get("serie") or {}).get("nom"), "collection": ep[1].get("collection"), "traits": traits(ep[1]), **an.get(v["id"], {})})
     lines = [f"# Nos chiffres : Avant les Frontières ({now:%d/%m/%Y})", "",
              "Vidéos de plus de 48 h. « × méd. » : vues rapportées à la médiane du même format. Le % regardé et les "
              "abonnés gagnés comptent plus que les vues. Moins de 6 vidéos d'un format : signal faible.", ""]
@@ -125,14 +172,15 @@ def report(vids: list[dict], an: dict[str, dict], eps: list[tuple[Path, dict]], 
             continue
         med = statistics.median(r["views"] for r in sub) or 1
         lines += [f"## {label} ({len(sub)}, médiane {med:g} vues)", "",
-                  "| # | Titre | Vues | × méd. | % regardé | Abonnés | J'aime + comm. | Durée | Dossier | Ce qu'elle avait |",
-                  "|---|---|---|---|---|---|---|---|---|---|"]
+                  "| # | Titre | Vues | × méd. | % regardé | Abonnés | J'aime + comm. | Durée | Dossier | Ce qu'elle avait | Lien |",
+                  "|---|---|---|---|---|---|---|---|---|---|---|"]
         for i, r in enumerate(sub, 1):
             pct = f"{r['averageViewPercentage']:.0f} %" if "averageViewPercentage" in r else "—"
             subs = str(int(r["subscribersGained"])) if "subscribersGained" in r else "—"
             lines.append(f"| {i} | {r['title'][:70]} | {r['views']} | {r['views'] / med:.1f} | {pct} | {subs} | "
-                         f"{r['likes'] + r['comments']} | {r['seconds'] // 60}:{r['seconds'] % 60:02d} | {r['dir']} | {r['traits']} |")
+                         f"{r['likes'] + r['comments']} | {r['seconds'] // 60}:{r['seconds'] % 60:02d} | {r['dir']} | {r['traits']} | https://www.youtube.com/watch?v={r['id']} |")
         lines.append("")
+    lines += themes(rows) + ponts(rows)
     lines += ["**Méthode** : repère ce que les 3 premières ont en commun (objet, personnage, voix, date, type de choc) et ce "
               "qui manque aux 3 dernières ; penche le choix vers ce qui retient, sans refaire le même sujet."]
     return "\n".join(lines) + "\n"
@@ -159,6 +207,9 @@ def main(argv: list[str] | None = None) -> int:
         text = f"# Nos chiffres : indisponibles ({type(e).__name__}).\n"
     a.out.write_text(text, encoding="utf-8")
     print(text)
+    if os.getenv("GITHUB_STEP_SUMMARY"):          # visible sur la page du lancement, sans ouvrir le journal
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write(text)
     return 0
 
 

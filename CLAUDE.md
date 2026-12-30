@@ -56,6 +56,10 @@ nature de suite, reconstitutions réalistes d'objets et de lieux (en couleur, é
 **carte animée** (`carte.py`, longs et Shorts), qui remplace la carte « papier ».
 Depuis le 28/12/2026 : champ `"recit"` écrit avant les phrases (une seule question, un point de vue, 4 à 6 scènes, 3 voix de 2 camps, un
 doute dit) et contrôle image / voix obligatoire (doc section 12).
+Depuis le 31/12/2026 (demande du créateur) : **miniatures « une idée »** (`miniatures.py`, doc section 11 : long : 2 à 4 mots ; Short : 1 à 3 lignes, 8 mots au plus, l'histoire comprise en voyant la miniature seule (`miniature_idee`) ; `miniature_style` différent
+du long précédent et des 3 Shorts précédents (sept formats) ou `libre` (le réalisateur compose ses calques), plusieurs photos de la vidéo sur les longs, `miniature.jpg` regardée comme la planche, images créées par IA (`miniature_ia`, Cloudflare) encouragées quand l'archive ne raconte pas assez, visage d'une personne réelle toujours celui de l'archive) ; **Shorts** (doc section 14) : aucun carton au début, la
+phrase dite s'affiche dès la 1re image ; fin sur un fait nouveau, coupe nette, `question_ecran` ; `videos_liees` dans la description des longs, leur question avant le 60e mot.
+Ne pousse jamais ton travail sur `main` depuis une conversation : branche et demande de fusion (les tâches automatiques du dépôt ne changent pas).
 Voix : Gemini Orus (modèle 3.8, dirigé comme un comédien, souffle de pièce), Chatterbox contrôlé en secours pour tout
 l'épisode si Gemini ne répond pas (`voice/moteur.json`).
 Positionnement validé le 16/12/2026 (section « Positionnement » de la doc, prime sur le reste) : un seul épisode

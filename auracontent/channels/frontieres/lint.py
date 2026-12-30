@@ -33,7 +33,8 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
-from . import carte, documentaire
+from . import carte, documentaire, miniatures
+from .timeline import SHORT_NET_SINCE
 
 MONTHS = ("janvier", "février", "fevrier", "mars", "avril", "mai", "juin", "juillet", "août", "aout", "septembre",
           "octobre", "novembre", "décembre", "decembre")
@@ -77,6 +78,7 @@ ANNONCES = re.compile(r"(?i)\b(?:il faut (?:d'abord )?remonter|remontons|faire c
 # 0:31 sur Béhanzin). Ghana s'ouvrait sur Accra en 1957 alors que le titre promet un empire médiéval.
 SHORT_LOOK_SINCE = "2026-12-23"  # Shorts natifs datés de ce jour ou après : look sombre et bandeaux (marque.short)
 LONG_RULES_SINCE = "2026-12-22"   # épisodes datés avant : règles d'avant (Soundiata, en cours de lecture le 21/12)
+LONG_QUESTION_30S = 60            # épisodes datés du 31/12/2026 et après : ~30 s de voix documentaire (~110 mots/min)
 LONG_QUESTION_WORDS = 110         # ~40 s de voix grave : la 1re question (ou l'enjeu en question) avant ce mot
 LONG_ANNONCE_WORDS = 160          # ~1 min : une annonce dans cette zone est une erreur (avant : simple avertissement)
 LONG_RELANCE_WORDS = 400          # au-delà sans nouvelle question, avertissement : relancer la tension
@@ -255,6 +257,16 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
     long = plan.get("format") == "long"
     if not long and not plan.get("extrait_de") and history is not None and episode_date and episode_date >= SHORT_PUBLIC_SINCE:
         short_public(plan, history, err)
+        if episode_date >= SHORT_NET_SINCE:
+            chute(full, err)
+    if not plan.get("extrait_de") and history is not None and episode_date and episode_date >= miniatures.SINCE:
+        meme = [h for h in history if h.get("format", "short") == plan.get("format", "short")]
+        for m in miniatures.problemes(plan, meme):
+            err("miniature", m)
+    vl = plan.get("videos_liees")
+    if vl is not None and not (isinstance(vl, list) and 1 <= len(vl) <= 3 and all(
+            isinstance(v, dict) and v.get("titre") and re.match(r"https://(?:www\.)?(?:youtube\.com/|youtu\.be/)", str(v.get("url", ""))) for v in vl)):
+        err("videos_liees", "\"videos_liees\" : 1 à 3 {\"titre\": …, \"url\": \"https://www.youtube.com/…\"}, copiés de .stats/frontieres/stats.md")
     doc = documentaire.concerne(plan, episode_date)
     if doc:
         documentaire.controler(full, shots, err, warnings, episode_date)
@@ -270,7 +282,7 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
             err("look", f"Short : \"grade\": \"sombre\" et \"sous_titres\": \"bandeaux\" (look de tous les Shorts depuis le "
                         f"23/12/2026 ; ici {plan.get('grade')!r} / {plan.get('sous_titres')!r}) : enlève ces clés du plan")
     if long and (episode_date is None or episode_date >= LONG_RULES_SINCE):
-        long_story_rules(lines, err, warnings)
+        long_story_rules(lines, err, warnings, LONG_QUESTION_30S if episode_date and episode_date >= miniatures.SINCE else LONG_QUESTION_WORDS)
     if shots:
         s0 = shots[0]
         first_min = LONG_FIRST_SHOT_MIN if long else FIRST_SHOT_MIN
@@ -321,7 +333,8 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
                            "choisis un autre passage, ou dis dans la voix ce qu'écrivait la presse sans l'afficher")
 
     err_films(plan, shots, err)
-    err_reconstitutions(plan, shots, err, doc and documentaire.varie(plan, episode_date))
+    err_reconstitutions(plan, shots, err, doc and documentaire.varie(plan, episode_date),
+                        bool(episode_date and episode_date >= miniatures.SINCE))
     if episode_date and episode_date >= carte.SINCE:
         for k, x in enumerate(shots):
             for m in carte.problemes(x) if x.get("type") == "map" else []:
@@ -441,7 +454,7 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
     return errors, warnings
 
 
-def long_story_rules(lines: list[dict], err, warnings: list[str]) -> None:
+def long_story_rules(lines: list[dict], err, warnings: list[str], limite: int = LONG_QUESTION_WORDS) -> None:
     """Format long : une question dans les ~40 premières secondes, pas d'annonce dans la 1re minute, pas de détour
     par le présent dans l'ouverture, et une relance au moins tous les ~400 mots (docs/frontieres.md, section 12,
     « Ce qui retient »)."""
@@ -458,10 +471,10 @@ def long_story_rules(lines: list[dict], err, warnings: list[str]) -> None:
                 gaps.append((last_q, words))
             last_q = words
         words += len(tx.split())
-    if first_q is None or first_q > LONG_QUESTION_WORDS:
+    if first_q is None or first_q > limite:
         where = f"au mot {first_q}" if first_q is not None else "absente"
-        err("question", f"1re question {where} : pose l'enjeu en question avant le mot {LONG_QUESTION_WORDS} "
-                        "(~40 s), comme Blood River (« Comment une telle armée a-t-elle pu se briser en une seule "
+        err("question", f"1re question {where} : pose l'enjeu en question avant le mot {limite} "
+                        f"(~{30 if limite == LONG_QUESTION_30S else 40} s), comme Blood River (« Comment une telle armée a-t-elle pu se briser en une seule "
                         "matinée ? », mot 88) ; sans elle, le spectateur n'a pas de raison de rester")
     if first_q is not None and words - last_q > LONG_RELANCE_WORDS:
         gaps.append((last_q, words))
@@ -526,7 +539,40 @@ def short_public(plan: dict, history: list[dict], err) -> None:
         err("serie", "\"serie\": {\"nom\": …} : la série du sujet, telle qu'écrite dans sujets.md : " + " ; ".join(noms))
 
 
-TEXT_RULES = ("tic", "date", "longueur", "titre", "question", "annonce", "parole", "citation", "look", "voix", "collection",
+CHUTE_PARTAGE, CHUTE_REPRISE = 3, 0.60     # mots de l'accroche repris, part de mots déjà dits (17 Shorts relus le 30/12 : 11 au-delà)
+CHUTE_VIDES = set("avec dans pour mais leur leurs elle elles cette ceux celle celui sont etait avait avaient plus tard tres sans sous "
+                  "vers apres avant encore toujours aussi comme quand meme tout tous toute etre fait faire avoir depuis aujourd entre "
+                  "alors".split())
+ECRAN_MOTS, ECRAN_SIGNES = 9, 48
+
+
+def _pleins(t: str) -> set[str]:
+    """Mots pleins d'une phrase, ramenés à leurs 5 premières lettres (« peuple », « peuples »)."""
+    return {w[:5] for w in _plat(t).split() if (len(w) > 3 or w.isdigit()) and w not in CHUTE_VIDES}
+
+
+def chute(plan: dict, err) -> None:
+    """Fin d'un Short (30/12/2026) : le dernier fait ou la dernière parole, puis plus rien. Ni résumé, ni accroche redite ;
+    la question est à l'écran (`question_ecran`), pas dans la voix."""
+    lines = plan.get("lines") or []
+    if len(lines) > 3 and not lines[-1].get("parole"):
+        fin = str(lines[-1].get("text", "")); z = _pleins(fin)
+        debut = _pleins(f"{lines[0].get('text', '')} {' '.join(plan.get('hook') or [])}")
+        deja = set().union(*(_pleins(str(x.get("traduction") or x.get("text", ""))) for x in lines[:-1]))
+        if fin.rstrip(" »\"").endswith("?"):
+            err("chute", "la voix finit sur une question : finis sur le dernier fait, la question va dans \"question_ecran\"")
+        elif len(z & debut) >= CHUTE_PARTAGE or (len(z) > 2 and len(z & deja) / len(z) >= CHUTE_REPRISE):
+            err("chute", f"la dernière phrase redit ce qu'on vient d'entendre (« {fin[:70]} ») : supprime-la, ou finis sur un "
+                         "fait nouveau ou une citation. La boucle se fait par l'image (la 1re archive revient), pas par la phrase")
+    q = str(plan.get("question_ecran") or "").strip()
+    if not q.endswith("?") or len(q.split()) > ECRAN_MOTS or len(q) > ECRAN_SIGNES:
+        err("ecran", f"\"question_ecran\" : une question de {ECRAN_MOTS} mots et {ECRAN_SIGNES} signes au plus, lue en 3 s à la fin "
+                     "(« Kaunda avait-il le choix ? »)")
+    elif QUESTION_VIDE.search(q) or not _pleins(q) & set().union(*(_pleins(str(x.get("text", ""))) for x in lines or [{}])):
+        err("ecran", f"« {q} » irait sous n'importe quelle vidéo : pose-la sur cette histoire, avec un de ses noms")
+
+
+TEXT_RULES = ("chute", "ecran", "miniature", "videos_liees", "tic", "date", "longueur", "titre", "question", "annonce", "parole", "citation", "look", "voix", "collection",
               "accroche", "reaction", "serie", "recit", "scenes", "temoins", "doute", "adversaire")
 
 
@@ -539,7 +585,7 @@ def text_errors(plan: dict, history: list[dict] | None = None, episode_date: str
     return [e for e in errors if e.startswith(tuple(f"[{r}]" for r in TEXT_RULES))]
 
 
-def err_reconstitutions(plan: dict, shots: list[dict], err, libre: bool = False) -> None:
+def err_reconstitutions(plan: dict, shots: list[dict], err, libre: bool = False, miniature_ia: bool = False) -> None:
     """Images générées (reconstitutions.py) : une fiche complète, l'étiquette à l'écran, jamais une fausse photo,
     jamais plus d'un quart de la durée ; ambiances (fx.atmo) honnêtes sur les archives."""
     from .frames import ATMOS
@@ -571,7 +617,7 @@ def err_reconstitutions(plan: dict, shots: list[dict], err, libre: bool = False)
             if non:
                 err("reconstitution", f"fiche « {key} » : « {non[0]} » : en style réaliste, seulement un objet, un lieu, des mains ou une "
                                       "silhouette ; ni visage, ni foule, ni violence, ni enfant")
-            if plan.get("miniature_image") == key:
+            if plan.get("miniature_image") == key and not miniature_ia:     # permise depuis le 31/12/2026 (créateur)
                 err("reconstitution", f"« {key} » en miniature : la miniature est une archive, pas une image réaliste générée")
         photo = [] if style == "realiste" else [w for w in PHOTO_WORDS if re.search(rf"\b{re.escape(w)}", low)]
         if photo:

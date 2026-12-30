@@ -13,7 +13,7 @@ from collections import defaultdict
 from pathlib import Path
 
 MAX_CHARS = 4500
-SIGNATURE = "Avant les Frontières : l'histoire de l'Afrique, un roi, un objet, un royaume."
+SIGNATURE = "Abonne-toi à Avant les Frontières pour explorer l'histoire de l'Afrique : un roi, un objet, un royaume."
 
 
 def _source_name(s: str) -> str | None:
@@ -80,6 +80,16 @@ def chapters(episode: Path) -> list[str]:
     return [ln for ln in f.read_text(encoding="utf-8").splitlines() if ln.strip()] if f.exists() else []
 
 
+def videos_liees(plan: dict) -> str:
+    """Les vidéos de la chaîne à regarder ensuite (`"videos_liees"`, 1 à 3), après les chapitres."""
+    vs = [v for v in plan.get("videos_liees") or [] if isinstance(v, dict) and v.get("titre") and v.get("url")][:3]
+    return "\n".join(["À découvrir sur la chaîne :", *(f"• {v['titre']}\n{v['url']}" for v in vs)]) if vs else ""
+
+
+def miniature_line(plan: dict) -> str:
+    return "Miniature : image créée en partie par IA, ce n'est pas une archive." if plan.get("miniature_decor") or plan.get("miniature_ia") else ""
+
+
 def build(episode: Path, extra_hashtags: str = "") -> str:
     plan = json.loads((episode / "plan.json").read_text(encoding="utf-8"))
     cred_f = episode / "img" / "credits.json"
@@ -93,10 +103,11 @@ def build(episode: Path, extra_hashtags: str = "") -> str:
     from .paroles import credits_text
     paroles_line = credits_text(credits)
     credits = {k: v for k, v in credits.items() if not k.startswith("parole:")}
-    blocks = [hook, "\n".join(chapters(episode)), sources_line(plan), paroles_line, credits_line(credits),
-              reconstitutions_line(episode, plan), sound_line, SIGNATURE, tags]
+    # 30/12/2026 (créateur) : ce qui sert au spectateur d'abord, les crédits à la fin, après un filet
+    blocks = [hook, SIGNATURE, "\n".join(chapters(episode)), videos_liees(plan), sources_line(plan), tags, "---", paroles_line,
+              credits_line(credits), reconstitutions_line(episode, plan), miniature_line(plan), sound_line]
     text = "\n\n".join(b for b in blocks if b)
     if len(text) > MAX_CHARS:                       # trop long : les sources détaillées sautent, jamais les crédits
-        blocks[2] = "Sources : voir les références citées dans la vidéo."
+        blocks[4] = "Sources : voir les références citées dans la vidéo."
         text = "\n\n".join(b for b in blocks if b)
     return text

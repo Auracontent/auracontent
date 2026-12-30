@@ -50,7 +50,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from config.settings import ASSETS_DIR
 
 from . import affiche, carte, charte, depth, films
-from .timeline import FPS, H, W, Timeline
+from .timeline import FPS, H, QUESTION_S, W, Timeline
 
 FONTS = ASSETS_DIR / "frontieres" / "fonts"
 ARCHIVO, MONT, SERIF = FONTS / "Archivo-Variable.ttf", FONTS / "Montserrat-Variable.ttf", FONTS / "Caladea-Bold.ttf"
@@ -166,7 +166,8 @@ class Renderer:
                         for p in self.plan.get("plaques", [])]
         self.cartes: dict[int, carte.Carte] = {}
         self.flashes = [tl.t(x) for x in self.plan.get("flash", [])]
-        hook = self.plan.get("hook") or []
+        self.net = bool(self.plan.get("net"))       # Short depuis le 31/12/2026 (timeline.short_net)
+        hook = [] if self.net else self.plan.get("hook") or []      # l'accroche reste au plan (choix, titre), plus sur l'image
         self.hook = self._hook(hook, str(self.plan.get("hook_date", "")).strip()) if hook else None
         # avec la date en très gros au-dessus, le carton descend : il reste entier dans la bande que YouTube garde
         # pour les miniatures des Shorts (format 3:4, y 240 à 1680) ; sans date, place d'avant
@@ -178,6 +179,8 @@ class Renderer:
             hd = ""
         self.header = self._header(hd)
         self.endcard = self._endcard(self.plan.get("end_title", ""), self.plan.get("end_sub", []))
+        q = str(self.plan.get("question_ecran") or "").strip() if self.net else ""
+        self.question = self._question(q) if q else None
         self.wm = self._watermark()
         self.caps: dict[int, np.ndarray] = {}
         self.sombre = self.plan.get("grade") == "sombre"
@@ -547,6 +550,20 @@ class Renderer:
         """Police des titres de la chaîne (Archivo étroite, comme le logo)."""
         return font(self.tfont, size, self.tvar)
 
+    def _question(self, texte: str) -> np.ndarray:
+        """La question des 3 dernières secondes : blanc sur bandes rouges, deux lignes au plus."""
+        from .miniatures import _lignes
+        rows = _lignes(texte, 2 if len(texte) > 22 else 1); size = 84
+        while size > 40 and max(self.tf(size).getlength(r) for r in rows) > W - 200:
+            size -= 4
+        f = self.tf(size); hl = int(size * 1.42)
+        im = Image.new("RGBA", (W, (hl + 8) * len(rows)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        for i, r in enumerate(rows):
+            lg = f.getlength(r); x, y = (W - lg) / 2, i * (hl + 8); b = f.getbbox("H")
+            d.rectangle((x - 26, y, x + lg + 26, y + hl), fill=RED + (255,))
+            d.text((x, y + (hl - b[3] + b[1]) / 2 - b[1]), r, font=f, fill=WHITE + (255,))
+        return np.asarray(im)
+
     def _endcard(self, title, sub):
         im = Image.new("RGBA", (W, 560), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
         size = 150
@@ -636,9 +653,39 @@ class Renderer:
             date = p.get("miniature_date", p.get("hook_date") or "")
             fond = self.ep / "img" / f"{p.get('miniature_fond')}.jpg"
             k0 = (s0.get("keys") or [None])[0]
-            fr = affiche.compose(self.fmt, scene, Image.open(src) if key and src.exists() else None, str(date),
-                                 [str(x) for x in rows if x][:3], p.get("miniature_visage"), k0[1:4] if k0 else None,
-                                 Image.open(fond) if p.get("miniature_fond") and fond.exists() else None)
+            if p.get("miniature_style") and key and src.exists():      # « une idée » (miniatures.py, 30/12/2026)
+                from . import miniatures
+                ia = p.get("miniature_ia") or {}
+
+                def lit(k):
+                    if k in miniatures.DESSINS:
+                        return miniatures.dessin(k)
+                    if k in ia:
+                        im = miniatures.image_ia(self.ep, p, k)
+                        if im is None:
+                            self.alertes_miniature.append(f"image IA « {k} » indisponible : relance plus tard ou prends une archive")
+                        return im
+                    f = self.ep / "img" / f"{k}.jpg"
+                    return Image.open(f) if f.exists() else None
+                arch = lambda ks: [im for k in ks or [] if (im := lit(k)) is not None]     # noqa: E731
+                txt = "\n".join(str(x) for x in rows if str(x).strip()); idt = dict(accent=str(p.get("miniature_accent") or ""), lueur=p.get("miniature_lueur", "chaude"),
+                    couleurs=p.get("miniature_couleurs"), date=str(p.get("miniature_date") or ""))
+                self.alertes_miniature: list[str] = []
+                cal = [({"couleur": c["image"] in ia, **c}, im) for c in p.get("miniature_calques") or [] if (im := lit(c["image"])) is not None]; duo = arch(p.get("miniature_images"))
+                st = p["miniature_style"]
+                if st == "libre" and cal:
+                    fr = miniatures.libre(self.fmt, cal, txt, p.get("miniature_texte"), decor_im=miniatures.decor(self.ep, p),
+                                          alertes=self.alertes_miniature, **idt)
+                elif st == "recit" and len(duo) == 2:
+                    fr = miniatures.recit(*duo, txt, tuple(p["miniature_images"]), ia, t=p.get("miniature_texte"), alertes=self.alertes_miniature, **idt)
+                else:
+                    fr = miniatures.compose(self.fmt, Image.open(src), txt, st, idt["accent"], idt["lueur"], p.get("miniature_visage"),
+                                            miniatures.decor(self.ep, p), p.get("miniature_y"), k0[1:4] if k0 else None, duo,
+                                            arch(p.get("miniature_photos")))
+            else:
+                fr = affiche.compose(self.fmt, scene, Image.open(src) if key and src.exists() else None, str(date),
+                                     [str(x) for x in rows if x][:3], p.get("miniature_visage"), k0[1:4] if k0 else None,
+                                     Image.open(fond) if p.get("miniature_fond") and fond.exists() else None)
         finally:
             self.captions, self.bands, self.paroles, self.header, self.shots, self.trans, self.wm, self.hook, self.labels = keep
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -1148,7 +1195,7 @@ class Renderer:
         flick = 1 + (0.025 if self.fmt == "short" else 0 if self.doc else 0.008) * math.sin(t * 61) * math.sin(t * 13)   # long : plus discret
         fr = fr * self.vig * self.grad * flick + self.grain[fi % len(self.grain)]
         out = max(0.0, (t - tl.vo_end + 0.4) / 1.4)
-        if out > 0:
+        if out > 0 and not self.net:
             fr = fr * (1 - (1.0 if self.doc else 0.7) * min(1.0, out))
         if self.doc and t < 0.9:                  # l'image sort du noir
             fr = fr * (t / 0.9)
@@ -1172,23 +1219,25 @@ class Renderer:
         if self.hook is not None and t < self.hook_end + 0.3:
             v = min(1.0, t / 0.15) * min(1.0, (self.hook_end + 0.3 - t) / 0.3)
             paste(fr, self.hook, W / 2, self.hook_y, v, 1 + 0.03 * (1 - min(1.0, t / 0.3)))
+        elif self.question is not None and t >= tl.dur - QUESTION_S:
+            v = ease((t - tl.dur + QUESTION_S) / 0.25); paste(fr, self.question, W / 2, HEADER_Y + 20, v, 0.94 + 0.06 * v)
         elif t < tl.vo_end and self.header is not None:
-            paste(fr, self.header, W / 2, HEADER_Y, min(1.0, (t - self.hook_end - 0.3) / 0.4) * 0.95)
+            paste(fr, self.header, W / 2, HEADER_Y, 0.95 if self.net else min(1.0, (t - self.hook_end - 0.3) / 0.4) * 0.95)
         par = next((p for p in self.paroles if p["t0"] - 0.15 <= t < p["t1"] + 0.25), None)
         if par is not None:
             self.draw_parole(fr, par, t)
-        elif self.bands and t < tl.vo_end and cur.get("type") != "citation" and t >= self.hook_end + 0.3:
+        elif self.bands and t < tl.vo_end and cur.get("type") != "citation" and (self.net or t >= self.hook_end + 0.3):
             # pendant le carton d'accroche, pas de bandeau : il répétait l'accroche et cachait l'image (Ghana 22/12)
             for a, b, spr in self.bands:
-                if a - 0.05 <= t < b:
-                    v = min(1.0, (t - a + 0.05) / 0.12); paste(fr, spr, 70 + spr.shape[1] / 2, CAPTION_Y - 60, v)
+                if a - (0.3 if self.net and spr is self.bands[0][2] else 0.05) <= t < b:      # lisible dès la 1re image
+                    v = 1.0 if self.net and t < 0.5 else min(1.0, (t - a + 0.05) / 0.12); paste(fr, spr, 70 + spr.shape[1] / 2, CAPTION_Y - 60, v)
                     break
         elif self.captions and not self.bands and t < tl.vo_end and not cur.get("type") == "citation":
             for i, (a, b, _) in enumerate(tl.chunks):
                 if a - 0.03 <= t < b:
                     pop = min(1.0, (t - a + 0.03) / 0.09); paste(fr, self.caption(i), W / 2, CAPTION_Y, 1, 0.86 + 0.14 * pop)
                     break
-        if t >= tl.vo_end - 0.1 and not self.doc:
+        if t >= tl.vo_end - 0.1 and not self.doc and not self.net:
             v = min(1.0, (t - tl.vo_end + 0.1) / 0.5); paste(fr, self.endcard, W / 2, L["END_Y"], v, 0.92 + 0.08 * v)
         if cur.get("type") == "reconstitution":     # tant que la reconstitution est à l'écran, sans exception
             b = self._recon_badge(self.realiste(cur.get("image"))); v = min(1.0, (t - cur["t0"]) / 0.2 + 0.5)

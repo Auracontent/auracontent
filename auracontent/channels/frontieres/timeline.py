@@ -22,7 +22,15 @@ from pathlib import Path
 FPS = 30
 W, H = 1080, 1920
 LEAD_IN = 0.25          # silence avant la première phrase
+SHORT_NET_SINCE = "2026-12-31"   # Shorts natifs datés de ce jour ou après : paroles dès la 1re seconde, coupe nette (short_net)
+QUEUE_NETTE = 0.5       # Short : ce qui reste après la dernière syllabe
+QUESTION_S = 3.0        # question à l'écran : les 3 dernières secondes
 END_CARD = 1.6          # carton final après la voix : un appel à s'abonner tient en 1 à 2 s (au-delà, on swipe)
+
+
+def _sans_accents(t: str) -> str:
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFKD", t.lower()) if not unicodedata.combining(c))
 
 
 def syllables(word: str) -> float:
@@ -106,15 +114,24 @@ def with_brand(plan: dict) -> dict:
     return out
 
 
+def short_net(plan: dict, date: str | None) -> dict:
+    """Shorts natifs (30/12/2026, demande du créateur). Début : plus de carton par-dessus l'image, la phrase dite s'affiche
+    tout de suite. Fin : ni carton ni musique seule, coupe nette 0,5 s après la voix, `question_ecran` sur les 3 dernières secondes."""
+    if (date or "") < SHORT_NET_SINCE or plan.get("format", "short") != "short" or plan.get("extrait_de"):
+        return plan
+    return {**plan, "net": True, "end_title": "", "end_sub": [], "end_card_seconds": QUEUE_NETTE}
+
+
 def load(episode: Path) -> Timeline:
     from . import carte, documentaire
     plan = json.loads((episode / "plan.json").read_text(encoding="utf-8"))
-    plan = with_brand(documentaire.appliquer(plan, date_of(episode)))
+    plan = short_net(with_brand(documentaire.appliquer(plan, date_of(episode))), date_of(episode))
     if (date_of(episode) or "") >= carte.SINCE:       # épisodes d'avant, rendus à nouveau : leur carte d'origine
         plan.setdefault("carte", "animee")
     timing = json.loads((episode / "voice" / "timing.json").read_text(encoding="utf-8"))
     lines = [(LEAD_IN + x["t0"], LEAD_IN + x["t1"], x["text"]) for x in timing["lines"]]
-    tl = Timeline(plan=plan, lines=lines, vo_end=LEAD_IN + timing["duration"])
+    tl = Timeline(plan=plan, lines=lines, vo_end=LEAD_IN + (min(timing["duration"], max(x["t1"] for x in timing["lines"]))
+                                                            if plan.get("net") and timing["lines"] else timing["duration"]))
     tl.words = split_words(lines)
     # paroles d'archives (paroles.py) : sous-titrées à part, avec le nom de la personne ; pas dans les sous-titres
     # du narrateur

@@ -153,6 +153,10 @@ def stills(episode: Path) -> Path:
     out = episode / "stills.jpg"; sheet.save(out, quality=82)
     (episode / "stills_times.json").write_text(json.dumps([round(t, 2) for t in ts]))
     print(f"   planche : {out} ({len(ims)} images, temps dans stills_times.json)")
+    if r.plan.get("miniature_style"):     # la miniature se juge avec la planche (30/12/2026 : elle n'était rendue qu'à l'upload)
+        print(f"   miniature : {r.cover(episode / 'miniature.jpg')} : regarde-la (Read), comme la planche")
+        for a in getattr(r, "alertes_miniature", []):
+            print(f"   ❌ [miniature] {a}, puis relance stills")
     # l'image montre-t-elle ce que dit la voix ? (concordance.py, 23/12/2026)
     from . import concordance
     attente = episode / IMAGES_A_VERIFIER
@@ -298,7 +302,11 @@ def upload(episode: Path, channel: str) -> str:
     title = plan.get("title") or episode.name
     cover = None
     try:                     # miniature personnalisée, posée sur YouTube après le traitement (youtube_thumbs.py)
-        tl = load(episode); cover = str(Renderer(episode, tl).cover(episode / "out" / "cover.jpg"))
+        vue = episode / "miniature.jpg"         # celle que le réalisateur a regardée : jamais un nouveau tirage de l'IA
+        if plan.get("miniature_style") and vue.exists():
+            cover = str(vue)
+        else:
+            tl = load(episode); cover = str(Renderer(episode, tl).cover(episode / "out" / "cover.jpg"))
         print(f"   miniature : {cover}")
     except Exception as e:   # noqa: BLE001 : jamais bloquant, la vidéo part sans miniature
         print(f"   ⚠️ miniature impossible ({type(e).__name__}: {str(e)[:120]})")
@@ -424,7 +432,8 @@ def rattraper_miniatures(root: Path, max_n: int = 25, budget_s: float = 660.0) -
                 (tmp / "voice" / "timing.json").write_text(json.dumps({"duration": 3.0 * len(plan["lines"]), "lines": [
                     {"t0": 3.0 * i, "t1": 3.0 * i + 2.8, "text": ln.get("text", "")} for i, ln in enumerate(plan["lines"])]}))
             light = {k: v for k, v in plan.items() if k not in ("films", "reconstitutions", "paroles", "shots", "images")}
-            light["images"] = {k: plan["images"][k] for k in dict.fromkeys((key, plan.get("miniature_fond")))
+            light["images"] = {k: plan["images"][k] for k in dict.fromkeys((key, plan.get("miniature_fond"), *(plan.get("miniature_images") or []), *(plan.get("miniature_photos") or []),
+                                                                        *(c.get("image") for c in plan.get("miniature_calques") or [])))
                                if k in plan["images"]}
             light["lines"] = [{k: v for k, v in ln.items() if k != "parole"} for ln in plan.get("lines", [])]
             light["shots"] = [{"from": 0, "to": "fin", "image": key,
