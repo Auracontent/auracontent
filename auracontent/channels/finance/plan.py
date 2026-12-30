@@ -167,7 +167,7 @@ def check(plan: dict) -> list[str]:
     # fond blanc : la vidéo peut s'ouvrir directement sur des objets (pas de grand titre), comme les shorts à doodles
     first_ok = ("accroche", "objets") if plan.get("theme") == "blanc" else ("accroche",)
     if est_suisse:
-        if "abonne" in json.dumps(scenes, ensure_ascii=False).lower():
+        if re.search(r"\babonne(?:-toi|z)?\b", json.dumps(scenes, ensure_ascii=False).lower()):      # « abonnement » est permis
             errs.append("pas d'« abonne-toi » à l'écran (n'apporte rien au spectateur)")
     elif scenes and scenes[0].get("type") not in first_ok:
         errs.append("la première scène est l'accroche (type « accroche »" + (" ou « objets »" if len(first_ok) > 1 else "") + ")")

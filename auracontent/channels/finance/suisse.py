@@ -24,7 +24,7 @@ FONT = Path(__file__).resolve().parents[3] / "assets" / "finance" / "fonts" / "A
 PAPIER, BLANC, NOIR, ROUGE = (234, 233, 229), (255, 255, 255), (17, 17, 17), (227, 6, 19)
 FONDS = {"papier": (PAPIER, NOIR, (211, 210, 204), (110, 109, 102)), "blanc": (BLANC, NOIR, (222, 222, 218), (110, 109, 102)),
          "noir": (NOIR, BLANC, (52, 52, 52), (170, 169, 163))}       # fond, encre, grille, gris du texte
-TYPES = ("barres", "mots", "chiffre", "carres", "tableau", "face", "citation", "fin")
+TYPES = ("barres", "mots", "chiffre", "carres", "tableau", "face", "citation", "objets", "preuve", "fin")
 MARQUE = "Le Fric en Clair"
 MENTION = "Contenu pédagogique, pas un conseil en investissement."
 PASSE = 0.35                         # le rouge glisse de sa place d'avant à sa nouvelle place
@@ -288,7 +288,7 @@ class Renderer:
 
     def _carres(self, s) -> None:
         """Chaque carré rouge vaut une somme : on voit le total se remplir."""
-        x0, y0, x1, y1 = self.M["art"]; w, h = x1 - x0, y1 - y0; n = int(s["n"]); g = 5; gros = n <= 10
+        x0, y0, x1, y1 = self.M["art"]; w, h = x1 - x0, y1 - y0; n = int(s["n"]); g = min(5, n); gros = n <= 10
         tot = str(s.get("total", "")); un = str(s.get("unite", "€")); vaut = str(s["vaut"])
         q = 26; e = encre(f"= {vaut}", 32, 700).width; ty = self.M["tete"] + 50
         self.pave(x1 - e - q - 12, ty - q, q, q, ROUGE); self.ecrit(f"= {vaut}", x1 - e, ty, 32, graisse=700)
@@ -380,6 +380,72 @@ class Renderer:
                 self.ecrit(m, x0 + l, base, c, k=k)
         self.ecrit(s["source_nom"], x0, y1 - 10, 34, self.gris, self.vient(s["t0"] + .4), 500)
 
+    def _objets(self, s) -> None:
+        """1 à 3 objets du quotidien (dessins.py), posés sur la même ligne ; `de` / `a` : un montant qui défile."""
+        from .dessins import dessin
+        self._grille(); x0, y0, x1, y1 = self.M["art"]; w, h = x1 - x0, y1 - y0; objs = s["objets"]; n = len(objs); titre = s.get("titre") or []
+        if titre and self.fmt == "paysage":                       # les mots à gauche, l'objet à droite
+            c = corps_max(titre, w * .52, h * .8, 210, inter=1.0); a = c * 1.1 - encre(titre[0], c).info["haut"]
+            for j, l in enumerate(titre):
+                self.ecrit(l, x0, y0 + 14 + a + j * c, c, k=self.vient(self.at(s, s.get("titre_at"), .1) + .14 * j) if self.i else 1)
+            x0 += w * .58; w = x1 - x0
+        elif titre:
+            c = corps_max(titre, w, h * .34, 170, inter=1.0); a = c * 1.1 - encre(titre[0], c).info["haut"]
+            for j, l in enumerate(titre):
+                self.ecrit(l, x0, y0 + 10 + a + j * c, c, k=self.vient(s["t0"] + .1 * j) if self.i else 1)
+            y0 += int(a + len(titre) * c + 10); h = y1 - y0
+        nom = 58 if any(o.get("nom") for o in objs) else 0; pas = w / n; cote = int(min(pas - 24, h - nom - 8)); ats = self.ats(s, n, .05, .45)
+        for i, o in enumerate(objs):
+            k = 1.0 if self.i == 0 and i == 0 else self.vient(ats[i], .3)
+            if k <= 0:
+                continue
+            champs = {q: o[q] for q in ("montant", "titre", "lignes", "total", "rouge") if q in o}
+            if "a" in o:
+                v = sec((self.t - self.at(s, o.get("compte_at"), .4)) / 1.1); val = o["de"] + (o["a"] - o["de"]) * v
+                champs["montant"] = f"{val:,.0f}".replace(",", " ").replace("-", "\u2212") + " €"; champs["rouge"] = val < 0
+            if o.get("lignes_at"):                                # le relevé s'imprime ligne à ligne
+                champs["lignes"] = [l for l, a in zip(o["lignes"], o["lignes_at"], strict=True) if self.t >= self.tl.t(a)]
+                if o.get("total_at") and self.t < self.tl.t(o["total_at"]):
+                    champs.pop("total", None)
+            im = dessin(o["objet"], cote, **champs); bas = y1 - nom; vu = int(cote * k)
+            im = im.crop((0, 0, cote, max(1, vu))); X = x0 + i * pas + (pas - cote) / 2 * (0 if n > 1 else 1)
+            self.im.paste(im, (round(X), round(bas - vu)), im)
+            if o.get("nom"):
+                self.ecrit(o["nom"], X, y1 - 10, corps_max([o["nom"]], pas - 24, 60, 40, 700), None, self.vient(ats[i] + .15), 700)
+
+    def _preuve(self, s) -> None:
+        """Le texte exact d'une source sur sa feuille, puis d'un coup sec on s'approche de la ligne qui compte."""
+        x0, y0, x1, y1 = self.M["art"]; w, h = x1 - x0, y1 - y0; pr = self.at(s, s.get("zoom_at"), 1.6); z = sec((self.t - pr) / .4)
+        L = 1240 if self.fmt == "paysage" else 1000; c = 56; f = police(c, 600); texte, sur = s["texte"], s.get("surligne", ""); ia = texte.find(sur) if sur else -1
+        marge = 70; rangs, r, l, pos = [], [], 0.0, 0; e = f.getlength(" ")
+        for m in texte.split():
+            a = texte.index(m, pos); pos = a + len(m); q = f.getlength(m)
+            if r and l + q > L - 2 * marge:
+                rangs.append(r); r, l = [], 0.0
+            r.append((m, ia >= 0 and a < ia + len(sur) and pos > ia, l, q)); l += q + e
+        rangs.append(r); tete = 250; Hf = tete + len(rangs) * 78 + 150
+        page = Image.new("RGB", (L, Hf), BLANC); d = ImageDraw.Draw(page); d.rectangle([0, 0, L, 14], fill=NOIR)
+        d.text((marge, 100), s["source_nom"], font=police(44, 800), fill=NOIR, anchor="ls"); d.text((marge, 156), s.get("reference", ""), font=police(34, 500), fill=(110, 109, 102), anchor="ls")
+        d.rectangle([marge, 184, L - marge, 187], fill=NOIR); ks = (self.t - self.at(s, s.get("surligne_at"), 2.2)) / float(s.get("surligne_seconds", 1.0))
+        tot = sum(1 for g in rangs for m in g if m[1]) or 1; vu = 0; bande = []
+        for j, g in enumerate(rangs):
+            y = tete + j * 78 + 40
+            for m, su, lx, q in g:
+                if su:
+                    kk = min(1.0, max(0.0, ks * tot - vu)); vu += 1; bande.append(y)
+                    if kk > 0:
+                        fin = e if any(b[1] and b[2] > lx for b in g) else 6
+                        d.rectangle([marge + lx - 6, y - 50, marge + lx - 6 + (q + fin + 6) * kk, y + 17], fill=ROUGE)
+                d.text((marge + lx, y), m, font=f, fill=BLANC if su and ks * tot > vu - .5 else NOIR, anchor="ls")
+        d.text((marge, Hf - 48), "Extrait de la source, mis en page par la chaîne", font=police(26, 500), fill=(150, 149, 143), anchor="ls")
+        e0 = min(h / Hf, w * .8 / L); e1 = w / L; ech = e0 + (e1 - e0) * z; pe = self.vient(s["t0"], .3); cy = sum(bande) / len(bande) if bande else Hf / 2
+        im = page.resize((round(L * ech), round(Hf * ech)), Image.LANCZOS); X = x0 + (w - im.width) / 2
+        Y = (y0 + (h - Hf * e0) / 2) * (1 - z) + min(y0, max(y1 - Hf * e1, (y0 + y1) / 2 - cy * e1)) * z + (1 - pe) * h
+        haut = max(0, round(y0 - Y)); bas = min(im.height, round(y1 - Y))
+        self.pave(x0, y0, w, h, self.trame if self.fond != NOIR else (38, 38, 38))
+        if bas > haut:
+            self.im.paste(im.crop((0, haut, im.width, bas)), (round(X), round(Y) + haut))
+
     def _fin(self, s) -> None:
         m = self.M["m"]; W = self.W - 2 * m; y = self.M["tete"] + 110; rap = s.get("rappel") or []; u = s["t0"]
         fin = 1440 if self.fmt == "vertical" else 1000
@@ -428,6 +494,12 @@ class Renderer:
             if k == "carres":
                 n = min(12, int(s["n"])); d = float(s.get("secondes", min(2.2, .5 + int(s["n"]) * .07))); a = self.at(s, s.get("carres_at"), .05)
                 out += [(a + d * j / n, "tap.wav", .22) for j in range(n)] + [(self.at(s, s.get("total_at"), d * .7), "hit.wav", .45)]
+            if k == "objets":
+                out += [(a, "tap.wav", .4) for a in self.ats(s, len(s["objets"]), .05, .45)]
+                out += [(self.tl.t(a), "tap.wav", .3) for o in s["objets"] for a in o.get("lignes_at") or []]
+                out += [(self.tl.t(o["total_at"]), "hit.wav", .4) for o in s["objets"] if o.get("total_at")]
+            if k == "preuve":
+                out += [(self.at(s, s.get("zoom_at"), 1.6), "hit.wav", .35), (self.at(s, s.get("surligne_at"), 2.2), "draw.wav", .35)]
             if k == "face":
                 out += [(a, "hit.wav", .3) for a in self.ats(s, 2, .05, .8)]
             if k == "citation" and s.get("surligne"):
