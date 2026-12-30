@@ -1,0 +1,91 @@
+{
+ "duration": 44.182,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 3.198,
+   "text": "Tes dettes t'étouffent ? Il existe un dossier gratuit."
+  },
+  {
+   "t0": 3.798,
+   "t1": 5.34,
+   "text": "Ça s'appelle le surendettement."
+  },
+  {
+   "t0": 5.59,
+   "t1": 7.633,
+   "text": "Il se dépose à la Banque de France."
+  },
+  {
+   "t0": 7.883,
+   "t1": 10.062,
+   "text": "Par courrier, au guichet, ou en ligne."
+  },
+  {
+   "t0": 10.362,
+   "t1": 11.624,
+   "text": "La procédure est gratuite."
+  },
+  {
+   "t0": 12.024,
+   "t1": 15.476,
+   "text": "Condition : ne plus pouvoir faire face à l'ensemble de tes dettes."
+  },
+  {
+   "t0": 15.726,
+   "t1": 16.753,
+   "text": "Et être de bonne foi."
+  },
+  {
+   "t0": 17.153,
+   "t1": 19.946,
+   "text": "La commission a 3 mois pour dire si ton dossier est recevable."
+  },
+  {
+   "t0": 20.446,
+   "t1": 23.145,
+   "text": "Dès qu'il est recevable, certaines saisies sont suspendues."
+  },
+  {
+   "t0": 23.395,
+   "t1": 24.704,
+   "text": "Pendant 2 ans au maximum."
+  },
+  {
+   "t0": 25.004,
+   "t1": 26.919,
+   "text": "Et tu n'as plus le droit de payer tes dettes en retard."
+  },
+  {
+   "t0": 27.419,
+   "t1": 29.003,
+   "text": "Le problème, ce n'est pas la dette."
+  },
+  {
+   "t0": 29.253,
+   "t1": 31.022,
+   "text": "C'est d'attendre sans rien déposer."
+  },
+  {
+   "t0": 31.522,
+   "t1": 34.99,
+   "text": "Ensuite : un plan avec tes créanciers, ou un effacement des dettes."
+  },
+  {
+   "t0": 35.39,
+   "t1": 38.284,
+   "text": "L'astuce : liste toutes tes dettes avant de déposer."
+  },
+  {
+   "t0": 38.534,
+   "t1": 40.352,
+   "text": "Et garde chaque courrier de tes créanciers."
+  },
+  {
+   "t0": 40.952,
+   "t1": 44.182,
+   "text": "La suite : la saisie sur salaire, ce qu'on ne peut pas te prendre."
+  }
+ ],
+ "source": "gemini"
+}

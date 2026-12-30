@@ -1,0 +1,97 @@
+{
+ "slug": "surendettement-dossier",
+ "format": "vertical",
+ "theme": "suisse",
+ "sujet": "Surendettement",
+ "suite_de": "2026-12-30-refus-droit-au-compte",
+ "title": "Tes dettes t'étouffent ? Le dossier de surendettement, gratuit",
+ "caption": "Surendettement : dossier gratuit à la Banque de France, 3 mois pour statuer sur la recevabilité, certaines saisies suspendues. #finance #argent #surendettement #dettes #lefricenclair",
+ "commentaire": "Quelle est la 1re chose qui t'a fait peur dans l'idée de déposer un dossier de surendettement ?",
+ "mood": "calme",
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/O25xueo0Lf4",
+   "vues": 562000,
+   "reprend": "un gros élément central dès la 1re image, lisible sans le son (ici des barres de dettes qui montent en rouge) ; transcription refusée par YouTube : jugé sur titre et miniature"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/iqOZdPLnskk",
+   "vues": 271000,
+   "reprend": "titre-question en gros en haut de la 1re image, ~55 s, une scène nouvelle toutes les 3 à 6 s"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/epvoHcPocvY",
+   "vues": 189000,
+   "reprend": "phrase-clé écrite en blanc gros sur l'image, lisible sans le son ; ici, la condition de la loi citée mot pour mot"
+  }
+ ],
+ "sources": {
+  "bdf": {
+   "name": "Banque de France, « Vous n'arrivez plus à faire face à vos dettes » : procédure gratuite ; condition : « se trouver dans l'impossibilité manifeste de faire face à l'ensemble de ses dettes, de toutes natures » ; personne physique de bonne foi",
+   "url": "https://www.banque-france.fr/fr/a-votre-service/particuliers/faire-face-difficultes-financieres-ou-dettes"
+  },
+  "bdf2": {
+   "name": "Banque de France, comprendre la procédure de surendettement : plan conventionnel de redressement, accord amiable avec les créanciers ; effacement de dettes",
+   "url": "https://www.banque-france.fr/fr/a-votre-service/intervenants-sociaux/comprendre-procedure-surendettement"
+  },
+  "sp680": {
+   "name": "Service-Public, Déposer un dossier de surendettement : courrier, guichet de la Banque de France ou en ligne ; la commission a 3 mois pour décider de la recevabilité",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34680/0_0?idFicheParent=F134"
+  },
+  "sp642": {
+   "name": "Service-Public, Décision sur la recevabilité du dossier de surendettement : certaines saisies suspendues (2 ans au maximum) ; interdiction de payer les dettes en retard",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34642?lang=fr"
+  }
+ },
+ "voice": {
+  "engine": "gemini",
+  "name": "Achird",
+  "pause": 0.25,
+  "tempo": 1.03,
+  "style": "Dry, frank, confident French voice, like a friend telling you that being drowning in debt has an official way out. Short sentences that land like facts, a hint of irony, then calmer and reassuring on the procedure. Crisp and rhythmic; a tiny silence before each delay."
+ },
+ "lines": [
+  {"text": "Tes dettes t'étouffent ? Il existe un dossier gratuit.", "pause": 0.6},
+  {"text": "Ça s'appelle le surendettement."},
+  {"text": "Il se dépose à la Banque de France.", "source": "sp680"},
+  {"text": "Par courrier, au guichet, ou en ligne.", "source": "sp680", "pause": 0.3},
+  {"text": "La procédure est gratuite.", "source": "bdf", "pause": 0.4},
+  {"text": "Condition : ne plus pouvoir faire face à l'ensemble de tes dettes.", "source": "bdf"},
+  {"text": "Et être de bonne foi.", "source": "bdf", "pause": 0.4},
+  {"text": "La commission a 3 mois pour dire si ton dossier est recevable.", "say": "La commission a trois mois pour dire si ton dossier est recevable.", "source": "sp680", "pause": 0.5},
+  {"text": "Dès qu'il est recevable, certaines saisies sont suspendues.", "source": "sp642"},
+  {"text": "Pendant 2 ans au maximum.", "say": "Pendant deux ans au maximum.", "source": "sp642", "pause": 0.3},
+  {"text": "Et tu n'as plus le droit de payer tes dettes en retard.", "source": "sp642", "pause": 0.5},
+  {"text": "Le problème, ce n'est pas la dette."},
+  {"text": "C'est d'attendre sans rien déposer.", "pause": 0.5},
+  {"text": "Ensuite : un plan avec tes créanciers, ou un effacement des dettes.", "source": "bdf2", "pause": 0.4},
+  {"text": "L'astuce : liste toutes tes dettes avant de déposer."},
+  {"text": "Et garde chaque courrier de tes créanciers.", "pause": 0.6},
+  {"text": "La suite : la saisie sur salaire, ce qu'on ne peut pas te prendre."}
+ ],
+ "scenes": [
+  {"type": "barres", "from": 0, "titre": ["tes dettes", "t'étouffent"], "valeurs": [10, 18, 27, 38, 52, 70], "rouge": 5,
+   "at": [0, "L0@0.05", "L0@0.1", "L0@0.15", "L0@0.2", "w:étouffent@L0"]},
+  {"type": "mots", "from": "L1", "mots": ["le", "surendettement"], "rouge": 1, "at": ["L1", "w:surendettement@L1"]},
+  {"type": "objets", "from": "L2",
+   "objets": [{"objet": "colis", "nom": "courrier"}, {"objet": "banque", "nom": "guichet", "rouge": true}, {"objet": "telephone", "nom": "en ligne"}],
+   "at": ["w:courrier@L3", "w:guichet@L3", "w:ligne@L3"]},
+  {"type": "chiffre", "from": "L4", "valeur": "0", "unite": "€", "note": "pour déposer le dossier", "valeur_at": "w:gratuite@L4", "note_at": "w:procédure@L4", "source": "bdf"},
+  {"type": "citation", "from": "L5", "texte": "se trouver dans l’impossibilité manifeste de faire face à l’ensemble de ses dettes, de toutes natures",
+   "surligne": "impossibilité manifeste", "surligne_at": "w:faire@L5", "source": "bdf", "source_nom": "Banque de France"},
+  {"type": "objets", "from": "L7",
+   "objets": [{"objet": "calendrier", "montant": "3", "titre": "mois", "nom": "pour décider", "rouge": true}],
+   "at": ["w:3@L7"]},
+  {"type": "mots", "from": "L8", "fond": "noir", "mots": ["les saisies", "s'arrêtent"], "rouge": 1, "at": ["L8", "w:suspendues@L8"]},
+  {"type": "chiffre", "from": "L9", "valeur": "2", "unite": "ans", "note": "au maximum", "valeur_at": "w:2@L9", "note_at": "w:maximum@L9", "source": "sp642"},
+  {"type": "tableau", "from": "L10", "fond": "blanc", "titre": "interdit de payer", "lignes": ["Dettes en retard", "Factures impayées"], "rouge": 0, "rouge_at": "w:payer@L10"},
+  {"type": "mots", "from": "L11", "fond": "noir", "mots": ["pas la dette", "attendre"], "rouge": 1, "at": ["L11", "w:attendre@L12"]},
+  {"type": "face", "from": "L13", "gauche": {"valeur": "PLAN", "nom": "avec tes créanciers"}, "droite": {"valeur": "EFFACÉ", "nom": "des dettes"}, "rouge": 1, "at": ["w:plan@L13", "w:effacement@L13"]},
+  {"type": "objets", "from": "L14",
+   "objets": [{"objet": "contrat", "nom": "tes crédits"}, {"objet": "colis", "nom": "tes courriers", "rouge": true}],
+   "at": ["w:liste@L14", "w:courrier@L15"]},
+  {"type": "fin", "from": "L16",
+   "rappel": [{"valeur": "0 €", "note": "le dépôt"}, {"valeur": "3 mois", "note": "pour la recevabilité"}, {"valeur": "2 ans", "note": "saisies suspendues"}],
+   "kicker": "la suite :", "next": "la saisie sur salaire : ce qu'on ne peut pas te prendre"}
+ ]
+}
