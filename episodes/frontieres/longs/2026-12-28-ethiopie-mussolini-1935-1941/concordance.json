@@ -1,5 +1,509 @@
 [
  {
+  "plan": 0,
+  "accord": "oui",
+  "vu": "Gros plan du visage d'Haïlé Sélassié",
+  "pourquoi": "Portrait de l'empereur d'Éthiopie mentionné dans le récit.",
+  "t": 3.6125,
+  "dit": "L'empereur d'Éthiopie se lève devant les délégués du monde entier, et dans la salle, des journalistes italiens le sifflent. Nous sommes à Genève, le 30 juin 1936, à la Société des Nations.",
+  "cle": "bb5d50b24fda"
+ },
+ {
+  "plan": 1,
+  "accord": "oui",
+  "vu": "Portrait d'Haïlé Sélassié avec légende 1935",
+  "pourquoi": "Montre directement la personne citée par la voix off.",
+  "t": 11.3125,
+  "dit": "L'empereur d'Éthiopie se lève devant les délégués du monde entier, et dans la salle, des journalistes italiens le sifflent. Nous sommes à Genève, le 30 juin 1936, à la Société des Nations.",
+  "cle": "5afee15ce4e6"
+ },
+ {
+  "plan": 2,
+  "accord": "partiel",
+  "vu": "Haïlé Sélassié à la tribune de la SDN",
+  "pourquoi": "Même endroit mais montre l'empereur et non Nicolae Titulescu.",
+  "t": 22.085,
+  "dit": "Le délégué roumain, Nicolae Titulescu, se lève à son tour et crie : « À la porte les sauvages ! » Les journalistes sont expulsés de la salle, et l'Italie retire sa délégation.",
+  "cle": "ec366029409d"
+ },
+ {
+  "plan": 3,
+  "accord": "partiel",
+  "vu": "Haïlé Sélassié assis à un bureau",
+  "pourquoi": "Montre l'empereur mais pas en train de parler à Genève.",
+  "t": 34.32,
+  "dit": "L'empereur reprend alors la parole, en amharique : « Je suis ici aujourd'hui pour réclamer la justice qui est due à mon peuple. »",
+  "cle": "4e934165602b"
+ },
+ {
+  "plan": 4,
+  "accord": "partiel",
+  "vu": "Un combattant éthiopien armé dans la végétation",
+  "pourquoi": "Illustre le pays et la guerre de manière générale.",
+  "t": 46.709999999999994,
+  "dit": "Cet homme règne sur un pays que personne n'est venu défendre. Alors la question de cette histoire tient en une phrase : que peut un pays quand le monde l'abandonne ?",
+  "cle": "78006b1a37f8"
+ },
+ {
+  "plan": 5,
+  "accord": "oui",
+  "vu": "Troupes italiennes en marche sur un chemin",
+  "pourquoi": "Montre les troupes italiennes mentionnées par le texte.",
+  "t": 59.129999999999995,
+  "dit": "Le 3 octobre 1935, à cinq heures du matin, des troupes italiennes franchissent le fleuve Mareb, depuis l'Érythrée. Aucune guerre n'a été déclarée.",
+  "cle": "69ffe95a3c86"
+ },
+ {
+  "plan": 6,
+  "accord": "partiel",
+  "vu": "Rassemblement de soldats italiens sur le terrain",
+  "pourquoi": "Illustre l'armée italienne mais pas la ville d'Adoua.",
+  "t": 67.63499999999999,
+  "dit": "Trois jours plus tard, elles entrent à Adoua, la ville où l'armée italienne avait été vaincue en 1896. Pour Mussolini, c'est une revanche attendue depuis près de quarante ans.",
+  "cle": "f13ab311881a"
+ },
+ {
+  "plan": 7,
+  "accord": "oui",
+  "vu": "Bannière représentant Mussolini avec des hommes saluant",
+  "pourquoi": "L'image montre directement Mussolini cité par la voix off.",
+  "t": 74.235,
+  "dit": "Trois jours plus tard, elles entrent à Adoua, la ville où l'armée italienne avait été vaincue en 1896. Pour Mussolini, c'est une revanche attendue depuis près de quarante ans.",
+  "cle": "db3620c25246"
+ },
+ {
+  "plan": 8,
+  "accord": "oui",
+  "vu": "Document officiel d'Adoua affiché par De Bono",
+  "pourquoi": "Le document officiel mentionne explicitement le lieu et l'avis.",
+  "t": 84.46000000000001,
+  "dit": "Le 14 octobre, à Adoua, le général De Bono, qui commande l'armée, fait afficher un avis aux habitants : « Vous savez que là où flotte le drapeau d'Italie, là est la liberté. »",
+  "cle": "a26eef069644"
+ },
+ {
+  "plan": 9,
+  "accord": "partiel",
+  "vu": "Affiche historique de propagande fasciste sur l'Italie et l'Abyssinie",
+  "pourquoi": "L'affiche illustre la propagande fasciste, mais pas le texte d'abolition.",
+  "t": 96.465,
+  "dit": "Ce texte abolit l'esclavage au Tigré. C'est l'un des grands arguments de la propagande fasciste : l'Italie se présente comme une libératrice, pas comme un agresseur.",
+  "cle": "619be5ee99c1"
+ },
+ {
+  "plan": 10,
+  "accord": "oui",
+  "vu": "Soldats éthiopiens armés de fusils dans une tranchée",
+  "pourquoi": "L'image montre des soldats éthiopiens en position avec des fusils.",
+  "t": 106.285,
+  "dit": "En face, l'Éthiopie aligne plusieurs centaines de milliers d'hommes. La plupart n'ont qu'un fusil à répétition et environ cent cinquante cartouches.",
+  "cle": "e81942e00e20"
+ },
+ {
+  "plan": 11,
+  "accord": "oui",
+  "vu": "Artillerie lourde italienne avec des soldats en campagne",
+  "pourquoi": "La scène montre explicitement le matériel militaire lourd italien engagé.",
+  "t": 113.1075,
+  "dit": "L'armée de l'air compte treize avions et quatre pilotes. L'Italie, elle, engage près de deux cent mille hommes au départ, des chars, des canons et des centaines d'avions.",
+  "cle": "6518b2b5396b"
+ },
+ {
+  "plan": 12,
+  "accord": "oui",
+  "vu": "Immense rassemblement de troupes italiennes alignées en formation",
+  "pourquoi": "L'image illustre visuellement le nombre important de soldats engagés.",
+  "t": 118.6225,
+  "dit": "L'armée de l'air compte treize avions et quatre pilotes. L'Italie, elle, engage près de deux cent mille hommes au départ, des chars, des canons et des centaines d'avions.",
+  "cle": "7d2b71a070c7"
+ },
+ {
+  "plan": 13,
+  "accord": "oui",
+  "vu": "Foule rassemblée dans les rues d'Addis-Abeba en octobre 1935",
+  "pourquoi": "La scène montre les rassemblements populaires dans la capitale éthiopienne.",
+  "t": 123.74000000000001,
+  "dit": "À Addis-Abeba, au début d'octobre, des défilés et des rassemblements se succèdent dans les rues. L'empereur a ordonné la mobilisation générale.",
+  "cle": "cef30ef48363"
+ },
+ {
+  "plan": 14,
+  "accord": "oui",
+  "vu": "Défilé militaire avec des musiciens dans une rue",
+  "pourquoi": "L'image montre clairement un défilé militaire ordonné à Addis-Abeba.",
+  "t": 128.46,
+  "dit": "À Addis-Abeba, au début d'octobre, des défilés et des rassemblements se succèdent dans les rues. L'empereur a ordonné la mobilisation générale.",
+  "cle": "679d6a7bcfd8"
+ },
+ {
+  "plan": 15,
+  "accord": "oui",
+  "vu": "Hommes armés marchant en groupe dans la campagne",
+  "pourquoi": "L'image montre des hommes mobilisés se déplaçant vers le front.",
+  "t": 136.01,
+  "dit": "Dans les campagnes, les chefs rassemblent leurs hommes et les envoient vers le nord, à pied, par les routes de montagne.",
+  "cle": "2f57c071c7e8"
+ },
+ {
+  "plan": 16,
+  "accord": "partiel",
+  "vu": "Un homme sortant de la légation d'Éthiopie",
+  "pourquoi": "Cette image montre la diplomatie éthiopienne sans la SDN.",
+  "t": 144.0575,
+  "dit": "Ce pays n'est pas seul au monde. Il est membre de la Société des Nations depuis 1923, et l'article dix de son Pacte engage chaque membre à défendre l'intégrité des autres contre une agression.",
+  "cle": "b0b39a94ff01"
+ },
+ {
+  "plan": 17,
+  "accord": "partiel",
+  "vu": "Un homme assis travaillant à un bureau",
+  "pourquoi": "Un portrait d'un diplomate éthiopien au lieu de la SDN.",
+  "t": 150.9725,
+  "dit": "Ce pays n'est pas seul au monde. Il est membre de la Société des Nations depuis 1923, et l'article dix de son Pacte engage chaque membre à défendre l'intégrité des autres contre une agression.",
+  "cle": "c426b8e30a81"
+ },
+ {
+  "plan": 18,
+  "accord": "partiel",
+  "vu": "Un vendeur de journaux dans la rue",
+  "pourquoi": "L'image montre la presse de l'époque sans détailler les sanctions.",
+  "t": 157.6375,
+  "dit": "Le 18 novembre 1935, cinquante États votent des sanctions économiques contre l'Italie. Mais le pétrole, le charbon et l'acier ne figurent pas sur la liste.",
+  "cle": "aa1ef0bebc97"
+ },
+ {
+  "plan": 19,
+  "accord": "partiel",
+  "vu": "Une affiche de presse britannique dans la rue",
+  "pourquoi": "Une affiche illustrant l'actualité de l'époque sans les sanctions.",
+  "t": 164.0525,
+  "dit": "Le 18 novembre 1935, cinquante États votent des sanctions économiques contre l'Italie. Mais le pétrole, le charbon et l'acier ne figurent pas sur la liste.",
+  "cle": "f67944f42688"
+ },
+ {
+  "plan": 20,
+  "accord": "oui",
+  "vu": "Un grand paquebot italien naviguant sur l'eau",
+  "pourquoi": "Ce paquebot illustre les transports italiens évoqués dans le commentaire.",
+  "t": 171.29000000000002,
+  "dit": "Et le canal de Suez, par où passent les paquebots italiens chargés d'hommes et de matériel, reste ouvert.",
+  "cle": "68d7c7094813"
+ },
+ {
+  "plan": 21,
+  "accord": "oui",
+  "vu": "Des hommes lisant des journaux dans la rue",
+  "pourquoi": "Les passants lisent en effet les journaux de la crise.",
+  "t": 178.735,
+  "dit": "À Londres comme à Rome, les journaux suivent la crise heure par heure, et chacun y lit la guerre à sa manière.",
+  "cle": "a68d2c182e3f"
+ },
+ {
+  "plan": 22,
+  "accord": "oui",
+  "vu": "Des affiches de journaux annonçant les troupes",
+  "pourquoi": "Le titre annonce explicitement l'envoi des troupes à Malte.",
+  "t": 184.92499999999998,
+  "dit": "Les gouvernements pensent à autre chose. Londres redoute une guerre en Méditerranée et envoie des renforts à Malte. Paris veut garder l'Italie contre l'Allemagne d'Hitler.",
+  "cle": "2caad2a65908"
+ },
+ {
+  "plan": 23,
+  "accord": "oui",
+  "vu": "Des soldats britanniques embarquant sur un navire",
+  "pourquoi": "L'image montre le départ militaire des renforts vers Malte.",
+  "t": 190.475,
+  "dit": "Les gouvernements pensent à autre chose. Londres redoute une guerre en Méditerranée et envoie des renforts à Malte. Paris veut garder l'Italie contre l'Allemagne d'Hitler.",
+  "cle": "e3ad17c041b7"
+ },
+ {
+  "plan": 24,
+  "accord": "partiel",
+  "vu": "Un lecteur tenant le journal Evening Standard",
+  "pourquoi": "Journal sur Mussolini, illustre la crise mais pas Laval.",
+  "t": 196.395,
+  "dit": "En décembre 1935, le ministre britannique Samuel Hoare et le Français Pierre Laval préparent un plan en secret : laisser à l'Italie une grande partie de l'Éthiopie.",
+  "cle": "e393801bd00f"
+ },
+ {
+  "plan": 25,
+  "accord": "partiel",
+  "vu": "Le journal Daily Express posé sur un bureau",
+  "pourquoi": "Presse britannique sur l'Italie, pas le plan secret Hoare-Laval.",
+  "t": 202.28500000000003,
+  "dit": "En décembre 1935, le ministre britannique Samuel Hoare et le Français Pierre Laval préparent un plan en secret : laisser à l'Italie une grande partie de l'Éthiopie.",
+  "cle": "0a0058b1c480"
+ },
+ {
+  "plan": 26,
+  "accord": "oui",
+  "vu": "Article de journal en anglais filmé de près",
+  "pourquoi": "Presse montrée pour illustrer la fuite dans les journaux.",
+  "t": 208.69,
+  "dit": "Le plan fuit dans la presse le 13 décembre. L'indignation est telle que Hoare doit démissionner.",
+  "cle": "0e10ba46dca0"
+ },
+ {
+  "plan": 27,
+  "accord": "partiel",
+  "vu": "Foule et soldats à bord d'un train",
+  "pourquoi": "Montre le départ de troupes, illustrant la guerre active.",
+  "t": 216.2065,
+  "dit": "Le plan est abandonné. Mais pendant que Genève discute, la guerre continue sur le terrain.",
+  "cle": "3db03dfe5ab6"
+ },
+ {
+  "plan": 28,
+  "accord": "oui",
+  "vu": "Des hommes marchant, étiqueté Dessié 1935",
+  "pourquoi": "Illustre l'empereur et ses hommes sur le terrain à Dessié.",
+  "t": 222.768,
+  "dit": "À Dessié, au nord de la capitale, l'empereur a installé son quartier général. C'est là que la Fox Movietone le filme, casque colonial sur la tête.",
+  "cle": "ff5e19895df4"
+ },
+ {
+  "plan": 29,
+  "accord": "oui",
+  "vu": "Portrait de Haïlé Sélassié en casque colonial",
+  "pourquoi": "Montre l'empereur Haïlé Sélassié portant son casque colonial.",
+  "t": 228.178,
+  "dit": "À Dessié, au nord de la capitale, l'empereur a installé son quartier général. C'est là que la Fox Movietone le filme, casque colonial sur la tête.",
+  "cle": "d44c55461135"
+ },
+ {
+  "plan": 30,
+  "accord": "oui",
+  "vu": "Fumée s'élevant au-dessus d'une zone habitée",
+  "pourquoi": "Illustre directement le bombardement et la fumée de l'attaque.",
+  "t": 233.553,
+  "dit": "Le 6 décembre 1935, vers huit heures du matin, une dizaine d'avions italiens bombardent la ville. Les premières images du bombardement sont tournées sur place.",
+  "cle": "adbd5ee736a9"
+ },
+ {
+  "plan": 31,
+  "accord": "oui",
+  "vu": "Explosions et fumée au sol lors d'impacts",
+  "pourquoi": "Montre les explosions des bombes tirées sur le site.",
+  "t": 238.893,
+  "dit": "Le 6 décembre 1935, vers huit heures du matin, une dizaine d'avions italiens bombardent la ville. Les premières images du bombardement sont tournées sur place.",
+  "cle": "67ec7760ba6e"
+ },
+ {
+  "plan": 32,
+  "accord": "partiel",
+  "vu": "Colline et fumée s'élevant au loin",
+  "pourquoi": "Paysage bombardé sans blessés ni brancards visibles",
+  "t": 243.34550000000002,
+  "dit": "Des hommes courent entre les arbres. D'autres portent des blessés sur des civières, jusqu'à des tentes marquées d'une croix rouge.",
+  "cle": "59ae8789bc50"
+ },
+ {
+  "plan": 33,
+  "accord": "partiel",
+  "vu": "Ruines calcinées et fumée après un bombardement",
+  "pourquoi": "Dégâts visibles mais sans brancardiers ni tentes médicales",
+  "t": 247.0605,
+  "dit": "Des hommes courent entre les arbres. D'autres portent des blessés sur des civières, jusqu'à des tentes marquées d'une croix rouge.",
+  "cle": "a7cf4927f696"
+ },
+ {
+  "plan": 34,
+  "accord": "oui",
+  "vu": "Soldat casqué près d'une pièce d'artillerie",
+  "pourquoi": "Illustre le caractère militaire du camp évoqué",
+  "t": 252.948,
+  "dit": "L'Italie répond que Dessié est un camp militaire et que ses avions n'ont pas touché les bâtiments de la Croix-Rouge.",
+  "cle": "f7a0f6b974b8"
+ },
+ {
+  "plan": 35,
+  "accord": "oui",
+  "vu": "Ruines de l'hôpital de Dolo détruit",
+  "pourquoi": "Archive authentifiée de l'hôpital suédois bombardé à Dolo",
+  "t": 259.4805,
+  "dit": "Le 30 décembre, c'est un hôpital de campagne de la Croix-Rouge suédoise, à Dolo, dans le sud, qui est détruit par l'aviation italienne. Il y a entre vingt-deux et trente morts, presque tous éthiopiens.",
+  "cle": "581cec84c7dd"
+ },
+ {
+  "plan": 36,
+  "accord": "oui",
+  "vu": "Deux hommes inspectant une tente trouée",
+  "pourquoi": "Montre les tentes de l'hôpital touchées par l'attaque",
+  "t": 265.8355,
+  "dit": "Le 30 décembre, c'est un hôpital de campagne de la Croix-Rouge suédoise, à Dolo, dans le sud, qui est détruit par l'aviation italienne. Il y a entre vingt-deux et trente morts, presque tous éthiopiens.",
+  "cle": "b9ba613c370c"
+ },
+ {
+  "plan": 37,
+  "accord": "oui",
+  "vu": "Cameraman filmant avec une caméra d'époque",
+  "pourquoi": "Portrait du reporter Howard Winner avec son matériel cinématographique",
+  "t": 271.778,
+  "dit": "Les images sont tournées par Howard Winner, cameraman de l'Universal Newsreel, au péril de sa vie. Dans le disque de la croix rouge peinte sur une toile, une main montre un trou.",
+  "cle": "42cd50c9c443"
+ },
+ {
+  "plan": 38,
+  "accord": "oui",
+  "vu": "Main désignant un trou sur croix rouge",
+  "pourquoi": "Illustration exacte du geste et du symbole décrits",
+  "t": 277.95799999999997,
+  "dit": "Les images sont tournées par Howard Winner, cameraman de l'Universal Newsreel, au péril de sa vie. Dans le disque de la croix rouge peinte sur une toile, une main montre un trou.",
+  "cle": "bfdee4c8ba4e"
+ },
+ {
+  "plan": 39,
+  "accord": "oui",
+  "vu": "Deux bombardiers italiens survolant un territoire",
+  "pourquoi": "Montre directement l'aviation italienne engagée dans la campagne",
+  "t": 288.078,
+  "dit": "Le 28 décembre, Mussolini a autorisé l'emploi de l'ypérite, un gaz qui brûle la peau et les poumons. En quatre mois, l'aviation italienne en répandra environ trois cent trente tonnes.",
+  "cle": "272b32e70f89"
+ },
+ {
+  "plan": 40,
+  "accord": "partiel",
+  "vu": "Soldats italiens préparant un avion de guerre",
+  "pourquoi": "Montre l'aviation italienne mais pas le déni politique ultérieur.",
+  "t": 297.563,
+  "dit": "Pendant des décennies, l'Italie niera l'emploi de ces gaz.",
+  "cle": "a3a39c8def70"
+ },
+ {
+  "plan": 41,
+  "accord": "oui",
+  "vu": "Colonne de soldats avançant dans un ravin",
+  "pourquoi": "Illustre directement l'avancée des troupes éthiopiennes en campagne.",
+  "t": 303.41549999999995,
+  "dit": "Les Éthiopiens ne se contentent pas de reculer. Le 15 décembre 1935, environ vingt mille hommes, sous les ordres de Ras Imru, avancent depuis le Bégemder : c'est ce qu'on appellera l'offensive de Noël.",
+  "cle": "e0b5f9d0c62f"
+ },
+ {
+  "plan": 42,
+  "accord": "partiel",
+  "vu": "Soldats coloniaux marchant le long d'une route",
+  "pourquoi": "Troupes en marche illustrant la mobilisation durant la campagne.",
+  "t": 309.5605,
+  "dit": "Les Éthiopiens ne se contentent pas de reculer. Le 15 décembre 1935, environ vingt mille hommes, sous les ordres de Ras Imru, avancent depuis le Bégemder : c'est ce qu'on appellera l'offensive de Noël.",
+  "cle": "fd17ce13a7bf"
+ },
+ {
+  "plan": 43,
+  "accord": "oui",
+  "vu": "Cavaliers de la garde impériale éthiopienne",
+  "pourquoi": "Montre la garde impériale éthiopienne citée par le texte.",
+  "t": 319.568,
+  "dit": "Il reste une chance : une grande bataille. Le 31 mars 1936, à Maïtchéou, trente et un mille Éthiopiens, dont la garde impériale, affrontent une armée italienne et coloniale d'environ quarante mille hommes.",
+  "cle": "c145dd13352c"
+ },
+ {
+  "plan": 44,
+  "accord": "oui",
+  "vu": "Artilleurs italiens chargeant une pièce de canon",
+  "pourquoi": "Montre directement l'artillerie mentionnée par la voix off.",
+  "t": 328.143,
+  "dit": "Contre les mitrailleuses, l'artillerie et l'aviation, les charges ne passent pas. Le soir, l'armée impériale se disloque dans la retraite.",
+  "cle": "3de733a6341f"
+ },
+ {
+  "plan": 45,
+  "accord": "oui",
+  "vu": "Soldats italiens servant une mitrailleuse lourde",
+  "pourquoi": "Montre précisément les mitrailleuses évoquées dans le texte.",
+  "t": 332.623,
+  "dit": "Contre les mitrailleuses, l'artillerie et l'aviation, les charges ne passent pas. Le soir, l'armée impériale se disloque dans la retraite.",
+  "cle": "d85feef9b089"
+ },
+ {
+  "plan": 46,
+  "accord": "partiel",
+  "vu": "Vue aérienne d'un bombardement de ville",
+  "pourquoi": "Montre un bombardement aérien sans attaque chimique identifiable.",
+  "t": 338.863,
+  "dit": "Quelques jours plus tard, près du lac Achangui, les colonnes en retraite sont attaquées à l'ypérite par l'aviation italienne.",
+  "cle": "ed3263e04f9b"
+ },
+ {
+  "plan": 47,
+  "accord": "oui",
+  "vu": "Personnel Croix-Rouge fouillant une tente détruite",
+  "pourquoi": "Montre les ruines de la tente Croix-Rouge fouillée.",
+  "t": 348.153,
+  "dit": "En avril 1936, c'est une tente de la Croix-Rouge britannique qui est bombardée. Une infirmière fouille les débris.",
+  "cle": "6181d7dcd728"
+ },
+ {
+  "plan": 48,
+  "accord": "oui",
+  "vu": "Des notables éthiopiens assis avec un drapeau blanc",
+  "pourquoi": "L'image montre la reddition de notables avec drapeau blanc.",
+  "t": 357.29549999999995,
+  "dit": "Le 15 avril 1936, les troupes italiennes entrent dans Dessié, la ville qu'elles avaient bombardée en décembre. Une délégation de notables se rend à un officier italien, drapeau blanc en tête.",
+  "cle": "24dcef77e365"
+ },
+ {
+  "plan": 49,
+  "accord": "oui",
+  "vu": "Délégation de notables éthiopiens debout en blanc",
+  "pourquoi": "La délégation de notables se rendant est bien visible.",
+  "t": 365.40049999999997,
+  "dit": "Le 15 avril 1936, les troupes italiennes entrent dans Dessié, la ville qu'elles avaient bombardée en décembre. Une délégation de notables se rend à un officier italien, drapeau blanc en tête.",
+  "cle": "5d1d7f88219e"
+ },
+ {
+  "plan": 50,
+  "accord": "oui",
+  "vu": "L'empereur et des officiers britanniques à Haïfa",
+  "pourquoi": "Arrivée de l'empereur en Palestine depuis un navire.",
+  "t": 372.8655,
+  "dit": "Le 2 mai 1936, l'empereur quitte Addis-Abeba pour l'exil. Un navire de guerre britannique l'emmène vers la Palestine, où de grandes foules l'accueillent.",
+  "cle": "12838a509b92"
+ },
+ {
+  "plan": 51,
+  "accord": "oui",
+  "vu": "Foule dense massée autour d'un véhicule officiel",
+  "pourquoi": "Grande foule venue accueillir l'empereur lors de son arrivée.",
+  "t": 379.2905,
+  "dit": "Le 2 mai 1936, l'empereur quitte Addis-Abeba pour l'exil. Un navire de guerre britannique l'emmène vers la Palestine, où de grandes foules l'accueillent.",
+  "cle": "cc6d0fab4251"
+ },
+ {
+  "plan": 52,
+  "accord": "oui",
+  "vu": "Troupes coloniales italiennes défilant dans la ville",
+  "pourquoi": "Entrée des troupes italiennes dans la capitale éthiopienne conquise.",
+  "t": 386.09299999999996,
+  "dit": "Le 5 mai, le maréchal Badoglio entre dans la capitale à la tête de ses troupes.",
+  "cle": "d21b8fb3eb96"
+ },
+ {
+  "plan": 53,
+  "accord": "oui",
+  "vu": "Foule immense rassemblée de nuit à Rome",
+  "pourquoi": "Rassemblement populaire à Rome lors de la proclamation fasciste.",
+  "t": 391.453,
+  "dit": "Le 9 mai, devant la foule de Rome, Mussolini annonce l'annexion de l'Éthiopie. Le roi d'Italie devient empereur d'Éthiopie.",
+  "cle": "e9723f8b1f66"
+ },
+ {
+  "plan": 54,
+  "accord": "partiel",
+  "vu": "Page de carnet manuscrit mentionnant la proclamation",
+  "pourquoi": "Archive contemporaine évoquant l'événement sans montrer le discours public.",
+  "t": 396.843,
+  "dit": "Le 9 mai, devant la foule de Rome, Mussolini annonce l'annexion de l'Éthiopie. Le roi d'Italie devient empereur d'Éthiopie.",
+  "cle": "03065f563987"
+ },
+ {
+  "plan": 55,
+  "accord": "non",
+  "vu": "L'empereur arrivant dans une gare ferroviaire palestinienne",
+  "pourquoi": "Scène en gare de Jérusalem, pas la tribune genevoise.",
+  "t": 403.6705,
+  "dit": "Dans la salle de Genève, l'empereur décrit des avions munis de pulvérisateurs. Selon lui, « soldats, femmes, enfants, bétail, rivières, lacs et pâturages furent arrosés sans cesse de cette pluie mortelle ».",
+  "cle": "299356fbf460"
+ },
+ {
   "plan": 56,
   "accord": "non",
   "vu": "Foule et voitures alignées dans une cour",
@@ -216,550 +720,46 @@
   "cle": "bfdaeec7f59f"
  },
  {
-  "plan": 0,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 3.6125,
-  "dit": "L'empereur d'Éthiopie se lève devant les délégués du monde entier, et dans la salle, des journalistes italiens le sifflent. Nous sommes à Genève, le 30 juin 1936, à la Société des Nations.",
-  "cle": "bb5d50b24fda"
- },
- {
-  "plan": 1,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 11.3125,
-  "dit": "L'empereur d'Éthiopie se lève devant les délégués du monde entier, et dans la salle, des journalistes italiens le sifflent. Nous sommes à Genève, le 30 juin 1936, à la Société des Nations.",
-  "cle": "5afee15ce4e6"
- },
- {
-  "plan": 2,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 22.085,
-  "dit": "Le délégué roumain, Nicolae Titulescu, se lève à son tour et crie : « À la porte les sauvages ! » Les journalistes sont expulsés de la salle, et l'Italie retire sa délégation.",
-  "cle": "ec366029409d"
- },
- {
-  "plan": 3,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 34.32,
-  "dit": "L'empereur reprend alors la parole, en amharique : « Je suis ici aujourd'hui pour réclamer la justice qui est due à mon peuple. »",
-  "cle": "4e934165602b"
- },
- {
-  "plan": 4,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 46.709999999999994,
-  "dit": "Cet homme règne sur un pays que personne n'est venu défendre. Alors la question de cette histoire tient en une phrase : que peut un pays quand le monde l'abandonne ?",
-  "cle": "78006b1a37f8"
- },
- {
-  "plan": 5,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 59.129999999999995,
-  "dit": "Le 3 octobre 1935, à cinq heures du matin, des troupes italiennes franchissent le fleuve Mareb, depuis l'Érythrée. Aucune guerre n'a été déclarée.",
-  "cle": "69ffe95a3c86"
- },
- {
-  "plan": 6,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 67.63499999999999,
-  "dit": "Trois jours plus tard, elles entrent à Adoua, la ville où l'armée italienne avait été vaincue en 1896. Pour Mussolini, c'est une revanche attendue depuis près de quarante ans.",
-  "cle": "f13ab311881a"
- },
- {
-  "plan": 7,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 74.235,
-  "dit": "Trois jours plus tard, elles entrent à Adoua, la ville où l'armée italienne avait été vaincue en 1896. Pour Mussolini, c'est une revanche attendue depuis près de quarante ans.",
-  "cle": "db3620c25246"
- },
- {
-  "plan": 8,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 84.46000000000001,
-  "dit": "Le 14 octobre, à Adoua, le général De Bono, qui commande l'armée, fait afficher un avis aux habitants : « Vous savez que là où flotte le drapeau d'Italie, là est la liberté. »",
-  "cle": "a26eef069644"
- },
- {
-  "plan": 9,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 96.465,
-  "dit": "Ce texte abolit l'esclavage au Tigré. C'est l'un des grands arguments de la propagande fasciste : l'Italie se présente comme une libératrice, pas comme un agresseur.",
-  "cle": "619be5ee99c1"
- },
- {
-  "plan": 10,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 106.285,
-  "dit": "En face, l'Éthiopie aligne plusieurs centaines de milliers d'hommes. La plupart n'ont qu'un fusil à répétition et environ cent cinquante cartouches.",
-  "cle": "e81942e00e20"
- },
- {
-  "plan": 11,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 113.1075,
-  "dit": "L'armée de l'air compte treize avions et quatre pilotes. L'Italie, elle, engage près de deux cent mille hommes au départ, des chars, des canons et des centaines d'avions.",
-  "cle": "6518b2b5396b"
- },
- {
-  "plan": 12,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 118.6225,
-  "dit": "L'armée de l'air compte treize avions et quatre pilotes. L'Italie, elle, engage près de deux cent mille hommes au départ, des chars, des canons et des centaines d'avions.",
-  "cle": "7d2b71a070c7"
- },
- {
-  "plan": 13,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 123.74000000000001,
-  "dit": "À Addis-Abeba, au début d'octobre, des défilés et des rassemblements se succèdent dans les rues. L'empereur a ordonné la mobilisation générale.",
-  "cle": "cef30ef48363"
- },
- {
-  "plan": 14,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 128.46,
-  "dit": "À Addis-Abeba, au début d'octobre, des défilés et des rassemblements se succèdent dans les rues. L'empereur a ordonné la mobilisation générale.",
-  "cle": "679d6a7bcfd8"
- },
- {
-  "plan": 15,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 136.01,
-  "dit": "Dans les campagnes, les chefs rassemblent leurs hommes et les envoient vers le nord, à pied, par les routes de montagne.",
-  "cle": "2f57c071c7e8"
- },
- {
-  "plan": 16,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 144.0575,
-  "dit": "Ce pays n'est pas seul au monde. Il est membre de la Société des Nations depuis 1923, et l'article dix de son Pacte engage chaque membre à défendre l'intégrité des autres contre une agression.",
-  "cle": "b0b39a94ff01"
- },
- {
-  "plan": 17,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 150.9725,
-  "dit": "Ce pays n'est pas seul au monde. Il est membre de la Société des Nations depuis 1923, et l'article dix de son Pacte engage chaque membre à défendre l'intégrité des autres contre une agression.",
-  "cle": "c426b8e30a81"
- },
- {
-  "plan": 18,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 157.6375,
-  "dit": "Le 18 novembre 1935, cinquante États votent des sanctions économiques contre l'Italie. Mais le pétrole, le charbon et l'acier ne figurent pas sur la liste.",
-  "cle": "aa1ef0bebc97"
- },
- {
-  "plan": 19,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 164.0525,
-  "dit": "Le 18 novembre 1935, cinquante États votent des sanctions économiques contre l'Italie. Mais le pétrole, le charbon et l'acier ne figurent pas sur la liste.",
-  "cle": "f67944f42688"
- },
- {
-  "plan": 20,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 171.29000000000002,
-  "dit": "Et le canal de Suez, par où passent les paquebots italiens chargés d'hommes et de matériel, reste ouvert.",
-  "cle": "68d7c7094813"
- },
- {
-  "plan": 21,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 178.735,
-  "dit": "À Londres comme à Rome, les journaux suivent la crise heure par heure, et chacun y lit la guerre à sa manière.",
-  "cle": "a68d2c182e3f"
- },
- {
-  "plan": 22,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 184.92499999999998,
-  "dit": "Les gouvernements pensent à autre chose. Londres redoute une guerre en Méditerranée et envoie des renforts à Malte. Paris veut garder l'Italie contre l'Allemagne d'Hitler.",
-  "cle": "2caad2a65908"
- },
- {
-  "plan": 23,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 190.475,
-  "dit": "Les gouvernements pensent à autre chose. Londres redoute une guerre en Méditerranée et envoie des renforts à Malte. Paris veut garder l'Italie contre l'Allemagne d'Hitler.",
-  "cle": "e3ad17c041b7"
- },
- {
-  "plan": 24,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 196.395,
-  "dit": "En décembre 1935, le ministre britannique Samuel Hoare et le Français Pierre Laval préparent un plan en secret : laisser à l'Italie une grande partie de l'Éthiopie.",
-  "cle": "e393801bd00f"
- },
- {
-  "plan": 25,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 202.28500000000003,
-  "dit": "En décembre 1935, le ministre britannique Samuel Hoare et le Français Pierre Laval préparent un plan en secret : laisser à l'Italie une grande partie de l'Éthiopie.",
-  "cle": "0a0058b1c480"
- },
- {
-  "plan": 26,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 208.69,
-  "dit": "Le plan fuit dans la presse le 13 décembre. L'indignation est telle que Hoare doit démissionner.",
-  "cle": "0e10ba46dca0"
- },
- {
-  "plan": 27,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 216.2065,
-  "dit": "Le plan est abandonné. Mais pendant que Genève discute, la guerre continue sur le terrain.",
-  "cle": "3db03dfe5ab6"
- },
- {
-  "plan": 28,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 222.768,
-  "dit": "À Dessié, au nord de la capitale, l'empereur a installé son quartier général. C'est là que la Fox Movietone le filme, casque colonial sur la tête.",
-  "cle": "ff5e19895df4"
- },
- {
-  "plan": 29,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 228.178,
-  "dit": "À Dessié, au nord de la capitale, l'empereur a installé son quartier général. C'est là que la Fox Movietone le filme, casque colonial sur la tête.",
-  "cle": "d44c55461135"
- },
- {
-  "plan": 30,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 233.553,
-  "dit": "Le 6 décembre 1935, vers huit heures du matin, une dizaine d'avions italiens bombardent la ville. Les premières images du bombardement sont tournées sur place.",
-  "cle": "adbd5ee736a9"
- },
- {
-  "plan": 31,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 238.893,
-  "dit": "Le 6 décembre 1935, vers huit heures du matin, une dizaine d'avions italiens bombardent la ville. Les premières images du bombardement sont tournées sur place.",
-  "cle": "67ec7760ba6e"
- },
- {
-  "plan": 32,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 243.34550000000002,
-  "dit": "Des hommes courent entre les arbres. D'autres portent des blessés sur des civières, jusqu'à des tentes marquées d'une croix rouge.",
-  "cle": "59ae8789bc50"
- },
- {
-  "plan": 33,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 247.0605,
-  "dit": "Des hommes courent entre les arbres. D'autres portent des blessés sur des civières, jusqu'à des tentes marquées d'une croix rouge.",
-  "cle": "a7cf4927f696"
- },
- {
-  "plan": 34,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 252.948,
-  "dit": "L'Italie répond que Dessié est un camp militaire et que ses avions n'ont pas touché les bâtiments de la Croix-Rouge.",
-  "cle": "f7a0f6b974b8"
- },
- {
-  "plan": 35,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 259.4805,
-  "dit": "Le 30 décembre, c'est un hôpital de campagne de la Croix-Rouge suédoise, à Dolo, dans le sud, qui est détruit par l'aviation italienne. Il y a entre vingt-deux et trente morts, presque tous éthiopiens.",
-  "cle": "581cec84c7dd"
- },
- {
-  "plan": 36,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 265.8355,
-  "dit": "Le 30 décembre, c'est un hôpital de campagne de la Croix-Rouge suédoise, à Dolo, dans le sud, qui est détruit par l'aviation italienne. Il y a entre vingt-deux et trente morts, presque tous éthiopiens.",
-  "cle": "b9ba613c370c"
- },
- {
-  "plan": 37,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 271.778,
-  "dit": "Les images sont tournées par Howard Winner, cameraman de l'Universal Newsreel, au péril de sa vie. Dans le disque de la croix rouge peinte sur une toile, une main montre un trou.",
-  "cle": "42cd50c9c443"
- },
- {
-  "plan": 38,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 277.95799999999997,
-  "dit": "Les images sont tournées par Howard Winner, cameraman de l'Universal Newsreel, au péril de sa vie. Dans le disque de la croix rouge peinte sur une toile, une main montre un trou.",
-  "cle": "bfdee4c8ba4e"
- },
- {
-  "plan": 39,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 288.078,
-  "dit": "Le 28 décembre, Mussolini a autorisé l'emploi de l'ypérite, un gaz qui brûle la peau et les poumons. En quatre mois, l'aviation italienne en répandra environ trois cent trente tonnes.",
-  "cle": "272b32e70f89"
- },
- {
-  "plan": 40,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 297.563,
-  "dit": "Pendant des décennies, l'Italie niera l'emploi de ces gaz.",
-  "cle": "a3a39c8def70"
- },
- {
-  "plan": 41,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 303.41549999999995,
-  "dit": "Les Éthiopiens ne se contentent pas de reculer. Le 15 décembre 1935, environ vingt mille hommes, sous les ordres de Ras Imru, avancent depuis le Bégemder : c'est ce qu'on appellera l'offensive de Noël.",
-  "cle": "e0b5f9d0c62f"
- },
- {
-  "plan": 42,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 309.5605,
-  "dit": "Les Éthiopiens ne se contentent pas de reculer. Le 15 décembre 1935, environ vingt mille hommes, sous les ordres de Ras Imru, avancent depuis le Bégemder : c'est ce qu'on appellera l'offensive de Noël.",
-  "cle": "fd17ce13a7bf"
- },
- {
-  "plan": 43,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 319.568,
-  "dit": "Il reste une chance : une grande bataille. Le 31 mars 1936, à Maïtchéou, trente et un mille Éthiopiens, dont la garde impériale, affrontent une armée italienne et coloniale d'environ quarante mille hommes.",
-  "cle": "c145dd13352c"
- },
- {
-  "plan": 44,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 328.143,
-  "dit": "Contre les mitrailleuses, l'artillerie et l'aviation, les charges ne passent pas. Le soir, l'armée impériale se disloque dans la retraite.",
-  "cle": "3de733a6341f"
- },
- {
-  "plan": 45,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 332.623,
-  "dit": "Contre les mitrailleuses, l'artillerie et l'aviation, les charges ne passent pas. Le soir, l'armée impériale se disloque dans la retraite.",
-  "cle": "d85feef9b089"
- },
- {
-  "plan": 46,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 338.863,
-  "dit": "Quelques jours plus tard, près du lac Achangui, les colonnes en retraite sont attaquées à l'ypérite par l'aviation italienne.",
-  "cle": "ed3263e04f9b"
- },
- {
-  "plan": 47,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 348.153,
-  "dit": "En avril 1936, c'est une tente de la Croix-Rouge britannique qui est bombardée. Une infirmière fouille les débris.",
-  "cle": "6181d7dcd728"
- },
- {
-  "plan": 48,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 357.29549999999995,
-  "dit": "Le 15 avril 1936, les troupes italiennes entrent dans Dessié, la ville qu'elles avaient bombardée en décembre. Une délégation de notables se rend à un officier italien, drapeau blanc en tête.",
-  "cle": "24dcef77e365"
- },
- {
-  "plan": 49,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 365.40049999999997,
-  "dit": "Le 15 avril 1936, les troupes italiennes entrent dans Dessié, la ville qu'elles avaient bombardée en décembre. Une délégation de notables se rend à un officier italien, drapeau blanc en tête.",
-  "cle": "5d1d7f88219e"
- },
- {
-  "plan": 50,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 372.8655,
-  "dit": "Le 2 mai 1936, l'empereur quitte Addis-Abeba pour l'exil. Un navire de guerre britannique l'emmène vers la Palestine, où de grandes foules l'accueillent.",
-  "cle": "12838a509b92"
- },
- {
-  "plan": 51,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 379.2905,
-  "dit": "Le 2 mai 1936, l'empereur quitte Addis-Abeba pour l'exil. Un navire de guerre britannique l'emmène vers la Palestine, où de grandes foules l'accueillent.",
-  "cle": "cc6d0fab4251"
- },
- {
-  "plan": 52,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 386.09299999999996,
-  "dit": "Le 5 mai, le maréchal Badoglio entre dans la capitale à la tête de ses troupes.",
-  "cle": "d21b8fb3eb96"
- },
- {
-  "plan": 53,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 391.453,
-  "dit": "Le 9 mai, devant la foule de Rome, Mussolini annonce l'annexion de l'Éthiopie. Le roi d'Italie devient empereur d'Éthiopie.",
-  "cle": "e9723f8b1f66"
- },
- {
-  "plan": 54,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 396.843,
-  "dit": "Le 9 mai, devant la foule de Rome, Mussolini annonce l'annexion de l'Éthiopie. Le roi d'Italie devient empereur d'Éthiopie.",
-  "cle": "03065f563987"
- },
- {
-  "plan": 55,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
-  "t": 403.6705,
-  "dit": "Dans la salle de Genève, l'empereur décrit des avions munis de pulvérisateurs. Selon lui, « soldats, femmes, enfants, bétail, rivières, lacs et pâturages furent arrosés sans cesse de cette pluie mortelle ».",
-  "cle": "299356fbf460"
- },
- {
   "plan": 80,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
+  "accord": "partiel",
+  "vu": "Des cavaliers en marche avec des étendards",
+  "pourquoi": "Montre des troupes mais pas précisément les pertes chiffrées.",
   "t": 641.9480000000001,
   "dit": "Que peut un pays quand le monde l'abandonne ? Il peut perdre. L'Éthiopie a perdu ses armées, ses villes et, selon l'estimation la plus citée, entre deux cent cinquante mille et deux cent soixante-dix mille de ses habitants. Ce chiffre reste discuté.",
   "cle": "357ea02980bf"
  },
  {
   "plan": 81,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
+  "accord": "partiel",
+  "vu": "Des soldats italiens observent le paysage vallonné",
+  "pourquoi": "Illustration générale de la présence militaire sans les pertes.",
   "t": 651.308,
   "dit": "Que peut un pays quand le monde l'abandonne ? Il peut perdre. L'Éthiopie a perdu ses armées, ses villes et, selon l'estimation la plus citée, entre deux cent cinquante mille et deux cent soixante-dix mille de ses habitants. Ce chiffre reste discuté.",
   "cle": "868c8918c6e8"
  },
  {
   "plan": 82,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
+  "accord": "oui",
+  "vu": "Des troupes italiennes déployées dans le paysage",
+  "pourquoi": "Illustre le combat persistant et l'occupation difficile de l'Éthiopie.",
   "t": 661.4380000000001,
   "dit": "Il peut tenir. Pendant cinq ans, l'Italie n'a jamais cessé de combattre les patriotes, et elle n'a jamais gouverné l'Éthiopie en paix.",
   "cle": "a0bbff01bd7e"
  },
  {
   "plan": 83,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
+  "accord": "partiel",
+  "vu": "Un soldat gardant un bâtiment traditionnel avec un faisceau",
+  "pourquoi": "Évoque l'occupation italienne mais pas la reconnaissance tardive.",
   "t": 671.358,
   "dit": "Il peut obliger l'histoire à répondre : ce n'est qu'en 1996 que l'Italie reconnaît publiquement l'emploi des gaz.",
   "cle": "05e235f133d5"
  },
  {
   "plan": 84,
-  "accord": "",
-  "vu": "",
-  "pourquoi": "",
+  "accord": "oui",
+  "vu": "Portrait rapproché de l'empereur Hailé Sélassié",
+  "pourquoi": "L'empereur mentionné dans le texte est clairement visible.",
   "t": 682.968,
   "dit": "À Genève, ce 30 juin 1936, la salle n'a pas répondu à l'empereur. La réponse est venue de ceux qui, cinq ans durant, n'ont pas déposé les armes.",
   "cle": "3828b706abf5"
