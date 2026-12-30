@@ -210,3 +210,29 @@ def test_themes_qui_portent():
     r = lambda n, s: {"fmt": "short", "views": n, "serie": s, "collection": None, "subscribersGained": 3}     # noqa: E731
     t = "\n".join(stats.themes([r(100, "Mali"), r(300, "Mali"), r(900, "Zoulou")]))
     assert "| Mali | short | 2 | 200 | 6 |" in t and "Zoulou" not in t
+
+
+def test_short_cite_ses_sources_et_ses_auteurs(tmp_path):
+    (tmp_path / "img").mkdir()
+    (tmp_path / "plan.json").write_text(json.dumps({"sources": ["https://fr.wikipedia.org/wiki/Kaunda (né en 1924)", "https://www.cambridge.org/x"]}))
+    (tmp_path / "img" / "credits.json").write_text(json.dumps({"a": {"author": "Icem4k", "license": "CC BY-SA 4.0"}, "b": {"author": "x", "license": "Public domain"}}))
+    leg = "Kaunda perd l'élection. Avait-il le choix ? #histoire #zambie"
+    t = description.build_short(tmp_path, leg)
+    assert t.startswith(leg + "\n\nSources : Wikipédia, cambridge.org.\n") and "Icem4k (CC BY-SA 4.0), 1 archive du domaine public" in t
+    long = description.build_short(tmp_path, "x" * 1940)
+    assert "Sources" not in long and "Icem4k" in long                                       # les crédits restent toujours
+
+
+def test_essai_sans_voix_ni_publication(tmp_path, monkeypatch):
+    from auracontent.channels.frontieres import cli, commons
+    monkeypatch.setenv("MINIATURE_SANS_IA", "1")
+    ep = tmp_path / "2027-01-05-x"; ep.mkdir()
+    (ep / "plan.json").write_text(json.dumps({"lines": [{"text": "Une phrase."}], "images": {"a": "File:A.jpg", "b": "File:B.jpg"}, **BON,
+                                              "shots": [{"from": 0, "to": "fin", "image": "a"}]}))
+
+    def fetch(t):
+        assert list(json.loads((t / "plan.json").read_text())["images"]) == ["a"]            # seulement ce que la miniature montre
+        (t / "img").mkdir(); Image.new("RGB", (900, 1200), (120, 100, 80)).save(t / "img" / "a.jpg")
+    monkeypatch.setattr(commons, "fetch", fetch)
+    assert cli.main([str(ep), "miniature", "--texte", "UN ROI / DIT NON"]) == 0
+    assert Image.open(ep / "build" / "essai-miniature.jpg").size == (1080, 1920)

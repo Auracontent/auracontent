@@ -597,6 +597,8 @@ Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits i
 - `"caption"` : 1 ou 2 phrases qui donnent envie, puis **une question courte** qui appelle un commentaire (« Ménélik devait-il faire
   la guerre pour un seul mot ? », jamais « Tu connaissais cette histoire ? »), puis **2 ou 3 hashtags** au plus :
   `#histoire` + le royaume ou le pays. Le hashtag de marque `#avantlesfrontieres` est ajouté à l'upload.
+- **Sources et crédits d'un Short** (30/12/2026) : le moteur les ajoute seul sous la légende (`description.build_short`) : sources, auteurs
+  des images sous licence, voix, sons. N'écris rien de tout ça dans `"caption"`.
 - `"commentaire"` : le 1er commentaire YouTube, **écrit pour cette vidéo** (28/12/2026), 200 caractères au plus. Un choix
   précis où chaque réponse se défend, avec les noms de l'histoire (« Cetshwayo : mort naturelle ou empoisonné ? Dis pourquoi »), jamais une phrase qui irait sous n'importe quelle
   vidéo, ni un fait absent de la voix. Sans ce champ, la question de la légende part, suivie d'une relance de la chaîne
@@ -633,6 +635,9 @@ Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits i
     "or"]` (une par ligne) et `"miniature_date": "1884"`, facultatifs, pas à chaque fois. Choisis celui que l'histoire appelle, change aussi la
     lueur et le mot en couleur. Le texte et la date restent entre y 340 et 1500 (sur 1920) : plus haut, YouTube
     recadre ou couvre ; plus bas, il pose son titre. La date se colle au titre, jamais en haut de l'image ;
+  - **Essayer une miniature** (30/12/2026), sans voix, sans montage, sans rien publier : GitHub, onglet Actions, « Essai de miniature »
+    (`miniature.yml`) : le dossier de l'épisode, et au choix un texte ou une image IA ; l'image est en bas de la page du lancement
+    (Artifacts). À la main : `cli <épisode> miniature --texte "QUI A TRACÉ / LES FRONTIÈRES ?" --ia "…" --seed 2` ;
   - **Images créées par IA** (créateur, 30/12/2026 : gratuit, Cloudflare) : `"miniature_ia": {"salle": {"prompt": "diplomats around a long
     table, huge map of Africa without borders on the wall, 1880s", "seed": 3, "format": "carre"}}`, puis `salle` s'emploie comme une archive
     (calques, `miniature_images`, `miniature_photos`). Sers-t'en dès qu'aucune archive ne raconte l'histoire aussi clairement : scène, foule,
