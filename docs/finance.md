@@ -1,6 +1,10 @@
 # Shorts « expliqué par un bonhomme » réalisés (Le Fric en Clair)
 
-> **Style par défaut depuis le 11/12/2026 : section 8** (fond blanc, sous-titres mot à mot, voix Gemini dirigée,
+> **Style des épisodes datés du 01/01/2027 et après : section 9, « suisse »** (demande du créateur, 30/12/2026) : une grille, une police,
+> un seul rouge, **ni bonhomme ni personnages**. Modèle : `episodes/finance/essais/frais-bancaires-suisse/plan.json`. Les sections 0 à 4
+> et 7 restent valables ; les sections 5, 5 bis et 8 (bonhomme) ne servent plus qu'aux épisodes d'avant.
+>
+> **Style du 11/12/2026 au 31/12/2026 : section 8** (fond blanc, sous-titres mot à mot, voix Gemini dirigée,
 > casting de personnages, objets vivants, ouverture directe sur les objets). Modèle :
 > `episodes/finance/essais/inflation-style-casual/plan.json`. Le fond noir ne sert plus qu'aux anciens épisodes.
 
@@ -222,3 +226,32 @@ Une voix enregistrée à la main (`voice/lines/00.wav`...) reste la plus naturel
 - `"citation"` : {`texte` (une phrase exacte de la source, 25 mots au plus), `surligne` (le morceau surligné au fil de la
   voix), `surligne_at`, `source`, `at`, `y`} : la carte « source » tapée, surlignée en jaune.
 - Rythme : une image nouvelle toutes les 1 à 3 s ; un personnage ou un objet qui réagit à chaque idée.
+
+## 9. Style « suisse » (à partir du 01/01/2027)
+
+`"theme": "suisse"`, obligatoire (`check`). Moteur : `suisse.py`. Du papier, du noir, une seule police, et **un rouge : l'argent qui part**.
+Le rouge glisse tout seul d'une scène à la suivante, c'est lui qu'on suit. La phrase dite est écrite sous l'image, mot à mot : pas de
+`sous_titres`. Ni bonhomme, ni personnages, ni emoji : l'humour est dans les mots et dans la taille des chiffres. Musique : pulsation sèche, posée seule.
+
+Dans le plan : `"sujet"` (24 signes, en haut de l'image), voix Gemini dirigée (section 8 ; ton sec, franc, un peu d'ironie).
+Champs communs des scènes : `from`, `fond` (`papier` par défaut, `blanc`, `noir`), `at` (un repère par élément, sur le mot exact), `source`.
+
+| Type | Champs | Usage |
+|---|---|---|
+| `barres` | `valeurs` (2 à 12 nombres, négatifs permis), `titre` (1 ou 2 lignes de 18 signes), `rouge` (n° de la barre), `montre` (montants écrits), `noms`, `seuil` + `seuil_nom` + `seuil_at` | un compte qui descend, une comparaison, une alerte |
+| `mots` | `mots` (1 à 3 lignes de 18 signes), `rouge` (n° de la ligne), `debout` (2 lignes à la verticale et un carré rouge) | nommer le mécanisme, le retournement |
+| `chiffre` | `valeur` (6 signes), `unite`, `note`, `valeur_at`, `note_at`, `plein` (`false` : sur papier, sinon sur rouge) | LE montant |
+| `carres` | `n` (2 à 120), `vaut` (« 8 € »), `total`, `total_at` | une petite somme qui se répète ; `check` refait la multiplication |
+| `tableau` | `titre`, `lignes` (2 à 6), `valeurs`, `rouge`, `rouge_at` | une facture, un contrat, une liste de tarifs |
+| `face` | `gauche` / `droite` {`valeur`, `nom`}, `rouge` (0 ou 1) | deux montants face à face |
+| `citation` | `texte` (25 mots, exact), `surligne`, `surligne_at`, `source`, `source_nom` | la preuve : loi, brochure, Banque de France |
+| `fin` | `rappel` (3 {`valeur`, `note`} au plus), `next`, `kicker` | l'affiche à retenir et la suite |
+
+- **L'idée visuelle d'abord** : avant d'écrire les scènes, trouve ce que le rouge représente dans CE sujet (un carré = 8 € ; une barre = un mois ;
+  une ligne = la clause cachée) et fais-le grandir. Une scène qui ne montre que des mots ne suffit pas.
+- **1re image** : le problème en 2 à 5 mots, énormes (`barres` avec `titre`, ou `mots`, ou `chiffre`). Lis-la comme une miniature.
+- **Une scène toutes les 3 à 6 s, jamais deux du même type de suite** (`check`). Un fond noir au retournement, une ou deux fois au plus.
+- **Barres sans `montre`** = un dessin : la voix ne les présente pas comme des données. Avec `montre`, la hauteur est le vrai montant (`check`).
+- Le premier élément d'une scène ouvre toujours la scène. Coupe donc la scène sur le mot qui l'amène (`"from": "w:960@L5-0.1"`).
+- **16:9** (`"format": "paysage"`, 400 à 1 700 mots) : mêmes scènes, mises en page seules.
+- Planche : refuse un texte trop petit au téléphone, une scène presque vide, un rouge qui ne veut rien dire.

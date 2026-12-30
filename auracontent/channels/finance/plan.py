@@ -26,6 +26,7 @@ def spoken_words(line: dict) -> int:
 
 
 from . import draw as D
+from . import suisse
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -53,8 +54,9 @@ def check(plan: dict) -> list[str]:
     fmt = plan.get("format", "vertical")
     if fmt not in FORMATS:
         return [f"format {fmt!r} inconnu ({', '.join(FORMATS)})"]
-    if plan.get("theme", "noir") not in D.THEMES:
-        errs.append(f"theme {plan.get('theme')!r} inconnu ({', '.join(D.THEMES)})")
+    est_suisse = plan.get("theme") == "suisse"             # graphisme suisse, sans bonhomme : ses scènes ont leurs règles (suisse.py)
+    if not est_suisse and plan.get("theme", "noir") not in D.THEMES:
+        errs.append(f"theme {plan.get('theme')!r} inconnu ({', '.join(D.THEMES)}, suisse)")
     sources = plan.get("sources") or {}
     for k, s in sources.items():
         if not isinstance(s, dict) or not str(s.get("url", "")).startswith("http") or not s.get("name"):
@@ -83,7 +85,9 @@ def check(plan: dict) -> list[str]:
             if w in f" {low} ":
                 errs.append(f"phrase {i} : promesse interdite (« {w} »)")
     scenes = plan["scenes"]
-    for j, sc in enumerate(scenes):
+    if est_suisse:
+        errs += suisse.problemes(plan)
+    for j, sc in enumerate(scenes if not est_suisse else []):
         typ = sc.get("type")
         if typ not in SCENE_TYPES:
             errs.append(f"scène {j} : type {typ!r} inconnu ({', '.join(SCENE_TYPES)})")
@@ -162,7 +166,10 @@ def check(plan: dict) -> list[str]:
         errs.append("la première scène commence à 0")
     # fond blanc : la vidéo peut s'ouvrir directement sur des objets (pas de grand titre), comme les shorts à doodles
     first_ok = ("accroche", "objets") if plan.get("theme") == "blanc" else ("accroche",)
-    if scenes and scenes[0].get("type") not in first_ok:
+    if est_suisse:
+        if "abonne" in json.dumps(scenes, ensure_ascii=False).lower():
+            errs.append("pas d'« abonne-toi » à l'écran (n'apporte rien au spectateur)")
+    elif scenes and scenes[0].get("type") not in first_ok:
         errs.append("la première scène est l'accroche (type « accroche »" + (" ou « objets »" if len(first_ok) > 1 else "") + ")")
     elif scenes and scenes[0].get("type") == "accroche" and len(scenes[0].get("title", "")) > 30:
         errs.append("accroche : titre de 30 caractères au plus (2 lignes énormes, lisibles en une seconde)")
@@ -187,6 +194,11 @@ def check_refs(plan: dict, tl) -> list[str]:
         except (KeyError, ValueError) as e:
             errs.append(f"scène {j} ({what}) : {e}")
 
+    if plan.get("theme") == "suisse":
+        for j, sc in enumerate(plan["scenes"]):
+            for quoi, r in suisse.reperes(sc):
+                ref(j, quoi, r)
+        return errs
     for j, sc in enumerate(plan["scenes"]):
         ref(j, "from", sc.get("from"))
         for k in ("title_at", "title2_at", "carte_at", "chiffre_at", "sous_titre_at", "count_at", "pick_at"):

@@ -28,6 +28,7 @@ from auracontent.channels.finance import score, voice
 from auracontent.channels.finance.timeline import FPS, LEAD_IN, load
 
 from . import plan as plan_mod
+from . import suisse
 from .frames import Renderer, stills_times
 
 END_CARD = 3.0
@@ -40,7 +41,7 @@ def _load_plan(ep: Path) -> dict:
 def _timeline(ep: Path):
     tl = load(ep)
     tl.plan.setdefault("end_card_seconds", END_CARD)
-    return tl, Renderer(ep, tl)
+    return tl, (suisse.Renderer if tl.plan.get("theme") == "suisse" else Renderer)(ep, tl)
 
 
 def _in_series(ep: Path) -> bool:
@@ -61,6 +62,8 @@ def check(ep: Path) -> None:
     plan = _load_plan(ep)
     plan_mod.validate(plan)
     if _in_series(ep):
+        if ep.name >= suisse.SINCE and plan.get("theme") != "suisse":
+            raise plan_mod.PlanError(f"\"theme\": \"suisse\" obligatoire depuis le {suisse.SINCE} (docs/finance.md, section 9)")
         errs = plan_mod.check_suite(plan, ep.parent, ep.name)
         if errs:
             raise plan_mod.PlanError("suite des épisodes :\n  - " + "\n  - ".join(errs))
@@ -105,6 +108,8 @@ def _render_part(args):
 
 def cues(r: Renderer) -> list[tuple[float, str, float]]:
     """Bruitages : impact à l'image 0, whoosh à chaque scène, pop sur chaque élément, pièces sur les compteurs."""
+    if isinstance(r, suisse.Renderer):
+        return r.cues()
     tl, out = r.tl, [(0.0, "boom.wav", 0.5)]                       # l'accroche démarre sur un impact
     for i, s in enumerate(r.scenes):
         if i:
@@ -159,7 +164,7 @@ def render(ep: Path, workers: int | None = None) -> Path:
     tl, r = _timeline(ep)
     work = ep / "build"
     work.mkdir(exist_ok=True)
-    mix = score.build(ep, tl.dur, LEAD_IN, cues(r), tl.plan.get("mood", "calme"))
+    mix = score.build(ep, tl.dur, LEAD_IN, cues(r), tl.plan.get("mood", "suisse" if tl.plan.get("theme") == "suisse" else "calme"))
     workers = workers or max(1, min(4, os.cpu_count() or 2))
     n = tl.nframes
     q = (n + workers - 1) // workers

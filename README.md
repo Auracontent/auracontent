@@ -22,9 +22,9 @@ libres de Wikimedia Commons, cadrées, étalonnées et habillées en code.
 Short vertical (1080 x 1920) : un paradoxe dès la première image, des archives qui bougent (relief Depth Anything),
 une carte qui situe le lieu, des sous-titres mot à mot et une voix Gemini dirigée comme un comédien.
 
-### Le Fric en Clair : la finance perso « expliquée par un bonhomme »
+### Le Fric en Clair : la finance perso en graphisme suisse
 
-Short vertical sur fond blanc : un bonhomme dessiné en code, des objets vivants, des chiffres sourcés et une suite
+Short vertical : une grille, une police, un seul rouge (l'argent qui part), des chiffres sourcés et une suite
 d'épisodes qui s'enchaînent.
 
 ## Les chaînes
@@ -32,7 +32,7 @@ d'épisodes qui s'enchaînent.
 | Chaîne (nom interne) | Format | Doc | Code | Épisodes |
 |---|---|---|---|---|
 | **C'est arrivé ici** (`mystery`) | Short d'archives, patrimoine français | `docs/mystery.md` | `auracontent/channels/mystery/` | `episodes/mystery/` |
-| **Le Fric en Clair** (`finance`) | Short « bonhomme », finance perso | `docs/finance.md` | `auracontent/channels/finance/` | `episodes/finance/` |
+| **Le Fric en Clair** (`finance`) | Short en graphisme suisse, finance perso | `docs/finance.md` | `auracontent/channels/finance/` | `episodes/finance/` |
 
 Les moteurs sont **indépendants** : aucune chaîne n'importe le code d'une autre. Consignes pour Claude (règles du dépôt
 et de chaque format) : `CLAUDE.md`.
