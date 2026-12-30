@@ -24,7 +24,7 @@ FONT = Path(__file__).resolve().parents[3] / "assets" / "finance" / "fonts" / "A
 PAPIER, BLANC, NOIR, ROUGE = (234, 233, 229), (255, 255, 255), (17, 17, 17), (227, 6, 19)
 FONDS = {"papier": (PAPIER, NOIR, (211, 210, 204), (110, 109, 102)), "blanc": (BLANC, NOIR, (222, 222, 218), (110, 109, 102)),
          "noir": (NOIR, BLANC, (52, 52, 52), (170, 169, 163))}       # fond, encre, grille, gris du texte
-TYPES = ("barres", "mots", "chiffre", "carres", "tableau", "face", "citation", "fin")
+TYPES = ("barres", "mots", "chiffre", "carres", "tableau", "face", "citation", "objets", "preuve", "fin")
 MARQUE = "Le Fric en Clair"
 MENTION = "Contenu pédagogique, pas un conseil en investissement."
 PASSE = 0.35                         # le rouge glisse de sa place d'avant à sa nouvelle place
@@ -288,7 +288,7 @@ class Renderer:
 
     def _carres(self, s) -> None:
         """Chaque carré rouge vaut une somme : on voit le total se remplir."""
-        x0, y0, x1, y1 = self.M["art"]; w, h = x1 - x0, y1 - y0; n = int(s["n"]); g = 5; gros = n <= 10
+        x0, y0, x1, y1 = self.M["art"]; w, h = x1 - x0, y1 - y0; n = int(s["n"]); g = min(5, n); gros = n <= 10
         tot = str(s.get("total", "")); un = str(s.get("unite", "€")); vaut = str(s["vaut"])
         q = 26; e = encre(f"= {vaut}", 32, 700).width; ty = self.M["tete"] + 50
         self.pave(x1 - e - q - 12, ty - q, q, q, ROUGE); self.ecrit(f"= {vaut}", x1 - e, ty, 32, graisse=700)
@@ -380,6 +380,81 @@ class Renderer:
                 self.ecrit(m, x0 + l, base, c, k=k)
         self.ecrit(s["source_nom"], x0, y1 - 10, 34, self.gris, self.vient(s["t0"] + .4), 500)
 
+    def _objets(self, s) -> None:
+        """1 à 3 objets du quotidien (dessins.py), posés sur la même ligne ; `de` / `a` : un montant qui défile."""
+        from .dessins import dessin
+        self._grille(); x0, y0, x1, y1 = self.M["art"]; w, h = x1 - x0, y1 - y0; objs = s["objets"]; n = len(objs); titre = s.get("titre") or []
+        if titre and self.fmt == "paysage":                       # les mots à gauche, l'objet à droite
+            c = corps_max(titre, w * .52, h * .8, 210, inter=1.0); a = c * 1.1 - encre(titre[0], c).info["haut"]
+            for j, l in enumerate(titre):
+                self.ecrit(l, x0, y0 + 14 + a + j * c, c, k=self.vient(self.at(s, s.get("titre_at"), .1) + .14 * j) if self.i else 1)
+            x0 += w * .58; w = x1 - x0
+        elif titre:
+            c = corps_max(titre, w, h * .34, 170, inter=1.0); a = c * 1.1 - encre(titre[0], c).info["haut"]
+            for j, l in enumerate(titre):
+                self.ecrit(l, x0, y0 + 10 + a + j * c, c, k=self.vient(s["t0"] + .1 * j) if self.i else 1)
+            y0 += int(a + len(titre) * c + 10); h = y1 - y0
+        pile = self.fmt == "vertical" and n > 1                   # Short : l'un sous l'autre, le nom en grand à côté
+        nom = 58 if any(o.get("nom") for o in objs) and not pile else 0; pas = w / n
+        cote = int(min(h / n - 18, w * .42)) if pile else int(min(pas - 24, h - nom - 8)); ats = self.ats(s, n, .05, .45)
+        for i, o in enumerate(objs):
+            k = 1.0 if self.i == 0 and i == 0 else self.vient(ats[i], .3)
+            if k <= 0:
+                continue
+            champs = {q: o[q] for q in ("montant", "titre", "lignes", "total", "rouge") if q in o}
+            if "a" in o:
+                v = sec((self.t - self.at(s, o.get("compte_at"), .4)) / 1.1); val = o["de"] + (o["a"] - o["de"]) * v
+                champs["montant"] = f"{val:,.0f}".replace(",", " ").replace("-", "\u2212") + " €"; champs["rouge"] = val < 0
+            if o.get("lignes_at"):                                # le relevé s'imprime ligne à ligne
+                champs["lignes"] = [l for l, a in zip(o["lignes"], o["lignes_at"], strict=True) if self.t >= self.tl.t(a)]
+                if o.get("total_at") and self.t < self.tl.t(o["total_at"]):
+                    champs.pop("total", None)
+            im = dessin(o["objet"], cote, **champs); bas = y1 - nom; vu = int(cote * k)
+            im = im.crop((0, 0, cote, max(1, vu))); X = x0 + i * pas + (pas - cote) / 2 * (0 if n > 1 else 1)
+            if pile:
+                y = y0 + i * h / n; self.im.paste(im, (round(x0), round(y + (1 - k) * 60)), im); lib = str(o.get("nom") or "")
+                if lib:
+                    self.ecrit(lib, x0 + cote + 36, y + cote * .60, corps_max([lib], w - cote - 36, cote, 96), None, self.vient(ats[i] + .1))
+                self.pave(x0, y + h / n - 6, w * k, 3, self.trame)
+                continue
+            self.im.paste(im, (round(X), round(bas - vu)), im)
+            if o.get("nom"):
+                self.ecrit(o["nom"], X, y1 - 10, corps_max([o["nom"]], pas - 24, 60, 40, 700), None, self.vient(ats[i] + .15), 700)
+
+    def _preuve(self, s) -> None:
+        """Le texte exact d'une source sur sa feuille, puis d'un coup sec on s'approche de la ligne qui compte."""
+        x0, y0, x1, y1 = self.M["art"]; w, h = x1 - x0, y1 - y0; pr = self.at(s, s.get("zoom_at"), 1.6); z = sec((self.t - pr) / .4)
+        L = 1240 if self.fmt == "paysage" else 1000; c = 56; f = police(c, 600); texte, sur = s["texte"], s.get("surligne", ""); ia = texte.find(sur) if sur else -1
+        marge = 70; rangs, r, l, pos = [], [], 0.0, 0; e = f.getlength(" ")
+        for m in texte.split():
+            a = texte.index(m, pos); pos = a + len(m); q = f.getlength(m)
+            if r and l + q > L - 2 * marge:
+                rangs.append(r); r, l = [], 0.0
+            r.append((m, ia >= 0 and a < ia + len(sur) and pos > ia, l, q)); l += q + e
+        rangs.append(r); tete = 250; Hf = tete + len(rangs) * 78 + 150
+        page = Image.new("RGB", (L, Hf), BLANC); d = ImageDraw.Draw(page); d.rectangle([0, 0, L, 14], fill=NOIR)
+        d.text((marge, 100), s["source_nom"], font=police(44, 800), fill=NOIR, anchor="ls"); d.text((marge, 156), s.get("reference", ""), font=police(34, 500), fill=(110, 109, 102), anchor="ls")
+        d.rectangle([marge, 184, L - marge, 187], fill=NOIR); ks = (self.t - self.at(s, s.get("surligne_at"), 2.2)) / float(s.get("surligne_seconds", 1.0))
+        tot = sum(1 for g in rangs for m in g if m[1]) or 1; vu = 0; bande = []
+        for j, g in enumerate(rangs):
+            y = tete + j * 78 + 40
+            for m, su, lx, q in g:
+                if su:
+                    kk = min(1.0, max(0.0, ks * tot - vu)); vu += 1; bande.append(y)
+                    if kk > 0:
+                        fin = e if any(b[1] and b[2] > lx for b in g) else 6
+                        d.rectangle([marge + lx - 6, y - 50, marge + lx - 6 + (q + fin + 6) * kk, y + 17], fill=ROUGE)
+                d.text((marge + lx, y), m, font=f, fill=BLANC if su and ks * tot > vu - .5 else NOIR, anchor="ls")
+        d.text((marge, Hf - 48), "Extrait de la source, mis en page par la chaîne", font=police(26, 500), fill=(150, 149, 143), anchor="ls")
+        e0 = min(h / Hf, w * .8 / L); e1 = w / L; ech = e0 + (e1 - e0) * z; pe = self.vient(s["t0"], .3); cy = sum(bande) / len(bande) if bande else Hf / 2
+        im = page.resize((round(L * ech), round(Hf * ech)), Image.LANCZOS); X = x0 + (w - im.width) / 2
+        pres = y0 + (h - Hf * e1) / 2 if Hf * e1 <= h else min(y0, max(y1 - Hf * e1, (y0 + y1) / 2 - cy * e1))
+        Y = (y0 + (h - Hf * e0) / 2) * (1 - z) + pres * z + (1 - pe) * h
+        haut = max(0, round(y0 - Y)); bas = min(im.height, round(y1 - Y))
+        self.pave(x0, y0, w, h, self.trame if self.fond != NOIR else (38, 38, 38))
+        if bas > haut:
+            self.im.paste(im.crop((0, haut, im.width, bas)), (round(X), round(Y) + haut))
+
     def _fin(self, s) -> None:
         m = self.M["m"]; W = self.W - 2 * m; y = self.M["tete"] + 110; rap = s.get("rappel") or []; u = s["t0"]
         fin = 1440 if self.fmt == "vertical" else 1000
@@ -428,6 +503,12 @@ class Renderer:
             if k == "carres":
                 n = min(12, int(s["n"])); d = float(s.get("secondes", min(2.2, .5 + int(s["n"]) * .07))); a = self.at(s, s.get("carres_at"), .05)
                 out += [(a + d * j / n, "tap.wav", .22) for j in range(n)] + [(self.at(s, s.get("total_at"), d * .7), "hit.wav", .45)]
+            if k == "objets":
+                out += [(a, "tap.wav", .4) for a in self.ats(s, len(s["objets"]), .05, .45)]
+                out += [(self.tl.t(a), "tap.wav", .3) for o in s["objets"] for a in o.get("lignes_at") or []]
+                out += [(self.tl.t(o["total_at"]), "hit.wav", .4) for o in s["objets"] if o.get("total_at")]
+            if k == "preuve":
+                out += [(self.at(s, s.get("zoom_at"), 1.6), "hit.wav", .35), (self.at(s, s.get("surligne_at"), 2.2), "draw.wav", .35)]
             if k == "face":
                 out += [(a, "hit.wav", .3) for a in self.ats(s, 2, .05, .8)]
             if k == "citation" and s.get("surligne"):
@@ -445,8 +526,36 @@ def _textes(v, n: int, long: int) -> bool:
     return isinstance(v, list) and 1 <= len(v) <= n and all(isinstance(x, str) and 0 < len(x) <= long for x in v)
 
 
+LONG_QUESTION_MOTS = 90              # format long : LA question est posée dans les ~30 premières secondes
+LONG_MOTS_PAR_SCENE = 24             # au plus : une image nouvelle toutes les ~8 s
+LONG_PREUVES, LONG_OBJETS, LONG_REPERES = 3, 6, (3, 7)
+
+
+def problemes_long(plan: dict) -> list[str]:
+    """Format long (16:9) : une enquête, trois natures d'image, des chapitres."""
+    errs, mots, question = [], 0, None; scenes, lines = plan["scenes"], plan["lines"]
+    for ln in lines:
+        mots += len(ln.get("text", "").split())
+        if question is None and "?" in ln.get("text", ""):
+            question = mots
+    if question is None or question > LONG_QUESTION_MOTS:
+        errs.append(f"format long : LA question de l'épisode est dite avant le {LONG_QUESTION_MOTS}e mot")
+    n = {k: sum(s.get("type") == k for s in scenes) for k in TYPES}
+    if n["preuve"] + n["citation"] < LONG_PREUVES:
+        errs.append(f"format long : au moins {LONG_PREUVES} scènes « preuve » ou « citation » (le texte exact d'une source)")
+    if n["objets"] < LONG_OBJETS:
+        errs.append(f"format long : au moins {LONG_OBJETS} scènes « objets » (la vie de tous les jours, pas seulement des chiffres)")
+    if len(scenes) < mots / LONG_MOTS_PAR_SCENE:
+        errs.append(f"format long : {len(scenes)} scènes pour {mots} mots, il en faut au moins {int(mots / LONG_MOTS_PAR_SCENE) + 1}")
+    rep = [ln["repere"] for ln in lines if str(ln.get("repere") or "").strip()]
+    if not LONG_REPERES[0] <= len(rep) <= LONG_REPERES[1] or not str(lines[0].get("repere") or "").strip() or any(len(r) > 50 for r in rep):
+        errs.append("format long : \"repere\" (chapitre YouTube, 50 signes) sur la 1re phrase et au début de chaque partie, 3 à 7 en tout")
+    return errs
+
+
 def problemes(plan: dict) -> list[str]:
-    errs = []; scenes = plan["scenes"]; sources = plan.get("sources") or {}
+    from .dessins import OBJETS
+    errs = []; scenes = plan["scenes"]; sources = plan.get("sources") or {}; long = plan.get("format") == "paysage"
     if not 0 < len(str(plan.get("sujet") or "")) <= 24:
         errs.append("« sujet » : 1 à 24 signes, écrit en haut de l'image (« Frais bancaires »)")
     for j, s in enumerate(scenes):
@@ -503,6 +612,29 @@ def problemes(plan: dict) -> list[str]:
                 e("« texte » (phrase exacte, 25 mots au plus), « source » et « source_nom »")
             elif s.get("surligne") and s["surligne"] not in t:
                 e("« surligne » doit être un morceau exact de la citation")
+        elif k == "objets":
+            o = s.get("objets") or []; n = len(o)
+            if not 1 <= n <= 3 or any(not isinstance(x, dict) or x.get("objet") not in OBJETS for x in o):
+                e(f"« objets » : 1 à 3 parmi {', '.join(OBJETS)}"); continue
+            if s.get("titre") is not None and (not _textes(s["titre"], 3, 14) or n > 1 and long):
+                e("« titre » : 1 à 3 lignes de 14 signes, avec un seul objet en 16:9")
+            for x in o:
+                if len(str(x.get("montant", ""))) > 10 or len(str(x.get("nom", ""))) > 22 or len(str(x.get("titre", ""))) > 12:
+                    e("objet : « montant » 10 signes, « nom » 22, « titre » 12 au plus")
+                if ("de" in x) != ("a" in x):
+                    e("objet : « de » et « a » ensemble (le montant défile)")
+                li = x.get("lignes") or []
+                if len(li) > 5 or any(not isinstance(v, list) or len(v) != 2 for v in li) or x.get("lignes_at") and len(x["lignes_at"]) != len(li):
+                    e("ticket : « lignes » [[nom, montant], …] (5 au plus), autant de « lignes_at »"); continue
+                som = [_nombre(v[1]) for v in li]
+                if x.get("total") and som and None not in som and abs(sum(som) - (_nombre(x["total"]) or 0)) > .01:
+                    e(f"ticket : les lignes font {sum(som):.2f}, pas {x['total']}")
+        elif k == "preuve":
+            t = str(s.get("texte") or "")
+            if not t or len(t.split()) > 45 or not s.get("source") or not s.get("source_nom") or not s.get("reference"):
+                e("« texte » (mot pour mot, 45 mots au plus, coupes marquées « […] »), « source », « source_nom », « reference » (article, page, date)")
+            elif not s.get("surligne") or s["surligne"] not in t:
+                e("« surligne » : le morceau exact qui prouve ce que dit la voix")
         elif k == "fin":
             if not 0 < len(str(s.get("next", ""))) <= 60:
                 e("« next » (le sujet du prochain épisode, 60 signes au plus)")
@@ -518,17 +650,21 @@ def problemes(plan: dict) -> list[str]:
     if not any(s.get("type") in ("chiffre", "carres", "face") or s.get("montre") for s in scenes):
         errs.append("au moins une scène qui montre un vrai montant (chiffre, carres, face, ou barres avec « montre »)")
     for a, b in zip(scenes, scenes[1:]):
-        if a.get("type") == b.get("type"):
+        if a.get("type") == b.get("type") and (a["type"] != "objets" or [x.get("objet") for x in a.get("objets") or []] == [x.get("objet") for x in b.get("objets") or []]):
             errs.append(f"deux scènes « {a.get('type')} » de suite : change de forme"); break
-    return errs
+    if not long and not any(s.get("type") == "objets" for s in scenes):
+        errs.append("au moins une scène « objets » : une situation de tous les jours, pas seulement des chiffres")
+    return errs + (problemes_long(plan) if long and not plan.get("extrait") else [])
 
 
 def reperes(x, chemin: str = "") -> list[tuple[str, object]]:
     """Toutes les références de temps d'une scène (`from`, `at`, `…_at`)."""
     out = []
     for k, v in x.items() if isinstance(x, dict) else ():
-        if k == "from" or k == "at" or k.endswith("_at"):
+        if k in ("from", "at") or k.endswith("_at"):
             out += [(chemin + k, r) for r in (v if isinstance(v, list) else [v])]
         elif isinstance(v, dict):
             out += reperes(v, f"{chemin}{k}.")
+        elif isinstance(v, list):
+            out += [r for x in v if isinstance(x, dict) for r in reperes(x, f"{chemin}{k}.")]
     return out

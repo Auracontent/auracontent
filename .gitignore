@@ -36,6 +36,13 @@ episodes/mystery/essais/*/out/
 # finance (bonhomme) : seuls plan.json, stills.jpg et voice/timing.json sont versionnés
 episodes/finance/*/voice/*.wav
 episodes/finance/*/voice/edge/
+episodes/finance/*/voice/blocs/
+episodes/finance/longs/*/voice/*.wav
+episodes/finance/longs/*/voice/edge/
+episodes/finance/longs/*/voice/blocs/
+episodes/finance/longs/*/voice/lines/
+episodes/finance/longs/*/build/
+episodes/finance/longs/*/out/
 episodes/finance/*/voice/lines/
 episodes/finance/*/build/
 episodes/finance/*/out/

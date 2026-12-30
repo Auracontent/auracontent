@@ -263,7 +263,44 @@ def split_take(eng, full: Path, total: float, texts: list[str], out: Path) -> li
     return None
 
 
+BLOC_MOTS, BLOC_PHRASES = 340, 26      # une prise Gemini : ~2 min ; au-delà, la voix dérive et le découpage se trompe
+
+
+def blocs(lines: list[dict]) -> list[range]:
+    """Vidéo longue : la narration en prises, coupées au début d'une partie (`repere`) quand il y en a une tout près."""
+    n = [len((ln.get("say") or ln.get("text", "")).split()) for ln in lines]; out, debut, mots = [], 0, 0
+    for i in range(len(lines)):
+        partie = i > debut and lines[i].get("repere") and mots >= BLOC_MOTS * 0.6
+        if i > debut and (partie or mots + n[i] > BLOC_MOTS or i - debut >= BLOC_PHRASES):
+            out.append(range(debut, i)); debut, mots = i, 0
+        mots += n[i]
+    return out + [range(debut, len(lines))]
+
+
 def generate_lines(plan: dict, out: Path, attempts: int = 2) -> list[np.ndarray]:
+    """Toute la narration, prise par prise (une seule pour un Short), au même niveau sonore. Une prise réussie est gardée
+    dans voice/blocs : si la suivante échoue, relancer ne relit pas ce qui est bon (quota Gemini)."""
+    parts = blocs(plan["lines"])
+    if len(parts) == 1:
+        return _generate_block(plan, out, attempts)
+    import hashlib
+    pieces: list[np.ndarray] = []; cible = None
+    for k, r in enumerate(parts):
+        sous = {**plan, "lines": [plan["lines"][i] for i in r]}
+        cle = hashlib.sha1(json.dumps([sous["lines"], plan.get("voice")], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
+        d = out / "blocs" / cle; wavs = sorted(d.glob("[0-9]*.wav"))
+        if len(wavs) != len(r):
+            d.mkdir(parents=True, exist_ok=True); print(f"   voix : prise {k + 1}/{len(parts)} ({len(r)} phrases)")
+            for i, x in enumerate(_generate_block(sous, d, attempts)):
+                _write(d / f"{i:03d}.wav", x)
+            wavs = sorted(d.glob("[0-9]*.wav"))
+        bloc = [_read(p) for p in wavs]
+        niveau = float(np.sqrt(np.mean(np.concatenate(bloc) ** 2)) + 1e-9); cible = cible or niveau
+        pieces += [np.clip(x * min(2.0, max(0.5, cible / niveau)), -1, 1) for x in bloc]
+    return pieces
+
+
+def _generate_block(plan: dict, out: Path, attempts: int = 2) -> list[np.ndarray]:
     """Une requête Gemini pour toute la narration, découpée en phrases. Lève une erreur sans voix de secours."""
     from auracontent.services.audios.audio import AudioEngine, audio_duration
 

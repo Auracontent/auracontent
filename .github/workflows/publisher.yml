@@ -6,7 +6,7 @@ on:
       channels:
         description: "Chaînes à publier, séparées par des espaces (ex : mystery finance frontieres_shorts)"
         required: false
-        default: "mystery finance frontieres_shorts"
+        default: "mystery finance finance_longs frontieres_shorts"
       video:
         description: "Vidéo précise à publier : un mot de son nom (ex : Soundiata), avec channels = une seule chaîne ; vide = la suivante"
         required: false
@@ -21,9 +21,10 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 40   # épisode long d'Avant les Frontières : ~350 Mo à transmettre
     env:
+      # finance_longs (30/12/2026) : vidéo longue du Fric en Clair, seulement quand il y en a une en attente
       # Publication quotidienne (18 h) : mystery, finance et le Short d'Avant les Frontières (22/12/2026) ;
       # cron-job : channels=frontieres (épisode long) le dimanche 17 h 07
-      CHANNELS: ${{ github.event.inputs.channels || 'mystery finance frontieres_shorts' }}
+      CHANNELS: ${{ github.event.inputs.channels || 'mystery finance finance_longs frontieres_shorts' }}
     steps:
       - name: 📥 Récupérer le code
         uses: actions/checkout@v7

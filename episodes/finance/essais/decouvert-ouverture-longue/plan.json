@@ -1,0 +1,429 @@
+{
+ "slug": "decouvert-ouverture-longue",
+ "format": "paysage",
+ "theme": "suisse",
+ "sujet": "Le découvert",
+ "title": "Combien te coûte vraiment un découvert ?",
+ "caption": "Modèle d'ouverture d'une vidéo longue (extrait, jamais publié).",
+ "sources": {
+  "cmf": {
+   "name": "Code monétaire et financier, articles R. 312-4-1 et R. 312-4-2 (plafonds des commissions d'intervention)",
+   "url": "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006072026/"
+  },
+  "sp": {
+   "name": "Service-Public, Autorisation de découvert bancaire (formule des agios, exemple à 18 %)",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F31423"
+  }
+ },
+ "voice": {
+  "engine": "gemini",
+  "name": "Achird",
+  "pause": 0.25,
+  "tempo": 1.03,
+  "style": "Dry, frank, confident French voice. Short sentences that land like facts, a hint of irony, never an advert. Crisp and rhythmic; a tiny silence before each big number."
+ },
+ "end_card_seconds": 2.6,
+ "lines": [
+  {
+   "text": "Imagine : tu es à découvert de 200 €.",
+   "say": "Imagine : tu es à découvert de deux cents euros.",
+   "pause": 0.25,
+   "exemple": true,
+   "repere": "Le vrai prix d'un découvert"
+  },
+  {
+   "text": "C'est ta moyenne, sur 10 jours.",
+   "say": "C'est ta moyenne, sur dix jours.",
+   "pause": 0.6,
+   "exemple": true
+  },
+  {
+   "text": "Combien ça te coûte, vraiment ?",
+   "say": "Combien ça te coûte, vraiment ?",
+   "pause": 0.8
+  },
+  {
+   "text": "Côté intérêts, presque rien.",
+   "say": "Côté intérêts, presque rien.",
+   "pause": 0.25
+  },
+  {
+   "text": "À 18 % par an, ça fait 99 centimes.",
+   "say": "À dix-huit pour cent par an, ça fait quatre-vingt-dix-neuf centimes.",
+   "pause": 0.4,
+   "calc": "200 x 18 % x 10 / 365 = 0,986"
+  },
+  {
+   "text": "Même pas le prix d'un café.",
+   "say": "Même pas le prix d'un café.",
+   "pause": 0.7
+  },
+  {
+   "text": "Alors pourquoi ton relevé peut afficher 25 € ?",
+   "say": "Alors pourquoi ton relevé peut afficher vingt-cinq euros ?",
+   "pause": 0.8,
+   "calc": "0,99 + 3 x 8 = 24,99"
+  },
+  {
+   "text": "Reprenons ces 10 jours.",
+   "say": "Reprenons ces dix jours.",
+   "pause": 0.3,
+   "exemple": true
+  },
+  {
+   "text": "Mardi, tu fais tes courses.",
+   "say": "Mardi, tu fais tes courses.",
+   "pause": 0.2
+  },
+  {
+   "text": "Jeudi, ton abonnement passe.",
+   "say": "Jeudi, ton abonnement passe.",
+   "pause": 0.2
+  },
+  {
+   "text": "Samedi, tu fais le plein.",
+   "say": "Samedi, tu fais le plein.",
+   "pause": 0.5
+  },
+  {
+   "text": "Trois paiements, alors que ton compte est déjà dans le rouge.",
+   "say": "Trois paiements, alors que ton compte est déjà dans le rouge.",
+   "pause": 0.4
+  },
+  {
+   "text": "À chaque fois, ta banque examine l'opération. Et elle peut te facturer cet examen.",
+   "say": "À chaque fois, ta banque examine l'opération. Et elle peut te facturer cet examen.",
+   "pause": 0.5
+  },
+  {
+   "text": "Ça porte un nom : la commission d'intervention.",
+   "say": "Ça porte un nom : la commission d'intervention.",
+   "pause": 0.6,
+   "repere": "La commission d'intervention"
+  },
+  {
+   "text": "La loi ne l'interdit pas. Elle fixe un plafond.",
+   "say": "La loi ne l'interdit pas. Elle fixe un plafond.",
+   "pause": 0.3
+  },
+  {
+   "text": "8 € par opération, et 80 € par mois.",
+   "say": "Huit euros par opération, et quatre-vingts euros par mois.",
+   "pause": 0.6,
+   "source": "cmf"
+  },
+  {
+   "text": "Trois paiements, trois fois 8 € : 24 €.",
+   "say": "Trois paiements, trois fois huit euros : vingt-quatre euros.",
+   "pause": 0.6,
+   "calc": "3 x 8 = 24"
+  },
+  {
+   "text": "D'un côté, 99 centimes d'intérêts. De l'autre, 24 € de commissions.",
+   "say": "D'un côté, quatre-vingt-dix-neuf centimes d'intérêts. De l'autre, vingt-quatre euros de commissions.",
+   "pause": 0.7,
+   "calc": "0,99 et 3 x 8",
+   "repere": "Ce qui coûte vraiment"
+  },
+  {
+   "text": "Ce qui coûte cher, ce n'est pas l'argent prêté.",
+   "say": "Ce qui coûte cher, ce n'est pas l'argent prêté.",
+   "pause": 0.2
+  },
+  {
+   "text": "C'est chaque paiement fait dans le rouge.",
+   "say": "C'est chaque paiement fait dans le rouge.",
+   "pause": 0.6
+  },
+  {
+   "text": "Et à 10 paiements dans le mois, tu touches le plafond : 80 €.",
+   "say": "Et à dix paiements dans le mois, tu touches le plafond : quatre-vingts euros.",
+   "pause": 0.6,
+   "calc": "10 x 8 = 80"
+  },
+  {
+   "text": "Alors, qui fixe ce prix ? Et comment payer moins ?",
+   "say": "Alors, qui fixe ce prix ? Et comment payer moins ?",
+   "pause": 0.4
+  },
+  {
+   "text": "On ouvre le dossier.",
+   "say": "On ouvre le dossier.",
+   "pause": 0.2
+  }
+ ],
+ "scenes": [
+  {
+   "type": "objets",
+   "from": 0,
+   "titre": [
+    "200 €",
+    "de découvert"
+   ],
+   "objets": [
+    {
+     "objet": "telephone",
+     "titre": "Solde",
+     "de": 140,
+     "a": -200,
+     "compte_at": "L0@0.15"
+    }
+   ]
+  },
+  {
+   "type": "mots",
+   "from": "L2-0.1",
+   "fond": "noir",
+   "mots": [
+    "combien",
+    "ça coûte",
+    "vraiment ?"
+   ],
+   "rouge": 2,
+   "at": [
+    "L2",
+    "w:coûte@L2",
+    "w:vraiment@L2"
+   ]
+  },
+  {
+   "type": "chiffre",
+   "from": "L3",
+   "plein": false,
+   "valeur": "0,99",
+   "unite": "€",
+   "note": "200 € x 10 jours x 18 % / 365",
+   "valeur_at": "L3+0.2",
+   "note_at": "L4"
+  },
+  {
+   "type": "objets",
+   "from": "L5",
+   "titre": [
+    "moins",
+    "qu'un café"
+   ],
+   "objets": [
+    {
+     "objet": "cafe",
+     "montant": "0,99 €"
+    }
+   ]
+  },
+  {
+   "type": "objets",
+   "from": "L6",
+   "fond": "noir",
+   "titre": [
+    "alors",
+    "pourquoi",
+    "25 € ?"
+   ],
+   "objets": [
+    {
+     "objet": "ticket",
+     "titre": "relevé",
+     "lignes": [
+      [
+       "intérêts",
+       "0,99 €"
+      ],
+      [
+       "?",
+       "…"
+      ],
+      [
+       "?",
+       "…"
+      ],
+      [
+       "?",
+       "…"
+      ]
+     ],
+     "lignes_at": [
+      "L6",
+      "L6@0.2",
+      "L6@0.35",
+      "L6@0.5"
+     ],
+     "total": "24,99 €",
+     "total_at": "w:25@L6",
+     "rouge": true
+    }
+   ]
+  },
+  {
+   "type": "objets",
+   "from": "L7",
+   "objets": [
+    {
+     "objet": "courses",
+     "montant": "38 €",
+     "nom": "mardi"
+    },
+    {
+     "objet": "abonnement",
+     "montant": "12 €",
+     "nom": "jeudi"
+    },
+    {
+     "objet": "essence",
+     "montant": "45 €",
+     "nom": "samedi"
+    }
+   ],
+   "at": [
+    "L7@0.5",
+    "L9",
+    "L10"
+   ]
+  },
+  {
+   "type": "barres",
+   "from": "L11",
+   "titre": [
+    "déjà",
+    "dans le rouge"
+   ],
+   "valeurs": [
+    -145,
+    -183,
+    -195,
+    -240
+   ],
+   "rouge": 3,
+   "at": [
+    "L11",
+    "L11@0.25",
+    "L11@0.5",
+    "L11@0.8"
+   ]
+  },
+  {
+   "type": "mots",
+   "from": "L13-0.1",
+   "debout": true,
+   "mots": [
+    "commission",
+    "d'intervention"
+   ],
+   "at": [
+    "w:commission@L13-0.2",
+    "w:commission@L13+0.2"
+   ]
+  },
+  {
+   "type": "preuve",
+   "from": "L14",
+   "fond": "noir",
+   "source_nom": "Code monétaire et financier",
+   "reference": "Article R. 312-4-1",
+   "source": "cmf",
+   "texte": "Les commissions perçues par les établissements de crédit […] ne peuvent dépasser par compte bancaire un montant de 8 euros par opération et de 80 euros par mois.",
+   "surligne": "8 euros par opération et de 80 euros par mois",
+   "zoom_at": "w:plafond@L14",
+   "surligne_at": "L15",
+   "surligne_seconds": 2.4
+  },
+  {
+   "type": "carres",
+   "from": "L16",
+   "n": 3,
+   "vaut": "8 €",
+   "total": "24",
+   "secondes": 1.4,
+   "total_at": "w:24@L16"
+  },
+  {
+   "type": "face",
+   "from": "L17",
+   "gauche": {
+    "valeur": "0,99 €",
+    "nom": "intérêts"
+   },
+   "droite": {
+    "valeur": "24 €",
+    "nom": "commissions d'intervention"
+   },
+   "rouge": 1,
+   "at": [
+    "L17",
+    "w:l'autre@L17"
+   ]
+  },
+  {
+   "type": "objets",
+   "from": "L18",
+   "titre": [
+    "chaque",
+    "paiement",
+    "compte"
+   ],
+   "titre_at": "L18+0.1",
+   "objets": [
+    {
+     "objet": "carte",
+     "montant": "+ 8 €",
+     "rouge": true
+    }
+   ]
+  },
+  {
+   "type": "carres",
+   "from": "L20",
+   "n": 10,
+   "vaut": "8 €",
+   "total": "80",
+   "total_at": "w:80@L20"
+  },
+  {
+   "type": "mots",
+   "from": "L21",
+   "fond": "noir",
+   "mots": [
+    "qui fixe",
+    "ce prix ?"
+   ],
+   "at": [
+    "L21",
+    "w:prix@L21"
+   ]
+  },
+  {
+   "type": "objets",
+   "from": "L22-0.05",
+   "titre": [
+    "le vrai prix",
+    "du découvert"
+   ],
+   "objets": [
+    {
+     "objet": "ticket",
+     "titre": "relevé",
+     "lignes": [
+      [
+       "intérêts",
+       "0,99 €"
+      ],
+      [
+       "commission",
+       "8 €"
+      ],
+      [
+       "commission",
+       "8 €"
+      ],
+      [
+       "commission",
+       "8 €"
+      ]
+     ],
+     "total": "24,99 €",
+     "rouge": true
+    }
+   ]
+  }
+ ],
+ "extrait": true
+}
