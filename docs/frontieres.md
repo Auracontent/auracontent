@@ -813,9 +813,13 @@ ceux qui passaient la 1re minute restaient jusqu'au bout. Donc :
 - **Aucune annonce dans la 1re minute** (« il faut remonter le temps », « pour comprendre… » : `[annonce]`, erreur).
 - **Pas de détour par le présent dans l'ouverture** (Ghana s'ouvrait sur Accra en 1957, titre sur un empire du
   Moyen Âge ; Soumaoro sur un balafon joué aujourd'hui, titre sur un roi : `[detour]`, avertissement).
-- **Une vidéo mène à une autre** (30/12/2026) : `"video_liee": {"titre": "…", "url": "https://www.youtube.com/watch?v=…"}`, une de nos
-  vidéos sur un thème proche, copiée de `.stats/frontieres/stats.md` ; le moteur l'écrit sous l'accroche de la description.
-  Les deux premières lignes de `"caption"` portent le nom, le lieu et l'année : ce sont les seules visibles.
+- **La description** (30/12/2026, créateur) est montée par le moteur : l'accroche (`"caption"` : 2 ou 3 phrases, l'image forte, le paradoxe, puis
+  une question précise ; les deux premières lignes portent le nom, le lieu ou l'année, ce sont les seules visibles), l'abonnement, les
+  chapitres, les vidéos proches, les sources, les hashtags, et les crédits tout en bas après un filet.
+  `"videos_liees": [{"titre": "…", "url": "https://www.youtube.com/watch?v=…"}]` : 1 à 3 de nos vidéos longues sur un thème proche, copiées de
+  `.stats/frontieres/stats.md` (jamais une adresse de mémoire).
+- **L'enjeu dans les 30 premières secondes** (épisodes datés du 31/12/2026 et après) : la question avant le **60e mot** (`[question]`), sans
+  présentation ni contexte avant elle.
 - **Le titre, la miniature et la 1re image racontent la même scène.** La miniature : un sujet fort (visage d'archive,
   objet, lieu) et **2 à 4 mots en très gros** qui posent la question ; jamais une étiquette d'archive
   (« BALAFON · CONCERT ») comme texte principal, jamais un sujet absent de l'ouverture.

@@ -78,6 +78,7 @@ ANNONCES = re.compile(r"(?i)\b(?:il faut (?:d'abord )?remonter|remontons|faire c
 # 0:31 sur Béhanzin). Ghana s'ouvrait sur Accra en 1957 alors que le titre promet un empire médiéval.
 SHORT_LOOK_SINCE = "2026-12-23"  # Shorts natifs datés de ce jour ou après : look sombre et bandeaux (marque.short)
 LONG_RULES_SINCE = "2026-12-22"   # épisodes datés avant : règles d'avant (Soundiata, en cours de lecture le 21/12)
+LONG_QUESTION_30S = 60            # épisodes datés du 31/12/2026 et après : ~30 s de voix documentaire (~110 mots/min)
 LONG_QUESTION_WORDS = 110         # ~40 s de voix grave : la 1re question (ou l'enjeu en question) avant ce mot
 LONG_ANNONCE_WORDS = 160          # ~1 min : une annonce dans cette zone est une erreur (avant : simple avertissement)
 LONG_RELANCE_WORDS = 400          # au-delà sans nouvelle question, avertissement : relancer la tension
@@ -262,9 +263,10 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
         meme = [h for h in history if h.get("format", "short") == plan.get("format", "short")]
         for m in miniatures.problemes(plan, meme):
             err("miniature", m)
-    vl = plan.get("video_liee")
-    if vl and not (isinstance(vl, dict) and vl.get("titre") and re.match(r"https://(?:www\.)?(?:youtube\.com/|youtu\.be/)", str(vl.get("url", "")))):
-        err("video_liee", "\"video_liee\" : {\"titre\": …, \"url\": \"https://www.youtube.com/…\"}, copiés de .stats/frontieres/stats.md")
+    vl = plan.get("videos_liees")
+    if vl is not None and not (isinstance(vl, list) and 1 <= len(vl) <= 3 and all(
+            isinstance(v, dict) and v.get("titre") and re.match(r"https://(?:www\.)?(?:youtube\.com/|youtu\.be/)", str(v.get("url", ""))) for v in vl)):
+        err("videos_liees", "\"videos_liees\" : 1 à 3 {\"titre\": …, \"url\": \"https://www.youtube.com/…\"}, copiés de .stats/frontieres/stats.md")
     doc = documentaire.concerne(plan, episode_date)
     if doc:
         documentaire.controler(full, shots, err, warnings, episode_date)
@@ -280,7 +282,7 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
             err("look", f"Short : \"grade\": \"sombre\" et \"sous_titres\": \"bandeaux\" (look de tous les Shorts depuis le "
                         f"23/12/2026 ; ici {plan.get('grade')!r} / {plan.get('sous_titres')!r}) : enlève ces clés du plan")
     if long and (episode_date is None or episode_date >= LONG_RULES_SINCE):
-        long_story_rules(lines, err, warnings)
+        long_story_rules(lines, err, warnings, LONG_QUESTION_30S if episode_date and episode_date >= miniatures.SINCE else LONG_QUESTION_WORDS)
     if shots:
         s0 = shots[0]
         first_min = LONG_FIRST_SHOT_MIN if long else FIRST_SHOT_MIN
@@ -452,7 +454,7 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
     return errors, warnings
 
 
-def long_story_rules(lines: list[dict], err, warnings: list[str]) -> None:
+def long_story_rules(lines: list[dict], err, warnings: list[str], limite: int = LONG_QUESTION_WORDS) -> None:
     """Format long : une question dans les ~40 premières secondes, pas d'annonce dans la 1re minute, pas de détour
     par le présent dans l'ouverture, et une relance au moins tous les ~400 mots (docs/frontieres.md, section 12,
     « Ce qui retient »)."""
@@ -469,10 +471,10 @@ def long_story_rules(lines: list[dict], err, warnings: list[str]) -> None:
                 gaps.append((last_q, words))
             last_q = words
         words += len(tx.split())
-    if first_q is None or first_q > LONG_QUESTION_WORDS:
+    if first_q is None or first_q > limite:
         where = f"au mot {first_q}" if first_q is not None else "absente"
-        err("question", f"1re question {where} : pose l'enjeu en question avant le mot {LONG_QUESTION_WORDS} "
-                        "(~40 s), comme Blood River (« Comment une telle armée a-t-elle pu se briser en une seule "
+        err("question", f"1re question {where} : pose l'enjeu en question avant le mot {limite} "
+                        f"(~{30 if limite == LONG_QUESTION_30S else 40} s), comme Blood River (« Comment une telle armée a-t-elle pu se briser en une seule "
                         "matinée ? », mot 88) ; sans elle, le spectateur n'a pas de raison de rester")
     if first_q is not None and words - last_q > LONG_RELANCE_WORDS:
         gaps.append((last_q, words))
@@ -570,7 +572,7 @@ def chute(plan: dict, err) -> None:
         err("ecran", f"« {q} » irait sous n'importe quelle vidéo : pose-la sur cette histoire, avec un de ses noms")
 
 
-TEXT_RULES = ("chute", "ecran", "miniature", "video_liee", "tic", "date", "longueur", "titre", "question", "annonce", "parole", "citation", "look", "voix", "collection",
+TEXT_RULES = ("chute", "ecran", "miniature", "videos_liees", "tic", "date", "longueur", "titre", "question", "annonce", "parole", "citation", "look", "voix", "collection",
               "accroche", "reaction", "serie", "recit", "scenes", "temoins", "doute", "adversaire")
 
 

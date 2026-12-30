@@ -173,8 +173,8 @@ def test_paroles_des_la_premiere_image(tmp_path):
 
 
 def test_description_et_pont():
-    assert "À voir aussi : Suez\nhttps://" in description.video_liee({"video_liee": {"titre": "Suez", "url": "https://youtu.be/x"}})
-    assert _errs("video_liee", {"lines": _lignes(), "video_liee": {"titre": "x", "url": "http://ailleurs.fr"}})
+    assert "• Suez\nhttps://" in description.videos_liees({"videos_liees": [{"titre": "Suez", "url": "https://youtu.be/x"}]})
+    assert _errs("videos_liees", {"lines": _lignes(), "videos_liees": [{"titre": "x", "url": "http://ailleurs.fr"}]})
     v = lambda i, t, n, f: {"id": i, "title": t, "views": n, "fmt": f}     # noqa: E731
     txt = "\n".join(stats.ponts([v("a", "Nkrumah libère le Ghana", 100, "short"), v("b", "Kaunda perd l'élection", 900, "short"),
                                  v("c", "Un roi", 90, "short"), v("d", "Nkrumah : sa statue a été décapitée", 50, "long")]))
@@ -190,3 +190,23 @@ def test_la_miniature_regardee_est_celle_deposee(tmp_path, monkeypatch):
     monkeypatch.setattr(hf_storage, "upload_video", lambda *a, **k: recu.update(k) or "x")
     cli.upload(tmp_path, "frontieres_shorts")
     assert recu["cover"].endswith("miniature.jpg")
+
+
+def test_description_les_credits_a_la_fin(tmp_path):
+    (tmp_path / "out").mkdir(); (tmp_path / "out" / "chapitres.txt").write_text("0:00 L'enfant qui rampe\n0:44 Le Manden\n")
+    (tmp_path / "plan.json").write_text(json.dumps({"caption": "Un enfant qui rampe. Quelle version crois-tu ? #histoire #mali", "lines": [],
+        "sources": ["https://ich.unesco.org/x"], "videos_liees": [{"titre": "Suez", "url": "https://youtu.be/x"}]}))
+    t = description.build(tmp_path, "#afrique")
+    ordre = [t.index(m) for m in ("Un enfant", "Abonne-toi", "0:00", "À découvrir", "Sources :", "#histoire #mali #afrique", "---", "Images :")]
+    assert ordre == sorted(ordre)
+
+
+def test_enjeu_des_longs_en_30_secondes():
+    ls = [{"text": "mot " * 70}, {"text": "Qui a gagné ?"}]; p = {"format": "long", "lines": ls}
+    assert _errs("question", p) and not _errs("question", p, "2026-12-30")
+
+
+def test_themes_qui_portent():
+    r = lambda n, s: {"fmt": "short", "views": n, "serie": s, "collection": None, "subscribersGained": 3}     # noqa: E731
+    t = "\n".join(stats.themes([r(100, "Mali"), r(300, "Mali"), r(900, "Zoulou")]))
+    assert "| Mali | short | 2 | 200 | 6 |" in t and "Zoulou" not in t
