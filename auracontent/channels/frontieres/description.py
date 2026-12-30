@@ -87,7 +87,7 @@ def video_liee(plan: dict) -> str:
 
 
 def miniature_line(plan: dict) -> str:
-    return "Miniature : décor généré par IA, ce n'est pas une archive." if plan.get("miniature_decor") else ""
+    return "Miniature : image créée en partie par IA, ce n'est pas une archive." if plan.get("miniature_decor") or plan.get("miniature_ia") else ""
 
 
 def build(episode: Path, extra_hashtags: str = "") -> str:

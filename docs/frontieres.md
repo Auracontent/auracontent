@@ -633,6 +633,12 @@ Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits i
     "or"]` (une par ligne) et `"miniature_date": "1884"`, facultatifs, pas à chaque fois. Choisis celui que l'histoire appelle, change aussi la
     lueur et le mot en couleur. Le texte et la date restent entre y 340 et 1500 (sur 1920) : plus haut, YouTube
     recadre ou couvre ; plus bas, il pose son titre. La date se colle au titre, jamais en haut de l'image ;
+  - **Images créées par IA** (créateur, 30/12/2026 : gratuit, Cloudflare) : `"miniature_ia": {"salle": {"prompt": "diplomats around a long
+    table, huge map of Africa without borders on the wall, 1880s", "seed": 3, "format": "carre"}}`, puis `salle` s'emploie comme une archive
+    (calques, `miniature_images`, `miniature_photos`). Sers-t'en dès qu'aucune archive ne raconte l'histoire aussi clairement : scène, foule,
+    bataille, trésor, ville disparue. Une image pas claire : change le `seed` ou le prompt, relance `stills`. Limites (`[miniature]`) : pas de
+    personne nommée ni de gros plan de visage (le héros vient de l'archive, l'IA fait la scène autour), pas de fausse archive, pas de
+    violence. La description des longs le dit ;
   - `"miniature_lueur"` : `chaude`, `rouge` ou `feu` (braises : seulement si l'histoire parle d'un feu) ;
   - `"miniature_decor": {"prompt": "earthen palace walls at night, smoke", "seed": 3}` : **décor généré par IA** (gratuit, Cloudflare ;
     permis par le créateur le 30/12/2026) : un lieu, une matière, un ciel, sans personne. Facultatif ; sans réponse du service, le

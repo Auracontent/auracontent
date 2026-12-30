@@ -117,12 +117,13 @@ def seed_for(key: str, fiche: dict) -> int:
     return int(hashlib.sha1(key.encode()).hexdigest()[:7], 16)
 
 
-def generate_one(prompt: str, seed: int, timeout: int = 120, model: str = MODEL) -> bytes:
+def generate_one(prompt: str, seed: int, timeout: int = 120, model: str = MODEL,
+                 taille: tuple[int, int] = TAILLE_REALISTE) -> bytes:
     """Une image (octets JPEG) ; Indisponible si Cloudflare refuse ou ne répond pas."""
     acc, tok = _secrets()
     url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}"
     if model == MODEL_REALISTE:                  # ce modèle attend un formulaire, pas du JSON
-        w, h = TAILLE_REALISTE
+        w, h = taille
         corps = {"files": {k: (None, str(v)) for k, v in
                            {"prompt": prompt, "width": w, "height": h, "seed": seed}.items()}}
     else:

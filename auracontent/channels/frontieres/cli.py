@@ -302,7 +302,11 @@ def upload(episode: Path, channel: str) -> str:
     title = plan.get("title") or episode.name
     cover = None
     try:                     # miniature personnalisée, posée sur YouTube après le traitement (youtube_thumbs.py)
-        tl = load(episode); cover = str(Renderer(episode, tl).cover(episode / "out" / "cover.jpg"))
+        vue = episode / "miniature.jpg"         # celle que le réalisateur a regardée : jamais un nouveau tirage de l'IA
+        if plan.get("miniature_style") and vue.exists():
+            cover = str(vue)
+        else:
+            tl = load(episode); cover = str(Renderer(episode, tl).cover(episode / "out" / "cover.jpg"))
         print(f"   miniature : {cover}")
     except Exception as e:   # noqa: BLE001 : jamais bloquant, la vidéo part sans miniature
         print(f"   ⚠️ miniature impossible ({type(e).__name__}: {str(e)[:120]})")

@@ -27,6 +27,10 @@ plan.json :
   "miniature_lueur"   "chaude" (défaut), "rouge", "feu" (braises : seulement si l'histoire parle d'un feu)
   "miniature_decor"   {"prompt": "...", "seed": 3}   facultatif : décor généré par IA (lieu, matière, ciel ; jamais une
                       personne), derrière le sujet. Sans réponse du service gratuit : fond peint par le moteur.
+  "miniature_ia"      {"salle": {"prompt": "diplomats around a long table, huge map on the wall, 1880s", "seed": 3}} : images
+                      créées par IA pour la miniature (Cloudflare, gratuit) ; leur clé s'emploie partout où l'on met une
+                      archive (calques, `miniature_images`, `miniature_photos`). Scènes, foules, batailles, objets, lieux ; les gens
+                      sont anonymes, de dos, de loin ou en silhouette. "format" : "portrait", "carre" ou "paysage"
   "miniature_y"       Short « scene » : hauteur du texte (0 à 1, défaut 0.17), pour ne couvrir aucun visage
 
 Le visage d'une personne réelle est celui de l'archive : détouré et éclairé sur ses bords, jamais redessiné par une IA."""
@@ -52,6 +56,12 @@ ECART = {"long": 1, "short": 3}         # composition différente des n épisode
 LUEURS = {"chaude": (226, 132, 58), "rouge": (190, 44, 40), "feu": (255, 112, 30)}
 ROUGE = (184, 58, 44)
 MOTS = (2, 4)
+FORMATS_IA = {"portrait": (1088, 1920), "carre": (1088, 1088), "paysage": (1920, 1088)}
+# une miniature n'est ni une fausse archive, ni un faux portrait du héros, ni une image violente
+REFUS_IA = ("portrait", "face", "close-up", "corpse", "dead body", "bodies", "blood", "execution", "hanging", "lynching", "massacre",
+            "torture", "slave", "slaves", "child", "children")
+GENS = re.compile(r"\b(men|man|women|woman|people|person|crowds?|diplomats?|soldiers?|warriors?|army|armies|kings?|queens?|officers?|"
+                  r"rulers?|villagers?|workers?|horsemen|riders?|figures?|silhouettes?|hands?|leaders?|merchants?)\b", re.I)
 DECOR = "miniature_decor"                 # img/miniature_decor.jpg
 
 
@@ -102,12 +112,28 @@ def problemes(plan: dict, precedents: list[dict] | None = None) -> list[str]:
         if st == "libre" and len(vues) < 2 or st != "libre" and not 1 <= len(vues) <= 3:
             out.append("long : montre d'autres photos de la vidéo, \"miniature_photos\" (1 à 3 archives, autres que le sujet), "
                        "ou au moins 2 archives dans les calques")
-    connues = {**(plan.get("images") or {}), **(plan.get("reconstitutions") or {}), **dict.fromkeys(DESSINS)}
+    connues = {**(plan.get("images") or {}), **(plan.get("reconstitutions") or {}), **dict.fromkeys(DESSINS), **(plan.get("miniature_ia") or {})}
     perdues = [k for k in [*photos, *(c.get("image") for c in cal if isinstance(c, dict))] if k and k not in connues]
     if perdues:
         out.append(f"miniature : absentes de \"images\" : {', '.join(map(str, perdues))}")
     if st == "recit" and len(plan.get("miniature_images") or []) != 2:
         out.append("\"recit\" : \"miniature_images\", l'image du haut puis celle du bas")
+    from .timeline import _sans_accents
+    noms = {w for t in [plan.get("header", ""), *(e.get("qui", "") for e in (plan.get("paroles") or {}).values() if isinstance(e, dict))]
+            for w in re.findall(r"[a-z]{4,}", _sans_accents(str(t)))}
+    for k, e in (plan.get("miniature_ia") or {}).items():
+        p = _sans_accents(str(e.get("prompt", "") if isinstance(e, dict) else ""))
+        if len(p.split()) < 4:
+            out.append(f"miniature_ia « {k} » : un \"prompt\" en anglais qui décrit la scène"); continue
+        bad = [w for w in (*REFUS_IA, *FAUX_WORDS) if re.search(rf"\b{re.escape(w)}\b", p)]
+        if bad:
+            out.append(f"miniature_ia « {k} » : « {bad[0]} » refusé (ni faux portrait, ni fausse archive, ni violence)")
+        if set(re.findall(r"[a-z]{4,}", p)) & noms:
+            out.append(f"miniature_ia « {k} » : pas de personne nommée ; le visage du héros vient de l'archive, l'IA fait la scène autour")
+        if e.get("format", "portrait") not in FORMATS_IA:
+            out.append(f"miniature_ia « {k} » : format = {', '.join(FORMATS_IA)}")
+        if k in (plan.get("images") or {}):
+            out.append(f"miniature_ia « {k} » : cette clé est déjà une archive de \"images\"")
     absentes = [k for k in plan.get("miniature_images") or [] if k not in connues]
     if absentes:
         out.append(f"\"miniature_images\" : absentes de \"images\" : {', '.join(absentes)}")
@@ -143,6 +169,30 @@ def decor(episode: Path, plan: dict) -> Image.Image | None:
             print(f"   ⚠️ décor de miniature indisponible ({e}) : fond du moteur")
             return None
         f.parent.mkdir(exist_ok=True); Image.open(io.BytesIO(data)).convert("RGB").save(f, quality=92)
+    return Image.open(f).convert("RGB")
+
+
+def image_ia(episode: Path, plan: dict, cle: str) -> Image.Image | None:
+    """L'image créée par IA pour la miniature, gardée dans build/ ; second modèle gratuit en secours, None si rien ne répond."""
+    import hashlib
+
+    from . import reconstitutions as R
+    e = plan["miniature_ia"][cle]; seed = int(e.get("seed", 1))
+    gens = ("anonymous people seen from behind, from afar or in silhouette, no recognizable face" if GENS.search(e["prompt"])
+            else "nobody, no people")
+    prompt = (f"{e['prompt'].strip().rstrip('.')}, {gens}. Cinematic documentary illustration, dramatic low-key lighting, strong focal point, "
+              "simple readable composition, muted colours, accurate period details, no text, no letters, no logo, no watermark")[:2048]
+    f = episode / "build" / "miniature_ia" / f"{cle}-{hashlib.sha1(f'{prompt}{seed}'.encode()).hexdigest()[:8]}.jpg"
+    if not f.exists():
+        data = None
+        for modele in (R.MODEL_REALISTE, R.MODEL):
+            try:
+                data = R.generate_one(prompt, seed, model=modele, taille=FORMATS_IA[e.get("format", "portrait")]); break
+            except R.Indisponible as x:
+                print(f"   ⚠️ image IA « {cle} », {modele.rsplit('/', 1)[-1]} : {x}")
+        if data is None:
+            return None
+        f.parent.mkdir(parents=True, exist_ok=True); Image.open(io.BytesIO(data)).convert("RGB").save(f, quality=93)
     return Image.open(f).convert("RGB")
 
 
@@ -302,11 +352,11 @@ def _serif_plein(t: int):
     return A._police("Fraunces-Variable.ttf", t, weight=900, optical=20)
 
 
-def recit(haut: Image.Image, bas: Image.Image, texte: str, noms: tuple[str, str] = ("haut", "bas"), **k) -> np.ndarray:
+def recit(haut: Image.Image, bas: Image.Image, texte: str, noms: tuple[str, str] = ("haut", "bas"), ia=(), **k) -> np.ndarray:
     """Short : une image, la question, une seconde image qui y répond ou la complique."""
     t = {"y": 0.535, "taille": 0.075, "police": "serif", **(k.pop("t", None) or {})}
-    return libre("short", [({"image": noms[0], "plein": True, "zone": [0, 0.53], "ombre": 0.12}, haut),
-                           ({"image": noms[1], "plein": True, "zone": [0.56, 1.0], "ombre": 0.05}, bas)], texte, t, **k)
+    return libre("short", [({"image": noms[0], "plein": True, "zone": [0, 0.53], "ombre": 0.12, "couleur": noms[0] in ia}, haut),
+                           ({"image": noms[1], "plein": True, "zone": [0.56, 1.0], "ombre": 0.05, "couleur": noms[1] in ia}, bas)], texte, t, **k)
 
 
 def libre(fmt: str, calques: list[tuple[dict, Image.Image]], texte: str, t: dict | None = None, accent: str = "", lueur: str = "chaude",

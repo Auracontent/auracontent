@@ -655,18 +655,29 @@ class Renderer:
             k0 = (s0.get("keys") or [None])[0]
             if p.get("miniature_style") and key and src.exists():      # « une idée » (miniatures.py, 30/12/2026)
                 from . import miniatures
-                lit = lambda k: miniatures.dessin(k) if k in miniatures.DESSINS else Image.open(f) if (f := self.ep / "img" / f"{k}.jpg").exists() else None     # noqa: E731
+                ia = p.get("miniature_ia") or {}
+
+                def lit(k):
+                    if k in miniatures.DESSINS:
+                        return miniatures.dessin(k)
+                    if k in ia:
+                        im = miniatures.image_ia(self.ep, p, k)
+                        if im is None:
+                            self.alertes_miniature.append(f"image IA « {k} » indisponible : relance plus tard ou prends une archive")
+                        return im
+                    f = self.ep / "img" / f"{k}.jpg"
+                    return Image.open(f) if f.exists() else None
                 arch = lambda ks: [im for k in ks or [] if (im := lit(k)) is not None]     # noqa: E731
                 txt = "\n".join(str(x) for x in rows if str(x).strip()); idt = dict(accent=str(p.get("miniature_accent") or ""), lueur=p.get("miniature_lueur", "chaude"),
                     couleurs=p.get("miniature_couleurs"), date=str(p.get("miniature_date") or ""))
                 self.alertes_miniature: list[str] = []
-                cal = [(c, im) for c in p.get("miniature_calques") or [] if (im := lit(c["image"])) is not None]; duo = arch(p.get("miniature_images"))
+                cal = [({"couleur": c["image"] in ia, **c}, im) for c in p.get("miniature_calques") or [] if (im := lit(c["image"])) is not None]; duo = arch(p.get("miniature_images"))
                 st = p["miniature_style"]
                 if st == "libre" and cal:
                     fr = miniatures.libre(self.fmt, cal, txt, p.get("miniature_texte"), decor_im=miniatures.decor(self.ep, p),
                                           alertes=self.alertes_miniature, **idt)
                 elif st == "recit" and len(duo) == 2:
-                    fr = miniatures.recit(*duo, txt, tuple(p["miniature_images"]), t=p.get("miniature_texte"), alertes=self.alertes_miniature, **idt)
+                    fr = miniatures.recit(*duo, txt, tuple(p["miniature_images"]), ia, t=p.get("miniature_texte"), alertes=self.alertes_miniature, **idt)
                 else:
                     fr = miniatures.compose(self.fmt, Image.open(src), txt, st, idt["accent"], idt["lueur"], p.get("miniature_visage"),
                                             miniatures.decor(self.ep, p), p.get("miniature_y"), k0[1:4] if k0 else None, duo,

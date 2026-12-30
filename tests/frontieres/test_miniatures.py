@@ -103,6 +103,32 @@ def test_recit_deux_images_date_et_bande():
     bas = o[1400:1700, 350:700]; assert (bas[..., 0] - bas[..., 2]).mean() > 25                       # le papier garde sa couleur
 
 
+def test_image_ia_pour_la_miniature(tmp_path, monkeypatch):
+    import io
+    from auracontent.channels.frontieres import reconstitutions as R
+    p = {**BON, "header": "BÉHANZIN · 1892", "images": {"a": 1}, "miniature_style": "recit", "miniature_images": ["salle", "a"],
+         "miniature_ia": {"salle": {"prompt": "Diplomats around a long table, 1880s", "seed": 3, "format": "carre"}}}
+    assert not miniatures.problemes(p)
+    for m in ("king Behanzin on his throne", "portrait of an african king", "vintage newsreel of a harbour", "a massacre in a village square", "table"):
+        assert miniatures.problemes({**p, "miniature_ia": {"salle": {"prompt": m}}}), m
+    assert miniatures.problemes({**p, "miniature_ia": {}})                                  # clé inconnue
+    vus = []
+
+    def faux(prompt, seed, **k):
+        vus.append((prompt, seed, k["model"]))
+        if k["model"] == R.MODEL_REALISTE:
+            raise R.Indisponible("quota")                                                  # le second modèle prend le relais
+        b = io.BytesIO(); Image.new("RGB", k["taille"], (40, 90, 160)).save(b, "JPEG"); return b.getvalue()
+    monkeypatch.setattr(R, "generate_one", faux)
+    im = miniatures.image_ia(tmp_path, p, "salle"); miniatures.image_ia(tmp_path, p, "salle")
+    assert im.size == (1088, 1088) and len(vus) == 2 and "no recognizable face" in vus[0][0] and vus[0][1] == 3        # gardée ensuite
+    o = miniatures.recit(im, im, "UN ROI DIT NON", ("salle", "a"), ia=p["miniature_ia"]).astype(int)
+    assert o[400:700, :, 2].mean() > o[400:700, :, 0].mean() + 20 and abs(o[1500:1800, :, 2].mean() - o[1500:1800, :, 0].mean()) < 25
+    monkeypatch.setattr(R, "generate_one", lambda *a, **k: (_ for _ in ()).throw(R.Indisponible("quota")))
+    assert miniatures.image_ia(tmp_path / "x", p, "salle") is None
+    assert "IA" in description.miniature_line(p)
+
+
 def test_decor_ia_facultatif(tmp_path, monkeypatch):
     from auracontent.channels.frontieres import reconstitutions as R
     p = {"miniature_decor": {"prompt": "earthen palace walls at night"}}
@@ -153,3 +179,14 @@ def test_description_et_pont():
     txt = "\n".join(stats.ponts([v("a", "Nkrumah libère le Ghana", 100, "short"), v("b", "Kaunda perd l'élection", 900, "short"),
                                  v("c", "Un roi", 90, "short"), v("d", "Nkrumah : sa statue a été décapitée", 50, "long")]))
     assert "**Relier** « Nkrumah" in txt and "watch?v=d" in txt and "**Prolonger** « Kaunda" in txt and "Un roi" not in txt
+
+
+def test_la_miniature_regardee_est_celle_deposee(tmp_path, monkeypatch):
+    from auracontent.channels.frontieres import cli
+    from auracontent.services.publishing import hf_storage
+    (tmp_path / "out").mkdir(); (tmp_path / "out" / "x.mp4").write_bytes(b"0"); (tmp_path / "miniature.jpg").write_bytes(b"1")
+    (tmp_path / "plan.json").write_text(json.dumps({"title": "t", "miniature_style": "libre", "lines": []}))
+    recu = {}
+    monkeypatch.setattr(hf_storage, "upload_video", lambda *a, **k: recu.update(k) or "x")
+    cli.upload(tmp_path, "frontieres_shorts")
+    assert recu["cover"].endswith("miniature.jpg")

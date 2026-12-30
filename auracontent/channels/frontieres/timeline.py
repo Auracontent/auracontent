@@ -28,6 +28,11 @@ QUESTION_S = 3.0        # question à l'écran : les 3 dernières secondes
 END_CARD = 1.6          # carton final après la voix : un appel à s'abonner tient en 1 à 2 s (au-delà, on swipe)
 
 
+def _sans_accents(t: str) -> str:
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFKD", t.lower()) if not unicodedata.combining(c))
+
+
 def syllables(word: str) -> float:
     """Syllabes approximatives ; un nombre écrit en chiffres compte comme sa lecture (1927 : ~6 syllabes)."""
     digits = len(re.findall(r"\d", word))
