@@ -1,0 +1,60 @@
+{
+ "duration": 46.746,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 3.57,
+   "text": "Il a vendu la tour Eiffel. Et l'acheteur a payé."
+  },
+  {
+   "t0": 3.97,
+   "t1": 20.51,
+   "text": "On raconte qu'en 1925, Victor Lustig se fait passer pour un haut fonctionnaire."
+  },
+  {
+   "t0": 20.86,
+   "t1": 23.55,
+   "text": "Au Crillon, il dit à des ferrailleurs que l'État veut démolir la tour."
+  },
+  {
+   "t0": 23.9,
+   "t1": 27.23,
+   "text": "André Poisson veut l'acheter. Lustig lui réclame un pot-de-vin."
+  },
+  {
+   "t0": 27.63,
+   "t1": 33.13,
+   "text": "Et Poisson est rassuré : un escroc n'oserait jamais demander ça !"
+  },
+  {
+   "t0": 33.53,
+   "t1": 34.75,
+   "text": "Il paie tout. Lustig file à Vienne."
+  },
+  {
+   "t0": 35.35,
+   "t1": 37.23,
+   "text": "Il lit les journaux : rien. Alors il revient à Paris."
+  },
+  {
+   "t0": 38.03,
+   "t1": 40.43,
+   "text": "Et il remet la tour en vente."
+  },
+  {
+   "t0": 41.23,
+   "t1": 43.11,
+   "text": "Cette fois, la police est prévenue. Il part pour l'Amérique."
+  },
+  {
+   "t0": 43.51,
+   "t1": 45.09,
+   "text": "La tour est toujours à Paris. Elle n'a jamais été à vendre."
+  },
+  {
+   "t0": 45.59,
+   "t1": 46.746,
+   "text": "Prochain épisode, dans la Meuse : Louis XVI, arrêté en pleine fuite."
+  }
+ ]
+}

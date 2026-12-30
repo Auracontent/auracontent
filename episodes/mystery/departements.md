@@ -13,7 +13,7 @@ peuvent être ajustés si un fait est faux ou si une règle de la doc l'exige.
     en 1945. / Prochain épisode, à Paris : l'homme qui a vendu la tour Eiffel. »
   - retournement : « Ce n'est pas le vrai. » ; sources : cheminsdememoire.gouv.fr (wagon brûlé en avril 1945, voiture de la même série
     au musée), Wikipédia « Compiègne Wagon »
-- [ ] 75 Paris : Victor Lustig vend la tour Eiffel (1925)
+- [x] 75 Paris : Victor Lustig vend la tour Eiffel (1925) → episodes/mystery/2026-12-30-lustig-tour-eiffel-vendue
   - texte validé : « Il a vendu la tour Eiffel. Et l'acheteur a payé. / 1925. Victor Lustig se fait passer pour un haut fonctionnaire : la
     tour serait vendue à la ferraille. / Mais l'acheteur commence à douter. / Alors Lustig lui réclame un pot-de-vin. / Et ça le rassure :
     seul un vrai fonctionnaire oserait demander ça ! / Trop honteux, il n'aurait jamais porté plainte. / Alors Lustig revient… et tente de

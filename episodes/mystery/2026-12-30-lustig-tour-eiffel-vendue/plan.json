@@ -1,0 +1,467 @@
+{
+ "slug": "lustig-tour-eiffel-vendue",
+ "title": "La tour Eiffel a été vendue deux fois, par le même homme",
+ "caption": "On raconte qu'en 1925, un escroc a vendu la tour Eiffel à un ferrailleur, avec pot-de-vin en prime. Puis qu'il a retenté sa chance. Quel département ensuite ? #histoire #toureiffel #101departements",
+ "commentaire": "André Poisson paie un pot-de-vin pour acheter la tour : naïf, ou piégé par sa propre ambition ? Et toi, tu aurais flairé l'arnaque avant ou après le Crillon ?",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Victor_Lustig",
+  "https://en.wikipedia.org/wiki/Victor_Lustig",
+  "https://www.smithsonianmag.com/history/man-who-sold-eiffel-tower-twice-180958370/",
+  "https://www.mentalfloss.com/crime/smooth-operator-how-victor-lustig-sold-eiffel-tower"
+ ],
+ "departement": {
+  "code": "75",
+  "nom": "Paris"
+ },
+ "suivant": {
+  "code": "55",
+  "nom": "Meuse",
+  "accroche": "Louis XVI, arrêté en pleine fuite"
+ },
+ "retournement": 7,
+ "anniversaire": "03-04",
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/T7WQWit2H0A",
+   "vues": 1800000,
+   "reprend": "un monument que tout le monde connaît (tour Eiffel) avec un paradoxe en tête, format court de 30 à 40 s ; transcriptions indisponibles, jugé sur titres et miniatures"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/-llI2mRoMZw",
+   "vues": 2100000,
+   "reprend": "phrase-choc courte en première seconde, miniature à 3 lignes dont la dernière en jaune"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/FefwaijUFtM",
+   "vues": 983000,
+   "reprend": "archives noir et blanc sobres, titre affirmé, choc concret dès la première phrase"
+  }
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, amused and incredulous, telling a con man's audacity with a dry smile. Brisk on the scheme, a beat of irony on 'un escroc n'oserait jamais', a flat deadpan on 'il remet la tour en vente', then lighter for the teaser.",
+  "tempo": 1.0,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Il a vendu la tour Eiffel. Et l'acheteur a payé.",
+   "pause": 0.4
+  },
+  {
+   "text": "On raconte qu'en 1925, Victor Lustig se fait passer pour un haut fonctionnaire.",
+   "say": "On raconte qu'en dix-neuf cent vingt-cinq, Victor Lustig se fait passer pour un haut fonctionnaire.",
+   "pause": 0.35
+  },
+  {
+   "text": "Au Crillon, il dit à des ferrailleurs que l'État veut démolir la tour.",
+   "pause": 0.35
+  },
+  {
+   "text": "André Poisson veut l'acheter. Lustig lui réclame un pot-de-vin.",
+   "pause": 0.4
+  },
+  {
+   "text": "Et Poisson est rassuré : un escroc n'oserait jamais demander ça !",
+   "pause": 0.4,
+   "direction": "Dry irony on 'jamais'."
+  },
+  {
+   "text": "Il paie tout. Lustig file à Vienne.",
+   "pause": 0.6
+  },
+  {
+   "text": "Il lit les journaux : rien. Alors il revient à Paris.",
+   "pause": 0.8
+  },
+  {
+   "text": "Et il remet la tour en vente.",
+   "pause": 0.8,
+   "direction": "Flat, deadpan, one beat slower."
+  },
+  {
+   "text": "Cette fois, la police est prévenue. Il part pour l'Amérique.",
+   "pause": 0.4
+  },
+  {
+   "text": "La tour est toujours à Paris. Elle n'a jamais été à vendre.",
+   "pause": 0.5
+  },
+  {
+   "text": "Prochain épisode, dans la Meuse : Louis XVI, arrêté en pleine fuite.",
+   "pause": 0.3
+  }
+ ],
+ "keywords": [
+  "tour",
+  "Eiffel",
+  "Lustig",
+  "Crillon",
+  "Poisson",
+  "pot-de-vin",
+  "Vienne",
+  "police",
+  "Amérique",
+  "Paris",
+  "Meuse",
+  "Louis",
+  "XVI",
+  "fuite"
+ ],
+ "hook": [
+  "IL A VENDU",
+  "LA TOUR EIFFEL",
+  "DEUX FOIS"
+ ],
+ "header": "PARIS · 75",
+ "end_title": "LA TOUR EIFFEL VENDUE",
+ "images": {
+  "eiffel": "File:Illumination Citroën de la Tour Eiffel 1925.jpg",
+  "lustig": "File:Victor Lustig.jpg",
+  "crillon": "File:Hôtel Crillon.jpg",
+  "eiffel1900": "File:Louis-Emile Durandelle, The Eiffel Tower - State of the Construction, 1888.jpg",
+  "citroen": "File:Tour Eiffel publicité Citroën 1925.jpg",
+  "hirohito": "File:Prince Hirohito going up Eiffel Tower 1921-6.jpg",
+  "fbi": "File:Victor Lustig DOJ BOI (FBI) identification, 1931.jpg",
+  "aujourdhui": "File:Tour eiffel at sunrise from the trocadero.jpg",
+  "varennes": "File:Arrestation de Louis XVI à Varennes, 21-22 juin 1791. D.9095.jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "eiffel",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.35,
+     0.52
+    ]
+   ]
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "lustig",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.3,
+     0.75
+    ],
+    [
+     1,
+     0.45,
+     0.28,
+     0.66
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "crillon",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.55,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "eiffel1900",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "citroen",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.4,
+     0.95
+    ],
+    [
+     1,
+     0.45,
+     0.4,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "lustig",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.35,
+     0.62
+    ],
+    [
+     1,
+     0.45,
+     0.35,
+     0.56
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "hirohito",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.45,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "eiffel",
+   "keys": [
+    [
+     0,
+     0.4,
+     0.45,
+     0.95
+    ],
+    [
+     1,
+     0.4,
+     0.45,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "fbi",
+   "keys": [
+    [
+     0,
+     0.3,
+     0.32,
+     0.7
+    ],
+    [
+     1,
+     0.3,
+     0.32,
+     0.62
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "aujourdhui",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.55,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   },
+   "aujourdhui": true
+  },
+  {
+   "from": "L10",
+   "to": "fin",
+   "image": "varennes",
+   "keys": [
+    [
+     0,
+     0.6,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.6,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "prochain": true
+  }
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L7",
+    "Am",
+    4.0
+   ],
+   [
+    "L7",
+    "fin",
+    "Dm",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L2",
+    "L7",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L5",
+    "L7"
+   ]
+  ],
+  "drone": [
+   [
+    "L7",
+    "L8"
+   ]
+  ],
+  "hits": [
+   [
+    "L7-0.03",
+    0.9
+   ]
+  ]
+ },
+ "grade": "clair",
+ "stamps": [
+  {
+   "text": "DEUX FOIS",
+   "at": "L7",
+   "until": "L8",
+   "size": 130,
+   "y": 1060
+  }
+ ],
+ "labels": [
+  {
+   "text": "HÔTEL DE CRILLON",
+   "from": "L2+0.3",
+   "to": "L3-0.2"
+  },
+  {
+   "text": "LA TOUR · 1888",
+   "from": "L3+0.3",
+   "to": "L4-0.2"
+  },
+  {
+   "text": "VIENNE · 1925",
+   "from": "L5+0.6",
+   "to": "L6-0.1"
+  },
+  {
+   "text": "LA TOUR · 1921",
+   "from": "L6+0.3",
+   "to": "L7-0.2"
+  },
+  {
+   "text": "FBI · 1931",
+   "from": "L8+0.3",
+   "to": "L9-0.2"
+  }
+ ],
+ "flash": [
+  "L7"
+ ],
+ "miniature": {
+  "texte": [
+   "IL A VENDU",
+   "LA TOUR EIFFEL",
+   "*DEUX* FOIS"
+  ],
+  "image": "lustig",
+  "cadre": [
+   0.45,
+   0.3,
+   1.8
+  ]
+ }
+}
