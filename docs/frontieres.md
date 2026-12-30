@@ -606,11 +606,20 @@ Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits i
   (`youtube_thumbs.py`, section `publish.miniatures` des deux YAML ; reprise chaque jour tant que YouTube traite
   encore). Style « une idée » (`miniatures.py`, 30/12/2026, demande du créateur d'après YouTube Studio ; obligatoire pour les épisodes datés du
   31/12/2026 et après, `[miniature]`) : **un sujet, un seul texte de 2 à 4 mots, une lumière**. Plus de date, de sous-ligne ni de
-  phrase grise. Le texte ne répète pas le titre : il ouvre une tension (« PLUTÔT LA CENDRE », « QUI CROIRE ? »). Jamais de texte sur un
-  visage, jamais une affirmation fausse. À écrire dans `plan.json` à chaque épisode, puis regarder `out/cover.jpg` :
+  phrase grise. **Tu es libre de la composition** (créateur, 30/12/2026) : pars de l'histoire (qui, contre qui, quel objet, quel lieu) et
+  propose la miniature la plus pertinente ; les formats ci-dessous sont des points de départ, `libre` va plus loin. Seule l'identité est
+  fixe : noir et blanc chaud, crème, brique et or, polices, ombres (le moteur s'en charge). Le texte ne répète pas le titre : il ouvre une tension (« PLUTÔT LA CENDRE », « QUI CROIRE ? »). Jamais de texte sur un
+  visage, jamais une affirmation fausse. À écrire dans `plan.json` à chaque épisode, puis **regarder
+  `miniature.jpg`** (écrite par `stills`, à côté de la planche ; Read) et corriger jusqu'à ce qu'elle soit lisible en petit, sans texte sur un
+  visage ; `stills` signale les gênes (`❌ [miniature]`) :
   - `"miniature": ["QUI CROIRE ?"]`, `"miniature_accent": "CROIRE"` (facultatif, le mot en couleur) ;
   - `"miniature_style"` : long `affiche` (sujet au centre, texte en haut), `droite` (sujet à droite), `gauche` ; **jamais celle de
-    l'épisode long précédent**. **Short : six formats, jamais un de ceux des 3 Shorts précédents** (30/12/2026, demande du créateur) : `visage` (gros plan, texte
+    l'épisode long précédent**. **Un long montre plusieurs photos de sa vidéo** : `"miniature_photos": ["foule", "palais"]` (1 à 3 archives,
+    autres que le sujet : l'adversaire, le lieu, la bataille), fondues derrière le héros ;
+  - `"miniature_style": "libre"` (Short ou long) : tes calques et ton texte, sans limite de répétition :
+    `"miniature_calques": [{"image": "foule", "plein": true, "ombre": 0.5, "lumiere": "rouge"}, {"image": "roi", "x": 0.7, "y": 0.4, "taille": 0.45}]`
+    (du fond vers l'avant ; x, y, taille en fractions ; sujet détouré d'office, `"detoure": false` pour poser une photo entière) et
+    `"miniature_texte": {"x": 0.5, "y": 0.62, "taille": 0.09, "lignes": 2, "aligne": "centre", "police": "sans", "trait": true}` ; **Short : six formats, jamais un de ceux des 3 Shorts précédents** (30/12/2026, demande du créateur) : `visage` (gros plan, texte
     dessous), `scene` (l'archive entière, foule, bataille, carte ; `"miniature_y"` place le texte hors des visages), `geant` (mots
     géants derrière la tête), `bord` (demi-visage au bord, mots empilés), `trio` (2 ou 3 personnes en colonnes,
     `"miniature_images": ["a", "b", "c"]`), `objet` (statue, couronne, lettre). Choisis celui que l'histoire appelle, change aussi la

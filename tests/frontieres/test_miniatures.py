@@ -29,7 +29,7 @@ def test_miniature_refusee(change):
 
 
 def test_composition_differente_du_long_precedent():
-    p = {"format": "long", "miniature": ["QUI CROIRE ?"], "miniature_style": "droite"}
+    p = {"format": "long", "miniature": ["QUI CROIRE ?"], "miniature_style": "droite", "miniature_photos": ["b"], "images": {"b": 1}}
     assert miniatures.problemes(p, [p]) and not miniatures.problemes(p, [p, {**p, "miniature_style": "affiche"}])
     assert _errs("miniature", {**p, "lines": _lignes()}, history=[p, {"format": "short"}])
 
@@ -38,7 +38,7 @@ def test_visage_de_l_archive_et_zones_libres(monkeypatch):
     a = Image.new("L", (1000, 1400)); d = ImageDraw.Draw(a); d.ellipse((380, 200, 620, 540), fill=255); d.rectangle((300, 520, 700, 1400), fill=255)
     im = Image.new("RGB", a.size, (128, 110, 90)); rgba = im.convert("RGBA"); rgba.putalpha(a)
     monkeypatch.setattr(affiche, "detoure", lambda _: rgba)
-    for st in miniatures.STYLES["long"]:
+    for st in miniatures.STYLES["long"][:3]:
         o = miniatures.compose("long", im, "QUI CROIRE ?", st, visage=[.5, .26, .24])
         creme = np.abs(o.astype(int) - np.array(affiche.CREME)).sum(-1) < 60
         assert o.shape == (720, 1280, 3) and creme.mean() > 0.01
@@ -52,7 +52,8 @@ def test_visage_de_l_archive_et_zones_libres(monkeypatch):
 def test_six_formats_de_short_sans_repetition(monkeypatch):
     monkeypatch.setenv("MINIATURE_SANS_IA", "1")
     st = miniatures.STYLES["short"]; h = [{"miniature_style": s} for s in st]
-    assert len(st) == 6 and not miniatures.problemes({**BON, "miniature_style": st[0]}, h)
+    assert len(st) == 7 and not miniatures.problemes({**BON, "miniature_style": st[0]}, h)
+    h = h[:6]; st = st[:6]
     for s in st[-3:]:
         assert any("déjà prise" in e for e in miniatures.problemes({**BON, "miniature_style": s, "miniature_images": ["a", "b"], "images": {"a": 1, "b": 2}}, h))
     assert not miniatures.problemes({**BON, "miniature_style": "trio", "miniature_images": ["a", "b"], "images": {"a": 1, "b": 2}})
@@ -62,6 +63,30 @@ def test_six_formats_de_short_sans_repetition(monkeypatch):
         o = miniatures.compose("short", im, "ILS ONT DIT NON", s, accent="NON", autres=[im, im, im])
         creme = np.abs(o.astype(int) - np.array(affiche.CREME)).sum(-1) < 60
         assert o.shape == (1920, 1080, 3) and creme.mean() > 0.005 and not creme[1650:].any()
+
+
+def test_long_montre_plusieurs_photos():
+    p = {"format": "long", "miniature": ["QUI CROIRE ?"], "miniature_style": "affiche", "miniature_image": "a", "images": dict.fromkeys("abcde", 1)}
+    assert miniatures.problemes(p) and miniatures.problemes({**p, "miniature_photos": ["a"]}) and miniatures.problemes({**p, "miniature_photos": ["z"]})
+    assert not miniatures.problemes({**p, "miniature_photos": ["b", "c"]})
+    un = {"image": "a", "plein": True}; deux = {"image": "b", "x": .7, "y": .4, "taille": .5}
+    q = {**p, "miniature_style": "libre"}
+    assert miniatures.problemes({**q, "miniature_calques": [un]}) and not miniatures.problemes({**q, "miniature_calques": [un, deux]})
+    assert not miniatures.problemes({**q, "miniature_calques": [un, deux]}, [{"miniature_style": "libre"}])       # libre : jamais « déjà pris »
+    assert miniatures.problemes({**q, "miniature_calques": [un, {**deux, "x": 40}]}) and miniatures.problemes(q)
+
+
+def test_composition_libre_garde_l_identite_et_alerte(monkeypatch):
+    a = Image.new("L", (1000, 1400)); d = ImageDraw.Draw(a); d.ellipse((380, 200, 620, 540), fill=255); d.rectangle((300, 520, 700, 1400), fill=255)
+    im = Image.new("RGB", a.size, (30, 160, 220)); rgba = im.convert("RGBA"); rgba.putalpha(a)
+    monkeypatch.setattr(affiche, "detoure", lambda _: rgba)
+    cal = [({"image": "f", "plein": True}, im), ({"image": "roi", "x": .5, "y": .35, "taille": .4, "visage": [.5, .26, .24]}, im)]
+    for fmt, taille in (("short", (1920, 1080, 3)), ("long", (720, 1280, 3))):
+        al = []; o = miniatures.libre(fmt, cal, "QUI CROIRE ?", {"y": .68, "taille": .08}, alertes=al)
+        assert o.shape == taille and not al
+        assert o[..., 2].mean() < o[..., 0].mean() + 3                     # l'archive bleue passe au noir et blanc chaud de la chaîne
+        al = []; miniatures.libre(fmt, cal, "QUI CROIRE ?", {"y": .38}, alertes=al); assert any("visage" in m for m in al)
+    al = []; miniatures.libre("short", cal, "QUI CROIRE ?", {"y": .9}, alertes=al); assert any("YouTube" in m for m in al)
 
 
 def test_decor_ia_facultatif(tmp_path, monkeypatch):

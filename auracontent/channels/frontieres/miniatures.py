@@ -8,6 +8,15 @@ plan.json :
                       Short : "visage" (gros plan, texte dessous), "scene" (l'archive entière), "geant" (mots géants derrière la
                       tête), "bord" (demi-visage au bord, mots empilés), "trio" (2 ou 3 archives en colonnes,
                       `"miniature_images": ["a", "b", "c"]`), "objet" (texte en haut, objet éclairé dessous)
+  "miniature_style": "libre"                 le réalisateur compose lui-même (Short ou long), selon l'histoire :
+     "miniature_calques": [                    du fond vers l'avant ; x, y, taille en fractions de l'image
+        {"image": "foule", "plein": true, "ombre": 0.5},                       archive plein cadre, assombrie
+        {"image": "roi", "x": 0.7, "y": 0.4, "taille": 0.45, "lumiere": "rouge"},   sujet détouré : x, y = centre de la tête
+                                                                               (ou de l'objet), taille = sa hauteur
+        {"image": "lettre", "x": 0.25, "y": 0.7, "taille": 0.4, "detoure": false}],  photo posée, bords fondus
+     "miniature_texte": {"x": 0.5, "y": 0.62, "taille": 0.09, "lignes": 2, "aligne": "centre", "police": "sans", "trait": true}
+     Le moteur garde l'identité : noir et blanc chaud, crème, brique et or, polices, grain, ombres.
+  "miniature_photos": ["foule", "palais"]    long : 1 à 3 autres archives de la vidéo, fondues derrière le sujet
   "miniature_accent": "CENDRE"               facultatif : le mot en couleur (un « ? » final l'est toujours)
   "miniature_lueur"   "chaude" (défaut), "rouge", "feu" (braises : seulement si l'histoire parle d'un feu)
   "miniature_decor"   {"prompt": "...", "seed": 3}   facultatif : décor généré par IA (lieu, matière, ciel ; jamais une
@@ -28,7 +37,7 @@ from PIL import Image, ImageDraw
 from . import affiche as A
 
 SINCE = "2026-12-31"                      # épisodes datés de ce jour ou après : style obligatoire (lint)
-STYLES = {"long": ("affiche", "droite", "gauche"), "short": ("visage", "scene", "geant", "bord", "trio", "objet")}
+STYLES = {"long": ("affiche", "droite", "gauche", "libre"), "short": ("visage", "scene", "geant", "bord", "trio", "objet", "libre")}
 ECART = {"long": 1, "short": 3}         # composition différente des n épisodes précédents du même format
 LUEURS = {"chaude": (226, 132, 58), "rouge": (190, 44, 40), "feu": (255, 112, 30)}
 ROUGE = (184, 58, 44)
@@ -50,11 +59,33 @@ def problemes(plan: dict, precedents: list[dict] | None = None) -> list[str]:
     st = plan.get("miniature_style")
     if st not in styles:
         out.append(f"\"miniature_style\" : {' ou '.join(styles)} (docs/frontieres.md, « Miniature personnalisée »)")
-    elif st in [h.get("miniature_style") for h in (precedents or [])[-ECART.get(fmt, 1):]]:
+    elif st != "libre" and st in [h.get("miniature_style") for h in (precedents or [])[-ECART.get(fmt, 1):]]:
         libres = [s for s in styles if s not in [h.get("miniature_style") for h in precedents[-ECART.get(fmt, 1):]]]
         out.append(f"composition « {st} » déjà prise par un des {ECART.get(fmt, 1)} épisodes précédents : prends {', '.join(libres)}")
     if st == "trio" and not 2 <= len(set(plan.get("miniature_images") or [])) <= 3:
         out.append("\"trio\" : \"miniature_images\", 2 ou 3 archives différentes de \"images\"")
+    cal = plan.get("miniature_calques") or []
+    if st == "libre":
+        ok = isinstance(cal, list) and 1 <= len(cal) <= 5 and all(isinstance(c, dict) and c.get("image") for c in cal)
+        if not ok:
+            out.append("\"libre\" : \"miniature_calques\", 1 à 5 calques avec leur \"image\", du fond vers l'avant")
+        for c in cal if ok else []:
+            if not c.get("plein") and not all(isinstance(c.get(k), (int, float)) and 0 <= c[k] <= 1.6 for k in ("x", "y", "taille")):
+                out.append(f"calque « {c['image']} » : x, y et taille en fractions de l'image (0 à 1), ou \"plein\": true")
+            if c.get("lumiere", "chaude") not in LUEURS:
+                out.append(f"calque « {c['image']} » : lumiere = {', '.join(LUEURS)}")
+        if precedents and cal and cal == precedents[-1].get("miniature_calques"):
+            out.append("mêmes calques que l'épisode précédent : compose pour cette histoire")
+    photos = plan.get("miniature_photos") or []
+    if fmt == "long":                                    # la miniature montre plusieurs photos de la vidéo (créateur, 30/12/2026)
+        vues = {c.get("image") for c in cal if isinstance(c, dict)} if st == "libre" else set(photos) - {plan.get("miniature_image")}
+        if st == "libre" and len(vues) < 2 or st != "libre" and not 1 <= len(vues) <= 3:
+            out.append("long : montre d'autres photos de la vidéo, \"miniature_photos\" (1 à 3 archives, autres que le sujet), "
+                       "ou au moins 2 archives dans les calques")
+    connues = {**(plan.get("images") or {}), **(plan.get("reconstitutions") or {})}
+    perdues = [k for k in [*photos, *(c.get("image") for c in cal if isinstance(c, dict))] if k and k not in connues]
+    if perdues:
+        out.append(f"miniature : absentes de \"images\" : {', '.join(map(str, perdues))}")
     absentes = [k for k in plan.get("miniature_images") or [] if k not in (plan.get("images") or {})]
     if absentes:
         out.append(f"\"miniature_images\" : absentes de \"images\" : {', '.join(absentes)}")
@@ -99,20 +130,36 @@ def _couvre(im: Image.Image, W: int, H: int) -> np.ndarray:
     return np.asarray(im.crop((x, y, x + W, y + H))).astype(np.float32)
 
 
-def _fond(W: int, H: int, cx: float, cy: float, coul, dec: Image.Image | None, feu: bool) -> np.ndarray:
+def _photos(W: int, H: int, ims: list[Image.Image]) -> np.ndarray:
+    """Les autres photos de la vidéo côte à côte, noir et blanc chaud, chacune fondue dans la suivante."""
+    n = len(ims); o = np.zeros((H, W, 3), np.float32); xx = np.mgrid[0:H, 0:W][1].astype(np.float32); lw = W / n; f = 130
+    for i, im in enumerate(ims):
+        g = int(max(0, i * lw - f)); d = int(min(W, (i + 1) * lw + f))
+        c = _couvre(Image.fromarray(np.clip(A._nb(im), 0, 255).astype(np.uint8)).convert("RGB"), d - g, H)[..., 0]
+        m = np.ones((H, W), np.float32)
+        if i:
+            m *= np.clip((xx - (i * lw - f)) / (2 * f), 0, 1)
+        o[:, g:d] = o[:, g:d] * (1 - m[:, g:d, None]) + c[..., None] * np.array((1.0, 0.90, 0.78), np.float32) * m[:, g:d, None]
+    return o
+
+
+def _fond(W: int, H: int, cx: float, cy: float, coul, dec: Image.Image | None, feu: bool,
+          photos: list[Image.Image] | None = None) -> np.ndarray:
     """Nuit et brume, une lueur derrière le sujet ; le décor généré, assombri et flou, si on l'a."""
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    if dec is not None:
+    if photos:                                           # l'histoire derrière le héros : on la reconnaît, le texte reste lisible
+        o = _photos(W, H, photos) * 0.50 + np.array(A.NUIT, np.float32) * 0.5
+    elif dec is not None:
         o = cv2.GaussianBlur(_couvre(dec, W, H), (0, 0), 5) * 0.50 + np.array(A.NUIT, np.float32) * 0.5
     else:
         o = np.empty((H, W, 3), np.float32); o[:] = (20, 18, 20)
         o += A._brume(W, H, 330, 21, 0.8)[..., None] * np.array((26, 23, 24), np.float32)
     r = min(W, H)
     g = np.exp(-(((xx - cx) / (0.62 * r)) ** 2 + ((yy - cy) / (0.52 * r)) ** 2))[..., None]
-    o += g * np.array(coul, np.float32) * (0.42 if feu else 0.34)
+    o += g * np.array(coul, np.float32) * (0.42 if feu else 0.34) * (0.45 if photos else 1)
     if feu:                                              # chaleur qui monte du bas, braises
         b = np.clip((yy - 0.45 * H) / (0.55 * H), 0, 1)[..., None] * A._brume(W, H, 150, 5, 2.2)[..., None]
-        o += b * np.array(coul, np.float32) * 0.50
+        o += b * np.array(coul, np.float32) * (0.22 if photos else 0.50)
         rg = np.random.default_rng(11); m = Image.new("L", (W, H)); d = ImageDraw.Draw(m)
         for _ in range(85):
             x, y, t = rg.uniform(0, W), rg.uniform(0.18, 1) * H, rg.uniform(1.5, 5.5); a = rg.uniform(-0.6, 0.6)
@@ -176,6 +223,72 @@ def _texte(im: Image.Image, lignes: list[str], police, taille: int, maxw: int, x
     return g, dr, int(y - hl * 0.30)
 
 
+def libre(fmt: str, calques: list[tuple[dict, Image.Image]], texte: str, t: dict | None = None, accent: str = "", lueur: str = "chaude",
+          decor_im: Image.Image | None = None, alertes: list[str] | None = None) -> np.ndarray:
+    """Composition du réalisateur : ses calques, son texte ; la palette, les polices et la finition restent celles de la chaîne.
+    `alertes` reçoit ce qui gêne la lecture (texte sur un visage, hors cadre, dans la zone de YouTube)."""
+    long = fmt == "long"; W, H = (1920, 1080) if long else (1080, 1920); t = t or {}; al = alertes if alertes is not None else []
+    texte, accent = A._maj(texte.strip()), A._maj(accent.strip()); tetes: list[tuple[str, tuple]] = []
+    sujets = [c for c, _ in calques if not c.get("plein")]
+    c0 = sujets[-1] if sujets else {"x": 0.5, "y": 0.4}
+    o = _fond(W, H, c0["x"] * W, c0["y"] * H, LUEURS[lueur], decor_im, lueur == "feu")
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    for c, im in calques:
+        im = im.convert("RGB"); coul = LUEURS[c.get("lumiere", lueur)]; clair = 1 - float(c.get("ombre", 0.45 if c.get("plein") else 0))
+        if c.get("plein"):
+            g = _couvre(Image.fromarray(np.clip(A._nb(im), 0, 255).astype(np.uint8)).convert("RGB"), W, H)[..., 0]
+            p = A._ton(g) * clair
+            if c.get("lumiere"):                          # la couleur entre par un côté, comme une lampe
+                b = np.clip((xx / W if c.get("cote") != "gauche" else 1 - xx / W) - 0.5, 0, 1) * 1.8
+                p = p * (1 + b[..., None] * (np.array(coul, np.float32) / 128 - 1))
+            o = o * 0.10 + p * 0.90; continue
+        h, x, y = c["taille"] * H, c["x"] * W, c["y"] * H; d = face = None
+        if c.get("detoure", True):
+            try:
+                d = A.detoure(im)
+            except Exception as e:   # noqa: BLE001 : sans modèle, la photo est posée entière
+                print(f"   ⚠️ détourage indisponible ({type(e).__name__})")
+        a = np.asarray(d.getchannel("A")) > 128 if d is not None else None
+        if d is None or not 0.03 < a.mean() < 0.95:       # photo posée, bords fondus
+            g = A._nb(im); s = h / im.height; m = A._bords(im.width, im.height, 0.12, 0.10)
+            x0, y0 = x - im.width * s / 2, y - h / 2
+            m = np.clip(A._pose(m, s, x0, y0, W, H, cv2.BORDER_CONSTANT), 0, 1)[..., None]
+            o = o * (1 - m) + A._ton(A._pose(g, s, x0, y0, W, H, cv2.BORDER_CONSTANT)) * clair * m; continue
+        v = c.get("visage")
+        if v:
+            face = (v[0] * d.width, v[1] * d.height, v[2] * d.height)
+        elif v is not False:
+            face = A.tete(d)
+        if face:
+            s = h / face[2]; x0, y0 = x - face[0] * s, y - face[1] * s
+            tetes.append((c["image"], (x - h * 0.30, y - h * 0.42, x + h * 0.30, y + h * 0.46)))
+        else:
+            ys, xs = np.nonzero(a); s = h / (ys.max() - ys.min() + 1)
+            x0, y0 = x - (xs.min() + xs.max()) / 2 * s, y - (ys.min() + ys.max()) / 2 * s
+        o2 = _pose_sujet(o, d, s, x0, y0, coul, not face, 1 if x >= W / 2 else -1); o = o2 * clair + o * (1 - clair)
+    if not long:
+        o = A._voile(o, np.clip((yy - 1400) / 260, 0, 1) * 0.94)
+    serif = t.get("police", "serif" if long else "sans") == "serif"; pol = A._serif if serif else A._sans(900, 74)
+    ls = _lignes(texte, max(1, min(3, int(t.get("lignes", 2))))); centre = t.get("aligne", "centre") != "gauche"
+    maxw = min(W - 110, int(float(t.get("largeur", 0.9)) * W)); taille = int(float(t.get("taille", 0.2 if long else 0.1)) * H * 1.35)
+    f = min((A._ajuste(l, pol, taille, maxw) for l in ls), key=lambda f: f.size); b = f.getbbox("H"); hl = b[3] - b[1]
+    lg = max(f.getlength(l) for l in ls); ht = hl * (1.32 * len(ls) - 0.32)
+    x, y = float(t.get("x", 0.5)) * W, float(t.get("y", 0.75 if long else 0.62)) * H - ht / 2
+    bx = (x - lg / 2, y, x + lg / 2, y + ht) if centre else (x, y, x + lg, y + ht)
+    o = A._voile(o, np.exp(-(((xx - (bx[0] + bx[2]) / 2) / (lg * 0.62 + 90)) ** 4 + ((yy - y - ht / 2) / (ht * 0.62 + 90)) ** 4)) * 0.45)
+    im = A._fini(o); g, dr, bas = _texte(im, ls, pol, f.size, maxw, x, y, accent, A.OR_DOUX if lueur == "feu" or not serif else ROUGE, centre)
+    if t.get("trait"):
+        ImageDraw.Draw(im).rectangle((max(g, 40), bas + 14, min(dr, W - 40), bas + 30), fill=A.BRIQUE)
+    for nom, (a0, b0, a1, b1) in tetes:
+        if min(a1, bx[2]) > max(a0, bx[0]) and min(b1, bx[3]) > max(b0, bx[1]):
+            al.append(f"le texte couvre le visage de « {nom} » : déplace \"miniature_texte\"")
+    if bx[0] < 30 or bx[2] > W - 30 or bx[1] < (30 if long else 240):
+        al.append("le texte sort du cadre visible : déplace-le ou réduis-le")
+    if not long and bx[3] > 1500 or long and bx[3] > H - 30 or long and bx[2] > W * 0.86 and bx[3] > H * 0.87:
+        al.append("le texte passe sous l'interface de YouTube (quart bas d'un Short, minuteur en bas à droite d'un long)")
+    return np.asarray(im.resize((1280, 720), Image.LANCZOS) if long else im)
+
+
 def _geant(dec, face, texte: str, accent: str, coul, decor_im, feu: bool) -> np.ndarray:
     """Short : les mots en très grand derrière la tête, qui en mord le bas ; la profondeur d'une affiche de cinéma."""
     W, H = 1080, 1920; ls = _lignes(texte, 2)
@@ -219,7 +332,8 @@ def _trio(ims: list[Image.Image], texte: str, accent: str, coul) -> np.ndarray:
 
 
 def compose(fmt: str, archive: Image.Image, texte: str, style: str, accent: str = "", lueur: str = "chaude", visage=None,
-            decor_im: Image.Image | None = None, y_texte: float | None = None, cadre=None, autres: list[Image.Image] | None = None) -> np.ndarray:
+            decor_im: Image.Image | None = None, y_texte: float | None = None, cadre=None, autres: list[Image.Image] | None = None,
+            photos: list[Image.Image] | None = None) -> np.ndarray:
     """La miniature (RGB), 1280 x 720 (long) ou 1080 x 1920 (Short)."""
     long = fmt == "long"; W, H = (1920, 1080) if long else (1080, 1920)
     texte, accent, coul = A._maj(texte.strip()), A._maj(accent.strip()), LUEURS[lueur]
@@ -270,7 +384,7 @@ def compose(fmt: str, archive: Image.Image, texte: str, style: str, accent: str 
                 (940, 830, 1490) if style == "objet" else (940, 1000, 1130))
             s = min(mw / bw, mh / bh); x0 = cx - (xs.min() + bw / 2) * s; y0 = y1 - (ys.min() + bh) * s
             cy = y1 - bh * s / 2
-        o = _fond(W, H, cx, cy, coul, decor_im, lueur == "feu")
+        o = _fond(W, H, cx, cy, coul, decor_im, lueur == "feu", photos)
         o = _pose_sujet(o, dec, s, x0, y0, coul, not face, -1 if style == "gauche" else 1)
         if not long:
             yy = np.arange(H, dtype=np.float32)[:, None] * np.ones((1, W), np.float32)

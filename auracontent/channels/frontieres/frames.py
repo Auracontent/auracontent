@@ -655,10 +655,15 @@ class Renderer:
             k0 = (s0.get("keys") or [None])[0]
             if p.get("miniature_style") and key and src.exists():      # « une idée » (miniatures.py, 30/12/2026)
                 from . import miniatures
-                fr = miniatures.compose(self.fmt, Image.open(src), str(next(iter(rows), "")), p["miniature_style"],
+                arch = lambda ks: [Image.open(f) for k in ks or [] if (f := self.ep / "img" / f"{k}.jpg").exists()]     # noqa: E731
+                self.alertes_miniature: list[str] = []
+                cal = [(c, Image.open(f)) for c in p.get("miniature_calques") or [] if (f := self.ep / "img" / f"{c['image']}.jpg").exists()]
+                fr = miniatures.libre(self.fmt, cal, str(next(iter(rows), "")), p.get("miniature_texte"), str(p.get("miniature_accent") or ""),
+                                      p.get("miniature_lueur", "chaude"), miniatures.decor(self.ep, p), self.alertes_miniature) \
+                    if p["miniature_style"] == "libre" and cal else miniatures.compose(self.fmt, Image.open(src), str(next(iter(rows), "")), p["miniature_style"],
                                         str(p.get("miniature_accent") or ""), p.get("miniature_lueur", "chaude"), p.get("miniature_visage"),
                                         miniatures.decor(self.ep, p), p.get("miniature_y"), k0[1:4] if k0 else None,
-                                        [Image.open(f) for k in p.get("miniature_images") or [] if (f := self.ep / "img" / f"{k}.jpg").exists()])
+                                        arch(p.get("miniature_images")), arch(p.get("miniature_photos")))
             else:
                 fr = affiche.compose(self.fmt, scene, Image.open(src) if key and src.exists() else None, str(date),
                                      [str(x) for x in rows if x][:3], p.get("miniature_visage"), k0[1:4] if k0 else None,
