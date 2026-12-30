@@ -261,6 +261,7 @@ Rois, reines, guerriers, explorateurs, commerçants, savants, diplomates et pers
 - [ ] Les révoltes contre la colonisation française en Afrique de l'Ouest — la guerre du Bani-Volta (1915-1916)
 - [ ] Hendrik Witbooi : le chef nama qui écrivait aux Allemands — ses lettres, inscrites au registre Mémoire du monde de l'UNESCO
   ↳ recoupe les Herero et les Nama : ici ses mots, là-bas le génocide
+  - short : 2026-12-30-witbooi-ne-repond-qu-a-dieu
 - [ ] Cetshwayo : le roi zoulou, de la guerre de 1879 à son voyage à Londres (1882)
   ↳ recoupe Isandlwana et Rorke's Drift : ici le roi, avant et après la guerre
   - short : 2026-12-28-cetshwayo-londres-1882

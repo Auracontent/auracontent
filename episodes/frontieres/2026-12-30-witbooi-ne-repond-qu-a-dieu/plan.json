@@ -1,0 +1,640 @@
+{
+ "slug": "witbooi-ne-repond-qu-a-dieu",
+ "format": "short",
+ "frontieres_format": "short",
+ "structure": "compte à rebours",
+ "collection": "Batailles et résistances",
+ "serie": {
+  "nom": "La colonisation et les résistances africaines"
+ },
+ "anniversaire": "10-29",
+ "title": "Witbooi, chef nama, écrit qu'il ne répond qu'à Dieu : 1886-1905",
+ "miniature": [
+  "IL NE RÉPOND QU'À DIEU",
+  "LA LETTRE QUI LUI A COÛTÉ"
+ ],
+ "miniature_date": "1886 • NAMIBIE",
+ "miniature_image": "w5",
+ "miniature_visage": [
+  0.5,
+  0.28,
+  0.3
+ ],
+ "accroches": [
+  "Il ne répond qu'à Dieu sa lettre lui coûte",
+  "214 soldats allemands contre un chef nama",
+  "Un chef nama refuse de répondre à Berlin",
+  "Attaqué à l'aube, il s'échappe avec ses hommes",
+  "Dix ans allié des Allemands, puis la révolte",
+  "Ses lettres sont inscrites à l'UNESCO",
+  "Son visage est sur les billets de la Namibie",
+  "Il reprend les armes à plus de 70 ans",
+  "Une lettre de 1886 qui refuse tout maître",
+  "Presque cent femmes et enfants tués à Hornkranz"
+ ],
+ "choix_short": {
+  "candidates": [
+   "Hendrik Witbooi, 1886-1905 (shorts_choisis.md, sujet non retenu cette semaine ; plusieurs portraits libres, lettre sourcée, scène du camp de Hornkranz)",
+   "Jaja d'Opobo, 1887 (invité sur un navire de guerre, arrêté : écarté, un seul portrait libre et des photos modernes, pas assez d'archives)",
+   "Une personnalité à la vraie voix libre (Kenyatta, Lumumba, Mandela : fichiers écoutés, seul un commentateur parle)"
+  ],
+  "pris": "Hendrik Witbooi, la lettre de 1886 et son prix",
+  "pourquoi": "Un refus qu'on comprend en 2 secondes (« je ne réponds qu'à Dieu »), un adversaire nommé (214 soldats allemands), un retournement (dix ans de coopération, puis la révolte à plus de 70 ans) et une chute qui reboucle (le visage sur les billets). Cinq portraits et photos libres. Même mécanique qu'un personnage réel qui remplit le cadre, comme les plus vus de la niche."
+ },
+ "images": {
+  "w2": "File:Kaptein Hendrik Witbooi (Portrait).jpg",
+  "w4": "File:Hendrik Witbooi, the most influential Nama chief in South-West Africa.jpg",
+  "feste": "File:Alte Feste Windhoek 1891.jpg",
+  "bundes": "File:Bundesarchiv Bild 183-R24738, Deutsch-Südwestafrika, Herero-Aufstand.jpg",
+  "w5": "File:Kaptein Hendrik Witbooi.jpg"
+ },
+ "reconstitutions": {
+  "hornkranz_aube": {
+   "sujet": "Le camp nama de Hornkranz à l'aube, avril 1893",
+   "prompt": "a Nama encampment of low domed huts made of reed mats in a dry rocky valley at first light, thin smoke from cooking fires, bare hills, a few small distant figures on the ridge, no faces, empty foreground",
+   "connu": "Les Witbooi vivent à Hornkranz, attaqué à l'aube en avril 1893 par des soldats allemands (Cambridge, Central European History 2017 ; Wikipédia) ; habitations nama : huttes en nattes de roseaux, paysage sec et rocheux",
+   "invente": "l'angle de vue, l'heure exacte, le nombre de huttes, les silhouettes au loin",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Hendrik_Witbooi_(Nama_chief)",
+    "https://www.cambridge.org/core/product/FCFB2D98384A5380494F38821AF76DB8/core-reader"
+   ]
+  }
+ },
+ "lines": [
+  {
+   "text": "Un chef nama refuse de répondre aux Allemands : il ne répond qu'à Dieu.",
+   "say": "Un chef nama refuse de répondre aux Allemands : il ne répond qu'à Dieu.",
+   "pause": 0.6,
+   "direction": "Dry, low, a little incredulous."
+  },
+  {
+   "text": "Que lui coûte cette phrase, écrite en 1886 à un émissaire ?",
+   "pause": 0.5
+  },
+  {
+   "text": "Le 27 septembre 1886, Hendrik Witbooi, capitaine des Nama, la lui envoie par lettre.",
+   "say": "Le vingt-sept septembre mille huit cent quatre-vingt-six, Hendrik Witbouï, capitaine des Nama, la lui envoie par lettre.",
+   "pause": 0.5
+  },
+  {
+   "text": "En mars 1893, 214 soldats allemands quittent Walvis Bay pour Windhoek.",
+   "say": "En mars mille huit cent quatre-vingt-treize, deux cent quatorze soldats allemands quittent Walvisse Baille pour Vint-houk.",
+   "pause": 0.5
+  },
+  {
+   "text": "À l'aube, mi-avril, ils attaquent son camp de Hornkranz.",
+   "say": "À l'aube, mi-avril, ils attaquent son camp de Horn-kranntsse.",
+   "pause": 0.6
+  },
+  {
+   "text": "D'après un récit allemand, près de cent femmes et enfants meurent dans leur sommeil.",
+   "pause": 0.9,
+   "direction": "Quiet, grave, no emphasis."
+  },
+  {
+   "text": "Witbooi s'échappe avec presque tous ses combattants.",
+   "pause": 0.5
+  },
+  {
+   "text": "Pendant plus d'un an, il mène la guérilla contre les troupes allemandes.",
+   "pause": 0.4
+  },
+  {
+   "text": "En août 1894, le gouverneur Leutwein l'encercle ; en septembre, à court de vivres, il se rend.",
+   "say": "En août mille huit cent quatre-vingt-quatorze, le gouverneur Loïtvaïne l'encercle ; en septembre, à court de vivres, il se rend.",
+   "pause": 0.9
+  },
+  {
+   "text": "Pendant dix ans, il coopère avec l'administration allemande.",
+   "pause": 0.8,
+   "direction": "Flat, one fact."
+  },
+  {
+   "text": "À l'automne 1904, à plus de 70 ans, il se retourne contre elle.",
+   "pause": 0.5
+  },
+  {
+   "text": "Il est tué au combat en octobre 1905, près de Vaalgras.",
+   "say": "Il est tué au combat en octobre mille neuf cent cinq, près de Valegrasse.",
+   "pause": 0.7
+  },
+  {
+   "text": "En 2005, l'UNESCO inscrit ses lettres au registre Mémoire du monde.",
+   "pause": 0.5
+  },
+  {
+   "text": "Il ne répondait qu'à Dieu ; son visage est aujourd'hui sur les billets de la Namibie.",
+   "pause": 0.4,
+   "direction": "Quiet, final."
+  }
+ ],
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "w5",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.55
+    ],
+    [
+     1,
+     0.5,
+     0.3,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0,
+    "atmo": "lueur",
+    "atmo_force": 0.5
+   }
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "w4",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "type": "citation",
+   "image": "w2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.9
+    ]
+   ],
+   "text": "Vous êtes le représentant d'un autre, et moi je suis un homme libre et autonome qui ne répond qu'à Dieu.",
+   "qui": "HENDRIK WITBOOI",
+   "source": "LETTRE DE 1886 · TRADUIT",
+   "from": "L2",
+   "to": "L3"
+  },
+  {
+   "type": "map",
+   "from": "L3",
+   "to": "L4",
+   "bbox": [
+    10,
+    22,
+    -29,
+    -17
+   ],
+   "names": [
+    {
+     "text": "NAMIBIE",
+     "lon": 16.5,
+     "lat": -20.5,
+     "size": 40
+    },
+    {
+     "text": "OCÉAN ATLANTIQUE",
+     "lon": 11.2,
+     "lat": -24.5,
+     "size": 22
+    },
+    {
+     "text": "AFRIQUE DU SUD",
+     "lon": 19.5,
+     "lat": -28,
+     "size": 28
+    },
+    {
+     "text": "BOTSWANA",
+     "lon": 21.5,
+     "lat": -21.5,
+     "size": 26
+    }
+   ],
+   "pins": [
+    {
+     "lon": 14.5,
+     "lat": -22.95,
+     "label": "WALVIS BAY",
+     "at": "L3+0.3"
+    },
+    {
+     "lon": 17.08,
+     "lat": -22.57,
+     "label": "WINDHOEK",
+     "at": "L3+2.0"
+    }
+   ],
+   "route": {
+    "from": [
+     14.5,
+     -22.95
+    ],
+    "to": [
+     17.08,
+     -22.57
+    ],
+    "at": "L3+1.0",
+    "until": "L4",
+    "cross": false,
+    "bend": 0.15
+   }
+  },
+  {
+   "type": "reconstitution",
+   "from": "L4",
+   "to": "L6",
+   "image": "hornkranz_aube",
+   "keys": [
+    [
+     0,
+     0.58,
+     0.62,
+     0.7
+    ],
+    [
+     1,
+     0.5,
+     0.62,
+     0.6
+    ]
+   ],
+   "fx": {
+    "atmo": "fumee",
+    "atmo_force": 0.6,
+    "depth": 0
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "w4",
+   "keys": [
+    [
+     0,
+     0.47,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.47,
+     0.5,
+     0.8
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "feste",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "w2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.7
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.6
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "feste",
+   "keys": [
+    [
+     0,
+     0.45,
+     0.5,
+     0.85
+    ],
+    [
+     1,
+     0.45,
+     0.5,
+     0.75
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L10",
+   "to": "L11",
+   "image": "bundes",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "type": "map",
+   "from": "L11",
+   "to": "L12",
+   "bbox": [
+    10,
+    22,
+    -29,
+    -17
+   ],
+   "names": [
+    {
+     "text": "NAMIBIE",
+     "lon": 16.5,
+     "lat": -21.8,
+     "size": 40
+    },
+    {
+     "text": "AFRIQUE DU SUD",
+     "lon": 19.5,
+     "lat": -28.3,
+     "size": 26
+    }
+   ],
+   "pins": [
+    {
+     "lon": 17.77,
+     "lat": -25.12,
+     "label": "GIBEON · LES WITBOOI",
+     "at": "L11+0.3"
+    }
+   ]
+  },
+  {
+   "from": "L12",
+   "to": "L13",
+   "type": "mots",
+   "background": "w2",
+   "mots": [
+    {
+     "text": "2005",
+     "at": "L12+0.3"
+    }
+   ]
+  },
+  {
+   "from": "L13",
+   "to": "fin",
+   "image": "w5",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.3,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.3,
+     0.56
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  }
+ ],
+ "stamps": [
+  {
+   "text": "214 SOLDATS",
+   "at": "L3+0.2",
+   "until": "L4",
+   "size": 84,
+   "y": 640
+  },
+  {
+   "text": "10 ANS",
+   "at": "L9+0.2",
+   "until": "L10",
+   "size": 100,
+   "y": 880
+  }
+ ],
+ "labels": [
+  {
+   "text": "HENDRIK WITBOOI · PORTRAIT",
+   "from": "L1+0.2",
+   "to": "L2-0.1"
+  },
+  {
+   "text": "WINDHOEK · ALTE FESTE, 1891",
+   "from": "L7+0.2",
+   "to": "L8-0.1"
+  },
+  {
+   "text": "HENDRIK WITBOOI · PORTRAIT",
+   "from": "L8+0.2",
+   "to": "L9-0.1"
+  },
+  {
+   "text": "WINDHOEK · ALTE FESTE, 1891",
+   "from": "L9+0.2",
+   "to": "L10-0.1"
+  },
+  {
+   "text": "SCHUTZTRUPPE · 1904-1905",
+   "from": "L10+0.2",
+   "to": "L11-0.1"
+  }
+ ],
+ "flash": [
+  "L9"
+ ],
+ "music": {
+  "region": "australe",
+  "sections": [
+   [
+    0,
+    "L2",
+    "mineur",
+    4.2,
+    1
+   ],
+   [
+    "L2",
+    "L5",
+    "mineur",
+    3.8,
+    2
+   ],
+   [
+    "L5",
+    "L9",
+    "mineur",
+    3.8,
+    2
+   ],
+   [
+    "L9",
+    "L10",
+    "mineur",
+    3.6,
+    3
+   ],
+   [
+    "L10",
+    "L13",
+    "mineur",
+    4.0,
+    2
+   ],
+   [
+    "L13",
+    "fin",
+    "sauta",
+    4.2,
+    1
+   ]
+  ],
+  "drone": [
+   [
+    "L5",
+    "L6"
+   ]
+  ],
+  "hits": [
+   [
+    "L9-0.03",
+    0.9
+   ]
+  ]
+ },
+ "hook_date": "1886 · NAMIBIE",
+ "hook": [
+  "IL NE RÉPOND QU'À DIEU",
+  "SA LETTRE LUI COÛTE"
+ ],
+ "header": "WITBOOI · NAMIBIE 1886-1905",
+ "end_title": "LA LETTRE DE WITBOOI",
+ "grade": "sombre",
+ "sous_titres": "bandeaux",
+ "keywords": [
+  "Witbooi",
+  "Dieu",
+  "1886",
+  "214",
+  "Hornkranz",
+  "1893",
+  "Leutwein",
+  "dix ans",
+  "1904",
+  "1905",
+  "UNESCO",
+  "billets"
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, sober and quiet, a historian telling a story to a friend. Dry on the opening line, factual and unhurried, grave and plain on the attack, flat on the ten years, quiet and final on the last line.",
+  "pause": 0.4
+ },
+ "caption": "Un chef nama écrit en 1886 qu'il ne répond qu'à Dieu ; sept ans plus tard, des soldats allemands attaquent son camp à l'aube. Série : La colonisation et les résistances africaines. Witbooi devait-il rendre les armes en 1894 pour sauver son peuple ? #histoire #namibie #nama",
+ "commentaire": "Witbooi : se rendre en 1894 pour sauver les siens, ou reprendre les armes en 1904 ? Dis pourquoi.",
+ "rarete": {
+  "recherche": "Hendrik Witbooi lettre 1886 Hornkranz 1893 (outil rarete non lancé : Short)",
+  "verdict": "non vérifié",
+  "videos": [],
+  "angle": "Une seule phrase de lui, une lettre sourcée, et ce qu'elle a coûté : Hornkranz, la guérilla, dix ans de coopération puis la révolte."
+ },
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/CZy2oXYvXiI",
+   "vues": 1700000,
+   "reprend": "un seul personnage réel qui remplit le cadre dès la 1re image, titre-paradoxe court, ~65 s (le plus vu fait 80 s), question ouverte dès la 2e phrase ; transcriptions indisponibles, jugé sur titre et miniature"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/MhYICa50fEo",
+   "vues": 4300000,
+   "reprend": "un visage en gros plan qui bouge dès la 1re seconde : le portrait de Witbooi, relief et lueur"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/OqbVyIfT2Uw",
+   "vues": 516000,
+   "reprend": "question posée tout de suite, réponse en phrases courtes, fin qui reboucle sur la 1re phrase (il ne répond qu'à Dieu)"
+  }
+ ],
+ "note_voix_archives": "paroles conseil : « voix ». Aucune voix de Witbooi (mort en 1905, aucun enregistrement). Fichiers écoutés ce jour : « Kenya.ogv » (film américain de 1973 sur Kenyatta : seul un commentateur parle), « 1960-12-05 Lumumba Seized.ogg » (actualité : commentateur, jamais Lumumba) ; recherches Commons sans voix libre pour Nyerere, Nkrumah, Senghor, Houphouët-Boigny, Ben Bella (seulement des prononciations de leur nom) ; film muet de la visite de Ben Bella à la Bibliothèque Kennedy (jfkwhf-whs26). Ses mots passent en carton citation (lettre du 27 septembre 1886).",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Hendrik_Witbooi_(Nama_chief)  (Hornkranz 12 avril 1893, 88 morts selon l'article ; traité de Gurus ; tué le 29 octobre 1905 près de Vaalgras ; archive inscrite par l'UNESCO en 2005 ; visage sur les billets de 50, 100 et 200 dollars namibiens)",
+  "https://fr.wikipedia.org/wiki/Hendrik_Witbooi (refus de la protection, guérilla 1893-1896, mort fin octobre 1905, effigie sur les billets depuis 1993)",
+  "https://www.cambridge.org/core/product/FCFB2D98384A5380494F38821AF76DB8/core-reader (Central European History 2017, « From Boondoggle to Settlement Colony » : lettre à Louis Nels du 27 septembre 1886, citation en anglais « You are someone else's representative and I am a free and autonomous man who only answers to God » ; 214 soldats quittent Walvis Bay en mars 1893 ; près de cent femmes et enfants tués dans leur sommeil selon von Bülow ; Witbooi s'échappe avec la plupart de ses hommes ; encerclé en août 1894, se rend en septembre 1894 à court de vivres)",
+  "https://sahistory.org.za/dated-event/hendrik-witbooi-chief-nama-dies (mort au combat le 29 octobre 1905 près de Vaalgras ; coopération de dix ans avec l'administration allemande après 1894)"
+ ]
+}

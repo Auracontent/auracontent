@@ -1,0 +1,110 @@
+[
+ {
+  "plan": 0,
+  "accord": "oui",
+  "vu": "Portrait de Hendrik Witbooi en Namibie en 1886",
+  "pourquoi": "L'image montre le portrait de Hendrik Witbooi nommé par la voix.",
+  "t": 2.615,
+  "dit": "Un chef nama refuse de répondre aux Allemands : il ne répond qu'à Dieu.",
+  "cle": "770e35b6660f"
+ },
+ {
+  "plan": 1,
+  "accord": "oui",
+  "vu": "Portrait complet d'Hendrik Witbooi avec un arbre",
+  "pourquoi": "L'image montre le personnage historique dont parle la voix.",
+  "t": 7.505,
+  "dit": "Que lui coûte cette phrase, écrite en 1886 à un émissaire ?",
+  "cle": "bcb22c5f0a5e"
+ },
+ {
+  "plan": 2,
+  "accord": "oui",
+  "vu": "Portrait de Hendrik Witbooi avec texte de lettre",
+  "pourquoi": "L'image présente le portrait et la citation de la lettre.",
+  "t": 13.440000000000001,
+  "dit": "Le 27 septembre 1886, Hendrik Witbooi, capitaine des Nama, la lui envoie par lettre.",
+  "cle": "bb777cf614c5"
+ },
+ {
+  "plan": 3,
+  "accord": "oui",
+  "vu": "Carte géographique montrant le trajet entre villes namibiennes",
+  "pourquoi": "La carte illustre le déplacement militaire évoqué par la voix.",
+  "t": 20.04,
+  "dit": "En mars 1893, 214 soldats allemands quittent Walvis Bay pour Windhoek.",
+  "cle": "60d2948918ea"
+ },
+ {
+  "plan": 4,
+  "accord": "oui",
+  "vu": "Illustration en noir et blanc d'un campement assiégé",
+  "pourquoi": "Le dessin reconstitue l'attaque du camp de Hornkranz racontée.",
+  "t": 27.28,
+  "dit": "À l'aube, mi-avril, ils attaquent son camp de Hornkranz. D'après un récit allemand, près de cent femmes et enfants meurent dans leur sommeil.",
+  "cle": "89d885554815"
+ },
+ {
+  "plan": 5,
+  "accord": "partiel",
+  "vu": "Portrait fixe de Hendrik Witbooi dans la nature",
+  "pourquoi": "Le portrait ne montre pas l'action d'évasion citée.",
+  "t": 32.879999999999995,
+  "dit": "Witbooi s'échappe avec presque tous ses combattants.",
+  "cle": "0af000a9bb7f"
+ },
+ {
+  "plan": 6,
+  "accord": "partiel",
+  "vu": "Bâtiment historique de l'Alte Feste à Windhoek",
+  "pourquoi": "Le fort montre le lieu et l'époque mais pas la guérilla.",
+  "t": 35.89,
+  "dit": "Pendant plus d'un an, il mène la guérilla contre les troupes allemandes.",
+  "cle": "8ad0a3c3e33c"
+ },
+ {
+  "plan": 7,
+  "accord": "partiel",
+  "vu": "Gros plan du portrait de Hendrik Witbooi",
+  "pourquoi": "Le portrait illustre le chef mais pas son encerclement.",
+  "t": 41.144999999999996,
+  "dit": "En août 1894, le gouverneur Leutwein l'encercle ; en septembre, à court de vivres, il se rend.",
+  "cle": "a2428be0777e"
+ },
+ {
+  "plan": 8,
+  "accord": "partiel",
+  "vu": "Photographie ancienne d'un fort à Windhoek en Namibie.",
+  "pourquoi": "L'image montre le lieu administratif mais pas la coopération.",
+  "t": 46.785,
+  "dit": "Pendant dix ans, il coopère avec l'administration allemande.",
+  "cle": "4e9adbfd9862"
+ },
+ {
+  "plan": 9,
+  "accord": "partiel",
+  "vu": "Troupes allemandes à cheval avec un moulin en fond.",
+  "pourquoi": "L'image montre la Schutztruppe mais pas Witbooi se retournant.",
+  "t": 51.295,
+  "dit": "À l'automne 1904, à plus de 70 ans, il se retourne contre elle.",
+  "cle": "ff6fb3bf48cc"
+ },
+ {
+  "plan": 10,
+  "accord": "partiel",
+  "vu": "Carte géographique de la Namibie indiquant Gibeon et Vaalgras.",
+  "pourquoi": "L'image montre la région géographique sans illustrer le combat.",
+  "t": 55.760000000000005,
+  "dit": "Il est tué au combat en octobre 1905, près de Vaalgras.",
+  "cle": "9154ee284456"
+ },
+ {
+  "plan": 12,
+  "accord": "partiel",
+  "vu": "Portrait historique rapproché d'un homme avec un chapeau.",
+  "pourquoi": "L'image montre son visage mais pas les billets namibiens.",
+  "t": 64.75,
+  "dit": "Il ne répondait qu'à Dieu ; son visage est aujourd'hui sur les billets de la Namibie.",
+  "cle": "5db99d456fc4"
+ }
+]

@@ -270,5 +270,140 @@
   "notes": [
    "2026-12-29-maathai-uhuru-1989 : Fichier « Wangari Maathai BBC Radio4 Desert Island Discs 1 Jul 2007 b007rd3j.flac » (Commons, BBC Radio 4, CC BY 3.0) écouté le 29/12/2026 par Gemini : 0:00 à 0:39 c'est Maathai seule ; 4,3 à 13,0 s : « But when you have a dictatorship, you'll be arrested anyway… because dictators are the law » ; 13,9 à 22,8 s elle parle du parc Uhuru. Extrait retenu 4,3-13,0 s."
   ]
+ },
+ {
+  "source": "File:Kenya.ogv",
+  "ecoute": {
+   "debut": 0.0,
+   "duree": 240.0,
+   "segments": [
+    {
+     "t0": 10.5,
+     "t1": 16.3,
+     "texte": "This country, Kenya, is without question one of the most beautiful in Africa.",
+     "traduction": "Ce pays, le Kenya, est sans conteste l'un des plus beaux d'Afrique.",
+     "langue": "en",
+     "qui": "commentateur",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 20.7,
+     "t1": 28.5,
+     "texte": "Although it lies across the equator, its highlands are green and fertile. Coffee, tea, and other crops grow in abundance.",
+     "traduction": "Bien qu'il se trouve sur l'équateur, ses hautes terres sont vertes et fertiles. Le café, le thé et d'autres cultures y poussent en abondance.",
+     "langue": "en",
+     "qui": "commentateur",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 32.7,
+     "t1": 42.1,
+     "texte": "White men, mostly British, settled here at the turn of the century, grew rich, founded cities, and imposed government on the indigenous tribesmen.",
+     "traduction": "Des hommes blancs, principalement britanniques, s'y sont installés au tournant du siècle, se sont enrichis, ont fondé des villes et ont imposé leur gouvernement aux tribus autochtones.",
+     "langue": "en",
+     "qui": "commentateur",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 47.1,
+     "t1": 57.5,
+     "texte": "For half a century, the British ruled Kenya. A few hundred families, many of whom lived like kings in country castles, were lords of all they surveyed.",
+     "traduction": "Pendant un demi-siècle, les Britanniques ont régné sur le Kenya. Quelques centaines de familles, dont beaucoup vivaient comme des rois dans des châteaux de campagne, régnaient en maîtres absolus.",
+     "langue": "en",
+     "qui": "commentateur",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 104.2,
+     "t1": 114.3,
+     "texte": "But by the 1950s, Africa was changing. No longer content to be ruled, Kenya's Mau Mau independence fighters challenged the British and won.",
+     "traduction": "Mais dans les années 1950, l'Afrique changeait. Ne se contentant plus d'être dominés, les combattants de l'indépendance Mau Mau du Kenya ont défié les Britanniques et ont gagné.",
+     "langue": "en",
+     "qui": "commentateur",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 118.0,
+     "t1": 131.7,
+     "texte": "Today, Kenya is in its 10th year of independence, ruled by a man the British once imprisoned. This week, Echo looks at the nation and the man, Kenya and Jomo Kenyatta.",
+     "traduction": "Aujourd'hui, le Kenya en est à sa 10e année d'indépendance, dirigé par un homme que les Britanniques ont autrefois emprisonné. Cette semaine, Echo s'intéresse à la nation et à cet homme, le Kenya et Jomo Kenyatta.",
+     "langue": "en",
+     "qui": "commentateur",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 209.6,
+     "t1": 218.4,
+     "texte": "More than in any other sophisticated African nation, President Kenyatta of Kenya is popularly accepted as a leader without rival.",
+     "traduction": "Plus que dans toute autre nation africaine moderne, le président Kenyatta du Kenya est populairement reconnu comme un dirigeant sans rival.",
+     "langue": "en",
+     "qui": "commentateur",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 218.4,
+     "t1": 226.1,
+     "texte": "Now more than 80 years of age, Kenyatta has unified a tribal nation through the sheer power of his personality.",
+     "traduction": "Aujourd'hui âgé de plus de 80 ans, Kenyatta a unifié une nation tribale par la seule force de sa personnalité.",
+     "langue": "en",
+     "qui": "commentateur",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 231.0,
+     "t1": 259.0,
+     "texte": "Support from Kenya's 11 million people comes to Kenyatta despite a ban on the country's principal opposition party. Perhaps it is that Kenya enjoys a high degree of freedom to comment and criticize, both in parliament and the press, despite being a one-party state. Furthermore, Kenyatta's personal authority is never challenged. It is that authority which has glued Kenya together and will likely keep it unified when he has gone.",
+     "traduction": "Le soutien des 11 millions d'habitants du Kenya va à Kenyatta malgré l'interdiction du principal parti d'opposition du pays. C'est peut-être parce que le Kenya jouit d'une grande liberté de commentaire et de critique, à la fois au parlement et dans la presse, bien qu'il s'agisse d'un État à parti unique. De plus, l'autorité personnelle de Kenyatta n'est jamais contestée. C'est cette autorité qui a cimenté le Kenya et qui le maintiendra vraisemblablement unifié lorsqu'il ne sera plus là.",
+     "langue": "en",
+     "qui": "commentateur",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 302.7,
+     "t1": 334.7,
+     "texte": "Britain's Queen Elizabeth, visiting Kenya, is received with dignity by the man who once spent 7 years in prison for opposing British rule. A policy of non-recrimination is at the heart of Kenyatta's relations with Britain. A member of the Commonwealth, Kenya still looks to London for most of its development aid, and Britain is still its principal trading partner. Few other nations have made the transition from colony to independence so smoothly.",
+     "traduction": "La reine Elizabeth de Grande-Bretagne, en visite au Kenya, est accueillie avec dignité par l'homme qui a passé 7 ans en prison pour s'être opposé à la domination britannique. Une politique de non-récriminations est au cœur des relations de Kenyatta avec la Grande-Bretagne. Membre du Commonwealth, le Kenya se tourne toujours vers Londres pour la majeure partie de son aide au développement, et la Grande-Bretagne reste son principal partenaire commercial. Peu d'autres nations ont effectué la transition de la colonie à l'indépendance de façon aussi fluide.",
+     "langue": "en",
+     "qui": "commentateur",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 335.5,
+     "t1": 358.3,
+     "texte": "In African terms, Kenya stands in contrast to its neighbors. Tanzania, led by President Julius Nyerere, still struggles to find the cohesion Kenyatta has given Kenya. And although both nations are linked with Uganda in the East African Community, it is Kenya which provides the essential stability and economic power.",
+     "traduction": "À l'échelle africaine, le Kenya se distingue de ses voisins. La Tanzanie, dirigée par le président Julius Nyerere, peine encore à trouver la cohésion que Kenyatta a donnée au Kenya. Et bien que les deux nations soient liées à l'Ouganda au sein de la Communauté d'Afrique de l'Est, c'est le Kenya qui apporte la stabilité essentielle et la puissance économique.",
+     "langue": "en",
+     "qui": "commentateur",
+     "par": "gemini-3.6-flash"
+    }
+   ]
+  }
+ },
+ {
+  "source": "File:1960-12-05 Lumumba Seized.ogg",
+  "ecoute": {
+   "debut": 0.0,
+   "duree": 240.0,
+   "segments": [
+    {
+     "t0": 4.0,
+     "t1": 58.5,
+     "texte": "A new chapter begins in the dark and tragic history of the Congo with the return to Leopoldville of deposed Premier Lumumba. Following his capture by crack commandos of strongman Colonel Mobutu, taken to Mobutu's headquarters past a jeering, threatening crowd, Lumumba was impassive at this lowest ebb of his stormy career. Mobutu watched as his troops manhandled Lumumba, but promised the pro-Red Lumumba a fair trial on charges of inciting the army to rebellion. Lumumba was removed to an army prison outside the capital, as his supporters in Stanleyville seized control of Oriental Province and threatened a return of disorder. Before that, Lumumba suffered more indignities, including being forced to eat a speech which he restated his claim to be the Congo's rightful premier. Even in bonds, Lumumba remains a dangerous prisoner, storm center of savage loyalties and equally savage opposition.",
+     "traduction": "Un nouveau chapitre s'ouvre dans l'histoire sombre et tragique du Congo avec le retour à Léopoldville du Premier ministre déchu Lumumba. Après sa capture par les commandos de choc de l'homme fort, le colonel Mobutu, emmené au quartier général de Mobutu sous les huées d'une foule menaçante, Lumumba est resté impassible au moment le plus sombre de sa carrière tumultueuse. Mobutu a regardé ses troupes malmener Lumumba, mais a promis au pro-rouge Lumumba un procès équitable sous l'accusation d'avoir incité l'armée à la rébellion. Lumumba a été transféré dans une prison militaire en dehors de la capitale, alors que ses partisans à Stanleyville prenaient le contrôle de la province Orientale et menaçaient d'un retour au désordre. Avant cela, Lumumba a subi d'autres indignités, notamment celle d'être forcé de manger un discours dans lequel il réitérait son prétendu droit d'être le légitime Premier ministre du Congo. Même enchaîné, Lumumba reste un prisonnier dangereux, au cœur d'une tempête de loyautés sauvages et d'une opposition tout aussi sauvage.",
+     "langue": "en",
+     "qui": "commentateur",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 104.5,
+     "t1": 129.0,
+     "texte": "Arriving in Los Angeles to begin a four-day honeymoon after a midnight wedding in Elizabeth, New Jersey, are actress Sandra Dee and singer Bobby Darin. Each of them is an idol of teenagers across the nation. They first announced their engagement after completing production in Rome as co-stars of the Rock Hudson and Gina Lollobrigida UI film Come September.",
+     "traduction": "L'actrice Sandra Dee et le chanteur Bobby Darin arrivent à Los Angeles pour commencer une lune de miel de quatre jours après un mariage célébré à minuit à Elizabeth, dans le New Jersey. Chacun d'eux est une idole pour les adolescents de tout le pays. Ils ont annoncé leurs fiançailles après avoir terminé le tournage à Rome, où ils partageaient l'affiche avec Rock Hudson et Gina Lollobrigida dans le film d'UI « Le Rendez-vous de septembre ».",
+     "langue": "en",
+     "qui": "commentateur",
+     "par": "gemini-3.6-flash"
+    }
+   ]
+  }
  }
 ]
