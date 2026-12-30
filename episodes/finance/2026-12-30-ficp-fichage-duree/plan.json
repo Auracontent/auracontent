@@ -1,0 +1,138 @@
+{
+ "slug": "ficp-fichage-duree",
+ "format": "vertical",
+ "theme": "blanc",
+ "sous_titres": true,
+ "suite_de": "2026-12-29-assurance-credit-ailleurs",
+ "title": "Fiché FICP : qui, pourquoi, et pendant combien de temps",
+ "caption": "Deux échéances de crédit impayées et ta banque peut t'inscrire au FICP, mais elle doit te prévenir et tu as 30 jours pour régulariser. Durée : 5 ans maximum. #finance #argent #credit #ficp #lefricenclair",
+ "commentaire": "Tu savais que ta banque doit te prévenir avant de t'inscrire au FICP ? Qu'est-ce qui t'a surpris dans cette règle ?",
+ "mood": "calme",
+ "inspiration": [
+  {"url": "https://www.youtube.com/shorts/O25xueo0Lf4", "vues": 559000, "reprend": "un montant qui claque au centre de la 1re image et une image neuve toutes les 1 à 3 s ; ici le chiffre 5 ANS en gros dès l'image 0 ; transcription refusée par YouTube : jugé sur titre et miniature"},
+  {"url": "https://www.youtube.com/shorts/iqOZdPLnskk", "vues": 269000, "reprend": "question de coût écrite en gros en haut de la 1re image, lisible sans le son ; ici la phrase clé du titre, ~55 s"},
+  {"url": "https://www.youtube.com/shorts/mfDqYbw2KpU", "vues": 180000, "reprend": "sous-titres blancs gros et lisibles, sujet pratique du quotidien expliqué en ~50 s ; ici règle concrète puis suite annoncée"}
+ ],
+ "sources": {
+  "bdf": {
+   "name": "Banque de France, « Que signifie être fiché au FICP ? » : inscription après un retard égal aux deux dernières échéances, la banque prévient et laisse 30 jours pour régulariser ; durée de cinq ans maximum ; surendettement : sept ans maximum ; radiation anticipée si les sommes dues sont réglées ; l'inscription peut être « un élément défavorable dans l'examen d'une demande de crédit »",
+   "url": "https://www.banque-france.fr/fr/a-votre-service/particuliers/fichiers-incident-bancaire/fichier-incidents-remboursement-credits"
+  }
+ },
+ "voice": {
+  "engine": "gemini",
+  "name": "Achird",
+  "pause": 0.2,
+  "tempo": 1.03,
+  "style": "Casual, warm, frank French voice, like a big brother explaining to a friend that a missed loan payment can follow him for years, but that there is a way out. Natural conversational rhythm, not a radio announcer: brisk, a tiny pause before the twist, reassuring on the solution, then land the numbers clearly."
+ },
+ "lines": [
+  {"text": "Un retard de crédit peut te suivre 5 ans.", "say": "Un retard de crédit peut te suivre cinq ans.", "source": "bdf", "pause": 0.5},
+  {"text": "Ça s'appelle le FICP, un fichier de la Banque de France."},
+  {"text": "Deux échéances impayées, et ta banque peut t'y inscrire.", "source": "bdf"},
+  {"text": "Mais elle doit d'abord te prévenir.", "source": "bdf"},
+  {"text": "Tu as 30 jours pour régulariser.", "say": "Tu as trente jours pour régulariser.", "source": "bdf", "pause": 0.4},
+  {"text": "Si tu paies ce que tu dois, tu sors du fichier.", "source": "bdf"},
+  {"text": "Sinon, tu restes inscrit 5 ans au maximum.", "say": "Sinon, tu restes inscrit cinq ans au maximum.", "source": "bdf", "direction": "A beat of weight on the duration."},
+  {"text": "Et jusqu'à 7 ans en cas de surendettement.", "say": "Et jusqu'à sept ans en cas de surendettement.", "source": "bdf", "pause": 0.5},
+  {"text": "Le problème, ce n'est pas le fichier. C'est de laisser traîner.", "pause": 0.5},
+  {"text": "Être fiché ne t'interdit pas d'emprunter.", "source": "bdf"},
+  {"text": "Mais les banques le regardent avant de te prêter.", "source": "bdf"},
+  {"text": "Pour elles, c'est un élément défavorable.", "source": "bdf", "pause": 0.4},
+  {"text": "L'astuce : au premier retard, appelle ta banque avant le deuxième."},
+  {"text": "Tu règles vite, et tu n'entres même pas dans le fichier."},
+  {"text": "La suite : le droit au compte, quand une banque refuse de t'ouvrir un compte.", "pause": 0.3}
+ ],
+ "scenes": [
+  {
+   "type": "objets", "from": 0,
+   "title": "UN RETARD, 5 ANS", "title_color": "rouge",
+   "chiffre": "5 ANS", "chiffre_at": "w:5@L0", "chiffre_pos": [560, 70],
+   "items": [{"objet": "calendrier", "at": 0, "pos": [620, 340], "taille": 300, "label": "retard de crédit", "yeux": "choc"}],
+   "bonhomme": {"expr": "choc", "arms": "tete", "taille": 0.55, "reactions": [{"at": "w:5@L0", "expr": "stresse", "hop": true, "zoom": true}]}
+  },
+  {
+   "type": "objets", "from": "L1",
+   "items": [{"objet": "tableau", "at": "L1", "pos": [560, 280], "taille": 460, "texte": "FICP", "texte_at": "w:FICP@L1"}],
+   "persos": [{"perso": "banquier", "at": "w:Banque@L1", "pos": [880, 560], "taille": 0.5, "expr": "malin", "arms": "hanches", "flip": true, "bulle": "fichier !", "bulle_at": "w:fichier@L1"}],
+   "bonhomme": {"expr": "pense", "arms": "montre", "taille": 0.5, "reactions": [{"at": "w:fichier@L1", "expr": "choc", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L2",
+   "items": [
+    {"objet": "factures", "at": "L2", "pos": [390, 330], "taille": 220, "label": "impayée 1", "yeux": "triste"},
+    {"objet": "factures", "at": "w:impayées@L2", "pos": [700, 330], "taille": 220, "label": "impayée 2", "yeux": "triste"}
+   ],
+   "persos": [{"perso": "banquier", "at": "w:banque@L2", "pos": [930, 560], "taille": 0.45, "expr": "malin", "arms": "montre", "flip": true}],
+   "bonhomme": {"expr": "stresse", "arms": "tete", "taille": 0.4, "reactions": [{"at": "w:impayées@L2", "expr": "choc", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L3",
+   "items": [{"objet": "telephone", "at": "L3", "pos": [600, 320], "taille": 280, "label": "la banque te prévient", "yeux": "content"}],
+   "persos": [{"perso": "banquier", "at": "L3", "pos": [880, 560], "taille": 0.5, "expr": "triste", "arms": "bas", "flip": true, "bulle": "je te préviens", "bulle_at": "w:prévenir@L3"}],
+   "bonhomme": {"expr": "pense", "arms": "montre", "taille": 0.45, "reactions": [{"at": "w:prévenir@L3", "expr": "content"}]}
+  },
+  {
+   "type": "objets", "from": "L4",
+   "compteur": {"start": 30, "value": 0, "format": "{n} jours", "count_at": "w:30@L4", "count_seconds": 1.6},
+   "items": [{"objet": "calendrier", "at": "L4", "pos": [600, 330], "taille": 280, "label": "30 jours pour régulariser", "yeux": "content"}],
+   "bonhomme": {"expr": "fier", "arms": "pouce", "taille": 0.45, "reactions": [{"at": "w:régulariser@L4", "expr": "malin", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L5",
+   "items": [
+    {"objet": "billets", "at": "L5", "pos": [420, 330], "taille": 260, "label": "tu paies", "yeux": "content"},
+    {"objet": "tableau", "at": "w:sors@L5", "pos": [790, 300], "taille": 360, "texte": "radié !", "texte_at": "w:fichier@L5"}
+   ],
+   "bonhomme": {"expr": "content", "arms": "piece", "taille": 0.4, "reactions": [{"at": "w:sors@L5", "expr": "fier", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L6",
+   "chiffre": "5 ANS MAX", "chiffre_at": "w:5@L6", "chiffre_pos": [560, 70],
+   "items": [{"objet": "calendrier", "at": "L6", "pos": [620, 350], "taille": 280, "label": "inscrit", "yeux": "triste"}],
+   "bonhomme": {"expr": "stresse", "arms": "tete", "taille": 0.45, "reactions": [{"at": "w:5@L6", "expr": "choc", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L7",
+   "items": [{"objet": "tableau", "at": "L7", "pos": [660, 280], "taille": 560, "texte": "surendettement : 7 ans max", "texte_at": "w:7@L7"}],
+   "bonhomme": {"expr": "choc", "arms": "tete", "taille": 0.5, "reactions": [{"at": "w:7@L7", "expr": "stresse", "hop": true, "zoom": true}]}
+  },
+  {
+   "type": "objets", "from": "L8",
+   "items": [{"objet": "tableau", "at": "L8", "pos": [660, 280], "taille": 560, "texte": "laisser traîner", "texte_at": "w:traîner@L8"}],
+   "bonhomme": {"expr": "colere", "arms": "montre", "taille": 0.6, "reactions": [{"at": "w:traîner@L8", "expr": "choc", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L9",
+   "items": [{"objet": "maison", "at": "L9", "pos": [620, 330], "taille": 280, "label": "emprunter", "yeux": "content"}],
+   "bonhomme": {"expr": "content", "arms": "bas", "taille": 0.45, "reactions": [{"at": "w:emprunter@L9", "expr": "pense"}]}
+  },
+  {
+   "type": "objets", "from": "L10",
+   "citation": {"texte": "un élément défavorable dans l'examen d'une demande de crédit", "surligne": "élément défavorable", "source": "Banque de France", "at": "L10", "surligne_at": "w:regardent@L10", "y": 20},
+   "items": [{"objet": "bureau", "at": "L10", "pos": [175, 470], "taille": 270, "devant": true}],
+   "persos": [{"perso": "banquier", "at": "L10", "pos": [830, 560], "taille": 0.5, "expr": "pense", "arms": "menton", "flip": true, "bulle": "hmm…", "bulle_at": "w:prêter@L10"}],
+   "bonhomme": {"expr": "pense", "arms": "bas", "taille": 0.5, "reactions": [{"at": "w:prêter@L10", "expr": "stresse"}]}
+  },
+  {
+   "type": "objets", "from": "L11",
+   "items": [{"objet": "factures", "at": "L11", "pos": [600, 330], "taille": 300, "label": "élément défavorable", "yeux": "mechant"}],
+   "bonhomme": {"expr": "triste", "arms": "bas", "taille": 0.45, "reactions": [{"at": "w:défavorable@L11", "expr": "choc", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L12",
+   "items": [{"objet": "telephone", "at": "L12", "pos": [620, 320], "taille": 300, "label": "1er retard : j'appelle", "yeux": "content"}],
+   "bonhomme": {"expr": "fier", "arms": "pouce", "taille": 0.5, "reactions": [{"at": "w:appelle@L12", "expr": "malin", "hop": true}]}
+  },
+  {
+   "type": "objets", "from": "L13",
+   "items": [{"objet": "tirelire", "at": "L13", "pos": [600, 330], "taille": 300, "label": "dossier propre", "yeux": "content"}],
+   "bonhomme": {"expr": "content", "arms": "piece", "taille": 0.5, "reactions": [{"at": "w:fichier@L13", "expr": "fier", "hop": true}]}
+  },
+  {
+   "type": "fin", "from": "L14",
+   "kicker": "la suite :",
+   "next": "le droit au compte : quand une banque refuse de t'ouvrir un compte"
+  }
+ ]
+}

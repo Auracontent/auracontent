@@ -1,0 +1,81 @@
+{
+ "duration": 38.3,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 2.714,
+   "text": "Un retard de crédit peut te suivre 5 ans."
+  },
+  {
+   "t0": 3.214,
+   "t1": 6.363,
+   "text": "Ça s'appelle le FICP, un fichier de la Banque de France."
+  },
+  {
+   "t0": 6.563,
+   "t1": 9.314,
+   "text": "Deux échéances impayées, et ta banque peut t'y inscrire."
+  },
+  {
+   "t0": 9.514,
+   "t1": 10.892,
+   "text": "Mais elle doit d'abord te prévenir."
+  },
+  {
+   "t0": 11.092,
+   "t1": 12.582,
+   "text": "Tu as 30 jours pour régulariser."
+  },
+  {
+   "t0": 12.982,
+   "t1": 15.255,
+   "text": "Si tu paies ce que tu dois, tu sors du fichier."
+  },
+  {
+   "t0": 15.455,
+   "t1": 17.876,
+   "text": "Sinon, tu restes inscrit 5 ans au maximum."
+  },
+  {
+   "t0": 18.076,
+   "t1": 19.86,
+   "text": "Et jusqu'à 7 ans en cas de surendettement."
+  },
+  {
+   "t0": 20.36,
+   "t1": 22.97,
+   "text": "Le problème, ce n'est pas le fichier. C'est de laisser traîner."
+  },
+  {
+   "t0": 23.47,
+   "t1": 25.31,
+   "text": "Être fiché ne t'interdit pas d'emprunter."
+  },
+  {
+   "t0": 25.51,
+   "t1": 27.101,
+   "text": "Mais les banques le regardent avant de te prêter."
+  },
+  {
+   "t0": 27.301,
+   "t1": 28.945,
+   "text": "Pour elles, c'est un élément défavorable."
+  },
+  {
+   "t0": 29.345,
+   "t1": 32.464,
+   "text": "L'astuce : au premier retard, appelle ta banque avant le deuxième."
+  },
+  {
+   "t0": 32.664,
+   "t1": 34.831,
+   "text": "Tu règles vite, et tu n'entres même pas dans le fichier."
+  },
+  {
+   "t0": 35.031,
+   "t1": 38.3,
+   "text": "La suite : le droit au compte, quand une banque refuse de t'ouvrir un compte."
+  }
+ ],
+ "source": "gemini"
+}
