@@ -30,6 +30,8 @@ fx.atmo_force 0,3 à 1,5 (1 par défaut). Sur une archive, fumée et braises seu
 feu ou une fumée (fx.atmo_source le dit, lint.py) : on n'ajoute pas un incendie à une photo.
   mots   archive floutée et 1 à 3 mots-clés ou un chiffre, l'un après l'autre : {"background": clé,
          "mots": [{"text": "91 %", "at": réf}, ...], "source": "..." (petite ligne, obligatoire avec un chiffre)}
+  table, preuves, balayage   scènes documentaires (scenes.py) : la loupe sur la table lumineuse, deux sources face à
+         face, le sujet qui sort du noir
   noir   court passage au noir (style documentaire des épisodes longs, documentaire.py)
 Look (22/12/2026) : `"grade": "sombre"` (noir et blanc contrasté, grain marqué, bords sombres : archives graves) ;
 `"sous_titres": "bandeaux"` (la phrase du narrateur en bandeaux noirs sur blanc, au lieu des mots qui défilent).
@@ -49,7 +51,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from config.settings import ASSETS_DIR
 
-from . import affiche, carte, charte, depth, films
+from . import affiche, carte, charte, depth, films, scenes
 from .timeline import FPS, H, QUESTION_S, W, Timeline
 
 FONTS = ASSETS_DIR / "frontieres" / "fonts"
@@ -165,6 +167,7 @@ class Renderer:
         self.plaques = [(self._plaque(str(p["text"]), str(p.get("sub", ""))), tl.t(p["from"]), tl.t(p["to"]))
                         for p in self.plan.get("plaques", [])]
         self.cartes: dict[int, carte.Carte] = {}
+        self.scenes = scenes.Scenes(self)
         self.flashes = [tl.t(x) for x in self.plan.get("flash", [])]
         self.net = bool(self.plan.get("net"))       # Short depuis le 31/12/2026 (timeline.short_net)
         hook = [] if self.net else self.plan.get("hook") or []      # l'accroche reste au plan (choix, titre), plus sur l'image
@@ -283,7 +286,8 @@ class Renderer:
                 if need > have + 0.05:
                     raise ValueError(f"plan.json : le plan film {s['from']} dure {need:.1f} s, l'extrait n'a que "
                                      f"{have:.1f} s (fin du film ?) : avance « start » ou raccourcis le plan")
-            for key in [s.get("image"), s.get("background"), (s.get("top") or {}).get("image"), (s.get("bottom") or {}).get("image")]:
+            for key in [s.get("image"), s.get("background"), (s.get("top") or {}).get("image"), (s.get("bottom") or {}).get("image"),
+                        *scenes.images_de(s)]:
                 if key and not (self.ep / "img" / f"{key}.jpg").exists():
                     raise ValueError(f"plan.json : image « {key} » absente de img/ (plan {kind} {s['from']})")
 
@@ -899,6 +903,8 @@ class Renderer:
             for txt, y in zip(s.get("labels", []), (H // 2 - 70, H // 2 + 80)):
                 paste(fr, self._label_cached(txt), W / 2, y)
             return fr
+        if kind in scenes.TYPES:
+            return self.scenes.frame(s, t)
         if kind == "mots":
             return self.mots_frame(s, t, u)
         if kind == "map" and self.plan.get("carte") == "animee":

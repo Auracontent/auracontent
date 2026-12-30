@@ -33,7 +33,7 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
-from . import carte, documentaire, miniatures
+from . import carte, documentaire, miniatures, scenes
 from .timeline import SHORT_NET_SINCE
 
 MONTHS = ("janvier", "février", "fevrier", "mars", "avril", "mai", "juin", "juillet", "août", "aout", "septembre",
@@ -184,6 +184,7 @@ def deja_vu(plan: dict, shots: list[dict], history: list[dict], err, warnings) -
         for part in ("top", "bottom"):
             if isinstance(s.get(part), dict) and s[part].get("image") in imgs:
                 used.add(s[part]["image"])
+        used |= {k for k in scenes.images_de(s) if k in imgs and k not in (s.get("avec") or [])}
     seen = {}
     for h in history:
         for v in (h.get("images") or {}).values():
@@ -332,6 +333,7 @@ def _check(plan: dict, shots: list[dict], history: list[dict] | None = None,
             err("journal", f"plan {k} : l'extrait contient un terme raciste de la presse coloniale (« {bad[0]} ») : "
                            "choisis un autre passage, ou dis dans la voix ce qu'écrivait la presse sans l'afficher")
 
+    scenes.controler(plan, shots, err, episode_date)
     err_films(plan, shots, err)
     err_reconstitutions(plan, shots, err, doc and documentaire.varie(plan, episode_date),
                         bool(episode_date and episode_date >= miniatures.SINCE))

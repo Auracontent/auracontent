@@ -36,7 +36,7 @@ INTERDITS = {"card": "carton de texte ou de date", "sign": "plaque de rue", "cit
 
 VARIE_SINCE = "2026-12-30"        # images variées (demande du créateur, 29/12/2026)
 NATURES = ("portrait", "photo", "document", "objet", "lieu", "gravure")      # clé "nature" des plans image
-PREUVES = ("objet", "document", "film")                                      # nature du 1er plan
+PREUVES = ("objet", "document", "film", "table", "preuves")                  # nature du 1er plan (table, preuves : scenes.py)
 SUITE_MAX = 4                     # plans de même nature à la suite
 PLAQUES_MIN, PLAQUE_S, PLAQUE_MAX = 4, (2.5, 7.0), 40
 ECRITS = (3, 12)                  # plans « citation » et « mots » dans l'épisode
@@ -236,7 +236,8 @@ def controler_varie(plan: dict, shots: list[dict], err) -> None:
 
 def controler_plaques(plan: dict, shots: list[dict], tl, err) -> None:
     """Durée et place des plaques, une fois la voix lue : jamais sur un plan déjà écrit, une légende ou une vraie voix."""
-    pris = [(s["t0"], s["t1"], f"le plan « {s['type']} »") for s in shots if s.get("type") in ("citation", "mots", "map", "noir")]
+    pris = [(s["t0"], s["t1"], f"le plan « {s['type']} »") for s in shots 
+            if s.get("type") in ("citation", "mots", "map", "noir", "table", "preuves")]
     pris += [(tl.t(x["from"]), tl.t(x["to"]), f"la légende « {x['text']} »") for x in plan.get("labels", [])]
     pris += [(a, b, "une vraie voix sous-titrée") for a, b, *_ in getattr(tl, "paroles", [])]
     for p in plan.get("plaques") or []:

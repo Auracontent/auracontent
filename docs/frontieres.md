@@ -385,6 +385,7 @@ Bornes en références de temps : `0`, `"L3"`, `"L3@0.5"`, `"L3.end"`, `"w:mot@L
 | `fog` | brouillard : disparition, océan, ellipse |
 | `sign` | plaque ou inscription : `lines` |
 | `card` | carton daté : `title`, `sub` |
+| `table`, `preuves`, `balayage` | **scènes documentaires** (« Les scènes documentaires » ci-dessous) : la loupe sur la table lumineuse, deux sources face à face, le sujet qui sort du noir |
 | `reconstitution` | image générée avec sa fiche (« Les reconstitutions » ci-dessous) : mêmes clés que `image` ; l'étiquette « RECONSTITUTION » s'affiche seule tant que le plan dure |
 
 Règles :
@@ -413,6 +414,29 @@ Règles :
   document montre déjà un feu ou une fumée**, dit dans `"atmo_source"` (« la gravure montre le palais en flammes ») :
   on n'ajoute pas un incendie à une photo d'un lieu intact (`lint` : `[atmo]`). Sur une reconstitution, libre.
   Une ou deux ambiances par minute au plus : c'est un accent, pas un filtre.
+
+### Les scènes documentaires (`table`, `preuves`, `balayage` ; demande du créateur, 30/12/2026)
+
+« Pas juste la carte : la qualité des films de démonstration dans mes documentaires, Shorts et longs. » L'archive n'est plus seulement
+montrée, elle est **examinée** devant le spectateur. Moteur : `scenes.py`. `lint` : `[scene]`, attendu pour les épisodes datés du
+**01/01/2027 et après** : **1 ou 2 par Short, 4 à 14 par épisode long** (dont au moins une `table` et une `preuves`), jamais deux de suite.
+Ce sont des temps forts : entre deux scènes, des archives simples et des films.
+
+- **`table`** (Short 3 s au moins, long 6 s) : l'archive est posée sur une table lumineuse parmi d'autres, une loupe se pose sur le détail.
+  `{"type": "table", "image": "lettre", "avec": ["photo2", "carte"], "loupe": [0.31, 0.48, 0.2], "etiquette": "Négatif de Matson, 8 mai 1936",
+  "source": "Bibliothèque du Congrès, matpc.20219"}`. `loupe` : centre et **hauteur** de la zone lue (0 à 1 de l'image). `avec` : 1 à 3 autres
+  archives de l'épisode (elles peuvent déjà avoir servi). Puis au choix : `"ligne": [x0, y0, x1, y1]` souligne en rouge le mot ou la
+  phrase que dit la voix (lettre, traité, journal), ou `"entre": [cx, cy, h]` ouvre la loupe et l'image remplit l'écran (photo).
+  **Ouvre l'archive (Read) avant d'écrire les coordonnées** : la loupe montre exactement ce que nomme la voix. `[nettete]` refuse un détail trop
+  petit : prends la plus haute définition. Garde les bords du négatif ou de la feuille, ils prouvent que c'est un vrai document.
+- **`preuves`** (3,5 s / 6 s) : 2 sources différentes (3 au plus en long) côte à côte. La 1re est là tout de suite, les autres arrivent quand la voix
+  les nomme (`"at": "w:gare@L4-0.2"`). Chaque panneau : `image`, `cadre` [cx, cy, h], `titre` (34 signes), `source` (60), `cercle`
+  [x, y, rayon] sur le détail commun ; un trait rouge relie les cercles. `"verdict"` (long) : ce que les sources établissent ensemble. Elles
+  peuvent aussi **se contredire** : deux versions d'un même fait, c'est souvent la meilleure scène. Jamais une reconstitution comme preuve.
+- **`balayage`** (2 s / 4 s) : un trait de lumière révèle le sujet en suivant ses formes. Pour un personnage, un objet ou un lieu qui entre
+  dans le récit. `keys` comme `image`, `sens` : `droite`, `gauche`, `haut`, `bas`. Jamais en ouverture d'un Short (sujet visible dès la 1re image).
+- **Honnêteté** : ne nomme une personne dans un cercle ou une loupe que si le catalogue la nomme ; reprends ses doutes (« sans doute »,
+  « à Haïfa ou à Jérusalem »). La source affichée est la vraie cote.
 
 ### Les reconstitutions (`"type": "reconstitution"`)
 
@@ -688,6 +712,8 @@ moteur l'applique seul (`documentaire.py`), `lint` refuse ce qui en sort. Les Sh
   - **`plaques`** (`[plaque]`, 4 au moins) : `{"text": "LÉOPOLDVILLE", "sub": "30 juin 1960", "from": "L4", "to": "L4+4"}`,
     à chaque nouvelle scène (lieu, date) et à chaque nouveau personnage (nom, fonction, âge) ; 2,5 à 7 s, jamais par-dessus une
     légende, une citation, une carte ou une vraie voix.
+  - **Scènes documentaires** (`[scene]`, à partir du 01/01/2027) : 4 à 14 plans `table`, `preuves` ou `balayage` (section 7), sur les
+    documents et les moments qui prouvent quelque chose. `table` et `preuves` comptent comme une preuve pour le 1er plan.
   - **Phrases et chiffres forts à l'écran** (`[ecrits]`, `[mots]`) : 3 à 12 plans `citation` (les mots exacts, « qui » et
     « source ») ou `mots` (1 à 3 mots-clés sur une archive floutée pour une idée difficile, ou un chiffre avec sa source).
   - **Carte animée** (`[carte]`) quand un territoire est en jeu : 4 au plus, avec `"pourquoi"`. Les frontières dessinées sont
@@ -1015,6 +1041,8 @@ indépendance), et pour **tous les Shorts natifs depuis le 23/12/2026** (look im
 - `"grade": "sombre"` : noir et blanc dur, noirs denses, grain marqué, bords sombres (images et films).
 - `"sous_titres": "bandeaux"` : la phrase du narrateur posée en bandeaux noirs sur blanc, alignés à gauche, quatre
   lignes au plus (au lieu des mots qui défilent). On lit l'histoire sans le son.
+- **Une ou deux scènes documentaires** (`[scene]`, à partir du 01/01/2027 ; section 7) : la loupe sur la pièce qui prouve l'histoire
+  (`table`), ou deux sources face à face (`preuves`). Jamais au plan 0.
 - **Carton citation** (plan `"type": "citation"`) : portrait assombri, guillemet rouge, ses mots exacts en gros, puis
   « QUI · OÙ, QUAND ». Deux phrases et 45 mots au plus, `qui`, `source` et `image` obligatoires (`lint` : `[citation]`).
   C'est la forme à prendre quand la voix de la personne n'est pas libre.

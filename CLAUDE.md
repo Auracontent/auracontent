@@ -54,6 +54,8 @@ placée par le moteur), ni bruitage.
 Depuis le 30/12/2026 (demande du créateur) : **images variées** (doc section 12) : `"nature"` de chaque image, jamais plus de 4 plans de même
 nature de suite, reconstitutions réalistes d'objets et de lieux (en couleur, étiquette « IMAGE IA » obligatoire, ni visage ni personne réelle), 1er plan sur une preuve, adversaire dans la 1re minute, `plaques`, `citation`, `mots`, reconstitutions signalées ;
 **carte animée** (`carte.py`, longs et Shorts), qui remplace la carte « papier ».
+À partir du 01/01/2027 (demande du créateur) : **scènes documentaires** (`scenes.py`, doc section 7) : `table` (loupe sur la table lumineuse), `preuves`
+(sources face à face), `balayage` (le sujet sort du noir) : 1 ou 2 par Short, 4 à 14 par long, coordonnées écrites après avoir ouvert l'archive.
 Depuis le 28/12/2026 : champ `"recit"` écrit avant les phrases (une seule question, un point de vue, 4 à 6 scènes, 3 voix de 2 camps, un
 doute dit) et contrôle image / voix obligatoire (doc section 12).
 Depuis le 31/12/2026 (demande du créateur) : **miniatures « une idée »** (`miniatures.py`, doc section 11 : long : 2 à 4 mots ; Short : 1 à 3 lignes, 8 mots au plus, l'histoire comprise en voyant la miniature seule (`miniature_idee`) ; `miniature_style` différent

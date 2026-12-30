@@ -24,7 +24,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import timeline as tlmod
+from . import scenes, timeline as tlmod
 from .voice import _read, _write
 
 MAX_SHORTS = 2
@@ -192,8 +192,8 @@ def build_plan(long_plan: dict, tl, p: Passage, slug: str) -> dict:
             mode = sec[2]
     hits = [[p.rel(h), a] for h, a in ((_t(tl, x[0]), x[1]) for x in music.get("hits", [])) if h is not None and p.inside(h)]
     used = sorted(({s.get("image") for s in shots} | {s.get("background") for s in shots}
-                   | {(s.get("top") or {}).get("image") for s in shots} | {(s.get("bottom") or {}).get("image") for s in shots})
-                  - {None})
+                   | {(s.get("top") or {}).get("image") for s in shots} | {(s.get("bottom") or {}).get("image") for s in shots}
+                   | {k for s in shots for k in scenes.images_de(s)}) - {None})
     plan = {
         "slug": slug, "format": "short", "extrait_de": long_plan.get("slug") or "", "titre_long": long_plan.get("title", ""),
         "title": (spec.get("titre") or long_plan.get("title", ""))[:100],
