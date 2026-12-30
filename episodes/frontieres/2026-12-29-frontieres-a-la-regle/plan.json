@@ -1,0 +1,606 @@
+{
+ "slug": "frontieres-a-la-regle",
+ "format": "short",
+ "frontieres_format": "short",
+ "structure": "enquête",
+ "collection": "Ce que disent les sources",
+ "serie": {
+  "nom": "Les grands événements de l'Afrique contemporaine"
+ },
+ "title": "3 frontières africaines tracées à la règle qui n'ont aucun sens",
+ "miniature": [
+  "UNE LIGNE À LA RÈGLE",
+  "COUPE DES PEUPLES"
+ ],
+ "miniature_date": "1884 • BERLIN",
+ "miniature_image": "kongo",
+ "miniature_visage": false,
+ "images": {
+  "kongo": "File:Kongokonferenz.jpg",
+  "cartoon": "File:Cartoon depicting Leopold 2 and other emperial powers at Berlin conference 1884.jpg",
+  "kit": "File:General Kitchener and the Anglo-egyptian Nile Campaign, 1898 HU93866.jpg",
+  "ababda": "File:Ababda.jpg",
+  "caprivi": "File:Graf Leopold von Caprivi cropped.jpg",
+  "bathurst": "File:Trading post Bathrust (Gambia) 1900.jpg",
+  "lemon": "File:Gambia lemon street bathurst 1900.jpg",
+  "acte": "File:Titelblatt Deutsche Ratifikation Kongokonferenz 1885 002.jpg"
+ },
+ "accroches": [
+  "UNE LIGNE À LA RÈGLE COUPE DES PEUPLES",
+  "Un pays que l'Égypte et le Soudan refusent",
+  "Une bande de terre vers un fleuve inutile",
+  "Quatorze pays, l'Afrique, aucun invité africain",
+  "Un pays tracé à 10 km d'un fleuve",
+  "Berlin n'a presque tracé aucune frontière",
+  "2 060 km² que personne ne réclame",
+  "Trois traités, trois lignes sans logique",
+  "Une frontière au crayon qui tient encore",
+  "Garder les lignes des colons : leur choix"
+ ],
+ "hook_date": "1884 · BERLIN",
+ "hook": [
+  "UNE LIGNE À LA RÈGLE",
+  "COUPE DES PEUPLES"
+ ],
+ "header": "FRONTIÈRES À LA RÈGLE · 1884-1964",
+ "end_title": "LA LIGNE QU'ON A GARDÉE",
+ "grade": "sombre",
+ "sous_titres": "bandeaux",
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, sober and quiet, a historian telling a story to a friend. Dry and a little incredulous on the first line, steady and factual through the three cases, a beat of surprise on the land nobody claims, quiet and final on the last line.",
+  "pause": 0.4
+ },
+ "lines": [
+  {
+   "text": "Cette ligne droite sur la carte a coupé des peuples entiers en deux.",
+   "pause": 0.6,
+   "direction": "Dry, low, almost incredulous."
+  },
+  {
+   "text": "On accuse Berlin : en 1884, quatorze pays y parlent de l'Afrique, sans y inviter aucun pays africain.",
+   "pause": 0.4,
+   "say": "On accuse Berlin : en mille huit cent quatre-vingt-quatre, quatorze pays y parlent de l'Afrique, sans y inviter aucun pays africain."
+  },
+  {
+   "text": "Berlin fixe surtout des règles. Les lignes viennent ensuite, traité après traité.",
+   "pause": 0.5
+  },
+  {
+   "text": "Premier cas. Le 19 janvier 1899, Londres et Le Caire placent le Soudan au sud du 22e parallèle.",
+   "pause": 0.4,
+   "say": "Premier cas. Le dix-neuf janvier mille huit cent quatre-vingt-dix-neuf, Londres et Le Caire placent le Soudan au sud du vingt-deuxième parallèle."
+  },
+  {
+   "text": "En 1902, une seconde ligne suit plutôt les pâturages des Ababdas.",
+   "pause": 0.5,
+   "say": "En mille neuf cent deux, une seconde ligne suit plutôt les pâturages des Ababdas."
+  },
+  {
+   "text": "Entre les deux : 2 060 kilomètres carrés que ni l'Égypte ni le Soudan ne réclament.",
+   "pause": 0.9,
+   "say": "Entre les deux : deux mille soixante kilomètres carrés que ni l'Égypte ni le Soudan ne réclament.",
+   "direction": "A beat of surprise, flat, factual."
+  },
+  {
+   "text": "Deuxième cas. En 1890, l'Allemagne obtient une bande de terre pour rejoindre le Zambèze.",
+   "pause": 0.4,
+   "say": "Deuxième cas. En mille huit cent quatre-vingt-dix, l'Allemagne obtient une bande de terre pour rejoindre le Zambèze."
+  },
+  {
+   "text": "Mais le fleuve, coupé de chutes, ne mène pas à l'océan. La bande existe toujours, en Namibie.",
+   "pause": 0.5
+  },
+  {
+   "text": "Troisième cas. En 1889, la France et la Grande-Bretagne tracent la Gambie à dix kilomètres de chaque rive de son fleuve.",
+   "pause": 0.4,
+   "say": "Troisième cas. En mille huit cent quatre-vingt-neuf, la France et la Grande-Bretagne tracent la Gambie à dix kilomètres de chaque rive de son fleuve."
+  },
+  {
+   "text": "Résultat : 749 kilomètres de frontière avec le Sénégal, et seulement 80 de côte.",
+   "pause": 0.5,
+   "say": "Résultat : sept cent quarante-neuf kilomètres de frontière avec le Sénégal, et seulement quatre-vingts de côte."
+  },
+  {
+   "text": "Wolofs, Mandingues et Peuls vivent des deux côtés.",
+   "pause": 0.7
+  },
+  {
+   "text": "En juillet 1964, au Caire, les chefs d'État africains décident de respecter ces frontières héritées.",
+   "pause": 0.6,
+   "say": "En juillet mille neuf cent soixante-quatre, au Caire, les chefs d'État africains décident de respecter ces frontières héritées."
+  },
+  {
+   "text": "Cette ligne droite sur la carte, ils ont choisi de la garder.",
+   "pause": 0.4,
+   "direction": "Quiet, final, open."
+  }
+ ],
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "kongo",
+   "keys": [
+    [
+     0,
+     0.4,
+     0.42,
+     0.6
+    ],
+    [
+     1,
+     0.36,
+     0.4,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "cartoon",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "acte",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.93
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "kit",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.93
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "ababda",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.93
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "type": "map",
+   "from": "L5",
+   "to": "L6",
+   "bbox": [
+    24,
+    40,
+    16,
+    28
+   ],
+   "names": [
+    {
+     "text": "ÉGYPTE",
+     "lon": 30.5,
+     "lat": 26.5,
+     "size": 40
+    },
+    {
+     "text": "SOUDAN",
+     "lon": 30.5,
+     "lat": 18.2,
+     "size": 40
+    },
+    {
+     "text": "MER ROUGE",
+     "lon": 37.8,
+     "lat": 24.6,
+     "size": 28
+    }
+   ],
+   "pins": [
+    {
+     "lon": 33.75,
+     "lat": 21.87,
+     "label": "BIR TAWIL",
+     "at": "L5+0.3"
+    },
+    {
+     "lon": 36.65,
+     "lat": 22.2,
+     "label": "HALA'IB",
+     "at": "L5+1.5"
+    }
+   ]
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "caprivi",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.93
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "type": "map",
+   "from": "L7",
+   "to": "L8",
+   "bbox": [
+    10,
+    34,
+    -26,
+    -10
+   ],
+   "names": [
+    {
+     "text": "NAMIBIE",
+     "lon": 17.5,
+     "lat": -21.5,
+     "size": 40
+    },
+    {
+     "text": "ANGOLA",
+     "lon": 17.5,
+     "lat": -13.5,
+     "size": 34
+    },
+    {
+     "text": "ZAMBIE",
+     "lon": 27,
+     "lat": -14,
+     "size": 34
+    },
+    {
+     "text": "BOTSWANA",
+     "lon": 23.5,
+     "lat": -22.5,
+     "size": 34
+    }
+   ],
+   "pins": [],
+   "zones": [
+    {
+     "provinces": [
+      "NAM:Caprivi"
+     ],
+     "label": "BANDE DE CAPRIVI",
+     "at": "L7+0.3"
+    }
+   ]
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "bathurst",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "type": "map",
+   "from": "L9",
+   "to": "L10",
+   "bbox": [
+    -18.5,
+    -12,
+    12,
+    15.5
+   ],
+   "zones": [
+    {
+     "pays": [
+      "GMB"
+     ],
+     "label": "GAMBIE",
+     "at": "L9+0.3"
+    }
+   ],
+   "names": [
+    {
+     "text": "SÉNÉGAL",
+     "lon": -14.8,
+     "lat": 14.5,
+     "size": 40
+    },
+    {
+     "text": "OCÉAN ATLANTIQUE",
+     "lon": -17.3,
+     "lat": 12.8,
+     "size": 22
+    }
+   ],
+   "pins": []
+  },
+  {
+   "from": "L10",
+   "to": "L11",
+   "image": "lemon",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.93
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L11",
+   "to": "L12",
+   "type": "mots",
+   "background": "cartoon",
+   "mots": [
+    {
+     "text": "CAIRE · JUILLET 1964",
+     "at": "L11+0.3"
+    }
+   ]
+  },
+  {
+   "from": "L12",
+   "to": "fin",
+   "image": "kongo",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.6
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  }
+ ],
+ "music": {
+  "region": "nord",
+  "sections": [
+   [
+    0,
+    "L1",
+    "mineur",
+    4.4,
+    1
+   ],
+   [
+    "L1",
+    "L5",
+    "mineur",
+    4.0,
+    2
+   ],
+   [
+    "L5",
+    "L6",
+    "mineur",
+    3.6,
+    3
+   ],
+   [
+    "L6",
+    "L11",
+    "mineur",
+    4.0,
+    2
+   ],
+   [
+    "L11",
+    "fin",
+    "sauta",
+    4.2,
+    1
+   ]
+  ],
+  "hits": [
+   [
+    "L5",
+    0.9
+   ]
+  ]
+ },
+ "flash": [
+  "L5"
+ ],
+ "labels": [
+  {
+   "text": "CARICATURE SUR LE PARTAGE DU CONGO",
+   "from": "L1+0.2",
+   "to": "L2-0.1"
+  },
+  {
+   "text": "RATIFICATION ALLEMANDE DE L'ACTE · 1885",
+   "from": "L2+0.2",
+   "to": "L3-0.1"
+  },
+  {
+   "text": "CAMPAGNE DU NIL · 1898",
+   "from": "L3+0.2",
+   "to": "L4-0.1"
+  },
+  {
+   "text": "UN ABABDA · PHOTO ACTUELLE",
+   "from": "L4+0.2",
+   "to": "L5-0.1"
+  },
+  {
+   "text": "LEO VON CAPRIVI, CHANCELIER ALLEMAND",
+   "from": "L6+0.2",
+   "to": "L7-0.1"
+  },
+  {
+   "text": "BATHURST, GAMBIE · VERS 1900",
+   "from": "L8+0.2",
+   "to": "L9-0.1"
+  },
+  {
+   "text": "LEMON STREET, BATHURST · VERS 1900",
+   "from": "L10+0.2",
+   "to": "L11-0.1"
+  }
+ ],
+ "stamps": [],
+ "keywords": [
+  "Berlin",
+  "Bir Tawil",
+  "Caprivi",
+  "Gambie",
+  "22e parallèle",
+  "2 060",
+  "749",
+  "1964"
+ ],
+ "caption": "Une ligne droite sur la carte a coupé des peuples en deux, et Berlin n'a presque rien tracé. Série : Les grands événements de l'Afrique contemporaine. Fallait-il garder ces frontières héritées ou les redessiner ? #histoire #afrique",
+ "commentaire": "Bir Tawil, la bande de Caprivi ou la Gambie : quelle frontière te paraît la plus absurde ? Dis pourquoi.",
+ "choix_short": {
+  "candidates": [
+   "Sujet de l'épisode long de la semaine : pas de scène neuve à tirer sans doublon",
+   "Une personnalité à vraie voix libre : aucune voix libre sur les frontières trouvée",
+   "3 frontières africaines tracées à la règle : sujet imposé"
+  ],
+  "pris": "3 frontières tracées à la règle",
+  "pourquoi": "Affaire imposée au lancement : trois cas concrets (Bir Tawil, Caprivi, Gambie), un chiffre fort (2 060 km² sans pays) et un contre-pied sourcé (Berlin n'a presque rien tracé)."
+ },
+ "note_voix_archives": "29/12/2026 : recherche de voix libres (Nkrumah, Nyerere, Haïlé Sélassié, OUA 1963) sur Commons : des mots isolés en dagbani et en twi, des interviews tanzaniennes récentes et le discours de Sélassié à l'ONU en 1968, qui ne parle pas des frontières. Aucun discours libre sur les frontières ou l'OUA trouvé, aucun fichier écouté : récit au narrateur seul, sans carton citation (aucune citation exacte vérifiée).",
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/BHOorJ6h0BA",
+   "vues": 817000,
+   "reprend": "question de géographie en une phrase (« pourquoi… »), ~60 s, cartes ; ici une ligne droite qui intrigue. Transcription indisponible : jugé sur titre et miniature."
+  },
+  {
+   "url": "https://www.youtube.com/shorts/CZy2oXYvXiI",
+   "vues": 1600000,
+   "reprend": "titre-paradoxe concret, ~70 s, une histoire vraie à chute simple. Transcription indisponible."
+  },
+  {
+   "url": "https://www.youtube.com/shorts/OqbVyIfT2Uw",
+   "vues": 515000,
+   "reprend": "explication d'un nom ou d'une forme que tout le monde voit sans la comprendre, ~70 s. Transcription indisponible."
+  }
+ ],
+ "rarete": {
+  "recherche": "frontières africaines tracées à la règle",
+  "verdict": "non vérifié (Short)",
+  "videos": [],
+  "angle": "Trois lignes concrètes plutôt qu'un discours général, et Berlin remis à sa place."
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Berlin_Conference (ouverture le 15 novembre 1884, Acte général du 26 février 1885, 14 pays dont les États-Unis, aucun pays africain invité ; frontières fixées à la conférence : région du Congo seulement ; l'essentiel des frontières prend sa forme plus de vingt ans après)",
+  "https://en.wikipedia.org/wiki/Bir_Tawil (accord du 19 janvier 1899 : Soudan au sud du 22e parallèle ; ligne administrative du 4 novembre 1902 selon l'usage des tribus, pâturages des Ababdas ; 2 060 km² ; ni l'Égypte ni le Soudan ne la réclament)",
+  "https://en.wikipedia.org/wiki/Caprivi_Strip (traité Heligoland-Zanzibar de 1890, accès au Zambèze, chancelier Caprivi ; fleuve non navigable jusqu'à l'océan ; bande aujourd'hui en Namibie)",
+  "https://germanhistorydocs.org/en/wilhelmine-germany-and-the-first-world-war-1890-1918/anglo-german-treaty-heligoland-zanzibar-treaty-july-1-1890.pdf (accès libre au Zambèze par une bande d'au moins vingt milles anglais)",
+  "https://en.wikipedia.org/wiki/The_Gambia%E2%80%93Senegal_border (convention du 10 août 1889 ; environ 10 km de chaque rive ; frontière de 749 km)",
+  "https://fr.wikipedia.org/wiki/Gambie (littoral de 80 km)",
+  "https://citizenshiprightsafrica.org/ahgres-16i-border-disputes-among-african-states/ (résolution AHG/Res.16(I), Le Caire, 17-21 juillet 1964 : respect des frontières héritées à l'indépendance)",
+  "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/cyclical-history-in-the-gambiacasamance-borderlands-refuge-settlement-and-islam-from-c-1880-to-the-present/A859A4A8741B3B6010D09120DF956D9E (Wolofs, Mandingues, Peuls de part et d'autre de la frontière)"
+ ],
+ "carte": "animee"
+}

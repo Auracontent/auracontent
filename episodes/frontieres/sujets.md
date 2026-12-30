@@ -339,6 +339,7 @@ Rois, reines, guerriers, explorateurs, commerçants, savants, diplomates et pers
 - [ ] La crise du Darfour : origines et conséquences d'un conflit au Soudan
 - [ ] L'Union africaine : de l'OUA à un nouveau projet continental
 - [ ] Les frontières africaines : comment elles ont façonné les États contemporains — épisode phare : les lignes droites tracées à la règle
+  - short : 2026-12-29-frontieres-a-la-regle
 - [ ] Les grandes migrations africaines contemporaines : causes, routes et transformations sociales
 
 ## Hors série : Histoires extraordinaires à découvrir

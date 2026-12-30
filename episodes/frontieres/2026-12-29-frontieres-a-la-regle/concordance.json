@@ -1,0 +1,110 @@
+[
+ {
+  "plan": 0,
+  "accord": "partiel",
+  "vu": "Des diplomates réunis autour d'une table",
+  "pourquoi": "Montre la conférence de Berlin, pas la ligne.",
+  "t": 2.665,
+  "dit": "Cette ligne droite sur la carte a coupé des peuples entiers en deux.",
+  "cle": "48ea1d6a2b62"
+ },
+ {
+  "plan": 1,
+  "accord": "partiel",
+  "vu": "Caricature du partage du Congo",
+  "pourquoi": "Illustre le partage du Congo, pas la réunion.",
+  "t": 9.14,
+  "dit": "On accuse Berlin : en 1884, quatorze pays y parlent de l'Afrique, sans y inviter aucun pays africain.",
+  "cle": "67c445dc48ac"
+ },
+ {
+  "plan": 2,
+  "accord": "oui",
+  "vu": "Un document officiel de traité de ratification",
+  "pourquoi": "Montre un traité officiel comme mentionné dans le texte.",
+  "t": 15.65,
+  "dit": "Berlin fixe surtout des règles. Les lignes viennent ensuite, traité après traité.",
+  "cle": "5c638fb1e149"
+ },
+ {
+  "plan": 3,
+  "accord": "partiel",
+  "vu": "Un militaire et un cheval de campagne",
+  "pourquoi": "Montre la campagne militaire, pas l'accord de frontière.",
+  "t": 22.265,
+  "dit": "Premier cas. Le 19 janvier 1899, Londres et Le Caire placent le Soudan au sud du 22e parallèle.",
+  "cle": "769ab04f784a"
+ },
+ {
+  "plan": 4,
+  "accord": "oui",
+  "vu": "Un homme appartenant au peuple des Ababdas",
+  "pourquoi": "Montre un membre du peuple Ababda mentionné.",
+  "t": 28.355,
+  "dit": "En 1902, une seconde ligne suit plutôt les pâturages des Ababdas.",
+  "cle": "9258ed4db801"
+ },
+ {
+  "plan": 5,
+  "accord": "oui",
+  "vu": "Carte représentant la région de Bir Tawil",
+  "pourquoi": "Carte illustrant le territoire frontalier évoqué.",
+  "t": 33.605000000000004,
+  "dit": "Entre les deux : 2 060 kilomètres carrés que ni l'Égypte ni le Soudan ne réclament.",
+  "cle": "9c4f81486abf"
+ },
+ {
+  "plan": 6,
+  "accord": "partiel",
+  "vu": "Portrait du chancelier allemand Leo von Caprivi",
+  "pourquoi": "Portrait du chancelier, pas la bande de terre.",
+  "t": 39.85,
+  "dit": "Deuxième cas. En 1890, l'Allemagne obtient une bande de terre pour rejoindre le Zambèze.",
+  "cle": "3e843c30e125"
+ },
+ {
+  "plan": 7,
+  "accord": "oui",
+  "vu": "Carte montrant la bande de Caprivi rouge",
+  "pourquoi": "Carte illustrant directement la bande de terre évoquée.",
+  "t": 46.115,
+  "dit": "Mais le fleuve, coupé de chutes, ne mène pas à l'océan. La bande existe toujours, en Namibie.",
+  "cle": "75be8e09737b"
+ },
+ {
+  "plan": 8,
+  "accord": "partiel",
+  "vu": "Photographie ancienne d'une rue à Bathurst, Gambie.",
+  "pourquoi": "Montre la Gambie en 1900 mais pas le tracé frontalier de 1889.",
+  "t": 53.32,
+  "dit": "Troisième cas. En 1889, la France et la Grande-Bretagne tracent la Gambie à dix kilomètres de chaque rive de son fleuve.",
+  "cle": "15d79f7daa03"
+ },
+ {
+  "plan": 9,
+  "accord": "oui",
+  "vu": "Carte montrant la Gambie et le Sénégal avec frontières.",
+  "pourquoi": "La carte illustre parfaitement les longueurs de frontières et de côte.",
+  "t": 60.760000000000005,
+  "dit": "Résultat : 749 kilomètres de frontière avec le Sénégal, et seulement 80 de côte.",
+  "cle": "86f532fe11bb"
+ },
+ {
+  "plan": 10,
+  "accord": "partiel",
+  "vu": "Photographie d'une rue de Bathurst vers 1900 avec passants.",
+  "pourquoi": "Montre le pays mais ne montre pas spécifiquement les peuples cités.",
+  "t": 65.95,
+  "dit": "Wolofs, Mandingues et Peuls vivent des deux côtés.",
+  "cle": "2981adf7812d"
+ },
+ {
+  "plan": 12,
+  "accord": "partiel",
+  "vu": "Gravure historique de dignitaires en réunion autour d'une table.",
+  "pourquoi": "Montre des décideurs d'époque mais pas directement la ligne sur carte.",
+  "t": 76.3745,
+  "dit": "Cette ligne droite sur la carte, ils ont choisi de la garder.",
+  "cle": "c928f8b4d60f"
+ }
+]
