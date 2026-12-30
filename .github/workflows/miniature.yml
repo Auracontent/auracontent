@@ -55,7 +55,7 @@ jobs:
           uv run python -m auracontent.channels.frontieres.cli "episodes/frontieres/$ep" miniature --texte "$TEXTE" --ia "$IMAGE_IA" --seed "$SEED" | tee essai.txt
           cat essai.txt >> "$GITHUB_STEP_SUMMARY"
           mkdir -p essai && cp "episodes/frontieres/$ep/build/essai-miniature.jpg" essai/
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: miniature
           path: essai/
