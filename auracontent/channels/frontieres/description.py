@@ -12,7 +12,9 @@ import urllib.parse
 from collections import defaultdict
 from pathlib import Path
 
+LIBRE = re.compile(r"(?i)public domain|domaine public|cc0|^pd|no known restrictions|met open access")
 MAX_CHARS = 4500
+MAX_SHORT = 2000                         # la même légende part sur TikTok (2 200 signes au plus)
 SIGNATURE = "Abonne-toi à Avant les Frontières pour explorer l'histoire de l'Afrique : un roi, un objet, un royaume."
 
 
@@ -52,7 +54,7 @@ def credits_line(credits: dict) -> str:
     by_author: dict[str, set] = defaultdict(set)
     for c in credits.values():
         lic = (c.get("license") or "").strip()
-        if re.search(r"(?i)public domain|domaine public|cc0|^pd|no known restrictions|met open access", lic):
+        if LIBRE.search(lic):
             free += 1
             continue
         by_author[_author(c.get("author"))].add(re.sub(r"(?i)\bigo\b", "IGO", lic))
@@ -88,6 +90,39 @@ def videos_liees(plan: dict) -> str:
 
 def miniature_line(plan: dict) -> str:
     return "Miniature : image créée en partie par IA, ce n'est pas une archive." if plan.get("miniature_decor") or plan.get("miniature_ia") else ""
+
+
+def _json(f: Path) -> dict:
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
+def build_short(episode: Path, legende: str) -> str:
+    """Description d'un Short (30/12/2026) : la légende d'abord, puis en deux ou trois lignes les sources et les auteurs des images,
+    des voix et des sons (CC BY et CC BY-SA l'exigent). Trop long : les sources se résument, jamais les crédits."""
+    from .paroles import credits_text
+    plan, cred = _json(episode / "plan.json"), _json(episode / "img" / "credits.json")
+    noms = [n for s in plan.get("sources", []) if (n := _source_name(s))]
+    noms = list(dict.fromkeys("Wikipédia" if n.startswith("Wikipédia") else n for n in noms))
+    images = {k: v for k, v in cred.items() if not k.startswith("parole:")}
+    cc: dict[str, set] = defaultdict(set); libres = 0
+    for c in images.values():
+        lic = (c.get("license") or "").strip()
+        if LIBRE.search(lic):
+            libres += 1
+        else:
+            cc[_author(c.get("author"))].add(lic)
+    im = [f"{a} ({', '.join(sorted(x))})" for a, x in sorted(cc.items(), key=lambda x: x[0].lower())]
+    if libres:
+        im.append(f"{libres} archive{'s' if libres > 1 else ''} du domaine public ou CC0")
+    sons = _json(episode / "build" / "sons.json").get("credits", [])
+    ia = miniature_line(plan)
+    lignes = ["Images : " + ", ".join(im) + "." if im else "", credits_text(cred), "Sons (Freesound) : " + ", ".join(sons) + "." if sons else "",
+              reconstitutions_line(episode, plan), ia]
+    for src in ("Sources : " + ", ".join(noms) + "." if noms else "", ""):
+        texte = legende.strip() + "\n\n" + "\n".join(x for x in [src, *lignes] if x)
+        if len(texte) <= MAX_SHORT:
+            break
+    return texte.strip()
 
 
 def build(episode: Path, extra_hashtags: str = "") -> str:

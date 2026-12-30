@@ -1,0 +1,62 @@
+name: 🖼️ Essai de miniature
+
+# Avant les Frontières : la miniature d'un épisode, seule. Ni voix, ni montage, ni publication ; rien n'est commité.
+# L'image est à télécharger en bas de la page du lancement (Artifacts).
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Dossier de l'épisode (ex. 2026-12-29-frontieres-a-la-regle) ; vide = le dernier Short"
+        required: false
+        default: ""
+      texte:
+        description: "Autre texte à essayer, lignes séparées par / (vide = celui de l'épisode)"
+        required: false
+        default: ""
+      image_ia:
+        description: "Image à créer par IA, décrite en anglais (vide = les images de l'épisode)"
+        required: false
+        default: ""
+      seed:
+        description: "Numéro de tirage de l'image IA (change-le pour une autre image)"
+        required: false
+        default: "1"
+
+permissions:
+  contents: read
+
+jobs:
+  miniature:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      WIKIMEDIA_CONTACT: ${{ secrets.WIKIMEDIA_CONTACT }}
+      EPISODE: ${{ inputs.episode }}
+      TEXTE: ${{ inputs.texte }}
+      IMAGE_IA: ${{ inputs.image_ia }}
+      SEED: ${{ inputs.seed }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: ⚡ Installer uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+      - name: 📦 Installer les dépendances
+        run: uv sync --locked --group default --group media
+      - name: 🖼️ Composer la miniature
+        run: |
+          cd episodes/frontieres
+          nom="$(basename "${EPISODE:-$(ls -d 20*/ | tail -1)}")"
+          ep="$nom"; [ -d "$ep" ] || ep="longs/$nom"
+          cd ../..
+          uv run python -m auracontent.channels.frontieres.cli "episodes/frontieres/$ep" miniature --texte "$TEXTE" --ia "$IMAGE_IA" --seed "$SEED" | tee essai.txt
+          cat essai.txt >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p essai && cp "episodes/frontieres/$ep/build/essai-miniature.jpg" essai/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: miniature
+          path: essai/
+          retention-days: 14
