@@ -1,0 +1,260 @@
+{
+ "slug": "frais-bancaires-suisse",
+ "format": "vertical",
+ "theme": "suisse",
+ "sujet": "Frais bancaires",
+ "title": "Les frais bancaires que ta banque te fait payer (par un bonhomme)",
+ "caption": "Commission d'intervention : jusqu'à 8 € par opération et 80 € par mois. Va lire le tarif de ta banque. #finance #argent #fraisbancaires #budget #banque",
+ "sources": {
+  "bdf": {
+   "name": "Banque de France : Les frais bancaires (plafonds de la commission d'intervention)",
+   "url": "https://www.banque-france.fr/fr/a-votre-service/particuliers/connaitre-pratiques-bancaires-assurance/compte-frais/les-frais-bancaires"
+  }
+ },
+ "voice": {
+  "engine": "gemini",
+  "name": "Achird",
+  "pause": 0.25,
+  "tempo": 1.03,
+  "style": "Dry, frank, confident French voice. Short sentences that land like facts, a hint of irony, never an advert. Crisp and rhythmic; a tiny silence before each big number."
+ },
+ "lines": [
+  {
+   "text": "Ta banque se paie dès que ton compte coince.",
+   "pause": 0.6
+  },
+  {
+   "text": "Ça s'appelle la commission d'intervention."
+  },
+  {
+   "text": "Chaque fois qu'une dépense passe en négatif, elle facture.",
+   "pause": 0.4
+  },
+  {
+   "text": "Jusqu'à 8 € par opération.",
+   "say": "Jusqu'à huit euros par opération.",
+   "source": "bdf"
+  },
+  {
+   "text": "Et jusqu'à 80 € par mois.",
+   "say": "Et jusqu'à quatre-vingts euros par mois.",
+   "source": "bdf",
+   "pause": 0.4
+  },
+  {
+   "text": "80 € par mois, ça fait 960 € sur l'année.",
+   "say": "Quatre-vingts euros par mois, ça fait neuf cent soixante euros sur l'année.",
+   "calc": "80 x 12 = 960",
+   "pause": 0.6
+  },
+  {
+   "text": "Le problème, ce n'est pas le découvert."
+  },
+  {
+   "text": "C'est que personne ne lit le tarif.",
+   "pause": 0.5
+  },
+  {
+   "text": "Chaque banque fixe son prix, sous ce plafond.",
+   "source": "bdf"
+  },
+  {
+   "text": "Il est écrit dans sa brochure tarifaire.",
+   "pause": 0.3
+  },
+  {
+   "text": "Et ton cerveau préfère ne pas regarder."
+  },
+  {
+   "text": "Si t'es en situation fragile, c'est 4 € par opération et 20 € par mois.",
+   "say": "Si t'es en situation fragile, c'est quatre euros par opération et vingt euros par mois.",
+   "source": "bdf",
+   "pause": 0.5
+  },
+  {
+   "text": "Alors l'astuce : cherche la ligne « commission d'intervention » chez ta banque."
+  },
+  {
+   "text": "Active l'alerte de solde, si ton appli en propose une."
+  },
+  {
+   "text": "Tu vois le négatif arriver avant la facture.",
+   "pause": 0.6
+  },
+  {
+   "text": "La suite : le paiement en plusieurs fois, ce qu'il coûte vraiment."
+  }
+ ],
+ "scenes": [
+  {
+   "type": "barres",
+   "from": 0,
+   "titre": [
+    "ta banque",
+    "se paie"
+   ],
+   "valeurs": [
+    43,
+    35,
+    27,
+    19,
+    11,
+    -11
+   ],
+   "rouge": 5,
+   "at": [
+    0,
+    "L0@0.12",
+    "L0@0.24",
+    "L0@0.36",
+    "L0@0.48",
+    "w:coince@L0"
+   ]
+  },
+  {
+   "type": "mots",
+   "from": "L1",
+   "debout": true,
+   "mots": [
+    "commission",
+    "d'intervention"
+   ],
+   "at": [
+    "w:commission@L1-0.15",
+    "w:commission@L1+0.25"
+   ]
+  },
+  {
+   "type": "chiffre",
+   "from": "L3",
+   "valeur": "8",
+   "unite": "€",
+   "note": "par opération, au maximum",
+   "valeur_at": "L3+0.1",
+   "note_at": "w:par@L3",
+   "source": "bdf"
+  },
+  {
+   "type": "carres",
+   "from": "L4",
+   "n": 10,
+   "vaut": "8 €",
+   "total": "80",
+   "total_at": "w:80@L4",
+   "source": "bdf"
+  },
+  {
+   "type": "chiffre",
+   "from": "w:960@L5-0.1",
+   "valeur": "960",
+   "unite": "€",
+   "plein": false,
+   "note": "12 mois x 80 €",
+   "valeur_at": "w:960@L5-0.1",
+   "note_at": "w:sur@L5"
+  },
+  {
+   "type": "mots",
+   "from": "L7",
+   "fond": "noir",
+   "mots": [
+    "personne",
+    "ne lit",
+    "le tarif"
+   ],
+   "rouge": 2,
+   "at": [
+    "w:personne@L7",
+    "w:ne@L7",
+    "w:tarif@L7"
+   ]
+  },
+  {
+   "type": "tableau",
+   "from": "L8",
+   "fond": "blanc",
+   "titre": "tarifs",
+   "lignes": [
+    "Tenue de compte",
+    "Carte bancaire",
+    "Virement",
+    "Commission d'intervention",
+    "Opposition"
+   ],
+   "rouge": 3,
+   "rouge_at": "w:écrit@L9"
+  },
+  {
+   "type": "face",
+   "from": "L11",
+   "gauche": {
+    "valeur": "4 €",
+    "nom": "par opération, situation fragile"
+   },
+   "droite": {
+    "valeur": "20 €",
+    "nom": "par mois, situation fragile"
+   },
+   "rouge": 1,
+   "at": [
+    "w:4@L11",
+    "w:20@L11"
+   ],
+   "source": "bdf"
+  },
+  {
+   "type": "mots",
+   "from": "L12",
+   "mots": [
+    "cherche",
+    "la ligne"
+   ],
+   "rouge": 1,
+   "at": [
+    "w:cherche@L12",
+    "w:ligne@L12"
+   ]
+  },
+  {
+   "type": "barres",
+   "from": "L13",
+   "fond": "noir",
+   "valeurs": [
+    66,
+    58,
+    50,
+    42,
+    23
+   ],
+   "seuil": 25,
+   "seuil_at": "w:alerte@L13",
+   "seuil_nom": "alerte",
+   "at": [
+    "L13",
+    "L13@0.12",
+    "L13@0.24",
+    "L13@0.36",
+    "w:négatif@L14"
+   ]
+  },
+  {
+   "type": "fin",
+   "from": "L15",
+   "rappel": [
+    {
+     "valeur": "8 €",
+     "note": "par opération"
+    },
+    {
+     "valeur": "80 €",
+     "note": "par mois"
+    },
+    {
+     "valeur": "960 €",
+     "note": "par an"
+    }
+   ],
+   "next": "le paiement en plusieurs fois"
+  }
+ ]
+}

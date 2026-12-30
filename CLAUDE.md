@@ -89,11 +89,13 @@ Quand on te demande un short « bonhomme » pour Le Fric en Clair (tâche `finan
 ou à la main), suis **docs/finance.md** à la lettre.
 Modèle : `episodes/finance/essais/inflation-style-casual/plan.json` (style de la section 8). Moteur : `auracontent/channels/finance/` (CLI `python -m auracontent.channels.finance.cli`).
 
+- **Depuis le 01/01/2027 (demande du créateur) : style « suisse »** (`"theme": "suisse"`, `suisse.py`, docs/finance.md section 9 ; modèle
+  `episodes/finance/essais/frais-bancaires-suisse/plan.json`) : grille, une police, un seul rouge, **ni bonhomme ni personnages**.
 - Chaque chiffre de la voix porte `source`, `calc` ou `exemple` (montant fictif dit comme un exemple) ; jamais d'ordre
   d'investir, de produit recommandé ni d'« abonne-toi ».
 - Chaque épisode tient la suite annoncée par le précédent (`cli episodes/finance suite`, champ `suite_de`) ;
   un sujet imposé est `hors_suite` et réannonce la même suite.
-- Le bonhomme est celui du logo de Le Fric en Clair (blanc, corps plein, pièce d'or, « ?! ») ; ton franc, « sans langue
+- Épisodes d'avant : le bonhomme est celui du logo de Le Fric en Clair (blanc, corps plein, pièce d'or, « ?! ») ; ton franc, « sans langue
   de bois ». Ne copie jamais le personnage d'une autre chaîne.
 - Le contrôle de la planche `stills.jpg` est obligatoire, comme pour les autres formats réalisés.
 - Ce format ne touche à rien des autres chaînes (ni leur moteur, ni leurs épisodes, ni leur config) ; son moteur a sa

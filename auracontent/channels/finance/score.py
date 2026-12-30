@@ -30,7 +30,36 @@ def _hat():
     return np.random.default_rng(1).standard_normal(len(t)) * np.exp(-t * 90) * 0.05
 
 
+def _marimba(k: int, d: float = 0.4):
+    t = np.arange(int(d * SR)) / SR; w = 2 * np.pi * 440 * 2 ** ((k - 69) / 12)
+    return (np.sin(w * t) + 0.35 * np.sin(3.93 * w * t) * np.exp(-t * 32)) * np.exp(-t * 11) * np.minimum(1, t / 0.002)
+
+
+def pulsation(dur: float, bpm: int = 120) -> np.ndarray:
+    """Style suisse : une pulsation régulière (marimba, basse, grosse caisse sourde), sèche, sans nappe."""
+    out = np.zeros(int(dur * SR) + 2 * SR); pas = 60 / bpm / 4; n = 0
+    motif = (57, None, 60, 64, None, 62, None, 67, 57, None, 60, 65, None, 64, 62, None)
+
+    def add(t, x, g):
+        i = int(t * SR); out[i:i + len(x)] += x * g
+    while n * pas < dur:
+        t, k, mesure = n * pas, motif[n % 16], n // 16; bas = (0, -4, 3, -2)[(mesure // 2) % 4]
+        if k:
+            add(t, _marimba(k + 12), 0.16)
+        if n % 8 in (0, 3, 6):
+            add(t, _marimba(33 + bas, 0.3), 0.5)
+        if n % 4 == 0 and mesure:
+            add(t, _kick(), 0.8)
+        if n % 4 == 2 and mesure >= 2:
+            add(t, _hat(), 1.6)
+        n += 1
+    out = out[: int(dur * SR)]; fo = min(int(0.8 * SR), len(out)); out[-fo:] *= np.linspace(1, 0, fo)
+    return out / (np.abs(out).max() or 1) * 0.5
+
+
 def music(dur: float, mood: str = "calme", bpm: int = 92) -> np.ndarray:
+    if mood == "suisse":
+        return pulsation(dur)
     out = np.zeros(int(dur * SR) + SR)
     beat = 60 / bpm
     chords = CHORDS.get(mood, CHORDS["calme"])

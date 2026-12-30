@@ -769,31 +769,30 @@ jobs:
           allowed_bots: "github-actions,github-actions[bot]"
           claude_args: "--max-turns 200 --allowedTools Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
           prompt: |
-            Tu es le réalisateur de « Le Fric en Clair » (ex-Capital Simple), format « expliqué par un bonhomme ». Nous sommes le ${{ steps.ep.outputs.date }}.
-            Lis CLAUDE.md puis docs/finance.md en entier, et le modèle episodes/finance/essais/inflation-style-casual/plan.json.
+            Tu es le réalisateur de « Le Fric en Clair » (ex-Capital Simple). Nous sommes le ${{ steps.ep.outputs.date }}.
+            Lis CLAUDE.md puis docs/finance.md en entier, et le modèle episodes/finance/essais/frais-bancaires-suisse/plan.json.
             AVANT D'ÉCRIRE (section 0 de la doc) : lis .tendances/finance/tendances.md, regarde chaque miniature
             (Read sur .tendances/finance/<id>.jpg) et lis chaque transcription (.tendances/finance/<id>.txt). Relève ce
             que font les plus vus (accroche des 2 premières secondes, première image, durée et mots par seconde, rythme
             des images, fin, titre) et fais pareil ; note-le dans plan.json, champ "inspiration". Ne copie ni texte,
-            ni titre, ni personnage : ton sujet, tes chiffres sourcés, ton bonhomme.
-            STYLE OBLIGATOIRE (section 8 de la doc) : "theme": "blanc", "sous_titres": true, voix Gemini dirigée
-            ("engine": "gemini", "name": "Achird", une consigne "style" propre au sujet), ouverture directe sur une scène
-            « objets » (pas de grand titre d'accroche), une image nouvelle toutes les 1 à 3 s, un casting de personnages
-            ("persos") qui change selon ce que dit la voix, des objets avec des yeux, une carte "citation" quand une source
-            le permet. N'utilise plus le style fond noir ni la voix de Rémy.
+            ni titre, ni personnage : ton sujet, tes chiffres sourcés, ton style.
+            STYLE OBLIGATOIRE (section 9 de la doc) : "theme": "suisse", "sujet", voix Gemini dirigée ("engine": "gemini",
+            "name": "Achird", une consigne "style" propre au sujet). Ni bonhomme ni personnages. Trouve d'abord ce que le rouge
+            représente dans ce sujet et fais-le grandir ; une scène nouvelle toutes les 3 à 6 s, jamais deux du même type de
+            suite, une "citation" quand une source le permet.
             Lance d'abord : uv run python -m auracontent.channels.finance.cli episodes/finance suite
             ${{ github.event.inputs.topic != '' && format('Sujet imposé : « {0} ». L''épisode est hors suite : mets "hors_suite": "sujet imposé" et réannonce à la fin la suite promise s''il y en a une (section 1).', github.event.inputs.topic) || 'S''il affiche une suite promise, c''est ton sujet (avec "suite_de") ; sinon choisis le sujet toi-même (section 1).' }}
 
             Crée le dossier episodes/finance/${{ steps.ep.outputs.date }}-<slug court>/ et réalise le short :
             recherche et vérification de chaque fait (WebSearch, WebFetch), plan.json complet (voix avec « say »,
-            scènes, réactions du bonhomme, légende), puis :
+            scènes, légende), puis :
               uv run python -m auracontent.channels.finance.cli <dossier> check
               uv run python -m auracontent.channels.finance.cli <dossier> voice      (une seule fois si elle réussit)
               uv run python -m auracontent.channels.finance.cli <dossier> stills
             Lis stills.jpg, corrige plan.json et relance stills jusqu'à ce que la planche soit propre (section 6).
             Ne relance « voice » que si tu as changé le texte d'une phrase.
             Ne lance PAS « render » ni « upload » : l'étape suivante du workflow s'en charge.
-            Termine par : git add <dossier> ; git commit -m "feat(finance): bonhomme <slug>" ; git pull --rebase ; git push.
+            Termine par : git add <dossier> ; git commit -m "feat(finance): short <slug>" ; git pull --rebase ; git push.
             Si quelque chose bloque (fait invérifiable, voix indisponible), écris <dossier>/PROBLEME.md,
             commite-le et arrête-toi : jamais de vidéo au rabais.
 
