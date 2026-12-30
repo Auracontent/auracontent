@@ -1,0 +1,294 @@
+{
+ "slug": "refus-droit-au-compte",
+ "format": "vertical",
+ "theme": "suisse",
+ "sujet": "Droit au compte",
+ "suite_de": "2026-12-30-ficp-fichage-duree",
+ "title": "Une banque refuse de t'ouvrir un compte ? Le droit au compte",
+ "caption": "Refus d'ouverture de compte : la banque doit te remettre une attestation, la Banque de France désigne une banque sous 24 h, qui ouvre le compte sous 3 jours. #finance #argent #banque #droitaucompte #lefricenclair",
+ "commentaire": "On t'a déjà refusé l'ouverture d'un compte ? Qu'est-ce qu'on t'a répondu ?",
+ "mood": "calme",
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/O25xueo0Lf4",
+   "vues": 562000,
+   "reprend": "un gros chiffre au centre dès la 1re image, lisible sans le son ; ici le NON de la banque en énorme dès l'image 0 ; transcription refusée par YouTube : jugé sur titre et miniature"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/iqOZdPLnskk",
+   "vues": 271000,
+   "reprend": "question de coût / de droit écrite en gros en haut de la 1re image, ~55 s"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/mfDqYbw2KpU",
+   "vues": 180000,
+   "reprend": "règle pratique du quotidien en ~50 s, texte blanc gros et lisible, fin sur la suite"
+  }
+ ],
+ "sources": {
+  "bdf": {
+   "name": "Banque de France, « Les bénéficiaires de la procédure de droit au compte » : attestation de refus remise gratuitement ; désignation d'une agence sous 24 heures après réception du dossier complet ; ouverture sous trois jours ; services bancaires de base gratuits",
+   "url": "https://www.banque-france.fr/fr/a-votre-service/particuliers/droit-au-compte-bancaire"
+  },
+  "bdf2": {
+   "name": "Banque de France, droit au compte (intervenants sociaux) : services bancaires de base (carte de paiement, virements, prélèvements, relevés, retraits), gratuits ; ouverture sous un délai maximum de trois jours",
+   "url": "https://www.banque-france.fr/fr/a-votre-service/intervenants-sociaux/droit-au-compte"
+  }
+ },
+ "voice": {
+  "engine": "gemini",
+  "name": "Achird",
+  "pause": 0.25,
+  "tempo": 1.03,
+  "style": "Dry, frank, confident French voice, like someone telling a friend a refusal is not the end of the road. Short sentences that land like facts, a hint of irony on the bank's refusal, then calmer and reassuring on the procedure. Crisp and rhythmic; a tiny silence before each delay."
+ },
+ "lines": [
+  {
+   "text": "Une banque peut te refuser un compte.",
+   "pause": 0.6
+  },
+  {
+   "text": "Mais elle n'a pas le dernier mot.",
+   "pause": 0.4
+  },
+  {
+   "text": "Elle doit te remettre gratuitement un refus écrit.",
+   "source": "bdf"
+  },
+  {
+   "text": "Ça s'appelle l'attestation de refus.",
+   "pause": 0.3
+  },
+  {
+   "text": "Avec elle, tu saisis la Banque de France.",
+   "source": "bdf",
+   "pause": 0.4
+  },
+  {
+   "text": "Dossier complet : elle désigne une banque sous 24 heures.",
+   "say": "Dossier complet : elle désigne une banque sous vingt-quatre heures.",
+   "source": "bdf"
+  },
+  {
+   "text": "Cette banque doit t'ouvrir le compte sous 3 jours.",
+   "say": "Cette banque doit t'ouvrir le compte sous trois jours.",
+   "source": "bdf2",
+   "pause": 0.4
+  },
+  {
+   "text": "Un refus, puis quelques jours, et tu as ton compte.",
+   "pause": 0.5
+  },
+  {
+   "text": "Le problème, ce n'est pas le refus."
+  },
+  {
+   "text": "C'est de croire qu'il est définitif.",
+   "pause": 0.5
+  },
+  {
+   "text": "Et ce compte n'est pas au rabais."
+  },
+  {
+   "text": "Carte de paiement, virements, prélèvements, relevés : gratuits.",
+   "source": "bdf2",
+   "pause": 0.4
+  },
+  {
+   "text": "L'astuce : demande l'attestation de refus, et garde-la."
+  },
+  {
+   "text": "C'est elle qui ouvre la procédure.",
+   "pause": 0.6
+  },
+  {
+   "text": "La suite : le surendettement, le dossier à la Banque de France."
+  }
+ ],
+ "scenes": [
+  {
+   "type": "mots",
+   "from": 0,
+   "mots": [
+    "une banque",
+    "te dit non"
+   ],
+   "rouge": 1,
+   "at": [
+    0,
+    "w:refuser@L0"
+   ]
+  },
+  {
+   "type": "face",
+   "from": "L1",
+   "gauche": {
+    "valeur": "NON",
+    "nom": "la banque"
+   },
+   "droite": {
+    "valeur": "DROIT",
+    "nom": "au compte"
+   },
+   "rouge": 1,
+   "at": [
+    "L1",
+    "w:dernier@L1"
+   ]
+  },
+  {
+   "type": "citation",
+   "from": "L2",
+   "texte": "elle doit dans ce cas vous remettre gratuitement une attestation de refus d'ouverture de compte",
+   "surligne": "attestation de refus",
+   "surligne_at": "w:attestation@L3",
+   "source": "bdf",
+   "source_nom": "Banque de France"
+  },
+  {
+   "type": "mots",
+   "from": "L3",
+   "fond": "noir",
+   "debout": true,
+   "mots": [
+    "attestation",
+    "de refus"
+   ],
+   "at": [
+    "w:attestation@L3-0.1",
+    "w:refus@L3"
+   ]
+  },
+  {
+   "type": "tableau",
+   "from": "L4",
+   "fond": "blanc",
+   "titre": "la procédure",
+   "lignes": [
+    "Refus de la banque",
+    "Attestation de refus",
+    "Dossier Banque de France",
+    "Banque désignée",
+    "Compte ouvert"
+   ],
+   "rouge": 2,
+   "rouge_at": "w:Banque@L4"
+  },
+  {
+   "type": "chiffre",
+   "from": "L5",
+   "valeur": "24",
+   "unite": "h",
+   "note": "pour désigner une banque",
+   "valeur_at": "w:24@L5-0.1",
+   "note_at": "w:désigne@L5",
+   "source": "bdf"
+  },
+  {
+   "type": "face",
+   "from": "L6",
+   "gauche": {
+    "valeur": "24 h",
+    "nom": "la banque est désignée"
+   },
+   "droite": {
+    "valeur": "3 jours",
+    "nom": "le compte est ouvert"
+   },
+   "rouge": 1,
+   "at": [
+    "L6-0.2",
+    "w:3@L6"
+   ],
+   "source": "bdf2"
+  },
+  {
+   "type": "barres",
+   "from": "L7",
+   "titre": [
+    "un refus,",
+    "puis un compte"
+   ],
+   "valeurs": [
+    -30,
+    -18,
+    -6,
+    8,
+    24,
+    40
+   ],
+   "rouge": 0,
+   "at": [
+    "L7",
+    "L7@0.4",
+    "L7@0.8",
+    "L7@1.2",
+    "L7@1.6",
+    "L7@2.0"
+   ]
+  },
+  {
+   "type": "mots",
+   "from": "L8",
+   "fond": "noir",
+   "mots": [
+    "le refus",
+    "n'est pas",
+    "définitif"
+   ],
+   "rouge": 2,
+   "at": [
+    "w:refus@L8",
+    "w:pas@L8+0.1",
+    "w:définitif@L9"
+   ]
+  },
+  {
+   "type": "tableau",
+   "from": "L10",
+   "fond": "blanc",
+   "titre": "services de base",
+   "lignes": [
+    "Carte de paiement",
+    "Virements",
+    "Prélèvements",
+    "Relevés de compte"
+   ],
+   "rouge": 0,
+   "rouge_at": "w:gratuits@L11"
+  },
+  {
+   "type": "mots",
+   "from": "w:garde-la@L12-0.15",
+   "mots": [
+    "garde",
+    "l'attestation"
+   ],
+   "rouge": 1,
+   "at": [
+    "w:garde-la@L12-0.15",
+    "L13"
+   ]
+  },
+  {
+   "type": "fin",
+   "from": "L14",
+   "rappel": [
+    {
+     "valeur": "24 h",
+     "note": "désignation"
+    },
+    {
+     "valeur": "3 j",
+     "note": "ouverture du compte"
+    },
+    {
+     "valeur": "0 €",
+     "note": "services de base"
+    }
+   ],
+   "kicker": "la suite :",
+   "next": "le surendettement : le dossier à la Banque de France"
+  }
+ ]
+}
