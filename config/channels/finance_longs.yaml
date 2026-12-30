@@ -1,0 +1,17 @@
+# Vidéos longues du Fric en Clair (30/12/2026, demande du créateur) : 16:9, style suisse, docs/finance.md section 10.
+# Dossier Hugging Face à part : une vidéo longue ne prend jamais la place du Short du jour. File vide = rien n'est publié, sans erreur.
+# Même chaîne YouTube et mêmes secrets que finance ; pas de TikTok (vidéo horizontale). Uniquement des NOMS de variables, jamais de secret.
+channel_name: "finance_longs"
+enabled: true
+
+publish:
+  hf_repo: "soradata/AIShortvideos"
+  hf_folder: "finance-longs"
+  ordre: "file"                # la plus ancienne pas encore publiée d'abord (marque .publie sur Hugging Face)
+  age_max_jours: 14
+  zernio_key_env: "ZERNIO_API_KEY_FINANCE"
+  platforms:
+    - {platform: youtube, account_env: YOUTUBE_ACCOUNT_ID_FINANCE}
+  fallback_hashtags: "#finance #argent #budget #lefricenclair"
+  brand_hashtag: "#lefricenclair"
+  caption_footer: "Le Fric en Clair : l'argent, sans langue de bois.\nContenu pédagogique, pas un conseil en investissement."

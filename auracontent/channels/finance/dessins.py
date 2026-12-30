@@ -88,7 +88,46 @@ def essence(t, montant="", **_):
     t.bloc(90, 530, 330, 34, NOIR); t.trait([(390, 330), (452, 330), (452, 470), (510, 470), (510, 200), (456, 140)], 20, NOIR); t.bloc(158, 270, 194, 12, GRIS)
 
 
-OBJETS = {f.__name__: f for f in (telephone, ticket, carte, cafe, courses, abonnement, essence)}
+def banque(t, montant="", **_):
+    t.poly([(40, 190), (300, 50), (560, 190)], NOIR); t.bloc(60, 200, 480, 40, NOIR)
+    for i in range(4):
+        t.bloc(92 + i * 118, 260, 62, 210, NOIR if i % 2 == 0 else GRIS)
+    t.bloc(40, 490, 520, 50, NOIR); t.texte(montant, 300, 528, 38, BLANC, ancre="ms", larg=460)
+
+
+def maison(t, montant="", **_):
+    t.poly([(30, 290), (300, 70), (570, 290)], NOIR); t.bloc(410, 90, 60, 120, NOIR); t.bloc(100, 290, 400, 270, NOIR)
+    t.bloc(150, 420, 90, 140, GRIS); t.texte(montant, 372, 400, 62, BLANC, ancre="ms", larg=230)
+
+
+def voiture(t, montant="", **_):
+    t.poly([(150, 250), (220, 140), (410, 140), (480, 250)], NOIR); t.poly([(196, 250), (240, 172), (302, 172), (302, 250)], PALE); t.poly([(322, 250), (322, 172), (392, 172), (436, 250)], PALE)
+    t.bloc(40, 250, 520, 150, NOIR, 20); t.rond(160, 400, 62, NOIR); t.rond(160, 400, 28, PALE); t.rond(440, 400, 62, NOIR); t.rond(440, 400, 28, PALE)
+    t.texte(montant, 300, 350, 66, BLANC, ancre="ms", larg=360)
+
+
+def billets(t, montant="", rouge=False, **_):
+    t.bloc(100, 130, 460, 230, PALE); t.bloc(70, 180, 460, 230, GRIS); t.bloc(40, 230, 460, 230, ROUGE if rouge else NOIR)
+    t.bloc(70, 260, 40, 12, GRIS); t.bloc(430, 418, 40, 12, GRIS); t.texte(montant, 270, 374, 82, BLANC, ancre="ms", larg=400)
+
+
+def contrat(t, montant="", titre="contrat", rouge=False, **_):
+    t.bloc(100, 20, 400, 560, BLANC); t.bloc(100, 20, 400, 16, NOIR); t.texte(titre, 140, 110, 48, NOIR, larg=320)
+    for i, w in enumerate((320, 290, 310, 250, 320, 280)):
+        t.bloc(140, 150 + i * 36, w, 12, PALE)
+    t.bloc(100, 384, 400, 70, ROUGE if rouge else NOIR); t.texte(montant, 140, 434, 40, BLANC, larg=330); t.trait([(320, 540), (350, 500), (372, 540), (400, 506), (450, 530)], 7, NOIR)
+
+
+def colis(t, montant="", **_):
+    t.bloc(70, 170, 460, 370, NOIR); t.bloc(70, 170, 460, 70, GRIS); t.bloc(260, 170, 80, 150, PALE); t.texte(montant, 300, 440, 76, BLANC, ancre="ms", larg=400)
+
+
+def calendrier(t, montant="", titre="", rouge=False, **_):
+    t.bloc(70, 90, 460, 470, BLANC); t.bloc(70, 90, 460, 110, ROUGE if rouge else NOIR); t.bloc(160, 50, 26, 80, NOIR); t.bloc(414, 50, 26, 80, NOIR)
+    t.texte(titre, 300, 164, 46, BLANC, 700, "ms", 400); t.texte(montant, 300, 440, 210, NOIR, ancre="ms", larg=400)
+
+
+OBJETS = {f.__name__: f for f in (telephone, ticket, carte, cafe, courses, abonnement, essence, banque, maison, voiture, billets, contrat, colis, calendrier)}
 
 
 @lru_cache(maxsize=128)

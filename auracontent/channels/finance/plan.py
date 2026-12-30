@@ -35,6 +35,7 @@ SCENE_TYPES = ("accroche", "compteur", "notifications", "choix", "repartition", 
 FORMATS = ("vertical", "paysage")
 # mots prononcés : Short de 40 à 65 s ; vidéo longue de 3 à 12 min
 WORDS = {"vertical": (90, 165), "paysage": (400, 1700)}
+SUISSE_LONG = (850, 1700)            # vidéo longue en style suisse : environ 6 à 11 min
 
 __all__ = ["PlanError", "check", "check_refs", "check_suite", "pending_promise", "validate"]
 
@@ -63,8 +64,8 @@ def check(plan: dict) -> list[str]:
             errs.append(f"source {k!r} : il faut name et url (http...)")
     lines = plan["lines"]
     words = sum(spoken_words(ln) for ln in lines)
-    lo, hi = WORDS[fmt]
-    if not lo <= words <= hi:
+    lo, hi = SUISSE_LONG if fmt == "paysage" and est_suisse else WORDS[fmt]
+    if not lo <= words <= hi and not plan.get("extrait"):          # « extrait » : ouverture modèle, jamais publiée
         errs.append(f"voix de {words} mots prononcés : il en faut {lo} à {hi} pour le format {fmt}")
     for i, ln in enumerate(lines):
         text = ln.get("text", "")
@@ -175,7 +176,7 @@ def check(plan: dict) -> list[str]:
         errs.append("accroche : titre de 30 caractères au plus (2 lignes énormes, lisibles en une seconde)")
     if lines and len(lines[0].get("text", "").split()) > 10:
         errs.append("phrase 0 (l'accroche) : 10 mots au plus, elle doit claquer dès la 1re seconde")
-    if scenes and scenes[-1].get("type") != "fin":
+    if scenes and scenes[-1].get("type") != "fin" and not plan.get("extrait"):
         errs.append("la dernière scène est la carte de fin (type « fin »)")
     if len(plan.get("title", "")) > 70:
         errs.append("title : 70 caractères au plus")

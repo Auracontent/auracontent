@@ -394,7 +394,9 @@ class Renderer:
             for j, l in enumerate(titre):
                 self.ecrit(l, x0, y0 + 10 + a + j * c, c, k=self.vient(s["t0"] + .1 * j) if self.i else 1)
             y0 += int(a + len(titre) * c + 10); h = y1 - y0
-        nom = 58 if any(o.get("nom") for o in objs) else 0; pas = w / n; cote = int(min(pas - 24, h - nom - 8)); ats = self.ats(s, n, .05, .45)
+        pile = self.fmt == "vertical" and n > 1                   # Short : l'un sous l'autre, le nom en grand à côté
+        nom = 58 if any(o.get("nom") for o in objs) and not pile else 0; pas = w / n
+        cote = int(min(h / n - 18, w * .42)) if pile else int(min(pas - 24, h - nom - 8)); ats = self.ats(s, n, .05, .45)
         for i, o in enumerate(objs):
             k = 1.0 if self.i == 0 and i == 0 else self.vient(ats[i], .3)
             if k <= 0:
@@ -409,6 +411,12 @@ class Renderer:
                     champs.pop("total", None)
             im = dessin(o["objet"], cote, **champs); bas = y1 - nom; vu = int(cote * k)
             im = im.crop((0, 0, cote, max(1, vu))); X = x0 + i * pas + (pas - cote) / 2 * (0 if n > 1 else 1)
+            if pile:
+                y = y0 + i * h / n; self.im.paste(im, (round(x0), round(y + (1 - k) * 60)), im); lib = str(o.get("nom") or "")
+                if lib:
+                    self.ecrit(lib, x0 + cote + 36, y + cote * .60, corps_max([lib], w - cote - 36, cote, 96), None, self.vient(ats[i] + .1))
+                self.pave(x0, y + h / n - 6, w * k, 3, self.trame)
+                continue
             self.im.paste(im, (round(X), round(bas - vu)), im)
             if o.get("nom"):
                 self.ecrit(o["nom"], X, y1 - 10, corps_max([o["nom"]], pas - 24, 60, 40, 700), None, self.vient(ats[i] + .15), 700)
@@ -440,7 +448,8 @@ class Renderer:
         d.text((marge, Hf - 48), "Extrait de la source, mis en page par la chaîne", font=police(26, 500), fill=(150, 149, 143), anchor="ls")
         e0 = min(h / Hf, w * .8 / L); e1 = w / L; ech = e0 + (e1 - e0) * z; pe = self.vient(s["t0"], .3); cy = sum(bande) / len(bande) if bande else Hf / 2
         im = page.resize((round(L * ech), round(Hf * ech)), Image.LANCZOS); X = x0 + (w - im.width) / 2
-        Y = (y0 + (h - Hf * e0) / 2) * (1 - z) + min(y0, max(y1 - Hf * e1, (y0 + y1) / 2 - cy * e1)) * z + (1 - pe) * h
+        pres = y0 + (h - Hf * e1) / 2 if Hf * e1 <= h else min(y0, max(y1 - Hf * e1, (y0 + y1) / 2 - cy * e1))
+        Y = (y0 + (h - Hf * e0) / 2) * (1 - z) + pres * z + (1 - pe) * h
         haut = max(0, round(y0 - Y)); bas = min(im.height, round(y1 - Y))
         self.pave(x0, y0, w, h, self.trame if self.fond != NOIR else (38, 38, 38))
         if bas > haut:
@@ -517,8 +526,36 @@ def _textes(v, n: int, long: int) -> bool:
     return isinstance(v, list) and 1 <= len(v) <= n and all(isinstance(x, str) and 0 < len(x) <= long for x in v)
 
 
+LONG_QUESTION_MOTS = 90              # format long : LA question est posée dans les ~30 premières secondes
+LONG_MOTS_PAR_SCENE = 24             # au plus : une image nouvelle toutes les ~8 s
+LONG_PREUVES, LONG_OBJETS, LONG_REPERES = 3, 6, (3, 7)
+
+
+def problemes_long(plan: dict) -> list[str]:
+    """Format long (16:9) : une enquête, trois natures d'image, des chapitres."""
+    errs, mots, question = [], 0, None; scenes, lines = plan["scenes"], plan["lines"]
+    for ln in lines:
+        mots += len(ln.get("text", "").split())
+        if question is None and "?" in ln.get("text", ""):
+            question = mots
+    if question is None or question > LONG_QUESTION_MOTS:
+        errs.append(f"format long : LA question de l'épisode est dite avant le {LONG_QUESTION_MOTS}e mot")
+    n = {k: sum(s.get("type") == k for s in scenes) for k in TYPES}
+    if n["preuve"] + n["citation"] < LONG_PREUVES:
+        errs.append(f"format long : au moins {LONG_PREUVES} scènes « preuve » ou « citation » (le texte exact d'une source)")
+    if n["objets"] < LONG_OBJETS:
+        errs.append(f"format long : au moins {LONG_OBJETS} scènes « objets » (la vie de tous les jours, pas seulement des chiffres)")
+    if len(scenes) < mots / LONG_MOTS_PAR_SCENE:
+        errs.append(f"format long : {len(scenes)} scènes pour {mots} mots, il en faut au moins {int(mots / LONG_MOTS_PAR_SCENE) + 1}")
+    rep = [ln["repere"] for ln in lines if str(ln.get("repere") or "").strip()]
+    if not LONG_REPERES[0] <= len(rep) <= LONG_REPERES[1] or not str(lines[0].get("repere") or "").strip() or any(len(r) > 50 for r in rep):
+        errs.append("format long : \"repere\" (chapitre YouTube, 50 signes) sur la 1re phrase et au début de chaque partie, 3 à 7 en tout")
+    return errs
+
+
 def problemes(plan: dict) -> list[str]:
-    errs = []; scenes = plan["scenes"]; sources = plan.get("sources") or {}
+    from .dessins import OBJETS
+    errs = []; scenes = plan["scenes"]; sources = plan.get("sources") or {}; long = plan.get("format") == "paysage"
     if not 0 < len(str(plan.get("sujet") or "")) <= 24:
         errs.append("« sujet » : 1 à 24 signes, écrit en haut de l'image (« Frais bancaires »)")
     for j, s in enumerate(scenes):
@@ -575,6 +612,29 @@ def problemes(plan: dict) -> list[str]:
                 e("« texte » (phrase exacte, 25 mots au plus), « source » et « source_nom »")
             elif s.get("surligne") and s["surligne"] not in t:
                 e("« surligne » doit être un morceau exact de la citation")
+        elif k == "objets":
+            o = s.get("objets") or []; n = len(o)
+            if not 1 <= n <= 3 or any(not isinstance(x, dict) or x.get("objet") not in OBJETS for x in o):
+                e(f"« objets » : 1 à 3 parmi {', '.join(OBJETS)}"); continue
+            if s.get("titre") is not None and (not _textes(s["titre"], 3, 14) or n > 1 and long):
+                e("« titre » : 1 à 3 lignes de 14 signes, avec un seul objet en 16:9")
+            for x in o:
+                if len(str(x.get("montant", ""))) > 10 or len(str(x.get("nom", ""))) > 22 or len(str(x.get("titre", ""))) > 12:
+                    e("objet : « montant » 10 signes, « nom » 22, « titre » 12 au plus")
+                if ("de" in x) != ("a" in x):
+                    e("objet : « de » et « a » ensemble (le montant défile)")
+                li = x.get("lignes") or []
+                if len(li) > 5 or any(not isinstance(v, list) or len(v) != 2 for v in li) or x.get("lignes_at") and len(x["lignes_at"]) != len(li):
+                    e("ticket : « lignes » [[nom, montant], …] (5 au plus), autant de « lignes_at »"); continue
+                som = [_nombre(v[1]) for v in li]
+                if x.get("total") and som and None not in som and abs(sum(som) - (_nombre(x["total"]) or 0)) > .01:
+                    e(f"ticket : les lignes font {sum(som):.2f}, pas {x['total']}")
+        elif k == "preuve":
+            t = str(s.get("texte") or "")
+            if not t or len(t.split()) > 45 or not s.get("source") or not s.get("source_nom") or not s.get("reference"):
+                e("« texte » (mot pour mot, 45 mots au plus, coupes marquées « […] »), « source », « source_nom », « reference » (article, page, date)")
+            elif not s.get("surligne") or s["surligne"] not in t:
+                e("« surligne » : le morceau exact qui prouve ce que dit la voix")
         elif k == "fin":
             if not 0 < len(str(s.get("next", ""))) <= 60:
                 e("« next » (le sujet du prochain épisode, 60 signes au plus)")
@@ -590,17 +650,21 @@ def problemes(plan: dict) -> list[str]:
     if not any(s.get("type") in ("chiffre", "carres", "face") or s.get("montre") for s in scenes):
         errs.append("au moins une scène qui montre un vrai montant (chiffre, carres, face, ou barres avec « montre »)")
     for a, b in zip(scenes, scenes[1:]):
-        if a.get("type") == b.get("type"):
+        if a.get("type") == b.get("type") and (a["type"] != "objets" or [x.get("objet") for x in a.get("objets") or []] == [x.get("objet") for x in b.get("objets") or []]):
             errs.append(f"deux scènes « {a.get('type')} » de suite : change de forme"); break
-    return errs
+    if not long and not any(s.get("type") == "objets" for s in scenes):
+        errs.append("au moins une scène « objets » : une situation de tous les jours, pas seulement des chiffres")
+    return errs + (problemes_long(plan) if long and not plan.get("extrait") else [])
 
 
 def reperes(x, chemin: str = "") -> list[tuple[str, object]]:
     """Toutes les références de temps d'une scène (`from`, `at`, `…_at`)."""
     out = []
     for k, v in x.items() if isinstance(x, dict) else ():
-        if k == "from" or k == "at" or k.endswith("_at"):
+        if k in ("from", "at") or k.endswith("_at"):
             out += [(chemin + k, r) for r in (v if isinstance(v, list) else [v])]
         elif isinstance(v, dict):
             out += reperes(v, f"{chemin}{k}.")
+        elif isinstance(v, list):
+            out += [r for x in v if isinstance(x, dict) for r in reperes(x, f"{chemin}{k}.")]
     return out

@@ -67,6 +67,8 @@ def check(ep: Path) -> None:
         errs = plan_mod.check_suite(plan, ep.parent, ep.name)
         if errs:
             raise plan_mod.PlanError("suite des épisodes :\n  - " + "\n  - ".join(errs))
+    if ep.parent.name == "longs" and (plan.get("theme"), plan.get("format")) != ("suisse", "paysage"):
+        raise plan_mod.PlanError("vidéo longue : \"theme\": \"suisse\" et \"format\": \"paysage\" (docs/finance.md, section 10)")
     if (ep / "voice" / "timing.json").exists():
         tl, _r = _timeline(ep)
         errs = plan_mod.check_refs(plan, tl)
@@ -191,12 +193,25 @@ def render(ep: Path, workers: int | None = None) -> Path:
     return final
 
 
-def caption(plan: dict, channel: str = "finance") -> str:
+def chapitres(ep: Path) -> str:
+    """Chapitres YouTube d'une vidéo longue (`repere` sur les phrases) ; "" s'il y en a moins de 3 ou s'ils sont trop courts."""
+    tl, _r = _timeline(ep)
+    pts = [(0.0 if i == 0 else a, ln["repere"].strip()) for i, ((a, _b, _t), ln) in enumerate(zip(tl.lines, tl.plan["lines"], strict=True))
+           if str(ln.get("repere") or "").strip()]
+    fins = [p[0] for p in pts[1:]] + [tl.dur]
+    if len(pts) < 3 or any(b - a < 10 for (a, _), b in zip(pts, fins, strict=True)):
+        return ""
+    return "\n".join(f"{int(a) // 60}:{int(a) % 60:02d} {nom}" for a, nom in pts)
+
+
+def caption(plan: dict, channel: str = "finance", chap: str = "") -> str:
     from auracontent.channels.config import load_channel_config
     from auracontent.services.publishing.caption import apply_caption_footer, apply_hashtag_rules
 
     cfg = load_channel_config(channel).get("publish", {})
     text = plan["caption"]
+    if chap:                                           # les hashtags du plan restent en tête de description
+        text += "\n\nChapitres :\n" + chap
     if plan.get("sources"):
         text += "\n\nSources : " + " ; ".join(s["name"] for s in plan["sources"].values())
     text = apply_caption_footer(text, cfg.get("caption_footer"))
@@ -209,6 +224,8 @@ def upload(ep: Path, channel: str = "finance") -> str:
 
     plan = _load_plan(ep)
     plan_mod.validate(plan)
+    if plan.get("extrait"):
+        raise RuntimeError("extrait modèle (\"extrait\": true) : jamais publié")
     timing = json.loads((ep / "voice" / "timing.json").read_text(encoding="utf-8"))
     if timing.get("source") == "estimée":
         raise RuntimeError("voix estimée (--preview) : relancer « voice » sans --preview avant de publier")
@@ -216,8 +233,14 @@ def upload(ep: Path, channel: str = "finance") -> str:
     if not videos:
         raise RuntimeError("aucune vidéo dans out/ : lancer render d'abord")
     cfg = load_channel_config(channel).get("publish", {})
+    long = plan.get("format") == "paysage"
+    couverture = ep / "out" / "cover.jpg"
+    if long:                                           # la 1re scène, complète : la miniature à poser sur YouTube
+        _tl, r = _timeline(ep)
+        Image.fromarray(r.frame(int((r.scenes[0]["t1"] - 0.2) * FPS))).resize((1280, 720), Image.LANCZOS).save(couverture, quality=92)
     return upload_video(str(videos[-1]), plan["title"], cfg["hf_repo"], cfg.get("hf_folder", channel),
-                        caption(plan, channel), comment=plan.get("commentaire"))
+                        caption(plan, channel, chapitres(ep) if long else ""), title=plan["title"] if long else None,
+                        cover=str(couverture) if long else None, comment=plan.get("commentaire"))
 
 
 def main(argv=None) -> int:

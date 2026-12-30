@@ -44,13 +44,15 @@ def pulsation(dur: float, bpm: int = 120) -> np.ndarray:
         i = int(t * SR); out[i:i + len(x)] += x * g
     while n * pas < dur:
         t, k, mesure = n * pas, motif[n % 16], n // 16; bas = (0, -4, 3, -2)[(mesure // 2) % 4]
-        if k:
+        # vidéo longue : la musique respire (plein, marimba seule, basse seule, plein), jamais 10 min à plat
+        etat = (0, 1, 0, 2)[(mesure // 12) % 4] if dur > 120 else 0
+        if k and etat != 2:
             add(t, _marimba(k + 12), 0.16)
-        if n % 8 in (0, 3, 6):
+        if n % 8 in (0, 3, 6) and etat != 1:
             add(t, _marimba(33 + bas, 0.3), 0.5)
-        if n % 4 == 0 and mesure:
+        if n % 4 == 0 and mesure and etat == 0:
             add(t, _kick(), 0.8)
-        if n % 4 == 2 and mesure >= 2:
+        if n % 4 == 2 and mesure >= 2 and etat == 0:
             add(t, _hat(), 1.6)
         n += 1
     out = out[: int(dur * SR)]; fo = min(int(0.8 * SR), len(out)); out[-fo:] *= np.linspace(1, 0, fo)
@@ -94,6 +96,21 @@ def _write(path: Path, x: np.ndarray) -> None:
         w.writeframes(pcm.tobytes())
 
 
+def effets(cues: list[tuple[float, str, float]], dur: float) -> np.ndarray:
+    """Tous les bruitages sur une seule piste (une vidéo longue en a des centaines : trop d'entrées pour ffmpeg)."""
+    out = np.zeros(int(dur * SR) + SR, np.float32); sons: dict[str, np.ndarray | None] = {}
+    for at, name, gain in cues:
+        if name not in sons:
+            p = SFX / name
+            raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(p), "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"],
+                                 capture_output=True, check=True).stdout if p.exists() else b""
+            sons[name] = np.frombuffer(raw, np.int16).astype(np.float32) / 32768 if raw else None
+        x = sons[name]; i = max(0, int(at * SR))
+        if x is not None and i < len(out):
+            j = min(len(out), i + len(x)); out[i:j] += x[: j - i] * gain
+    return out
+
+
 def build(episode: Path, dur: float, lead: float, cues: list[tuple[float, str, float]], mood: str = "calme") -> Path:
     """Écrit build/mix.wav : voix (décalée de `lead`), musique à -22 dB sous la voix, effets aux instants `cues`."""
     work = episode / "build"
@@ -104,16 +121,10 @@ def build(episode: Path, dur: float, lead: float, cues: list[tuple[float, str, f
     parts = [f"[0:a]adelay={int(lead * 1000)}|{int(lead * 1000)},aresample={SR}[vo]",
              "[1:a]volume=0.22[mu]"]
     labels = ["[vo]", "[mu]"]
-    n = 2
-    for k, (at, name, gain) in enumerate(cues):
-        p = SFX / name
-        if not p.exists():
-            continue
-        inputs += ["-i", str(p)]
-        ms = max(0, int(at * 1000))
-        parts.append(f"[{n}:a]aresample={SR},volume={gain},adelay={ms}|{ms}[s{k}]")
-        labels.append(f"[s{k}]")
-        n += 1
+    fx = effets(cues, dur); pic = max(1.0, float(np.abs(fx).max()))      # ramené sous 0 dB dans le fichier, remis à son niveau au mixage
+    _write(work / "sfx.wav", fx / pic)
+    inputs += ["-i", str(work / "sfx.wav")]
+    parts.append(f"[2:a]volume={pic:.4f}[fx]"); labels.append("[fx]")
     parts.append(f"{''.join(labels)}amix=inputs={len(labels)}:normalize=0:duration=longest,apad,"
                  f"atrim=0:{dur:.3f},loudnorm=I=-14:TP=-1.5:LRA=11[out]")
     out = work / "mix.wav"

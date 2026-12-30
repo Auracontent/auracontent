@@ -244,14 +244,49 @@ Champs communs des scènes : `from`, `fond` (`papier` par défaut, `blanc`, `noi
 | `carres` | `n` (2 à 120), `vaut` (« 8 € »), `total`, `total_at` | une petite somme qui se répète ; `check` refait la multiplication |
 | `tableau` | `titre`, `lignes` (2 à 6), `valeurs`, `rouge`, `rouge_at` | une facture, un contrat, une liste de tarifs |
 | `face` | `gauche` / `droite` {`valeur`, `nom`}, `rouge` (0 ou 1) | deux montants face à face |
+| `objets` | `objets` (1 à 3) {`objet`, `montant`, `nom`, `rouge`}, `titre` (1 à 3 lignes de 14 signes, à côté d'un seul objet), `at` | la situation : ce que le spectateur vit |
+| `preuve` | `texte` (45 mots, mot pour mot, coupes « […] »), `surligne`, `source`, `source_nom`, `reference` (article, page, date), `zoom_at`, `surligne_at`, `surligne_seconds` | la source sur sa feuille, on s'approche, la phrase s'éclaire |
 | `citation` | `texte` (25 mots, exact), `surligne`, `surligne_at`, `source`, `source_nom` | la preuve : loi, brochure, Banque de France |
 | `fin` | `rappel` (3 {`valeur`, `note`} au plus), `next`, `kicker` | l'affiche à retenir et la suite |
 
 - **L'idée visuelle d'abord** : avant d'écrire les scènes, trouve ce que le rouge représente dans CE sujet (un carré = 8 € ; une barre = un mois ;
   une ligne = la clause cachée) et fais-le grandir. Une scène qui ne montre que des mots ne suffit pas.
+- **Trois natures d'image, toujours mélangées** (validé par le créateur, 30/12/2026) : les **chiffres** (barres, chiffre, carrés, face), les **objets**
+  du quotidien, les **preuves**. Un Short a au moins une scène `objets` (`check`), et une `preuve` dès qu'un texte officiel dit la règle.
+- **Objets** (`dessins.py`) : telephone, ticket, carte, cafe, courses, abonnement, essence, banque, maison, voiture, billets, contrat, colis, calendrier.
+  Le téléphone fait défiler un solde (`"de": 140, "a": -200, "compte_at"`) et passe au rouge sous zéro. Le ticket s'imprime ligne à ligne (`lignes`
+  [[nom, montant]], `lignes_at`, `total`, `total_at` ; `check` refait l'addition). Un objet montre ce que dit la voix, jamais un décor.
+- **Preuve** : ouvre la source (WebFetch) et recopie son texte **mot pour mot** ; vérifie qu'il est en vigueur. Jamais une phrase résumée, traduite ou
+  retrouvée de mémoire. Source illisible : pas de scène `preuve`, la voix dit la règle avec sa source.
 - **1re image** : le problème en 2 à 5 mots, énormes (`barres` avec `titre`, ou `mots`, ou `chiffre`). Lis-la comme une miniature.
 - **Une scène toutes les 3 à 6 s, jamais deux du même type de suite** (`check`). Un fond noir au retournement, une ou deux fois au plus.
 - **Barres sans `montre`** = un dessin : la voix ne les présente pas comme des données. Avec `montre`, la hauteur est le vrai montant (`check`).
 - Le premier élément d'une scène ouvre toujours la scène. Coupe donc la scène sur le mot qui l'amène (`"from": "w:960@L5-0.1"`).
 - **16:9** (`"format": "paysage"`, 400 à 1 700 mots) : mêmes scènes, mises en page seules.
 - Planche : refuse un texte trop petit au téléphone, une scène presque vide, un rouge qui ne veut rien dire.
+
+## 10. La vidéo longue (16:9, 6 à 11 minutes ; demande du créateur, 30/12/2026)
+
+Lancement : `generator_video.yml`, `channel` = `finance`, `finance_format` = `long` (`topic` pour imposer le sujet). Dossier :
+`episodes/finance/longs/<AAAA-MM-JJ>-<slug>/`. `"format": "paysage"`, `"theme": "suisse"`, mêmes scènes que la section 9. Modèle de ton, de rythme et de
+mélange d'images : `episodes/finance/essais/decouvert-ouverture-longue/plan.json` (une ouverture de 70 s ; son champ `"extrait": true` ne sert qu'à ce
+modèle : jamais dans un épisode). Déposée dans une file à part (`finance_longs`), publiée sur YouTube seulement. Elle ne compte pas dans la suite des
+Shorts ; son `next` est une question que l'épisode laisse ouverte.
+
+**Une enquête, pas une liste de conseils** (`check` vérifie les points en gras) :
+1. **0 à 30 s** : une situation que tout le monde vit, avec un montant (« Imagine : tu es à découvert de 200 €. »), le montant qui surprend, puis
+   **LA question de l'épisode, avant le 90e mot**. Une seule question pour toute la vidéo.
+2. **3 à 5 parties** : ce que tout le monde croit ; ce qui se passe vraiment (qui gagne de l'argent, comment) ; où c'est écrit (la preuve) ; ce que
+   ça fait sur un an ; ce que tu peux faire. Chaque partie finit sur un fait qui ouvre la suivante, une relance toutes les 60 à 90 s.
+3. **La réponse** à la question du début, dite clairement, avec le chiffre, puis un geste concret (une habitude, une ligne à chercher, une question à
+   poser). Jamais un produit ni un ordre d'investir (section 3).
+
+- **850 à 1 700 mots** ; vise 1 100. **`"repere"`** (titre de chapitre YouTube, 50 signes) sur la 1re phrase et au début de chaque partie, **3 à 7 en tout**.
+- **Au moins une scène pour 24 mots, 6 scènes `objets`, 3 scènes `preuve` ou `citation`**. En gros : 40 % de chiffres, 30 % d'objets, 30 % de preuves.
+- Le même exemple chiffré du début à la fin : ses montants restent cohérents d'une scène à l'autre (recalcule tout avant la voix).
+- Fond noir : la question, le retournement, la preuve ; pas ailleurs.
+- Un silence (`pause` de 0,8 à 1,2 s) après chaque grand chiffre et avant chaque nouvelle partie.
+- La voix est lue en prises de ~340 mots, coupées de préférence aux `repere`. Si une prise échoue, relance `voice` : les prises réussies sont gardées.
+- Sujets : un mécanisme qui se creuse (le vrai prix d'un découvert, comment une banque gagne de l'argent, ce que coûte un crédit sur 25 ans, pourquoi les
+  petits prélèvements ruinent un budget). Jamais un sujet déjà fait dans `longs/`.
+- `out/cover.jpg` : la 1re scène complète, à poser comme miniature sur YouTube. Écris cette scène comme une miniature.

@@ -9,6 +9,10 @@
   "bdf": {
    "name": "Banque de France : Les frais bancaires (plafonds de la commission d'intervention)",
    "url": "https://www.banque-france.fr/fr/a-votre-service/particuliers/connaitre-pratiques-bancaires-assurance/compte-frais/les-frais-bancaires"
+  },
+  "cmf": {
+   "name": "Code monétaire et financier, articles R. 312-4-1 et R. 312-4-2 (plafonds des commissions d'intervention)",
+   "url": "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006072026/"
   }
  },
  "voice": {
@@ -125,6 +129,29 @@
    ]
   },
   {
+   "type": "objets",
+   "from": "L2",
+   "objets": [
+    {
+     "objet": "courses",
+     "nom": "tes courses"
+    },
+    {
+     "objet": "abonnement",
+     "nom": "ton abonnement"
+    },
+    {
+     "objet": "essence",
+     "nom": "ton plein"
+    }
+   ],
+   "at": [
+    "L2",
+    "L2@0.3",
+    "L2@0.55"
+   ]
+  },
+  {
    "type": "chiffre",
    "from": "L3",
    "valeur": "8",
@@ -185,22 +212,17 @@
    "rouge_at": "w:écrit@L9"
   },
   {
-   "type": "face",
+   "type": "preuve",
    "from": "L11",
-   "gauche": {
-    "valeur": "4 €",
-    "nom": "par opération, situation fragile"
-   },
-   "droite": {
-    "valeur": "20 €",
-    "nom": "par mois, situation fragile"
-   },
-   "rouge": 1,
-   "at": [
-    "w:4@L11",
-    "w:20@L11"
-   ],
-   "source": "bdf"
+   "fond": "noir",
+   "source": "cmf",
+   "source_nom": "Code monétaire et financier",
+   "reference": "Article R. 312-4-2",
+   "texte": "Les plafonds spécifiques […] sont fixés à 4 euros par opération et à 20 euros par mois.",
+   "surligne": "4 euros par opération et à 20 euros par mois",
+   "zoom_at": "L11@0.35",
+   "surligne_at": "w:4@L11",
+   "surligne_seconds": 2.2
   },
   {
    "type": "mots",

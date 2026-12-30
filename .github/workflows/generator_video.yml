@@ -52,6 +52,11 @@ on:
         type: choice
         options: [short, long, shorts]
         default: short
+      finance_format:
+        description: "finance : court (Short vertical) ou long (vidéo de 6 à 11 min, 16:9, dans episodes/finance/longs/, publiée sur YouTube)"
+        type: choice
+        options: [court, long]
+        default: court
       bonhomme_upload:
         description: "finance : déposer sur Hugging Face pour le Publisher (décocher pour un essai)"
         type: boolean
@@ -726,13 +731,14 @@ jobs:
       group: director-finance
       cancel-in-progress: false
     runs-on: ubuntu-26.04
-    timeout-minutes: 75
+    timeout-minutes: ${{ (github.event.inputs.finance_format || github.event.client_payload.finance_format) == 'long' && 160 || 75 }}
     permissions:
       contents: write
       id-token: write
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       TOPIC: ${{ github.event.inputs.topic || '' }}
+      FORMAT: ${{ (github.event.inputs.finance_format || github.event.client_payload.finance_format) == 'long' && 'long' || 'court' }}
       GEMINI_API_KEY_FINANCE: ${{ secrets.GEMINI_API_KEY_FINANCE }}   # voix Gemini dirigée ("engine": "gemini")
     steps:
       - uses: actions/checkout@v7
@@ -767,10 +773,12 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           allowed_bots: "github-actions,github-actions[bot]"
-          claude_args: "--max-turns 200 --allowedTools Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
+          claude_args: "--max-turns ${{ (github.event.inputs.finance_format || github.event.client_payload.finance_format) == 'long' && 350 || 200 }} --allowedTools Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
           prompt: |
+            FORMAT DEMANDÉ : ${{ (github.event.inputs.finance_format || github.event.client_payload.finance_format) == 'long' && 'VIDÉO LONGUE (16:9, 6 à 11 minutes) : suis la section 10 de docs/finance.md, elle passe avant les règles du Short' || 'SHORT vertical (sections 0 à 4, 7 et 9 de docs/finance.md)' }}.
             Tu es le réalisateur de « Le Fric en Clair » (ex-Capital Simple). Nous sommes le ${{ steps.ep.outputs.date }}.
-            Lis CLAUDE.md puis docs/finance.md en entier, et le modèle episodes/finance/essais/frais-bancaires-suisse/plan.json.
+            Lis CLAUDE.md puis docs/finance.md en entier, et les modèles : episodes/finance/essais/frais-bancaires-suisse/plan.json
+            (Short) et episodes/finance/essais/decouvert-ouverture-longue/plan.json (ouverture d'une vidéo longue).
             AVANT D'ÉCRIRE (section 0 de la doc) : lis .tendances/finance/tendances.md, regarde chaque miniature
             (Read sur .tendances/finance/<id>.jpg) et lis chaque transcription (.tendances/finance/<id>.txt). Relève ce
             que font les plus vus (accroche des 2 premières secondes, première image, durée et mots par seconde, rythme
@@ -778,12 +786,13 @@ jobs:
             ni titre, ni personnage : ton sujet, tes chiffres sourcés, ton style.
             STYLE OBLIGATOIRE (section 9 de la doc) : "theme": "suisse", "sujet", voix Gemini dirigée ("engine": "gemini",
             "name": "Achird", une consigne "style" propre au sujet). Ni bonhomme ni personnages. Trouve d'abord ce que le rouge
-            représente dans ce sujet et fais-le grandir ; une scène nouvelle toutes les 3 à 6 s, jamais deux du même type de
-            suite, une "citation" quand une source le permet.
+            représente dans ce sujet et fais-le grandir ; mélange les trois natures d'image : chiffres, objets du quotidien,
+            preuves (le texte exact d'une source, lu dans la source elle-même). Une scène nouvelle toutes les 3 à 6 s.
             Lance d'abord : uv run python -m auracontent.channels.finance.cli episodes/finance suite
+            ${{ (github.event.inputs.finance_format || github.event.client_payload.finance_format) == 'long' && 'VIDÉO LONGUE : elle ne compte pas dans la suite des Shorts, ignore la suite promise (elle reste due au prochain Short) et n''écris ni "suite_de" ni "hors_suite" ; prends le sujet imposé s''il y en a un, sinon choisis-le (section 10).' || '' }}
             ${{ github.event.inputs.topic != '' && format('Sujet imposé : « {0} ». L''épisode est hors suite : mets "hors_suite": "sujet imposé" et réannonce à la fin la suite promise s''il y en a une (section 1).', github.event.inputs.topic) || 'S''il affiche une suite promise, c''est ton sujet (avec "suite_de") ; sinon choisis le sujet toi-même (section 1).' }}
 
-            Crée le dossier episodes/finance/${{ steps.ep.outputs.date }}-<slug court>/ et réalise le short :
+            Crée le dossier episodes/finance/${{ (github.event.inputs.finance_format || github.event.client_payload.finance_format) == 'long' && 'longs/' || '' }}${{ steps.ep.outputs.date }}-<slug court>/ et réalise la vidéo :
             recherche et vérification de chaque fait (WebSearch, WebFetch), plan.json complet (voix avec « say »,
             scènes, légende), puis :
               uv run python -m auracontent.channels.finance.cli <dossier> check
@@ -809,7 +818,8 @@ jobs:
             uv run python -m auracontent.channels.finance.cli "$E" voice
             uv run python -m auracontent.channels.finance.cli "$E" stills
           else
-            E=$(ls -d episodes/finance/${{ steps.ep.outputs.date }}-*/ 2>/dev/null | sort | tail -n 1)
+            D=episodes/finance; [ "$FORMAT" = long ] && D=episodes/finance/longs
+            E=$(ls -d "$D"/${{ steps.ep.outputs.date }}-*/ 2>/dev/null | sort | tail -n 1)
             E=${E%/}
           fi
           [ -n "$E" ] || { echo "::error::Aucun épisode créé aujourd'hui."; exit 1; }
@@ -831,7 +841,10 @@ jobs:
       # Dépôt sauf essai manuel (case bonhomme_upload décochée) ; le cron et `trigger-videos` déposent toujours
       - name: Déposer sur Hugging Face
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.bonhomme_upload != false }}
-        run: uv run python -m auracontent.channels.finance.cli "${{ steps.done.outputs.dir }}" upload --channel finance
+        run: |
+          E="${{ steps.done.outputs.dir }}"; C=finance
+          case "$E" in episodes/finance/longs/*) C=finance_longs ;; esac      # file à part, YouTube seulement
+          uv run python -m auracontent.channels.finance.cli "$E" upload --channel "$C"
 
       # Essai non publié : l'épisode ne compte pas dans la série (sa « suite » n'est pas due au suivant)
       - name: Marquer l'essai
@@ -839,7 +852,7 @@ jobs:
         run: |
           E="${{ steps.done.outputs.dir }}"
           # un dossier d'essai (episodes/finance/essais/...) est déjà hors de la suite : rien à marquer
-          case "$E" in episodes/finance/essais/*|episodes/finance/_*) echo "essai hors série : rien à marquer"; exit 0 ;; esac
+          case "$E" in episodes/finance/essais/*|episodes/finance/longs/*|episodes/finance/_*) echo "essai hors série : rien à marquer"; exit 0 ;; esac
           echo "Essai non publié (case bonhomme_upload décochée) : ignoré pour la suite des épisodes." > "$E/ESSAI.md"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -856,4 +869,6 @@ jobs:
             episodes/finance/*/out/*.mp4
             episodes/finance/*/stills.jpg
             episodes/finance/essais/*/out/*.mp4
+            episodes/finance/longs/*/out/*
+            episodes/finance/longs/*/stills.jpg
           if-no-files-found: warn

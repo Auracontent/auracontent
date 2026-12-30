@@ -90,7 +90,9 @@ ou à la main), suis **docs/finance.md** à la lettre.
 Modèle : `episodes/finance/essais/inflation-style-casual/plan.json` (style de la section 8). Moteur : `auracontent/channels/finance/` (CLI `python -m auracontent.channels.finance.cli`).
 
 - **Depuis le 01/01/2027 (demande du créateur) : style « suisse »** (`"theme": "suisse"`, `suisse.py`, docs/finance.md section 9 ; modèle
-  `episodes/finance/essais/frais-bancaires-suisse/plan.json`) : grille, une police, un seul rouge, **ni bonhomme ni personnages**.
+  `episodes/finance/essais/frais-bancaires-suisse/plan.json`) : grille, une police, un seul rouge, **ni bonhomme ni personnages** ;
+  trois natures d'image mélangées : chiffres, objets du quotidien (`dessins.py`), preuves (texte exact d'une source). Vidéos longues 16:9 :
+  `finance_format` = `long`, `episodes/finance/longs/`, file `finance_longs`, docs/finance.md section 10.
 - Chaque chiffre de la voix porte `source`, `calc` ou `exemple` (montant fictif dit comme un exemple) ; jamais d'ordre
   d'investir, de produit recommandé ni d'« abonne-toi ».
 - Chaque épisode tient la suite annoncée par le précédent (`cli episodes/finance suite`, champ `suite_de`) ;
