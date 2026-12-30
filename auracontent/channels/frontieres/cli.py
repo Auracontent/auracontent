@@ -299,6 +299,9 @@ def upload(episode: Path, channel: str) -> str:
     else:
         caption = plan.get("caption") or f"{plan.get('title', '')} {cfg.get('fallback_hashtags', '')}".strip()
     caption = apply_hashtag_rules(caption, cfg.get("brand_hashtag"), cfg.get("banned_hashtags", ()))
+    if plan.get("format") != "long":                # Short : sources et crédits sous la légende (30/12/2026)
+        from . import description
+        caption = description.build_short(episode, caption)
     title = plan.get("title") or episode.name
     cover = None
     try:                     # miniature personnalisée, posée sur YouTube après le traitement (youtube_thumbs.py)
@@ -377,6 +380,48 @@ def withdraw(episode: Path, garder_voix: bool = False) -> None:
 CHARTE_DEPUIS = "20261225"   # vidéos déposées à partir de ce jour : miniature déjà au style « documentaire »
 
 
+def _cle_miniature(plan: dict) -> str | None:
+    return plan.get("miniature_image") or next(
+        (s["image"] for s in plan.get("shots", []) if s.get("image") in (plan.get("images") or {})
+         and s.get("type", "image") in ("image", "citation")), None)
+
+
+def _leger(ep: Path, plan: dict, key: str, tmp: Path) -> None:
+    """Dans `tmp`, l'épisode réduit à sa miniature : un plan, les seules archives qu'elle montre, un minutage (faux si besoin)."""
+    import shutil
+    (tmp / "voice").mkdir(parents=True)
+    lines = [{k: v for k, v in ln.items() if k != "parole"} for ln in plan.get("lines") or [{"text": "Essai."}]]
+    if (ep / "voice" / "timing.json").exists():
+        shutil.copy(ep / "voice" / "timing.json", tmp / "voice" / "timing.json")
+    else:                                # minutage perdu (Mandela, 24/12/2026) ou pas encore de voix : inutile pour une image
+        (tmp / "voice" / "timing.json").write_text(json.dumps({"duration": 3.0 * len(lines), "lines": [
+            {"t0": 3.0 * i, "t1": 3.0 * i + 2.8, "text": ln.get("text", "")} for i, ln in enumerate(lines)]}))
+    first = next((s for s in plan.get("shots", []) if s.get("image") == key), {})
+    vues = dict.fromkeys((key, plan.get("miniature_fond"), *(plan.get("miniature_images") or []), *(plan.get("miniature_photos") or []),
+                          *(c.get("image") for c in plan.get("miniature_calques") or [])))
+    light = {k: v for k, v in plan.items() if k not in ("films", "reconstitutions", "paroles", "shots", "images")}
+    light["images"] = {k: plan["images"][k] for k in vues if k in (plan.get("images") or {})}
+    light["reconstitutions"] = {k: plan["reconstitutions"][k] for k in vues if k in (plan.get("reconstitutions") or {})}
+    light["lines"] = lines
+    light["shots"] = [{"from": 0, "to": "fin", "image": key, "keys": first.get("keys") or [[0, 0.5, 0.45, 0.75], [1, 0.5, 0.45, 0.7]]}]
+    (tmp / "plan.json").write_text(json.dumps(light, ensure_ascii=False), encoding="utf-8")
+
+
+def essai_miniature(ep: Path, out: Path, change: dict | None = None) -> tuple[Path, list[str]]:
+    """Essaie la miniature d'un épisode, sans voix, sans montage et sans rien publier ; `change` remplace des champs du plan
+    (texte, image IA…). Rend l'image et ce qui ne va pas. Lancement : miniature.yml, ou `cli <épisode> miniature`."""
+    import tempfile
+    from . import miniatures
+    plan = {**json.loads((ep / "plan.json").read_text(encoding="utf-8")), **(change or {})}
+    key = _cle_miniature(plan)
+    if not key:
+        raise SystemExit("aucune archive pour la miniature : \"miniature_image\"")
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td) / ep.name; _leger(ep, plan, key, tmp); commons.fetch(tmp)
+        r = Renderer(tmp, load(tmp)); r.cover(out)
+    return out, miniatures.problemes(plan) * bool(plan.get("miniature_style")) + getattr(r, "alertes_miniature", [])
+
+
 def rattraper_miniatures(root: Path, max_n: int = 25, budget_s: float = 660.0) -> int:
     """Miniatures des épisodes déjà déposés sans miniature (avant le 23/12/2026, ou miniature ratée à l'upload) :
     seule l'image d'ouverture est retéléchargée (dans un dossier temporaire, rien n'est versionné), la miniature est
@@ -417,28 +462,12 @@ def rattraper_miniatures(root: Path, max_n: int = 25, budget_s: float = 660.0) -
         old_style = hf.rsplit("/", 1)[-1][:8] < CHARTE_DEPUIS and mark not in files[repo]
         if hf not in files[repo] or (jpg in files[repo] and not old_style):
             continue
-        key = plan.get("miniature_image") or next(
-            (s["image"] for s in plan.get("shots", []) if s.get("image") in (plan.get("images") or {})
-             and s.get("type", "image") in ("image", "citation")), None)
+        key = _cle_miniature(plan)
         if not key:
             print(f"   ⏭️ {ep.name} : aucune archive pour la miniature"); continue
-        first = next((s for s in plan.get("shots", []) if s.get("image") == key), {})
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td) / ep.name
-            (tmp / "voice").mkdir(parents=True)
-            if (ep / "voice" / "timing.json").exists():
-                shutil.copy(ep / "voice" / "timing.json", tmp / "voice" / "timing.json")
-            else:                                # minutage perdu (Mandela, 24/12/2026) : inutile pour une image
-                (tmp / "voice" / "timing.json").write_text(json.dumps({"duration": 3.0 * len(plan["lines"]), "lines": [
-                    {"t0": 3.0 * i, "t1": 3.0 * i + 2.8, "text": ln.get("text", "")} for i, ln in enumerate(plan["lines"])]}))
-            light = {k: v for k, v in plan.items() if k not in ("films", "reconstitutions", "paroles", "shots", "images")}
-            light["images"] = {k: plan["images"][k] for k in dict.fromkeys((key, plan.get("miniature_fond"), *(plan.get("miniature_images") or []), *(plan.get("miniature_photos") or []),
-                                                                        *(c.get("image") for c in plan.get("miniature_calques") or [])))
-                               if k in plan["images"]}
-            light["lines"] = [{k: v for k, v in ln.items() if k != "parole"} for ln in plan.get("lines", [])]
-            light["shots"] = [{"from": 0, "to": "fin", "image": key,
-                               "keys": first.get("keys") or [[0, 0.5, 0.45, 0.75], [1, 0.5, 0.45, 0.7]]}]
-            (tmp / "plan.json").write_text(json.dumps(light, ensure_ascii=False), encoding="utf-8")
+            _leger(ep, plan, key, tmp)
             try:
                 commons.fetch(tmp)
                 cover = Renderer(tmp, load(tmp)).cover(tmp / "out" / "cover.jpg")
@@ -462,7 +491,10 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("episode", type=Path)
     ap.add_argument("step", choices=["fetch", "voice", "stills", "render", "all", "upload", "shorts", "retirer",
-                                     "miniatures"])
+                                     "miniatures", "miniature"])
+    ap.add_argument("--texte", default="", help="miniature : essaie un autre texte, lignes séparées par /")
+    ap.add_argument("--ia", default="", help="miniature : essaie une image créée par IA (description en anglais)")
+    ap.add_argument("--seed", type=int, default=1, help="miniature : un autre tirage de l'image IA")
     ap.add_argument("--workers", type=int, default=None)
     ap.add_argument("--garder-voix", action="store_true", help="retirer : garde la voix (refaire les images seulement)")
     ap.add_argument("--channel", default="frontieres", help="chaîne dont la section publish sert à l'upload")
@@ -473,6 +505,18 @@ def main(argv=None) -> int:
         return 0
     if not (ep / "plan.json").exists():
         print(f"plan.json introuvable dans {ep}", file=sys.stderr); return 2
+    if a.step == "miniature":                        # essai : rien n'est publié
+        lignes = [x.strip() for x in a.texte.split("/") if x.strip()]
+        ch: dict = {"miniature": lignes, "miniature_couleurs": None, "miniature_accent": ""} if lignes else {}
+        if a.ia.strip():                             # l'image IA en plein cadre, le texte dessus
+            plan = json.loads((ep / "plan.json").read_text(encoding="utf-8")); long = plan.get("format") == "long"
+            ch |= {"miniature_style": "libre", "miniature_ia": {"essai": {"prompt": a.ia, "seed": a.seed, "format": "paysage" if long else "portrait"}},
+                   "miniature_calques": [{"image": "essai", "plein": True, "ombre": 0.1}],
+                   "miniature": lignes or plan.get("miniature") or [plan.get("title", "")],
+                   "miniature_couleurs": ["blanc", "bande", "or"][:len(lignes)] if len(lignes) > 1 else None}
+        out, pb = essai_miniature(ep, ep / "build" / "essai-miniature.jpg", ch)
+        print(f"   essai : {out}" + "".join(f"\n   ⚠️ {m}" for m in pb))
+        return 0
     steps = ["fetch", "voice", "stills", "render"] if a.step == "all" else [a.step]
     for s in steps:
         print(f"▶ {s}")
