@@ -210,7 +210,7 @@ def check(plan: dict, shots: list[dict], history: list[dict] | None = None,
 
     uses = Counter(s.get("image") for s in shots if s.get("image"))
     for key, n in uses.items():
-        if n > MAX_IMAGE_USES:
+        if n > MAX_IMAGE_USES and plan.get("style") != "enquete":       # enquete.verifier compte ses pièces lui-même
             err("repetition", f"l'archive « {key} » revient {n} fois (maximum {MAX_IMAGE_USES})")
 
     title = plan.get("title", "")
@@ -252,7 +252,10 @@ def check(plan: dict, shots: list[dict], history: list[dict] | None = None,
         elif n_words < WORDS_MIN:
             warnings.append(f"[longueur] voix de {n_words} mots seulement (visé : {WORDS_MIN} à {WORDS_MAX})")
     img_shots = [s for s in shots if s.get("image")]
-    if not plan.get("departement") and len(img_shots) > 1 and img_shots[-1]["image"] != img_shots[0]["image"]:
+    if plan.get("style") == "enquete":
+        if history and history[-1].get("style") == "enquete":
+            err("style", "l'épisode précédent est déjà une enquête : prends le style habituel, deux de suite lassent")
+    elif not plan.get("departement") and len(img_shots) > 1 and img_shots[-1]["image"] != img_shots[0]["image"]:
         msg = ("la dernière archive n'est pas celle du début : une fin qui renvoie à la 1re image donne envie de "
                "revoir (les revisionnages comptent énormément pour un Short)")
         if new:

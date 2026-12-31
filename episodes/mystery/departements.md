@@ -21,10 +21,22 @@ peuvent être ajustés si un fait est faux ou si une règle de la doc l'exige.
   - retournement : le pot-de-vin ; à dire « on raconte que » : des sources parlent d'une escroquerie supposée (Futura) ; Smithsonian, Slate
 - [ ] 55 Meuse : Louis XVI arrêté à Varennes (juin 1791)
   - piste, à vérifier : comment le roi en fuite est reconnu
+- [ ] 78 Yvelines : Landru, la maison de Gambais (procès en 1921), **style enquête**
+  - piste, à vérifier : le carnet où il notait ses dépenses devient la preuve du procès ; rester sobre sur les victimes (docs, section 8 bis)
 - [ ] 24 Dordogne : la grotte de Lascaux (1940)
   - piste, à vérifier : fermée au public en 1963 parce que les visiteurs l'abîmaient ; ne pas refaire la chute « ce n'est pas le vrai »
 - [ ] 76 Seine-Maritime : Jeanne d'Arc à Rouen (1431)
   - piste, à vérifier : les fausses reliques analysées dans les années 2000 (conservées à Chinon)
+- [ ] 03 Allier : les tablettes de Glozel (1924), **style enquête**
+  - piste, à vérifier : trouvailles jugées fausses, puis datations qui relancent la dispute ; dire ce qui reste discuté
+- [ ] 77 Seine-et-Marne : l'attaque du courrier de Lyon (1796), **style enquête**
+  - piste, à vérifier : Lesurques condamné, un autre homme lui ressemblait ; l'erreur judiciaire est la thèse la plus connue, pas une certitude
+- [ ] 29 Finistère : l'affaire Seznec (1923), **style enquête**, seulement si 3 archives sont vraiment libres
+  - piste, à vérifier : la machine à écrire et la promesse de vente ; affaire encore discutée : ni coupable ni innocent affirmé par nous
+
+**Style enquête** : jamais deux de suite (docs/mystery.md, section 8 bis). Si l'épisode précédent en est un, prends le département suivant de la liste.
+
+**Hors série** (département déjà fait, à lancer avec `topic`) : Paris, la tiare de Saïtapharnès, faux trésor antique acheté par le Louvre (1896), style enquête.
 
 ## Bilan après 15 épisodes
 

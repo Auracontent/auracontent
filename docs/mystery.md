@@ -262,6 +262,25 @@ milliers de vues) : ce n'est plus une image de la vidéo, c'est une affiche fait
 `rise` (montée jusqu'au choc), `drone` (bourdon après un choc), `hits` (impacts : retournement, révélation).
 Le moteur ajoute un impact sur chaque tampon, un souffle à chaque coupe et un impact final, puis mixe à -14 LUFS.
 
+## 8 bis. Le style « enquête » (`"style": "enquete"`, en test depuis le 31/12/2026)
+
+Demande du créateur, d'après le style « Visual Investigation ». **Ce n'est pas le style de toutes les vidéos** : le style habituel reste la règle.
+
+**Quand le prendre** : l'affaire tient sur des preuves qu'on peut MONTRER (une photo, un document, un objet, un trajet, une heure) et la chute vient
+de leur rapprochement : vols, procès, disparitions, escroqueries, erreurs judiciaires. Au moins **3 archives réelles** qui prouvent quelque chose.
+**Quand ne pas le prendre** : batailles, sacres, monuments, portraits, légendes, ou s'il faut remplir avec des schémas. **Jamais deux épisodes de suite**
+(`[style]`), et au plus 2 sur 5. Bilan par le créateur après 3 épisodes publiés dans ce style.
+
+- Les règles des sections 1 à 4 et 10 (série, faits, 85 à 115 mots, retournement, promesse) s'appliquent. `hook`, `keywords`, `stamps`, `labels` et `music` ne servent
+  pas : le moteur affiche la phrase dite, et compose le son d'après ce qui apparaît à l'image.
+- Types de plans et champs : en tête de `auracontent/channels/mystery/enquete.py`. Modèle : `episodes/mystery/essais/joconde-empreinte/plan.json`.
+- **1er plan** : `preuves` ou `photo`, les pièces décisives côte à côte. Puis `titre`. Ensuite **une découverte par plan**, au moins 5 mises en page différentes. Vers la fin,
+  `reunion` : toutes les pièces reliées à celle qui compte. Avec la série : un `photo` avec `"aujourdhui": true`, et un `photo` final avec `"prochain": true`.
+- **Le rouge ne sert qu'à montrer.** Un cercle entoure ce que dit la voix, au moment où elle le dit. Place `x`, `y` en regardant l'archive (fractions de l'image entière).
+- **Peu de mots à l'écran** : jamais la phrase du sous-titre recopiée. `source` dit ce que c'est (« photo de police »), en 30 caractères au plus.
+- **Honnêteté** : un dessin s'appelle « schéma » ; une heure ou une durée approchée porte `≈` ; ce qui est discuté va dans `bilan`, colonne « non résolu ». `citation` montre
+  un vrai document, et seulement son texte exact. Un nombre a sa source, deux si elle n'est pas officielle. Pas d'effet sur les morts.
+
 ## 9. Contrôle de la planche (obligatoire)
 
 `stills` vérifie d'abord les règles de la chaîne (`auracontent/channels/mystery/lint.py`) et **refuse de faire la planche** si
