@@ -1,0 +1,73 @@
+{
+ "slug": "saisie-salaire",
+ "format": "vertical",
+ "theme": "suisse",
+ "sujet": "Saisie sur salaire",
+ "suite_de": "2026-12-30-surendettement-dossier",
+ "title": "Saisie sur salaire : ce qu'on ne peut pas te prendre",
+ "caption": "Saisie sur salaire : l'employeur ne retient qu'une part, selon un barème, et ta banque te laisse un solde insaisissable. Barème 2026. #finance #argent #saisie #salaire #lefricenclair",
+ "commentaire": "Si ton employeur retenait une part de ton salaire, qu'est-ce que tu voudrais comprendre en premier : le barème ou le solde laissé sur ton compte ?",
+ "mood": "calme",
+ "inspiration": [
+  {"url": "https://www.youtube.com/shorts/O25xueo0Lf4", "vues": 568000, "reprend": "un gros élément central dès la 1re image, lisible sans le son (barres, la part qui part en rouge) ; transcription refusée par YouTube : jugé sur titre et miniature"},
+  {"url": "https://www.youtube.com/shorts/iqOZdPLnskk", "vues": 274000, "reprend": "titre-question en gros en haut de la 1re image, un exemple de budget chiffré (ici 2 000 € par mois), ~55 s, une scène nouvelle toutes les 3 à 6 s"},
+  {"url": "https://www.youtube.com/shorts/mfDqYbw2KpU", "vues": 180000, "reprend": "titre qui promet une règle utile à retenir (« pourquoi il faut… ») ; ici : ce qu'on ne peut pas te prendre"}
+ ],
+ "sources": {
+  "bareme": {
+   "name": "Justice.fr, barème de la saisie sur salaire : montant mensuel de la retenue à opérer par l'employeur selon le revenu mensuel et le nombre de personnes à charge (2 000 € : 471,73 € sans personne à charge, 382,31 € avec une, 319,28 € avec deux)",
+   "url": "https://www.justice.fr/simulateurs/saisie-salaire/bareme"
+  },
+  "sp": {
+   "name": "Service-Public, barème 2026 de la saisie sur salaire : plafond de chaque tranche augmenté de 145 € par personne à charge ; solde bancaire insaisissable de 651,69 € (montant du RSA), laissé d'office sur le compte",
+   "url": "https://www.service-public.gouv.fr/particuliers/actualites/A15377?lang=fr"
+  }
+ },
+ "voice": {
+  "engine": "gemini",
+  "name": "Achird",
+  "pause": 0.25,
+  "tempo": 1.03,
+  "style": "Dry, frank, confident French voice, like a friend explaining that even a wage garnishment has a legal limit. Short sentences that land like facts, a hint of irony, calmer and reassuring on the protections. Crisp and rhythmic; a tiny silence before each big number."
+ },
+ "lines": [
+  {"text": "Même saisi, ton salaire n'est pas pris en entier.", "pause": 0.6},
+  {"text": "Ça s'appelle la saisie sur salaire."},
+  {"text": "Ton employeur retient une part, et la verse au créancier."},
+  {"text": "Cette part dépend de ton salaire.", "pause": 0.3},
+  {"text": "Imagine : 2 000 € par mois.", "say": "Imagine : deux mille euros par mois.", "exemple": true, "pause": 0.3},
+  {"text": "Il retient 471,73 € au maximum.", "say": "Il retient quatre cent soixante et onze euros soixante-treize au maximum.", "source": "bareme", "pause": 0.3},
+  {"text": "Il te reste 1 528,27 €.", "say": "Il te reste mille cinq cent vingt-huit euros vingt-sept.", "calc": "2000 - 471,73 = 1528,27", "pause": 0.3},
+  {"text": "Moins d'un quart de ton salaire.", "calc": "471,73 / 2000 = 0,236", "pause": 0.6},
+  {"text": "Le problème, ce n'est pas la saisie."},
+  {"text": "C'est de croire qu'on te prend tout.", "pause": 0.5},
+  {"text": "Chaque personne à charge relève les seuils de 145 €.", "say": "Chaque personne à charge relève les seuils de cent quarante-cinq euros.", "source": "sp"},
+  {"text": "Avec un enfant, le maximum tombe à 382,31 €.", "say": "Avec un enfant, le maximum tombe à trois cent quatre-vingt-deux euros trente et un.", "source": "bareme", "pause": 0.4},
+  {"text": "Et sur ton compte, un solde reste intouchable."},
+  {"text": "651,69 € en 2026, laissés d'office par ta banque.", "say": "Six cent cinquante et un euros soixante-neuf en deux mille vingt-six, laissés d'office par ta banque.", "source": "sp", "pause": 0.5},
+  {"text": "L'astuce : déclare tes personnes à charge, justificatifs à l'appui."},
+  {"text": "Et garde ton bulletin de paie sous la main.", "pause": 0.6},
+  {"text": "La suite : l'huissier, ce qu'il n'a pas le droit de faire."}
+ ],
+ "scenes": [
+  {"type": "barres", "from": 0, "titre": ["ton salaire", "saisi"], "valeurs": [50, 50, 50, 50, 50, 14], "rouge": 5,
+   "at": [0, "L0@0.1", "L0@0.2", "L0@0.3", "L0@0.4", "w:saisi@L0"]},
+  {"type": "mots", "from": "L1", "mots": ["saisie", "sur salaire"], "rouge": 1, "at": ["L1", "w:salaire@L1"]},
+  {"type": "objets", "from": "L2",
+   "objets": [{"objet": "billets", "nom": "ton salaire"}, {"objet": "contrat", "nom": "le créancier", "rouge": true}],
+   "at": ["L2", "w:créancier@L2"]},
+  {"type": "chiffre", "from": "L4", "valeur": "2 000", "unite": "€", "note": "par mois, en exemple", "valeur_at": "w:2@L4", "note_at": "w:mois@L4"},
+  {"type": "face", "from": "L5", "gauche": {"valeur": "471,73", "nom": "€ retenus au maximum"}, "droite": {"valeur": "1 528", "nom": "€ qui te restent"}, "rouge": 0,
+   "at": ["w:471,73@L5", "w:1@L6"], "source": "bareme"},
+  {"type": "mots", "from": "L8", "fond": "noir", "mots": ["pas la saisie", "tout perdre"], "rouge": 1, "at": ["L8", "w:tout@L9"]},
+  {"type": "tableau", "from": "L10", "fond": "blanc", "titre": "retenue max sur 2 000 €",
+   "lignes": ["Sans personne à charge", "Avec 1 personne", "Avec 2 personnes"], "valeurs": ["471,73 €", "382,31 €", "319,28 €"], "rouge": 1, "rouge_at": "w:enfant@L11", "source": "bareme"},
+  {"type": "objets", "from": "L12",
+   "objets": [{"objet": "banque", "nom": "ton compte"}, {"objet": "billets", "montant": "651,69 €", "nom": "intouchable", "rouge": true}],
+   "at": ["L12", "w:651,69@L13"], "source": "sp"},
+  {"type": "mots", "from": "L14", "mots": ["déclare", "ta famille"], "rouge": 1, "at": ["L14", "w:justificatifs@L14"]},
+  {"type": "fin", "from": "L16",
+   "rappel": [{"valeur": "471,73", "note": "€ retenus max sur 2 000"}, {"valeur": "145 €", "note": "par personne à charge"}, {"valeur": "651,69", "note": "€ solde insaisissable"}],
+   "kicker": "la suite :", "next": "l'huissier : ce qu'il n'a pas le droit de faire"}
+ ]
+}
