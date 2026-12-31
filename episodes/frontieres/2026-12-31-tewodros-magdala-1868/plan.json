@@ -1,0 +1,449 @@
+{
+ "slug": "tewodros-magdala-1868",
+ "format": "short",
+ "frontieres_format": "short",
+ "structure": "trajet",
+ "collection": "Batailles et résistances",
+ "serie": {
+  "nom": "Les royaumes et empires africains oubliés"
+ },
+ "anniversaire": "04-13",
+ "title": "Sa lettre reste sans réponse : Londres envoie 13 000 soldats",
+ "miniature": [
+  "UNE LETTRE IGNORÉE",
+  "UNE ARMÉE ENVOYÉE"
+ ],
+ "miniature_idee": "Un empereur écrit à la reine, elle ne répond pas, et c'est une armée qui arrive.",
+ "miniature_style": "recit",
+ "miniature_images": [
+  "t1",
+  "emb"
+ ],
+ "miniature_date": "1868",
+ "miniature_image": "t1",
+ "images": {
+  "t1": "File:Tewodros II of Ethiopia in the 1860s.jpg",
+  "seal": "File:Tewodros II seal.jpg",
+  "capt": "File:The Abyssinian captives.jpg",
+  "emb": "File:\"Embarking elephants at Bombay for the Abyssinian expedition,\" from the Illustrated London News, 1868 very large scans of the left half.jpg",
+  "plat": "File:1867-68 Abyssinia Expedition, 40 Magdala plateau.jpg",
+  "mag": "File:April 1868 Magdala Fortress.jpg",
+  "up": "File:Going up to attack Magdala.png",
+  "burn": "File:Magdala burning.jpg"
+ },
+ "accroches": [
+  "UN EMPEREUR SE TUE AVEC UN CADEAU DE VICTORIA",
+  "Une lettre sans réponse déclenche une armée",
+  "13 000 soldats pour une lettre ignorée",
+  "Neuf millions de livres pour libérer des prisonniers",
+  "Quinze éléphants chargés de butin",
+  "Il écrit à la reine, elle envoie une armée",
+  "Le pistolet de la reine Victoria",
+  "Son fils meurt en Angleterre",
+  "Londres classe sa lettre, il emprisonne ses consuls",
+  "L'empereur d'Éthiopie face à l'Empire britannique"
+ ],
+ "hook_date": "1868 · MAGDALA",
+ "hook": [
+  "UN EMPEREUR SE TUE",
+  "AVEC UN CADEAU DE VICTORIA"
+ ],
+ "header": "TEWODROS II · MAGDALA",
+ "end_title": "LONDRES DEVAIT-IL RÉPONDRE ?",
+ "question_ecran": "Londres devait-elle répondre à la lettre ?",
+ "grade": "sombre",
+ "sous_titres": "bandeaux",
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, sober and quiet, a historian telling a story to a friend. Dry and a little incredulous on the first line, steady and factual through the story, slower and flat on the death at Magdala, quiet and final on the last line.",
+  "pause": 0.4
+ },
+ "lines": [
+  {
+   "text": "Un empereur se tue avec un pistolet offert par la reine Victoria.",
+   "pause": 0.7,
+   "direction": "Dry, low, almost incredulous."
+  },
+  {
+   "text": "Tout a commencé par une lettre restée sans réponse.",
+   "pause": 0.5
+  },
+  {
+   "text": "En 1862, Tewodros II, empereur d'Éthiopie, demande l'aide de la reine Victoria, entre chrétiens.",
+   "pause": 0.4,
+   "say": "En mille huit cent soixante-deux, Tewodros Deux, empereur d'Éthiopie, demande l'aide de la reine Victoria, entre chrétiens."
+  },
+  {
+   "text": "Londres classe la lettre et ne répond pas.",
+   "pause": 0.5
+  },
+  {
+   "text": "Sans réponse, il fait emprisonner le consul britannique, des missionnaires et d'autres Européens.",
+   "pause": 0.5
+  },
+  {
+   "text": "Londres ne négocie pas : elle envoie treize mille soldats, vingt-six mille hommes de suite, et des éléphants venus d'Inde.",
+   "pause": 0.5
+  },
+  {
+   "text": "Coût de l'expédition : environ neuf millions de livres, selon l'historien Harold Marcus.",
+   "pause": 0.5
+  },
+  {
+   "text": "En avril 1868, à Magdala, ses hommes sont battus. Tewodros se tue avec ce pistolet venu de Victoria.",
+   "pause": 0.8,
+   "say": "En avril mille huit cent soixante-huit, à Magdala, ses hommes sont battus. Tewodros se tue avec ce pistolet venu de Victoria.",
+   "direction": "Slower, flat, then a silence."
+  },
+  {
+   "text": "Quinze éléphants et presque deux cents mules emportent le butin, selon l'historien Richard Pankhurst.",
+   "pause": 0.5
+  },
+  {
+   "text": "Tewodros laisse un fils, Alemayehu, emmené en Angleterre : il y meurt en 1879, sans avoir revu l'Éthiopie.",
+   "pause": 0.4,
+   "say": "Tewodros laisse un fils, Alemayehu, emmené en Angleterre : il y meurt en mille huit cent soixante-dix-neuf, sans avoir revu l'Éthiopie.",
+   "direction": "Quiet and final."
+  }
+ ],
+ "shots": [
+  {
+   "from": 0,
+   "to": "L2",
+   "image": "t1",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.6
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "seal",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "capt",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.7,
+     0.5,
+     0.7
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "emb",
+   "keys": [
+    [
+     0,
+     0.35,
+     0.62,
+     0.75
+    ],
+    [
+     1,
+     0.35,
+     0.62,
+     0.62
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "type": "mots",
+   "background": "plat",
+   "mots": [
+    {
+     "text": "13 000 SOLDATS",
+     "at": "L5+0.9"
+    }
+   ]
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "mag",
+   "keys": [
+    [
+     0,
+     0.4,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.6,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "up",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.65,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.7
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "burn",
+   "keys": [
+    [
+     0,
+     0.6,
+     0.3,
+     0.85
+    ],
+    [
+     1,
+     0.6,
+     0.3,
+     0.7
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L9",
+   "to": "fin",
+   "image": "t1",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.5
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.6
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  }
+ ],
+ "music": {
+  "region": "ethiopie",
+  "sections": [
+   [
+    0,
+    "L2",
+    "mineur",
+    4.4,
+    1
+   ],
+   [
+    "L2",
+    "L7",
+    "mineur",
+    4.0,
+    2
+   ],
+   [
+    "L7",
+    "L8",
+    "mineur",
+    3.6,
+    3
+   ],
+   [
+    "L8",
+    "L9",
+    "mineur",
+    4.0,
+    2
+   ],
+   [
+    "L9",
+    "fin",
+    "sauta",
+    4.2,
+    1
+   ]
+  ],
+  "drone": [
+   [
+    "L7",
+    "L8"
+   ]
+  ],
+  "hits": [
+   [
+    "L7-0.03",
+    0.9
+   ]
+  ]
+ },
+ "flash": [
+  "L7"
+ ],
+ "labels": [
+  {
+   "text": "TEWODROS II · ANNÉES 1860",
+   "from": "0.3",
+   "to": "L2-0.1"
+  },
+  {
+   "text": "LE SCEAU DE TEWODROS II",
+   "from": "L2+0.2",
+   "to": "L3-0.1"
+  },
+  {
+   "text": "LES CAPTIFS D'ABYSSINIE · GRAVURE",
+   "from": "L3+0.2",
+   "to": "L4-0.1"
+  },
+  {
+   "text": "DES ÉLÉPHANTS EMBARQUÉS À BOMBAY · 1868",
+   "from": "L4+0.2",
+   "to": "L5-0.1"
+  },
+  {
+   "text": "LA FORTERESSE DE MAGDALA · AVRIL 1868",
+   "from": "L6+0.2",
+   "to": "L7-0.1"
+  },
+  {
+   "text": "L'ASSAUT DE MAGDALA · GRAVURE",
+   "from": "L7+0.2",
+   "to": "L8-0.1"
+  },
+  {
+   "text": "MAGDALA EN FEU · AVRIL 1868",
+   "from": "L8+0.2",
+   "to": "L9-0.1"
+  }
+ ],
+ "stamps": [],
+ "keywords": [
+  "Tewodros",
+  "Magdala",
+  "1868",
+  "Victoria",
+  "Éthiopie",
+  "lettre",
+  "éléphants",
+  "Alemayehu"
+ ],
+ "caption": "Magdala, 1868 : l'empereur d'Éthiopie Tewodros II, dont la lettre à la reine Victoria est restée sans réponse, se tue avec un pistolet qu'elle lui avait offert, face à une armée britannique de 13 000 soldats. Série : Les royaumes et empires africains oubliés. Londres devait-il répondre à sa lettre avant d'envoyer l'armée ? #histoire #ethiopie",
+ "commentaire": "Tewodros avait emprisonné des Européens pour être entendu. Dis si, pour toi, cela justifiait une expédition de neuf millions de livres, et pourquoi.",
+ "choix_short": {
+  "candidates": [
+   "Sujet de l'épisode long de la semaine (Guinée 1958, Sékou Touré) : déjà effleuré par le Short « 3 non » du 26/12, pas de scène neuve assez forte",
+   "Personnalité à vraie voix libre : Lumumba (1960), Nkrumah (1957), Nyerere, Kenyatta écoutés ou cherchés, seulement des commentateurs ou des prononciations de nom",
+   "Tewodros II, Magdala 1868 (sujets.md, série 2) : une lettre sans réponse, une armée de 13 000 soldats, un pistolet offert par Victoria"
+  ],
+  "pris": "Tewodros II, Magdala 1868",
+  "pourquoi": "Un choc concret dès la phrase 0 (l'empereur se tue avec le cadeau de Victoria), un paradoxe qu'on comprend sans le son (une lettre, une armée), un chiffre fort (13 000 soldats, 9 millions de livres), des gravures et photos libres de 1868 (Commons)."
+ },
+ "note_voix_archives": "31/12/2026 : paroles conseil « voix ». Aucune voix de Tewodros II (mort en 1868). Fichiers écoutés : « 1960-12-05 Lumumba Seized.ogg » (actualité : commentateur américain seul, jamais Lumumba) et « Ghana (1957-03-07 A New Nation).ogv » (commentateur seul, Nkrumah jamais entendu) ; recherches Commons sans voix libre de la personne pour Nyerere (prononciation du nom, extraits de tiers), Kenyatta (film « Kenya.ogv » : commentateur), Sékou Touré (prononciation du nom seule), Haïlé Sélassié (déjà utilisé le 22/12). L'écoute Gemini a répondu 400 et Whisper n'a pas pu relire le fichier Mandela du carnet.",
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/CZy2oXYvXiI",
+   "vues": 1800000,
+   "reprend": "un seul personnage, un paradoxe concret dès le titre (« il a arrêté le désert avec des trous »), une histoire vraie racontée en ~70 s ; ici un empereur et le cadeau de Victoria. Transcription indisponible : jugé sur titre et miniature."
+  },
+  {
+   "url": "https://www.youtube.com/shorts/FefwaijUFtM",
+   "vues": 990000,
+   "reprend": "date + qui contre qui dans le titre (« Thiaroye, 1er décembre 1944 : la France tire sur ses propres soldats ») ; ici la date 1868 et Londres contre un empereur africain. Transcription indisponible."
+  },
+  {
+   "url": "https://www.youtube.com/shorts/MhYICa50fEo",
+   "vues": 4400000,
+   "reprend": "un visage qui remplit le cadre et bouge dès la 1re image : ici le portrait de Tewodros. Transcription indisponible."
+  }
+ ],
+ "rarete": {
+  "recherche": "Tewodros II Magdala 1868 lettre Victoria",
+  "verdict": "non vérifié (Short)",
+  "videos": [],
+  "angle": "La lettre sans réponse, puis l'armée, puis le pistolet : l'ironie dite sans commentaire."
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Tewodros_II (lettre à Victoria vers 1862, jamais répondue ; emprisonnement de Cameron et d'Européens ; suicide avec un pistolet offert par Victoria ; Pankhurst : quinze éléphants et près de 200 mules pour le butin ; Alemayehu mort en 1879 en Angleterre sans revoir l'Éthiopie)",
+  "https://en.wikipedia.org/wiki/British_Expedition_to_Abyssinia (13 000 soldats, 26 000 hommes de suite ; coût d'environ 9 000 000 de livres selon Marcus ; assaut de Magdala en avril 1868)",
+  "https://commons.wikimedia.org/wiki/File:King_Theodore,_as_he_lay_dead_at_Magdala,_April_13,_the_War_in_Abyssinia_ILN-1868-0530-0012_(cropped).jpg (légende ILN : 13 avril 1868)"
+ ]
+}

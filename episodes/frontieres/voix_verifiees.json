@@ -383,25 +383,151 @@
   "source": "File:1960-12-05 Lumumba Seized.ogg",
   "ecoute": {
    "debut": 0.0,
-   "duree": 240.0,
+   "duree": 600.0,
    "segments": [
     {
-     "t0": 4.0,
-     "t1": 58.5,
-     "texte": "A new chapter begins in the dark and tragic history of the Congo with the return to Leopoldville of deposed Premier Lumumba. Following his capture by crack commandos of strongman Colonel Mobutu, taken to Mobutu's headquarters past a jeering, threatening crowd, Lumumba was impassive at this lowest ebb of his stormy career. Mobutu watched as his troops manhandled Lumumba, but promised the pro-Red Lumumba a fair trial on charges of inciting the army to rebellion. Lumumba was removed to an army prison outside the capital, as his supporters in Stanleyville seized control of Oriental Province and threatened a return of disorder. Before that, Lumumba suffered more indignities, including being forced to eat a speech which he restated his claim to be the Congo's rightful premier. Even in bonds, Lumumba remains a dangerous prisoner, storm center of savage loyalties and equally savage opposition.",
-     "traduction": "Un nouveau chapitre s'ouvre dans l'histoire sombre et tragique du Congo avec le retour à Léopoldville du Premier ministre déchu Lumumba. Après sa capture par les commandos de choc de l'homme fort, le colonel Mobutu, emmené au quartier général de Mobutu sous les huées d'une foule menaçante, Lumumba est resté impassible au moment le plus sombre de sa carrière tumultueuse. Mobutu a regardé ses troupes malmener Lumumba, mais a promis au pro-rouge Lumumba un procès équitable sous l'accusation d'avoir incité l'armée à la rébellion. Lumumba a été transféré dans une prison militaire en dehors de la capitale, alors que ses partisans à Stanleyville prenaient le contrôle de la province Orientale et menaçaient d'un retour au désordre. Avant cela, Lumumba a subi d'autres indignités, notamment celle d'être forcé de manger un discours dans lequel il réitérait son prétendu droit d'être le légitime Premier ministre du Congo. Même enchaîné, Lumumba reste un prisonnier dangereux, au cœur d'une tempête de loyautés sauvages et d'une opposition tout aussi sauvage.",
+     "t0": 4.1,
+     "t1": 14.6,
+     "texte": "A new chapter begins in the dark and tragic history of the Congo with the return to Léopoldville of deposed Premier Lumumba, following his capture by crack commandos of strong man Colonel Mobutu.",
+     "traduction": "Un nouveau chapitre s'ouvre dans l'histoire sombre et tragique du Congo avec le retour à Léopoldville du Premier ministre déchu Lumumba, suite à sa capture par les commandos d'élite de l'homme fort, le colonel Mobutu.",
      "langue": "en",
      "qui": "commentateur",
-     "par": "gemini-3.6-flash"
+     "par": "gemini-3.8-flash"
     },
     {
-     "t0": 104.5,
-     "t1": 129.0,
-     "texte": "Arriving in Los Angeles to begin a four-day honeymoon after a midnight wedding in Elizabeth, New Jersey, are actress Sandra Dee and singer Bobby Darin. Each of them is an idol of teenagers across the nation. They first announced their engagement after completing production in Rome as co-stars of the Rock Hudson and Gina Lollobrigida UI film Come September.",
-     "traduction": "L'actrice Sandra Dee et le chanteur Bobby Darin arrivent à Los Angeles pour commencer une lune de miel de quatre jours après un mariage célébré à minuit à Elizabeth, dans le New Jersey. Chacun d'eux est une idole pour les adolescents de tout le pays. Ils ont annoncé leurs fiançailles après avoir terminé le tournage à Rome, où ils partageaient l'affiche avec Rock Hudson et Gina Lollobrigida dans le film d'UI « Le Rendez-vous de septembre ».",
+     "t0": 14.8,
+     "t1": 23.3,
+     "texte": "Taken to Mobutu's headquarters past a jeering, threatening crowd, Lumumba was impassive at this lowest ebb of his stormy career.",
+     "traduction": "Conduit au quartier général de Mobutu devant une foule de railleurs et de menaces, Lumumba est resté impassible au plus bas de sa carrière tumultueuse.",
      "langue": "en",
      "qui": "commentateur",
-     "par": "gemini-3.6-flash"
+     "par": "gemini-3.8-flash"
+    },
+    {
+     "t0": 23.3,
+     "t1": 30.6,
+     "texte": "Mobutu watched as his troops manhandled Lumumba, but promised the pro-red Lumumba a fair trial on charges of inciting the army to rebellion.",
+     "traduction": "Mobutu a regardé ses troupes brutaliser Lumumba, mais a promis au pro-communiste Lumumba un procès équitable sur des accusations d'incitation de l'armée à la rébellion.",
+     "langue": "en",
+     "qui": "commentateur",
+     "par": "gemini-3.8-flash"
+    },
+    {
+     "t0": 31.0,
+     "t1": 40.7,
+     "texte": "Lumumba was removed to an army prison outside the capital, as his supporters in Stanleyville seized control of Orientale Province and threatened a return of disorder.",
+     "traduction": "Lumumba a été transféré dans une prison militaire en dehors de la capitale, tandis que ses partisans à Stanleyville prenaient le contrôle de la province Orientale et menaçaient d'un retour du désordre.",
+     "langue": "en",
+     "qui": "commentateur",
+     "par": "gemini-3.8-flash"
+    },
+    {
+     "t0": 40.7,
+     "t1": 49.3,
+     "texte": "Before that, Lumumba suffered more indignities, including being forced to eat a speech in which he restated his claim to be the Congo's rightful premier.",
+     "traduction": "Avant cela, Lumumba a subi d'autres humiliations, notamment celle d'être forcé de manger un discours dans lequel il réitérait sa prétention à être le Premier ministre légitime du Congo.",
+     "langue": "en",
+     "qui": "commentateur",
+     "par": "gemini-3.8-flash"
+    },
+    {
+     "t0": 49.3,
+     "t1": 57.0,
+     "texte": "Even in bonds, Lumumba remains a dangerous prisoner: storm center of savage loyalties and equally savage opposition.",
+     "traduction": "Même enchaîné, Lumumba reste un prisonnier dangereux : épicentre de loyautés sauvages et d'une opposition tout aussi féroce.",
+     "langue": "en",
+     "qui": "commentateur",
+     "par": "gemini-3.8-flash"
+    },
+    {
+     "t0": 105.1,
+     "t1": 114.7,
+     "texte": "Arriving in Los Angeles to begin a four-day honeymoon after a midnight wedding in Elizabeth, New Jersey, are actress Sandra Dee and singer Bobby Darin.",
+     "traduction": "Arrivant à Los Angeles pour commencer une lune de miel de quatre jours après un mariage à minuit à Elizabeth, dans le New Jersey, voici l'actrice Sandra Dee et le chanteur Bobby Darin.",
+     "langue": "en",
+     "qui": "commentateur",
+     "par": "gemini-3.8-flash"
+    },
+    {
+     "t0": 115.5,
+     "t1": 128.5,
+     "texte": "Each of them is an idol of teenagers across the nation. They first announced their engagement after completing production in Rome as co-stars with Rock Hudson and Gina Lollobrigida of UI's new film \"Come September\".",
+     "traduction": "Chacun d'eux est une idole des adolescents à travers tout le pays. Ils ont d'abord annoncé leurs fiançailles après avoir terminé le tournage à Rome en tant que partenaires de Rock Hudson et Gina Lollobrigida dans le nouveau film d'Universal-International, « Le Rendez-vous de septembre ».",
+     "langue": "en",
+     "qui": "commentateur",
+     "par": "gemini-3.8-flash"
+    }
+   ]
+  }
+ },
+ {
+  "source": "File:Ghana (1957-03-07 A New Nation).ogv",
+  "ecoute": {
+   "debut": 0.0,
+   "duree": 600.0,
+   "segments": [
+    {
+     "t0": 5.1,
+     "t1": 10.9,
+     "texte": "Citizens of the new state of Ghana gather for the celebration marking their day of freedom from colonialism.",
+     "traduction": "Les citoyens du nouvel État du Ghana se rassemblent pour la célébration marquant leur jour de libération du colonialisme.",
+     "langue": "en",
+     "qui": "commentateur",
+     "par": "gemini-3.8-flash"
+    },
+    {
+     "t0": 11.2,
+     "t1": 16.0,
+     "texte": "What was once the Gold Coast, a British colony, now becomes an independent commonwealth.",
+     "traduction": "Ce qui était autrefois la Côte-de-l'Or, une colonie britannique, devient aujourd'hui un Commonwealth indépendant.",
+     "langue": "en",
+     "qui": "commentateur",
+     "par": "gemini-3.8-flash"
+    },
+    {
+     "t0": 16.3,
+     "t1": 20.9,
+     "texte": "Vice President and Mrs. Nixon represent the United States at the three-day festivities.",
+     "traduction": "Le vice-président et Mme Nixon représentent les États-Unis lors de ces trois jours de festivités.",
+     "langue": "en",
+     "qui": "commentateur",
+     "par": "gemini-3.8-flash"
+    },
+    {
+     "t0": 21.0,
+     "t1": 28.5,
+     "texte": "Native dances and games mark an event of historic importance, since Ghana becomes the first negro colony in Africa to gain its freedom.",
+     "traduction": "Des danses et des jeux traditionnels marquent un événement d'importance historique, puisque le Ghana devient la première colonie noire d'Afrique à conquérir sa liberté.",
+     "langue": "en",
+     "qui": "commentateur",
+     "par": "gemini-3.8-flash"
+    },
+    {
+     "t0": 28.9,
+     "t1": 40.5,
+     "texte": "Premier Kwame Nkrumah chats with Representative Adam Clayton Powell of the US, as Ghana's new army passes in review before the American-educated Premier and Deputy Secretary Ralph Bunche of the United Nations.",
+     "traduction": "Le Premier ministre Kwame Nkrumah s'entretient avec le représentant américain Adam Clayton Powell, tandis que la nouvelle armée ghanéenne défile en revue devant le Premier ministre formé aux États-Unis et le sous-secrétaire Ralph Bunche des Nations unies.",
+     "langue": "en",
+     "qui": "commentateur",
+     "par": "gemini-3.8-flash"
+    },
+    {
+     "t0": 40.8,
+     "t1": 49.3,
+     "texte": "Another feature of the occasion is a beauty contest in which the fairest of the land compete. And here is Miss Ghana herself,",
+     "traduction": "Une autre particularité de cet événement est un concours de beauté où s'affrontent les plus belles femmes du pays. Et voici Miss Ghana en personne,",
+     "langue": "en",
+     "qui": "commentateur",
+     "par": "gemini-3.8-flash"
+    },
+    {
+     "t0": 50.4,
+     "t1": 53.6,
+     "texte": "first queen of a brand-new republic.",
+     "traduction": "première reine d'une toute nouvelle république.",
+     "langue": "en",
+     "qui": "commentateur",
+     "par": "gemini-3.8-flash"
     }
    ]
   }

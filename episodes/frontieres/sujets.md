@@ -149,6 +149,7 @@ Rois, reines, guerriers, explorateurs, commerçants, savants, diplomates et pers
   ↳ doublon de la série 1 (Ibn Battuta chez Mansa Souleymane) : un seul épisode
 - [ ] Tewodros II : le souverain qui voulut unifier et moderniser l'Éthiopie — Magdala (1868) : la fin du roi et le butin britannique
   ↳ recoupe les trésors pillés (hors série)
+  - short : 2026-12-31-tewodros-magdala-1868
 - [ ] Haïlé Sélassié : l'histoire de l'empereur d'Éthiopie — le discours à la Société des Nations (1936), filmé
   - short : 2026-12-22-haile-selassie-geneve-1936
   ↳ recoupe l'Éthiopie sous occupation italienne (série 9)

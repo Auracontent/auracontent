@@ -1,0 +1,74 @@
+[
+ {
+  "plan": 0,
+  "accord": "oui",
+  "vu": "Portrait gravé de l'empereur Tewodros II",
+  "pourquoi": "L'image montre l'empereur mentionné par la voix off.",
+  "t": 4.155,
+  "dit": "Un empereur se tue avec un pistolet offert par la reine Victoria. Tout a commencé par une lettre restée sans réponse.",
+  "cle": "fff00ffb1570"
+ },
+ {
+  "plan": 1,
+  "accord": "partiel",
+  "vu": "Empreinte du sceau royal de Tewodros II",
+  "pourquoi": "Montre le sceau impérial plutôt que l'empereur lui-même.",
+  "t": 12.045,
+  "dit": "En 1862, Tewodros II, empereur d'Éthiopie, demande l'aide de la reine Victoria, entre chrétiens.",
+  "cle": "827db0ef9eba"
+ },
+ {
+  "plan": 2,
+  "accord": "partiel",
+  "vu": "Gravure représentant les prisonniers européens en Abyssinie",
+  "pourquoi": "Montre les captifs au lieu de la lettre britannique.",
+  "t": 17.015,
+  "dit": "Londres classe la lettre et ne répond pas.",
+  "cle": "bd85228b951a"
+ },
+ {
+  "plan": 3,
+  "accord": "partiel",
+  "vu": "Éléphants embarqués sur un bateau à Bombay",
+  "pourquoi": "Montre la logistique militaire britannique, pas les emprisonnements.",
+  "t": 20.994999999999997,
+  "dit": "Sans réponse, il fait emprisonner le consul britannique, des missionnaires et d'autres Européens.",
+  "cle": "9fe6faee2913"
+ },
+ {
+  "plan": 5,
+  "accord": "partiel",
+  "vu": "Vue ancienne du plateau rocheux de Magdala",
+  "pourquoi": "Montre la forteresse ciblée, pas le coût financier.",
+  "t": 32.989999999999995,
+  "dit": "Coût de l'expédition : environ neuf millions de livres, selon l'historien Harold Marcus.",
+  "cle": "30164c040425"
+ },
+ {
+  "plan": 6,
+  "accord": "oui",
+  "vu": "Troupes britanniques montant à l'assaut de Magdala",
+  "pourquoi": "L'image illustre précisément la bataille décisive à Magdala.",
+  "t": 40.019999999999996,
+  "dit": "En avril 1868, à Magdala, ses hommes sont battus. Tewodros se tue avec ce pistolet venu de Victoria.",
+  "cle": "f1066409a2b7"
+ },
+ {
+  "plan": 7,
+  "accord": "partiel",
+  "vu": "Forteresse de Magdala en proie aux flammes",
+  "pourquoi": "Montre la citadelle brûlée, sans voir le butin emporté.",
+  "t": 47.33,
+  "dit": "Quinze éléphants et presque deux cents mules emportent le butin, selon l'historien Richard Pankhurst.",
+  "cle": "9ef835515e6f"
+ },
+ {
+  "plan": 8,
+  "accord": "partiel",
+  "vu": "Portrait de l'empereur éthiopien Tewodros II",
+  "pourquoi": "Montre Tewodros II au lieu de son fils Alemayehu.",
+  "t": 54.085,
+  "dit": "Tewodros laisse un fils, Alemayehu, emmené en Angleterre : il y meurt en 1879, sans avoir revu l'Éthiopie.",
+  "cle": "6ab70ec7026d"
+ }
+]
