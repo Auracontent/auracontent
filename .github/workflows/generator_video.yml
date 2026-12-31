@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       channel:
-        description: "Chaîne à générer : mystery, finance, frontieres, ou all (mystery + finance + le Short Frontières du jour)"
+        description: "Chaîne à générer : mystery, finance, frontieres, odette (test, jamais dans all), ou all (mystery + finance + le Short Frontières du jour)"
         required: false
         default: "all"
       topic:
@@ -65,6 +65,10 @@ on:
         description: "finance : refaire le rendu d'un épisode existant (ex. 2026-11-26-abonnements-oublies, ou episodes/finance/essais/inflation-style-casual), sans le réécrire"
         required: false
         default: ""
+      odette_episode:
+        description: "odette (en test, channel=odette) : épisode à fabriquer ; la vidéo se télécharge dans le run, rien n'est publié"
+        required: false
+        default: "episodes/odette/la-chaussette"
   repository_dispatch:
     types: [trigger-videos]
 
@@ -871,4 +875,72 @@ jobs:
             episodes/finance/essais/*/out/*.mp4
             episodes/finance/longs/*/out/*
             episodes/finance/longs/*/stills.jpg
+          if-no-files-found: warn
+
+  # « Mamie Odette » (docs/odette.md), EN TEST : seulement à la main avec channel=odette, jamais dans « all ». Aucune écriture dans le
+  # dépôt, aucun dépôt Hugging Face, aucune publication : la vidéo se télécharge dans les artefacts du run.
+  odette:
+    if: ${{ (github.event.inputs.channel || github.event.client_payload.channel) == 'odette' }}
+    concurrency:
+      group: odette
+      cancel-in-progress: false
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_ODETTE || secrets.GEMINI_API_KEY }}   # une clé à elle épargne le quota de mystery
+      EPISODE: ${{ inputs.odette_episode || 'episodes/odette/la-chaussette' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Paquets système et Python
+        run: |
+          sudo apt-get update -qq
+          grep -vE '^\s*(#|$)' packages.txt | xargs sudo apt-get install -y -qq
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+      - run: uv python install 3.12 && uv sync --locked --group default --group media
+
+      - name: Chromium (dessin du film)
+        run: |
+          uv pip install "playwright>=1.49,<2"
+          uv run --no-sync playwright install --with-deps chromium
+
+      - name: Vérifier le plan
+        run: uv run --no-sync python -m auracontent.channels.odette.cli "$EPISODE" check
+
+      # Les prises Gemini sont gardées d'un run à l'autre : on ne relit que le personnage dont une réplique a changé (quota)
+      - name: Prises déjà lues
+        id: prises
+        uses: actions/cache/restore@v4
+        with:
+          path: episodes/odette/*/voice/prises
+          key: odette-voix-${{ github.run_id }}
+          restore-keys: odette-voix-
+      - name: Voix
+        run: uv run --no-sync python -m auracontent.channels.odette.cli "$EPISODE" voice
+      - name: Garder les prises
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: episodes/odette/*/voice/prises
+          key: odette-voix-${{ github.run_id }}
+
+      - name: Planche et rendu
+        run: |
+          uv run --no-sync python -m auracontent.channels.odette.cli "$EPISODE" stills
+          uv run --no-sync python -m auracontent.channels.odette.cli "$EPISODE" render
+
+      - name: Sauvegarder la vidéo
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: odette-${{ github.run_id }}
+          path: |
+            episodes/odette/*/out/*.mp4
+            episodes/odette/*/stills.jpg
+            episodes/odette/*/voice/lignes/*.wav
           if-no-files-found: warn

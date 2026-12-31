@@ -1,0 +1,97 @@
+"""Mamie Odette : le plan se vérifie, le minutage suit les voix, la prise Gemini se découpe, la tâche ne publie rien."""
+import json
+from pathlib import Path
+
+import numpy as np
+import pytest
+import yaml
+
+from auracontent.channels.odette import cli, son, temps, voice, voix_base
+from tests.test_workflow import _ctx, _gh_eval
+
+EP = Path("episodes/odette/la-chaussette")
+
+
+def _plan():
+    return json.loads((EP / "plan.json").read_text(encoding="utf-8"))
+
+
+def test_episodes_verifies():
+    for p in Path("episodes/odette").glob("*/plan.json"):
+        assert cli.verifier(p.parent) == []
+
+
+def test_minutage_suit_les_voix():
+    plan = _plan()
+    court = temps.calculer(plan, {ln["id"]: 1.0 for ln in plan["lignes"]})
+    long = temps.calculer(plan, {ln["id"]: 1.5 for ln in plan["lignes"]})
+    assert long["duree"] > court["duree"] + 4
+    for r in (court, long):
+        assert all(a["t1"] == b["t0"] for a, b in zip(r["plans"], r["plans"][1:]))          # ni trou ni chevauchement
+        assert all(a["t1"] <= b["t0"] for a, b in zip(r["lignes"], r["lignes"][1:]))        # personne ne se coupe la parole
+        assert r["lignes"][-1]["t1"] < r["duree"]
+
+
+@pytest.mark.parametrize("casse, mot", [
+    (lambda p: p["lignes"].pop(0), "absente"),
+    (lambda p: p["lignes"][0].update(qui="ZOE"), "inconnu"),
+    (lambda p: p["plans"][0].pop("lignes"), "dite 0 fois"),
+])
+def test_plan_casse_est_refuse(casse, mot):
+    plan = _plan(); casse(plan)
+    assert any(mot in e for e in temps.verifier(plan))
+
+
+def test_musique_inconnue_refusee():
+    plan = _plan(); plan["plans"][0]["musique"] = "polka"
+    assert son.verifier(plan)
+
+
+def test_une_requete_par_personnage():
+    g = voice.groupes(_plan())
+    assert set(g) == {"ODETTE", "BASILE", "AGRAFE"}
+    assert "e2" in [ln["id"] for ln in g["ODETTE"]]                # l'autre Odette parle avec la même voix
+
+
+def _fausse_prise(durees, h):
+    x = [np.zeros(int(.3 * voix_base.SR))]
+    for d in durees:
+        n = int(d * voix_base.SR); t = np.arange(n) / voix_base.SR
+        x += [.3 * np.sin(2 * np.pi * 180 * t) * (.6 + .4 * np.sin(2 * np.pi * 4 * t)), np.zeros(int(h.uniform(1.1, 1.7) * voix_base.SR))]
+    return np.concatenate(x)
+
+
+def test_prise_decoupee_et_gardee(tmp_path, monkeypatch):
+    """Une fausse prise Gemini par personnage (répliques très courtes comprises) ; relancer ne redemande rien."""
+    from auracontent.services.audios import audio
+
+    monkeypatch.setenv("GEMINI_API_KEY", "essai")
+    plan = _plan(); appels = []; h = np.random.default_rng(1)
+    ep = tmp_path / "ep"; ep.mkdir(); (ep / "plan.json").write_text(json.dumps(plan), encoding="utf-8")
+    groupes = list(voice.groupes(plan).values())
+
+    def faux(self, prompt, speech, path, script=None):
+        g = groupes[len(appels)]; appels.append(prompt)
+        voix_base._write(Path(path), _fausse_prise([max(.6, len(ln["texte"]) / 15) for ln in g], h))
+
+    monkeypatch.setattr(audio.AudioEngine, "_gemini_request", faux)
+    r = voice.build(ep)
+    assert len(appels) == 3 and len(r["lignes"]) == len(plan["lignes"])
+    for ln in r["lignes"]:
+        assert ln["t1"] - ln["t0"] == pytest.approx(max(.6, len(ln["texte"]) / 15), abs=.25)
+    voice.build(ep)
+    assert len(appels) == 3
+    assert son.mixer(ep).stat().st_size > 1_000_000
+
+
+def test_tache_seulement_a_la_main_et_sans_publication():
+    wf = yaml.safe_load(Path(".github/workflows/generator_video.yml").read_text(encoding="utf-8"))
+    job = wf["jobs"]["odette"]
+    assert _gh_eval(job["if"], _ctx("workflow_dispatch", "odette"))
+    for ctx in (_ctx("workflow_dispatch"), _ctx("repository_dispatch"), _ctx("workflow_dispatch", "finance")):
+        assert not _gh_eval(job["if"], ctx)
+    for autre in ("mystery", "finance", "frontieres"):
+        assert not _gh_eval(wf["jobs"][autre]["if"], _ctx("workflow_dispatch", "odette"))
+    texte = yaml.safe_dump(job, allow_unicode=True)
+    assert job["permissions"] == {"contents": "read"} and "HF_TOKEN" not in texte and "upload --channel" not in texte
+    assert "odette" not in Path(".github/workflows/publisher.yml").read_text(encoding="utf-8")

@@ -16,6 +16,11 @@ publié sur YouTube le dimanche). Voir README.md pour l'architecture.
 - Workflow `generator_video.yml` : une tâche par chaîne (`mystery`, `finance`, `frontieres`). Rien d'autre : du code, un fichier
   ou une tâche qui ne sert à aucune chaîne se supprime (l'historique Git le garde).
 
+## Mamie Odette (chaîne odette, EN TEST depuis le 31/12/2026)
+Dessin animé d'humour en vertical, 100 % original, moteur à elle (`auracontent/channels/odette/`, CLI `python -m auracontent.channels.odette.cli`),
+épisodes dans `episodes/odette/` : suis **docs/odette.md**. Test de 3 épisodes : la tâche `odette` se lance à la main (`channel` = `odette`),
+n'est jamais dans `all` et ne publie rien. Pas de config de publication tant que le créateur n'a pas validé le test.
+
 ## Règles du dépôt
 - Messages de commit au format **conventional commits** (`feat(mystery): …`, `fix(finance): …`, `chore: …`, `docs: …`) :
   semantic-release s'en sert pour les versions. Description en français ou en anglais, courte.
