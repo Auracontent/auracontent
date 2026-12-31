@@ -1,0 +1,484 @@
+{
+ "titre": "Le Couvercle",
+ "chutes": [
+  "Ils rapportent le bon couvercle : il ferme enfin la boîte, et Basile pleure de joie (fin attendue, on la devine dès le 1er monde).",
+  "Le couvercle était sur la dernière boîte depuis le début (comme la télécommande : déjà prévue pour un autre épisode).",
+  "Odette ne cherchait pas un couvercle pour la boîte : elle ramène le couvercle fondu, le plus tordu de tous, et pose sa tasse dedans. « Il me fallait un dessous de verre. »"
+ ],
+ "idee": "Basile a quatorze boîtes et aucun couvercle. Mamie Odette traverse trois mondes pour lui en trouver un.",
+ "chute": "Odette n'a jamais cherché un couvercle pour la boîte : la tasse qu'elle tient depuis la 1re image attendait un dessous de verre, et le couvercle fondu du tribunal est parfait.",
+ "personnages": {
+  "ODETTE": {
+   "nom": "ODETTE",
+   "voix": "Gacrux",
+   "style": "An 80-year-old French grandmother, completely deadpan and unimpressed by anything. Slow, low, dry, slightly raspy voice. Every line falls flat, like stating the weather. Never cheerful, never surprised."
+  },
+  "BASILE": {
+   "nom": "BASILE",
+   "voix": "Puck",
+   "style": "A nervous 19-year-old French boy, always on the edge of panic. Fast, high, breathless, cracking voice, cartoon energy but sincere."
+  },
+  "COUVERCLE": {
+   "nom": "COUVERCLE",
+   "voix": "Leda",
+   "couleur": "#3d7fc4",
+   "style": "A prim, polite young French woman, gentle and sugary, refusing with perfectly courteous firmness, like a receptionist at a dating agency."
+  },
+  "ACCUSE": {
+   "nom": "COUVERCLE",
+   "comme": "COUVERCLE",
+   "couleur": "#3d7fc4"
+  },
+  "JUGE": {
+   "nom": "JUGE",
+   "voix": "Charon",
+   "couleur": "#7a2f2f",
+   "style": "A very old French judge, deep, booming and slow, pompous gravity, bored by his own solemnity."
+  }
+ },
+ "lignes": [
+  {
+   "id": "a1",
+   "qui": "BASILE",
+   "texte": "Mamie ? Quatorze boîtes. Aucun couvercle !",
+   "direction": "desperate, near tears"
+  },
+  {
+   "id": "a2",
+   "qui": "ODETTE",
+   "texte": "On va t'en trouver un."
+  },
+  {
+   "id": "a4",
+   "qui": "ODETTE",
+   "texte": "Prends les boîtes."
+  },
+  {
+   "id": "b1",
+   "qui": "BASILE",
+   "texte": "Bonjour ! Vous êtes un couvercle ?",
+   "direction": "hopeful, overly polite, trembling"
+  },
+  {
+   "id": "b2",
+   "qui": "COUVERCLE",
+   "texte": "Oui. Mais on n'est pas compatibles.",
+   "direction": "sweet, final, without looking at him"
+  },
+  {
+   "id": "c1",
+   "qui": "BASILE",
+   "texte": "C'est le pays des trucs prêtés ?",
+   "direction": "awed whisper"
+  },
+  {
+   "id": "c2",
+   "qui": "ODETTE",
+   "texte": "Mon gratin. 1987.",
+   "dit": "Mon gratin. Mil neuf cent quatre-vingt-sept.",
+   "direction": "quietly satisfied, after a long time"
+  },
+  {
+   "id": "c3",
+   "qui": "BASILE",
+   "texte": "Mamie, on cherche un couvercle !",
+   "direction": "panicking, exasperated"
+  },
+  {
+   "id": "c4",
+   "qui": "ODETTE",
+   "texte": "Je sais."
+  },
+  {
+   "id": "d1",
+   "qui": "JUGE",
+   "texte": "Couvercle ! Combien de minutes au micro-ondes ?",
+   "direction": "booming, accusing"
+  },
+  {
+   "id": "d2",
+   "qui": "ACCUSE",
+   "texte": "Quatre. Avec des lasagnes.",
+   "direction": "weak, dazed, slurring, as if overheated and melted"
+  },
+  {
+   "id": "d3",
+   "qui": "JUGE",
+   "texte": "Condamné à ne plus fermer aucune boîte.",
+   "direction": "slow, theatrical, grave"
+  },
+  {
+   "id": "d4",
+   "qui": "BASILE",
+   "texte": "Mamie ! Il est tout fondu !",
+   "direction": "shocked whisper"
+  },
+  {
+   "id": "d5",
+   "qui": "ODETTE",
+   "texte": "Je le prends.",
+   "direction": "flat and decided"
+  },
+  {
+   "id": "e1",
+   "qui": "BASILE",
+   "texte": "Il est tordu. Il ne ferme rien.",
+   "direction": "deflated, tired"
+  },
+  {
+   "id": "e2",
+   "qui": "ODETTE",
+   "texte": "Il me fallait un dessous de verre.",
+   "direction": "calm, satisfied, the punchline of the film"
+  }
+ ],
+ "plans": [
+  {
+   "id": "manque",
+   "lignes": [
+    [
+     "a1",
+     0.1
+    ]
+   ],
+   "fin": 0.1,
+   "musique": "maison"
+  },
+  {
+   "id": "passage",
+   "lignes": [
+    [
+     "a2",
+     0.5
+    ]
+   ],
+   "fin": 0.15,
+   "musique": "portail",
+   "sons": [
+    [
+     "clic",
+     0.2
+    ],
+    [
+     "boum",
+     0.28
+    ],
+    [
+     "souffle",
+     0.3
+    ],
+    [
+     "bulles",
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "panier",
+   "lignes": [
+    [
+     "a4",
+     0.1
+    ]
+   ],
+   "fin": 0.1,
+   "musique": "portail"
+  },
+  {
+   "id": "saut",
+   "duree": 0.85,
+   "musique": "portail",
+   "sons": [
+    [
+     "souffle",
+     0.2
+    ],
+    [
+     "plop",
+     0.5
+    ],
+    [
+     "souffle",
+     0.5
+    ],
+    [
+     "plop",
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "titre",
+   "duree": 1.0,
+   "musique": "titre",
+   "sons": [
+    [
+     "bulles",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "rencontres",
+   "saut": true,
+   "lignes": [
+    [
+     "b1",
+     0.8
+    ]
+   ],
+   "fin": 0.15,
+   "musique": "salon",
+   "sons": [
+    [
+     "arrivee",
+     0
+    ],
+    [
+     "ding",
+     0.3
+    ]
+   ],
+   "etiquette": [
+    "PROGRAMME COEUR",
+    "rencontres de 4 minutes",
+    "#d6457a"
+   ]
+  },
+  {
+   "id": "essai",
+   "lignes": [
+    [
+     "b2",
+     0.2
+    ]
+   ],
+   "fin": 0.35,
+   "musique": "salon",
+   "sons": [
+    [
+     "dingdong",
+     0.05
+    ]
+   ]
+  },
+  {
+   "id": "rien",
+   "duree": 0.8,
+   "musique": "salon"
+  },
+  {
+   "id": "prete",
+   "saut": true,
+   "lignes": [
+    [
+     "c1",
+     0.8
+    ]
+   ],
+   "fin": 0.15,
+   "musique": "maison_bleue",
+   "sons": [
+    [
+     "arrivee",
+     0
+    ]
+   ],
+   "etiquette": [
+    "PROGRAMME PRÊTÉ",
+    "jamais rendu",
+    "#b8742c"
+   ]
+  },
+  {
+   "id": "gratin",
+   "lignes": [
+    [
+     "c2",
+     0.9
+    ]
+   ],
+   "fin": 0.5,
+   "musique": "maison_bleue",
+   "sons": [
+    [
+     "plop",
+     0.75
+    ]
+   ]
+  },
+  {
+   "id": "cherche",
+   "lignes": [
+    [
+     "c3",
+     0.1
+    ]
+   ],
+   "fin": 0.1,
+   "musique": "maison_bleue"
+  },
+  {
+   "id": "jesais",
+   "lignes": [
+    [
+     "c4",
+     0.4
+    ]
+   ],
+   "fin": 0.45,
+   "musique": "silence"
+  },
+  {
+   "id": "tribunal",
+   "saut": true,
+   "lignes": [
+    [
+     "d1",
+     0.9
+    ]
+   ],
+   "fin": 0.15,
+   "musique": "marche",
+   "sons": [
+    [
+     "arrivee",
+     0
+    ],
+    [
+     "marteau",
+     0.4
+    ]
+   ],
+   "etiquette": [
+    "PROGRAMME CHALEUR",
+    "audience à 900 watts",
+    "#8c3b32"
+   ]
+  },
+  {
+   "id": "accuse",
+   "lignes": [
+    [
+     "d2",
+     0.3
+    ]
+   ],
+   "fin": 0.3,
+   "musique": "marche",
+   "sons": [
+    [
+     "ding",
+     0.05
+    ]
+   ]
+  },
+  {
+   "id": "verdict",
+   "lignes": [
+    [
+     "d3",
+     0.4
+    ]
+   ],
+   "fin": 0.6,
+   "musique": "marche",
+   "sons": [
+    [
+     "marteau",
+     2.7
+    ]
+   ]
+  },
+  {
+   "id": "tordu",
+   "lignes": [
+    [
+     "d4",
+     0.2
+    ]
+   ],
+   "fin": 0.1,
+   "musique": "marche"
+  },
+  {
+   "id": "jeprends",
+   "lignes": [
+    [
+     "d5",
+     0.4
+    ]
+   ],
+   "fin": 0.5,
+   "musique": "silence"
+  },
+  {
+   "id": "retour",
+   "saut": true,
+   "lignes": [
+    [
+     "e1",
+     0.5
+    ]
+   ],
+   "fin": 0.25,
+   "musique": "maison",
+   "sons": [
+    [
+     "souffle",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "silence",
+   "duree": 1.6,
+   "musique": "tictac"
+  },
+  {
+   "id": "pose",
+   "duree": 1.3,
+   "musique": "silence",
+   "sons": [
+    [
+     "clic",
+     0.55
+    ]
+   ]
+  },
+  {
+   "id": "chute",
+   "lignes": [
+    [
+     "e2",
+     0.5
+    ]
+   ],
+   "fin": 0.45,
+   "musique": "silence",
+   "sons": [
+    [
+     "gorgee",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "fin",
+   "duree": 1.3,
+   "musique": "titre",
+   "sons": [
+    [
+     "bulles",
+     0
+    ]
+   ]
+  }
+ ],
+ "publication": {
+  "titre": "Basile a quatorze boîtes et aucun couvercle 🥡",
+  "description": "Basile a quatorze boîtes et aucun couvercle. Mamie Odette traverse trois mondes pour lui en trouver un.\n\nEt chez toi, combien de boîtes sans couvercle dans le placard ?\n\n#dessinanime #humour #shorts",
+  "commentaire": "Tu avais compris pourquoi Mamie tenait sa tasse depuis le début ? 👀",
+  "miniature": "Basile avec sa pile de boîtes devant le couvercle poli du speed dating (jamais la tasse posée sur le couvercle : c'est la chute)."
+ }
+}
