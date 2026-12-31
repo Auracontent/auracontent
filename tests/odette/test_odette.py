@@ -73,6 +73,7 @@ def test_chaque_bruitage_joue(nom):
 def test_le_realisateur_ne_depense_pas_de_voix_et_ne_pousse_que_son_episode():
     job = yaml.safe_load(Path(".github/workflows/generator_video.yml").read_text(encoding="utf-8"))["jobs"]["odette"]
     st = {s.get("name"): s for s in job["steps"]}
+    assert job["env"]["GEMINI_API_KEY"] == "${{ secrets.GEMINI_API_KEY_ODETTE }}"      # jamais la clé commune
     assert st["Claude réalise l'épisode"]["env"]["GEMINI_API_KEY"] == ""
     assert 'git add "$E" episodes/odette/idees.md' in st["Retrouver et garder l'épisode"]["run"]
 

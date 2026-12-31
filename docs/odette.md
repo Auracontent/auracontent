@@ -44,7 +44,7 @@ Sur GitHub : Actions, « Générateurs de Vidéos IA », `channel` = `odette`. S
 Avec `odette_episode` = un dossier : cet épisode est refait sans être réécrit. La vidéo est dans les artefacts du run, le titre et la description dans son résumé.
 
 **Voix** : une requête Gemini par personnage (3 pour « La Chaussette »), gardée tant que ses répliques ne changent pas. Clé `GEMINI_API_KEY_ODETTE`
-si elle existe, sinon `GEMINI_API_KEY`, dont le quota est partagé avec mystery. Une vraie voix enregistrée remplace Gemini : `voice/main/<id>.wav`.
+seulement, jamais la clé commune. Le quota est celui du projet Google de la clé : la créer dans un projet à part. Une vraie voix enregistrée remplace Gemini : `voice/main/<id>.wav`.
 
 ## 5. Écrire un épisode (réalisateur automatique ou conversation)
 1. **Le sujet** : celui qui est imposé, sinon la première ligne non cochée de `episodes/odette/idees.md`. Lire les `plan.json` des 3 derniers épisodes :
