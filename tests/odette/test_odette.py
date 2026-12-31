@@ -42,6 +42,41 @@ def test_plan_casse_est_refuse(casse, mot):
     assert any(mot in e for e in temps.verifier(plan))
 
 
+def test_replique_trop_longue_et_textes_de_publication():
+    plan = _plan(); plan["lignes"][0]["texte"] = "mot " * 20; plan["publication"].pop("titre")
+    err = " ".join(temps.verifier(plan))
+    assert "trop longue" in err and "titre" in err
+
+
+def test_minutage_d_essai_ne_se_publie_pas(tmp_path):
+    from auracontent.channels.odette import rendu
+
+    t = temps.estimer(_plan())
+    assert t["essai"] and 30 < t["duree"] < 55 and all(ln["levres"] for ln in t["lignes"])
+    (tmp_path / "voice").mkdir(); (tmp_path / "voice" / "temps.json").write_text(json.dumps(t), encoding="utf-8")
+    with pytest.raises(SystemExit):
+        rendu.video(tmp_path, tmp_path / "mix.wav")
+
+
+@pytest.mark.parametrize("nom", sorted(son.MUSIQUES))
+def test_chaque_musique_joue(nom):
+    p = son.Piste(3); son.MUSIQUES[nom](p, .1, 2.8)
+    assert np.isfinite(p.x).all() and np.abs(p.x).max() < 3 and (nom == "silence" or np.abs(p.x).max() > .01)
+
+
+@pytest.mark.parametrize("nom", sorted(son.SONS))
+def test_chaque_bruitage_joue(nom):
+    p = son.Piste(3); son.SONS[nom](p, .5, 2.0)
+    assert np.isfinite(p.x).all() and np.abs(p.x).max() > .005
+
+
+def test_le_realisateur_ne_depense_pas_de_voix_et_ne_pousse_que_son_episode():
+    job = yaml.safe_load(Path(".github/workflows/generator_video.yml").read_text(encoding="utf-8"))["jobs"]["odette"]
+    st = {s.get("name"): s for s in job["steps"]}
+    assert st["Claude réalise l'épisode"]["env"]["GEMINI_API_KEY"] == ""
+    assert 'git add "$E" episodes/odette/idees.md' in st["Retrouver et garder l'épisode"]["run"]
+
+
 def test_musique_inconnue_refusee():
     plan = _plan(); plan["plans"][0]["musique"] = "polka"
     assert son.verifier(plan)
@@ -93,5 +128,5 @@ def test_tache_seulement_a_la_main_et_sans_publication():
     for autre in ("mystery", "finance", "frontieres"):
         assert not _gh_eval(wf["jobs"][autre]["if"], _ctx("workflow_dispatch", "odette"))
     texte = yaml.safe_dump(job, allow_unicode=True)
-    assert job["permissions"] == {"contents": "read"} and "HF_TOKEN" not in texte and "upload --channel" not in texte
+    assert "HF_TOKEN" not in texte and "upload --channel" not in texte
     assert "odette" not in Path(".github/workflows/publisher.yml").read_text(encoding="utf-8")

@@ -66,9 +66,9 @@ on:
         required: false
         default: ""
       odette_episode:
-        description: "odette (en test, channel=odette) : épisode à fabriquer ; la vidéo se télécharge dans le run, rien n'est publié"
+        description: "odette (en test, channel=odette) : vide = Claude écrit un nouvel épisode ; sinon l'épisode à refaire, ex. episodes/odette/la-chaussette. Rien n'est publié"
         required: false
-        default: "episodes/odette/la-chaussette"
+        default: ""
   repository_dispatch:
     types: [trigger-videos]
 
@@ -877,20 +877,21 @@ jobs:
             episodes/finance/longs/*/stills.jpg
           if-no-files-found: warn
 
-  # « Mamie Odette » (docs/odette.md), EN TEST : seulement à la main avec channel=odette, jamais dans « all ». Aucune écriture dans le
-  # dépôt, aucun dépôt Hugging Face, aucune publication : la vidéo se télécharge dans les artefacts du run.
+  # « Mamie Odette » (docs/odette.md), EN TEST : seulement à la main avec channel=odette, jamais dans « all ». Claude écrit et dessine
+  # l'épisode, puis voix et rendu. Aucun dépôt Hugging Face, aucune publication : la vidéo se télécharge dans les artefacts du run.
   odette:
     if: ${{ (github.event.inputs.channel || github.event.client_payload.channel) == 'odette' }}
     concurrency:
       group: odette
       cancel-in-progress: false
     runs-on: ubuntu-26.04
-    timeout-minutes: 45
+    timeout-minutes: 120
     permissions:
-      contents: read
+      contents: write
+      id-token: write
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_ODETTE || secrets.GEMINI_API_KEY }}   # une clé à elle épargne le quota de mystery
-      EPISODE: ${{ inputs.odette_episode || 'episodes/odette/la-chaussette' }}
+      REDO: ${{ inputs.odette_episode }}
     steps:
       - uses: actions/checkout@v7
 
@@ -908,22 +909,64 @@ jobs:
         run: |
           uv pip install "playwright>=1.49,<2"
           uv run --no-sync playwright install --with-deps chromium
+          ls -d episodes/odette/*/ | sort > "$RUNNER_TEMP/avant.txt"
 
-      - name: Vérifier le plan
-        run: uv run --no-sync python -m auracontent.channels.odette.cli "$EPISODE" check
+      - name: Claude réalise l'épisode
+        if: ${{ inputs.odette_episode == '' || inputs.odette_episode == null }}
+        uses: anthropics/claude-code-action@v1
+        env:
+          GEMINI_API_KEY: ""   # le réalisateur dessine avec le minutage d'essai : pas une requête de voix ici
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          allowed_bots: "github-actions,github-actions[bot]"
+          claude_args: "--max-turns 250 --allowedTools Bash,Read,Write,Edit,Glob,Grep"
+          prompt: |
+            Tu es l'auteur et le réalisateur de « Mamie Odette ». Lis CLAUDE.md, puis docs/odette.md en entier, puis le modèle :
+            episodes/odette/la-chaussette/plan.json et film.js, et regarde sa planche episodes/odette/la-chaussette/stills.jpg (Read).
+            ${{ github.event.inputs.topic != '' && format('Sujet imposé : « {0} ».', github.event.inputs.topic) || 'Sujet : la première ligne non cochée de episodes/odette/idees.md.' }}
+
+            Crée UN épisode, episodes/odette/<slug court>/ (plan.json et film.js), en suivant les sections 2, 5 et 6 de la doc : d'abord les trois
+            chutes, puis les répliques, puis les plans, puis les dessins. Ensuite :
+              uv run --no-sync python -m auracontent.channels.odette.cli <dossier> check
+              uv run --no-sync python -m auracontent.channels.odette.cli <dossier> minutage
+              uv run --no-sync python -m auracontent.channels.odette.cli <dossier> stills
+            Lis stills.jpg, puis chaque nouveau monde en grand (stills --plan <nom>, image dans build/), corrige et recommence jusqu'à ce que tout
+            soit propre. Relis enfin l'histoire comme quelqu'un qui la découvre : si la fin ne surprend pas, réécris-la.
+            Coche la ligne de episodes/odette/idees.md (« - [x] Titre → slug »), ou ajoute-la cochée si le sujet était imposé.
+            Ne modifie RIEN d'autre que ce dossier et idees.md. Ne lance ni « voice » ni « render », ne fais ni commit ni push : le workflow s'en charge.
+            Si quelque chose bloque, écris <dossier>/PROBLEME.md et arrête-toi.
+
+      - name: Retrouver et garder l'épisode
+        id: ep
+        run: |
+          if [ -n "$REDO" ]; then
+            E="${REDO%/}"
+          else
+            E=$(comm -13 "$RUNNER_TEMP/avant.txt" <(ls -d episodes/odette/*/ | sort) | tail -n 1); E="${E%/}"
+          fi
+          case "$E" in episodes/odette/*) ;; *) echo "::error::Aucun épisode créé."; exit 1 ;; esac
+          if [ -z "$REDO" ]; then   # le travail est gardé même si la voix échoue ensuite (relancer avec odette_episode)
+            git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add "$E" episodes/odette/idees.md
+            git commit -q -m "feat(odette): épisode $(basename "$E")"
+            git stash -q --include-untracked 2>/dev/null || true   # rien d'autre que l'épisode ne part
+            git pull -q --rebase && git push -q || echo "::warning::épisode non poussé"
+          fi
+          if [ -f "$E/PROBLEME.md" ]; then echo "::error::Le réalisateur s'est arrêté :"; cat "$E/PROBLEME.md"; exit 1; fi
+          uv run --no-sync python -m auracontent.channels.odette.cli "$E" check
+          echo "dir=$E" >> "$GITHUB_OUTPUT"
 
       # Les prises Gemini sont gardées d'un run à l'autre : on ne relit que le personnage dont une réplique a changé (quota)
       - name: Prises déjà lues
-        id: prises
         uses: actions/cache/restore@v4
         with:
           path: episodes/odette/*/voice/prises
           key: odette-voix-${{ github.run_id }}
           restore-keys: odette-voix-
       - name: Voix
-        run: uv run --no-sync python -m auracontent.channels.odette.cli "$EPISODE" voice
+        run: uv run --no-sync python -m auracontent.channels.odette.cli "${{ steps.ep.outputs.dir }}" voice
       - name: Garder les prises
-        if: always()
+        if: ${{ always() && steps.ep.outputs.dir != '' }}
         uses: actions/cache/save@v4
         with:
           path: episodes/odette/*/voice/prises
@@ -931,8 +974,11 @@ jobs:
 
       - name: Planche et rendu
         run: |
-          uv run --no-sync python -m auracontent.channels.odette.cli "$EPISODE" stills
-          uv run --no-sync python -m auracontent.channels.odette.cli "$EPISODE" render
+          uv run --no-sync python -m auracontent.channels.odette.cli "${{ steps.ep.outputs.dir }}" stills
+          uv run --no-sync python -m auracontent.channels.odette.cli "${{ steps.ep.outputs.dir }}" render
+
+      - name: Quoi écrire sur YouTube et TikTok
+        run: uv run --no-sync python -m auracontent.channels.odette.cli "${{ steps.ep.outputs.dir }}" publication >> "$GITHUB_STEP_SUMMARY"
 
       - name: Sauvegarder la vidéo
         if: always()

@@ -1,4 +1,4 @@
-"""python -m auracontent.channels.odette.cli episodes/odette/<épisode> check | voice | stills | render"""
+"""python -m auracontent.channels.odette.cli episodes/odette/<épisode> check | minutage | stills [--plan nom] | voice | render | publication"""
 from __future__ import annotations
 
 import argparse
@@ -18,14 +18,29 @@ def verifier(episode: Path) -> list[str]:
 def main() -> None:
     a = argparse.ArgumentParser(description=__doc__)
     a.add_argument("episode", type=Path)
-    a.add_argument("etape", choices=["check", "voice", "stills", "render"])
+    a.add_argument("etape", choices=["check", "minutage", "voice", "stills", "render", "publication"])
+    a.add_argument("--plan", help="stills : un seul plan, en grand")
     o = a.parse_args()
     if err := verifier(o.episode):
         raise SystemExit("❌ " + "\n❌ ".join(err))
     if o.etape == "check":
         print("✅ plan bon")
+    elif o.etape == "publication":
+        p = json.loads((o.episode / "plan.json").read_text(encoding="utf-8"))["publication"]
+        print(f"## Quoi écrire en publiant\n\n**Titre**\n\n{p['titre']}\n\n**Description**\n\n{p['description']}\n\n"
+              f"**Commentaire à épingler**\n\n{p['commentaire']}\n\n**Miniature**\n\n{p['miniature']}\n\n"
+              "Public : « pas pour les enfants ». Regarder et écouter la vidéo en entier avant de publier.")
     elif o.etape == "voice":
         voice.build(o.episode)
+    elif o.etape == "minutage":
+        plan = json.loads((o.episode / "plan.json").read_text(encoding="utf-8"))
+        t = temps.estimer(plan)
+        (o.episode / "voice").mkdir(exist_ok=True)
+        (o.episode / "voice" / "temps.json").write_text(json.dumps(t, ensure_ascii=False), encoding="utf-8")
+        premier = next((p["t0"] for p in t["plans"] if p["saut"]), 0)
+        print(f"✅ minutage d'essai : {t['duree']:.0f} s (viser 35 à 45), premier autre monde à {premier:.1f} s")
+    elif o.etape == "stills" and o.plan:
+        print("✅", rendu.agrandir(o.episode, o.plan))
     elif o.etape == "stills":
         print("✅", rendu.planche(o.episode))
     else:

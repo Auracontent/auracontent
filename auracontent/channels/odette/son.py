@@ -179,7 +179,48 @@ def tictac(m, a, b):
         m.pose(t, m.clic(), .16 if i % 2 else .22, .4)
 
 
-MUSIQUES = {"maison": maison, "maison_bleue": lambda m, a, b: maison(m, a, b, -3, .31, .8), "titre": titre, "portail": portail,
+def salon(m, a, b):
+    """Piano-bar feutré : rendez-vous, hôtel, ascenseur."""
+    acc = [(57, 60, 64, 67), (62, 65, 69, 72), (55, 59, 62, 65), (60, 64, 67, 71)]
+    for i, t in enumerate(np.arange(a, b - .05, .24)):
+        c = acc[(i // 8) % 4]
+        if i % 4 == 0:
+            m.pose(t, basse(c[(i // 4) % 2 * 2] - 24, .4), .30)
+        if i % 8 in (2, 5):
+            for n in c:
+                m.pose(t, cloche(n, .5), .05, -.25)
+        if i % 8 in (0, 3, 6, 7):
+            m.pose(t, cloche(c[(i * 3) % 4] + 12, .35), .10, .25)
+        m.pose(t, m.charley(), .07 if i % 2 else .11)
+
+
+def marche(m, a, b):
+    """Marche solennelle : tribunal, roi, cérémonie."""
+    mel = [60, None, 60, 63, 67, None, 63, None, 65, None, 63, 62, 60, None, None, None]
+    for i, t in enumerate(np.arange(a, b - .05, .25)):
+        if i % 4 == 0:
+            m.pose(t, basse([36, 36, 41, 43][(i // 4) % 4], .45), .38); m.pose(t, m.grosse_caisse(), .5)
+        if i % 4 == 2 or i % 16 in (13, 15):
+            m.pose(t, m.caisse(), .22)
+        if mel[i % 16]:
+            for n in (0, 12):
+                m.pose(t, accordeon(mel[i % 16] + n, .24), .07, .15)
+
+
+def arcade(m, a, b):
+    """Jeu vidéo : informatique, robots, files d'attente numériques."""
+    mel = [72, 76, 79, 84, 79, 76, 74, 77, 81, 77, 74, 71, 72, 72, None, None]
+    for i, t in enumerate(np.arange(a, b - .05, .13)):
+        s = T(.11)
+        if mel[i % 16]:
+            m.pose(t, np.sign(np.sin(2 * np.pi * note(mel[i % 16]) * s)) * np.exp(-s * 18), .07, .2)
+        if i % 2 == 0:
+            m.pose(t, basse([36, 36, 41, 43][(i // 8) % 4] + (12 if i % 4 else 0), .11), .34)
+        if i % 8 == 4:
+            m.pose(t, m.caisse(), .2)
+
+
+MUSIQUES = {"salon": salon, "marche": marche, "arcade": arcade, "maison": maison, "maison_bleue": lambda m, a, b: maison(m, a, b, -3, .31, .8), "titre": titre, "portail": portail,
             "surf": surf, "admin": admin, "gris": gris, "tictac": tictac, "silence": lambda m, a, b: None}
 
 
@@ -248,7 +289,17 @@ def _cloches(*ns):
     return jouer
 
 
-SONS = {"souffle": _souffle, "bulles": _bulles, "boum": _boum, "arrivee": _arrivee, "plop": _plop, "reveil": _reveil,
+def _marteau(f, t, d=None):
+    for k in (0, .22, .44):
+        s = T(.12); f.pose(t + k, (np.sin(2 * np.pi * 310 * s) + .6 * np.sin(2 * np.pi * 745 * s)) * np.exp(-s * 45) + f.bruit(.12, 300, 4000) * np.exp(-s * 90), .5)
+
+
+def _sonnerie(f, t, d=None):
+    for k in range(6):
+        f.pose(t + k * .09, cloche(88 + (k % 2) * 4, .1), .14, -.2)
+
+
+SONS = {"marteau": _marteau, "sonnerie": _sonnerie, "souffle": _souffle, "bulles": _bulles, "boum": _boum, "arrivee": _arrivee, "plop": _plop, "reveil": _reveil,
         "tapes": _tapes, "agrafe": _agrafe, "gorgee": _gorgee, "vagues": _nappe(200, 1400, .05), "pluie": _nappe(1200, 8000, .045),
         "ding": _cloches((84, .16)), "dingdong": _cloches((79, .22), (74, .22)),
         "grosboum": lambda f, t, d=None: f.pose(t, _choc(f), 1.0), "clic": lambda f, t, d=None: f.pose(t, f.clic(), .6)}

@@ -19,7 +19,7 @@ publié sur YouTube le dimanche). Voir README.md pour l'architecture.
 ## Mamie Odette (chaîne odette, EN TEST depuis le 31/12/2026)
 Dessin animé d'humour en vertical, 100 % original, moteur à elle (`auracontent/channels/odette/`, CLI `python -m auracontent.channels.odette.cli`),
 épisodes dans `episodes/odette/` : suis **docs/odette.md**. Test de 3 épisodes : la tâche `odette` se lance à la main (`channel` = `odette`),
-n'est jamais dans `all` et ne publie rien. Pas de config de publication tant que le créateur n'a pas validé le test.
+n'est jamais dans `all` et ne publie rien ; sans `odette_episode`, elle écrit elle-même la première idée libre de `episodes/odette/idees.md`. Pas de config de publication tant que le créateur n'a pas validé le test.
 
 ## Règles du dépôt
 - Messages de commit au format **conventional commits** (`feat(mystery): …`, `fix(finance): …`, `chore: …`, `docs: …`) :
