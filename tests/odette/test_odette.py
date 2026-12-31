@@ -120,17 +120,53 @@ def test_prise_decoupee_et_gardee(tmp_path, monkeypatch):
     assert son.mixer(ep).stat().st_size > 1_000_000
 
 
-def test_tache_seulement_a_la_main():
-    wf = yaml.safe_load(Path(".github/workflows/generator_video.yml").read_text(encoding="utf-8"))
-    job = wf["jobs"]["odette"]
-    assert _gh_eval(job["if"], _ctx("workflow_dispatch", "odette"))
-    for ctx in (_ctx("workflow_dispatch"), _ctx("repository_dispatch"), _ctx("workflow_dispatch", "finance")):
-        assert not _gh_eval(job["if"], ctx)
+def _job():
+    return yaml.safe_load(Path(".github/workflows/generator_video.yml").read_text(encoding="utf-8"))["jobs"]
+
+
+def test_tache_chaque_jour_et_a_la_main():
+    jobs = _job(); job = jobs["odette"]
+    for ctx in (_ctx("workflow_dispatch"), _ctx("repository_dispatch"), _ctx("workflow_dispatch", "odette")):
+        assert _gh_eval(job["if"], ctx)
+    assert not _gh_eval(job["if"], _ctx("workflow_dispatch", "finance"))
     for autre in ("mystery", "finance", "frontieres"):
-        assert not _gh_eval(wf["jobs"][autre]["if"], _ctx("workflow_dispatch", "odette"))
-    texte = yaml.safe_dump(job, allow_unicode=True)
+        assert not _gh_eval(jobs[autre]["if"], _ctx("workflow_dispatch", "odette"))
     depot = next(s for s in job["steps"] if s.get("name") == "Déposer pour le Publisher")
-    assert texte.count("HF_TOKEN") == 2 and "odette_publier" in depot["if"]                  # le jeton ne va qu'à l'étape du dépôt
+    assert _gh_eval(depot["if"], _ctx("workflow_dispatch")) and _gh_eval(depot["if"], _ctx("repository_dispatch"))
+    assert yaml.safe_dump(job, allow_unicode=True).count("HF_TOKEN") == 2                    # le jeton ne va qu'à l'étape du dépôt
+
+
+def _bash(etape, tmp_path, **env):
+    import os
+    import subprocess
+    out = tmp_path / "sortie"; out.write_text("")
+    script = next(s for s in _job()["odette"]["steps"] if s.get("name") == etape)["run"]
+    subprocess.run(["bash", "-e", "-c", script], cwd=tmp_path, check=True, env=os.environ | {"GITHUB_OUTPUT": str(out)} | env)
+    return out.read_text().strip()
+
+
+def test_episode_bloque_repris_trois_fois_au_plus(tmp_path):
+    a = tmp_path / "episodes/odette/le-test"; a.mkdir(parents=True)
+    nom = "Épisode à refaire ou à reprendre"
+    assert _bash(nom, tmp_path, DEMANDE="", IMPOSE="") == "dir="                              # rien en attente : nouvel épisode
+    (a / "A_REPRENDRE").write_text("jour 1\n")
+    assert _bash(nom, tmp_path, DEMANDE="", IMPOSE="") == "dir=episodes/odette/le-test"
+    assert _bash(nom, tmp_path, DEMANDE="", IMPOSE="Les clés") == "dir="                      # un sujet imposé passe devant
+    assert _bash(nom, tmp_path, DEMANDE="episodes/odette/autre/", IMPOSE="") == "dir=episodes/odette/autre"
+    (a / "A_REPRENDRE").write_text("jour 1\njour 2\njour 3\n")
+    assert _bash(nom, tmp_path, DEMANDE="", IMPOSE="") == "dir="
+
+
+def test_reprise_notee_puis_effacee(tmp_path):
+    import subprocess
+    g = lambda *a: subprocess.run(["git", *a], cwd=tmp_path, check=True, capture_output=True, text=True).stdout  # noqa: E731
+    a = tmp_path / "episodes/odette/le-test"; a.mkdir(parents=True); (a / "plan.json").write_text("{}")
+    g("init", "-q"); g("add", "."); g("-c", "user.name=x", "-c", "user.email=x@x", "commit", "-qm", "x")
+    E = "episodes/odette/le-test"
+    _bash("Noter la reprise", tmp_path, E=E, RESULTAT="failure", GITHUB_RUN_ID="1")
+    assert "A_REPRENDRE" in g("ls-files") and "à reprendre" in g("log", "-1", "--format=%s")
+    _bash("Noter la reprise", tmp_path, E=E, RESULTAT="success", GITHUB_RUN_ID="2")
+    assert "A_REPRENDRE" not in g("ls-files")
 
 
 def test_publication_config_et_secrets():

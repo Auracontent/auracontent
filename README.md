@@ -33,7 +33,7 @@ d'épisodes qui s'enchaînent.
 |---|---|---|---|---|
 | **C'est arrivé ici** (`mystery`) | Short d'archives, patrimoine français | `docs/mystery.md` | `auracontent/channels/mystery/` | `episodes/mystery/` |
 | **Le Fric en Clair** (`finance`) | Short en graphisme suisse, finance perso | `docs/finance.md` | `auracontent/channels/finance/` | `episodes/finance/` |
-| **Mamie Odette** (`odette`, en test) | Dessin animé d'humour vertical, dessiné en code | `docs/odette.md` | `auracontent/channels/odette/` | `episodes/odette/` |
+| **Mamie Odette** (`odette`) | Dessin animé d'humour vertical, dessiné en code | `docs/odette.md` | `auracontent/channels/odette/` | `episodes/odette/` |
 
 Les moteurs sont **indépendants** : aucune chaîne n'importe le code d'une autre. Consignes pour Claude (règles du dépôt
 et de chaque format) : `CLAUDE.md`.
@@ -56,7 +56,7 @@ aucun horaire dans les workflows.
 
 | Tâche cron-job | Appel |
 |---|---|
-| Génération | `generator_video.yml` · `{"ref":"main"}` (`channel` = `all` : C'est arrivé ici + Le Fric en Clair + le Short d'Avant les Frontières) |
+| Génération | `generator_video.yml` · `{"ref":"main"}` (`channel` = `all` : C'est arrivé ici + Le Fric en Clair + le Short d'Avant les Frontières + Mamie Odette) |
 | Publication | `publisher.yml` · `{"ref":"main"}` (`channels` = `mystery finance frontieres_shorts` : C'est arrivé ici, Le Fric en Clair et le Short d'Avant les Frontières) |
 | Avant les Frontières : épisode long | `generator_video.yml` · `{"ref":"main","inputs":{"channel":"frontieres","frontieres_auto":"true"}}` (chaque jour 10 h 17) |
 | Avant les Frontières : épisode long publié | `publisher.yml` · `{"ref":"main","inputs":{"channels":"frontieres"}}` (dimanche 17 h 07) |
@@ -64,7 +64,7 @@ aucun horaire dans les workflows.
 ## Utilisation
 
 Actions → **Générateurs de Vidéos IA** → `Run workflow` :
-- `channel` : `all`, `mystery` ou `finance` ;
+- `channel` : `all`, `mystery`, `finance`, `frontieres` ou `odette` ;
 - `topic` : sujet imposé (vide = le réalisateur choisit) ;
 - `archive_upload`, `bonhomme_upload` : décocher pour un **essai**. La vidéo reste dans l'artefact du run, en bas de la
   page, et rien n'est déposé ;

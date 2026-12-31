@@ -16,10 +16,10 @@ publié sur YouTube le dimanche). Voir README.md pour l'architecture.
 - Workflow `generator_video.yml` : une tâche par chaîne (`mystery`, `finance`, `frontieres`). Rien d'autre : du code, un fichier
   ou une tâche qui ne sert à aucune chaîne se supprime (l'historique Git le garde).
 
-## Mamie Odette (chaîne odette, EN TEST depuis le 31/12/2026)
+## Mamie Odette (chaîne odette, depuis le 31/12/2026)
 Dessin animé d'humour en vertical, 100 % original, moteur à elle (`auracontent/channels/odette/`, CLI `python -m auracontent.channels.odette.cli`),
-épisodes dans `episodes/odette/` : suis **docs/odette.md**. Test de 3 épisodes : la tâche `odette` se lance à la main (`channel` = `odette`),
-n'est jamais dans `all` ; sans `odette_episode`, elle écrit elle-même la première idée libre de `episodes/odette/idees.md`. Publication
+épisodes dans `episodes/odette/` : suis **docs/odette.md**. Un épisode par jour : la tâche `odette` tourne avec `all`,
+ou seule (`channel` = `odette`) ; sans `odette_episode`, elle écrit elle-même la première idée libre de `episodes/odette/idees.md`. Publication
 (31/12/2026, demande du créateur) : `config/channels/odette.yaml`, YouTube et TikTok, une vidéo de la file par passage du Publisher (case `odette_publier`).
 
 ## Règles du dépôt

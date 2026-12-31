@@ -1,6 +1,7 @@
 # Mamie Odette (chaîne `odette`)
 
-**En test depuis le 31/12/2026 : 3 épisodes, puis décision du créateur.** Lancement à la main seulement, jamais dans `all`. Sans épisode donné, la tâche écrit elle-même la première idée libre de `episodes/odette/idees.md`.
+**Depuis le 31/12/2026 (demande du créateur) : un épisode par jour**, avec les autres chaînes (`channel` = `all`), publié au passage suivant du Publisher.
+Bilan après deux semaines (section 8). Sans épisode donné, la tâche écrit elle-même la première idée libre de `episodes/odette/idees.md`.
 
 ## 1. L'idée
 Un petit agacement de la maison (une chaussette, un couvercle, un chargeur). Mamie Odette tape sur sa machine à laver, un passage s'ouvre,
@@ -49,6 +50,8 @@ seulement, jamais la clé commune. Le quota est celui du projet Google de la cl�
 au prochain passage du Publisher, une par passage, la plus ancienne d'abord. Décochée : la vidéo reste dans les artefacts ; pour la publier ensuite,
 relancer avec `odette_episode` = le dossier et la case cochée (les voix déjà lues sont reprises, sans quota). `"deja_en_ligne": true` dans `publication` :
 épisode publié à la main, jamais déposé en double. Secrets : `ZERNIO_API_KEY_ODETTE`, `YOUTUBE_ACCOUNT_ID_ODETTE`, `TIKTOK_ACCOUNT_ID_ODETTE`.
+**Épisode bloqué** (quota Gemini, rendu) : le fichier `A_REPRENDRE` est posé dans son dossier, et le lancement suivant le reprend avant d'écrire un nouvel épisode
+(trois essais au plus, puis on passe à la suite).
 Le 1er commentaire part tout seul sur YouTube ; il reste à l'épingler à la main.
 
 ## 5. Écrire un épisode (réalisateur automatique ou conversation)
@@ -64,6 +67,9 @@ Le 1er commentaire part tout seul sur YouTube ; il reste à l'épingler à la ma
 6. **Dessiner sans quota** : `minutage` estime les temps d'après les textes, puis `stills` sort la planche, `stills --plan <nom>` montre un plan en grand.
    Regarder CHAQUE plan : on comprend le lieu en une seconde, personne n'est coupé, les sous-titres (vers y = 1350 à 1620) ne couvrent
    ni visage ni texte, l'étiquette (y = 170 à 304) ne couvre rien, aucun écran vide. Corriger et recommencer.
+
+7. **La réserve d'idées** : s'il reste moins de 4 lignes libres dans `idees.md`, en ajouter 4. Un agacement que tout le monde a vécu cette semaine, dit en une phrase,
+   deux ou trois mondes et une chute. Rien qui ressemble à un épisode fait ; ni maladie, ni politique, ni religion, ni personne réelle, ni marque.
 
 ## 6. Boîte à dessin (`film.js`)
 Copier la structure de `episodes/odette/la-chaussette/film.js`. Un plan : `nom(u,{t,d,O,B,L,parle}){ cam(...); décor; personnages }`, écrit en début de
