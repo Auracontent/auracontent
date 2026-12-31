@@ -1,0 +1,454 @@
+{
+ "slug": "joconde-empreinte",
+ "style": "enquete",
+ "title": "La police avait déjà la fiche du voleur de la Joconde",
+ "caption": "Le voleur de la Joconde avait laissé son empreinte sur la vitre, et la police l'avait déjà fiché. Personne n'a fait le lien. Erreur bête ou police dépassée ? #histoire #joconde #louvre",
+ "commentaire": "Peruggia a dit avoir volé la Joconde pour la rendre à l'Italie. Tu le crois, ou c'était pour l'argent ?",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Vincenzo_Peruggia",
+  "https://fr.wikipedia.org/wiki/Vol_de_La_Joconde",
+  "https://www.advance.hr/en/articles/history/calendar/the-empty-wall-that-created-the-world-s-most-famous-painting"
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French investigator laying out evidence, calm, precise, close to the microphone. No drama: facts fall one by one. Slightly slower on names, dates and on the very last line. Pronounce 'Peruggia' as 'Péroudja'.",
+  "pause": 0.32
+ },
+ "lines": [
+  {
+   "text": "Le voleur de la Joconde a laissé son empreinte."
+  },
+  {
+   "text": "Et la police avait déjà sa fiche.",
+   "pause": 0.55
+  },
+  {
+   "text": "Le 21 août 1911, le Louvre est fermé.",
+   "say": "Le vingt et un août mille neuf cent onze, le Louvre est fermé."
+  },
+  {
+   "text": "Un vitrier entre par la porte du personnel."
+  },
+  {
+   "text": "Quatre crochets. Il décroche le tableau.",
+   "pause": 0.5
+  },
+  {
+   "text": "Il abandonne le cadre et la vitre dans un escalier."
+  },
+  {
+   "text": "Sur la vitre, il reste un pouce.",
+   "pause": 0.45
+  },
+  {
+   "text": "Il est déjà fiché : Vincenzo Peruggia.",
+   "pause": 0.6,
+   "say": "Il est déjà fiché : Vincenzo Péroudja."
+  },
+  {
+   "text": "Mais les fiches sont classées par mensurations, pas par empreintes.",
+   "pause": 0.4
+  },
+  {
+   "text": "On relève les empreintes du personnel. Pas les siennes.",
+   "pause": 0.5
+  },
+  {
+   "text": "Le tableau reste caché plus de deux ans.",
+   "pause": 0.45
+  },
+  {
+   "text": "En décembre 1913, à Florence, il est arrêté.",
+   "pause": 0.6,
+   "say": "En décembre mille neuf cent treize, à Florence, il est arrêté."
+  },
+  {
+   "text": "La preuve, elle, dormait dans un tiroir depuis le premier jour.",
+   "direction": "Slow, flat, final."
+  }
+ ],
+ "header": "PARIS · 75",
+ "miniature": {
+  "texte": [
+   "LA POLICE",
+   "AVAIT DÉJÀ",
+   "*SA FICHE*"
+  ],
+  "image": "peruggia",
+  "cadre": [
+   0.5,
+   0.35,
+   1.0
+  ]
+ },
+ "images": {
+  "stolen": "File:Mona Lisa stolen-1911.jpg",
+  "peruggia": "File:Vincenzo peruggia.jpg",
+  "uffizi": "File:Monalisa uffizi 1913.jpg",
+  "carry": "File:Two men carry the Mona Lisa back to the Louvre in January 1914.jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L2-0.2",
+   "type": "preuves",
+   "pieces": [
+    {
+     "image": "stolen",
+     "source": "photo · Louvre, 1911",
+     "focus": [
+      0.45,
+      0.36
+     ],
+     "cercles": [
+      {
+       "x": 0.46,
+       "y": 0.42,
+       "r": 0.17,
+       "at": 0.15
+      }
+     ]
+    },
+    {
+     "dessin": "empreinte",
+     "source": "schéma · empreinte"
+    },
+    {
+     "image": "peruggia",
+     "source": "photo de police",
+     "focus": [
+      0.45,
+      0.8
+     ],
+     "at": "L1-0.1",
+     "cercles": [
+      {
+       "x": 0.3583959899749373,
+       "y": 0.8777142857142857,
+       "r": 0.13,
+       "at": "L1+0.2"
+      }
+     ]
+    }
+   ],
+   "lien": "L1+0.6"
+  },
+  {
+   "from": "L2-0.2",
+   "to": "L3-0.15",
+   "type": "titre",
+   "lignes": [
+    "L'empreinte",
+    "oubliée"
+   ],
+   "lieu": [
+    "Musée du Louvre, Paris",
+    "lundi · fermé au public"
+   ]
+  },
+  {
+   "from": "L3-0.15",
+   "to": "L4-0.2",
+   "type": "trajet",
+   "date": "21 août 1911",
+   "heure": "≈ 07:00",
+   "lieux": [
+    {
+     "nom": "Entrée",
+     "note": "du personnel",
+     "x": 0,
+     "y": 1
+    },
+    {
+     "nom": "Salon carré",
+     "note": "la Joconde",
+     "x": 0.06,
+     "y": 0.12
+    },
+    {
+     "nom": "Escalier",
+     "note": "de service",
+     "x": 0.94,
+     "y": 0.3
+    },
+    {
+     "nom": "Sortie",
+     "x": 1,
+     "y": 1
+    }
+   ],
+   "depuis": 0,
+   "jusqua": 1
+  },
+  {
+   "from": "L4-0.2",
+   "to": "L5-0.15",
+   "type": "photo",
+   "image": "stolen",
+   "source": "photo · l'emplacement vide",
+   "focus": [
+    0.42,
+    0.4
+   ],
+   "zoom": 1.15,
+   "cercles": [
+    {
+     "x": 0.3859375,
+     "y": 0.3506200676437429,
+     "r": 0.05,
+     "at": "L4"
+    },
+    {
+     "x": 0.5359375,
+     "y": 0.3506200676437429,
+     "r": 0.05,
+     "at": "L4+0.2"
+    },
+    {
+     "x": 0.3359375,
+     "y": 0.4904171364148816,
+     "r": 0.05,
+     "at": "L4+0.4"
+    },
+    {
+     "x": 0.571875,
+     "y": 0.4881623449830891,
+     "r": 0.05,
+     "at": "L4+0.6"
+    }
+   ],
+   "cadre": {
+    "x0": 0.29,
+    "y0": 0.3,
+    "x1": 0.63,
+    "y1": 0.55,
+    "texte": "La Joconde",
+    "at": "L4+1.2"
+   }
+  },
+  {
+   "from": "L5-0.15",
+   "to": "L6-0.15",
+   "type": "trajet",
+   "date": "21 août 1911",
+   "lieux": [
+    {
+     "nom": "Entrée",
+     "note": "du personnel",
+     "x": 0,
+     "y": 1
+    },
+    {
+     "nom": "Salon carré",
+     "note": "la Joconde",
+     "x": 0.06,
+     "y": 0.12
+    },
+    {
+     "nom": "Escalier",
+     "note": "de service",
+     "x": 0.94,
+     "y": 0.3
+    },
+    {
+     "nom": "Sortie",
+     "x": 1,
+     "y": 1
+    }
+   ],
+   "depuis": 1,
+   "jusqua": 3,
+   "etiquette": {
+    "texte": "cadre + vitre",
+    "lieu": 2
+   }
+  },
+  {
+   "from": "L6-0.15",
+   "to": "L7-0.15",
+   "type": "photo",
+   "dessin": "empreinte",
+   "source": "schéma · empreinte sur la vitre",
+   "cercles": [
+    {
+     "x": 0.5,
+     "y": 0.5,
+     "r": 0.4,
+     "at": "L6@0.6",
+     "texte": "un pouce"
+    }
+   ]
+  },
+  {
+   "from": "L7-0.15",
+   "to": "L8-0.15",
+   "type": "preuves",
+   "pieces": [
+    {
+     "dessin": "empreinte",
+     "source": "schéma · vitre"
+    },
+    {
+     "image": "peruggia",
+     "source": "photo de police",
+     "focus": [
+      0.44,
+      0.7
+     ],
+     "at": "L7",
+     "cercles": [
+      {
+       "x": 0.3583959899749373,
+       "y": 0.8777142857142857,
+       "r": 0.13,
+       "at": "L7+0.6"
+      }
+     ]
+    }
+   ],
+   "lien": "L7+1.0",
+   "coches": "L7@0.6",
+   "nom": [
+    "Vincenzo Peruggia",
+    "vitrier · déjà fiché"
+   ],
+   "reference": "378.699"
+  },
+  {
+   "from": "L8-0.15",
+   "to": "L9-0.15",
+   "type": "choix",
+   "image": "peruggia",
+   "source": "photo de police",
+   "focus": [
+    0.5,
+    0.2
+   ],
+   "titre": "Fiches classées par",
+   "oui": "mensurations",
+   "non": "empreintes",
+   "at_oui": "L8@0.35",
+   "at_non": "L8@0.65"
+  },
+  {
+   "from": "L9-0.15",
+   "to": "L10-0.15",
+   "type": "bilan",
+   "image": "stolen",
+   "source": "photo · l'emplacement vide",
+   "focus": [
+    0.42,
+    0.42
+   ],
+   "etabli": [
+    "l'empreinte sur la vitre",
+    "la fiche de Peruggia"
+   ],
+   "question": "à qui est ce pouce ?",
+   "incertain": [
+    "personnel : empreintes relevées",
+    "Peruggia : jamais relevé"
+   ],
+   "at": "L9-0.05"
+  },
+  {
+   "from": "L10-0.15",
+   "to": "L11-0.15",
+   "type": "duree",
+   "valeur": 28,
+   "unite": "mois",
+   "approx": true,
+   "de": [
+    "août 1911",
+    "vol"
+   ],
+   "a": [
+    "déc. 1913",
+    "retrouvée"
+   ],
+   "image": "carry",
+   "source": "photo · 1914",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "zoom": 1.5
+  },
+  {
+   "from": "L11-0.15",
+   "to": "L12-0.1",
+   "type": "photo",
+   "image": "uffizi",
+   "source": "photo · galerie des Offices, 1913",
+   "focus": [
+    0.6,
+    0.35
+   ],
+   "cercles": [
+    {
+     "x": 0.745,
+     "y": 0.43,
+     "r": 0.19,
+     "at": "L11+1.0",
+     "texte": "retrouvée"
+    }
+   ],
+   "lieu": [
+    "Florence",
+    "décembre 1913"
+   ],
+   "tampon": {
+    "texte": "ARRÊTÉ",
+    "at": "L11@0.82"
+   }
+  },
+  {
+   "from": "L12-0.1",
+   "to": "fin",
+   "type": "reunion",
+   "centre": {
+    "image": "peruggia",
+    "focus": [
+     0.45,
+     0.95
+    ],
+    "nom": "sa fiche",
+    "reference": "378.699"
+   },
+   "pieces": [
+    {
+     "image": "stolen",
+     "nom": "le mur",
+     "focus": [
+      0.42,
+      0.42
+     ],
+     "zoom": 1.3
+    },
+    {
+     "dessin": "empreinte",
+     "nom": "le pouce"
+    },
+    {
+     "image": "carry",
+     "nom": "le retour",
+     "focus": [
+      0.6,
+      0.4
+     ],
+     "zoom": 1.3
+    },
+    {
+     "image": "uffizi",
+     "nom": "Florence",
+     "focus": [
+      0.75,
+      0.4
+     ],
+     "zoom": 1.3
+    }
+   ],
+   "lien": "L12+0.8"
+  }
+ ]
+}

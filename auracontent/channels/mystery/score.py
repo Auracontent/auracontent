@@ -28,7 +28,8 @@ PROG = {"Dm": [[50, 57, 62, 65], [46, 53, 58, 62], [43, 50, 55, 58], [45, 52, 57
 def hz(m): return 440 * 2 ** ((m - 69) / 12)
 
 
-def build(episode: Path, tl: Timeline, shot_starts: list[float], stamp_times: list[float]) -> Path:
+def build(episode: Path, tl: Timeline, shot_starts: list[float], stamp_times: list[float], pret=None) -> Path:
+    """`pret` : (musique, bruitages) déjà composés (style enquête) ; le mixage est le même."""
     rng = np.random.default_rng(5)
     D = tl.dur; n = int(SR * D); t = np.arange(n) / SR
     mus, sfx = np.zeros(n), np.zeros(n)
@@ -58,6 +59,8 @@ def build(episode: Path, tl: Timeline, shot_starts: list[float], stamp_times: li
     def whoosh(dur=0.7, amp=0.07):
         m = int(dur * SR); return amp * lp(rng.normal(0, 1, m), 14) * np.sin(np.linspace(0, np.pi, m)) ** 2
 
+    if pret is not None:
+        return _mixer(episode, D, t, *pret)
     M = tl.plan.get("music", {})
     for a, b, name, step in M.get("sections", [["0", "fin", "Dm", 4.0]]):
         t0, t1 = tl.t(a), tl.t(b); k = 0; tt = t0
@@ -86,6 +89,10 @@ def build(episode: Path, tl: Timeline, shot_starts: list[float], stamp_times: li
     for s0 in shot_starts[1:]:
         put(sfx, s0 - 0.35, whoosh())
 
+    return _mixer(episode, D, t, mus, sfx)
+
+
+def _mixer(episode: Path, D: float, t: np.ndarray, mus: np.ndarray, sfx: np.ndarray) -> Path:
     def norm(x, p): return x / max(1e-9, np.abs(x).max()) * p
     mus = norm(mus * np.clip(t / 0.3, 0, 1) * np.clip((D - t) / 1.5, 0, 1), 0.8); sfx = norm(sfx, 0.8)
     work = episode / "build"; work.mkdir(exist_ok=True)

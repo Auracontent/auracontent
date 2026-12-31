@@ -22,14 +22,19 @@ from pathlib import Path
 
 from PIL import Image
 
-from . import commons, depth, lint, score, voice
+from . import commons, depth, enquete, lint, score, voice
 from .frames import Renderer
 from .timeline import FPS, H, W, load
 
 
+def dessinateur(episode: Path, tl) -> Renderer:
+    """Le moteur d'images du plan : style habituel, ou "style": "enquete" (enquete.py)."""
+    return (enquete.Enquete if tl.plan.get("style") == "enquete" else Renderer)(episode, tl)
+
+
 def _render_part(args):
     episode, a, b, path = args
-    tl = load(Path(episode)); r = Renderer(Path(episode), tl)
+    tl = load(Path(episode)); r = dessinateur(Path(episode), tl)
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
                           "-pix_fmt", "yuv420p", path], stdin=subprocess.PIPE)
@@ -82,11 +87,16 @@ def check_plan(r: Renderer) -> None:
 
 
 def stills(episode: Path) -> Path:
-    tl = load(episode); r = Renderer(episode, tl)
+    tl = load(episode); r = dessinateur(episode, tl)
     check_plan(r)
     prepare_depth(r)
+    if isinstance(r, enquete.Enquete):       # presque la fin de chaque plan : tout ce qui apparaît est là
+        return _planche(episode, r, [s["t0"] + (min(s["t1"], tl.vo_end + .2) - s["t0"]) * k for s in r.shots for k in (.45, .93)] + [tl.dur - .3])
     ts = [1.5] + [(s["t0"] + min(s["t1"], tl.dur)) / 2 for s in r.shots] + [x[1] + 0.3 for x in r.stamps] + [tl.dur - 1]
-    ts = sorted(min(tl.dur - 0.05, x) for x in ts)
+    return _planche(episode, r, sorted(min(tl.dur - 0.05, x) for x in ts))
+
+
+def _planche(episode: Path, r: Renderer, ts: list[float]) -> Path:
     ims = [Image.fromarray(r.frame(int(t * FPS))).resize((270, 480)) for t in ts]
     sheet = Image.new("RGB", (270 * 8, 480 * ((len(ims) + 7) // 8)))
     for i, im in enumerate(ims):
@@ -98,10 +108,11 @@ def stills(episode: Path) -> Path:
 
 
 def render(episode: Path, workers: int | None = None) -> Path:
-    tl = load(episode); r = Renderer(episode, tl)
+    tl = load(episode); r = dessinateur(episode, tl)
     prepare_depth(r)          # déjà faites par `stills` en général : seules les cartes manquantes sont calculées
     work = episode / "build"; work.mkdir(exist_ok=True)
-    mix = score.build(episode, tl, [s["t0"] for s in r.shots], [x[1] for x in r.stamps])
+    mix = score.build(episode, tl, [s["t0"] for s in r.shots], [x[1] for x in r.stamps],
+                      enquete.musique(tl, r.shots, r.sons, score.SR) if isinstance(r, enquete.Enquete) else None)
     workers = workers or max(1, min(4, (os.cpu_count() or 2)))
     n = tl.nframes; q = (n + workers - 1) // workers
     jobs = [(str(episode), i * q, (i + 1) * q, str(work / f"part{i}.mp4")) for i in range(workers)]
@@ -244,7 +255,9 @@ def main(argv=None) -> int:
         if s == "fetch":
             commons.fetch(ep)
         elif s == "voice":
-            errs = lint.text_errors(json.loads((ep / "plan.json").read_text(encoding="utf-8")), _history(ep), ep.name[:10])
+            plan = json.loads((ep / "plan.json").read_text(encoding="utf-8"))
+            errs = lint.text_errors(plan, _history(ep), ep.name[:10])
+            errs += enquete.verifier(plan) if plan.get("style") == "enquete" else []
             if errs:                                # avant Gemini : une voix refusée ensuite gâche le quota du jour
                 raise SystemExit("texte refusé avant la voix (docs/mystery.md) :\n" + "\n".join(f"   ❌ {e}" for e in errs)
                                  + "\nCorrige les phrases de plan.json et relance voice.")

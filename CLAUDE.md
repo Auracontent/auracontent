@@ -42,6 +42,8 @@ Modèle : `episodes/mystery/_exemple/plan.json`. Moteur : `auracontent/channels/
   quand le récit dit le lieu, jamais avant 3 s ni 3 épisodes de suite.
 - Depuis le 29/12/2026 : série « 101 départements, 101 histoires » (docs/mystery.md, section 1 bis ; liste `episodes/mystery/departements.md`) :
   accroche de 8 mots, retournement tardif, lieu aujourd'hui, promesse de l'épisode suivant. Test de 15 épisodes, bilan par le créateur.
+- Depuis le 31/12/2026, en test : style « enquête » (`"style": "enquete"`, `enquete.py`, docs/mystery.md section 8 bis) pour les affaires qui tiennent sur au moins
+  3 vraies preuves à montrer ; jamais deux épisodes de suite, le style habituel reste la règle.
 - Le contrôle de la planche `stills.jpg` est obligatoire : lis-la, corrige le plan, recommence jusqu'à ce qu'elle soit propre.
 - Si quelque chose bloque (pas assez d'archives, voix Gemini indisponible, faits invérifiables), écris le problème dans
   `PROBLEME.md` dans le dossier de l'épisode, commite et arrête-toi : ne publie jamais un short au rabais.
