@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       channel:
-        description: "Chaîne à générer : mystery, finance, frontieres, odette (test, jamais dans all), ou all (mystery + finance + le Short Frontières du jour)"
+        description: "Chaîne à générer : mystery, finance, frontieres, odette, ou all (mystery + finance + le Short Frontières du jour + Mamie Odette)"
         required: false
         default: "all"
       topic:
@@ -76,10 +76,11 @@ on:
   repository_dispatch:
     types: [trigger-videos]
 
-# Un seul workflow pour les deux chaînes, lancé par le cron (workflow_dispatch) ou par `trigger-videos` :
+# Un seul workflow pour toutes les chaînes, lancé par le cron (workflow_dispatch) ou par `trigger-videos` :
 # - mystery : « C'est arrivé ici », short d'archives réalisé par Claude (docs/mystery.md) ;
 # - finance : « Le Fric en Clair », short « expliqué par un bonhomme » réalisé par Claude (docs/finance.md).
-# `channel` choisit la chaîne (all = mystery, finance et le Short natif d'Avant les Frontières, comme avec
+# - odette : « Mamie Odette », dessin animé d'humour écrit et dessiné par Claude (docs/odette.md), dans all depuis le 31/12/2026.
+# `channel` choisit la chaîne (all = mystery, finance, odette et le Short natif d'Avant les Frontières, comme avec
 # frontieres_short_auto : déposé dans la file frontieres_shorts, publiée le lendemain vers 12 h). Refaire le rendu d'un épisode finance (bonhomme_episode) ne lance pas mystery.
 
 jobs:
@@ -134,6 +135,8 @@ jobs:
 
       - name: Dossier de l'épisode
         id: ep
+        env:
+          REDO: ${{ steps.reprise.outputs.dir }}
         run: |
           D=$(date -u +%Y-%m-%d)
           echo "dir=episodes/mystery/$D-a-nommer" >> "$GITHUB_OUTPUT"
@@ -881,11 +884,13 @@ jobs:
             episodes/finance/longs/*/stills.jpg
           if-no-files-found: warn
 
-  # « Mamie Odette » (docs/odette.md), EN TEST : seulement à la main avec channel=odette, jamais dans « all ». Claude écrit et dessine
+  # « Mamie Odette » (docs/odette.md), chaque jour avec « all » (31/12/2026, demande du créateur), ou seule avec channel=odette. Claude écrit et dessine
   # l'épisode, puis voix, rendu et dépôt (case odette_publier) : la vidéo part au prochain passage du Publisher, et se télécharge toujours
   # dans les artefacts du run.
   odette:
-    if: ${{ (github.event.inputs.channel || github.event.client_payload.channel) == 'odette' }}
+    if: >-
+      ${{ contains(fromJSON('["all","odette"]'), github.event.inputs.channel || github.event.client_payload.channel || 'all')
+       && (inputs.bonhomme_episode == '' || inputs.bonhomme_episode == null) }}
     concurrency:
       group: odette
       cancel-in-progress: false
@@ -896,7 +901,6 @@ jobs:
       id-token: write
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_ODETTE }}   # sa clé à elle, jamais la clé commune (quota de mystery)
-      REDO: ${{ inputs.odette_episode }}
     steps:
       - name: Clé de voix
         run: |
@@ -919,8 +923,23 @@ jobs:
           uv run --no-sync playwright install --with-deps chromium
           ls -d episodes/odette/*/ | sort > "$RUNNER_TEMP/avant.txt"
 
+      # Épisode écrit mais resté sans voix ou sans rendu (quota Gemini) : repris avant d'en écrire un nouveau, trois essais au plus
+      - name: Épisode à refaire ou à reprendre
+        id: reprise
+        env:
+          DEMANDE: ${{ inputs.odette_episode }}
+          IMPOSE: ${{ github.event.inputs.channel == 'odette' && github.event.inputs.topic || '' }}
+        run: |
+          E="${DEMANDE%/}"
+          if [ -z "$E" ] && [ -z "$IMPOSE" ]; then
+            for f in episodes/odette/*/A_REPRENDRE; do
+              if [ -f "$f" ] && [ "$(wc -l < "$f")" -lt 3 ]; then E=$(dirname "$f"); break; fi
+            done
+          fi
+          echo "dir=$E" >> "$GITHUB_OUTPUT"
+
       - name: Claude réalise l'épisode
-        if: ${{ inputs.odette_episode == '' || inputs.odette_episode == null }}
+        if: ${{ steps.reprise.outputs.dir == '' }}
         uses: anthropics/claude-code-action@v1
         env:
           GEMINI_API_KEY: ""   # le réalisateur dessine avec le minutage d'essai : pas une requête de voix ici
@@ -931,7 +950,7 @@ jobs:
           prompt: |
             Tu es l'auteur et le réalisateur de « Mamie Odette ». Lis CLAUDE.md, puis docs/odette.md en entier, puis le modèle :
             episodes/odette/la-chaussette/plan.json et film.js, et regarde sa planche episodes/odette/la-chaussette/stills.jpg (Read).
-            ${{ github.event.inputs.topic != '' && format('Sujet imposé : « {0} ».', github.event.inputs.topic) || 'Sujet : la première ligne non cochée de episodes/odette/idees.md.' }}
+            ${{ github.event.inputs.channel == 'odette' && github.event.inputs.topic != '' && format('Sujet imposé : « {0} ».', github.event.inputs.topic) || 'Sujet : la première ligne non cochée de episodes/odette/idees.md.' }}
 
             Crée UN épisode, episodes/odette/<slug court>/ (plan.json et film.js), en suivant les sections 2, 5 et 6 de la doc : d'abord les trois
             chutes, puis les répliques, puis les plans, puis les dessins. Ensuite :
@@ -941,6 +960,7 @@ jobs:
             Lis stills.jpg, puis chaque nouveau monde en grand (stills --plan <nom>, image dans build/), corrige et recommence jusqu'à ce que tout
             soit propre. Relis enfin l'histoire comme quelqu'un qui la découvre : si la fin ne surprend pas, réécris-la.
             Coche la ligne de episodes/odette/idees.md (« - [x] Titre → slug »), ou ajoute-la cochée si le sujet était imposé.
+            S'il y reste moins de 4 idées libres, ajoutes-en 4 à la fin (docs/odette.md, section 5, point 7).
             Ne modifie RIEN d'autre que ce dossier et idees.md. Ne lance ni « voice » ni « render », ne fais ni commit ni push : le workflow s'en charge.
             Si quelque chose bloque, écris <dossier>/PROBLEME.md et arrête-toi.
 
@@ -989,10 +1009,26 @@ jobs:
         run: uv run --no-sync python -m auracontent.channels.odette.cli "${{ steps.ep.outputs.dir }}" publication >> "$GITHUB_STEP_SUMMARY"
 
       - name: Déposer pour le Publisher
-        if: ${{ inputs.odette_publier == true }}
+        if: ${{ github.event.inputs.odette_publier != 'false' }}
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: uv run --no-sync python -m auracontent.channels.odette.cli "${{ steps.ep.outputs.dir }}" upload
+
+      - name: Noter la reprise
+        if: ${{ always() && steps.ep.outputs.dir != '' }}
+        env:
+          E: ${{ steps.ep.outputs.dir }}
+          RESULTAT: ${{ job.status }}
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ "$RESULTAT" = "success" ]; then
+            [ -f "$E/A_REPRENDRE" ] || exit 0
+            git rm -q "$E/A_REPRENDRE"; M="terminé"
+          else
+            echo "$(date -u +%F) : voix ou rendu en échec, run $GITHUB_RUN_ID" >> "$E/A_REPRENDRE"; git add "$E/A_REPRENDRE"; M="à reprendre"
+          fi
+          git commit -q -m "chore(odette): $(basename "$E") $M"
+          git pull -q --rebase --autostash && git push -q || echo "::warning::reprise non notée"
 
       - name: Sauvegarder la vidéo
         if: always()
