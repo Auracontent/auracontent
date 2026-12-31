@@ -120,7 +120,7 @@ def test_prise_decoupee_et_gardee(tmp_path, monkeypatch):
     assert son.mixer(ep).stat().st_size > 1_000_000
 
 
-def test_tache_seulement_a_la_main_et_sans_publication():
+def test_tache_seulement_a_la_main():
     wf = yaml.safe_load(Path(".github/workflows/generator_video.yml").read_text(encoding="utf-8"))
     job = wf["jobs"]["odette"]
     assert _gh_eval(job["if"], _ctx("workflow_dispatch", "odette"))
@@ -129,5 +129,29 @@ def test_tache_seulement_a_la_main_et_sans_publication():
     for autre in ("mystery", "finance", "frontieres"):
         assert not _gh_eval(wf["jobs"][autre]["if"], _ctx("workflow_dispatch", "odette"))
     texte = yaml.safe_dump(job, allow_unicode=True)
-    assert "HF_TOKEN" not in texte and "upload --channel" not in texte
-    assert "odette" not in Path(".github/workflows/publisher.yml").read_text(encoding="utf-8")
+    depot = next(s for s in job["steps"] if s.get("name") == "Déposer pour le Publisher")
+    assert texte.count("HF_TOKEN") == 2 and "odette_publier" in depot["if"]                  # le jeton ne va qu'à l'étape du dépôt
+
+
+def test_publication_config_et_secrets():
+    from auracontent.channels.config import load_channel_config
+    cfg = load_channel_config("odette")["publish"]
+    pub = Path(".github/workflows/publisher.yml").read_text(encoding="utf-8")
+    for nom in [cfg["zernio_key_env"]] + [p["account_env"] for p in cfg["platforms"]]:
+        assert nom.endswith("_ODETTE") and f"{nom}: ${{{{ secrets.{nom} }}}}" in pub
+    assert cfg["ordre"] == "file" and cfg["youtube"]["madeForKids"] is False
+    dossiers = [load_channel_config(c)["publish"]["hf_folder"] for c in ("mystery", "finance", "finance_longs", "frontieres", "frontieres_shorts")]
+    assert cfg["hf_folder"] not in dossiers
+
+
+def test_depot_une_seule_fois(tmp_path, monkeypatch):
+    from auracontent.services.publishing import hf_storage
+    envois = []
+    monkeypatch.setattr(hf_storage, "upload_video", lambda *a, **k: envois.append((a, k)) or "odette/x.mp4")
+    ep = tmp_path / "le-test"; (ep / "out").mkdir(parents=True); (ep / "out" / "le-test.mp4").write_bytes(b"x")
+    plan = _plan(); (ep / "plan.json").write_text(json.dumps(plan), encoding="utf-8")
+    assert plan["publication"]["deja_en_ligne"] and cli.upload(ep) is None and envois == []      # déjà publié à la main
+    plan["publication"].pop("deja_en_ligne"); (ep / "plan.json").write_text(json.dumps(plan), encoding="utf-8")
+    assert cli.upload(ep) == "odette/x.mp4"
+    (a, k), = envois
+    assert a[3] == "odette" and "#mamieodette" in a[4] and k["title"] == plan["publication"]["titre"] and k["comment"]

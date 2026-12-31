@@ -1,7 +1,6 @@
 # Mamie Odette (chaîne `odette`)
 
-**En test depuis le 31/12/2026 : 3 épisodes, puis décision du créateur.** Lancement à la main seulement, jamais dans `all`, aucune
-publication automatique. Sans épisode donné, la tâche écrit elle-même la première idée libre de `episodes/odette/idees.md`.
+**En test depuis le 31/12/2026 : 3 épisodes, puis décision du créateur.** Lancement à la main seulement, jamais dans `all`. Sans épisode donné, la tâche écrit elle-même la première idée libre de `episodes/odette/idees.md`.
 
 ## 1. L'idée
 Un petit agacement de la maison (une chaussette, un couvercle, un chargeur). Mamie Odette tape sur sa machine à laver, un passage s'ouvre,
@@ -45,6 +44,12 @@ Avec `odette_episode` = un dossier : cet épisode est refait sans être réécri
 
 **Voix** : une requête Gemini par personnage (3 pour « La Chaussette »), gardée tant que ses répliques ne changent pas. Clé `GEMINI_API_KEY_ODETTE`
 seulement, jamais la clé commune. Le quota est celui du projet Google de la clé : la créer dans un projet à part. Une vraie voix enregistrée remplace Gemini : `voice/main/<id>.wav`.
+
+**Publication** (`config/channels/odette.yaml`, YouTube et TikTok par Zernio) : case `odette_publier` cochée, la vidéo est déposée sur Hugging Face et part
+au prochain passage du Publisher, une par passage, la plus ancienne d'abord. Décochée : la vidéo reste dans les artefacts ; pour la publier ensuite,
+relancer avec `odette_episode` = le dossier et la case cochée (les voix déjà lues sont reprises, sans quota). `"deja_en_ligne": true` dans `publication` :
+épisode publié à la main, jamais déposé en double. Secrets : `ZERNIO_API_KEY_ODETTE`, `YOUTUBE_ACCOUNT_ID_ODETTE`, `TIKTOK_ACCOUNT_ID_ODETTE`.
+Le 1er commentaire part tout seul sur YouTube ; il reste à l'épingler à la main.
 
 ## 5. Écrire un épisode (réalisateur automatique ou conversation)
 1. **Le sujet** : celui qui est imposé, sinon la première ligne non cochée de `episodes/odette/idees.md`. Lire les `plan.json` des 3 derniers épisodes :

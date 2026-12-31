@@ -33,7 +33,7 @@ d'épisodes qui s'enchaînent.
 |---|---|---|---|---|
 | **C'est arrivé ici** (`mystery`) | Short d'archives, patrimoine français | `docs/mystery.md` | `auracontent/channels/mystery/` | `episodes/mystery/` |
 | **Le Fric en Clair** (`finance`) | Short en graphisme suisse, finance perso | `docs/finance.md` | `auracontent/channels/finance/` | `episodes/finance/` |
-| **Mamie Odette** (`odette`, en test, non publiée) | Dessin animé d'humour vertical, dessiné en code | `docs/odette.md` | `auracontent/channels/odette/` | `episodes/odette/` |
+| **Mamie Odette** (`odette`, en test) | Dessin animé d'humour vertical, dessiné en code | `docs/odette.md` | `auracontent/channels/odette/` | `episodes/odette/` |
 
 Les moteurs sont **indépendants** : aucune chaîne n'importe le code d'une autre. Consignes pour Claude (règles du dépôt
 et de chaque format) : `CLAUDE.md`.

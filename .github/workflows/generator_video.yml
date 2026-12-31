@@ -66,9 +66,13 @@ on:
         required: false
         default: ""
       odette_episode:
-        description: "odette (en test, channel=odette) : vide = Claude écrit un nouvel épisode ; sinon l'épisode à refaire, ex. episodes/odette/la-chaussette. Rien n'est publié"
+        description: "odette (channel=odette) : vide = Claude écrit un nouvel épisode ; sinon l'épisode à refaire, ex. episodes/odette/le-couvercle"
         required: false
         default: ""
+      odette_publier:
+        description: "odette : déposer la vidéo, publiée au prochain passage du Publisher (décocher pour la voir avant)"
+        type: boolean
+        default: true
   repository_dispatch:
     types: [trigger-videos]
 
@@ -878,7 +882,8 @@ jobs:
           if-no-files-found: warn
 
   # « Mamie Odette » (docs/odette.md), EN TEST : seulement à la main avec channel=odette, jamais dans « all ». Claude écrit et dessine
-  # l'épisode, puis voix et rendu. Aucun dépôt Hugging Face, aucune publication : la vidéo se télécharge dans les artefacts du run.
+  # l'épisode, puis voix, rendu et dépôt (case odette_publier) : la vidéo part au prochain passage du Publisher, et se télécharge toujours
+  # dans les artefacts du run.
   odette:
     if: ${{ (github.event.inputs.channel || github.event.client_payload.channel) == 'odette' }}
     concurrency:
@@ -982,6 +987,12 @@ jobs:
 
       - name: Quoi écrire sur YouTube et TikTok
         run: uv run --no-sync python -m auracontent.channels.odette.cli "${{ steps.ep.outputs.dir }}" publication >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Déposer pour le Publisher
+        if: ${{ inputs.odette_publier == true }}
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: uv run --no-sync python -m auracontent.channels.odette.cli "${{ steps.ep.outputs.dir }}" upload
 
       - name: Sauvegarder la vidéo
         if: always()
