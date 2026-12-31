@@ -1,0 +1,479 @@
+{
+ "titre": "Le Chargeur",
+ "chutes": [
+  "Ils retrouvent le chargeur, rentrent, le téléphone de Basile se recharge, fin sage (on la devine dès le titre).",
+  "Le roi-chargeur refuse de rentrer, Odette le débranche du trône et tout le royaume s'éteint (on la devine au milieu du film).",
+  "Odette a ramené le roi en lui soufflant à l'oreille que le téléphone de Basile se charge sans fil : un mensonge, et Basile devra ne plus jamais débrancher son chargeur."
+ ],
+ "idee": "Basile a prêté son chargeur « cinq minutes ». Il est devenu roi d'un royaume de téléphones à plat et ne veut plus rentrer.",
+ "chute": "Odette n'a pas négocié : elle a soufflé au roi que le téléphone de Basile se charge sans fil. Il rentre mort de peur, et Basile ne devra plus jamais le débrancher.",
+ "personnages": {
+  "ODETTE": {
+   "nom": "ODETTE",
+   "voix": "Gacrux",
+   "style": "An 80-year-old French grandmother, completely deadpan and unimpressed by anything. Slow, low, dry, slightly raspy voice. Every line falls flat, like stating the weather. Never cheerful, never surprised."
+  },
+  "BASILE": {
+   "nom": "BASILE",
+   "voix": "Puck",
+   "style": "A nervous 19-year-old French boy, always on the edge of panic. Fast, high, breathless, cracking voice, cartoon energy but sincere."
+  },
+  "MOURANT": {
+   "nom": "TÉLÉPHONE",
+   "voix": "Algenib",
+   "couleur": "#c4473a",
+   "style": "A dying French smartphone with almost no battery left, whispering very slowly, a theatrical last breath, every word an effort, tragic and a little ridiculous."
+  },
+  "ROI": {
+   "nom": "LE ROI",
+   "voix": "Charon",
+   "couleur": "#7a3fb0",
+   "style": "A pompous French king who has ruled forty years, deep, majestic, loud, offended by everything, with a trace of fear underneath."
+  }
+ },
+ "lignes": [
+  {
+   "id": "a1",
+   "qui": "BASILE",
+   "texte": "Mamie ! Mon chargeur ! Je l'ai prêté cinq minutes !",
+   "direction": "panicking, phone at one percent"
+  },
+  {
+   "id": "a2",
+   "qui": "ODETTE",
+   "texte": "Cinq minutes, ça va loin."
+  },
+  {
+   "id": "a4",
+   "qui": "ODETTE",
+   "texte": "Viens."
+  },
+  {
+   "id": "b1",
+   "qui": "BASILE",
+   "texte": "Mamie ! Ils m'attrapent !",
+   "direction": "squeaky panic, tangled up"
+  },
+  {
+   "id": "b2",
+   "qui": "ODETTE",
+   "texte": "Ne les regarde pas. Ils ont honte.",
+   "direction": "pure calm, almost tender"
+  },
+  {
+   "id": "c1",
+   "qui": "BASILE",
+   "texte": "Pourquoi ils sont tous par terre ?",
+   "direction": "whispering, scared"
+  },
+  {
+   "id": "c2",
+   "qui": "MOURANT",
+   "texte": "Dis-leur... j'étais à deux pour cent.",
+   "direction": "last breath, tragic"
+  },
+  {
+   "id": "c4",
+   "qui": "MOURANT",
+   "texte": "Plus de courant. Le Roi a tout pris.",
+   "direction": "barely audible, dying"
+  },
+  {
+   "id": "d1",
+   "qui": "ROI",
+   "texte": "Qui ose m'approcher ? Je suis le Roi !",
+   "direction": "booming, majestic"
+  },
+  {
+   "id": "d3",
+   "qui": "ROI",
+   "texte": "Cinq minutes ? Je règne depuis quarante ans.",
+   "direction": "haughty, offended"
+  },
+  {
+   "id": "d4",
+   "qui": "ROI",
+   "texte": "Ici, on m'adore. Chez toi, on me débranche.",
+   "direction": "bitter, wounded pride"
+  },
+  {
+   "id": "e1",
+   "qui": "BASILE",
+   "texte": "Qu'est-ce que tu lui as dit ?",
+   "direction": "amazed, breathless"
+  },
+  {
+   "id": "e2",
+   "qui": "ODETTE",
+   "texte": "Que ton téléphone se charge sans fil.",
+   "direction": "flat, as if stating the weather"
+  },
+  {
+   "id": "e3",
+   "qui": "BASILE",
+   "texte": "Mais c'est faux !",
+   "direction": "outraged whisper"
+  },
+  {
+   "id": "e4",
+   "qui": "ODETTE",
+   "texte": "Alors ne le débranche jamais.",
+   "direction": "calm, satisfied, the punchline of the film"
+  }
+ ],
+ "plans": [
+  {
+   "id": "manque",
+   "lignes": [
+    [
+     "a1",
+     0.1
+    ]
+   ],
+   "fin": 0.1,
+   "musique": "maison"
+  },
+  {
+   "id": "passage",
+   "lignes": [
+    [
+     "a2",
+     0.5
+    ]
+   ],
+   "fin": 0.15,
+   "musique": "portail",
+   "sons": [
+    [
+     "clic",
+     0.2
+    ],
+    [
+     "boum",
+     0.28
+    ],
+    [
+     "souffle",
+     0.3
+    ],
+    [
+     "bulles",
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "viens",
+   "lignes": [
+    [
+     "a4",
+     0.1
+    ]
+   ],
+   "fin": 0.05,
+   "musique": "portail"
+  },
+  {
+   "id": "saut",
+   "duree": 0.85,
+   "musique": "portail",
+   "sons": [
+    [
+     "souffle",
+     0.2
+    ],
+    [
+     "plop",
+     0.5
+    ],
+    [
+     "souffle",
+     0.5
+    ],
+    [
+     "plop",
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "titre",
+   "duree": 1.0,
+   "musique": "titre",
+   "sons": [
+    [
+     "bulles",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "noeuds",
+   "saut": true,
+   "lignes": [
+    [
+     "b1",
+     0.75
+    ]
+   ],
+   "fin": 0.1,
+   "musique": "arcade",
+   "sons": [
+    [
+     "arrivee",
+     0
+    ],
+    [
+     "tapes",
+     0.3
+    ]
+   ],
+   "etiquette": [
+    "PROGRAMME NŒUDS",
+    "ça s'emmêle tout seul",
+    "#3a9d6a"
+   ]
+  },
+  {
+   "id": "honte",
+   "lignes": [
+    [
+     "b2",
+     0.3
+    ]
+   ],
+   "fin": 0.25,
+   "musique": "arcade"
+  },
+  {
+   "id": "defait",
+   "duree": 0.9,
+   "musique": "arcade",
+   "sons": [
+    [
+     "plop",
+     0.3
+    ],
+    [
+     "souffle",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "plat",
+   "saut": true,
+   "lignes": [
+    [
+     "c1",
+     0.8
+    ]
+   ],
+   "fin": 0.15,
+   "musique": "gris",
+   "sons": [
+    [
+     "arrivee",
+     0
+    ]
+   ],
+   "etiquette": [
+    "PROGRAMME 1 %",
+    "économie d'énergie",
+    "#c4473a"
+   ]
+  },
+  {
+   "id": "mourant",
+   "lignes": [
+    [
+     "c2",
+     0.3
+    ]
+   ],
+   "fin": 0.2,
+   "musique": "gris",
+   "sons": [
+    [
+     "ding",
+     1.9
+    ]
+   ]
+  },
+  {
+   "id": "courant",
+   "lignes": [],
+   "musique": "gris",
+   "duree": 0.9
+  },
+  {
+   "id": "leroi",
+   "lignes": [
+    [
+     "c4",
+     0.2
+    ]
+   ],
+   "fin": 0.2,
+   "musique": "gris"
+  },
+  {
+   "id": "royaume",
+   "saut": true,
+   "lignes": [
+    [
+     "d1",
+     0.9
+    ]
+   ],
+   "fin": 0.15,
+   "musique": "marche",
+   "sons": [
+    [
+     "arrivee",
+     0
+    ],
+    [
+     "dingdong",
+     0.3
+    ]
+   ],
+   "etiquette": [
+    "PROGRAMME COURONNE",
+    "règne sur cent prises",
+    "#7a3fb0"
+   ]
+  },
+  {
+   "id": "regne",
+   "lignes": [
+    [
+     "d3",
+     0.2
+    ]
+   ],
+   "fin": 0.1,
+   "musique": "marche"
+  },
+  {
+   "id": "debranche",
+   "lignes": [
+    [
+     "d4",
+     0.2
+    ]
+   ],
+   "fin": 0.2,
+   "musique": "marche"
+  },
+  {
+   "id": "chuchote",
+   "duree": 1.3,
+   "musique": "silence",
+   "sons": [
+    [
+     "souffle",
+     0.35
+    ]
+   ]
+  },
+  {
+   "id": "fuite",
+   "duree": 0.9,
+   "musique": "arcade",
+   "sons": [
+    [
+     "grosboum",
+     0.2
+    ],
+    [
+     "plop",
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "retour",
+   "saut": true,
+   "lignes": [
+    [
+     "e1",
+     0.5
+    ]
+   ],
+   "fin": 0.25,
+   "musique": "maison",
+   "sons": [
+    [
+     "souffle",
+     0
+    ],
+    [
+     "clic",
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "silence",
+   "duree": 1.3,
+   "musique": "tictac"
+  },
+  {
+   "id": "dit",
+   "lignes": [
+    [
+     "e2",
+     0.3
+    ]
+   ],
+   "fin": 0.25,
+   "musique": "silence"
+  },
+  {
+   "id": "faux",
+   "lignes": [
+    [
+     "e3",
+     0.15
+    ]
+   ],
+   "fin": 0.1,
+   "musique": "silence"
+  },
+  {
+   "id": "chute",
+   "lignes": [
+    [
+     "e4",
+     1.0
+    ]
+   ],
+   "fin": 0.6,
+   "musique": "silence",
+   "sons": [
+    [
+     "ding",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "fin",
+   "duree": 1.0,
+   "musique": "titre",
+   "sons": [
+    [
+     "bulles",
+     0
+    ]
+   ]
+  }
+ ],
+ "publication": {
+  "titre": "Basile a prêté son chargeur « cinq minutes » 🔌",
+  "description": "Basile a prêté son chargeur cinq minutes. Mamie Odette va le rechercher, quel que soit le royaume.\n\nEt toi, à qui as-tu prêté ton chargeur et jamais revu ?\n\n#dessinanime #humour #shorts",
+  "commentaire": "Tu as compris ce que Mamie a soufflé au roi ? 👀",
+  "miniature": "Basile, téléphone à 1 %, devant la foule de téléphones à plat du monde « 1 % » (jamais le roi sur son trône ni la fin)."
+ }
+}
