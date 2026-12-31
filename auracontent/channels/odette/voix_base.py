@@ -54,6 +54,18 @@ def trim(x: np.ndarray, pad: float = 0.06, floor_db: float = -38) -> np.ndarray:
     return x[a:b]
 
 
+# Quatre modèles, chacun avec son propre quota journalier gratuit : quand l'un est épuisé, le service passe au suivant.
+MODELES = ["gemini-3.8-flash-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts"]
+
+
+def script_for(plan: dict, texts: list[str]) -> dict:
+    """Pour Gemini 3.8 et suivants, qui disent tout haut ce qu'on écrit dans le texte : répliques seules, jeu à part."""
+    notes = [f"Line {i + 1}: {ln['direction']}." for i, ln in enumerate(plan["lines"]) if ln.get("direction")]
+    return {"text": "\n\n".join(texts), "style": " ".join(
+        [plan.get("voice", {}).get("style") or DEFAULT_STYLE, "One single cartoon character, in French: act the lines, do not narrate.", *notes,
+         "Leave a long, clear silence of about one and a half seconds after every line, and only short breaths inside a line."])}
+
+
 def prompt_for(plan: dict, texts: list[str]) -> tuple[str, dict]:
     v = plan.get("voice", {})
     header = [v.get("style") or DEFAULT_STYLE,
@@ -284,7 +296,7 @@ def _generate_block(plan: dict, out: Path, attempts: int = 2) -> list[np.ndarray
     """Une requête Gemini pour toute la narration, découpée en phrases. Lève une erreur sans voix de secours."""
     from auracontent.services.audios.audio import AudioEngine, audio_duration
 
-    eng = AudioEngine({"engines": ["gemini"], "gemini": {}, "pronunciation": plan.get("pronunciation", {})},
+    eng = AudioEngine({"engines": ["gemini"], "gemini": {}, "gemini_models": list(MODELES), "pronunciation": plan.get("pronunciation", {})},
                       output_dir=str(out))
     if "gemini" not in eng.engines:
         raise RuntimeError("GEMINI_API_KEY absent : pas de voix (aucune voix de secours robotique).")
@@ -292,7 +304,7 @@ def _generate_block(plan: dict, out: Path, attempts: int = 2) -> list[np.ndarray
     prompt, speech = prompt_for(plan, texts)
     for k in range(attempts):
         full = out / f"gemini_{k}.wav"
-        eng._gemini_request(prompt, speech, full)
+        eng._gemini_request(prompt, speech, full, script=script_for(plan, texts))
         total = audio_duration(str(full))
         cuts = split_take(eng, full, total, texts, out)
         if cuts is not None:

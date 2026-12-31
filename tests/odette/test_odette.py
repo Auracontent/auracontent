@@ -108,6 +108,8 @@ def test_prise_decoupee_et_gardee(tmp_path, monkeypatch):
 
     def faux(self, prompt, speech, path, script=None):
         g = groupes[len(appels)]; appels.append(prompt)
+        assert self.gemini_models == voix_base.MODELES and len(set(voix_base.MODELES)) == 4          # quatre quotas, pas deux
+        assert "silence" not in script["text"] and "silence" in script["style"]                     # 3.8 lit `text` mot pour mot
         voix_base._write(Path(path), _fausse_prise([max(.6, len(ln["texte"]) / 15) for ln in g], h))
 
     monkeypatch.setattr(audio.AudioEngine, "_gemini_request", faux)

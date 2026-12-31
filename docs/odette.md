@@ -44,7 +44,8 @@ Sur GitHub : Actions, « Générateurs de Vidéos IA », `channel` = `odette`. S
 Avec `odette_episode` = un dossier : cet épisode est refait sans être réécrit. La vidéo est dans les artefacts du run, le titre et la description dans son résumé.
 
 **Voix** : une requête Gemini par personnage (3 pour « La Chaussette »), gardée tant que ses répliques ne changent pas. Clé `GEMINI_API_KEY_ODETTE`
-seulement, jamais la clé commune. Le quota est celui du projet Google de la clé : la créer dans un projet à part. Une vraie voix enregistrée remplace Gemini : `voice/main/<id>.wav`.
+seulement, jamais la clé commune. Quatre modèles
+essayés dans l'ordre (`MODELES`, `voix_base.py`), chacun avec son quota du jour. Le quota est celui du projet Google de la clé : la créer dans un projet à part. Une vraie voix enregistrée remplace Gemini : `voice/main/<id>.wav`.
 
 **Publication** (`config/channels/odette.yaml`, YouTube et TikTok par Zernio) : case `odette_publier` cochée, la vidéo est déposée sur Hugging Face et part
 au prochain passage du Publisher, une par passage, la plus ancienne d'abord. Décochée : la vidéo reste dans les artefacts ; pour la publier ensuite,
