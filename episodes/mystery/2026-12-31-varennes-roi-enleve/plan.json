@@ -1,0 +1,498 @@
+{
+ "slug": "varennes-roi-enleve",
+ "title": "Louis XVI s'enfuit, l'Assemblée dit qu'il a été enlevé",
+ "caption": "On raconte qu'un assignat à son profil a fait reconnaître Louis XVI en fuite, en juin 1791. À Paris, l'Assemblée ne parle pourtant pas de fuite mais d'enlèvement. Quel département ensuite ? #histoire #louisxvi #101departements",
+ "commentaire": "Drouet reconnaît le roi sur un assignat : vraie preuve ou belle légende ? Et l'Assemblée qui parle d'« enlèvement » : prudence ou mensonge d'État ? Tu choisis quoi ?",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Fuite_de_Varennes",
+  "https://en.wikipedia.org/wiki/Flight_to_Varennes",
+  "https://en.wikipedia.org/wiki/Jean-Baptiste_Drouet_(revolutionary)",
+  "https://www.herodote.net/21_juin_1791-evenement-17910621.php",
+  "https://www.universalis.fr/encyclopedie/fuite-a-varennes/"
+ ],
+ "departement": {
+  "code": "55",
+  "nom": "Meuse"
+ },
+ "suivant": {
+  "code": "24",
+  "nom": "Dordogne",
+  "accroche": "Lascaux, trouvée par quatre adolescents"
+ },
+ "retournement": 7,
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/T7WQWit2H0A",
+   "vues": 1800000,
+   "reprend": "monument ou figure que tout le monde connaît avec un paradoxe en tête, format court de 30 à 40 s ; transcriptions indisponibles, jugé sur titres et miniatures"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/-llI2mRoMZw",
+   "vues": 2100000,
+   "reprend": "phrase-choc courte en première seconde, miniature en 3 lignes dont la dernière en jaune"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/FefwaijUFtM",
+   "vues": 990000,
+   "reprend": "titre affirmé qui accuse (la France contre les siens), archives sobres, choc concret dès la 1re phrase"
+  }
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, tense chase then dry irony. Brisk and urgent on the escape and Drouet's gallop, a hushed beat of disbelief on 'assignat', then flat and deadpan on 'enlèvement', and a lighter, curious tone for the teaser.",
+  "tempo": 1.0,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Louis XVI fuit. Un billet l'aurait trahi.",
+   "pause": 0.4,
+   "say": "Louis seize fuit. Un billet l'aurait trahi."
+  },
+  {
+   "text": "La nuit du 20 juin 1791, il quitte Paris sous le nom de Durand.",
+   "pause": 0.35,
+   "say": "La nuit du vingt juin dix-sept cent quatre-vingt-onze, il quitte Paris sous le nom de Durand."
+  },
+  {
+   "text": "Son but : Montmédy, près de la frontière.",
+   "pause": 0.35
+  },
+  {
+   "text": "On raconte que le maître de poste Drouet reconnaît son profil sur un assignat.",
+   "pause": 0.4,
+   "direction": "Dry, incredulous on 'assignat'."
+  },
+  {
+   "text": "Drouet galope en avant et alerte Varennes.",
+   "pause": 0.35
+  },
+  {
+   "text": "À Varennes, le roi est retenu chez l'épicier Sauce. Montmédy est à 50 kilomètres.",
+   "pause": 0.7,
+   "say": "À Varennes, le roi est retenu chez l'épicier Sauce. Montmédy est à cinquante kilomètres."
+  },
+  {
+   "text": "Le 25 juin, il rentre à Paris sous bonne garde.",
+   "pause": 0.9,
+   "say": "Le vingt-cinq juin, il rentre à Paris sous bonne garde."
+  },
+  {
+   "text": "À l'Assemblée, on ne parle pas de fuite, mais d'enlèvement.",
+   "pause": 0.8,
+   "direction": "Flat, deadpan, a half-beat before 'enlèvement'."
+  },
+  {
+   "text": "Dix-huit mois plus tard, la Convention l'accuse d'avoir fui.",
+   "pause": 0.45
+  },
+  {
+   "text": "À Varennes, il reste la tour de l'église Saint-Gengoult.",
+   "pause": 0.4
+  },
+  {
+   "text": "Prochain épisode, en Dordogne : Lascaux, trouvée par quatre adolescents.",
+   "pause": 0.3
+  }
+ ],
+ "keywords": [
+  "Louis",
+  "XVI",
+  "billet",
+  "Durand",
+  "Montmédy",
+  "Drouet",
+  "assignat",
+  "Varennes",
+  "Sauce",
+  "Paris",
+  "Assemblée",
+  "enlèvement",
+  "Convention",
+  "Saint-Gengoult",
+  "Dordogne",
+  "Lascaux",
+  "adolescents"
+ ],
+ "hook": [
+  "LOUIS XVI S'ENFUIT",
+  "UN BILLET DE BANQUE",
+  "LE FAIT ARRÊTER"
+ ],
+ "header": "MEUSE · 55",
+ "end_title": "VARENNES : LE ROI ENLEVÉ",
+ "images": {
+  "duplessis": "File:Duplessis, Joseph-Siffrein. Louis XVI, roi de France (1754-1793).jpg",
+  "fuite": "File:FlighttoVarennesKingLouisXVI.jpg",
+  "montmedy": "File:Citadelle de Montmédy.JPG",
+  "pieds": "File:Le Roi mangeant des pieds a la Sainte Menehould le maitre du poste confronte un assignat et reconnait le roi - estampe - non identifié - btv1b69477684.jpg",
+  "assignat": "File:Assignat de 5 livres, n° 11 E - 4223, 6 mai 1791, GB55.jpg",
+  "arrest": "File:Arrest of Louis XVI and his Family, Varennes, 1791.jpg",
+  "sauce": "File:Arrestation de Louis Capet à Varennes, 22 juin 1791, Musée de la Révolution française - Vizille.jpg",
+  "retour": "File:Retour de Varennes. Arrivée de Louis Capet à Paris. le 25 Juin 1791. G.28388.jpg",
+  "assemblee": "File:Le Roi acceptant la Constitution au milieu de l'Assemblée nationale - le 14 septembre 1791 - estampe - Moreau invenit ; De Longueil sculp. - btv1b6948094h.jpg",
+  "proces": "File:Procès de Louis XVI à l'Assemblée de la Convention Nationale, salle du Manège du palais des Tuileries, 11 décembre 1792. G.28649.jpg",
+  "tour": "File:Varennes-en-Argonne, tour Louis XVI.jpg",
+  "lascaux": "File:Lascaux painting.jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "duplessis",
+   "keys": [
+    [
+     0,
+     0.42,
+     0.24,
+     0.5
+    ],
+    [
+     1,
+     0.42,
+     0.21,
+     0.46
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "fuite",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "montmedy",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.55,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L3",
+   "to": "w:assignat@L3",
+   "image": "pieds",
+   "keys": [
+    [
+     0,
+     0.4,
+     0.5,
+     0.6
+    ],
+    [
+     1,
+     0.4,
+     0.47,
+     0.45
+    ]
+   ]
+  },
+  {
+   "from": "w:assignat@L3",
+   "to": "L4",
+   "image": "assignat",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.95
+    ],
+    [
+     1,
+     0.3,
+     0.15,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "arrest",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "sauce",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "retour",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "assemblee",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "proces",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "tour",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   },
+   "aujourdhui": true
+  },
+  {
+   "from": "L10",
+   "to": "fin",
+   "image": "lascaux",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   },
+   "prochain": true
+  }
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L7",
+    "Am",
+    4.0
+   ],
+   [
+    "L7",
+    "fin",
+    "Dm",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L2",
+    "L7",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L4",
+    "L7"
+   ]
+  ],
+  "drone": [
+   [
+    "L7",
+    "L8"
+   ]
+  ],
+  "hits": [
+   [
+    "L7-0.03",
+    0.9
+   ]
+  ]
+ },
+ "grade": "clair",
+ "stamps": [
+  {
+   "text": "ENLEVÉ ?",
+   "at": "w:enlèvement@L7",
+   "until": "L8",
+   "size": 130,
+   "y": 1060
+  }
+ ],
+ "labels": [
+  {
+   "text": "MONTMÉDY",
+   "from": "L2+0.3",
+   "to": "L3-0.2"
+  },
+  {
+   "text": "VARENNES · 21 JUIN 1791",
+   "from": "L5+0.3",
+   "to": "L6-0.2"
+  },
+  {
+   "text": "PARIS · 25 JUIN 1791",
+   "from": "L6+0.3",
+   "to": "L7-0.2"
+  },
+  {
+   "text": "CONVENTION · 1792",
+   "from": "L8+0.3",
+   "to": "L9-0.2"
+  },
+  {
+   "text": "VARENNES AUJOURD'HUI",
+   "from": "L9+0.3",
+   "to": "L10-0.2"
+  }
+ ],
+ "flash": [
+  "L7"
+ ],
+ "miniature": {
+  "texte": [
+   "IL FUIT",
+   "ET L'ÉTAT DIT :",
+   "*ENLEVÉ*"
+  ],
+  "image": "duplessis",
+  "cadre": [
+   0.5,
+   0.3,
+   1.8
+  ]
+ }
+}
