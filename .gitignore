@@ -86,3 +86,8 @@ episodes/frontieres/shorts/*/build/
 episodes/frontieres/shorts/*/out/
 episodes/frontieres/essais/*/build/
 episodes/frontieres/essais/*/out/
+
+# odette (Mamie Odette, en test) : seuls plan.json, film.js et stills.jpg sont versionnés
+episodes/odette/*/voice/
+episodes/odette/*/build/
+episodes/odette/*/out/

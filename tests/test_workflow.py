@@ -71,7 +71,7 @@ def _ctx(event, channel=None, archive_upload=True, bonhomme_upload=True, episode
 
 def test_une_tache_par_chaine():
     wf = _workflow()
-    assert set(wf["jobs"]) == {"mystery", "frontieres", "finance"}             # plus d'ancien pipeline (generate)
+    assert set(wf["jobs"]) == {"mystery", "frontieres", "finance", "odette"}             # plus d'ancien pipeline (generate)
     assert "trigger-videos" in wf[True]["repository_dispatch"]["types"]    # `on:` lu comme True par PyYAML
     groups = {wf["jobs"][j]["concurrency"]["group"] for j in ("mystery", "frontieres", "finance")}
     assert len(groups) == 3
