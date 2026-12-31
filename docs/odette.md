@@ -1,7 +1,7 @@
 # Mamie Odette (chaîne `odette`)
 
 **En test depuis le 31/12/2026 : 3 épisodes, puis décision du créateur.** Lancement à la main seulement, jamais dans `all`, aucune
-publication automatique.
+publication automatique. Sans épisode donné, la tâche écrit elle-même la première idée libre de `episodes/odette/idees.md`.
 
 ## 1. L'idée
 Un petit agacement de la maison (une chaussette, un couvercle, un chargeur). Mamie Odette tape sur sa machine à laver, un passage s'ouvre,
@@ -33,21 +33,58 @@ et elle traverse des mondes absurdes avec son petit-fils Basile, comme si elle a
 ## 4. Fabriquer
 ```
 uv run python -m auracontent.channels.odette.cli episodes/odette/<slug> check
+uv run python -m auracontent.channels.odette.cli episodes/odette/<slug> minutage  # temps estimés, sans voix ni quota
 uv run python -m auracontent.channels.odette.cli episodes/odette/<slug> voice
 uv run python -m auracontent.channels.odette.cli episodes/odette/<slug> stills    # planche à regarder, obligatoire
 uv run python -m auracontent.channels.odette.cli episodes/odette/<slug> render    # out/<slug>.mp4
 ```
 Il faut Playwright (`uv pip install playwright`, puis `playwright install chromium`, ou `CHROMIUM=<chemin>`).
 
-Sur GitHub : Actions, « Générateurs de Vidéos IA », `channel` = `odette`, `odette_episode` = le dossier. La vidéo est dans les artefacts du run.
+Sur GitHub : Actions, « Générateurs de Vidéos IA », `channel` = `odette`. Sans rien d'autre : un nouvel épisode est écrit, dessiné et fabriqué (`topic` = sujet imposé).
+Avec `odette_episode` = un dossier : cet épisode est refait sans être réécrit. La vidéo est dans les artefacts du run, le titre et la description dans son résumé.
 
 **Voix** : une requête Gemini par personnage (3 pour « La Chaussette »), gardée tant que ses répliques ne changent pas. Clé `GEMINI_API_KEY_ODETTE`
 si elle existe, sinon `GEMINI_API_KEY`, dont le quota est partagé avec mystery. Une vraie voix enregistrée remplace Gemini : `voice/main/<id>.wav`.
 
-## 5. Droits
+## 5. Écrire un épisode (réalisateur automatique ou conversation)
+1. **Le sujet** : celui qui est imposé, sinon la première ligne non cochée de `episodes/odette/idees.md`. Lire les `plan.json` des 3 derniers épisodes :
+   ni un monde, ni une structure de chute déjà vus.
+2. **Trois chutes, puis une.** Avant tout, écrire dans `plan.json` (champ `"chutes"`) trois fins différentes en une phrase, puis choisir celle qui fait
+   relire l'histoire autrement. Si l'on devine la fin au milieu du film, en prendre une autre.
+3. **Les mondes** : 3 ou 4. Chacun prend une règle banale au sérieux et la pousse trop loin. Une idée, une image, une réplique, on sort.
+4. **Les répliques** : Basile pose la question que tout le monde se pose ; Odette répond à côté, en moins de mots. Supprimer toute réplique qui explique
+   la blague ou décrit l'image. Lire à voix haute : un mot qu'on ne dirait pas à table se remplace.
+5. **`"idee"` et `"chute"`** en une phrase chacune ; `"publication"` : `titre` (70 caractères au plus, ne dévoile pas la fin), `description` (finit sur une
+   question), `commentaire` à épingler, `miniature` (quel plan choisir, jamais la chute).
+6. **Dessiner sans quota** : `minutage` estime les temps d'après les textes, puis `stills` sort la planche, `stills --plan <nom>` montre un plan en grand.
+   Regarder CHAQUE plan : on comprend le lieu en une seconde, personne n'est coupé, les sous-titres (vers y = 1350 à 1620) ne couvrent
+   ni visage ni texte, l'étiquette (y = 170 à 304) ne couvre rien, aucun écran vide. Corriger et recommencer.
+
+## 6. Boîte à dessin (`film.js`)
+Copier la structure de `episodes/odette/la-chaussette/film.js`. Un plan : `nom(u,{t,d,O,B,L,parle}){ cam(...); décor; personnages }`, écrit en début de
+ligne. `u` : temps du plan ; `d` : sa durée ; `t` : temps du film ; `L('a1')` : début d'une réplique dans le plan.
+- **Caméra** `cam(x, y, zoom, secousse, t)` : `x, y` = point du décor au centre. Le sol est à 850, les pieds entre 930 et 1000. Plan large : zoom 1.13 à 1.45,
+  `y` 560 à 620 (on voit 750 à 950 de large) ; gros plan d'Odette : zoom 2.35, `y` 600 ; de Basile : zoom 2, `y` 540.
+- **Personnages** : `odette(O({...}))` (480 de haut), `basile(B({...}))` (650 de haut). Réglages : `x`, `y`, `face` (1 à droite, -1 à gauche), `look` [x, y], `lid` (paupières 0 à 1),
+  `sm` (sourire -1 à 1), `brow`, `lean`, `tete`, `bG` / `bD` (main gauche / droite, décalage [x, y, pli] depuis l'épaule), `tG` / `tD` (`'chaussette'` ou, pour Odette, `'tasse'`),
+  `nerv`, `eyeS`, `pupil`, `bouche` pour Basile, `robe: 'bleu'` et `pull: 'bleu'` pour leurs doubles. La bouche suit la voix toute seule.
+- **Mouvements** : `tombe(P, q(u), a, b, x, y)` arrive par le hublot, `aspire(P, u, a, b, x, y)` y repart, `pas(t, marche)` marche, `back`, `ss`, `eo`, `ei`, `seg`, `lerp` pour les courbes.
+- **Formes** (`/toon.js`) : `shape(points, {fill, lw, shade})` avec trait, `fillOnly(points, couleur)`, `stroke(points, épaisseur, {line})`, `text(mot, x, y, {font, fill, outlineW})`, `dot` ;
+  points : `ell(cx, cy, rx, ry)`, `rr(x, y, l, h, r)`, `rect`, `spline([...])`, `noodle(a, b, pli, l0, l1)`, `arc`. Toujours `push()` / `pop()` autour de `translate`, `rotate`, `scale`.
+  `shade` : l'ombre, un aplat plus foncé découpé dans la forme. Pas de dégradé, pas de flou.
+- **Objets vivants** : `eye(cx, cy, rx, ry, {lid, look, skin})` et `mouth(cx, cy, largeur, {o, sm})` (`/visage.js`) sur n'importe quel objet ; `o: parle('NOM').o` fait bouger sa bouche.
+- **Décors prêts** (`/decors.js`) : `buanderie`, `plage`, `guichet`, `lundi`. Un nouveau monde se dessine dans `film.js` : 3 ou 4 couleurs, un sol, un fond, un seul
+  grand objet qui dit où l'on est ; remplir de -1500 à 3500 en largeur et de -1500 à 2300 en hauteur avec `bande`. La machine à laver y est, pour rentrer.
+- **Musiques** : `maison`, `maison_bleue`, `titre`, `portail`, `surf` (vacances), `admin` (bureau), `gris` (triste), `salon` (feutré), `marche` (tribunal, roi), `arcade`
+  (numérique), `tictac`, `silence`. **Bruitages** : `arrivee`, `souffle`, `bulles`, `boum`, `grosboum`, `plop`, `clic`, `ding`, `dingdong`, `sonnerie`, `reveil`, `marteau`,
+  `agrafe`, `tapes`, `gorgee`, `vagues`, `pluie`.
+- **Voix** : Odette `Gacrux`, Basile `Puck`, avec les mêmes consignes que « La Chaussette » (ce sont les personnages). Un ou deux autres rôles au plus, chacun avec une
+  voix Gemini différente, `nom`, `couleur` et `style` en anglais (âge, humeur, débit) : une requête de plus par rôle.
+
+## 7. Droits
 Personnages, histoires, musiques et bruitages : originaux. Le trait (`toon.js`, `lib.js`, `visage.js`) vient de Lemo-Opuscar (LemoLab), licence MIT, texte
 dans `page/LICENCE-lemo-opuscar.txt`. Polices Baloo 2, Titan One et VT323 : SIL Open Font License 1.1.
 
-## 6. Bilan du test (deux semaines après chaque épisode)
+## 8. Bilan du test (deux semaines après chaque épisode)
 On continue si plus de la moitié des gens regardent jusqu'au bout et si la vidéo est partagée. S'ils partent avant 3 s, on refait le début. S'ils restent
 sans partager, on change l'écriture. Rien après les corrections : on arrête et on supprime la chaîne du dépôt.

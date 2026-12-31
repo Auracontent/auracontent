@@ -14,7 +14,7 @@ function couper(s,max){const out=[''];for(const w of s.split(' ')){const e=out.a
 function lignesDe(s,max){s=s.replace(/ ([?!:;»])/g,'\u00a0$1');const n=couper(s,max).length;let m=max;while(m>300&&couper(s,m-20).length===n&&couper(s,m-20).every(l=>g.measureText(l).width<=max))m-=20;return couper(s,m)}
 function sousTitre(t){const ls=T.lignes.filter(l=>t>=l.t0&&t<Math.max(l.t1+.3,l.t0+1.1));const l=ls.at(-1);if(!l)return;
  g.setTransform(1,0,0,1,0,0);g.font='800 74px "Baloo 2"';const R=lignesDe(l.texte,880),y=1450;const n=plan.personnages[l.qui].nom;g.font='800 34px "Baloo 2"';const p=g.measureText(n).width+44;
- shape(rr(W/2-p/2,y-104,p,54,18),{fill:COUL[l.qui]||'#a82a28',lw:5});text(n,W/2,y-75,{font:'800 34px "Baloo 2"',fill:'#fff'});R.forEach((r,i)=>text(r,W/2,y+i*82,{font:'800 74px "Baloo 2"',fill:'#fff',outlineW:20}))}
+ shape(rr(W/2-p/2,y-104,p,54,18),{fill:plan.personnages[l.qui].couleur||COUL[l.qui]||'#a82a28',lw:5});text(n,W/2,y-75,{font:'800 34px "Baloo 2"',fill:'#fff'});R.forEach((r,i)=>text(r,W/2,y+i*82,{font:'800 74px "Baloo 2"',fill:'#fff',outlineW:20}))}
 function etiquette(P,u,d){const k=P.etiquette;if(!k||u<.4)return;const n=Math.floor((q(u)-.4)*26),w=Math.max(k[0].length*33,k[1].length*22)+70,x=W/2-w/2;shape(rr(x,170,w,134,12),{fill:k[2],lw:7});text(k[0].slice(0,n),x+34,216,{font:'400 68px "VT323"',fill:'#fff',align:'left'});text(k[1].slice(0,Math.max(0,n-k[0].length)),x+34,272,{font:'400 46px "VT323"',fill:'#fff',align:'left'})}
 window.render=t=>{t=clamp(t,0,DUR-.01);frame(t);screenRect('#000');const i=T.plans.findLastIndex(p=>t>=p.t0),P=T.plans[i],u=t-P.t0,d=P.t1-P.t0;
  // L(id) : début de la réplique, compté depuis le début du plan

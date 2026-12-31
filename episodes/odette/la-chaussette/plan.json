@@ -50,5 +50,10 @@
   {"id": "chute", "lignes": [["f3", 1.1]], "fin": 0.45, "musique": "silence", "sons": [["gorgee", 0.3]]},
   {"id": "fin", "duree": 1.6, "musique": "titre", "sons": [["bulles", 0]]}
  ],
- "legende": "Une chaussette manque ? Mamie Odette sait où elle est. Et toi, il te manque quoi en sortant de la machine ?"
+ "publication": {
+  "titre": "Mamie sait où vont les chaussettes perdues 🧦",
+  "description": "Une chaussette manque. Mamie Odette sait où elle est : ailleurs.\n\nEt toi, il te manque quoi en sortant de la machine ?\n\n#dessinanime #humour #shorts",
+  "commentaire": "Tu as compris la fin ? 👀",
+  "miniature": "La chaussette sur son transat (pas Basile en bleu : il gâche la fin)."
+ }
 }

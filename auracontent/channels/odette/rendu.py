@@ -80,6 +80,25 @@ def planche(episode: Path) -> Path:
     return episode / "stills.jpg"
 
 
+def agrandir(episode: Path, nom: str) -> Path:
+    """build/plan_<nom>.jpg : un seul plan, quatre instants en grand, pour juger un dessin."""
+    from io import BytesIO
+
+    from PIL import Image
+
+    p = next((p for p in _temps(episode)["plans"] if p["id"] == nom), None)
+    if p is None:
+        raise SystemExit(f"❌ plan inconnu : {nom}")
+    out = Image.new("RGB", (4 * 546, 960), "black")
+    with page_ouverte(episode) as page:
+        for i, u in enumerate((.08, .35, .65, .95)):
+            page.evaluate("t => window.render(t)", p["t0"] + (p["t1"] - p["t0"]) * u)
+            out.paste(Image.open(BytesIO(page.screenshot(type="jpeg", quality=90))).resize((540, 960)), (i * 546, 0))
+    (episode / "build").mkdir(exist_ok=True)
+    out.save(episode / "build" / f"plan_{nom}.jpg", quality=88)
+    return episode / "build" / f"plan_{nom}.jpg"
+
+
 def _troncon(episode: Path, k: int, a: int, b: int) -> Path:
     sortie = episode / "build" / f"troncon_{k}.mp4"
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(IPS), "-c:v", "mjpeg", "-i", "-",
@@ -96,6 +115,8 @@ def _troncon(episode: Path, k: int, a: int, b: int) -> Path:
 
 
 def video(episode: Path, mix: Path) -> Path:
+    if _temps(episode).get("essai"):
+        raise SystemExit("❌ minutage d'essai : lancer « voice » avant « render »")
     n = round(_temps(episode)["duree"] * IPS); w = max(1, min(4, (os.cpu_count() or 2)))
     bornes = [round(i * n / w) for i in range(w + 1)]
     (episode / "out").mkdir(exist_ok=True)
