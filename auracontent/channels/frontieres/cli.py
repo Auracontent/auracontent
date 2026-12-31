@@ -125,6 +125,9 @@ def check_plan(r: Renderer) -> None:
         ok = r.plan.get("lint_ok") or {}
         _doc.controler_plaques(r.plan, r.shots, r.tl, lambda k, m: k in ok or errors.append(f"[{k}] {m}"))
     errors += sharpness(r, warnings)
+    if any(s.get("type") == "table" for s in r.shots):
+        from . import scenes
+        errors += [f"[nettete] {m}" for m in scenes.nettete(r.shots, lambda k: r.img(k).shape[1::-1] if k else None, r.fmt == "short")]
     for w in warnings:
         print(f"   ⚠️ {w}")
     if errors:
