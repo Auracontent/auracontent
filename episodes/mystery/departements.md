@@ -21,7 +21,7 @@ peuvent être ajustés si un fait est faux ou si une règle de la doc l'exige.
   - retournement : le pot-de-vin ; à dire « on raconte que » : des sources parlent d'une escroquerie supposée (Futura) ; Smithsonian, Slate
 - [x] 55 Meuse : Louis XVI arrêté à Varennes (juin 1791) → episodes/mystery/2026-12-31-varennes-roi-enleve
   - retournement : l'Assemblée parle d'« enlèvement », pas de fuite (herodote.net, Universalis) ; l'assignat de Drouet est dit « on raconte que »
-- [ ] 78 Yvelines : Landru, la maison de Gambais (procès en 1921), **style enquête**
+- [x] 78 Yvelines : Landru, la maison de Gambais (procès en 1921), **style enquête** → episodes/mystery/2026-12-31-landru-gambais
   - piste, à vérifier : le carnet où il notait ses dépenses devient la preuve du procès ; rester sobre sur les victimes (docs, section 8 bis)
 - [ ] 24 Dordogne : la grotte de Lascaux (1940) — **promis par l'épisode 55 (« trouvée par quatre adolescents »), à faire en premier**
   - piste, à vérifier : fermée au public en 1963 parce que les visiteurs l'abîmaient ; ne pas refaire la chute « ce n'est pas le vrai »

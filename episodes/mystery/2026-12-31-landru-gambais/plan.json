@@ -1,0 +1,387 @@
+{
+ "slug": "landru-gambais",
+ "style": "enquete",
+ "title": "Landru est condamné à mort sans aucun corps entier",
+ "caption": "Landru a été guillotiné en 1922 pour onze meurtres, sans qu'on retrouve un seul corps entier. Une villa à Gambais, des os calcinés, et un carnet qu'il portait sur lui. Aurais-tu condamné sans aveu ni corps ? #histoire #landru #101departements",
+ "commentaire": "Pas d'aveu, pas de corps entier, mais onze noms dans son carnet et des os calcinés à Gambais : tu l'aurais condamné, ou il restait un doute ?",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Henri_D%C3%A9sir%C3%A9_Landru",
+  "https://en.wikipedia.org/wiki/Henri_D%C3%A9sir%C3%A9_Landru",
+  "https://www.herodote.net/12_avril_1919-evenement-19190412.php",
+  "https://www.justice.gouv.fr/actualites/actualite/proces-landru"
+ ],
+ "departement": {
+  "code": "78",
+  "nom": "Yvelines"
+ },
+ "suivant": {
+  "code": "24",
+  "nom": "Dordogne",
+  "accroche": "Lascaux, trouvée par quatre adolescents"
+ },
+ "lint_ok": {
+  "promesse": "sujet imposé par le créateur"
+ },
+ "retournement": 9,
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/-llI2mRoMZw",
+   "vues": 2100000,
+   "reprend": "phrase-choc courte en première seconde (2 à 3 mots forts, le dernier en jaune) ; transcription indisponible, jugé sur titre et miniature"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/T7WQWit2H0A",
+   "vues": 1800000,
+   "reprend": "un monument/objet connu avec un paradoxe affirmé en tête de titre, format court (16 s) : ici 8 mots d'accroche, ~38 s"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/SutiC0tMbnw",
+   "vues": 2000000,
+   "reprend": "titre qui affirme une triche/paradoxe en une phrase, sous-titre court au centre de l'image ; transcription indisponible"
+  }
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French investigator reading a case file aloud, low, flat and sober, close to the microphone. No relish, no drama: facts fall one by one, respectful of the victims. Slow down on 'Aucun corps entier. Aucun aveu.' and keep the last teaser lighter and curious.",
+  "pause": 0.32
+ },
+ "lines": [
+  {
+   "text": "Landru est condamné à mort sans aucun corps.",
+   "pause": 0.5
+  },
+  {
+   "text": "Onze disparus après l'avoir rencontré."
+  },
+  {
+   "text": "En 1915, il passe une annonce dans L'Écho de Paris.",
+   "say": "En mille neuf cent quinze, il passe une annonce dans L'Écho de Paris."
+  },
+  {
+   "text": "Des femmes répondent. Aucune ne revient.",
+   "pause": 0.45
+  },
+  {
+   "text": "Deux familles écrivent au maire de Gambais."
+  },
+  {
+   "text": "Le 12 avril 1919, la police l'arrête à Paris.",
+   "say": "Le douze avril mille neuf cent dix-neuf, la police l'arrête à Paris."
+  },
+  {
+   "text": "À Gambais, un fourneau et des os calcinés.",
+   "pause": 0.4
+  },
+  {
+   "text": "Les experts comptent trois têtes, cinq pieds, six mains.",
+   "pause": 0.5
+  },
+  {
+   "text": "Aucun corps entier. Aucun aveu.",
+   "pause": 0.85,
+   "direction": "Slow, flat, final."
+  },
+  {
+   "text": "Reste un carnet, trouvé sur lui.",
+   "pause": 0.5
+  },
+  {
+   "text": "Onze noms, certains avec une heure.",
+   "pause": 0.5
+  },
+  {
+   "text": "Le 30 novembre 1921, le jury le condamne.",
+   "say": "Le trente novembre mille neuf cent vingt et un, le jury le condamne.",
+   "pause": 0.55
+  },
+  {
+   "text": "Gambais est aujourd'hui un village tranquille.",
+   "pause": 0.45
+  },
+  {
+   "text": "Prochain épisode, en Dordogne : Lascaux, trouvée par quatre adolescents.",
+   "pause": 0.3
+  }
+ ],
+ "header": "YVELINES · 78",
+ "miniature": {
+  "texte": [
+   "CONDAMNÉ SANS",
+   "UN SEUL",
+   "*CORPS*"
+  ],
+  "image": "identite",
+  "cadre": [
+   0.5,
+   0.35,
+   1.0
+  ]
+ },
+ "images": {
+  "identite": "File:Landru - photographie Identité judiciaire.jpg",
+  "os": "File:Affaire Landru - ossements humains calcinés.jpg",
+  "annonce": "File:L'Écho de Paris - petite annonce de Landru - 16 mars 1915.jpg",
+  "villa": "File:La villa de Landru à Gambais - btv1b53073564k.jpg",
+  "fouilles": "File:L'affaire Landru - les fouilles de la villa de Gambais - btv1b90316950.jpg",
+  "arret": "File:Landru descendant les escaliers de son domicile, 76, rue de Rochechouart - btv1b9031739q.jpg",
+  "fourneau": "File:Le fourneau de Landru.jpg",
+  "comptes": "File:Landru rend ses comptes - Le Petit Journal llustré - 13 novembre 1921.jpg",
+  "proces": "File:Landru durant son procès - novembre 1921.JPG",
+  "gambais": "File:Gambais (78) Maison 025.jpg",
+  "lascaux": "File:Lascaux painting.jpg"
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1-0.2",
+   "type": "preuves",
+   "pieces": [
+    {
+     "image": "identite",
+     "source": "photo de police · 1919",
+     "focus": [
+      0.5,
+      0.3
+     ]
+    },
+    {
+     "image": "os",
+     "source": "photo · os calcinés",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "at": "L0+1.2"
+    }
+   ]
+  },
+  {
+   "from": "L1-0.2",
+   "to": "L2-0.2",
+   "type": "nombre",
+   "valeur": 11,
+   "mot": "disparus",
+   "note": "après l'avoir rencontré"
+  },
+  {
+   "from": "L2-0.2",
+   "to": "L3-0.15",
+   "type": "photo",
+   "image": "annonce",
+   "source": "document · L'Écho de Paris, 16 mars 1915",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "cercles": [
+    {
+     "x": 0.42,
+     "y": 0.575,
+     "r": 0.2,
+     "at": "L2+0.8",
+     "texte": "son annonce"
+    }
+   ]
+  },
+  {
+   "from": "L3-0.15",
+   "to": "L4-0.15",
+   "type": "photo",
+   "image": "villa",
+   "source": "photo · villa de Gambais",
+   "focus": [
+    0.35,
+    0.62
+   ],
+   "zoom": 1.25,
+   "lieu": [
+    "Gambais",
+    "Yvelines"
+   ]
+  },
+  {
+   "from": "L4-0.15",
+   "to": "L5-0.15",
+   "type": "duree",
+   "valeur": 45,
+   "unite": "mois",
+   "approx": true,
+   "de": [
+    "mars 1915",
+    "annonce"
+   ],
+   "a": [
+    "fin 1918",
+    "lettres au maire"
+   ],
+   "image": "fouilles",
+   "source": "photo · fouilles de la villa",
+   "focus": [
+    0.45,
+    0.62
+   ]
+  },
+  {
+   "from": "L5-0.15",
+   "to": "L6-0.15",
+   "type": "photo",
+   "image": "arret",
+   "source": "photo · rue de Rochechouart",
+   "focus": [
+    0.47,
+    0.3
+   ],
+   "lieu": [
+    "Paris",
+    "12 avril 1919"
+   ],
+   "zoom": 1.3
+  },
+  {
+   "from": "L6-0.15",
+   "to": "L7-0.15",
+   "type": "preuves",
+   "pieces": [
+    {
+     "image": "fourneau",
+     "source": "photo · le fourneau",
+     "focus": [
+      0.46,
+      0.68
+     ]
+    },
+    {
+     "image": "os",
+     "source": "photo · os calcinés",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "at": "L6+1.0"
+    }
+   ],
+   "lien": "L6+1.8"
+  },
+  {
+   "from": "L7-0.15",
+   "to": "L9-0.15",
+   "type": "choix",
+   "image": "os",
+   "source": "photo · os calcinés",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "titre": "Retrouvé",
+   "oui": "os calcinés",
+   "non": "corps entier",
+   "at_oui": "L7@0.4",
+   "at_non": "L8@0.1"
+  },
+  {
+   "from": "L9-0.15",
+   "to": "L10-0.15",
+   "type": "photo",
+   "image": "comptes",
+   "source": "dessin de presse · Le Petit Journal, 1921",
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "from": "L10-0.15",
+   "to": "L11-0.15",
+   "type": "reunion",
+   "centre": {
+    "image": "identite",
+    "focus": [
+     0.5,
+     0.3
+    ],
+    "nom": "Landru",
+    "reference": "11 noms"
+   },
+   "pieces": [
+    {
+     "image": "annonce",
+     "nom": "l'annonce",
+     "focus": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "image": "villa",
+     "nom": "la villa",
+     "focus": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "image": "fourneau",
+     "nom": "le fourneau",
+     "focus": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "image": "os",
+     "nom": "les os",
+     "focus": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "lien": "L10+0.6"
+  },
+  {
+   "from": "L11-0.15",
+   "to": "L12-0.15",
+   "type": "bilan",
+   "image": "proces",
+   "source": "photo · procès, Versailles, 1921",
+   "focus": [
+    0.52,
+    0.4
+   ],
+   "etabli": [
+    "onze noms dans son carnet",
+    "os calcinés à Gambais"
+   ],
+   "question": "preuve directe ?",
+   "incertain": [
+    "aveu : aucun",
+    "corps entier : aucun"
+   ],
+   "at": "L11+0.6"
+  },
+  {
+   "from": "L12-0.15",
+   "to": "L13-0.15",
+   "type": "photo",
+   "image": "gambais",
+   "source": "photo · une rue de Gambais, aujourd'hui",
+   "focus": [
+    0.6,
+    0.5
+   ],
+   "aujourdhui": true
+  },
+  {
+   "from": "L13-0.15",
+   "to": "fin",
+   "type": "photo",
+   "image": "lascaux",
+   "source": "photo · Lascaux",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "prochain": true
+  }
+ ]
+}
