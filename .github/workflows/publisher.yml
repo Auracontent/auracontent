@@ -6,7 +6,7 @@ on:
       channels:
         description: "Chaînes à publier, séparées par des espaces (ex : mystery finance frontieres_shorts)"
         required: false
-        default: "mystery finance finance_longs frontieres_shorts"
+        default: "mystery finance finance_longs frontieres_shorts odette"
       video:
         description: "Vidéo précise à publier : un mot de son nom (ex : Soundiata), avec channels = une seule chaîne ; vide = la suivante"
         required: false
@@ -22,9 +22,10 @@ jobs:
     timeout-minutes: 40   # épisode long d'Avant les Frontières : ~350 Mo à transmettre
     env:
       # finance_longs (30/12/2026) : vidéo longue du Fric en Clair, seulement quand il y en a une en attente
+      # odette (31/12/2026) : Mamie Odette, un épisode de la file par passage, seulement quand il y en a un
       # Publication quotidienne (18 h) : mystery, finance et le Short d'Avant les Frontières (22/12/2026) ;
       # cron-job : channels=frontieres (épisode long) le dimanche 17 h 07
-      CHANNELS: ${{ github.event.inputs.channels || 'mystery finance finance_longs frontieres_shorts' }}
+      CHANNELS: ${{ github.event.inputs.channels || 'mystery finance finance_longs frontieres_shorts odette' }}
     steps:
       - name: 📥 Récupérer le code
         uses: actions/checkout@v7
@@ -63,6 +64,10 @@ jobs:
           TIKTOK_ACCOUNT_ID_FRONTIERES: ${{ secrets.TIKTOK_ACCOUNT_ID_FRONTIERES }}   # Shorts (frontieres_shorts)
           FB_PAGE_ID_FRONTIERES: ${{ secrets.FB_PAGE_ID_FRONTIERES }}       # page Facebook en direct (facebook.py)
           FB_PAGE_TOKEN_FRONTIERES: ${{ secrets.FB_PAGE_TOKEN_FRONTIERES }}
+          # odette (Mamie Odette)
+          ZERNIO_API_KEY_ODETTE: ${{ secrets.ZERNIO_API_KEY_ODETTE }}
+          YOUTUBE_ACCOUNT_ID_ODETTE: ${{ secrets.YOUTUBE_ACCOUNT_ID_ODETTE }}
+          TIKTOK_ACCOUNT_ID_ODETTE: ${{ secrets.TIKTOK_ACCOUNT_ID_ODETTE }}
           PUBLISH_VIDEO: ${{ github.event.inputs.video }}
         run: uv run python -m auracontent.cli.publish $CHANNELS
 

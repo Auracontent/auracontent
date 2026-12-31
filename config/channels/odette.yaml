@@ -1,0 +1,22 @@
+# Mamie Odette (31/12/2026, demande du créateur) : dessin animé d'humour vertical, docs/odette.md. YouTube Shorts et TikTok.
+# Un épisode déposé attend son tour dans une file (le publisher en prend un par passage). File vide = rien n'est publié, sans erreur.
+# Uniquement des NOMS de variables d'environnement, jamais de secret.
+channel_name: "odette"
+enabled: true
+description: "Mamie Odette a une machine à laver qui mène ailleurs. Basile aurait préféré rester à la maison."
+
+publish:
+  hf_repo: "soradata/AIShortvideos"
+  hf_folder: "odette"
+  ordre: "file"                # la plus ancienne pas encore publiée d'abord (marque .publie sur Hugging Face)
+  age_max_jours: 14
+  zernio_key_env: "ZERNIO_API_KEY_ODETTE"
+  platforms:
+    - {platform: youtube, account_env: YOUTUBE_ACCOUNT_ID_ODETTE}
+    - {platform: tiktok,  account_env: TIKTOK_ACCOUNT_ID_ODETTE}
+  delay_between_platforms: 15
+  youtube:
+    categoryId: "23"           # Humour
+    madeForKids: false         # humour pour ados et adultes : les commentaires restent ouverts
+  fallback_hashtags: "#dessinanime #humour"
+  brand_hashtag: "#mamieodette"

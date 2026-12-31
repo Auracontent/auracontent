@@ -51,6 +51,7 @@
   {"id": "fin", "duree": 1.6, "musique": "titre", "sons": [["bulles", 0]]}
  ],
  "publication": {
+  "deja_en_ligne": true,
   "titre": "Mamie sait où vont les chaussettes perdues 🧦",
   "description": "Une chaussette manque. Mamie Odette sait où elle est : ailleurs.\n\nEt toi, il te manque quoi en sortant de la machine ?\n\n#dessinanime #humour #shorts",
   "commentaire": "Tu as compris la fin ? 👀",
