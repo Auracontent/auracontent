@@ -23,7 +23,7 @@ peuvent être ajustés si un fait est faux ou si une règle de la doc l'exige.
   - retournement : l'Assemblée parle d'« enlèvement », pas de fuite (herodote.net, Universalis) ; l'assignat de Drouet est dit « on raconte que »
 - [x] 78 Yvelines : Landru, la maison de Gambais (procès en 1921), **style enquête** → episodes/mystery/2026-12-31-landru-gambais
   - piste, à vérifier : le carnet où il notait ses dépenses devient la preuve du procès ; rester sobre sur les victimes (docs, section 8 bis)
-- [ ] 24 Dordogne : la grotte de Lascaux (1940) — **promis par l'épisode 55 (« trouvée par quatre adolescents »), à faire en premier**
+- [x] 24 Dordogne : la grotte de Lascaux (1940) → episodes/mystery/2027-01-01-lascaux-grotte-fermee
   - piste, à vérifier : fermée au public en 1963 parce que les visiteurs l'abîmaient ; ne pas refaire la chute « ce n'est pas le vrai »
 - [ ] 76 Seine-Maritime : Jeanne d'Arc à Rouen (1431)
   - piste, à vérifier : les fausses reliques analysées dans les années 2000 (conservées à Chinon)

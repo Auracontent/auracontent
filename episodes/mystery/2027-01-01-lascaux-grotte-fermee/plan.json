@@ -1,0 +1,471 @@
+{
+ "slug": "lascaux-grotte-fermee",
+ "images": {
+  "taureau": "File:LascauxStier.jpg",
+  "painting": "File:Lascaux painting.jpg",
+  "breuil": "File:Abbe Breuil in Lascaux caves at La Mouthe Wellcome M0010911.jpg",
+  "cervides": "File:Cervids painted on cave wall and Caervids, bovids and horses Wellcome M0010910.jpg",
+  "entree": "File:Lascaux entrance.jpg",
+  "groupe": "File:Groupe bouquetins et chevaux.jpg",
+  "voa": "File:Lascaux VOA 2021 01.jpg",
+  "l2": "File:Extérieur Lascaux 2, Montignac-Lascaux-115258.jpg",
+  "l4": "File:Lascaux-IV von Snøhetta.jpg",
+  "jeanne": "File:Joan of Arc miniature graded.jpg",
+  "l012": "File:Lascaux 012.jpg",
+  "megaceros": "File:Lascaux, Megaloceros.jpg"
+ },
+ "title": "Lascaux a tenu 17 000 ans, puis les visiteurs l'ont abîmée",
+ "caption": "Découverte par quatre adolescents en 1940, Lascaux a été fermée en 1963 : quinze ans de visiteurs avaient suffi à la faire verdir. Quelle grotte aurais-tu sauvée en premier ? #histoire #lascaux #101departements",
+ "commentaire": "Fermer Lascaux en 1963 pour la sauver : bon choix, ou trop tard après un million de visiteurs ? Et toi, tu aurais préféré la copie ou l'originale ?",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Grotte_de_Lascaux",
+  "https://en.wikipedia.org/wiki/Lascaux",
+  "https://whc.unesco.org/fr/list/85/",
+  "https://www.futura-sciences.com/sciences/actualites/recherche-relique-jeanne-arc-etait-morceau-momie-egyptienne-10634/"
+ ],
+ "departement": {
+  "code": "24",
+  "nom": "Dordogne"
+ },
+ "suivant": {
+  "code": "76",
+  "nom": "Seine-Maritime",
+  "accroche": "les reliques de Jeanne d'Arc"
+ },
+ "retournement": 7,
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/T7WQWit2H0A",
+   "vues": 1900000,
+   "reprend": "monument connu de tous + phrase-choc, format court de 30 à 40 s ; transcriptions indisponibles, jugé sur titres et miniatures"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/-llI2mRoMZw",
+   "vues": 2200000,
+   "reprend": "phrase-choc courte en 1re seconde, miniature en 3 lignes dont la dernière en jaune"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/SutiC0tMbnw",
+   "vues": 2200000,
+   "reprend": "titre affirmé qui annonce un paradoxe, récit direct sans préambule"
+  }
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, awed and intimate on the discovery, then building unease as the visitors pour in; quiet and worried on the green algae, flat and final on the closure, then gentle and curious for the teaser.",
+  "tempo": 0.98,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Lascaux a tenu plus de 17 000 ans. Les visiteurs, quinze.",
+   "pause": 0.5,
+   "say": "Lascaux a tenu plus de dix-sept mille ans. Les visiteurs, quinze."
+  },
+  {
+   "text": "Le 12 septembre 1940, quatre adolescents s'y glissent, près de Montignac.",
+   "pause": 0.35,
+   "say": "Le douze septembre mille neuf cent quarante, quatre adolescents s'y glissent, près de Montignac."
+  },
+  {
+   "text": "On raconte qu'un chien, Robot, leur a montré le trou.",
+   "pause": 0.4
+  },
+  {
+   "text": "Sur les parois : des taureaux, des chevaux, des cerfs.",
+   "pause": 0.45
+  },
+  {
+   "text": "Le 14 juillet 1948, la grotte ouvre au public.",
+   "pause": 0.35,
+   "say": "Le quatorze juillet mille neuf cent quarante-huit, la grotte ouvre au public."
+  },
+  {
+   "text": "Elle reçoit plus de mille visiteurs par jour.",
+   "pause": 0.45
+  },
+  {
+   "text": "Leur souffle et leur chaleur font pousser des algues vertes.",
+   "pause": 0.8,
+   "direction": "Low, worried, slowing on 'algues vertes'."
+  },
+  {
+   "text": "Le 17 avril 1963, André Malraux ferme la grotte.",
+   "pause": 0.9,
+   "say": "Le dix-sept avril mille neuf cent soixante-trois, André Malraux ferme la grotte.",
+   "direction": "Flat, dry, final."
+  },
+  {
+   "text": "Aujourd'hui, seuls quelques scientifiques y entrent.",
+   "pause": 0.45
+  },
+  {
+   "text": "Le public, lui, visite des copies, à quelques centaines de mètres.",
+   "pause": 0.45
+  },
+  {
+   "text": "Prochain épisode, en Seine-Maritime : les reliques de Jeanne d'Arc.",
+   "pause": 0.3
+  }
+ ],
+ "keywords": [
+  "Lascaux",
+  "17 000",
+  "quinze",
+  "Montignac",
+  "Robot",
+  "taureaux",
+  "chevaux",
+  "cerfs",
+  "1948",
+  "mille",
+  "algues",
+  "Malraux",
+  "1963",
+  "scientifiques",
+  "copies",
+  "Seine-Maritime",
+  "Jeanne",
+  "d'Arc"
+ ],
+ "hook": [
+  "LASCAUX A TENU",
+  "17 000 ANS",
+  "LES VISITEURS : 15"
+ ],
+ "header": "DORDOGNE · 24",
+ "end_title": "LASCAUX : LA GROTTE FERMÉE",
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "l012",
+   "keys": [
+    [
+     0,
+     0.4,
+     0.55,
+     0.6
+    ],
+    [
+     1,
+     0.42,
+     0.55,
+     0.55
+    ]
+   ]
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "voa",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "entree",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "painting",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "cervides",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "breuil",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "groupe",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "megaceros",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "voa",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.7,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.6,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "l4",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   },
+   "aujourdhui": true
+  },
+  {
+   "from": "L10",
+   "to": "fin",
+   "image": "jeanne",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.4,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "prochain": true
+  }
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L7",
+    "Am",
+    4.0
+   ],
+   [
+    "L7",
+    "fin",
+    "Dm",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L5",
+    "L7",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L5",
+    "L7"
+   ]
+  ],
+  "drone": [
+   [
+    "L7",
+    "L8"
+   ]
+  ],
+  "hits": [
+   [
+    "L7-0.03",
+    0.9
+   ]
+  ]
+ },
+ "grade": "clair",
+ "stamps": [
+  {
+   "text": "FERMÉE",
+   "at": "w:ferme@L7",
+   "until": "L8",
+   "size": 130,
+   "y": 1060
+  }
+ ],
+ "labels": [
+  {
+   "text": "MONTIGNAC · 1940",
+   "from": "L1+0.3",
+   "to": "L2-0.2"
+  },
+  {
+   "text": "L'ENTRÉE AUJOURD'HUI",
+   "from": "L2+0.3",
+   "to": "L3-0.2"
+  },
+  {
+   "text": "1948",
+   "from": "L4+0.3",
+   "to": "L5-0.2"
+  },
+  {
+   "text": "LASCAUX IV · AUJOURD'HUI",
+   "from": "L9+0.3",
+   "to": "L10-0.2"
+  }
+ ],
+ "flash": [
+  "L7"
+ ],
+ "miniature": {
+  "texte": [
+   "17 000 ANS",
+   "PUIS 15 ANS",
+   "DE *VISITEURS*"
+  ],
+  "image": "l012",
+  "cadre": [
+   0.4,
+   0.45,
+   1.4
+  ]
+ }
+}
