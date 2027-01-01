@@ -1,0 +1,76 @@
+{
+ "duration": 42.56,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 2.406,
+   "text": "Un huissier ne fait pas ce qu'il veut chez toi."
+  },
+  {
+   "t0": 3.006,
+   "t1": 5.185,
+   "text": "On dit maintenant « commissaire de justice »."
+  },
+  {
+   "t0": 5.435,
+   "t1": 7.562,
+   "text": "Mais son pouvoir a des limites écrites."
+  },
+  {
+   "t0": 7.862,
+   "t1": 9.893,
+   "text": "Première limite : le jour et l'heure."
+  },
+  {
+   "t0": 10.143,
+   "t1": 14.089,
+   "text": "Pas de saisie un dimanche ou un jour férié, sauf autorisation du juge."
+  },
+  {
+   "t0": 14.339,
+   "t1": 17.359,
+   "text": "Chez toi, jamais avant 6 heures ni après 21 heures."
+  },
+  {
+   "t0": 17.959,
+   "t1": 19.69,
+   "text": "Le problème, ce n'est pas l'huissier."
+  },
+  {
+   "t0": 19.94,
+   "t1": 21.194,
+   "text": "C'est de croire qu'il peut tout."
+  },
+  {
+   "t0": 21.694,
+   "t1": 25.295,
+   "text": "Si tu refuses l'accès, il lui faut la police, un élu, ou 2 témoins."
+  },
+  {
+   "t0": 25.595,
+   "t1": 29.268,
+   "text": "Ce qui sert à ta vie et à celle de ta famille reste, en principe, protégé."
+  },
+  {
+   "t0": 29.768,
+   "t1": 33.03,
+   "text": "Mais 8 jours après un commandement de payer sans effet, il peut entrer."
+  },
+  {
+   "t0": 33.53,
+   "t1": 36.267,
+   "text": "Alors l'astuce : demande-lui son titre exécutoire."
+  },
+  {
+   "t0": 36.517,
+   "t1": 39.438,
+   "text": "Il doit le justifier, et tu gardes chaque acte qu'il te remet."
+  },
+  {
+   "t0": 40.038,
+   "t1": 42.56,
+   "text": "La suite : le juge peut t'accorder du temps pour payer."
+  }
+ ],
+ "source": "gemini"
+}

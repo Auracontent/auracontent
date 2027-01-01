@@ -1,0 +1,75 @@
+{
+ "slug": "huissier-limites",
+ "format": "vertical",
+ "theme": "suisse",
+ "sujet": "Huissier : ses limites",
+ "suite_de": "2026-12-31-saisie-salaire",
+ "title": "Huissier : ce qu'il n'a pas le droit de faire chez toi",
+ "caption": "Un huissier (commissaire de justice) ne saisit ni le dimanche ni un jour férié, et jamais chez toi avant 6 h ni après 21 h. Mais huit jours après un commandement de payer resté sans effet, il peut entrer. Demande son titre exécutoire. #finance #argent #huissier #saisie #droits #lefricenclair",
+ "commentaire": "As-tu déjà reçu un commandement de payer ? Qu'est-ce qui t'a le plus manqué comme information à ce moment-là ?",
+ "mood": "calme",
+ "inspiration": [
+  {"url": "https://www.youtube.com/shorts/iqOZdPLnskk", "vues": 278000, "reprend": "titre-question énorme en haut de la 1re image, un cas concret, ~55 s ; transcription refusée par YouTube : jugé sur titre et miniature"},
+  {"url": "https://www.youtube.com/shorts/mfDqYbw2KpU", "vues": 180000, "reprend": "titre qui promet une règle utile à retenir (« pourquoi il faut… ») : ici ce qu'il n'a pas le droit de faire, la règle dite puis prouvée à l'écran"},
+  {"url": "https://www.youtube.com/shorts/O25xueo0Lf4", "vues": 576000, "reprend": "un gros élément central lisible sans le son dès la 1re image (ici des barres qui butent sur une ligne rouge)"}
+ ],
+ "sources": {
+  "cpce": {
+   "name": "Code des procédures civiles d'exécution, articles L141-1 (jours et heures), L142-1 (entrée dans un local), L142-3 (commandement de payer, huit jours) et L112-2 (biens insaisissables)",
+   "url": "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000025024948/"
+  },
+  "ord": {
+   "name": "Ordonnance n° 2016-728 du 2 juin 2016 relative au statut de commissaire de justice (nouveau nom de l'huissier de justice)",
+   "url": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000032624483"
+  }
+ },
+ "voice": {
+  "engine": "gemini",
+  "name": "Achird",
+  "pause": 0.25,
+  "tempo": 1.03,
+  "style": "Dry, frank, confident French voice, like a friend who knows the law explaining the limits an enforcement officer cannot cross. Short sentences that land like facts, a hint of irony, firm and reassuring on the protections, more serious on the one exception. Crisp and rhythmic; a tiny silence before each big number."
+ },
+ "lines": [
+  {"text": "Un huissier ne fait pas ce qu'il veut chez toi.", "pause": 0.6},
+  {"text": "On dit maintenant « commissaire de justice ».", "source": "ord"},
+  {"text": "Mais son pouvoir a des limites écrites.", "pause": 0.3},
+  {"text": "Première limite : le jour et l'heure."},
+  {"text": "Pas de saisie un dimanche ou un jour férié, sauf autorisation du juge.", "source": "cpce"},
+  {"text": "Chez toi, jamais avant 6 heures ni après 21 heures.", "say": "Chez toi, jamais avant six heures ni après vingt et une heures.", "source": "cpce", "pause": 0.6},
+  {"text": "Le problème, ce n'est pas l'huissier."},
+  {"text": "C'est de croire qu'il peut tout.", "pause": 0.5},
+  {"text": "Si tu refuses l'accès, il lui faut la police, un élu, ou 2 témoins.", "say": "Si tu refuses l'accès, il lui faut la police, un élu, ou deux témoins.", "source": "cpce", "pause": 0.3},
+  {"text": "Ce qui sert à ta vie et à celle de ta famille reste, en principe, protégé.", "source": "cpce", "pause": 0.5},
+  {"text": "Mais 8 jours après un commandement de payer sans effet, il peut entrer.", "say": "Mais huit jours après un commandement de payer sans effet, il peut entrer.", "source": "cpce", "pause": 0.5},
+  {"text": "Alors l'astuce : demande-lui son titre exécutoire."},
+  {"text": "Il doit le justifier, et tu gardes chaque acte qu'il te remet.", "pause": 0.6},
+  {"text": "La suite : le juge peut t'accorder du temps pour payer."}
+ ],
+ "scenes": [
+  {"type": "barres", "from": 0, "titre": ["l'huissier", "a des limites"], "valeurs": [12, 24, 36, 48, 60, 66], "rouge": 5,
+   "seuil": 66, "seuil_nom": "limite", "seuil_at": "w:veut@L0",
+   "at": [0, "L0@0.1", "L0@0.2", "L0@0.3", "L0@0.4", "w:veut@L0"]},
+  {"type": "mots", "from": "L1", "mots": ["commissaire", "de justice"], "rouge": 1, "at": ["w:commissaire@L1", "w:justice@L1"]},
+  {"type": "objets", "from": "L2",
+   "objets": [{"objet": "contrat", "nom": "la loi", "rouge": true}],
+   "titre": ["ses limites", "sont écrites"], "at": ["L2"]},
+  {"type": "tableau", "from": "L3", "fond": "blanc", "titre": "jours de saisie",
+   "lignes": ["Lundi à samedi", "Dimanche", "Jour férié"], "valeurs": ["possible", "interdit", "interdit"], "rouge": 1, "rouge_at": "w:dimanche@L4", "source": "cpce"},
+  {"type": "preuve", "from": "L5", "fond": "blanc", "source": "cpce", "source_nom": "Code des procédures civiles d'exécution", "reference": "Article L141-1",
+   "texte": "Aucune mesure d'exécution ne peut être commencée avant six heures et après vingt et une heures si ce n'est en vertu d'une autorisation du juge en cas de nécessité et seulement dans les lieux qui ne servent pas à l'habitation.",
+   "surligne": "avant six heures et après vingt et une heures", "zoom_at": "L5@0.3", "surligne_at": "w:6@L5", "surligne_seconds": 2.0},
+  {"type": "mots", "from": "L6", "fond": "noir", "mots": ["pas l'huissier", "croire qu'il", "peut tout"], "rouge": 2, "at": ["L6", "w:croire@L7", "w:tout@L7"]},
+  {"type": "objets", "from": "L8",
+   "objets": [{"objet": "maison", "nom": "ton logement", "rouge": true}],
+   "titre": ["il lui faut", "des témoins"], "at": ["L8"], "source": "cpce"},
+  {"type": "mots", "from": "L9", "mots": ["ta vie,", "ta famille", "protégées"], "rouge": 2, "at": ["L9", "w:famille@L9", "w:protégé@L9"]},
+  {"type": "chiffre", "from": "L10", "valeur": "8", "unite": "j", "note": "jours après un commandement de payer", "valeur_at": "w:8@L10", "note_at": "w:après@L10", "source": "cpce"},
+  {"type": "preuve", "from": "L11", "fond": "noir", "source": "cpce", "source_nom": "Code des procédures civiles d'exécution", "reference": "Article L142-3",
+   "texte": "A l'expiration d'un délai de huit jours à compter d'un commandement de payer […] resté sans effet, celui-ci peut, sur justification du titre exécutoire, pénétrer dans un lieu servant à l'habitation […]",
+   "surligne": "sur justification du titre exécutoire", "zoom_at": "L11@0.3", "surligne_at": "w:titre@L11", "surligne_seconds": 2.2},
+  {"type": "fin", "from": "L13",
+   "rappel": [{"valeur": "6h-21h", "note": "heures permises chez toi"}, {"valeur": "8 j", "note": "après un commandement"}, {"valeur": "titre", "note": "exécutoire, à demander"}],
+   "kicker": "la suite :", "next": "le juge peut t'accorder du temps pour payer"}
+ ]
+}
