@@ -1,0 +1,530 @@
+{
+ "slug": "sadate-jerusalem-1977",
+ "format": "short",
+ "frontieres_format": "short",
+ "images": {
+  "knes": "File:Sadat knesset 1977.jpg",
+  "ass": "File:Sadat Assassination 1981.jpg",
+  "war": "File:Egyptian Army Leaders in 6th Oct 1973 War.jpg",
+  "joint": "File:Sadat and Begin at Joint Session of Congress, September 18, 1978 (10729711904).jpg",
+  "hand": "File:Flickr - Government Press Office (GPO) - THE TRIPLE HANDSHAKE IN THE PEACE TREATY SIGNING BETWEEN ISRAEL AND EGYPT.jpg",
+  "dam": "File:Anti Kamp-David agreement demonstration in Damascus, Syria.jpg",
+  "v1": "File:ביקור סאדאת 1.jpg",
+  "v2": "File:ביקור סאדאת 2.jpg",
+  "v3": "File:ביקור סאדאת 3.jpg",
+  "dav2": "File:Sadat, September 12, 1978 (10729381715).jpg"
+ },
+ "paroles": {
+  "sadate": {
+   "file": "File:Egyptian President Sadat's Remarks Upon His Arrival at Camp David Summit , 5 September 1978.webm",
+   "qui": "ANOUAR EL-SADATE",
+   "titre": "PRÉSIDENT DE L'ÉGYPTE",
+   "quand": "5 SEPTEMBRE 1978",
+   "ou": "CAMP DAVID"
+  }
+ },
+ "structure": "double destin",
+ "collection": "Souverains",
+ "serie": {
+  "nom": "Les indépendances et les grandes figures contemporaines"
+ },
+ "title": "Le président égyptien atterrit en Israël 4 ans après l'avoir attaqué",
+ "miniature_idee": "Un président égyptien descend d'avion en Israël, entouré de soldats israéliens, quatre ans après la guerre.",
+ "miniature": [
+  "IL ATTERRIT CHEZ",
+  "SON ENNEMI"
+ ],
+ "miniature_accent": "ENNEMI",
+ "miniature_style": "scene",
+ "miniature_image": "v3",
+ "miniature_date": "1977",
+ "accroches": [
+  "UN PRÉSIDENT ATTERRIT CHEZ L'ENNEMI",
+  "Quatre guerres, puis un avion pour Jérusalem",
+  "Aucun chef arabe n'avait osé y aller",
+  "Il signe la paix, le monde arabe l'exclut",
+  "Il lance la guerre, puis va chez l'ennemi",
+  "Il est abattu au défilé de sa guerre",
+  "Le Caire perd la Ligue arabe pour une paix",
+  "Treize jours à Camp David pour une paix",
+  "Première visite arabe officielle en Israël",
+  "Huit ans jour pour jour après sa guerre"
+ ],
+ "hook_date": "1977 · ISRAËL",
+ "hook": [
+  "UN PRÉSIDENT ATTERRIT",
+  "CHEZ L'ENNEMI"
+ ],
+ "header": "SADATE · JÉRUSALEM 1977",
+ "end_title": "SADATE, 1977 · 1981",
+ "question_ecran": "Sadate avait-il raison d'y aller ?",
+ "grade": "sombre",
+ "sous_titres": "bandeaux",
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, sober and quiet, a historian telling a story to a friend. Dry and a little incredulous on the first line, steady and factual through the dates, slower on the Arab League exclusion, quiet and final on the last line.",
+  "pause": 0.4
+ },
+ "lines": [
+  {
+   "text": "Un président égyptien atterrit chez l'ennemi, quatre ans après l'avoir attaqué.",
+   "pause": 0.6,
+   "direction": "Dry, low, a little incredulous."
+  },
+  {
+   "text": "Le 19 novembre 1977, Anouar el-Sadate pose le pied à l'aéroport Ben Gourion, en Israël.",
+   "say": "Le dix-neuf novembre mille neuf cent soixante-dix-sept, Anouar el-Sadate pose le pied à l'aéroport Ben Gourion, en Israël.",
+   "pause": 0.4
+  },
+  {
+   "text": "L'Égypte et Israël se sont battus en 1948, 1956, 1967 et 1973.",
+   "say": "L'Égypte et Israël se sont battus en mille neuf cent quarante-huit, cinquante-six, soixante-sept et soixante-treize.",
+   "pause": 0.5
+  },
+  {
+   "text": "Aucun chef d'État arabe n'avait fait de visite officielle en Israël.",
+   "pause": 0.5
+  },
+  {
+   "text": "Le lendemain, il parle à Jérusalem devant le Parlement israélien, la Knesset.",
+   "pause": 0.5
+  },
+  {
+   "text": "En septembre 1978, il passe treize jours à Camp David avec Begin, sous l'égide du président Carter.",
+   "say": "En septembre mille neuf cent soixante-dix-huit, il passe treize jours à Camp David avec Begin, sous l'égide du président Carter.",
+   "pause": 0.6
+  },
+  {
+   "parole": "sadate",
+   "start": 94.9,
+   "end": 103.3,
+   "text": "We cannot afford to fail the hopes of nations all over the world. No one has the right to block the road to peace.",
+   "traduction": "Nous ne pouvons pas décevoir les espoirs des nations du monde entier. Personne n'a le droit de bloquer la route de la paix.",
+   "pause": 0.7
+  },
+  {
+   "text": "Le 26 mars 1979, l'Égypte et Israël signent la paix à Washington.",
+   "say": "Le vingt-six mars mille neuf cent soixante-dix-neuf, l'Égypte et Israël signent la paix à Washington.",
+   "pause": 0.7
+  },
+  {
+   "text": "Cinq jours plus tard, la Ligue arabe exclut l'Égypte et quitte Le Caire pour Tunis.",
+   "pause": 0.9,
+   "direction": "Flat, slower."
+  },
+  {
+   "text": "Le 6 octobre 1981, des soldats ouvrent le feu sur lui, en pleine tribune.",
+   "say": "Le six octobre mille neuf cent quatre-vingt-un, des soldats ouvrent le feu sur lui, en pleine tribune.",
+   "pause": 0.9,
+   "direction": "Dry, one fact, then a silence."
+  },
+  {
+   "text": "Le défilé fêtait la guerre qu'il avait lancée huit ans plus tôt, jour pour jour.",
+   "pause": 0.4,
+   "direction": "Quiet, final."
+  }
+ ],
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "v3",
+   "keys": [
+    [
+     0,
+     0.37,
+     0.44,
+     0.6
+    ],
+    [
+     1,
+     0.37,
+     0.44,
+     0.52
+    ]
+   ],
+   "fx": {
+    "depth": 0,
+    "atmo": "poussiere",
+    "atmo_force": 0.4
+   }
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "v1",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "war",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.55,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.85
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "v2",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "knes",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.9
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "joint",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.55,
+     0.95
+    ],
+    [
+     1,
+     0.55,
+     0.55,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "dav2",
+   "keys": [
+    [
+     0,
+     0.62,
+     0.45,
+     0.6
+    ],
+    [
+     1,
+     0.62,
+     0.45,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "hand",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.55,
+     0.95
+    ],
+    [
+     1,
+     0.55,
+     0.55,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "dam",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.72,
+     0.7
+    ],
+    [
+     1,
+     0.4,
+     0.74,
+     0.62
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "ass",
+   "keys": [
+    [
+     0,
+     0.55,
+     0.45,
+     0.8
+    ],
+    [
+     1,
+     0.55,
+     0.45,
+     0.7
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L10",
+   "to": "fin",
+   "image": "v3",
+   "keys": [
+    [
+     0,
+     0.37,
+     0.42,
+     0.6
+    ],
+    [
+     1,
+     0.37,
+     0.42,
+     0.52
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  }
+ ],
+ "music": {
+  "region": "nord",
+  "sections": [
+   [
+    0,
+    "L3",
+    "mineur",
+    4.4,
+    1
+   ],
+   [
+    "L3",
+    "L9",
+    "mineur",
+    4.0,
+    2
+   ],
+   [
+    "L9",
+    "L10",
+    "mineur",
+    3.6,
+    3
+   ],
+   [
+    "L10",
+    "fin",
+    "sauta",
+    4.2,
+    1
+   ]
+  ],
+  "drone": [
+   [
+    "L9",
+    "L10"
+   ]
+  ],
+  "hits": [
+   [
+    "L9-0.03",
+    0.9
+   ]
+  ]
+ },
+ "flash": [
+  "L9"
+ ],
+ "labels": [
+  {
+   "text": "AÉROPORT BEN GOURION · 19 NOV. 1977",
+   "from": "0.3",
+   "to": "L1"
+  },
+  {
+   "text": "L'ARRIVÉE · 19 NOVEMBRE 1977",
+   "from": "L1+0.2",
+   "to": "L2-0.1"
+  },
+  {
+   "text": "ÉTAT-MAJOR ÉGYPTIEN · 6 OCT. 1973",
+   "from": "L2+0.2",
+   "to": "L3-0.1"
+  },
+  {
+   "text": "GARDE D'HONNEUR · ISRAËL, 1977",
+   "from": "L3+0.2",
+   "to": "L4-0.1"
+  },
+  {
+   "text": "LA KNESSET · 20 NOVEMBRE 1977",
+   "from": "L4+0.2",
+   "to": "L5-0.1"
+  },
+  {
+   "text": "SADATE ET BEGIN · 18 SEPT. 1978",
+   "from": "L5+0.2",
+   "to": "L6-0.1"
+  },
+  {
+   "text": "SIGNATURE DU TRAITÉ · 1979",
+   "from": "L7+0.2",
+   "to": "L8-0.1"
+  },
+  {
+   "text": "DAMAS · CONTRE LES ACCORDS",
+   "from": "L8+0.2",
+   "to": "L9-0.1"
+  },
+  {
+   "text": "LE CAIRE · 6 OCTOBRE 1981",
+   "from": "L9+0.2",
+   "to": "L10-0.1"
+  }
+ ],
+ "stamps": [],
+ "keywords": [
+  "Sadate",
+  "Ben Gourion",
+  "1977",
+  "1973",
+  "Knesset",
+  "Camp David",
+  "treize jours",
+  "26 mars 1979",
+  "Ligue arabe",
+  "Tunis",
+  "6 octobre 1981",
+  "huit ans"
+ ],
+ "caption": "Israël, novembre 1977 : le président égyptien, qui avait lancé la guerre en 1973, atterrit chez l'ennemi. Série : Les indépendances et les grandes figures contemporaines. Sadate devait-il aller jusqu'à Jérusalem malgré la colère du monde arabe ? #histoire #egypte",
+ "commentaire": "Sadate à Jérusalem : un courage ou une erreur, vu que l'Égypte a été exclue de la Ligue arabe cinq jours après le traité ? Dis pourquoi.",
+ "choix_short": {
+  "candidates": [
+   "Sujet de l'épisode long de la semaine (Guinée 1958, Sékou Touré) : déjà effleuré par le Short « 3 non » du 26/12, archives de 1958 absentes",
+   "Personnalité du carnet à vraie voix libre : toutes déjà utilisées en Short (Selassié, Nasser, Mandela, Sankara, Kaunda, Maathai)",
+   "Sadate à Jérusalem, 1977 (hors liste, série 10) : vraie voix libre trouvée (Maison-Blanche / Commons, domaine public), photos de l'arrivée du 19/11/1977 sur Commons"
+  ],
+  "pris": "Sadate atterrit en Israël, 1977",
+  "pourquoi": "Jour « voix » : aucune voix du carnet n'était neuve ; Sadate est reconnu (Camp David, Nobel 1978), le choc se comprend sans le son (un président arabe descend d'avion devant une garde d'honneur israélienne), un chiffre fort (quatre ans, quatre guerres) et une chute qui boucle (défilé du 6 octobre, 8 ans jour pour jour)."
+ },
+ "note_voix_archives": "Fichier « Egyptian President Sadat's Remarks Upon His Arrival at Camp David Summit , 5 September 1978.webm » (Commons, domaine public, Maison-Blanche) écouté le 01/01/2027 (Whisper, Gemini indisponible) : c'est Sadate seul en anglais, 161 s ; extrait retenu 94,9 à 103,3 s (mots horodatés, silences contrôlés) : « We cannot afford to fail the hopes of nations all over the world. No one has the right to block the road to peace. » Discours d'arrivée prononcé en réponse au vice-président Mondale et à Cyrus Vance, pas à la Knesset.",
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/CZy2oXYvXiI",
+   "vues": 2000000,
+   "reprend": "un homme seul face à un adversaire plus grand, résumé en un paradoxe concret dans le titre, 60 à 80 s, histoire « vraie » ; ici un président face à son ennemi de quatre guerres. Transcription indisponible : jugé sur le titre et la miniature."
+  },
+  {
+   "url": "https://www.youtube.com/shorts/MhYICa50fEo",
+   "vues": 4400000,
+   "reprend": "un seul visage/sujet qui remplit le cadre dès la 1re image et bouge (Sadate sur le tarmac, caméra qui approche). Transcription indisponible."
+  },
+  {
+   "url": "https://www.youtube.com/shorts/dUDv4LrXzX4",
+   "vues": 800000,
+   "reprend": "date et lieu sur bandeau rouge en haut de la 1re image, noms propres en gros, ~70 s. Transcription indisponible."
+  }
+ ],
+ "rarete": {
+  "recherche": "Sadate Jérusalem 1977 visite Knesset",
+  "verdict": "non vérifié (Short)",
+  "videos": [],
+  "angle": "Le même jour, un président atterrit chez l'ennemi et, huit ans jour pour jour après sa guerre, meurt à la parade qui la fête ; sa vraie voix de Camp David."
+ },
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Anouar_el-Sadate (visite officielle du 19 novembre 1977, premier dirigeant arabe en Israël ; accords de Camp David, traité de paix du 26 mars 1979 ; Ligue arabe : Égypte exclue le 31 mars 1979 ; guerre du 6 octobre 1973 ; assassinat le 6 octobre 1981 lors d'un défilé militaire au Caire par des militaires du Jihad islamique égyptien)",
+  "https://en.wikipedia.org/wiki/Anwar_Sadat (Ligue arabe suspend l'Égypte en 1979 et déménage son siège du Caire à Tunis ; assassinat le 6 octobre 1981 pendant le défilé annuel célébrant la traversée du canal de Suez en 1973)",
+  "https://en.wikipedia.org/wiki/Visit_by_Anwar_Sadat_to_Jerusalem (arrivée à l'aéroport Ben Gourion le soir du 19 novembre 1977 ; discours à la Knesset le 20 novembre)",
+  "https://history.state.gov/historicaldocuments/frus1977-80v08/d144 (télégramme de l'ambassade sur le discours de Sadate du 9 novembre 1977)",
+  "https://en.wikipedia.org/wiki/Camp_David_Accords (sommet du 5 au 17 septembre 1978, treize jours)",
+  "Commons : « ביקור סאדאת 1/2/3 » (photos IDF prises le 19 novembre 1977 à l'aéroport Ben Gourion), « Sadat knesset 1977 » (20 novembre 1977), « Sadat Assassination 1981 » (6 octobre 1981)",
+  "Calcul : 1973 -> 1977 = 4 ans ; 6 octobre 1973 -> 6 octobre 1981 = 8 ans ; 31 mars - 26 mars 1979 = 5 jours"
+ ]
+}

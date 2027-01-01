@@ -29,6 +29,7 @@ Le réalisateur reste libre de valider, reporter ou écarter un sujet en fonctio
 - [x] Trois refus au Sahel : Bakary 1958, Keïta 1962, Sankara 1987 (Short) → 2026-12-26-bakary-keita-sankara-trois-non
 - [x] Kenneth Kaunda : la défaite électorale de 1991 et le pouvoir rendu, vraie voix VOA de 2017 (Short, série 10) → 2026-12-27-kaunda-defaite-1991
 - [x] Sylvanus Olympio : abattu devant l'ambassade américaine, Lomé 1963 (Short, sujet imposé, série 10) → 2026-12-29-olympio-lome-1963
+- [x] Anouar el-Sadate : atterrit en Israël le 19 novembre 1977, vraie voix de Camp David 1978 (Short, série 10) → 2027-01-01-sadate-jerusalem-1977
 
 Ajoute, retire ou réordonne les lignes quand tu veux (sur GitHub : crayon ✏️ en haut à droite de ce fichier).
 

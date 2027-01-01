@@ -531,5 +531,206 @@
     }
    ]
   }
+ },
+ {
+  "source": "File:هواري بومدين.ogg",
+  "ecoute": {
+   "debut": 0.0,
+   "duree": 600.0,
+   "segments": [
+    {
+     "t0": 0.0,
+     "t1": 6.5,
+     "texte": "وقفة أطول وأقوى",
+     "traduction": "Un moment de recueillement plus long et plus fort",
+     "langue": "ar",
+     "qui": "homme",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 6.5,
+     "t1": 20.0,
+     "texte": "لنترحم على شهداء الحرية، شهداء الناحية",
+     "traduction": "pour rendre hommage aux martyrs de la liberté, aux martyrs de la région",
+     "langue": "ar",
+     "qui": "homme",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 20.0,
+     "t1": 27.5,
+     "texte": "وأن نطلب...",
+     "traduction": "Et de demander...",
+     "langue": "ar",
+     "qui": "homme",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 27.5,
+     "t1": 112.0,
+     "texte": "[musique]",
+     "traduction": "[musique]",
+     "langue": "zxx",
+     "qui": "musique",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 112.0,
+     "t1": 121.0,
+     "texte": "أقول فريد ومجيد...",
+     "traduction": "Je dis unique et glorieux...",
+     "langue": "ar",
+     "qui": "homme",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 121.0,
+     "t1": 139.0,
+     "texte": "أقول فريد...",
+     "traduction": "Je dis unique...",
+     "langue": "ar",
+     "qui": "homme",
+     "par": "gemini-3.6-flash"
+    }
+   ]
+  }
+ },
+ {
+  "source": "File:Egyptian President Sadat's Remarks Upon His Arrival at Camp David Summit , 5 September 1978.webm",
+  "ecoute": {
+   "debut": 0.0,
+   "duree": 600.0,
+   "segments": [
+    {
+     "t0": 0.0,
+     "t1": 6.3,
+     "texte": "Well, Mr. Vice President, Mr. Vance,",
+     "traduction": "Eh bien, Monsieur le Vice-Président, Monsieur Vance,",
+     "langue": "en",
+     "qui": "Anwar Sadat",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 6.3,
+     "t1": 16.2,
+     "texte": "thank you for your thoughtful words and the genuine sentiments you expressed towards me and the Egyptian people.",
+     "traduction": "merci pour vos paroles bienveillantes et les sentiments sincères que vous avez exprimés à mon égard et à l'égard du peuple égyptien.",
+     "langue": "en",
+     "qui": "Anwar Sadat",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 16.2,
+     "t1": 32.5,
+     "texte": "As you well know, these feelings are mutual. The Egyptian people value very highly the ever growing friendship and cooperation with the people and leadership of the United States.",
+     "traduction": "Comme vous le savez bien, ces sentiments sont réciproques. Le peuple égyptien attache une très grande valeur à l'amitié et à la coopération toujours croissantes avec le peuple et les dirigeants des États-Unis.",
+     "langue": "en",
+     "qui": "Anwar Sadat",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 32.5,
+     "t1": 45.9,
+     "texte": "We are also gratified by the keen interest you are maintaining in the establishment of a comprehensive, just and lasting peace in the Middle East.",
+     "traduction": "Nous sommes également réjouis du vif intérêt que vous maintenez pour l'établissement d'une paix globale, juste et durable au Moyen-Orient.",
+     "langue": "en",
+     "qui": "Anwar Sadat",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 45.9,
+     "t1": 103.8,
+     "texte": "All along, we have held the view that this nation is the most qualified to be a full partner in the peace process. Your heritage is unique and so is your global responsibility.",
+     "traduction": "Depuis le début, nous avons toujours estimé que cette nation est la plus qualifiée pour être un partenaire à part entière dans le processus de paix. Votre héritage est unique, tout comme votre responsabilité mondiale.",
+     "langue": "en",
+     "qui": "Anwar Sadat",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 103.8,
+     "t1": 121.2,
+     "texte": "When you demonstrated your determination to assume such responsibility fully, you reaffirmed the faith of my people in the United States and its dedication to the cause of peace.",
+     "traduction": "Lorsque vous avez démontré votre détermination à assumer pleinement cette responsabilité, vous avez réaffirmé la foi de mon peuple dans les États-Unis et son dévouement à la cause de la paix.",
+     "langue": "en",
+     "qui": "Anwar Sadat",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 121.2,
+     "t1": 134.7,
+     "texte": "We come here at a crucial crossroads. The challenge is tremendous, but we have no choice except to accept the challenge.",
+     "traduction": "Nous arrivons ici à un carrefour crucial. Le défi est immense, mais nous n'avons d'autre choix que de l'accepter.",
+     "langue": "en",
+     "qui": "Anwar Sadat",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 134.7,
+     "t1": 154.2,
+     "texte": "We cannot afford to fail the hopes of nations all over the world. No one has the right to block the road to peace. This is no time for maneuvers and worn-out ideas. It is time for magnanimity and reason.",
+     "traduction": "Nous ne pouvons pas nous permettre de décevoir les espoirs des nations du monde entier. Personne n'a le droit de bloquer la voie de la paix. Ce n'est pas le moment pour les manœuvres et les idées usées. C'est le moment de la magnanimité et de la raison.",
+     "langue": "en",
+     "qui": "Anwar Sadat",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 154.2,
+     "t1": 208.5,
+     "texte": "I pray to God Almighty to guide us in this great endeavor, and enable us to achieve the noble goal which inspired President Carter to call for this conference.",
+     "traduction": "Je prie le Dieu Tout-Puissant de nous guider dans cette grande entreprise et de nous permettre d'atteindre le noble objectif qui a inspiré le président Carter à convoquer cette conférence.",
+     "langue": "en",
+     "qui": "Anwar Sadat",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 208.5,
+     "t1": 218.0,
+     "texte": "This inspiration is and shall remain a brave and gallant act of statesmanship.",
+     "traduction": "Cette inspiration est et restera un acte d'homme d'État courageux et remarquable.",
+     "langue": "en",
+     "qui": "Anwar Sadat",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 218.0,
+     "t1": 227.4,
+     "texte": "Together, we shall proceed to build a viable structure for peace on the solid foundation of law and legitimacy.",
+     "traduction": "Ensemble, nous procéderons à la construction d'une structure viable pour la paix sur les fondations solides du droit et de la légitimité.",
+     "langue": "en",
+     "qui": "Anwar Sadat",
+     "par": "gemini-3.6-flash"
+    },
+    {
+     "t0": 227.4,
+     "t1": 238.2,
+     "texte": "Together, we shall realize the hopes of those who believe in the supremacy of right and justice, and together we shall overcome. Thank you.",
+     "traduction": "Ensemble, nous réaliserons les espoirs de ceux qui croient en la suprématie du droit et de la justice, et ensemble nous triompherons. Merci.",
+     "langue": "en",
+     "qui": "Anwar Sadat",
+     "par": "gemini-3.6-flash"
+    }
+   ]
+  },
+  "qui": "ANOUAR EL-SADATE",
+  "titre": "PRÉSIDENT DE L'ÉGYPTE",
+  "quand": "5 SEPTEMBRE 1978",
+  "ou": "CAMP DAVID",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Egyptian_President_Sadat%27s_Remarks_Upon_His_Arrival_at_Camp_David_Summit_,_5_September_1978.webm",
+  "qualite": "personnalité",
+  "utilise_par": [
+   "2027-01-01-sadate-jerusalem-1977"
+  ],
+  "passages": [
+   {
+    "start": 94.9,
+    "end": 103.3,
+    "text": "We cannot afford to fail the hopes of nations all over the world. No one has the right to block the road to peace.",
+    "traduction": "Nous ne pouvons pas décevoir les espoirs des nations du monde entier. Personne n'a le droit de bloquer la route de la paix."
+   }
+  ],
+  "notes": [
+   "2027-01-01-sadate-jerusalem-1977 : Fichier « Egyptian President Sadat's Remarks Upon His Arrival at Camp David Summit , 5 September 1978.webm » (Commons, domaine public, Maison-Blanche) écouté le 01/01/2027 (Whisper, Gemini indisponible) : c'est Sadate seul en anglais, 161 s ; extrait retenu 94,9 à 103,3 s (mots horodatés, silences contrôlés) : « We cannot afford to fail the hopes of nations all over the world. No one has the right to block the road to peace. » Discours d'arrivée prononcé en réponse au vice-président Mondale et à Cyrus Vance, pas à la Knesset."
+  ]
  }
 ]

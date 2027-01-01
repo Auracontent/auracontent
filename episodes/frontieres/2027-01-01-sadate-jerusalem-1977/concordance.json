@@ -1,0 +1,101 @@
+[
+ {
+  "plan": 0,
+  "accord": "oui",
+  "vu": "Anouar el-Sadate à l'aéroport en 1977",
+  "pourquoi": "L'image montre le président égyptien arrivant chez l'ennemi.",
+  "t": 2.735,
+  "dit": "Un président égyptien atterrit chez l'ennemi, quatre ans après l'avoir attaqué.",
+  "cle": "aac56794b6bb"
+ },
+ {
+  "plan": 1,
+  "accord": "oui",
+  "vu": "Accueil officiel de Sadate à l'aéroport",
+  "pourquoi": "L'image illustre l'arrivée de Sadate en Israël.",
+  "t": 9.305,
+  "dit": "Le 19 novembre 1977, Anouar el-Sadate pose le pied à l'aéroport Ben Gourion, en Israël.",
+  "cle": "4e08d16a688a"
+ },
+ {
+  "plan": 2,
+  "accord": "oui",
+  "vu": "L'état-major égyptien autour d'une carte",
+  "pourquoi": "L'archive illustre le commandement pendant la guerre 1973.",
+  "t": 16.380000000000003,
+  "dit": "L'Égypte et Israël se sont battus en 1948, 1956, 1967 et 1973.",
+  "cle": "316af39635a6"
+ },
+ {
+  "plan": 3,
+  "accord": "oui",
+  "vu": "Une garde d'honneur militaire israélienne",
+  "pourquoi": "L'image montre la cérémonie d'une visite officielle.",
+  "t": 21.43,
+  "dit": "Aucun chef d'État arabe n'avait fait de visite officielle en Israël.",
+  "cle": "194e1ba79e1b"
+ },
+ {
+  "plan": 4,
+  "accord": "oui",
+  "vu": "Anouar el-Sadate présent à la Knesset",
+  "pourquoi": "L'image montre Sadate au Parlement israélien.",
+  "t": 25.805,
+  "dit": "Le lendemain, il parle à Jérusalem devant le Parlement israélien, la Knesset.",
+  "cle": "76e4ca476382"
+ },
+ {
+  "plan": 5,
+  "accord": "oui",
+  "vu": "Anouar el-Sadate et Menahem Begin ensemble",
+  "pourquoi": "L'image montre la rencontre entre Sadate et Begin.",
+  "t": 31.615000000000002,
+  "dit": "En septembre 1978, il passe treize jours à Camp David avec Begin, sous l'égide du président Carter.",
+  "cle": "854c4c718de4"
+ },
+ {
+  "plan": 6,
+  "accord": "oui",
+  "vu": "Gros plan du visage d'Anouar Sadate",
+  "pourquoi": "L'image montre l'auteur des propos sur la paix.",
+  "t": 39.41,
+  "dit": "Nous ne pouvons pas décevoir les espoirs des nations du monde entier. Personne n'a le droit de bloquer la route de la paix.",
+  "cle": "23dcff68ab61"
+ },
+ {
+  "plan": 7,
+  "accord": "oui",
+  "vu": "Jimmy Carter et Menahem Begin en 1979",
+  "pourquoi": "L'image montre les dirigeants lors de la signature.",
+  "t": 46.675,
+  "dit": "Le 26 mars 1979, l'Égypte et Israël signent la paix à Washington.",
+  "cle": "0e32637423b0"
+ },
+ {
+  "plan": 8,
+  "accord": "partiel",
+  "vu": "Foule lors d'une manifestation de protestation à Damas",
+  "pourquoi": "Illustre la contestation arabe, pas directement l'exclusion par la Ligue.",
+  "t": 51.985,
+  "dit": "Cinq jours plus tard, la Ligue arabe exclut l'Égypte et quitte Le Caire pour Tunis.",
+  "cle": "4eced239580a"
+ },
+ {
+  "plan": 9,
+  "accord": "oui",
+  "vu": "Militaires et scène de panique le six octobre 1981",
+  "pourquoi": "L'image montre directement les soldats lors de l'attentat de 1981.",
+  "t": 57.71,
+  "dit": "Le 6 octobre 1981, des soldats ouvrent le feu sur lui, en pleine tribune.",
+  "cle": "a523af45027a"
+ },
+ {
+  "plan": 10,
+  "accord": "partiel",
+  "vu": "Sadate entouré de militaires et de photographes en uniforme",
+  "pourquoi": "Montre le président Sadate, mais ne montre pas le défilé.",
+  "t": 63.08,
+  "dit": "Le défilé fêtait la guerre qu'il avait lancée huit ans plus tôt, jour pour jour.",
+  "cle": "3c7cd0c7b59a"
+ }
+]

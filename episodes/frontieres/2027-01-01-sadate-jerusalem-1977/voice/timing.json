@@ -1,0 +1,61 @@
+{
+ "duration": 64.57,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 4.62,
+   "text": "Un président égyptien atterrit chez l'ennemi, quatre ans après l'avoir attaqué."
+  },
+  {
+   "t0": 5.22,
+   "t1": 12.49,
+   "text": "Le 19 novembre 1977, Anouar el-Sadate pose le pied à l'aéroport Ben Gourion, en Israël."
+  },
+  {
+   "t0": 12.89,
+   "t1": 18.87,
+   "text": "L'Égypte et Israël se sont battus en 1948, 1956, 1967 et 1973."
+  },
+  {
+   "t0": 19.37,
+   "t1": 22.49,
+   "text": "Aucun chef d'État arabe n'avait fait de visite officielle en Israël."
+  },
+  {
+   "t0": 22.99,
+   "t1": 27.62,
+   "text": "Le lendemain, il parle à Jérusalem devant le Parlement israélien, la Knesset."
+  },
+  {
+   "t0": 28.12,
+   "t1": 34.01,
+   "text": "En septembre 1978, il passe treize jours à Camp David avec Begin, sous l'égide du président Carter."
+  },
+  {
+   "t0": 34.61,
+   "t1": 43.01,
+   "text": "Nous ne pouvons pas décevoir les espoirs des nations du monde entier. Personne n'a le droit de bloquer la route de la paix.",
+   "parole": "sadate"
+  },
+  {
+   "t0": 43.71,
+   "t1": 48.44,
+   "text": "Le 26 mars 1979, l'Égypte et Israël signent la paix à Washington."
+  },
+  {
+   "t0": 49.14,
+   "t1": 53.43,
+   "text": "Cinq jours plus tard, la Ligue arabe exclut l'Égypte et quitte Le Caire pour Tunis."
+  },
+  {
+   "t0": 54.33,
+   "t1": 59.69,
+   "text": "Le 6 octobre 1981, des soldats ouvrent le feu sur lui, en pleine tribune."
+  },
+  {
+   "t0": 60.59,
+   "t1": 64.57,
+   "text": "Le défilé fêtait la guerre qu'il avait lancée huit ans plus tôt, jour pour jour."
+  }
+ ]
+}
