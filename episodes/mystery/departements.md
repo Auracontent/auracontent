@@ -25,7 +25,7 @@ peuvent être ajustés si un fait est faux ou si une règle de la doc l'exige.
   - piste, à vérifier : le carnet où il notait ses dépenses devient la preuve du procès ; rester sobre sur les victimes (docs, section 8 bis)
 - [x] 24 Dordogne : la grotte de Lascaux (1940) → episodes/mystery/2027-01-01-lascaux-grotte-fermee
   - piste, à vérifier : fermée au public en 1963 parce que les visiteurs l'abîmaient ; ne pas refaire la chute « ce n'est pas le vrai »
-- [ ] 76 Seine-Maritime : Jeanne d'Arc à Rouen (1431)
+- [x] 76 Seine-Maritime : Jeanne d'Arc à Rouen (1431) → episodes/mystery/2027-01-02-jeanne-darc-reliques-momie
   - piste, à vérifier : les fausses reliques analysées dans les années 2000 (conservées à Chinon)
 - [ ] 03 Allier : les tablettes de Glozel (1924), **style enquête**
   - piste, à vérifier : trouvailles jugées fausses, puis datations qui relancent la dispute ; dire ce qui reste discuté

@@ -1,0 +1,456 @@
+{
+ "slug": "jeanne-darc-reliques-momie",
+ "images": {
+  "fragonard": "File:Jeanne d'Arc sur le bûcher A E Fragonard.jpg",
+  "burning": "File:Joan of arc burning at stake.jpg",
+  "p582": "File:P582-Burning of Joan of Arc.jpg",
+  "cp": "File:Jeanne d'Arc au bûcher, Place du Vieux-Marché, Rouen (La Prière pour la France) CP 5527 PR.jpg",
+  "place": "File:Joan of Arc Roen Burning place IMG 1602.JPG",
+  "chinon": "File:Château de Chinon - Logis royaux.jpg",
+  "momie": "File:Egyptian mummy (Louvre).JPG",
+  "chat": "File:Mummy of a cat (RC 390) Rosicrucian Egyptian Museum.jpg",
+  "linceul": "File:Ancient Egyptian mummy shroud.jpg",
+  "glozel": "File:Fouille-Glozel-1.jpg",
+  "jeanne": "File:Joan of Arc miniature graded.jpg"
+ },
+ "title": "Jeanne d'Arc n'a pas de tombe, mais une relique de momie",
+ "caption": "Ses cendres ont été jetées dans la Seine en 1431, pour qu'aucune relique ne reste. Un bocal découvert en 1867 a pourtant été vénéré, jusqu'à l'analyse de 2006. Tu aurais gardé le bocal ou non ? #histoire #jeannedarc #101departements",
+ "commentaire": "Un bocal présenté comme les restes de Jeanne d'Arc, qui contenait une côte de momie égyptienne : canular d'apothicaire ou erreur de bonne foi ?",
+ "sources": [
+  "https://fr.wikipedia.org/wiki/Jeanne_d%27Arc",
+  "https://www.futura-sciences.com/sciences/actualites/recherche-relique-jeanne-arc-etait-morceau-momie-egyptienne-10634/",
+  "https://www.nbcnews.com/news/amp/wbna17950078",
+  "https://www.herodote.net/30_mai_1431-evenement-14310530.php",
+  "https://www.nature.com/articles/446593a"
+ ],
+ "departement": {
+  "code": "76",
+  "nom": "Seine-Maritime"
+ },
+ "suivant": {
+  "code": "03",
+  "nom": "Allier",
+  "accroche": "les tablettes de Glozel"
+ },
+ "retournement": 7,
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/T7WQWit2H0A",
+   "vues": 2000000,
+   "reprend": "figure connue de tous + phrase-choc affirmée, 30-40 s ; transcriptions indisponibles, jugé sur titres et miniatures"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/-llI2mRoMZw",
+   "vues": 2200000,
+   "reprend": "phrase-choc courte en 1re seconde sur un personnage français célèbre"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/SutiC0tMbnw",
+   "vues": 2300000,
+   "reprend": "titre qui annonce une triche/un faux, récit direct sans préambule"
+  }
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, solemn and incredulous on the missing tomb, dry on the burning, curious and careful on the jar, then flat and stunned on the mummy, quiet and wistful on the last line, light teaser at the end.",
+  "tempo": 0.97,
+  "pause": 0.35
+ },
+ "lines": [
+  {
+   "text": "Jeanne d'Arc n'a aucune tombe. Mais elle a une côte.",
+   "pause": 0.5,
+   "direction": "Low and incredulous."
+  },
+  {
+   "text": "Le 30 mai 1431, à Rouen, on la brûle vive.",
+   "pause": 0.35,
+   "say": "Le trente mai mille quatre cent trente et un, à Rouen, on la brûle vive."
+  },
+  {
+   "text": "On jette ses cendres dans la Seine, pour qu'aucune relique ne reste.",
+   "pause": 0.5
+  },
+  {
+   "text": "En 1867, un bocal apparaît à Paris. Son parchemin dit : restes présumés trouvés sous le bûcher.",
+   "pause": 0.4,
+   "say": "En mille huit cent soixante-sept, un bocal apparaît à Paris. Son parchemin dit, restes présumés trouvés sous le bûcher."
+  },
+  {
+   "text": "Dedans : une côte noircie et un morceau de tissu.",
+   "pause": 0.4
+  },
+  {
+   "text": "Il est conservé à Chinon.",
+   "pause": 0.35
+  },
+  {
+   "text": "En 2006, vingt chercheurs l'analysent.",
+   "pause": 0.9,
+   "say": "En deux mille six, vingt chercheurs l'analysent."
+  },
+  {
+   "text": "La côte vient d'une momie égyptienne.",
+   "pause": 0.7,
+   "direction": "Flat, dry, a beat of disbelief."
+  },
+  {
+   "text": "Elle date d'avant notre ère. Et l'autre os vient d'un chat.",
+   "pause": 0.45
+  },
+  {
+   "text": "Aujourd'hui encore, Jeanne n'a aucune tombe. Seulement la place de Rouen.",
+   "pause": 0.45
+  },
+  {
+   "text": "Prochain épisode, dans l'Allier : les tablettes de Glozel.",
+   "pause": 0.3,
+   "say": "Prochain épisode, dans l'Allier. Les tablettes de Glozel."
+  }
+ ],
+ "keywords": [
+  "Jeanne d'Arc",
+  "tombe",
+  "côte",
+  "Rouen",
+  "Seine",
+  "1867",
+  "Chinon",
+  "2006",
+  "momie",
+  "égyptienne",
+  "chat",
+  "Allier",
+  "Glozel"
+ ],
+ "hook": [
+  "JEANNE D'ARC",
+  "N'A AUCUNE TOMBE",
+  "MAIS UNE CÔTE"
+ ],
+ "header": "SEINE-MARITIME · 76",
+ "end_title": "JEANNE D'ARC : LA RELIQUE FAUSSE",
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "fragonard",
+   "keys": [
+    [
+     0,
+     0.48,
+     0.32,
+     0.6
+    ],
+    [
+     1,
+     0.48,
+     0.3,
+     0.55
+    ]
+   ]
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "burning",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "image": "p582",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "cp",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "linceul",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.35,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "chinon",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L7",
+   "image": "linceul",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.75,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.7,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L7",
+   "to": "L8",
+   "image": "momie",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "chat",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.2,
+     0.4
+    ],
+    [
+     1,
+     0.5,
+     0.3,
+     0.4
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "place",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.55,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   },
+   "aujourdhui": true
+  },
+  {
+   "from": "L10",
+   "to": "fin",
+   "image": "glozel",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.95
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.88
+    ]
+   ],
+   "fx": {
+    "depth": 1
+   },
+   "prochain": true
+  }
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "L7",
+    "Am",
+    4.0
+   ],
+   [
+    "L7",
+    "fin",
+    "Dm",
+    3.5
+   ]
+  ],
+  "pulse": [
+   [
+    "L5",
+    "L7",
+    0.9,
+    33
+   ]
+  ],
+  "rise": [
+   [
+    "L5",
+    "L7"
+   ]
+  ],
+  "drone": [
+   [
+    "L7",
+    "L8"
+   ]
+  ],
+  "hits": [
+   [
+    "L7-0.03",
+    0.9
+   ]
+  ]
+ },
+ "grade": "clair",
+ "stamps": [
+  {
+   "text": "MOMIE",
+   "at": "w:momie@L7",
+   "until": "L8",
+   "size": 130,
+   "y": 1060
+  }
+ ],
+ "labels": [
+  {
+   "text": "ROUEN · 1431",
+   "from": "L1+0.3",
+   "to": "L2-0.2"
+  },
+  {
+   "text": "CHINON · LE BOCAL",
+   "from": "L5+0.2",
+   "to": "L6-0.1"
+  },
+  {
+   "text": "ROUEN · AUJOURD'HUI",
+   "from": "L9+0.3",
+   "to": "L10-0.2"
+  }
+ ],
+ "flash": [
+  "L7"
+ ],
+ "miniature": {
+  "texte": [
+   "SA RELIQUE ?",
+   "UNE *MOMIE*",
+   "ÉGYPTIENNE"
+  ],
+  "image": "jeanne"
+ }
+}
