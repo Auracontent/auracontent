@@ -132,6 +132,7 @@ Rois, reines, guerriers, explorateurs, commerçants, savants, diplomates et pers
 - [ ] Amina de Zazzau : la souveraine guerrière des traditions haoussa — existence historique débattue : à dire
 - [ ] Yaa Asantewaa : la reine mère qui prit la tête de la résistance ashanti — la guerre du Tabouret d'or (1900)
   ↳ recoupe les Ashantis (série 7)
+  - short : 2027-01-02-tabouret-or-kumasi-1900
 - [ ] Samory Touré : l'empire de résistance qui tint tête à la France — le Wassoulou : un État, une armée, des forgerons d'armes
   ↳ recoupe la série 9 : ici l'empire, là-bas la capture de 1898
 - [ ] Menelik II : le souverain éthiopien face aux ambitions coloniales italiennes — le traité de Wuchale et ses deux versions

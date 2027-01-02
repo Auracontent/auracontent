@@ -1,0 +1,10 @@
+{
+ "conseil": {
+  "sujet": "Une cour de Kumasi la nuit, lieu d'une réunion secrète de chefs ashanti, 1900 (sans personnage)",
+  "model": "@cf/black-forest-labs/flux-1-schnell",
+  "licence": "FLUX.1 [schnell], Black Forest Labs, Apache-2.0",
+  "prompt": "an empty courtyard at night in front of a long red-earth building with a thatched roof, carved wooden stools arranged in a semicircle, two large ceremonial umbrellas, a single oil lamp glowing, no people, no text. 19th-century engraving style historical illustration, fine cross-hatching, hand-drawn ink lines, muted earth tones of ochre, laterite red and sepia, documentary history painting, respectful depiction, no text, no letters, no watermark, not a photograph",
+  "seed": 3,
+  "date": "2027-01-02"
+ }
+}

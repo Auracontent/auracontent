@@ -1,0 +1,110 @@
+[
+ {
+  "plan": 0,
+  "accord": "oui",
+  "vu": "Le tabouret d'or et des personnes autour.",
+  "pourquoi": "Le tabouret d'or historique central est visible à l'écran.",
+  "t": 2.685,
+  "dit": "Un gouverneur britannique exige un tabouret en or : il déclenche une guerre.",
+  "cle": "ded098c4f30b"
+ },
+ {
+  "plan": 1,
+  "accord": "oui",
+  "vu": "Gravure représentant le tabouret descendant du ciel.",
+  "pourquoi": "La gravure illustre directement la légende de la tradition ashanti.",
+  "t": 8.44,
+  "dit": "Selon la tradition ashanti, ce tabouret est descendu du ciel et contient l'âme de la nation.",
+  "cle": "5595a75e64f1"
+ },
+ {
+  "plan": 2,
+  "accord": "oui",
+  "vu": "Carte géographique du Ghana avec le lieu Kumasi.",
+  "pourquoi": "La carte montre précisément la localisation de la réunion évoquée.",
+  "t": 14.2,
+  "dit": "Le 28 mars 1900, à Kumasi, le gouverneur Frederick Hodgson réunit les chefs.",
+  "cle": "1d341b3fbce6"
+ },
+ {
+  "plan": 3,
+  "accord": "partiel",
+  "vu": "Photographie ancienne du fort de Kumasi extérieur.",
+  "pourquoi": "On voit le fort nommé mais pas la scène exacte.",
+  "t": 19.235,
+  "dit": "D'après le récit de sa femme, il demande pourquoi il n'est pas assis dessus.",
+  "cle": "732b51eaedfb"
+ },
+ {
+  "plan": 4,
+  "accord": "partiel",
+  "vu": "Gros plan sur un tabouret ashanti de musée.",
+  "pourquoi": "L'objet est évoqué mais le contexte du secret non.",
+  "t": 23.375,
+  "dit": "Les chefs restent silencieux, et le tabouret reste caché.",
+  "cle": "064daea19e8d"
+ },
+ {
+  "plan": 5,
+  "accord": "oui",
+  "vu": "Gravure d'époque montrant le roi Prempeh se soumettant.",
+  "pourquoi": "L'archive illustre directement l'exil du roi mentionné par la voix.",
+  "t": 27.185000000000002,
+  "dit": "Quatre ans plus tôt, les Britanniques ont déjà envoyé leur roi, Prempeh, en exil.",
+  "cle": "054df6e81243"
+ },
+ {
+  "plan": 6,
+  "accord": "partiel",
+  "vu": "Reconstitution dessinée d'une cour de bâtiment traditionnel.",
+  "pourquoi": "Le lieu évoqué est dessiné mais la reine n'apparaît pas.",
+  "t": 33.39,
+  "dit": "Dans une réunion secrète, la reine mère Yaa Asantewaa reproche aux hommes d'hésiter. On lui prête ces mots : « Nous nous battrons jusqu'au dernier. »",
+  "cle": "caae67c0e5e9"
+ },
+ {
+  "plan": 7,
+  "accord": "oui",
+  "vu": "Photo de groupe des Européens assiégés dans le fort.",
+  "pourquoi": "L'image montre les personnes enfermées dont parle la voix off.",
+  "t": 40.805,
+  "dit": "Les Ashanti assiègent le fort de Kumasi : 18 Européens et 500 soldats hausa y sont enfermés.",
+  "cle": "9b95084cb179"
+ },
+ {
+  "plan": 8,
+  "accord": "partiel",
+  "vu": "Une gravure de 1900 montrant une embuscade",
+  "pourquoi": "Elle illustre les combats sans montrer la sortie du fort.",
+  "t": 45.555,
+  "dit": "Le 23 juin, le gouverneur et d'autres s'échappent du fort.",
+  "cle": "a0430bbea072"
+ },
+ {
+  "plan": 9,
+  "accord": "partiel",
+  "vu": "Des soldats et officiers britanniques en uniforme",
+  "pourquoi": "Elle montre des militaires britanniques mais pas la colonne.",
+  "t": 48.980000000000004,
+  "dit": "Le 15 juillet, une colonne britannique atteint enfin le fort.",
+  "cle": "ed7832e1cb6a"
+ },
+ {
+  "plan": 10,
+  "accord": "oui",
+  "vu": "Une photo de chefs ashanti exilés aux Seychelles",
+  "pourquoi": "Elle illustre directement la déportation des dirigeants ashanti.",
+  "t": 53.44,
+  "dit": "Yaa Asantewaa est déportée aux Seychelles en 1901 ; elle y meurt en 1921.",
+  "cle": "b61e3e023868"
+ },
+ {
+  "plan": 11,
+  "accord": "oui",
+  "vu": "Le trône avec le Tabouret d'or ashanti",
+  "pourquoi": "L'image montre l'objet royal dont parle la voix off.",
+  "t": 57.471000000000004,
+  "dit": "Le Tabouret d'or, lui, n'a jamais été pris.",
+  "cle": "340bb54d8b64"
+ }
+]

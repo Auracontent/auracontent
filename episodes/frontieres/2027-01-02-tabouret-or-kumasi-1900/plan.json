@@ -1,0 +1,615 @@
+{
+ "slug": "tabouret-or-kumasi-1900",
+ "format": "short",
+ "frontieres_format": "short",
+ "images": {
+  "stool": "File:Golden stool.jpg",
+  "stool35": "File:Golden stool 31 January 1935.jpg",
+  "prempeh": "File:The Submission of King Prempeh, 1896 engraving.jpg",
+  "seych": "File:King Prempeh of Ashanti and followers (Political Prisoners) Mahé, Seychelles.jpeg",
+  "fort": "File:The Kumasi Fort, built by the British in 1896-7.jpg",
+  "garnison": "File:FortKumasi 1900 Besatzung B004b.jpg",
+  "combat": "File:Typical fight in the forest, Anglo-Ashanti War of 1900 (Battles of the nineteenth century, 1901).jpg",
+  "embuscade": "File:Ambush 1900 B003.jpg",
+  "maxim": "File:Group of NCO's with Maxim guns at Kumasi.jpg",
+  "sphere": "File:Article from The Sphere newspaper, October 23, 1900.jpg",
+  "bm": "File:Stool-Asante (British Museum).jpg",
+  "nara": "File:The Coming of the Ashanti Golden Stool - NARA - 558798.jpg"
+ },
+ "lines": [
+  {
+   "text": "Un gouverneur britannique exige un tabouret en or : il déclenche une guerre.",
+   "pause": 0.6,
+   "direction": "Dry, low, a little incredulous."
+  },
+  {
+   "text": "Selon la tradition ashanti, ce tabouret est descendu du ciel et contient l'âme de la nation.",
+   "say": "Selon la tradition achanti, ce tabouret est descendu du ciel et contient l'âme de la nation.",
+   "pause": 0.5
+  },
+  {
+   "text": "Le 28 mars 1900, à Kumasi, le gouverneur Frederick Hodgson réunit les chefs.",
+   "say": "Le vingt-huit mars mille neuf cents, à Kou-massi, le gouverneur Frédérick Hodgsone réunit les chefs.",
+   "pause": 0.5
+  },
+  {
+   "text": "D'après le récit de sa femme, il demande pourquoi il n'est pas assis dessus.",
+   "pause": 0.8,
+   "direction": "Flat, quoting, no emphasis."
+  },
+  {
+   "text": "Les chefs restent silencieux, et le tabouret reste caché.",
+   "pause": 0.6
+  },
+  {
+   "text": "Quatre ans plus tôt, les Britanniques ont déjà envoyé leur roi, Prempeh, en exil.",
+   "say": "Quatre ans plus tôt, les Britanniques ont déjà envoyé leur roi, Prèm-pé, en exil.",
+   "pause": 0.5
+  },
+  {
+   "text": "Dans une réunion secrète, la reine mère Yaa Asantewaa reproche aux hommes d'hésiter.",
+   "say": "Dans une réunion secrète, la reine mère Yâ Assan-té-oua reproche aux hommes d'hésiter.",
+   "pause": 0.5
+  },
+  {
+   "text": "On lui prête ces mots : « Nous nous battrons jusqu'au dernier. »",
+   "pause": 0.9,
+   "direction": "Quiet, firm, almost a whisper."
+  },
+  {
+   "text": "Les Ashanti assiègent le fort de Kumasi : 18 Européens et 500 soldats hausa y sont enfermés.",
+   "say": "Les Achanti assiègent le fort de Kou-massi : dix-huit Européens et cinq cents soldats haoussa y sont enfermés.",
+   "pause": 0.7
+  },
+  {
+   "text": "Le 23 juin, le gouverneur et d'autres s'échappent du fort.",
+   "pause": 0.4
+  },
+  {
+   "text": "Le 15 juillet, une colonne britannique atteint enfin le fort.",
+   "pause": 0.6
+  },
+  {
+   "text": "Yaa Asantewaa est déportée aux Seychelles en 1901 ; elle y meurt en 1921.",
+   "say": "Yâ Assan-té-oua est déportée aux Seychelles en mille neuf cent un ; elle y meurt en mille neuf cent vingt et un.",
+   "pause": 0.9,
+   "direction": "Grave, plain."
+  },
+  {
+   "text": "Le Tabouret d'or, lui, n'a jamais été pris.",
+   "pause": 0.4,
+   "direction": "Quiet, final."
+  }
+ ],
+ "shots": [
+  {
+   "from": 0,
+   "to": "L1",
+   "image": "stool35",
+   "keys": [
+    [
+     0,
+     0.4,
+     0.62,
+     0.55
+    ],
+    [
+     1,
+     0.42,
+     0.6,
+     0.45
+    ]
+   ],
+   "fx": {
+    "depth": 0,
+    "atmo": "lueur",
+    "atmo_force": 0.5
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L1",
+   "to": "L2",
+   "image": "nara",
+   "keys": [
+    [
+     0,
+     0.8,
+     0.12,
+     0.45
+    ],
+    [
+     1,
+     0.5,
+     0.4,
+     0.95
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L2",
+   "to": "L3",
+   "type": "map",
+   "bbox": [
+    -5.5,
+    -2.5,
+    4.5,
+    11.5
+   ],
+   "names": [
+    {
+     "text": "GHANA",
+     "lon": -1.2,
+     "lat": 7.6,
+     "size": 42
+    },
+    {
+     "text": "CÔTE D'IVOIRE",
+     "lon": -5.0,
+     "lat": 7.0,
+     "size": 22
+    },
+    {
+     "text": "TOGO",
+     "lon": 1.0,
+     "lat": 8.2,
+     "size": 22
+    },
+    {
+     "text": "GOLFE DE GUINÉE",
+     "lon": -0.5,
+     "lat": 4.6,
+     "size": 22
+    }
+   ],
+   "pins": [
+    {
+     "lon": -1.62,
+     "lat": 6.69,
+     "label": "KUMASI",
+     "at": "L2+1.2"
+    }
+   ]
+  },
+  {
+   "from": "L3",
+   "to": "L4",
+   "image": "fort",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.75
+    ],
+    [
+     1,
+     0.5,
+     0.45,
+     0.6
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  },
+  {
+   "from": "L4",
+   "to": "L5",
+   "image": "bm",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.8
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.7
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L5",
+   "to": "L6",
+   "image": "prempeh",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.9
+    ],
+    [
+     1,
+     0.62,
+     0.5,
+     0.7
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L6",
+   "to": "L8",
+   "type": "reconstitution",
+   "image": "conseil",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.65,
+     0.8
+    ],
+    [
+     1,
+     0.5,
+     0.7,
+     0.65
+    ]
+   ],
+   "fx": {
+    "depth": 0,
+    "atmo": "lueur",
+    "atmo_force": 0.6
+   }
+  },
+  {
+   "from": "L8",
+   "to": "L9",
+   "image": "garnison",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.6,
+     0.8
+    ],
+    [
+     1,
+     0.5,
+     0.62,
+     0.65
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L9",
+   "to": "L10",
+   "image": "embuscade",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.75,
+     0.5
+    ],
+    [
+     1,
+     0.45,
+     0.5,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L10",
+   "to": "L11",
+   "image": "maxim",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     0.85
+    ],
+    [
+     1,
+     0.5,
+     0.5,
+     0.7
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L11",
+   "to": "L12",
+   "image": "seych",
+   "keys": [
+    [
+     0,
+     0.5,
+     0.6,
+     0.9
+    ],
+    [
+     1,
+     0.5,
+     0.6,
+     0.7
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   }
+  },
+  {
+   "from": "L12",
+   "to": "fin",
+   "image": "stool35",
+   "keys": [
+    [
+     0,
+     0.4,
+     0.62,
+     0.55
+    ],
+    [
+     1,
+     0.42,
+     0.6,
+     0.5
+    ]
+   ],
+   "fx": {
+    "depth": 0
+   },
+   "cadre": "entier"
+  }
+ ],
+ "structure": "objet",
+ "collection": "Batailles et résistances",
+ "serie": {
+  "nom": "La colonisation et les résistances africaines"
+ },
+ "title": "Un gouverneur exige le Tabouret d'or : les Ashanti assiègent son fort",
+ "miniature": [
+  "IL EXIGE",
+  "LE TABOURET D'OR"
+ ],
+ "miniature_idee": "Un gouverneur britannique exige un tabouret en or, et les Ashanti lui font la guerre.",
+ "miniature_style": "libre",
+ "miniature_image": "stool35",
+ "miniature_date": "1900",
+ "miniature_accent": "TABOURET",
+ "miniature_ia": {
+  "tabouret_ia": {
+   "prompt": "a sacred golden ceremonial stool with a curved seat, ornamented with small bells, resting on a dark carved wooden throne, dramatic warm light, black background",
+   "seed": 4,
+   "format": "portrait"
+  }
+ },
+ "accroches": [
+  "Un tabouret en or déclenche une guerre",
+  "Il exige un trône, ils assiègent son fort",
+  "Un gouverneur demande à s'asseoir sur l'âme d'un peuple",
+  "18 Européens enfermés dans un fort",
+  "Une reine mère dit : nous nous battrons",
+  "Le tabouret que les Britanniques n'ont jamais eu",
+  "Quatre ans après l'exil du roi, une seule question",
+  "Silence des chefs devant un gouverneur",
+  "500 soldats hausa assiégés par les Ashanti",
+  "Une reine mère exilée aux Seychelles"
+ ],
+ "hook": [
+  "UN TABOURET EN OR",
+  "DÉCLENCHE UNE GUERRE"
+ ],
+ "hook_date": "1900 · KUMASI",
+ "header": "TABOURET D'OR · GHANA 1900",
+ "end_title": "LE TABOURET D'OR",
+ "question_ecran": "Hodgson pouvait-il éviter cette guerre ?",
+ "anniversaire": "03-28",
+ "choix_short": {
+  "candidates": [
+   "Yaa Asantewaa et le Tabouret d'or, Kumasi 1900 (série résistances ; objet sacré reconnu en 2 s, adversaire nommé, siège chiffré, archives libres : photo du tabouret, gravures de 1900, fort de Kumasi)",
+   "Un Short du sujet long de la semaine (sujet non lancé : pas de scène plus forte trouvée parmi les archives libres)",
+   "Une personnalité à vraie voix libre (paroles conseil : « libre », le Short précédent en avait une ; aucune voix libre utile ce jour)"
+  ],
+  "pris": "Le Tabouret d'or et la guerre de 1900",
+  "pourquoi": "Un objet qu'on comprend sans le son (un tabouret en or exigé par un gouverneur), un adversaire nommé, un siège chiffré (18 Européens, 500 soldats), un retournement (le tabouret n'est jamais pris) ; proche de nos meilleurs chiffres (Batailles et résistances, un peuple qui tient tête). Douze archives libres."
+ },
+ "reconstitutions": {
+  "conseil": {
+   "sujet": "Une cour de Kumasi la nuit, lieu d'une réunion secrète de chefs ashanti, 1900 (sans personnage)",
+   "prompt": "an empty courtyard at night in front of a long red-earth building with a thatched roof, carved wooden stools arranged in a semicircle, two large ceremonial umbrellas, a single oil lamp glowing, no people, no text",
+   "connu": "Yaa Asantewaa reproche aux chefs leur hésitation lors d'une réunion secrète à Kumasi en 1900 (Wikipédia FR et EN) ; les chefs ashanti siègent sur des tabourets de bois sculpté, sous de grands parasols ; cour de bâtiments en terre rouge à toit de chaume",
+   "invente": "le lieu exact, la nuit, la disposition des tabourets, la lampe ; aucune personne montrée",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Yaa_Asantewaa",
+    "https://en.wikipedia.org/wiki/War_of_the_Golden_Stool"
+   ],
+   "seed": 3
+  }
+ },
+ "stamps": [],
+ "labels": [
+  {
+   "text": "LE TABOURET D'OR · 1935",
+   "from": "L0+0.3",
+   "to": "L1-0.1"
+  },
+  {
+   "text": "GRAVURE · LE TABOURET D'OR",
+   "from": "L1+0.3",
+   "to": "L2-0.1"
+  },
+  {
+   "text": "FORT DE KUMASI · CARTE POSTALE",
+   "from": "L3+0.2",
+   "to": "L4-0.1"
+  },
+  {
+   "text": "TABOURET ASHANTI · MUSÉE",
+   "from": "L4+0.2",
+   "to": "L5-0.1"
+  },
+  {
+   "text": "1896 · LE ROI PREMPEH SE SOUMET (GRAVURE)",
+   "from": "L5+0.2",
+   "to": "L6-0.1"
+  },
+  {
+   "text": "FORT DE KUMASI · 1900",
+   "from": "L8+0.2",
+   "to": "L9-0.1"
+  },
+  {
+   "text": "GRAVURE DE 1900 · EMBUSCADE",
+   "from": "L9+0.2",
+   "to": "L10-0.1"
+  },
+  {
+   "text": "MITRAILLEUSES MAXIM · KUMASI",
+   "from": "L10+0.2",
+   "to": "L11-0.1"
+  },
+  {
+   "text": "PREMPEH ET DES EXILÉS ASHANTI · SEYCHELLES",
+   "from": "L11+0.2",
+   "to": "L12-0.1"
+  }
+ ],
+ "flash": [
+  "L8"
+ ],
+ "music": {
+  "region": "golfe",
+  "sections": [
+   [
+    0,
+    "L2",
+    "mineur",
+    4.2,
+    1
+   ],
+   [
+    "L2",
+    "L8",
+    "mineur",
+    3.8,
+    2
+   ],
+   [
+    "L8",
+    "L10",
+    "mineur",
+    3.6,
+    3
+   ],
+   [
+    "L10",
+    "L12",
+    "mineur",
+    4.0,
+    2
+   ],
+   [
+    "L12",
+    "fin",
+    "sauta",
+    4.2,
+    1
+   ]
+  ],
+  "drone": [
+   [
+    "L8",
+    "L9"
+   ]
+  ],
+  "hits": [
+   [
+    "L8-0.03",
+    0.9
+   ]
+  ]
+ },
+ "grade": "sombre",
+ "sous_titres": "bandeaux",
+ "keywords": [
+  "tabouret",
+  "Hodgson",
+  "1900",
+  "Prempeh",
+  "Yaa Asantewaa",
+  "18",
+  "500",
+  "23 juin",
+  "15 juillet",
+  "Seychelles",
+  "1921"
+ ],
+ "voice": {
+  "name": "Orus",
+  "style": "French documentary narrator, sober and quiet, a historian telling a story to a friend. Dry on the opening line, flat when quoting the governor, quiet and firm on the queen mother's words, grave on the exile, quiet and final on the last line.",
+  "pause": 0.4
+ },
+ "caption": "Un gouverneur britannique exige le Tabouret d'or des Ashanti : en 1900, il déclenche une guerre. Série : La colonisation et les résistances africaines. Hodgson pouvait-il éviter cette guerre ? #histoire #ghana #ashanti",
+ "commentaire": "Hodgson : une erreur de lecture, ou un ordre voulu ? Dis pourquoi.",
+ "rarete": {
+  "recherche": "Tabouret d'or Ashanti 1900 (outil rarete non lancé : Short)",
+  "verdict": "non vérifié",
+  "videos": [],
+  "angle": "Un gouverneur qui demande pourquoi il n'est pas assis sur un tabouret : la scène, puis le siège chiffré et la chute, le tabouret jamais pris."
+ },
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/CZy2oXYvXiI",
+   "vues": 2100000,
+   "reprend": "un objet ou un geste concret au centre dès la 1re image, titre-paradoxe court, ~70 s ; transcription indisponible, jugé sur titre et miniature"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/dUDv4LrXzX4",
+   "vues": 823000,
+   "reprend": "une révolte avec un chiffre et une date dans le titre, 69 s, question ouverte ; transcription indisponible"
+  }
+ ],
+ "note_voix_archives": "paroles conseil : « libre » (le Short précédent avait une vraie voix). Aucune voix libre pour les Ashanti de 1900 (aucun enregistrement) ; les mots de Yaa Asantewaa sont rapportés, dits « on lui prête ».",
+ "sources": [
+  "https://en.wikipedia.org/wiki/War_of_the_Golden_Stool (siège du fort : 18 Européens et ~500 soldats hausa ; évasion le 23 juin ; colonne de Willcocks le 15 juillet ; exil aux Seychelles en 1901 ; mort en 1921 ; tabouret jamais pris)",
+  "https://fr.wikipedia.org/wiki/Yaa_Asantewaa (réunion secrète, « Nous nous battrons », exil aux Seychelles, mort le 17 octobre 1921)",
+  "https://www.cambridge.org/core/journals/africa/article/ashanti-war-of-1900-a-study-in-cultural-conflict1/987DAAA68417779D214DDD7428172B80 (discours du 28 mars 1900 d'après le récit de Lady Hodgson)",
+  "https://commons.wikimedia.org/wiki/File:Golden_stool_31_January_1935.jpg"
+ ],
+ "miniature_calques": [
+  {
+   "image": "tabouret_ia",
+   "plein": true,
+   "ombre": 0.25
+  }
+ ],
+ "miniature_texte": {
+  "x": 0.5,
+  "y": 0.25,
+  "taille": 0.075,
+  "lignes": 2,
+  "aligne": "centre",
+  "trait": true
+ },
+ "miniature_couleurs": [
+  "blanc",
+  "bande"
+ ]
+}
