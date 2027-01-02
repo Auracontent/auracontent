@@ -1,0 +1,81 @@
+{
+ "duration": 39.359,
+ "lines": [
+  {
+   "t0": 0.0,
+   "t1": 2.805,
+   "text": "Un juge peut te donner jusqu'à 2 ans pour payer."
+  },
+  {
+   "t0": 3.405,
+   "t1": 5.223,
+   "text": "Ça s'appelle un délai de grâce."
+  },
+  {
+   "t0": 5.473,
+   "t1": 7.31,
+   "text": "Mais personne ne te le donne tout seul."
+  },
+  {
+   "t0": 7.71,
+   "t1": 10.687,
+   "text": "Imagine : tu dois 1 200 € et l'huissier est déjà passé."
+  },
+  {
+   "t0": 10.937,
+   "t1": 12.544,
+   "text": "Tout payer d'un coup, c'est impossible."
+  },
+  {
+   "t0": 12.844,
+   "t1": 15.904,
+   "text": "La loi dit que le juge peut reporter ou échelonner le paiement."
+  },
+  {
+   "t0": 16.154,
+   "t1": 17.482,
+   "text": "Dans la limite de 2 ans."
+  },
+  {
+   "t0": 17.982,
+   "t1": 20.996,
+   "text": "1 200 € sur 24 mois, ça fait 50 € par mois."
+  },
+  {
+   "t0": 21.596,
+   "t1": 23.248,
+   "text": "Le problème, ce n'est pas la dette."
+  },
+  {
+   "t0": 23.498,
+   "t1": 24.675,
+   "text": "C'est de ne pas le demander."
+  },
+  {
+   "t0": 25.175,
+   "t1": 27.604,
+   "text": "Et sa décision suspend les poursuites déjà engagées."
+  },
+  {
+   "t0": 27.904,
+   "t1": 30.8,
+   "text": "Il pèse ta situation, mais aussi les besoins du créancier."
+  },
+  {
+   "t0": 31.3,
+   "t1": 33.711,
+   "text": "Alors l'astuce : calcule ce que tu peux payer par mois."
+  },
+  {
+   "t0": 34.011,
+   "t1": 36.616,
+   "text": "Ce montant-là, tu le proposes avec tes justificatifs."
+  },
+  {
+   "t0": 37.216,
+   "t1": 39.359,
+   "text": "La suite : le solde bancaire insaisissable."
+  }
+ ],
+ "source": "gemini"
+}

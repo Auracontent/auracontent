@@ -1,0 +1,304 @@
+{
+ "slug": "delai-de-grace",
+ "format": "vertical",
+ "theme": "suisse",
+ "sujet": "Délai de grâce",
+ "suite_de": "2027-01-01-huissier-limites",
+ "title": "Le juge peut te donner 2 ans pour payer (délai de grâce)",
+ "caption": "Le juge peut reporter ou échelonner le paiement d'une dette, dans la limite de deux ans (article 1343-5 du Code civil). Ce n'est pas automatique : il faut le demander. #finance #argent #dettes #huissier #droits #lefricenclair",
+ "commentaire": "As-tu déjà demandé un délai de paiement à un créancier ou à un juge ? Qu'est-ce qui t'a fait hésiter ?",
+ "mood": "calme",
+ "inspiration": [
+  {
+   "url": "https://www.youtube.com/shorts/iqOZdPLnskk",
+   "vues": 286000,
+   "reprend": "titre-question énorme en haut de la 1re image, un cas chiffré concret, ~55 s ; transcription refusée par YouTube : jugé sur titre et miniature"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/mfDqYbw2KpU",
+   "vues": 180000,
+   "reprend": "titre qui promet une règle utile à retenir (« pourquoi il faut… ») : ici une règle de droit dite puis prouvée à l'écran"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/O25xueo0Lf4",
+   "vues": 582000,
+   "reprend": "un gros élément central lisible sans le son dès la 1re image (ici des barres de mois qui s'allongent jusqu'à 24)"
+  }
+ ],
+ "sources": {
+  "cc": {
+   "name": "Code civil, article 1343-5 (le juge peut reporter ou échelonner le paiement, dans la limite de deux années ; sa décision suspend les procédures d'exécution)",
+   "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032035267/"
+  }
+ },
+ "voice": {
+  "engine": "gemini",
+  "name": "Achird",
+  "pause": 0.25,
+  "tempo": 1.03,
+  "style": "Dry, frank, confident French voice, like a friend who knows the law explaining a right most people never use. Short sentences that land like facts, a hint of irony, reassuring when the right is named, firm on the point that nothing is automatic. Crisp and rhythmic; a tiny silence before each big number."
+ },
+ "lines": [
+  {
+   "text": "Un juge peut te donner jusqu'à 2 ans pour payer.",
+   "say": "Un juge peut te donner jusqu'à deux ans pour payer.",
+   "source": "cc",
+   "pause": 0.6
+  },
+  {
+   "text": "Ça s'appelle un délai de grâce."
+  },
+  {
+   "text": "Mais personne ne te le donne tout seul.",
+   "pause": 0.4
+  },
+  {
+   "text": "Imagine : tu dois 1 200 € et l'huissier est déjà passé.",
+   "say": "Imagine : tu dois mille deux cents euros et l'huissier est déjà passé.",
+   "exemple": true
+  },
+  {
+   "text": "Tout payer d'un coup, c'est impossible.",
+   "pause": 0.3
+  },
+  {
+   "text": "La loi dit que le juge peut reporter ou échelonner le paiement.",
+   "source": "cc"
+  },
+  {
+   "text": "Dans la limite de 2 ans.",
+   "say": "Dans la limite de deux ans.",
+   "source": "cc",
+   "pause": 0.5
+  },
+  {
+   "text": "1 200 € sur 24 mois, ça fait 50 € par mois.",
+   "say": "Mille deux cents euros sur vingt-quatre mois, ça fait cinquante euros par mois.",
+   "calc": "1200 / 24 = 50",
+   "pause": 0.6
+  },
+  {
+   "text": "Le problème, ce n'est pas la dette."
+  },
+  {
+   "text": "C'est de ne pas le demander.",
+   "pause": 0.5
+  },
+  {
+   "text": "Et sa décision suspend les poursuites déjà engagées.",
+   "source": "cc",
+   "pause": 0.3
+  },
+  {
+   "text": "Il pèse ta situation, mais aussi les besoins du créancier.",
+   "source": "cc",
+   "pause": 0.5
+  },
+  {
+   "text": "Alors l'astuce : calcule ce que tu peux payer par mois.",
+   "pause": 0.3
+  },
+  {
+   "text": "Ce montant-là, tu le proposes avec tes justificatifs.",
+   "pause": 0.6
+  },
+  {
+   "text": "La suite : le solde bancaire insaisissable."
+  }
+ ],
+ "scenes": [
+  {
+   "type": "barres",
+   "from": 0,
+   "titre": [
+    "deux ans",
+    "pour payer"
+   ],
+   "valeurs": [
+    8,
+    14,
+    20,
+    26,
+    32,
+    38,
+    44,
+    50,
+    56,
+    62,
+    68,
+    74
+   ],
+   "rouge": 11,
+   "at": [
+    0,
+    "L0@0.1",
+    "L0@0.2",
+    "L0@0.3",
+    "L0@0.4",
+    "L0@0.5",
+    "L0@0.6",
+    "L0@0.7",
+    "L0@0.8",
+    "L0@0.9",
+    "L0@1.0",
+    "w:payer@L0"
+   ]
+  },
+  {
+   "type": "mots",
+   "from": "L1",
+   "mots": [
+    "délai",
+    "de grâce"
+   ],
+   "rouge": 1,
+   "at": [
+    "w:délai@L1",
+    "w:grâce@L1"
+   ]
+  },
+  {
+   "type": "tableau",
+   "from": "L2",
+   "fond": "noir",
+   "titre": "délai de grâce",
+   "lignes": [
+    "Donné tout seul",
+    "Demandé au juge"
+   ],
+   "valeurs": [
+    "jamais",
+    "possible"
+   ],
+   "rouge": 0,
+   "rouge_at": "w:personne@L2"
+  },
+  {
+   "type": "objets",
+   "from": "L3",
+   "objets": [
+    {
+     "objet": "contrat",
+     "montant": "1 200 €",
+     "nom": "ta dette",
+     "rouge": true
+    }
+   ],
+   "titre": [
+    "tu dois",
+    "1 200 €"
+   ],
+   "at": [
+    "L3"
+   ]
+  },
+  {
+   "type": "preuve",
+   "from": "L5",
+   "fond": "blanc",
+   "source": "cc",
+   "source_nom": "Code civil",
+   "reference": "Article 1343-5",
+   "texte": "Le juge peut, compte tenu de la situation du débiteur et en considération des besoins du créancier, reporter ou échelonner, dans la limite de deux années, le paiement des sommes dues.",
+   "surligne": "reporter ou échelonner, dans la limite de deux années",
+   "zoom_at": "L5@0.3",
+   "surligne_at": "w:reporter@L5",
+   "surligne_seconds": 2.6
+  },
+  {
+   "type": "chiffre",
+   "from": "L6",
+   "valeur": "2",
+   "unite": "ans",
+   "note": "au maximum",
+   "valeur_at": "w:2@L6",
+   "note_at": "w:limite@L6",
+   "source": "cc"
+  },
+  {
+   "type": "carres",
+   "from": "L7",
+   "n": 24,
+   "vaut": "50 €",
+   "total": "1 200",
+   "total_at": "w:1@L7"
+  },
+  {
+   "type": "mots",
+   "from": "L8",
+   "fond": "noir",
+   "mots": [
+    "pas la dette",
+    "ne pas le",
+    "demander"
+   ],
+   "rouge": 2,
+   "at": [
+    "L8",
+    "w:ne@L9",
+    "w:demander@L9"
+   ]
+  },
+  {
+   "type": "citation",
+   "from": "L10",
+   "texte": "La décision du juge suspend les procédures d'exécution qui auraient été engagées par le créancier.",
+   "surligne": "suspend les procédures d'exécution",
+   "surligne_at": "w:suspend@L10",
+   "source": "cc",
+   "source_nom": "Code civil, art. 1343-5"
+  },
+  {
+   "type": "mots",
+   "from": "L11",
+   "mots": [
+    "ta situation",
+    "et le créancier"
+   ],
+   "rouge": 1,
+   "at": [
+    "w:situation@L11",
+    "w:créancier@L11"
+   ]
+  },
+  {
+   "type": "objets",
+   "from": "L12",
+   "objets": [
+    {
+     "objet": "calendrier",
+     "montant": "50 €",
+     "nom": "par mois",
+     "rouge": true
+    }
+   ],
+   "titre": [
+    "ce que tu",
+    "peux payer"
+   ],
+   "at": [
+    "L12"
+   ]
+  },
+  {
+   "type": "fin",
+   "from": "L14",
+   "rappel": [
+    {
+     "valeur": "2 ans",
+     "note": "au maximum"
+    },
+    {
+     "valeur": "50 €",
+     "note": "par mois, dans l'exemple"
+    },
+    {
+     "valeur": "juge",
+     "note": "à demander"
+    }
+   ],
+   "kicker": "la suite :",
+   "next": "le solde bancaire insaisissable"
+  }
+ ]
+}
